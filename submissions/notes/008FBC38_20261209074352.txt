@@ -1,0 +1,1 @@
+008FBC38	noratheexplora	008FBC38: the recorded 0.012 draft forces the vptr store order with volatile pointers. A clean version needs the real class hierarchy (bases at +0xd8, +0xdc, sub-object at +0xe0); not attempted.

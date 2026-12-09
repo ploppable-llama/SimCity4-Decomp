@@ -1,0 +1,1 @@
+0051C9F0	noratheexplora	0051C9F0: MATCH. Same lever as 005188C0: the buckets as a struct with size() and operator[] returning a reference produce the original's 'mov edi,[ecx+4] ... mov ecx, edi' copy of begin. Clean for-loop with memcmp.

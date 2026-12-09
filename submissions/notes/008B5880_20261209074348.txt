@@ -1,0 +1,1 @@
+008B5880	noratheexplora	008B5880: rel 0.014, late load of an argument (mov edi,[esp+0x2c]) after the first call in the original; ours loads it in the prologue. The draft's VF volatile macro is not used by this function.

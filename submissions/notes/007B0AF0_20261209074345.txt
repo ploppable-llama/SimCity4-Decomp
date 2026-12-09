@@ -1,0 +1,1 @@
+007B0AF0	noratheexplora	007B0AF0: CLEAN at 0.265 (recorded 0.214 uses a volatile read of the app global). Left: ours shrink-wraps the ebp push into the QI-success arm (known unsolved pattern) and swaps ebx/ebp for type/Data1.

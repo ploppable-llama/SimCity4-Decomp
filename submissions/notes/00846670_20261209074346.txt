@@ -1,0 +1,1 @@
+00846670	noratheexplora	00846670: CLEAN at 0.413 (recorded 0.240 uses volatile reads and stores r[0]/r[1] into the a19/a14 parameter slots, which the original never does). Left: the original keeps sh in a fresh stack local (push ecx) instead of color's slot, and computes (x0>>16)*stride into ebx before adding base. Three address-expression orders and three loop forms: no change.

@@ -1,0 +1,1 @@
+009BE302	noratheexplora	009BE302: BUG FIX. The recorded draft (0.018) compares and measures with an uninitialised local 'col'; the original reads selCol (+0x118) there. Correct code: 0.044 (same shape; eax/edx swapped around the selCol compare and the TextWidth arguments). A col local or reversed compare: 0.044/0.053.

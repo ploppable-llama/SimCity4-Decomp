@@ -1,0 +1,1 @@
+008F3640	noratheexplora	008F3640: BUG FIX. The recorded draft (0.014) caches pReal in a local before loading msvfw32.dll, so the first call never opens DrawDib. The original tests pReal after loading (mov ecx,[esi+0x44] at 8f36e5). Correct code: 0.022; left: push ebx is shrink-wrapped later in ours (the original pushes it at the start of the GetDeviceCaps path).

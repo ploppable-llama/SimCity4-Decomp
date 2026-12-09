@@ -1,0 +1,1 @@
+004BC870	noratheexplora	004BC870: no gain. The draft's struct declares cx/cy volatile, which keeps the original's dead stores of -1 before the ftol calls; without it they vanish (0.240). The grid read 'grid[iy*stride+ix]' without the volatile cast gives 0.204 (original computes grid + iy*stride first, then cmp byte [edx+edi], bl). Not solved.

@@ -1,0 +1,1 @@
+009ACC5A	noratheexplora	009ACC5A: MATCH. Write the loop as: if (!Lookup) { if (value == -1) continue; Insert; if (Lookup) p->w26 = (int16_t)value; continue; } p->w26 = (int16_t)value; (the two stores tail-merge so value is loaded before p).

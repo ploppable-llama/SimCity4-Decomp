@@ -1,0 +1,1 @@
+009A0ACC	noratheexplora	009A0ACC: rel 0.015, same code; the shared 'call [vt+0x18c]' block sits after the first case (9a0b85) in the original and after the 0x194 case in ours. Not tried further.

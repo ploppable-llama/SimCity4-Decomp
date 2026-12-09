@@ -1,0 +1,1 @@
+00934A6E	noratheexplora	00934A6E: rel 0.019, three places where the original loads lock's vtable before a member store (busy = true, --depth) and ours stores first. busy = 1, char store: same. Same pattern as 00923AE5 / 009DC2D1 / 00679AB0.

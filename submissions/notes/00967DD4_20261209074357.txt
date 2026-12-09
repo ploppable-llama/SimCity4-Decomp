@@ -1,0 +1,1 @@
+00967DD4	noratheexplora	00967DD4: rel 0.033. In the soundsBusy arm the original does 'jne; lea ecx,[esi+0x74]; jmp tail; lea ecx,[esi+0x78]; jmp tail' (both push_backs cross-jumped into the second arm's call); ours 'je'. Swapped if/else: same; ?: on the list: 0.067.

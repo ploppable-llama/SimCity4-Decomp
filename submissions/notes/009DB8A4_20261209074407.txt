@@ -1,0 +1,1 @@
+009DB8A4	noratheexplora	009DB8A4: rel 0.013, only the final mouseWin = 0 call (0x5447b0): the original sets ecx (mov ecx,ebx) before push 0; ours pushes first. Tried positive if-form, reference local, mouseWin directly, explicit operator= call.

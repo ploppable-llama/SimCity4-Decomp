@@ -1,0 +1,1 @@
+008F736E	noratheexplora	008F736E: MATCH. The two extension checks are if / else if (each storing *out = 1); the draft's two independent ifs re-test after a hit.

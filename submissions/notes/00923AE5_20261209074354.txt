@@ -1,0 +1,1 @@
+00923AE5	noratheexplora	00923AE5: rel 0.009, in 'if (changed) { ++changeCount; cs->Unlock(); ...}' the original loads cs's vtable before 'inc [esi+0x14]'; ours increments first. changeCount++, += 1, int temp, Unlock before ++: all 0.009.

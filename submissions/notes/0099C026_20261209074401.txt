@@ -1,0 +1,1 @@
+0099C026	noratheexplora	0099C026: rel 0.017; the draft's VF volatile macro is unused here (removing it keeps 0.017). Left: the original tests [esi+0x64] in memory, then reloads it into esi; ours loads once and tests the register. Not tried further.

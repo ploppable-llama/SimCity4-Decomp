@@ -1,0 +1,1 @@
+005188C0	noratheexplora	005188C0: MATCH. Buckets as a struct with size() and operator[] (gives the reload of b after the div); the lookup result goes into an iterator compared with It(0), which keeps the original's second 'test edi, edi' after the found break. Plain pointers: 0.284; vector struct alone: 0.021.

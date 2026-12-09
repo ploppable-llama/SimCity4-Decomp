@@ -1,0 +1,1 @@
+00454B20	noratheexplora	00454B20: MATCH. The volatile draft released x before AddRef; the original does 'seg = x; x->AddRef(); g->S28(x);' in the success arm, x->V5() otherwise, and one x->Release() after the if/else (the compiler duplicates it into both tails).

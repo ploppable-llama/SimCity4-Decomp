@@ -1,0 +1,1 @@
+00997C44	noratheexplora	00997C44: BUG FIX. The recorded draft (0.026) does 'IM *pp = c_63; c_63 = p;' with c_63 uninitialised, then calls through pp. Correct code (pp = p, push(p) by reference to the parameter): 0.289, because ours puts this in esi and p in ecx/edi while the original keeps p in esi, this in edi. Nested-if, result-flag and self-copy forms: 0.289-0.436.

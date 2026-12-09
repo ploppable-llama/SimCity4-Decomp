@@ -1,0 +1,1 @@
+009C7A8A	noratheexplora	009C7A8A: rel 0.017, the final 'if (objectC) ok = true' compares against ebx (= 0, ok's register) in the original, imm 0 in ours. ok after the early return, != 0 forms: same; ok = objectC != 0: 0.025; ok=true then reset: 0.124. Sibling 009C7B29 has the same diff.

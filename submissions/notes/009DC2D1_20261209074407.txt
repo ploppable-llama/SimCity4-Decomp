@@ -1,0 +1,1 @@
+009DC2D1	noratheexplora	009DC2D1: the recorded 0.010 draft uses a volatile read of pending.head to force the reload of head in the counting else-branch (original: mov ecx,[esi+0x20]; mov eax,[ecx]). Without volatile: 0.046 (CSE of head, loop compare operands swapped). Also left: dec of g_postedCountW scheduled after the crit vptr load (same pattern as 00923AE5).

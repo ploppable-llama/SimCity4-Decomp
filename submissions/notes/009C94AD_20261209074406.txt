@@ -1,0 +1,1 @@
+009C94AD	noratheexplora	009C94AD: MATCH. Removed the volatile idx. The child-message path copies both coordinates, 'int32_t cx = x, cz = z;', before 'win = child->AsIGZWin()'; the copies take x/z's own parameter slots, which gives the original's stores of edi/ebx back to [ebp+8]/[ebp+0xc]. Copies after AsIGZWin: frame grows (0.160); only z copied: 0.023.

@@ -1,0 +1,1 @@
+009CF3C8	noratheexplora	009CF3C8: MATCH. The draft called InvalidateSelf (slot 0x16c) where the original calls InvalidateSelfAndParents (0x170), twice, and placed the drop-down list at area.top (+0xac) instead of areaAbsolute.bottom (+0x20, just below the combo box).

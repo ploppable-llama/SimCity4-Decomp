@@ -1,0 +1,1 @@
+00897AB1	noratheexplora	00897AB1: MATCH. The size is converted to float, not double (fadd dword 2^32 constant), and the product must be written (scaleX * 65536.0f) * (float)size: without the parentheses cl13 emits fld st(0); fmul mem; fmul mem (rel 0.050). Lever: explicit parentheses around a float subexpression change x87 operand order.

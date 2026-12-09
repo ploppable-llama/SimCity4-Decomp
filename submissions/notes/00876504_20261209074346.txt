@@ -1,0 +1,1 @@
+00876504	noratheexplora	00876504: MATCH. The recorded draft (0.031) called this->slot 0xa8 (S42v) on the success path; the original calls it on every failure after the S49b check and only S8v on success. Written as a flat chain of 'if (...) goto fail;' with 'fail: S42v; return false;' last.

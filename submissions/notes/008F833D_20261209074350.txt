@@ -1,0 +1,1 @@
+008F833D	noratheexplora	008F833D: CLEAN at 0.037 (the recorded draft read h through a volatile; plain h->h6 gives the same rel). Left: the epilogue sits after the 'Release; return 0' path in the original and the switch-case calls jmp back to it; ours places it after the last case. Result variable through the switch / default: return 0: 0.056.

@@ -1,0 +1,1 @@
+00680C40	noratheexplora	00680C40: MATCH. string::insert(pos, s): range checks, then Ins(b + pos, s, s + n, forward_iterator_tag()). The tag is an empty temporary that MSVC places in pos's parameter slot, so the draft's &pos guess was wrong and forced pos into memory. Read b only at the call.

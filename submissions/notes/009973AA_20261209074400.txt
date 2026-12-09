@@ -1,0 +1,1 @@
+009973AA	noratheexplora	009973AA: MATCH. Replaced the volatile/generator draft with: SvcG sg; Assign(RefHold(sg.p)); FinderPtr fp; Assign(RefHold(fp.p)); then 22 SetColor calls through a slot-0x84 interface at this+0x1c. RefHold's destructor releases inline; Assign takes the temp by const reference (the call pushes the ctor's return value).

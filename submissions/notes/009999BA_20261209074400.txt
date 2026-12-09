@@ -1,0 +1,1 @@
+009999BA	noratheexplora	009999BA: MATCH. Write the second service read as a ?: too: y = svc ? svc->m80(...) : 0 (the if-form makes test ecx,ecx instead of cmp ecx,ebx).

@@ -1,0 +1,1 @@
+009885D0	noratheexplora	009885D0: MATCH. The function has five parameters: (src, dst, int unused, sRect *r, sPoint *pt); the draft missed the unused third one, so every r/pt load was 4 bytes off.

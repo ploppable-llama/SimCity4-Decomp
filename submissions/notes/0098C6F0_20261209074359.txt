@@ -1,0 +1,1 @@
+0098C6F0	noratheexplora	0098C6F0: rel 0.027, both 'return true' paths set al before 'pop edi; pop esi' in the original; ours after them (the false path matches). Not tried further.

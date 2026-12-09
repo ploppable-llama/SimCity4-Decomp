@@ -1,0 +1,1 @@
+007479B0	noratheexplora	007479B0: skip. After PadRectangle the original converts b->cnt with 'mov eax,[edi+0x18]; mov [esp+0x14],eax; fld [esp+0x14]; fistp [esp+0x1c]' (a rounding helper, almost certainly inline asm); C++ (int) gives _ftol. The volatile in the draft only reorders the r[2] store.

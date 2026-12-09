@@ -1,0 +1,1 @@
+00977E93	noratheexplora	00977E93: MATCH. SaveSurface is __stdcall (ret 0xc) and the GetFormat temp is 4 bytes (char fmtTmp[4]), not 8.

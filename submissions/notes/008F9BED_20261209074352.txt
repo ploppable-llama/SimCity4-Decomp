@@ -1,0 +1,1 @@
+008F9BED	noratheexplora	008F9BED: rel 0.010, the original stores the primary base vptr [esi] before [esi+4] and before the cSysSvcBase ctor call's args; ours after. Statement order (plain, comma expressions) doesn't move it: it comes from the inlined base-ctor sequence; untried: a real multiple-inheritance class with inline base ctors.

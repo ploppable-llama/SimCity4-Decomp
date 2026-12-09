@@ -1,0 +1,1 @@
+009ACE2F	noratheexplora	009ACE2F: rel 0.015, the original pushes the 0 argument before storing the new entry pointer into its slot (the object param slot); ours stores first. Tried none before new, literal 0, comma expression, pointer-to-pointer local: all 0.015. Related: 009AEB66.

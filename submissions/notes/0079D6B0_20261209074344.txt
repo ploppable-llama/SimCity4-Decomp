@@ -1,0 +1,1 @@
+0079D6B0	noratheexplora	0079D6B0: CLEAN at 0.143 (recorded 0.123 relies on a volatile read of w). Plain 'if (w->Q(0x8001)) { w->P(Paint(sub, 0)); w->E(0x8001); }'. Left: eax/edx swapped between this's vtable and the lea of sub. Int/bool/pointer forms of Paint's parameters: same.

@@ -1,0 +1,1 @@
+0064E990	noratheexplora	0064E990: MATCH. F(a) builds a 0x2c-byte context on the stack (int; a list whose inline ctor allocates and self-links a 12-byte sentinel through a local pointer; 3 ints; two zero-initialised vectors), calls G(a, &ctx), then the vectors' and list's out-of-line destructors run.

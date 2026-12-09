@@ -1,0 +1,1 @@
+0096B8C2	noratheexplora	0096B8C2: MATCH. The temporary cRZString's ctor stored a cIGZUnknown vptr first; '#define GZ_UNKNOWN_NOVTABLE' before including gzcom.h removes it. Check any rel ~0.01 near miss with an extra vptr store before a base ctor for this.

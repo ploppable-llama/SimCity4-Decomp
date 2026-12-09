@@ -1,0 +1,1 @@
+0055BF70	noratheexplora	0055BF70: CLEAN, shape 0.000, rel 0.371 (recorded 0.229 uses volatile on ids->b). Same instruction sequence including the spills of i and ids into parameter slots; only the callee-saved registers are permuted (original p=edi, n=ebp, o=ebx, r=esi; ours p=esi, n=ebx, o=ebp, r=edi). Declaration order of r/n/i: no change.

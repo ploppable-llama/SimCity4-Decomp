@@ -1,0 +1,1 @@
+00945404	noratheexplora	00945404: rel 0.021, the original spills o to [ebp-4] (for PushBack(&o)) after loading its vtable for AddRef; ours spills first. A separate n/o pair (either order) or (o = new ...)->AddRef(): 0.021 or 0.113.

@@ -1,0 +1,1 @@
+00995F92	noratheexplora	00995F92: rel 0.023, the zero register (xor ebx,ebx) is set before the ImmGetContext call in the original, after it in ours. r declared without init, or after the call: same.

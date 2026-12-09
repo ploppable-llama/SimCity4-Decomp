@@ -1,0 +1,1 @@
+00923760	noratheexplora	00923760: rel 0.021, 'wn = text->Strlen() * 2' compiles to shl eax,1 in ours, add eax,eax in the original, and wn gets [ebp-0xc] instead of [ebp-8]. (int) cast, wn += wn, * sizeof(unsigned short), 2 *, block-local uint/int wn: unchanged; Strlen()+Strlen(): 0.039.

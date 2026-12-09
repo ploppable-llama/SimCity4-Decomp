@@ -1,0 +1,1 @@
+009A6FD7	noratheexplora	009A6FD7: rel 0.021. In the image branch the original takes the vtable from the local bar (edi, loaded before the GetRect call) but passes this = scrollBarV reloaded after the call; ours loads both from scrollBarV after the Unknown7C1870 call. Same in the horizontal half. Not tried: a wrapper whose operator-> or inline method mixes the two.

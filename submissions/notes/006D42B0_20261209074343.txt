@@ -1,0 +1,1 @@
+006D42B0	noratheexplora	006D42B0: rel 0.013 (same as draft). Case 0x278e6003 unpacks two packed u16 pairs into a rect; the original schedules movzx ecx,bx right after the call and the vtable load before dec/shr. Tried x1/y1 temps first, order x1,y1,x0,y0, unsigned b: same 0.013 but with different scheduling; x1 store first: 0.084.

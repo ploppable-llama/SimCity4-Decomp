@@ -1,0 +1,1 @@
+009A8D6D	noratheexplora	009A8D6D: 0.017 (was 0.032). cBitFlags::Toggle must be __forceinline (the original expands it in the 0x2D case). Left: the original takes &flags in ecx (lea ecx,[esi+0xd8]) and stores through it once for both arms; ours addresses [esi+0xd8] directly. Toggle bodies via if/else, pointer, local, operator=: 0.017-0.041.

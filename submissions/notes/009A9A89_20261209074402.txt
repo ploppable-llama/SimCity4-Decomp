@@ -1,0 +1,1 @@
+009A9A89	noratheexplora	009A9A89: MATCH. The volatile draft discarded TreeBack's result and read n->+0x14; the original reads the returned node's key (+0x14) for outMax and header->left->key for outMin. Clean SetNode struct (color, parent, left, right, first, key).

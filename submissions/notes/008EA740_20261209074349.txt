@@ -1,0 +1,1 @@
+008EA740	noratheexplora	008EA740 (file-static FmtLookup): rel 0.020, the original loads both .a and .b before storing *flag and *val; ours interleaves. Loading them into locals first: 0.184 (register shuffle).

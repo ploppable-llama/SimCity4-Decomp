@@ -1,0 +1,1 @@
+008B51A0	noratheexplora	008B51A0: rel 0.007, the original stores key back into its own argument slot (mov [esp+0x1c],ebp) before map find(&key): a copy 'kk = key' that got the argument slot. The draft's kk local is dead in ours. Not tried further (generator draft).

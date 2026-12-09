@@ -1,0 +1,1 @@
+00440220	noratheexplora	00440220: MATCH. Rewrote the Ghidra-scaffold draft (volatile, no return value on one path) as cModeCtl::End() returning bool (false only when kind == 0), with unsigned char mode/savedMode (xor ecx + mov cl), view->Enable(true) at slot 0x10 and the release-and-clear of view.

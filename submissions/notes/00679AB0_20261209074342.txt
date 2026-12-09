@@ -1,0 +1,1 @@
+00679AB0	noratheexplora	00679AB0: rel 0.011, the inlined allocator dtor at +0x54 stores its vptr before loading buf (+0x58) in the original; ours loads first. A real class with a virtual and an inline ~dtor called explicitly: same 0.011.

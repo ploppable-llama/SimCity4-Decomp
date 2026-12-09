@@ -1,0 +1,1 @@
+009BFB9C	noratheexplora	009BFB9C: the recorded draft (0.011) uses a volatile pointer for the service ref at +0x28c; plain pointer gives the same 0.011 (file has no volatile). Left: the original stores mode (RZGetCodePage result) after 'cmp [edi],0'. Moving the ref computation before the call or a cp temp: 0.022.

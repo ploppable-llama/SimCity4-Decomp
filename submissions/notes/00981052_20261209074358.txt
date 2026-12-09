@@ -1,0 +1,1 @@
+00981052	noratheexplora	00981052: rel 0.022, the original stores format (+0xc) after 'cmp eax, g_formatText'; ours before. fmt compare, a local f, assignment inside the condition, format set before io: all 0.022.

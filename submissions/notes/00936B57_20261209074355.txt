@@ -1,0 +1,1 @@
+00936B57	noratheexplora	00936B57: rel 0.021, the guard before the do-while compares begin (esi) with the header (eax, before copying it to ebx); ours (end != it) compares ebx, esi. 'it != end' in the guard, a for loop or a while loop: the compiler rebuilds a jmp-to-test loop (0.054); begin != gSndNames.end() (0.085); early return (0.118); !(end == it): 0.021.

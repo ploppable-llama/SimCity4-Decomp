@@ -1,0 +1,1 @@
+005F0F40	noratheexplora	005F0F40: CLEAN at 0.197 (recorded 0.133 uses a volatile read of p->q). Fixed the x87 shape with a named 'float d = F(50)/c; b.y = a.y - d;' (fld; fsub st(1); fstp st(0) like the original). Left: register choice for p->q (original ecx, ours edx) and the order of the a/b stores; named temps for p->q and p+0xc: same.
