@@ -1,0 +1,1 @@
+00839860	noratheexplora	00839860: keyed 8888 (with source alpha) -> 1555/4444 blend, derived from 0083B550. improved 0.703 -> 0.669; double-mask blocker.

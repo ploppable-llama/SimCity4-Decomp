@@ -1,0 +1,1 @@
+00840D50	noratheexplora	00840D50: scaled (UV u0,v0,du,dv) 555->565 copy. Batch 7: UV template gives 0.767 (> draft 0.659); the redundant mask ((v&0x7c00)<<1)&0xf800 is folded and the register pressure differs (orig spills r, counter, uses push ecx local). Skip until the double-mask is solved.

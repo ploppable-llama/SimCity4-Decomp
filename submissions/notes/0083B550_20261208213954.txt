@@ -1,0 +1,1 @@
+0083B550	noratheexplora	0083B550: keyed ((v&0xffffff)!=fl.key) 8888->1555(+0x8000) blend via 0083C490, sub esp,8 frame. improved 0.708 -> 0.645. Left: per-channel double-mask changes allocation (orig spills d-stride pointer and counter).

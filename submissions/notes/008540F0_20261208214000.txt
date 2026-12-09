@@ -1,0 +1,1 @@
+008540F0	noratheexplora	008540F0: improved 0.626 -> 0.009. Twin of 0083D130 for 4444 (0xf0<<8, +0xfff, 0084BD40, col>>28). Only the redundant 'and 0xfffff000' left (double-mask).

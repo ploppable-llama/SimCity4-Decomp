@@ -1,0 +1,1 @@
+00852580	noratheexplora	00852580: keyed 8888->4444 twin of 0083B550 (Blend 0084BD40, col>>28). improved 0.708 -> 0.645; same double-mask blocker.

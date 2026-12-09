@@ -1,0 +1,1 @@
+00875AA0	noratheexplora	00875AA0 LV::Fwd5AA0: return m20->slot8(). o1 gives the 3-instruction tail jmp (like sibling 00875A98) but the original wraps it in push ebp/mov ebp,esp ... pop ebp. Unknown lever for a frame in an otherwise frameless /O1 function (maybe the real function forwards stack args, or a local whose address is taken and then optimised away).

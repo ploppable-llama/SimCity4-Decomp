@@ -1,0 +1,1 @@
+0088B510	noratheexplora	0088B510 TriangleStripToTriangles: same shape as 0088B570 (ushort i+=3, int v from 2, parity swap on i&1). Clean source gives 0.031 = recorded; only diff is 'mov ecx,2' hoisted above the jle. Counting triangles from 0 (t+2, t+1) is much worse (0.377). Unsolved: where the original's init of v lands.

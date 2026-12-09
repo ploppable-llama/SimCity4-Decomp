@@ -1,0 +1,1 @@
+00836B80	noratheexplora	00836B80: 16-bit convert (555/565 -> 1555/4444) then blend, s inside if(c), al param15. improved 0.639 -> 0.405. Left: per-channel double-mask (each channel ANDed twice) changes register allocation.

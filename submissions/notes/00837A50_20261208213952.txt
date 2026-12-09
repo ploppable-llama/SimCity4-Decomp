@@ -1,0 +1,1 @@
+00837A50	noratheexplora	00837A50: keyed 16-bit source converted to 4444/1555 and blended (0083F710 shape: Fl, s inside if(c)). improved 0.630; per-channel double-mask left.

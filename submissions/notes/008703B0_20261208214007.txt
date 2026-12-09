@@ -1,0 +1,1 @@
+008703B0	noratheexplora	008703B0 MssReadInit: real arg order is (MSSREAD*, char *data, int a) (fndb name guesses (r,int,char*)). vc6 flags give rel 0.026; only diff: original 'add edx,edx' vs vc6 'shl edx,1' for data[1]*2. Tried *2, <<1, x+x, ch+=ch, 2*x, *sizeof(short), vc6 /O2 - all shl. Default cl13 gives movzx (0.117). Remaining: the add-vs-shl choice.

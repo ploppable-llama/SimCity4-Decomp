@@ -1,0 +1,1 @@
+00869380	noratheexplora	00869380: 6-word (g44..g58) add-with-carry generator then 192-bit increment. vc6 rewrite 0.140: carry chain exact (s<old -> sbb/neg). Left: the final g44 word (original computes s+c with lea, then loads g44 and adds, and reuses that eax for the last ++g44); ours loads g44 earlier. Tried hi local (0.350), s+=c first, nested ifs.

@@ -1,0 +1,1 @@
+00838A60	noratheexplora	00838A60: 8888->1555 (alpha (v>>16)&0x8000) blend via 0083C490. improved 0.730 -> 0.719 only. Orig keeps al=col>>27 in a push-ecx local and spills the span counter into the dead param-15 slot; ours puts al into a dead param slot (param c, Fl struct member or local counter all tried). Plus per-channel double-mask.

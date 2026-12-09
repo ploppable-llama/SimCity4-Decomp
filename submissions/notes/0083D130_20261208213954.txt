@@ -1,0 +1,1 @@
+0083D130	noratheexplora	0083D130: improved 0.658 -> 0.009. Flagged (Fl.key) 8-bit alpha -> 1555 (+0x7fff) blend via 0083C490, al=col>>27 in push-ecx local. Left: redundant 'and eax,0xffff8000' after 'and 0x80; shl 8'. Tried >>15<<15, &0xffff8000 on int, 8888->1555 conversion, (t>>31)<<15, char temp, vc6/o1/icl flags; all folded or worse.

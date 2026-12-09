@@ -1,0 +1,1 @@
+00840980	noratheexplora	00840980: 555->565 span copy, s inside if(c). improved 0.664 -> 0.648. Left: the original keeps a redundant mask ((v&0x7c00)<<1)&0xf800; MSVC folds it to and 0xfc00 + lea [..*2], which frees a register so r stays in ebx (orig spills r to its arg slot). Same blocker as 008416F0.

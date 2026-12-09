@@ -1,0 +1,1 @@
+00854900	noratheexplora	00854900: 4444 twin of 0083D940 (0xf0<<8 &0xf000 +0xfff). improved 0.654 -> 0.535; same blocker (redundant and 0xf000 -> r and d spilled in orig).

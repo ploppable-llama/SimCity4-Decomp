@@ -1,0 +1,1 @@
+00850890	noratheexplora	00850890: keyed 8888 (with source alpha) -> 1555/4444 blend, derived from 0083B550. improved 0.724 -> 0.669; double-mask blocker.

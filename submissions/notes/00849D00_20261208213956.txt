@@ -1,0 +1,1 @@
+00849D00	noratheexplora	00849D00: 1555 (alpha -(v>>15&1)&0xf000) -> 4444 blend via 0084BD40. improved 0.727 -> 0.708. Orig keeps al in a push-ecx local and spills the source offset into the dead param-15 slot; plus double-mask on 0xf00/0xf0/0xf.

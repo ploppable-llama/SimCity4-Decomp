@@ -1,0 +1,1 @@
+008895B0	noratheexplora	008895B0 sTexEntry copy ctor: explicit init list and compiler-generated (placement new + @place) both give 0.333. Difference is only store scheduling of the 8 trailing ints (original batches 3 loads before stores) - same pattern as 00889620. Perhaps the original member types/order differ (e.g. some float or a sub-struct).

@@ -1,0 +1,1 @@
+00840A20	noratheexplora	00840A20: 555->565 then Blend 00845450 (al=col>>27 push-ecx local, s inside if(c)). improved 0.706 -> 0.682. Blocker: redundant mask after shl ((v&0x7c00)<<1 then and 0xfffff800) is folded by our compiler; tried shr/shl pairs and inline helpers on the sibling 0083D130 too.

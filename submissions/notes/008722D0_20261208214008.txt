@@ -1,0 +1,1 @@
+008722D0	noratheexplora	008722D0: MssSrc (thiscall) returns MssQW {f98,f9c} by hidden pointer; orig builds a dead 8-byte stack copy (sub esp,8; stores; then copies to *ret). Tried member-struct copy, copy-ctor struct, __int64 member, return *(Q*)&f98, ctor temp: all elide the local (0.529-0.647).

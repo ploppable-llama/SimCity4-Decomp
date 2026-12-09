@@ -1,0 +1,1 @@
+00873790	noratheexplora	00873790 MssRateInit(r, flags, hq): default cl13 (NOT vc6 like its neighbours): it duplicates the inlined memset(r->st,0,16) + ret into all six branches, as the original does. Left: original 'add eax,0x2c; xor ecx,ecx', ours 'xor ecx,ecx; add eax,0x2c' in each copy. Tried &r->st, pointer temp, byte offset, forceinline helper, explicit return.

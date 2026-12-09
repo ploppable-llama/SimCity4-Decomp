@@ -1,0 +1,1 @@
+00872A30	noratheexplora	00872A30 MssResonateInit(s, p): g=p[3]/256; a=p0>>8, c=p2>>8, b=p1>>8; s->freq=a, s->bw=b, s->f24=c; r=1-f24*pi/b; k=F873d20(a*2pi/b)*((r+r)/(r*r+1)); gain=F873ca0(-(k*k))*(1-r*r)*g. vc6 0.145: the p[0]/p[2] loads swap registers and vc6 duplicates freq with fld st(0)/fstp instead of fst. Declaration-order and float-local variants do not move it.

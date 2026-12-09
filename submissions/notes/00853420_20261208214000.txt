@@ -1,0 +1,1 @@
+00853420	noratheexplora	00853420: improved 0.359 -> 0.010. 8-bit alpha -> 4444 (+0xfff white) blended into 16-bit via 0084BD40, al=col>>28 in param15. Levers: x before y, dp=*d after v. Left: original has redundant 'and eax,0xfffff000' after 'and 0xf0; shl 8' (double-mask pattern). Tried >>12<<12, &~0xfff, (s<<24)>>28<<12, short cast, signed shifts.

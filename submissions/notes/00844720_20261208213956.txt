@@ -1,0 +1,1 @@
+00844720	noratheexplora	00844720: 8888->565 blend sibling of 0083A770 (Blend 00845450, col>>27). improved 0.661 -> 0.415; same double-mask blocker.

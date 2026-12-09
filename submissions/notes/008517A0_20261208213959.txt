@@ -1,0 +1,1 @@
+008517A0	noratheexplora	008517A0: 8888->4444 (+0xf000) blend sibling of 0083A770 (Blend 0084BD40, col>>28). improved 0.677 -> 0.415; same double-mask blocker.

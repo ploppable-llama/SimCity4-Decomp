@@ -1,0 +1,1 @@
+00866E20	noratheexplora	﻿00866E20 Miles: switch on type word g_types[p->h->kind].type (1: &p->first+n if n>0; 0: &h->body; 2: p->data+n). vc6 gives rel 0.214, shape 0.036 (recorded 0.179): p is held in edx and *p in esi, the original has them the other way round, and the code is 8 bytes longer. cl7.1: 0.273.

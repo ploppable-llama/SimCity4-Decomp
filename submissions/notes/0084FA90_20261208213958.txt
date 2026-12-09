@@ -1,0 +1,1 @@
+0084FA90	noratheexplora	0084FA90: 8888->4444 with source alpha, twin of 00838A60 (Blend 0084BD40, col>>28). improved 0.736 -> 0.689; same al-local/counter-slot and double-mask blockers.

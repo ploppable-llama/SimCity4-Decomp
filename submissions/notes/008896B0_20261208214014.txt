@@ -1,0 +1,1 @@
+008896B0	noratheexplora	008896B0 sTexEntry::Create (D31_DevState.cpp types): clean rewrite with D3DVERTEXBUFFERDESC local gives 0.035 (= recorded). Only diff, 3 times: in cSurfPtr::Reset the original stores p=0 after 'push eax' (between vtable load and call), ours before the push. Tried t=p;if(t), if(IUnk7*t=p), double check - same.

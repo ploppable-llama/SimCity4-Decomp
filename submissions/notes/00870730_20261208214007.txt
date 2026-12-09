@@ -1,0 +1,1 @@
+00870730	noratheexplora	00870730: sub(+0x1c).a(+0x34) = (float)(q[0]>>7)/(q[1]>>8); tail-call FUN_00873910(&sub,3). Default cl13 gives the tail call and fidiv: 0.133 (= recorded). Only diff: the load of arg1 is scheduled after the first fild in ours, before it in the original. Same as 00872C00.
