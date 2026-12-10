@@ -1,0 +1,1 @@
+00822F30	noratheexplora	00822F30 IMPROVED 0.146 -> 0.129, fixes wrong code. Real code: v0..v3.R(0,-1); v0 = *o (operator= with self check calling assign(first,last,tag)); o->R(0,-1); return size != 0. Left: original recomputes lea ecx,this+0x70 for the operator= (ours reuses edi) and loads begin/end into regs for the final size test.

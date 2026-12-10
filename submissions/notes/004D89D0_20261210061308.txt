@@ -1,0 +1,1 @@
+004D89D0	noratheexplora	004D89D0 C12::OnKeyDown: BUG FIX, rel 0.222 (recorded 0.114 is wrong code) Size now matches (234 B). Left: this in esi instead of edi (esi/edi swap through the whole function); tried hoisting o, local copies of sel/ed/name: no change. Lever: mods bit tests are inline bool getters ((v >> K) & 1) on a by-value wrapper -> shr/test dl,1.

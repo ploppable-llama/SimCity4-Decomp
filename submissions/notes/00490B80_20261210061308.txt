@@ -1,0 +1,1 @@
+00490B80	noratheexplora	00490B80 BUG FIX, rel 0.287 (recorded 0.222 is wrong code). Real code: vector<T>(n) filling with T() where T() sets all three fields from the global at 0xb216f8. Left: original keeps the fill value in a 12-byte stack temp copied field by field each iteration (same open pattern as 007DDAA0); ours keeps it in a register.

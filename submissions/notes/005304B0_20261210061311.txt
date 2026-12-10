@@ -1,0 +1,1 @@
+005304B0	noratheexplora	005304B0 IMPROVED 0.131 -> 0.058, also fixes wrong code. Left: original ends with mov al,1; jb; mov al,bl (r selected after the compare); ours sets bl then copies. Tried ternary, ||, early returns, if/else nesting.

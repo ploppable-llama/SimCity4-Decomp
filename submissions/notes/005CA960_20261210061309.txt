@@ -1,0 +1,1 @@
+005CA960	noratheexplora	005CA960 BUG FIX, rel 0.166 (recorded 0.149 is wrong code). Left: original hoists push 2 / lea ecx,[esi+8] for the Show/Hide calls above the branch; vbase pointer registers differ.

@@ -1,0 +1,1 @@
+005D7710	noratheexplora	005D7710 BUG FIX, rel 0.213 (recorded 0.149 is wrong code). Left: x87 scheduling of the rotation (original keeps an extra dx copy: fld st(3) first); tried operand orders, arrays, temps, r1 first.

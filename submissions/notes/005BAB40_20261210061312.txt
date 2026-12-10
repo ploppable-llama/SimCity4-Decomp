@@ -1,0 +1,1 @@
+005BAB40	noratheexplora	005BAB40 IMPROVED 0.140 -> 0.064, fixes wrong code, no W_addr scaffolding. Levers: dx/dy as a C2B5 struct local (gives the dy spill), it before e, o->cp.y = mid stored before x/z (x forwarded into b->cp), C3B5/C2B5 with user operator=. Left: Max+Min fadd operand order, fld o.z/o.hz order, b->cnt load scheduling.

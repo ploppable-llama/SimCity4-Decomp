@@ -1,0 +1,1 @@
+00493750	noratheexplora	00493750 BUG FIX, rel 0.319 (recorded 0.152 is wrong code). Left: original stores d.p in both ctor paths and keeps the ref in edi for the Release after Push (no reload); a separate local Ref + raw-pointer D gives the same shape (rel 0.320) with esi/edi swapped and one store.

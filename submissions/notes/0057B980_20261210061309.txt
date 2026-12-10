@@ -1,0 +1,1 @@
+0057B980	noratheexplora	0057B980 BUG FIX, rel 0.165 (recorded 0.149 has the two calls swapped). Left: original keeps o in esi and the subobject in edi (pushed only in the new branch) and copies it to esi; ours puts o in edi. Tried separate t, early returns, real multiple inheritance.

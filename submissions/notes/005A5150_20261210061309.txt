@@ -1,0 +1,1 @@
+005A5150	noratheexplora	005A5150 BUG FIX, rel 0.366 (recorded 0.131 is wrong code). Real code: vector<T>::resize(n) { resize(n, T()); } with T = {int 0; string-like buffer of 8}. Left: original keeps the buffer pointer in edi across the erase path and sinks the field stores; ours uses one fewer callee-saved reg (130 vs 134 B).

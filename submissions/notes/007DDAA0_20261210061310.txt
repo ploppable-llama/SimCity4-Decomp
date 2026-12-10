@@ -1,0 +1,1 @@
+007DDAA0	noratheexplora	007DDAA0 BUG FIX, rel 0.376 (recorded 0.149 is wrong code). Left: original keeps the value copy in a 12-byte stack temp, ours holds it in ebx/ebp/edi; user copy ctor, array and float element types did not change it.

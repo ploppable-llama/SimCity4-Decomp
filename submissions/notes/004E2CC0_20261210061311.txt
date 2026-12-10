@@ -1,0 +1,1 @@
+004E2CC0	noratheexplora	004E2CC0 IMPROVED 0.189 -> 0.059, fixes wrong code. Left: switch table layout (original 3-entry dword table [F,T,F] + byte index table 00 00 01 01 02 01 01).

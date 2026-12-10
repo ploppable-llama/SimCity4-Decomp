@@ -1,0 +1,1 @@
+006C5C30	noratheexplora	006C5C30 NO GAIN (draft 0.143 is correct code). Original frame is 0x14 (ref float + spills, y0 spilled into the dead r arg slot); a local rect copy {x0,y0,x1+1,y1+1} gives loose 0 (only stack offsets differ, frame 0x10, rel 0.190); declaration order, loop forms and temporaries did not move the slots.
