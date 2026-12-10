@@ -1,0 +1,1 @@
+005DCC00	noratheexplora	File-static helper with custom convention (reads ebx; caller 005DDEC0), best draft also has dead code and misses vslots 12/29. Needs the caller matched first; skipped.

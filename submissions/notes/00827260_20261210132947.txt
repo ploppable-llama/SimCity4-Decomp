@@ -1,0 +1,1 @@
+00827260	noratheexplora	Line/span stepper (32/16-bit sibling of 008270C0): reads edx (error term) on entry without writing it, so a file-static custom convention; only compiles next to its caller. Skipped.

@@ -1,0 +1,1 @@
+0067C5E0	noratheexplora	File-static register helper (eax=entry with name at +4, ecx=value, esi=stream): sprintf(buf,"%s=0x%08x\r\n",e->name,v); esi->vslot28(buf,len); return true. Needs its caller in the same TU.

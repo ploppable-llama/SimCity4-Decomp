@@ -1,0 +1,1 @@
+009BE96A	noratheexplora	Only 'pop esi' placement differs (original pops after the 'or eax,-1' join, ours right after loading the size). Tried ternary return, early return r / return -1, 0xffffffff constant: all 0.048.

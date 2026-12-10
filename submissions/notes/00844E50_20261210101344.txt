@@ -1,0 +1,1 @@
+00844E50	noratheexplora	Span renderer twin of 00845B70 (no colour key): double-mask pattern (and 0x7e0 / 0x1f / 0xf800 applied twice), known unsolved; skipped after one look.

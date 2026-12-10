@@ -1,0 +1,1 @@
+004EDE20	noratheexplora	Reads al on entry (neg al; sbb eax,eax) with the selector in ecx: a file-static helper with a custom register convention (bool in al). Only compiles next to its caller; skipped.

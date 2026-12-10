@@ -1,0 +1,1 @@
+009A0A17	noratheexplora	Only a register choice is left: original builds &r in eax (lea eax,[ebp-0x10]; push eax; mov eax,[ecx]) after holding member6C's vtable in esi; ours uses edx. Reading bgImage directly instead of the img local: 0.130 (worse).

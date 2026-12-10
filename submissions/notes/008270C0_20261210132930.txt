@@ -1,0 +1,1 @@
+008270C0	noratheexplora	Bresenham-style span stepper with eax (dest offset) and ecx (error term) as register inputs: file-static custom convention, only compiles next to its caller 00827380. Skipped.

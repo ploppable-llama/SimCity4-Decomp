@@ -1,0 +1,1 @@
+00425EA0	noratheexplora	Calls 0x425030 with a register argument (edi = &out, plus one pushed pointer): file-static custom-convention callee, so this only compiles next to it. Shape: if (m8 && mC && m8C) { T a; Helper(&a /*edi*/, &b); copy b.y into a; m8C->vslot15(&a); }.

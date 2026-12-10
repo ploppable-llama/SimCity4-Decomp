@@ -1,0 +1,1 @@
+009C93D7	noratheexplora	Residue is scheduling only: original loads the vptr/ecx for SetTop above the 'if (top>a) top--' branch and does 'dec eax' before 'push 1' in SelectItem(sel-1,true). Ternary SetTop argument: same 0.045; folding the goto into one condition: 0.094.

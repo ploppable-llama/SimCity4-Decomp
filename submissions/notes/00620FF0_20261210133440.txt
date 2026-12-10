@@ -1,0 +1,1 @@
+00620FF0	noratheexplora	Correct shape: thiscall on the 4-lane byte word (sibling of 00621440): unsigned char t[8]={2,3,0,1,2,3,0,1}; x=(((Get(dir)>>2)&1)<<2)|t[(b+dir*2)&7]; Set(dir,x). Best 0.658 with byte local + two-statement Set. Left: original keeps shr 2/and al,1/shl al,2 byte ops (ours folds to and al,4) and stores once. Tried bool flag, byte locals, one/two-statement Set.

@@ -1,0 +1,1 @@
+0086FAD0	noratheexplora	Miles saxpy (y[i] += a*x[i], counted down, 4-way unrolled with hand-scheduled fxch, push ecx unused, leave): hand-written x87 (inline asm in the Miles source), not compiler output. Skipped.

@@ -1,0 +1,1 @@
+0061E1A0	noratheexplora	fndb size is 9 B but the function is ~350 B (a constructor: mov eax,[esp+4]; push ebx; xor ebx,ebx; cmp eax,ebx is the most-derived flag test, not a register argument). The static-helper WARNING in the packet comes from the truncated size. Needs the size fixed before anyone works it.

@@ -1,0 +1,1 @@
+0097989F	noratheexplora	Rb-tree find; only residue is the loop entry: original jumps to the x!=0 test at the bottom (jmp), ours emits a rotated 'test esi,esi; je' guard. Tried while(x!=0) with comma form, header read directly, for(;;){if(!x)break;}, goto-into-do-while (all 0.046 or worse).

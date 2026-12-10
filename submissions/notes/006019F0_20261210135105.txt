@@ -1,0 +1,1 @@
+006019F0	noratheexplora	map<cRZString, POD{int,int}, Cmp(0x6000f0)>::operator[] from real STLport is at 0.081: only the temporary key's vptr stores differ (ours: cIGZString vptr before the copy, cRZString vptr after, destructor vptr at the end; original: one cRZString vptr store). Needs a cRZString.h variant whose copy-construct path emits one vptr store.

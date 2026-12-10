@@ -1,0 +1,1 @@
+009BE111	noratheexplora	Only the commutative add for SetH differs (original add esi,ebx: pad register += h; ours add ebx,esi). Tried SetH(h+pad), charW*rows, pad+=h then SetH(pad), signed locals: all 0.049.

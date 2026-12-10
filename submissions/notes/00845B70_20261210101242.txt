@@ -1,0 +1,1 @@
+00845B70	noratheexplora	Span renderer (32-bit texel -> RGB565 with colour-key skip, wrapping u/v) with the double-mask pattern (and 0x7e0 / and 0xf800 applied twice), a known unsolved pattern; skipped after one look.

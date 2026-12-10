@@ -1,0 +1,1 @@
+00825688	noratheexplora	Not MSVC output: push ebp/mov ebp,esp ... leave with globals reloaded after every store (gcc-style -O0/-O1 bit reader: bits<<=n; count-=n; if (count<16) { bits |= *(u16*)p << (16-count); count+=16; p+=2; }). Unaligned neighbours (008243B8 etc.) are the same library. Skipped.
