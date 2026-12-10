@@ -1,0 +1,1 @@
+00581560	noratheexplora	00581560: rel 0.066 left (x87 stack handling: original multiplies s by d1 without popping it, fld s; fmul st(2) ... fstp st(0), and adds p.z + t.z both from memory). Tried: +=, friend s*v, temp vector, *= then +, operand order inside operator+ and operator*, copy-then-modify operators: all identical or worse (+= forms 0.200).
