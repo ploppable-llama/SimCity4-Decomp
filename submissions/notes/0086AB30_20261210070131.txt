@@ -1,0 +1,1 @@
+0086AB30	noratheexplora	batch12: sibling-0086AAF0 style (struct{int a,b}* array, do/while, game /O2) gives 0.167: cl shrink-wraps push esi below the jle and aligns the loop (jmp+lea pad); vc6 /O1 /O2 and o1 worse (0.235+). Draft stores to an extern c_448 (junk).

@@ -1,0 +1,1 @@
+0086D0D0	noratheexplora	batch12: the recorded best file already checks at rel 0.080 under its vc6 flags (fndb still says 0.130). Compiled as C too: same duplicated pop esi/xor/pop ebx/ret tail; do-while and pointer-walk forms worse.

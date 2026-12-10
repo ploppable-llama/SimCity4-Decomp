@@ -1,0 +1,1 @@
+006214A0	noratheexplora	Correct member version (Has() helper on each vector) reaches 0.338. Tried: element by value (0.44), cached c/x (0.48), operator== orders (0.35), nested for-break loops (0.54-0.67). Left: the original hoists the key fields into bl/edi before the inner loop.

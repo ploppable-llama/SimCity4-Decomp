@@ -1,0 +1,1 @@
+00662BE0	noratheexplora	batch12: same open pattern as 0062BF60: orig loads tmp.start into esi before the &tmp!=this check and reuses it for the assign arg and the dtor free (no reload after the call). Plain Str tmp 0.314, W{pre;s;post} 0.327; draft model stays 0.162.

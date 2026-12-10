@@ -1,0 +1,1 @@
+005D71F0	noratheexplora	Scalar s4 form reaches 0.190. V3 operator versions (ctor temporaries) spill more (0.33-0.44). Dot term order makes no difference. Left: the original keeps q.x,q.y,q.z on the FPU and then computes p.z-q.z, p.y-q.y, p.x-q.x (fld [ecx+8]; fsub st1; fstp; fstp st0).

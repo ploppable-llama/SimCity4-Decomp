@@ -1,0 +1,1 @@
+00794430	noratheexplora	batch12: fEC folded into the -255 struct (sM4{a,b,c,d(0)} with init-list or body order) = 0.095 (same), sQ{fDC; sM3; fEC} wrapper 0.190. fEC store still lands after the vptr store.

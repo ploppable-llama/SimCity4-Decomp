@@ -1,0 +1,1 @@
+0079E0C0	noratheexplora	batch12: rel 0.065 with rect Set + nested loops (x1 cached in a local after the y check). Plain for/for reloads x1 each pass (0.355); do/while, for(;;)+break, while forms all peel the x0 load into the outer latch.

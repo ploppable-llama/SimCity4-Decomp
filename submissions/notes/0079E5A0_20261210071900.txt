@@ -1,0 +1,1 @@
+0079E5A0	noratheexplora	batch12: reads edi (object) and ebx (base index) before writing them: file-static helper with register arguments; only matchable next to its caller.

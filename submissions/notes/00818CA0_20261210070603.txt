@@ -1,0 +1,1 @@
+00818CA0	noratheexplora	batch12: real STLport __uninitialized_copy<pair<string,string>*> (placed) inlines the whole range init: 288 B, rel 0.82, so the game's string cc calls an out-of-line 3-arg _M_range_initialize(f,l,tag) (0x408420). Hand model stays at 0.040 (tag temp slots).

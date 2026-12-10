@@ -1,0 +1,1 @@
+004FD600	noratheexplora	batch12: body already identical; the plain ret with this in ecx means a file-static custom-convention helper (ecx=pointer, floats on stack, caller cleans). Needs its caller in the same file per the static exception.

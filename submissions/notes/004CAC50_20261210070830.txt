@@ -1,0 +1,1 @@
+004CAC50	noratheexplora	batch12: switch(ty ? ty->Type() : 0) 0.183, local t=ty?Type():0 + if-chain 0.127, if(ty){p=ty; switch} 0.070 (same). The eax-then-mov-ecx load of ty is still not reproduced.

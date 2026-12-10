@@ -1,0 +1,1 @@
+006BABC0	noratheexplora	batch12: ecx (this) stays live across the call to 0x6BA7B0, so that callee is a file-static helper with a custom convention that preserves ecx; this function only matches inside the same TU as 0x6BA7B0 (reconstruction M27_006B7180.cpp), i.e. as a --merge. Body: count flagged 0x20-byte entries, share = total/count, distribute min(share, rest) into +0x18.

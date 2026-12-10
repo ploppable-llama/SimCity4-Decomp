@@ -1,0 +1,1 @@
+00828840	noratheexplora	Sibling-style source (see 00828450) reaches 0.600. Each channel is masked twice in the original; these all fold to one and: inline Pack helpers (ushort/unsigned/int params), r/g/b temporaries, 555 shift/mask orders, an explicit &=. The key reload and the src-dst indexing also differ. Maybe other flags for this block?

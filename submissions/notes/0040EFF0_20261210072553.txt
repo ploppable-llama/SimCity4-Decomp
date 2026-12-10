@@ -1,0 +1,1 @@
+0040EFF0	noratheexplora	batch12: real map<cAdvRef40,int,cAdvLess40>::operator[] instantiation is right in shape (0.254: key ptr in ebx vs orig edi, GetType result edi vs ebx, vtable temps edx vs eax). cIGZUnknown-style slots, ?: comparator 0.377, pointer-local comparator 0.488, operator-> double GetType 0.679.

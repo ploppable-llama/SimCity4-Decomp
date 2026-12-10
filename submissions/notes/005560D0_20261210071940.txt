@@ -1,0 +1,1 @@
+005560D0	noratheexplora	batch12: early 'return false' for the near test and for !Isect (both as separate statements, and inside the outer if) = 0.092, worse than 0.026: cl still cross-jumps the return-false tails; orig keeps the near-test tail (pop edi; fstp st(0); xor al) separate from the Isect-fail tail.

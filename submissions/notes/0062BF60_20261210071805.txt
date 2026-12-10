@@ -1,0 +1,1 @@
+0062BF60	noratheexplora	batch12: the temp is a 0x14-byte object {vt; string s; x} built by the out-of-line ctor 0x408480 on its base (not on .s); declaring W_BF60(const char*) out of line gets the call right but rel 0.209 (orig caches tmp.s.start in edi across the assign call and reuses it for the dtor free; ours reloads).

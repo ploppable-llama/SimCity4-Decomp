@@ -1,0 +1,1 @@
+004D96E0	noratheexplora	batch12: ecx stays live across call 0x4d8ac0 (lea edx,[ecx+0xf0] after it) and neither callee pops: both callees use a custom register-preserving convention (file-static helpers), so this only compiles next to 0x4D8AC0/0x4D9160.

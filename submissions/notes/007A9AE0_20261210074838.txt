@@ -1,0 +1,1 @@
+007A9AE0	noratheexplora	Ctor: the original stores f0/f4 and list node=0 as immediates and rematerialises xor eax,eax after the list alloc. Ours CSEs one zero into a callee-saved register (push ebx/edi) for all stores, bool false included. Tried: real std::list<X24>; vector<int>+int / float for +0x118..+0x124. All stay at 0.295; no further idea.

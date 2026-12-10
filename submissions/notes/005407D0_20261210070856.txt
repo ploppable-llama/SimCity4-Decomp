@@ -1,0 +1,1 @@
+005407D0	noratheexplora	batch12: t() value-init 0.358, packed {bool; __int64 g} ctor/body 0.132, G8 with zeroing ctor + T54 ctor f(false) 0.094, flattened members 0.094, aggregate T54 z={false}; t=z 0.250. None beats 0.074.

@@ -1,0 +1,1 @@
+005AC070	noratheexplora	V3 operators (Dot, operator*, +=) + W{float w; V3 k; V3 a} reach 0.252. Dot term order and sin-argument order make no difference (12 perms). Left: 2nd IV base w+8 vs ours w+0xc, and 'mov eax,ecx' copy before reading *p. Try another W layout or a V4 dot next.

@@ -1,0 +1,1 @@
+006C5CF0	noratheexplora	lo/hi P2 structs reach 0.017. Only diff: reload order of hi.x/lo.z after the inner loop. No change from ++x, while loops, separate P2 decls, mn/mx order, a temp for the result; hi-first or plain ints get much worse.

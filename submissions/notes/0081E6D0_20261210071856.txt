@@ -1,0 +1,1 @@
+0081E6D0	noratheexplora	batch12: the numeric path is n=atol(s) then a memory round-trip bswap (mov [x],eax; mov eax,[x]; bswap; mov [x],eax; mov eax,[x]) = an __asm {bswap} block in the original; not reproducible without inline asm. Rest: '.' -> return 0x823f00(s) (stdcall, inet_addr-like), non-digit -> -1.

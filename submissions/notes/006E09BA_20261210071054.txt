@@ -1,0 +1,1 @@
+006E09BA	noratheexplora	batch12: not a standalone function: odd-address chunk that reads eax/ecx/edx live and ends add esp,0x18; ret 0x10 (tail of an enclosing function's frame, likely a split basic block of 006E0940..006E0A00). Should be matched as part of its parent.

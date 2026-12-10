@@ -1,0 +1,1 @@
+006520C0	noratheexplora	batch12: reading x,z from v[i] before declaring pole (orig loads edi/ebp before the vector zero stores) gets that block's order but the zero moves to eax (0.061); caching pole.occ in a local before the isNew test 0.037-0.063; using the p reference for x,z or for the FUN_0064fd00 args breaks layout (0.23-0.48). Draft stays 0.034.

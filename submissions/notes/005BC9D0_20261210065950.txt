@@ -1,0 +1,1 @@
+005BC9D0	noratheexplora	batch12: member-init list (f40(g), f44(g) / f44(f40)), Z members for i48/i4c, local F4 t then f40=t;f44=t in body: best 0.070 (no gain over 0.056). The f40/f44 stores still sink below i48/i4c=0 and pop edi.

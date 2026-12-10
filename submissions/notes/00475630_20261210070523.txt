@@ -1,0 +1,1 @@
+00475630	noratheexplora	batch12: self=this local, Ctx struct (plain / ctor), inline Walk(root,self) passing &self, template WalkT(T ctx): all store this into the root slot before the pushes (rel 0.300); orig stores it after push eax, just before the call.
