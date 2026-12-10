@@ -1,0 +1,1 @@
+0079B6B0	noratheexplora	only diff: the store to +0x34 comes after 'add esp, 8' in the original, before it in ours. Tried vector at 0x2c with ints in init list or body, ints at 0x2c/0x30 with vector at 0x34, vector at 0x30: all 0.025 with the same diff. Scheduler placement of the deferred stack pop; leave.

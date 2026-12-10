@@ -1,0 +1,1 @@
+006105F0	noratheexplora	not attempted. Arguments arrive in ECX (x), EAX (z) and EDI (a): a file-static with register arguments; it can only match compiled in one file with its caller.

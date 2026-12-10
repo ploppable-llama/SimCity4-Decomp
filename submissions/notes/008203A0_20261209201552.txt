@@ -1,0 +1,1 @@
+008203A0	noratheexplora	only diff is 'mov edx,eax; push edx' (original) vs 'push eax' when passing WSAGetLastError() to Conv 0x81fed0. Tried param types unsigned / 4-byte struct / long with split store, direct nesting, inline LastErr() and SetErr() wrappers, unsigned cast: all 0.036 (split store 0.059). Leave.

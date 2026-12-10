@@ -1,0 +1,1 @@
+007FBFC0	noratheexplora	skipped: earlier header says 40+ operand/cast forms tried for the commuted row-2 fmul; nothing new to try.

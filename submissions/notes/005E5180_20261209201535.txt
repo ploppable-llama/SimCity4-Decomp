@@ -1,0 +1,1 @@
+005E5180	noratheexplora	clean rewrite rel 0.449 vs volatile 0.417. Original keeps a and e as byte stack slots across the call loop; ours keeps e in bl. vector<12-byte>.size() via 0x2aaaaaab.

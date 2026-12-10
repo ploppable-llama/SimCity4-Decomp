@@ -1,0 +1,1 @@
+007A71F0	noratheexplora	MATCH. R4 c = r; c.* >>= 4; c.x1 = std::min(c.x1,15); c.y1 = std::min(c.y1,15); nested loops bits[(x>>5)+y] |= 1<<(x&31); b1=b2=true. Lever: copy the whole struct first, then shift in place (computing each field from r gives the wrong load order).

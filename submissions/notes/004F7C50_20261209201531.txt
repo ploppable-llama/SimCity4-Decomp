@@ -1,0 +1,1 @@
+004F7C50	noratheexplora	only diff: final add loads *p first and adds a (ours) vs loads a then fadd [p] (original). Tried a = a + *p, a += *p, local copy, value-returning branches (all 0.054), single ternary of Min/Max refs (0.216-0.270). Leave.

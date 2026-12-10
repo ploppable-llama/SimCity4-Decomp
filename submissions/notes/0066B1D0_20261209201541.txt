@@ -1,0 +1,1 @@
+0066B1D0	noratheexplora	eax/edx swap only (this vptr vs &f). Tried f as struct by ref / ptr / 16-byte struct / char[1], explicit this->Get(&this->f), call via base pointer: all 0.143; caching w in a local 0.310. Register permutation; leave.

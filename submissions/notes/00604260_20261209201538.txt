@@ -1,0 +1,1 @@
+00604260	noratheexplora	FIXES-BUG: recorded draft does width = (int)p at the end of each row, so the memset span is garbage from the second row on (and uses volatile). Clean 1-bit rect clear, rel 0.556. Original: frame 8 (ours 0xc), reads r->x1 twice, keeps lm in a stack slot and first+1 in the r parameter slot.

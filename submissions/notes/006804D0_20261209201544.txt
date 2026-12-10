@@ -1,0 +1,1 @@
+006804D0	noratheexplora	not attempted. The property loop calls 0067CDD0 with ECX = id and register arguments EAX = &name, ESI = stream, EDI = value: a file-static register helper, so this function can only match in one file with it. Draft also advances 'it' before reading it->p (the original reads msg = it->p first, add ebx,8 after the call).

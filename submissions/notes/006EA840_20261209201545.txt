@@ -1,0 +1,1 @@
+006EA840	noratheexplora	MATCH. Load the tunable resource (key 0x6534284a/0x67cd5fa1/m14, type 0xa52160f5), Root()->Find(0x8a270fc3)->Val(): m18=Count(), push_back each of Data()[0..m18) into std::vector<unsigned> at +0x54, res->Release(); res=0; LoadLot(j) for j in [0,m18); m0c=true. The recorded draft incremented end before storing and called LoadLot(j+1).

@@ -1,0 +1,1 @@
+0053EBB0	noratheexplora	real std::hash_set<unsigned> at this+0x1c, for(it=begin;it!=end;++it) v54((k>>24)&0xf,k>>8,k). rel 0.102 (volatile draft 0.236). Only difference: original pushes esi before the begin() call and loads it._M_ht into esi before the empty test (shrink-wrap). const_iterator, do/while, while, it++ with cached end: identical.

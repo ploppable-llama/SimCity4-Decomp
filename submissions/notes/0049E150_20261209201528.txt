@@ -1,0 +1,1 @@
+0049E150	noratheexplora	MATCH. The recorded draft multiplied by 2.0406823e-35f (bytes of an address, not the constant); 0xa8f7b8 is 0x3C800000 = 1/64, 0xa8f7bc = 0.499f, 0xa8f778 = 12582912.0f. With the right constants the scheduling diff vanished. Kept the __forceinline FtoI helper form (round-to-int via magic number).

@@ -1,0 +1,1 @@
+0061DB00	noratheexplora	tried Get() result in a local (0.156), explicit B1_61D* pointer for F61 (0.030, same), early-return form (0.176). Remaining: 'push eax' is emitted before 'mov ecx, esi' in ours, after it in the original (argument push vs this-load order for the adjusted-this virtual call). Leave.

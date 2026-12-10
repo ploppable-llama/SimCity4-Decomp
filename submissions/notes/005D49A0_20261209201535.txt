@@ -1,0 +1,1 @@
+005D49A0	noratheexplora	original reloads this->hMod before storing the previous GetProcAddress result to its global (store sunk past the load); ours stores first. Real HMODULE/FARPROC types (distinct pointer types) change nothing (0.056): MSVC 7.1 has no type-based alias analysis. Leave.

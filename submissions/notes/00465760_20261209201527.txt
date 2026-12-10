@@ -1,0 +1,1 @@
+00465760	noratheexplora	vector<uint16_t>::_M_fill_insert. Real std::vector<unsigned short>::_M_fill_insert instantiation (4.6.0 header, identical to 4.5.3's _vector.c) scores 0.736: the original calls out-of-line uninitialized_copy/copy_backward/uninitialized_fill_n helpers with an iterator-tag argument, ours inlines memmove. Not pursued.

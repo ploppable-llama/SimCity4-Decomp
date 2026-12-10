@@ -1,0 +1,1 @@
+004B3620	noratheexplora	clean rel 0.476 (volatile 0.235). hash_map<R*,V,identity hash> at +0x28; find, key->Release(), Release5c(&v.x) (thiscall 0x4b19a0), Release every list element, list.clear(), erase(it) (out-of-line 0x4b2de0). Original keeps this in esi, node in edi, ht in ebp (stored into the iterator early); ours swaps esi/edi. Cached list end helps (0.549->0.476).

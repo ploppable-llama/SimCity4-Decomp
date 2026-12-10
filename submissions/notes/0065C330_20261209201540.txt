@@ -1,0 +1,1 @@
+0065C330	noratheexplora	not attempted. Constructor of a class with virtual bases written as raw vptr stores into d[] (aaad40, aaacb8, ...), vbase-offset fixups, member ctors (Arr65, Mat65, F65) and vector clears via FUN_006240d0 (erase(begin,end)). A clean version needs the real class hierarchy; same family as 005D00F0.

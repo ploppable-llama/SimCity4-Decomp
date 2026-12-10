@@ -1,0 +1,1 @@
+007393B0	noratheexplora	clean rewrite rel 0.379 (generator/volatile draft 0.271). cRect r(v,f78); if(r!=e->r){Remove;Redisplay;e->r=r;Add} Redisplay. Original holds r.a in ebp across both calls (saves ebp) and copies via edx=esi; ours reloads r.a. Tried explicit operator=, swapped compare operands.

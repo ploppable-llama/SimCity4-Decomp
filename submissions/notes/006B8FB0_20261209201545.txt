@@ -1,0 +1,1 @@
+006B8FB0	noratheexplora	only diff: the original keeps the second 'test ebx,ebx / je' before Release after the unconditional t->Set(sum) virtual call; ours drops it (null known after deref). Tried the G168R holder (dtor release) with AddRef via r.p, and holder after AddRef: both still 0.019. Leave.

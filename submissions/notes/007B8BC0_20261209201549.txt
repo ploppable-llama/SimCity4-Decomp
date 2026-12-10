@@ -1,0 +1,1 @@
+007B8BC0	noratheexplora	MATCH. It is STLport list<E>::_M_insert_dispatch(pos, first, last, __false_type). E = __declspec(novtable) polymorphic base + std::string + int x, copy ctor string(o, 0, npos), x(0) (GM1222 pattern). Bound with // @place to the mangled name printed by check.

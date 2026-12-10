@@ -1,0 +1,1 @@
+004D9A30	noratheexplora	std::list<Act{int t; P2 a,b}>::push_back(Act(clk.Get()+off,*a,*b)); rel 0.409 (volatile draft 0.467). Original keeps t in edi and spills both pairs to stack, only esi/edi saved; ours uses ebx/ebp for the first pair. Tried Act by-value ctor, Seg sub-struct, named local: no better.

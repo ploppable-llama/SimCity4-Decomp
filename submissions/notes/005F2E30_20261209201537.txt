@@ -1,0 +1,1 @@
+005F2E30	noratheexplora	MATCH. std::vector<int, PA<int>>::operator= (explicit instantiation + @place), where PA is the game's pool allocator: allocate(n) = gAlloc(0xb62608).Get(n*sizeof(T)); deallocate(p) = if (p) { t = ((uchar*)p)[-1]; t < 9 ? pools[t]->Free(p-4) (vslot 1) : free(p-4); }. The recorded draft had the pointer update after 'return *this' (wrong code).

@@ -1,0 +1,1 @@
+0065E410	noratheexplora	MATCH. verts.clear(); for i<4 { Vtx t = src[i]; t.c[2]=t.c[1]=t.c[0]=0xff (stored in the order c[2],c[1],c[0]); verts.push_back(t); } if (flag) Upd(1) (vslot 100). std::vector<POD 0x18> erase uses STLport __copy (5 args) since user types are not trivially copyable.

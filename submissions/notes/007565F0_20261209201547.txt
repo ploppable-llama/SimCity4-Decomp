@@ -1,0 +1,1 @@
+007565F0	noratheexplora	operator= of a 4x8 dword matrix (returns this in eax), rel 0.652 (volatile 0.694). Original walks the source with edx and addresses the destination's last column as [edi+edx] with edi = this - &o; ours walks the destination. Tried 2D loop, Row struct copy (rep movs), float (x87), row pointers, do/while pointer loop.

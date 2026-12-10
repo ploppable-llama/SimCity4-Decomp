@@ -1,0 +1,1 @@
+005D00F0	noratheexplora	not attempted. Constructor/destructor-like body of a class with virtual bases written as raw vptr stores through volatile F()/B() macros (vptrs aa1f84, aa2250, aa21b8, ...). A clean version needs the real multiple/virtual inheritance hierarchy of this occupant class.
