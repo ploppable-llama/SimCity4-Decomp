@@ -1,0 +1,1 @@
+00812B10	noratheexplora	Register-argument helper: the original takes the destination string in esi (never set inside), reads its one argument from the stack and returns with plain ret, so it is a file-static with a custom convention and only matches next to its caller. Draft compiles it as a thiscall member (push esi/ret 4).

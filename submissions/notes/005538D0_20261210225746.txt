@@ -1,0 +1,1 @@
+005538D0	noratheexplora	b16: clean rewrite 0.015 (kept). Only diff: empty insert_overflow tag temp placed in p's dead arg slot (orig d's slot). Tried param types char/uchar/bool, tag with char/int member, tag by value, ptr/ref back(), early-return form (worse)

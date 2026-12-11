@@ -1,0 +1,1 @@
+0086FE70	noratheexplora	Clean rel 0.193 written from the asm (flags none, MSVC 7.1). Remaining: x87 scheduling only: the original issues fcomp scale,1.0 first and keeps n*scale on the FP stack; float/double local and inline forms tried.

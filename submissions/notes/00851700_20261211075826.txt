@@ -1,0 +1,1 @@
+00851700	noratheexplora	Span-list blit, 32-bit -> 4444 (alpha 0xF): clean template from 008379A0 gives rel 0.673 (142 B vs 159 B); the original keeps every mask twice (and eax,0xf00 x2, and edx,0xf0 x2, and ecx,0xf x2), which every C form folds.

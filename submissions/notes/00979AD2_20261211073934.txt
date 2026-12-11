@@ -1,0 +1,1 @@
+00979AD2	noratheexplora	Clean rel 0.111 with // flags: o1 (standalone types). Remaining: original tests empty (cmp [eax],eax) then reloads head->next and jumps to the loop test; pointer/reference/iterator-class/empty() forms all CSE the load and drop the jmp.

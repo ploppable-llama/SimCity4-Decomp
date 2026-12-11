@@ -1,0 +1,1 @@
+008284F0	noratheexplora	Clean span template rel 0.622. Original keeps duplicated masks (and eax,0x3e0 / and ecx,0x1f / and edx,0x7c00 twice each) and builds the sum with lea +0x8000; & m & m, & m & wider-mask, and per-channel temps all fold to single masks.

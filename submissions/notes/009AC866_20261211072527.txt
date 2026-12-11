@@ -1,0 +1,1 @@
+009AC866	noratheexplora	Clean rel 0.093 (009AC866_c in keep): one local for Lookup out and new entry. Remaining: original holds map=this+0x1E4 in ebx (add ebx,0x1e4) and spills this to [ebp-8] for RequestRedraw; map hoisted before the bounds check, a self copy, and reference forms did not change it.

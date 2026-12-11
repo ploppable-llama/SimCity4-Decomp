@@ -1,0 +1,1 @@
+0096C5AA	noratheexplora	Clean rel 0.295 (init list + cRefHand() : p(0)). Body-assignment order is worse (0.377). Remaining gap is store scheduling: the original zeroes ebx before the vtable store and stores a/b/c after the four fldz/fstp pairs.

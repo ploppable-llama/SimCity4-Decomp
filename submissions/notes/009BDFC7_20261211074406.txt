@@ -1,0 +1,1 @@
+009BDFC7	noratheexplora	Clean standalone tries (plain members, int& / int* local, sub-struct with inline IsTop/SetTop, int& Line() accessor) all give rel 0.349: the address of +0x94 always folds into [ecx+0x94]; the original keeps lea eax,[ecx+0x94] for the first test and the last store and uses edx as the zero register.
