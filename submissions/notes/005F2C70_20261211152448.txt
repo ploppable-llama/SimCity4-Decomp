@@ -1,0 +1,1 @@
+005F2C70	noratheexplora	batch17: correct rewrite (draft read rows[i+1]) with goto-done exit is loose-0 (rel 0.231): only remaining diff is frame 0x14 vs 0x10, original packs loop var i into i0's slot (mov [4],edx after load). Tried 5 decl orders, i0 as loop var (shape changes, no strength-reduced i*12), do-while/if-guard forms.

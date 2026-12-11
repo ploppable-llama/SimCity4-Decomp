@@ -1,0 +1,1 @@
+004906B0	noratheexplora	Static-helper family file (with 0048F380, 00490820 MATCH as static noinline next to 004933A0): 004906B0 SetModelEffect stays at 0.414 because cl keeps tex in ebp and a zero constant in ebx in our body, so it never passes tex in ebx. Tried 6 param orders, local copy of tex (0.372), declaring j before/after, ntest. Fix the body's register allocation first.

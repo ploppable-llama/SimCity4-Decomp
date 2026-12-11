@@ -1,0 +1,1 @@
+006D5280	noratheexplora	batch17: clean rewrite passing &k directly (the draft's volatile reads of k are dead) plus S5Key() : z(0) gives 0.50: p is reloaded from its param slot at every call, orig keeps p in edi and this in ebx.

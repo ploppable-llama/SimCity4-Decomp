@@ -1,0 +1,1 @@
+004933A0	noratheexplora	In the static-helper family file: original places the apply tail (SetModelEffect + FUN_0048f290 + Release + return true) duplicated after case 2 (tex[0]) and compiles 'if (flag)' as je/cmp/jmp to the release tail. Moving the apply label into case 2 changed nothing (0.374). Helpers 0048F380 and 00490820 match with the recipe; see batch17 keep file.

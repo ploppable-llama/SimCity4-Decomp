@@ -1,0 +1,1 @@
+0042EFA0	noratheexplora	batch17: diffs are the StdMsg* m = sp.p copy loaded into ecx then moved to esi (orig loads esi directly, mov ecx,esi) in the print/newhouse/dispatch branches. m as const local, m assigned after declaration: no change.

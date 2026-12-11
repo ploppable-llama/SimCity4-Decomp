@@ -1,0 +1,1 @@
+00413730	noratheexplora	batch17: in the integrated SC4AdvisorCitySituations.cpp context: find(advice) implicit cAdvRef temp and AdvKey(cAdvKeyRef(advice)) both 0.438 (temp reloaded from its slot with a null test; original releases through esi=advice with no test), named const key outside a scope 0.559. The draft's scoped const key (0.180) stays best.

@@ -1,0 +1,1 @@
+00740750	noratheexplora	batch17: correct clean rewrite (draft used uninitialised y0/x) at rel 0.425: && chain of 4 bounds checks, row=y*w, cells[row+x].h < lim. Left: original keeps a dead w*y induction var in a stack slot (frame 0x10), w in ebx, x1 in r's slot, x0 preloaded in esi. Tried split ifs, assignments in the condition, cached W, row IV (+=w), pointer walk: all worse.

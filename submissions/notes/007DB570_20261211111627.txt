@@ -1,0 +1,1 @@
+007DB570	noratheexplora	batch17: skipped, register-argument helper (out pointer arrives in edi). The draft is also wrong: it sets the alpha byte c.b[3] = 0xff after the loops, the original stores 0xff to byte 3 before them (mov byte [esp+0xf], 0xff), and the x loop is unrolled by 4 with c.b[2] = (x > 32) per column.

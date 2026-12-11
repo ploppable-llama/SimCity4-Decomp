@@ -1,0 +1,1 @@
+00464530	noratheexplora	Retried natural copy forms under default, o2, vc6 /O2 and vc6 /Og flags (pointer for/while, const src, indexed i<n, unsigned n, return result+n): cl never unrolls a variable-trip loop here (rel 0.72-0.78). cl 7.1 does unroll a constant-trip 64 indexed loop (007DB570, matched), so the 4x+remainder shape may need a known trip pattern not found yet.

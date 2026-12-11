@@ -1,0 +1,1 @@
+006F9730	noratheexplora	batch17: tried the 4-byte struct-return idea (struct Pct { float v; } returned by value, Calc also returning Pct, globals as Pct): rel 0.537-0.587, worse than the float version (0.256). The return pointer handling matches but the init value is never kept in ebx and the zero-iteration exit is merged; t/acc slots swap.

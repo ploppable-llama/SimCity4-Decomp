@@ -1,0 +1,1 @@
+007E8510	noratheexplora	batch17: only diff is b = buf.b loaded into ecx then copied to esi after c's vptr load (ours loads esi directly). No change from: buf.b used twice inline, b copy local, img instead of c, b declared just before the call, inline Get()/const-ref b, H() hoisted into a local (worse 0.085).

@@ -1,0 +1,1 @@
+005407D0	noratheexplora	batch17: memset intrinsic on a G8 temp (t.f=false; G8 z; memset(&z,0,8); t.g=z) gives the fresh xor eax for both dwords: rel 0.037. Left only: byte store t.f (bl) sinks below the dword stores. Tried member ctors (T54 ctor, G8 memset ctor with f(false) init list: 0.091, lea ecx copy), memset before f, T54 temp copy: no.

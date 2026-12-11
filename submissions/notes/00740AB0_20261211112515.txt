@@ -1,0 +1,1 @@
+00740AB0	noratheexplora	batch17: with the matching init block, loop body forms o[i].x*s operand order, c*y+s*x for ny, px+(...) order, explicit x/y temps (much worse 0.47), P2& alias (0.048), pointer loop (not unrolled, 0.87): the 3rd unrolled iteration swap stays (0.024).
