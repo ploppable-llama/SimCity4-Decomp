@@ -1,0 +1,1 @@
+0067A660	noratheexplora	Clean 0.389 (volatile draft 0.362). int loop index with unsigned compare was the big lever (0.542 -> 0.389). Left: the throw: original calls 0x67A250(&obj, fmt, n) and throws obj in place; a varargs-ctor class makes cl copy the object after construction (wrong exception type shape?), frame 0x28 vs 0x24.

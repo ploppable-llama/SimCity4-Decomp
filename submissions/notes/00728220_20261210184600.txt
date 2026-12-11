@@ -1,0 +1,1 @@
+00728220	noratheexplora	batch15: clean rewrite 0.587 kept (SVec<Rc> with inline push_back); the 0.372 draft only gets there with volatile. Original keeps out.b/e/c in ebx/esi/edi, this spilled to a local, v->b reloaded per iteration; devolatilized draft 0.627-0.682

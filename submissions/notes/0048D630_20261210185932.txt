@@ -1,0 +1,1 @@
+0048D630	noratheexplora	Removing the volatile a_103 makes the local 4-int vector (zero-filled, b/e/c) dead: it is eliminated (rel 0.294 vs 0.285v). Merging it with the output vector gives sub esp,0x34 and 0.471. The original passes [esp+0x20]/[esp+0x2c] to 0x497120, so the vector probably goes in by reference or by value; the signature of FUN_00497120 has to be worked out first.

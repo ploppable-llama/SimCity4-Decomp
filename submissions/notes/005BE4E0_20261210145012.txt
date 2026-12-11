@@ -1,0 +1,1 @@
+005BE4E0	noratheexplora	Twin of 005819E0 (same x87 transform code, output at this+0x10). Not attempted (x87 scheduling).

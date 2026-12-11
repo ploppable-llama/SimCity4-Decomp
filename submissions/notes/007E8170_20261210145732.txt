@@ -1,0 +1,1 @@
+007E8170	noratheexplora	Clean 0.025 near (volatile draft 0.345). Left: original tests the handler for null before Release on the handled path and loads ecx after the jne; cl removes our if (h) there in every spelling tried (explicit if, SafeRelease helper by value/by ref, bool local, if on both paths); a shared goto tail is far worse (0.384).

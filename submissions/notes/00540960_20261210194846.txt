@@ -1,0 +1,1 @@
+00540960	noratheexplora	This is hash_map<uint, X18{vector<int>; int; bool}>::insert(value_type(key, X18())) returning &it->second when inserted. Real <hash_map> model: 0.380 (139 B vs 145). Original keeps r.first (node, ht) in esi/edi across the temp's destructor and null-checks the node before lea [node+8]; iterator copy / _M_cur check / value_type* forms: 0.41-0.47.

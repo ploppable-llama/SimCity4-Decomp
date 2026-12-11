@@ -1,0 +1,1 @@
+00475B00	noratheexplora	batch15: looked only; Ghidra-junk draft with volatile and dead code; it is an iterator-returning lookup (this = result {cur, ?, value, container}) over a std::list/map at *param_2 with a hint flag, comparing a vslot 26 key against node+0x10. Needs a full rewrite from the asm with real STLport types

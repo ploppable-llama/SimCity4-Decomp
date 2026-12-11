@@ -1,0 +1,1 @@
+005B2490	noratheexplora	Best draft (0.248) is wrong code: case 9 returns before f184 = 1.0f. Fixed version 0.283. Left: original copies y/z of the float triples through x87 (x via mov), and keeps a second V3 temp (frame 0x18); member-wise V3 operator= drops the temp (frame 0xc, 0.374).

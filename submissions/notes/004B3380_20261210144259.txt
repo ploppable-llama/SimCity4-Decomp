@@ -1,0 +1,1 @@
+004B3380	noratheexplora	Clean rewrite 0.463 (draft was volatile 0.519). Left: original holds 0 in ebx for every null test and does not destroy the empty vector temporary used for insert(value_type(key, vector())); ours frees it, adding a block and shifting the frame by 4.

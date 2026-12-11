@@ -1,0 +1,1 @@
+0053ECE0	noratheexplora	batch15: draft is correct code (the dead-code warning is a false positive on continue). Remaining: original keeps pt in ebp and spills this to a local (frame 0x2c, this at local+8), res=-1 in ebx for the empty-map exit. Tried while/do-while/post-increment/local map reference: none changes the allocation (0.354-0.458)

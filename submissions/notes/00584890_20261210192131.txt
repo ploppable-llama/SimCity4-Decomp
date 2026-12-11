@@ -1,0 +1,1 @@
+00584890	noratheexplora	Looked only. The best draft is wrong code: it releases fx before using it (the original calls SetXform, Enable(0), then Release on the found effect at the end, and only when Find succeeded). Remaining work is mostly x87 scheduling of the normalize/cross product.

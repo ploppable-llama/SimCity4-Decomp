@@ -1,0 +1,1 @@
+005BBA40	noratheexplora	0.344v -> 0.175 clean. Left: stack packing only: the original reuses p's parameter home for the hash key temp, the max(size,1) temp and the push temp; ours allocates new slots (sub 0x1c vs 0x14). Tried tag as char/__false_type()/local, by-ref push_back (p goes to memory), loop var placement.

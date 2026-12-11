@@ -1,0 +1,1 @@
+0064CC20	noratheexplora	Improved to 0.014: write map[0xaa9da78e] = 0 via out-of-line V& operator[](const unsigned&) taking a temp key (fixes stack slots). Left: three '= 0' stores through eax scheduled one push earlier; value type and declaration order do not change it.

@@ -1,0 +1,1 @@
+00751780	noratheexplora	batch15: 4 loop-shape variants (for loops, hoisted rect bounds, rect copy, recomputed key) all 0.56-0.62, worse than the 0.502 draft; original keeps x in ebp (spilled to arg slot) and the hash_map<unsigned,int> operator[] inlined with esi=&map; register allocation fight, left as is

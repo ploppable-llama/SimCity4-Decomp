@@ -1,0 +1,1 @@
+00796210	noratheexplora	Near 0.008 with real std::string + local cRZString. Only diff: tmp's vptr store is scheduled after the string's operator new(8) in the original; tried ctor body vs init list, novtable base, own virtuals, virtual dtor, value-init.

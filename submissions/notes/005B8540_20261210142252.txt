@@ -1,0 +1,1 @@
+005B8540	noratheexplora	Only the x87 vector block differs (center = D.e0 + m150 + m16c + s*dir into m13c; original keeps off.z in st and copies z via int). Tried struct assignment of c+off, single expression, two-step c, member operator+, r-local operators: all 0.17-0.22 (worse than 0.146). Leave unless someone has an x87 temp lever.

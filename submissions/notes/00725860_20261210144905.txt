@@ -1,0 +1,1 @@
+00725860	noratheexplora	copy_backward of a 16-byte POD (int x4): original is cl's 4x unrolled loop plus remainder loop. Clean loops (pointer pre-decrement, field-wise operator=, while/for/index spellings, void or pointer return) all compile to the plain non-unrolled 71-92 B loop; did not find what makes cl unroll this one.

@@ -1,0 +1,1 @@
+0069ED30	noratheexplora	Improved to 0.099: real cSpinTimer local, switch with case 3 first, F(map, thing->vslot41(), thing->vslot42(3,n)) calling through thing-> directly (a local copy of thing breaks it). Left: mov ecx,edi / push eax order in both cases; locals for the args make it worse.

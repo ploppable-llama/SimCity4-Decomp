@@ -1,0 +1,1 @@
+0065F180	noratheexplora	Clean 0.357 (volatile draft 0.313). Note 0x65EC40 is this->Apply (ecx = this), not the table. Left: frame 0x24 vs 0x1c (two insert result temps), this in ebx vs edi, list end cached in a stack slot in the original (caching end() explicitly made it worse: 0.414).

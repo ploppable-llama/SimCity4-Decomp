@@ -1,0 +1,1 @@
+007E5030	noratheexplora	Destructor of a class with two virtual bases and vtordisp fields (writes vbase vptrs 0xabbfe0/0xabbfac through the vbtable at +4, then vtordisp = off-0xf4/0xfc), then cRZString x2, a COM release, a vector<T(0x7c)> destroy, base dtor 0x679ab0. Needs the full class hierarchy with the right vtables; skipped in this pass.

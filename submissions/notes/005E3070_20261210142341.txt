@@ -1,0 +1,1 @@
+005E3070	noratheexplora	Left: edge-mask block. Original evaluates e[0..3]!=0 first (e2 spilled to stack) then combines Horner-style; also rc sits below e[] on the stack (ours: e below rc). Tried bool/int/u32 locals for the four flags, Horner and shifted-or forms, declaring e before rc: none moves off 0.128.

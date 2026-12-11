@@ -1,0 +1,1 @@
+00446D20	noratheexplora	Best draft is wrong code (uninitialised n, reads the vector after freeing). Correct rewrite with vector<pair<int,int>> and vector<vector<Cell>> is 0.433 (kept for --fixes-bug). Left: register choice for r.x0/r.y1 and i/n. Tried !(==), size() in the loop condition (0.403 but recomputes size), split index loads, value-initialised vector.

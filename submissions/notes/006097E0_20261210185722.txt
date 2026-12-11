@@ -1,0 +1,1 @@
+006097E0	noratheexplora	batch15: looked only. Best draft is wrong code: element vector is at +0x58/+0x5c (draft +0x5c/+0x60), hash buckets at +0x68/+0x6c, the bucket chain loop never advances, plus volatile. Needs a full rewrite from the asm (hash_map<uchar,...> find inlined, 2-entry loop with edge-mask bit math)

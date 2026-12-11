@@ -1,0 +1,1 @@
+00647BB0	noratheexplora	Clean version: plain STLport hash_map<unsigned, Info>::operator[] instantiation, 0.576 (draft 0.434 uses volatile; draft's Info ctor also had last=-1, asm is 0x0fffffff). Left: flags register (orig ebx, ours memory) and *key reload; the original uses four callee-saved registers.

@@ -1,0 +1,1 @@
+0066AE50	noratheexplora	Best draft is wrong code (goto spaghetti; calls vslot 12/110 the original does not, misses slot 44). Needs a full rewrite from the asm with real cRZString/EH types; not attempted in this pass.

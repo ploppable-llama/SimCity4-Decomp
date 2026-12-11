@@ -1,0 +1,1 @@
+005B9BA0	noratheexplora	x87 particle integrate (age += dt, vel += dt*accel, vel *= 1 - dt*drag, pos += (old+new vel)*dt*0.5 via qword const); draft has dead code after return. Not attempted in this pass (x87 scheduling).

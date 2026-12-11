@@ -1,0 +1,1 @@
+00869CD0	noratheexplora	VC6 (neighbour flags) DirectSound probe, structure correct at 0.288. Left: original caches 0 in ebx for every zero push/store/test; ours uses immediates. Tried byte cast of dwFlags, hoisting locals, != 0 tests, ternary vs if for the error map.

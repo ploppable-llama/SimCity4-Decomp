@@ -1,0 +1,1 @@
+00663710	noratheexplora	Not attempted: make_heap over 20-byte {string-like with 3-level vtable chain 0xa80700/0xa807a0/0xa80810, int} elements, value passed by value to adjust_heap 0x663130, string copies via 0x408420; needs the exact string class (no EH frame).

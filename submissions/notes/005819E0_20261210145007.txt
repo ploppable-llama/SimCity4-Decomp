@@ -1,0 +1,1 @@
+005819E0	noratheexplora	x87: copies a 3x4 transform by value, then if both have flag byte +1 transforms b's point (+0x28..0x30) by it (x87 stack scheduling with a scale), else takes b's point; stores into this+0x14..0x1c. Not attempted (x87 scheduling).

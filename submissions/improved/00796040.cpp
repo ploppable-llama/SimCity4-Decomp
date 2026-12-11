@@ -1,0 +1,142 @@
+#define GZ_UNKNOWN_NOVTABLE
+#include <string.h>
+#include <string>
+#include "gzcom.h"
+// cIGZString / cRZString copied from ep1/include (cIGZString made novtable: the original stores only the cRZString vptr)
+// cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
+// out each overload group in reverse).
+
+class __declspec(novtable) cIGZString : public cIGZUnknown
+{
+public:
+	virtual void FromChar(const char *otherStr) = 0;
+	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
+	virtual const char *ToChar() const = 0;
+	virtual const char *Data() const = 0;
+	virtual uint32_t Strlen() const = 0;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
+	virtual cIGZString &operator=(const cIGZString &other) = 0;
+	virtual void Copy(const cIGZString &src) = 0;
+	virtual void Resize(uint32_t newLength) = 0;
+	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Append(const cIGZString &src) = 0;
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
+	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual void Sprintf(const char *format, ...) = 0;
+};
+// cRZString: the framework's cIGZString implementation over an STLport string.
+// Layout (from the inline constructors in game code): cIGZString vptr
+// (vtable 0x00A80810), the string at +4, the reference count at +0x10.
+
+class cRZString : public cIGZString, public std::string
+{
+public:
+	cRZString() : refCount(0) {}
+	// (with its default arguments, also the copy constructor)
+	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
+		: std::string(src, position, count), refCount(0) {}   // inline (ix1, 26 Nov): out-of-line COMDAT copy at 0x408BE0
+	// (inline, with an inline operator=: the original's temporaries built
+	// from const char * drop the destructor's vptr store, which only an
+	// inline body lets cl do; the game-code copies at 0x408480 and
+	// 0x4D7ED0 are out-of-line copies of these)
+	cRZString(const char *src);   // 0x00408480 (out of line)
+	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
+	cRZString(const std::string &src);   // 0x00408B90
+	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
+	cRZString(const char *src, uint32_t length);
+	cRZString(const cIGZString &src) : std::string(src.Data(), src.Strlen()), refCount(0) {}
+	virtual ~cRZString() {}
+
+	void MakeLower();
+
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+
+	virtual void FromChar(const char *otherStr);
+	virtual void FromChar(const char *otherStr, uint32_t length);
+	virtual const char *ToChar() const;
+	virtual const char *Data() const;
+	virtual uint32_t Strlen() const;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual cIGZString &operator=(const cIGZString &other);
+	virtual void Copy(const cIGZString &src);
+	virtual void Resize(uint32_t newLength);
+	virtual cIGZString &Append(const char *src, uint32_t srcLen);
+	virtual cIGZString &Append(const cIGZString &src);
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Erase(uint32_t position, uint32_t length);
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual void Sprintf(const char *format, ...);
+
+protected:
+	uint32_t refCount;
+};
+
+struct cIGZMessageBox {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c();
+    virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
+    virtual int Message(const cIGZString& text, const cIGZString& title, int a, int b, int c);   // 0xb0
+};
+struct cIFrameCounter {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30();
+    virtual int FrameCount();   // 0x34
+};
+class Self79 {
+public:
+    bool FUN_00796040();
+    void* vt;
+    cIGZMessageBox* m4;
+    char pad8[0x13c - 8];
+    cIFrameCounter* m13c;
+    char pad140[0x178 - 0x140];
+    cRZString m178;
+    cRZString m18c;
+    int m1a0;
+};
+
+#pragma code_seg(".text$00796040")
+bool Self79::FUN_00796040()
+{
+    std::string dir(m18c, 0);
+    cRZString file(m178);
+    cRZString unused;
+    int n = m13c->FrameCount();
+    m1a0 = n;
+    if (n <= 0 || n > 3)
+        return false;
+    cRZString msg;
+    msg.Sprintf("AnimationFrames written OK.\n\n Output is in %s", m178.c_str());
+    m4->Message(msg, cRZString("Animation Recorder"), 0, 1, 0);
+    return true;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model claude-opus-5-5
+// improves: 00796040
+// cleaner: real cRZString class instead of a volatile draft

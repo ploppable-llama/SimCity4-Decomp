@@ -1,0 +1,1 @@
+00811A70	noratheexplora	Best draft is wrong code: 'tail' is used before it is assigned. Correct single-exit rewrite is 0.455 (kept for --fixes-bug). Left: block placement of the wrapped-case clamp; tried early return vs goto, rd>=wr first, inline avail.

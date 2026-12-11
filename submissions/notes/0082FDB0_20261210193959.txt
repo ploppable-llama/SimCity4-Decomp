@@ -1,0 +1,1 @@
+0082FDB0	noratheexplora	float->int via push eax; fistp [esp]; pop eax is an inline-asm helper (no MSVC C construct emits it); skipped.

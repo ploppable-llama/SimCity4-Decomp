@@ -1,0 +1,1 @@
+00801380	noratheexplora	x87 lighting/colour: dot products scaled by qword consts, four float->byte conversions via the 0xb8c00000 magic-add trick, then appends a 16-byte vertex {pos, rgba} to a growable buffer (0x616550). Not attempted (x87 scheduling + magic float conversion).

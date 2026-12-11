@@ -1,0 +1,1 @@
+004199B0	noratheexplora	Lua-like script call: helper object built by 0x4084e0 (bool ok at +0), two global lookups (vslot 0x84/0x98/0x58/0x2c), GZCOM create via 0x90ddf1 + QI 0xca09f544, then 0x419640/0x54db10 and a vcall; no EH frame despite releases (manual Release). Not attempted: many unknown types.

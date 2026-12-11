@@ -1,0 +1,1 @@
+00796040	noratheexplora	Clean cRZString rewrite 0.322 (draft 0.293 used volatile). dir is std::string(m18c, 0) (STLport substring ctor 0x4089B0); cRZString(const char*) must be out of line (0x408480). Left: the original keeps two unused cRZString locals in memory with vptr/refCount stores; cl here removes them. Tried &x, inline no-op users, o1 flags.

@@ -1,0 +1,1 @@
+007354E0	noratheexplora	0.285v -> 0.176 clean+correct: Intersect(&m78,&r) runs before *out = r; y0 gets the -h. Left: v0/v3 register swap (edi/ebx) and the original duplicates the dir[2] test into both arms. Tried bools, adjusting v-vars then storing, y0 after branch (0.50: frame grows).

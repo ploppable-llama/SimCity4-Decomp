@@ -1,0 +1,1 @@
+006AF8D0	noratheexplora	DoDaily fire/spread loop: iterator 0x49cb10 over cells, intensity = (int)(count * rate + magic) via 0xb4c00000 float trick, clamp 255, push {x, z, 1} triples into a vector at +0x70; not attempted (magic float conversion).

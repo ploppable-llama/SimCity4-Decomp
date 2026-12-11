@@ -1,0 +1,1 @@
+0075CED0	noratheexplora	Lava strip builder over a grid (+0x38 width, +0x7c..+0x88 ranges, 32-byte cells, height byte +0xf) feeding SetVertexBuffer; not attempted this pass.

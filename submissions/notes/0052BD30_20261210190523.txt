@@ -1,0 +1,1 @@
+0052BD30	noratheexplora	0.236 -> 0.179: nested if with named owner local. Left: this (orig edi) and occupant o (orig esi) swapped throughout. Tried o declared outside loop, type local, named dist/timer/status temps, self local, repeated n->val access (0.58, worse).

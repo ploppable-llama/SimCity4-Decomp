@@ -1,0 +1,1 @@
+0053E650	noratheexplora	Improved to 0.105 with a real hash_set<unsigned> rewrite (see submission). Left: count/hiMask zeroing register (orig: one ebx for both, 0xff0000 stored straight to memory). Tried ternary, decl order, array/struct/by-reference inline for hiMask, end() hoist, split if.

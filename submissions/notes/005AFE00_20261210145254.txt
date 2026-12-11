@@ -1,0 +1,1 @@
+005AFE00	noratheexplora	copy() of a 28-byte POD: original is cl's 4x unrolled forward loop + remainder (mov pairs per dword). Clean loops (implicit/field-wise operator=, nested 3-int structs, pointer or index forms) compile to the plain 78-105 B loop; same unsolved unroll trigger as 00725860.

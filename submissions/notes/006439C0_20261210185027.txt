@@ -1,0 +1,1 @@
+006439C0	noratheexplora	batch15: 4 shapes for the quad (ctor temps, field-by-field per vertex, copy+patch y, copy all then patch) all 0.50-0.72; the 0.188 draft's odd field order is what drives the x87/int interleave. x87 scheduling, left

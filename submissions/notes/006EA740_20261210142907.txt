@@ -1,0 +1,1 @@
+006EA740	noratheexplora	Improved to 0.095 (real types: resource key temp, PortInfo with inline ctor + class operator new, vector push_back). Left: scheduling of res=0 and key stores, and Init's arg pushes inside the ctor stores. Tried named key, ctor with body assignments, decl order of ok/res/inst.
