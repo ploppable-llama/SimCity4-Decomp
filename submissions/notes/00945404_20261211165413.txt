@@ -1,0 +1,1 @@
+00945404	noratheexplora	spill of o to [ebp-4] still lands before the vtable load: o assigned on its own line, cast to cIGZUnknown for AddRef, copy p for AddRef, o = 0 first (0.031), if (o) AddRef (0.131) tried, all keep the early store.

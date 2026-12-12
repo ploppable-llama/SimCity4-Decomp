@@ -1,0 +1,1 @@
+0086FE70	noratheexplora	batch18: rough 1.0 -> 0.188 from the asm (see keep notes): default cl flags not vc6 (test ah,5/jp), branch on f<1 first with t per branch. Left: fild a before fld f, xor/mov al byte load vs movzx, f*a kept on x87 stack.

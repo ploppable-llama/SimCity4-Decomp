@@ -1,0 +1,1 @@
+0089CD4B	noratheexplora	family chain 0089D56A (MATCH) -> 0089CD4B (stream in eax) -> 0089CCD0 (eax/edx) -> leaves 0089AFD4/0089B0CE/0089CBC4 (register args too). In every dec file the leaves are rough (0.5-0.7), which shifts the middle helpers' registers; the leaves need matching first. Not attempted further.

@@ -1,0 +1,1 @@
+00840980	noratheexplora	2026-12-12 noratheexplora b19: inner loop now identical with plain Conv (g first, r, b; no struct needed: orig masks are not doubled here); rel 0.661 vs 0.648 because the whole-function register map differs (orig edi=d, ebp=src offset, ebx=count; ours esi/ebx/edi). Not solved.

@@ -1,30 +1,24 @@
-// flags: 
-// Span-list blit: for each span {x | y << 16, end} copy colour-keyed 565 pixels as 1555.
 struct Surf { int p; int pitch; unsigned w, h; int e, f; };
+struct RGB_008379A0 { unsigned r, g, b; };
+inline unsigned Conv_008379A0(unsigned c) { RGB_008379A0 p; unsigned t = c >> 1; p.g = t & 0x3e0; p.r = t & 0x7c00; p.b = c; return (p.g & 0x3e0) + (p.r & 0x7c00) + (p.b & 0x1f) - 0x8000; }
+#define BODY { unsigned v = *s; if ((v & 0xffff) != key) *d = (unsigned short)Conv_008379A0(v); }
 #pragma code_seg(".text$008379A0")
 void FUN_008379a0(unsigned *r, int n, Surf ds, Surf ss, int, int, int, int, int, int, unsigned key)
 {
     do {
         unsigned a = r[0];
         unsigned b = r[1];
-        unsigned y = a >> 16;
-        unsigned x = a & 0xffff;
-        unsigned short *d = (unsigned short *)(ds.pitch * y + ds.p) + x;
         r += 2;
-        unsigned c = b - a;
-        if (c) {
-            unsigned short *s = (unsigned short *)(ss.pitch * y + ss.p) + x;
-            do {
-                unsigned w = *s;
-            if ((w & 0xffff) != key) {
-                unsigned t = w >> 1;
-                *d = (unsigned short)((t & 0x3e0 & 0x3e0) + (t & 0x7c00 & 0x7c00) + (w & 0x1f) + 0x8000);
-            }
-                ++d; ++s;
-            } while (--c);
+        unsigned x = a & 0xffff;
+        unsigned y = a >> 16;
+        unsigned short *d = (unsigned short *)(ds.pitch * y + ds.p) + x;
+        unsigned short *s = (unsigned short *)(ss.pitch * y + ss.p) + x;
+        for (int c = b - a; c; --c) {
+            BODY
+            ++d; ++s;
         }
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude
+// submitted: noratheexplora
 // improves: 008379A0

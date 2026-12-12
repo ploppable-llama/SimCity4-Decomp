@@ -1,0 +1,1 @@
+00828630	noratheexplora	batch18: improved with by-value src struct {a,p,pitch} (+ dst struct {p,pitch} declared first where both rows live in locals) and an inline Conv through a local RGB/ARGB struct that keeps the doubled masks (see 00844AC0/00838E60). Left: channel register order / scheduling.

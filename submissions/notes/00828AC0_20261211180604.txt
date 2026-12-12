@@ -1,0 +1,1 @@
+00828AC0	noratheexplora	batch18: 0.757 -> 0.500 with by-value src struct + ARGB Conv struct (p.a = -(int)((c>>15)&1); masks doubled through the struct). Left: the original keeps the pixel counter n in a stack slot (frame 8 = n + src row) and dst in ebp.

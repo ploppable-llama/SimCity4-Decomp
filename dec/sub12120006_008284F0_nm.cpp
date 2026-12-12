@@ -1,22 +1,20 @@
-// flags: 
-// 32-bit pixels to 1:5:5:5 (alpha bit set), row by row (span-converter template).
-struct SS_008284F0 { int a; unsigned int *p; int pitch; };
+typedef unsigned short u16;
+struct SS_008284F0 { int a; unsigned *p; int pitch; };
+struct RGB_008284F0 { unsigned r, g, b; };
+inline unsigned Conv_008284F0(unsigned c) { RGB_008284F0 p; p.r = (c >> 9) & 0x7c00; p.g = (c >> 6) & 0x3e0; p.b = (c >> 3) & 0x1f; return (p.r & 0x7c00) + (p.g & 0x3e0) + (p.b & 0x1f) + 0xffff8000 | 0xffff0000; }
 #pragma code_seg(".text$008284F0")
-void FUN_008284f0(int w, int h, short *dst, int dpitch, int a5, int a6, int a7, SS_008284F0 s0,
-    int b11, int b12, int b13, int b14, int b15, int b16, int b17, int b18, int b19, int b20, unsigned key)
+void FUN_008284F0(int w, int h, u16 *dst, int dp, int a5, int a6, int a7, SS_008284F0 s0)
 {
-    unsigned int *srow = s0.p;
+  unsigned *srow = s0.p;
+  do {
+    u16 *d = dst; unsigned *s = srow; int n = w;
     do {
-        short *d = dst; unsigned int *s = srow; int n = w;
-        do {
-            unsigned c = *s;
-            unsigned g = (c >> 6) & 0x3e0, b = (c >> 3) & 0x1f, r = (c >> 9) & 0x7c00;
-            *d = (short)((g & 0x3e0) + (b & 0x1f) + (r & 0x7c00) + 0x8000);
-            d++; s++;
-        } while (--n);
-        dst = (short *)((char *)dst + dpitch);
-        srow = (unsigned int *)((char *)srow + s0.pitch);
-    } while (--h);
+      *d = (u16)Conv_008284F0(*s);
+      d++; s++;
+    } while (--n);
+    dst = (u16 *)((char *)dst + dp);
+    srow = (unsigned *)((char *)srow + s0.pitch);
+  } while (--h);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model claude
