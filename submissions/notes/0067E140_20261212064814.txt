@@ -1,0 +1,1 @@
+0067E140	noratheexplora	batch21: file-static with key in esi (set by callers 0067F1E0/0067F7D0: lea esi,&key), lex and entry on the stack; body: cRZString name, value; if (lex->Parse(&name,&value) && !_stricmp(name.c_str(), entry->m4)) return ParseKey(&value /*eax*/, key /*esi*/); helper 0067DFD0 then MATCHES. Needs 0067F1E0 or 0067F7D0 in the same file.

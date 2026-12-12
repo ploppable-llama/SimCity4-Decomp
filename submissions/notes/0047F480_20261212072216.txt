@@ -1,0 +1,1 @@
+0047F480	noratheexplora	String-free lever (b = s.s.b inside both branches of the self-check) removes the eax->edi copy, but then b/d swap esi/edi (orig d=out+4 in esi, b in edi): rel 0.140 vs 0.115. Tried d local / no d / IsNot member / == with swapped branches / b and d declared at function top: all 0.140.

@@ -1,0 +1,1 @@
+007E4800	noratheexplora	Clean rewrite 0.430 (types: cRZString items 20 B with string base at +4, A7E with 2 virtual bases, IdVec). Residual: ours keeps 0 and &a->name in ebx; original uses only esi/edi/ebp. Tried if(!done){} nesting (worse), explicit assign (0.420), inline SetName (0.430).
