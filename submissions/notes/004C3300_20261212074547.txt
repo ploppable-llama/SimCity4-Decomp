@@ -1,0 +1,1 @@
+004C3300	noratheexplora	Tried moving the sb=str.b read after the 0x454BB0 call (char ok = call; sb = str.b; if (ok) ...). The load lands right after the call as in the original, but the compiler keeps it in edx and copies it to ebp, giving 0.081. The lever form (sb read in both arms) gives 0.065, and bool ok adds setne. None beat 0.010.

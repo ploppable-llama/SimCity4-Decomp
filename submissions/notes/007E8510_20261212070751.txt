@@ -1,0 +1,1 @@
+007E8510	noratheexplora	View::UpdateMayorRatingBar 0.007: only buf.b load reg (orig loads into ecx then mov esi,ecx; ours esi then ecx=esi). Tried: no b local, no c local, b before c, inline Buf() getter, h computed first, Pair local: none fix (worse or same).

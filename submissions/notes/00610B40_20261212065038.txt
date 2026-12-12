@@ -1,0 +1,1 @@
+00610B40	noratheexplora	batch21: (p&mask2)+base / base+(p&mask2) / p-as-result / split m=mask2&p;p=base;p+=m / cached end: the r-var form stays best (0.107); others 0.39-0.51. Left: push esi/edi before the empty-range je and base loaded into eax after the and.
