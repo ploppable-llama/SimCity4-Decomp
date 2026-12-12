@@ -1,0 +1,1 @@
+00846430	noratheexplora	batch 20: rebuilt from the tiled span template (Par by value, alpha=p.alpha>>27 in the p.x slot, inline Blend565 with s=0xffff, sx wrap only) = 0.094, same as recorded. Left: d address computes y*pitch in ecx (orig: pitch in edx, imul edx,ecx); y/x order and pitch*y+base spellings change nothing.
