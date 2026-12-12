@@ -1,0 +1,1 @@
+008EA740	noratheexplora	load-before-store of the last pair (.a into ecx, .b into eax, then both stores) not reproduced: extern const table, locals for a/b (0.18), const ref to the record (0.16), int/float/pointer field types, break + if (i == 8) form (0.12) all keep store [esi] before load b. Caller 008EA800 matches in the same file.

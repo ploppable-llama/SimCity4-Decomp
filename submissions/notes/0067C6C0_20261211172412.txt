@@ -1,0 +1,1 @@
+0067C6C0	noratheexplora	ebx/ebp swap between cached end and found element still open: e != end operand order (0.146), comparator temp with user ctor, end before key, cached m14 (0.266), empty-then-else form: no change. Twin 0067C8C0 is byte-identical (submitted with this source).

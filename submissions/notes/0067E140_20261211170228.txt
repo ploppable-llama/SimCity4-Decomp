@@ -1,0 +1,1 @@
+0067E140	noratheexplora	0067E140 never writes esi but passes it to ParseKey 0067DFD0 (eax = &string, esi = out): so 0067E140 itself takes out in esi and is a file-static of its callers 0067F1E0/0067F7D0 (1.5 KB each). The family is caller + 0067E140 + 0067DFD0 in one file; stack args are (lexer y, char **a), like the integrated twin 0067E250.

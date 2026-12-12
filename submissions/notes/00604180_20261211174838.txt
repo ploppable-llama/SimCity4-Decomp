@@ -1,0 +1,1 @@
+00604180	noratheexplora	batch18: OrBitRect-shaped rewrite (p pointer, mid index, memset 0xff for the middle words) rel 0.535: cl 7.1 emits rep stosd + rep stosb for memset(p, 0xff, n*4) where the original has rep stosd alone with ecx = last-mid; no plain C/C++ form found that gives a stosd-only fill. The y counter lives in the dead pitch slot in the original.

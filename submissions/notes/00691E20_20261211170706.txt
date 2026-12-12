@@ -1,0 +1,1 @@
+00691E20	noratheexplora	not a register-argument helper: the 'reads ebx before writing' warning comes from the lea ebx,[ebx] alignment filler; it is a plain thiscall (mov esi,ecx) returning __int64 with an and esp,-8 frame. Remaining diffs are x87 store/load order and fimul forms.
