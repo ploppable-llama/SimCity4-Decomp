@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import classaudit  # noqa: E402
 import mkmodels  # noqa: E402
+from shell import SH  # noqa: E402
 
 D = classaudit.D
 WORK = os.path.join(D, 'work', 'modelcheck')
@@ -43,7 +44,7 @@ def summary(out):
 
 
 def dec(path, srcrel):
-    r = subprocess.run(['sh', os.path.join(D, 'tools', 'dec.sh'), path, '--src', srcrel],
+    r = subprocess.run([SH, os.path.join(D, 'tools', 'dec.sh'), path, '--src', srcrel],
                        cwd=D, capture_output=True)
     return (r.stdout + r.stderr).decode(errors='replace')
 

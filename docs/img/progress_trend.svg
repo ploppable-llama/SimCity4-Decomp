@@ -12,65 +12,66 @@
 <text x='62' y='74.8' fill='#8b949e' text-anchor='end' font-size='11'>2.0 MB</text>
 <line x1='70' x2='796' y1='20.0' y2='20.0' stroke='#8b949e' stroke-opacity='0.3' stroke-width='1'/>
 <text x='62' y='24.0' fill='#8b949e' text-anchor='end' font-size='11'>2.5 MB</text>
-<line x1='237.5' x2='237.5' y1='274' y2='279' stroke='#8b949e' stroke-width='1'/>
-<text x='237.5' y='293' fill='#8b949e' text-anchor='middle' font-size='11'>Nov 1</text>
-<line x1='433.0' x2='433.0' y1='274' y2='279' stroke='#8b949e' stroke-width='1'/>
-<text x='433.0' y='293' fill='#8b949e' text-anchor='middle' font-size='11'>Nov 15</text>
-<line x1='656.4' x2='656.4' y1='274' y2='279' stroke='#8b949e' stroke-width='1'/>
-<text x='656.4' y='293' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 1</text>
+<line x1='234.4' x2='234.4' y1='274' y2='279' stroke='#8b949e' stroke-width='1'/>
+<text x='234.4' y='293' fill='#8b949e' text-anchor='middle' font-size='11'>Nov 1</text>
+<line x1='426.2' x2='426.2' y1='274' y2='279' stroke='#8b949e' stroke-width='1'/>
+<text x='426.2' y='293' fill='#8b949e' text-anchor='middle' font-size='11'>Nov 15</text>
+<line x1='645.3' x2='645.3' y1='274' y2='279' stroke='#8b949e' stroke-width='1'/>
+<text x='645.3' y='293' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 1</text>
 <text x='433' y='314' fill='#8b949e' text-anchor='middle' font-size='11'>date (integrations counted by source-file modification day)</text>
 <text x='14' y='147' fill='#8b949e' font-size='11' transform='rotate(-90 14 147)' text-anchor='middle'>integrated game bytes</text>
 <line x1='70' x2='796' y1='57.1' y2='57.1' stroke='#8b949e' stroke-width='1.5' stroke-dasharray='5 4'/>
 <text x='76' y='51.1' fill='#8b949e' font-size='11'>50% of game code (2.13 MB)</text>
-<polygon points='70.0,274.0 70.0,271.5 84.0,271.3 97.9,270.4 111.9,266.4 125.8,266.4 153.8,266.3 167.7,266.2 181.7,266.0 209.6,263.0 223.6,255.8 237.5,213.7 251.5,209.4 265.5,205.4 279.4,204.0 293.4,198.7 307.3,196.6 321.3,193.2 377.2,190.0 391.1,188.5 405.1,183.6 419.0,166.7 433.0,164.1 447.0,163.0 460.9,163.0 474.9,160.3 488.8,158.7 502.8,157.0 516.8,148.8 530.7,145.5 544.7,142.9 558.7,135.3 572.6,132.0 586.6,123.1 600.5,119.2 614.5,115.4 628.5,110.5 642.4,109.1 656.4,108.4 670.3,107.0 684.3,93.9 698.3,85.8 712.2,85.6 740.2,82.8 754.1,81.1 768.1,78.8 782.0,76.9 796.0,73.2 796.0,274.0' fill='#2f9e44' fill-opacity='0.25'/>
-<polyline points='70.0,271.5 84.0,271.3 97.9,270.4 111.9,266.4 125.8,266.4 153.8,266.3 167.7,266.2 181.7,266.0 209.6,263.0 223.6,255.8 237.5,213.7 251.5,209.4 265.5,205.4 279.4,204.0 293.4,198.7 307.3,196.6 321.3,193.2 377.2,190.0 391.1,188.5 405.1,183.6 419.0,166.7 433.0,164.1 447.0,163.0 460.9,163.0 474.9,160.3 488.8,158.7 502.8,157.0 516.8,148.8 530.7,145.5 544.7,142.9 558.7,135.3 572.6,132.0 586.6,123.1 600.5,119.2 614.5,115.4 628.5,110.5 642.4,109.1 656.4,108.4 670.3,107.0 684.3,93.9 698.3,85.8 712.2,85.6 740.2,82.8 754.1,81.1 768.1,78.8 782.0,76.9 796.0,73.2' fill='none' stroke='#2f9e44' stroke-width='2' stroke-linejoin='round'/>
-<circle cx='70.0' cy='271.5' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-20: 25.6 KB (0.58%)</title></circle>
-<circle cx='84.0' cy='271.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-21: 27.6 KB (0.63%)</title></circle>
-<circle cx='97.9' cy='270.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-22: 36.6 KB (0.84%)</title></circle>
-<circle cx='111.9' cy='266.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-23: 76.8 KB (1.76%)</title></circle>
-<circle cx='125.8' cy='266.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-24: 77.0 KB (1.76%)</title></circle>
-<circle cx='153.8' cy='266.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-26: 77.5 KB (1.77%)</title></circle>
-<circle cx='167.7' cy='266.2' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-27: 79.1 KB (1.81%)</title></circle>
-<circle cx='181.7' cy='266.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-28: 81.0 KB (1.85%)</title></circle>
-<circle cx='209.6' cy='263.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-30: 111.1 KB (2.54%)</title></circle>
-<circle cx='223.6' cy='255.8' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-31: 183.3 KB (4.19%)</title></circle>
-<circle cx='237.5' cy='213.7' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-01: 608.1 KB (13.91%)</title></circle>
-<circle cx='251.5' cy='209.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-02: 651.3 KB (14.90%)</title></circle>
-<circle cx='265.5' cy='205.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-03: 690.9 KB (15.80%)</title></circle>
-<circle cx='279.4' cy='204.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-04: 705.6 KB (16.14%)</title></circle>
-<circle cx='293.4' cy='198.7' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-05: 759.1 KB (17.36%)</title></circle>
-<circle cx='307.3' cy='196.6' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-06: 779.9 KB (17.84%)</title></circle>
-<circle cx='321.3' cy='193.2' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-07: 814.1 KB (18.62%)</title></circle>
-<circle cx='377.2' cy='190.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-11: 846.7 KB (19.37%)</title></circle>
-<circle cx='391.1' cy='188.5' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-12: 862.1 KB (19.72%)</title></circle>
-<circle cx='405.1' cy='183.6' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-13: 911.1 KB (20.84%)</title></circle>
-<circle cx='419.0' cy='166.7' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-14: 1,081.8 KB (24.75%)</title></circle>
-<circle cx='433.0' cy='164.1' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-15: 1,107.4 KB (25.33%)</title></circle>
-<circle cx='447.0' cy='163.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-16: 1,118.8 KB (25.59%)</title></circle>
-<circle cx='460.9' cy='163.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-17: 1,119.0 KB (25.60%)</title></circle>
-<circle cx='474.9' cy='160.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-18: 1,146.3 KB (26.22%)</title></circle>
-<circle cx='488.8' cy='158.7' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-19: 1,162.4 KB (26.59%)</title></circle>
-<circle cx='502.8' cy='157.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-20: 1,179.2 KB (26.97%)</title></circle>
-<circle cx='516.8' cy='148.8' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-21: 1,262.3 KB (28.88%)</title></circle>
-<circle cx='530.7' cy='145.5' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-22: 1,295.6 KB (29.64%)</title></circle>
-<circle cx='544.7' cy='142.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-23: 1,321.7 KB (30.23%)</title></circle>
-<circle cx='558.7' cy='135.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-24: 1,398.3 KB (31.99%)</title></circle>
-<circle cx='572.6' cy='132.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-25: 1,431.1 KB (32.74%)</title></circle>
-<circle cx='586.6' cy='123.1' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-26: 1,521.1 KB (34.80%)</title></circle>
-<circle cx='600.5' cy='119.2' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-27: 1,559.9 KB (35.68%)</title></circle>
-<circle cx='614.5' cy='115.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-28: 1,598.5 KB (36.56%)</title></circle>
-<circle cx='628.5' cy='110.5' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-29: 1,648.2 KB (37.70%)</title></circle>
-<circle cx='642.4' cy='109.1' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-30: 1,661.7 KB (38.01%)</title></circle>
-<circle cx='656.4' cy='108.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-01: 1,669.4 KB (38.19%)</title></circle>
-<circle cx='670.3' cy='107.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-02: 1,682.7 KB (38.49%)</title></circle>
-<circle cx='684.3' cy='93.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-03: 1,815.6 KB (41.53%)</title></circle>
-<circle cx='698.3' cy='85.8' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-04: 1,897.0 KB (43.39%)</title></circle>
-<circle cx='712.2' cy='85.6' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-05: 1,899.2 KB (43.44%)</title></circle>
-<circle cx='740.2' cy='82.8' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-07: 1,926.6 KB (44.07%)</title></circle>
-<circle cx='754.1' cy='81.1' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-08: 1,944.3 KB (44.47%)</title></circle>
-<circle cx='768.1' cy='78.8' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-09: 1,967.3 KB (45.00%)</title></circle>
-<circle cx='782.0' cy='76.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-10: 1,986.3 KB (45.44%)</title></circle>
-<circle cx='796.0' cy='73.2' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-11: 2,024.1 KB (46.30%)</title></circle>
-<circle cx='796.0' cy='73.2' r='4' fill='#2f9e44'/>
-<text x='788.0' y='63.2' fill='#8b949e' text-anchor='end' font-weight='600'>1.98 MB (46.30%)</text>
+<polygon points='70.0,274.0 70.0,271.4 83.7,271.2 97.4,270.3 111.1,266.3 124.8,266.3 152.2,266.2 165.9,266.0 179.6,265.9 207.0,262.9 220.7,255.7 234.4,213.6 248.1,209.3 261.8,205.3 275.5,203.9 289.2,198.6 302.9,196.5 316.6,193.1 371.4,189.9 385.1,188.4 398.8,183.5 412.5,166.6 426.2,164.0 439.8,162.9 453.5,162.9 467.2,160.2 480.9,158.6 494.6,156.9 508.3,148.7 522.0,145.4 535.7,142.8 549.4,135.2 563.1,131.9 576.8,123.0 590.5,119.1 604.2,115.3 617.9,110.4 631.6,109.0 645.3,108.3 659.0,106.9 672.7,93.8 686.4,85.7 700.1,85.5 727.5,82.7 741.2,81.0 754.9,78.7 768.6,76.8 782.3,73.0 796.0,72.4 796.0,274.0' fill='#2f9e44' fill-opacity='0.25'/>
+<polyline points='70.0,271.4 83.7,271.2 97.4,270.3 111.1,266.3 124.8,266.3 152.2,266.2 165.9,266.0 179.6,265.9 207.0,262.9 220.7,255.7 234.4,213.6 248.1,209.3 261.8,205.3 275.5,203.9 289.2,198.6 302.9,196.5 316.6,193.1 371.4,189.9 385.1,188.4 398.8,183.5 412.5,166.6 426.2,164.0 439.8,162.9 453.5,162.9 467.2,160.2 480.9,158.6 494.6,156.9 508.3,148.7 522.0,145.4 535.7,142.8 549.4,135.2 563.1,131.9 576.8,123.0 590.5,119.1 604.2,115.3 617.9,110.4 631.6,109.0 645.3,108.3 659.0,106.9 672.7,93.8 686.4,85.7 700.1,85.5 727.5,82.7 741.2,81.0 754.9,78.7 768.6,76.8 782.3,73.0 796.0,72.4' fill='none' stroke='#2f9e44' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='70.0' cy='271.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-20: 26.6 KB (0.61%)</title></circle>
+<circle cx='83.7' cy='271.2' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-21: 28.6 KB (0.65%)</title></circle>
+<circle cx='97.4' cy='270.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-22: 37.6 KB (0.86%)</title></circle>
+<circle cx='111.1' cy='266.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-23: 77.8 KB (1.78%)</title></circle>
+<circle cx='124.8' cy='266.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-24: 78.0 KB (1.78%)</title></circle>
+<circle cx='152.2' cy='266.2' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-26: 78.5 KB (1.80%)</title></circle>
+<circle cx='165.9' cy='266.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-27: 80.1 KB (1.83%)</title></circle>
+<circle cx='179.6' cy='265.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-28: 82.1 KB (1.88%)</title></circle>
+<circle cx='207.0' cy='262.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-30: 112.2 KB (2.57%)</title></circle>
+<circle cx='220.7' cy='255.7' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-10-31: 184.3 KB (4.22%)</title></circle>
+<circle cx='234.4' cy='213.6' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-01: 609.1 KB (13.93%)</title></circle>
+<circle cx='248.1' cy='209.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-02: 652.3 KB (14.92%)</title></circle>
+<circle cx='261.8' cy='205.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-03: 691.9 KB (15.83%)</title></circle>
+<circle cx='275.5' cy='203.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-04: 706.6 KB (16.16%)</title></circle>
+<circle cx='289.2' cy='198.6' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-05: 760.1 KB (17.39%)</title></circle>
+<circle cx='302.9' cy='196.5' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-06: 780.9 KB (17.86%)</title></circle>
+<circle cx='316.6' cy='193.1' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-07: 815.1 KB (18.65%)</title></circle>
+<circle cx='371.4' cy='189.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-11: 847.8 KB (19.39%)</title></circle>
+<circle cx='385.1' cy='188.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-12: 863.2 KB (19.74%)</title></circle>
+<circle cx='398.8' cy='183.5' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-13: 912.2 KB (20.87%)</title></circle>
+<circle cx='412.5' cy='166.6' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-14: 1,082.9 KB (24.77%)</title></circle>
+<circle cx='426.2' cy='164.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-15: 1,108.4 KB (25.36%)</title></circle>
+<circle cx='439.8' cy='162.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-16: 1,119.8 KB (25.61%)</title></circle>
+<circle cx='453.5' cy='162.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-17: 1,120.0 KB (25.62%)</title></circle>
+<circle cx='467.2' cy='160.2' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-18: 1,147.3 KB (26.24%)</title></circle>
+<circle cx='480.9' cy='158.6' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-19: 1,163.5 KB (26.61%)</title></circle>
+<circle cx='494.6' cy='156.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-20: 1,180.3 KB (27.00%)</title></circle>
+<circle cx='508.3' cy='148.7' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-21: 1,263.3 KB (28.90%)</title></circle>
+<circle cx='522.0' cy='145.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-22: 1,296.6 KB (29.66%)</title></circle>
+<circle cx='535.7' cy='142.8' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-23: 1,322.7 KB (30.26%)</title></circle>
+<circle cx='549.4' cy='135.2' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-24: 1,399.3 KB (32.01%)</title></circle>
+<circle cx='563.1' cy='131.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-25: 1,432.1 KB (32.76%)</title></circle>
+<circle cx='576.8' cy='123.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-26: 1,522.1 KB (34.82%)</title></circle>
+<circle cx='590.5' cy='119.1' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-27: 1,561.0 KB (35.71%)</title></circle>
+<circle cx='604.2' cy='115.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-28: 1,599.5 KB (36.59%)</title></circle>
+<circle cx='617.9' cy='110.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-29: 1,649.2 KB (37.73%)</title></circle>
+<circle cx='631.6' cy='109.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-11-30: 1,662.7 KB (38.03%)</title></circle>
+<circle cx='645.3' cy='108.3' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-01: 1,670.5 KB (38.21%)</title></circle>
+<circle cx='659.0' cy='106.9' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-02: 1,683.8 KB (38.52%)</title></circle>
+<circle cx='672.7' cy='93.8' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-03: 1,816.6 KB (41.55%)</title></circle>
+<circle cx='686.4' cy='85.7' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-04: 1,898.0 KB (43.42%)</title></circle>
+<circle cx='700.1' cy='85.5' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-05: 1,900.2 KB (43.47%)</title></circle>
+<circle cx='727.5' cy='82.7' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-07: 1,927.6 KB (44.09%)</title></circle>
+<circle cx='741.2' cy='81.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-08: 1,945.3 KB (44.50%)</title></circle>
+<circle cx='754.9' cy='78.7' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-09: 1,968.3 KB (45.02%)</title></circle>
+<circle cx='768.6' cy='76.8' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-10: 1,987.3 KB (45.46%)</title></circle>
+<circle cx='782.3' cy='73.0' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-11: 2,025.5 KB (46.33%)</title></circle>
+<circle cx='796.0' cy='72.4' r='6' fill='#2f9e44' fill-opacity='0'><title>2026-12-12: 2,031.5 KB (46.47%)</title></circle>
+<circle cx='796.0' cy='72.4' r='4' fill='#2f9e44'/>
+<text x='788.0' y='62.4' fill='#8b949e' text-anchor='end' font-weight='600'>1.98 MB (46.47%)</text>
 </svg>

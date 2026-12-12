@@ -65,6 +65,7 @@ D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(D, 'tools'))
 import coff  # noqa: E402
 import fdiff  # noqa: E402
+from shell import SH  # noqa: E402
 from var import next_start  # noqa: E402
 
 os.chdir(D)
@@ -1919,7 +1920,7 @@ def run_file(path, vas, verbose):
         stem = os.path.splitext(os.path.basename(path))[0]
         obj = 'work/%s.obj' % stem
         if not os.path.exists(obj) or os.path.getmtime(obj) < os.path.getmtime(path):
-            subprocess.run(['sh', 'tools/dec.sh', path], capture_output=True)
+            subprocess.run([SH, 'tools/dec.sh', path], capture_output=True)
         path = obj
     n = ok = 0
     for va, name, obj, sec in funcs_of(path):
@@ -2029,7 +2030,7 @@ def scan(statuses, out='work/equiv.tsv', region='framework', maxsize=0):
             obj = 'work/%s.obj' % stem
             place_hints(bf)
             if os.path.exists(bf) and (not os.path.exists(obj) or os.path.getmtime(obj) < os.path.getmtime(bf)):
-                subprocess.run(['sh', 'tools/dec.sh', bf], capture_output=True)
+                subprocess.run([SH, 'tools/dec.sh', bf], capture_output=True)
             good, info = False, 'no object'
             if os.path.exists(obj):
                 if obj not in by:

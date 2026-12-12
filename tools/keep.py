@@ -20,6 +20,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell import SH  # noqa: E402
+
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -44,7 +47,7 @@ def main():
         if k >= 0:
             res.append(p[k + 3:])
     open(os.path.join(D, out), 'w', encoding='utf-8', newline='\n').write(''.join(res))
-    r = subprocess.run(['sh', 'tools/dec.sh', out], cwd=D, capture_output=True)
+    r = subprocess.run([SH, 'tools/dec.sh', out], cwd=D, capture_output=True)
     o = (r.stdout + r.stderr).decode(errors='replace')
     bad = [l for l in o.splitlines() if re.match(r'(DIFF|WRONG|TAKEN|EXTRA)\b', l) or ' error ' in l]
     # placement decisions are not failures, but they explain a NOT READY (a vtable slot or a call
@@ -73,7 +76,8 @@ def main():
     # whose caller was dropped is never emitted, and "0 matched, 0 different" is not ready
     matched = set(m.group(1) for m in re.finditer(r'^MATCH\s+([0-9A-F]{8})', o, re.M))
     bad += ['MISSING %s: not emitted by the match-only copy: it needs code the copy dropped (the caller of a '
-            'file-static helper, or an integrated function whose body must be in the same file): submit with --merge' % v
+            'file-static helper: submit with --with-caller <caller VA>; or an integrated function whose body must be in '
+            'the same file: submit with --merge)' % v
             for v in sorted(keep - matched)]
     if tot and tot[-1][1] == '0' and not bad:
         print('READY %s (%s matched)' % (out, tot[-1][0]))

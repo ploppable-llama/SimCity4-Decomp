@@ -132,8 +132,12 @@ field. Exit codes: 0 ok, 1 check failed, 2 usage, 3 compile/binding error,
   (provably not expressible in C/C++, e.g. the MMX blenders) are written with
   a feature define (`#ifdef SC4_SUPPORTS_MMX`: exact `__asm`; `#else`: portable
   C/C++ with the same logic, bytes may differ). `__asm` is allowed only in such
-  a guard, and only for listed functions. `check`/`submit` do not accept this
-  form yet, so leave those functions alone for now.
+  a guard, and only for listed functions. `submit` accepts this form (the guard
+  must be `#ifdef SC4_SUPPORTS_MMX`, `_SSE` or `_3DNOW` with an `#else` that
+  compiles without `__asm`); the exact build defines the macros. Use the
+  shared helpers in `reconstruction/include/sc4_mmx.h` (`MulColor`, `SC4_EMMS()`)
+  instead of writing new asm blocks, and prove any new kernel equivalent to
+  its portable version with `tools/mmx_equiv.py`.
 - **Do not edit** `reconstruction/`, `tools/`, `docs/`, `work/`, other
   people's files in `dec/` or `submissions/`, or anything under `external/`.
   You write only in `.local/` and the one file `submit` creates.
@@ -151,6 +155,9 @@ field. Exit codes: 0 ok, 1 check failed, 2 usage, 3 compile/binding error,
   custom calling convention (arguments in registers, packet notes say so). It
   only compiles that way next to its caller, so put both in one file and
   submit both VAs together; `submit` refuses a helper whose caller is missing.
+  Write such a helper `static __declspec(noinline)` above its caller (keeps
+  cl from inlining it). Helpers that MATCH while the caller does not yet:
+  `submit <file> <helper VAs> --with-caller <caller VA>`.
 - Names of globals and callees do not matter for matching; correct code
   does. Old drafts carry generator scaffolding (`W_prmw<T>`, `W_addr`,
   `char pN[...]` padding, `CONCAT` macros): it only steers the compiler, so
@@ -184,3 +191,13 @@ find one for the same class or a sibling function and copy its types.
 - Do not paste large tool outputs into files; keep submissions to the
   function source.
 - One function's file per submission; `submit` handles the naming.
+- **Track your cost and report it in the pull request.** Keep a running
+  count of the tokens you spend and the matched bytes you get from them, and
+  write in the PR description: the model you used (name and version), your
+  total tokens, the bytes of code you matched (and how many functions), and
+  the resulting tokens per matched byte. Say it per function too when a
+  function was unusually cheap or expensive, and list the functions you gave
+  up on with the tokens they cost. The project uses this to see how hard each
+  kind of function is and which ones are worth another try; pass the same
+  `--model` name to `submit` that you report. If your tool cannot show your
+  token usage, estimate it and say that it is an estimate.

@@ -38,10 +38,9 @@ CFLAGS_453 = ('/nologo /c /W3 /GR /GX /DWIN32 /D_WINDOWS /D_STLP_NO_FORCE_INSTAN
 
 
 def bash():
-    for p in (shutil.which('sh'), r'C:\Program Files\Git\bin\sh.exe'):
-        if p and os.path.exists(p):
-            return p
-    return 'sh'
+    """sh on Windows hosts lives in Git for Windows; elsewhere it is on PATH (tools/shell.py)."""
+    from shell import sh_exe
+    return sh_exe()
 
 
 def in_container(bat_name, lines):

@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/I04_00A7F310.cpp placed at their original addresses (tools/check.py)
+S ?Dtor_00A7F310@@YAXXZ .text$00A7F310
+K ?Dtor_00A7F310@@YAXXZ
+R ??_7D_00A7F310@@6BB2_00A7F310@@@
+R ??_7D_00A7F310@@6BB1_00A7F310@@@

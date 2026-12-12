@@ -1,0 +1,7 @@
+// @place 00A7EB20 ?Dtor_00A7EB20@@YAXXZ
+struct T_00A7EB20 { int v; ~T_00A7EB20(); };
+extern T_00A7EB20 g_00B4E2D8_00A7EB20;
+void __cdecl Dtor_00A7EB20()
+{
+    g_00B4E2D8_00A7EB20.~T_00A7EB20();
+}

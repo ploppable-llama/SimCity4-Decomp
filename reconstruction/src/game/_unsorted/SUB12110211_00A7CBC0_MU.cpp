@@ -1,18 +1,16 @@
-// @place 00A7CBC0 ?FUN_00a7cbc0_00A7CBC0@@YAXXZ
-
-extern "C" { void FUN_0090cf63_00A7CBC0(void*); }
-struct d26N_00A7CBC0 { char c; d26N_00A7CBC0 *parent, *left, *right; };
-struct d26A66f6f0_00A7CBC0 { d26N_00A7CBC0* header; int count; void Free_66f6f0(d26N_00A7CBC0 *n); };
-extern d26A66f6f0_00A7CBC0 g_tree_00b47ab4_00A7CBC0;
-void FUN_00a7cbc0_00A7CBC0()
-{
-    if (g_tree_00b47ab4_00A7CBC0.count) {
-        g_tree_00b47ab4_00A7CBC0.Free_66f6f0(g_tree_00b47ab4_00A7CBC0.header->parent);
-        g_tree_00b47ab4_00A7CBC0.header->left = g_tree_00b47ab4_00A7CBC0.header;
-        g_tree_00b47ab4_00A7CBC0.header->parent = 0;
-        g_tree_00b47ab4_00A7CBC0.header->right = g_tree_00b47ab4_00A7CBC0.header;
-        g_tree_00b47ab4_00A7CBC0.count = 0;
-    }
-    if (g_tree_00b47ab4_00A7CBC0.header) FUN_0090cf63_00A7CBC0(g_tree_00b47ab4_00A7CBC0.header);
-}
-// submitted: c2-a; model opus
+// @place 00A74740 _$E1
+// @place 00A7CBC0 _$E2
+#pragma section(".data$si2", read, write)
+void *Alloc_00A74740(unsigned);
+void Dealloc_00A74740(void *);
+struct N_00A74740 { char c; N_00A74740 *p, *l, *r; char v[24]; };
+struct T_00A74740 { N_00A74740 *h; int n;
+  void Erase(N_00A74740 *);
+  T_00A74740() { h = (N_00A74740 *)Alloc_00A74740(sizeof(N_00A74740)); n = 0; h->c = 0; h->p = 0; h->l = h; h->r = h; }
+  ~T_00A74740() { if (n) { Erase(h->p); h->l = h; h->p = 0; h->r = h; n = 0; } if (h) Dealloc_00A74740(h); } };
+#pragma code_seg(".text$00A74740")
+__declspec(selectany) T_00A74740 g_00A74740;
+#pragma code_seg()
+// submitted: dt-a; model opus
+// merge-into: src/game/_unsorted/SUB12110211_00A7CBC0_MU.cpp
+// merge-vas: 00A74740

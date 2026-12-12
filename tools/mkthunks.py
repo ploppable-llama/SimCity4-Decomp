@@ -39,6 +39,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_scaffold import load_pe, read_ranges  # noqa: E402
 import coff  # noqa: E402
+from shell import SH  # noqa: E402
 
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -165,7 +166,7 @@ def thunk_names(objpath, classes, prefix):
 
 
 def dec(path):
-    r = subprocess.run(['sh', os.path.join(D, 'tools', 'dec.sh'), path], cwd=D, capture_output=True)
+    r = subprocess.run([SH, os.path.join(D, 'tools', 'dec.sh'), path], cwd=D, capture_output=True)
     return (r.stdout + r.stderr).decode(errors='replace')
 
 

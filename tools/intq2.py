@@ -48,6 +48,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout  # noqa: E402
+from shell import SH  # noqa: E402
 
 D = layout.ROOT
 EP1 = layout.RECON
@@ -66,8 +67,11 @@ BAD = os.path.join(D, 'work', 'intq_bad.tsv')
 RETRY_BAD = os.environ.get('INTQ_RETRY_BAD', '0') == '1'
 # Fast mode (12 Dec, the default; INTQ_MODE=serial is the procedure above, unchanged). See FAST MODE below.
 FAST = os.environ.get('INTQ_MODE', 'fast').strip().lower() != 'serial'
-MSVC_JOBS = max(1, int(os.environ.get('INTQ_MSVC_JOBS', '2')))   # background MSVC links at once
-PJOBS = max(1, int(os.environ.get('INTQ_JOBS', '6')))            # dec.sh checks at once
+MSVC_JOBS = max(1, int(os.environ.get('INTQ_MSVC_JOBS', '8')))   # background MSVC links at once
+PJOBS = max(1, int(os.environ.get('INTQ_JOBS', '12')))            # dec.sh checks at once
+# (11 Dec) no MSVC confirmation of a single failure that lld pins on the file itself (fsplit/fprocess)
+CHAIN_LINKS = max(1, int(os.environ.get('INTQ_CHAIN_LINKS', '99')))
+CONFIRM_SKIP = os.environ.get('INTQ_CONFIRM_SKIP', '0') == '1'
 BATCH_MAX = int(os.environ.get('INTQ_BATCH_MAX', '128'))
 BATCH_MIN = int(os.environ.get('INTQ_BATCH_MIN', '8'))
 JOURNAL = os.path.join(D, 'work', 'intq2_journal')
@@ -83,7 +87,7 @@ def run(args, **kw):
 
 
 def sh(script, *args):
-    return run(['sh', os.path.join(D, 'tools', script)] + list(args), cwd=D)
+    return run([SH, os.path.join(D, 'tools', script)] + list(args), cwd=D)
 
 
 def log(line):
@@ -109,9 +113,86 @@ def classes():
     return _classes['strong'], _classes['weak']
 
 
+CSDIR = os.path.join(D, 'work', 'intq2_cs')
+
+
+def codeseg_split(text):
+    """(12 Dec, I-01) dec.sh compiles with /Gy, the build without: there all ordinary
+    functions of a file share one plain .text section. A file that places two or more
+    of them by "// @place <VA> <symbol>" hints (each a COMDAT of its own under /Gy) then
+    gets them as one block at the last hint's address (objplace renames the same
+    section once per S line) and every address after it shifts. Each such function gets
+    its own #pragma code_seg(".text$<VA>") instead (its hint line goes: check.py would
+    see the function twice). Returns (new text or None if nothing to do, error or None).
+    Only extern "C"-style names (_name, _name@N) are handled; C++ names -> error."""
+    if re.search(r'^\s*#\s*pragma\s+code_seg', text, re.M):
+        return None, None
+    hints = re.findall(r'^[ \t]*//[ \t]*@place[ \t]+(?:0x)?([0-9A-Fa-f]{8})[ \t]+(\S+)[ \t]*$', text, re.M)
+    lines = text.split('\n')
+    plain = []
+    for va, sym in hints:
+        m = re.match(r'_([A-Za-z_]\w*)(?:@\d+)?$', sym)
+        if not m:
+            continue     # a C++ (template/inline) COMDAT: stays a COMDAT without /Gy
+        name = m.group(1)
+        pat = re.compile(r'(?<![\w:~])%s\s*\(' % re.escape(name))
+        defs = []
+        for i, l in enumerate(lines):
+            s = l.lstrip()
+            if s.startswith(('//', '#', '/*', '*')) or not pat.search(l):
+                continue
+            rest = '\n'.join(lines[i:i + 40])[pat.search(l).end():]
+            cut = re.search(r'[;{]', rest)
+            if cut and cut.group(0) == '{':
+                defs.append(i)
+        plain.append((va.upper(), sym, name, defs))
+    defined = [p for p in plain if p[3]]
+    if len(defined) < 2:
+        return None, None
+    bad = [p[1] for p in defined if len(p[3]) != 1]
+    if bad:
+        return None, 'several @place functions share one .text without /Gy and %s has no unique definition: ' \
+                     'put #pragma code_seg(".text$<VA>") before each function' % bad[0]
+    starts = {}
+    for va, sym, name, defs in defined:
+        i = defs[0]
+        # a declaration spread over several lines ("extern \"C\" void __cdecl\nFUN_x(...)")
+        while i > 0:
+            p = lines[i - 1].strip()
+            if not p or p.endswith((';', '}', '{', '\\')) or p.startswith(('//', '#', '/*', '*')):
+                break
+            i -= 1
+        starts[i] = va
+    drop = {sym for _, sym, _, _ in defined}
+    out = []
+    for i, l in enumerate(lines):
+        h = re.match(r'^[ \t]*//[ \t]*@place[ \t]+(?:0x)?[0-9A-Fa-f]{8}[ \t]+(\S+)[ \t]*$', l)
+        if h and h.group(1) in drop:
+            continue
+        if i in starts:
+            out.append('#pragma code_seg(".text$%s")' % starts[i])
+        out.append(l)
+    while out and out[-1] == '':
+        out.pop()
+    out += ['#pragma code_seg()', '']
+    return '\n'.join(out), None
+
+
 class Item:
     def __init__(self, spec):
         self.src, self.name = spec.split(':', 1)
+        self.cs_error = None
+        try:
+            new, self.cs_error = codeseg_split(open(self.src, encoding='latin-1').read())
+        except OSError:
+            new = None
+        if new is not None:
+            # (the integrated source is this copy: the build compiles what dec.sh checked)
+            os.makedirs(CSDIR, exist_ok=True)
+            cs = os.path.join(CSDIR, os.path.basename(self.src))
+            with open(cs, 'w', encoding='latin-1', newline='') as f:
+                f.write(new)
+            self.src = os.path.relpath(cs, D).replace(os.sep, '/') if not os.path.isabs(self.src) else cs
         # "dec/x.cpp:!Name.cpp": replace an integrated source on purpose
         self.replace = self.name.startswith('!')
         # (a basename: the class folder comes from layout; older lists may carry "o1/Name.cpp")
@@ -188,6 +269,8 @@ def record_bad(it, reason):
 
 
 def precheck(it):
+    if it.cs_error:
+        return it.cs_error
     if not RETRY_BAD:
         bad = known_bad().get(sha1_of(it.src))
         if bad:
@@ -279,6 +362,237 @@ def register(it):
     return None
 
 
+REG_JOBS = max(1, int(os.environ.get('INTQ_REG_JOBS', '8')))   # (11 Dec) parallel registration; 1 = serial
+REG_ROUNDS = max(1, int(os.environ.get('INTQ_REG_ROUNDS', '6')))
+REGDIR = os.path.join(D, 'work', 'intq2_reg')
+REG_FILES = ['symbols.txt', 'decompiled.txt', 'symbols_src.txt', 'symbols_placeholder.txt']
+
+
+def check_args(it, bind_dir, place):
+    return [PY, os.path.join(D, 'tools', 'check.py'), os.path.join(D, 'work', it.stem + '.obj'),
+            '--bind', os.path.join(bind_dir, 'symbols.txt'), '--ranges', os.path.join(bind_dir, 'decompiled.txt'),
+            '--defs', os.path.join(bind_dir, 'symbols_src.txt'), '--src', 'src/' + it.full,
+            '--place', place, '--hints', it.src]
+
+
+def _tokens(lines):
+    """(names, [(va, size)]) a registration's added lines mention."""
+    names, spans = set(), []
+    for line in lines:
+        body = line.split('#')
+        w = line.split()
+        if not w or w[0] == 'R' or line.startswith('#'):   # (comments; R: a map's reference list, unread)
+            continue
+        if len(w) >= 3 and w[0] in ('S', 'L'):          # a place map line: S name section$VA
+            names.add(w[1])
+            m = re.search(r'\$([0-9A-Fa-f]{8})$', w[2]) if len(w) > 2 else None
+            if m:
+                spans.append((int(m.group(1), 16), 1))
+            continue
+        if len(w) >= 2 and w[0] in ('S', 'L'):
+            names.add(w[1])
+            continue
+        tok = body[0].split()
+        if tok and re.match(r'[0-9A-Fa-f]{8}$', tok[0]):
+            va = int(tok[0], 16)
+            size = int(tok[1], 16) if len(tok) > 2 and tok[2] in ('text', 'rdata', 'data', 'bss', 'data1') \
+                and re.match(r'[0-9A-Fa-f]+$', tok[1]) else 1
+            if va:
+                spans.append((va, max(1, size)))
+        for t in w:
+            if len(t) > 2 and not t.startswith(('src/', '.')) and not re.match(r'[0-9A-Fa-f]{1,8}$', t):
+                names.add(t)
+    return names, spans
+
+
+def _news(adds, maplines, known):
+    """(names new to the file they were added to, [(va, size)] of added ranges and placements)"""
+    names, spans, allsp = set(), [], []
+    for f, lines in adds.items():
+        n, sp = _tokens(lines)
+        names |= n - known[f]
+        allsp += sp
+        if f == 'decompiled.txt':
+            spans += sp
+    n, sp = _tokens(maplines)
+    _news.allspans = allsp + sp      # (fsplit: every address the item added, bindings included)
+    return names | (n - known['map']), spans + sp
+
+
+def _obj_names(it):
+    import coff
+    obj = coff.Obj(os.path.join(D, 'work', it.stem + '.obj'))
+    out = {s.name for s in obj.symbols.values() if not s.name.startswith('.')}
+    out.update(s.label() for s in obj.sections)
+    return out
+
+
+def _spec_register(it, slots, base):
+    """(thread) check.py for one item against private copies of the binding files of the state
+    `base` (sizes): a worker folder per thread, copied once a round; check.py only appends to those
+    files, so they are cut back to `base` after each item. Returns (added bytes per file, the
+    map's lines, check.py's output)."""
+    d = slots.get()
+    try:
+        if not os.path.exists(os.path.join(d, 'ready')):
+            os.makedirs(os.path.join(d, 'place', 'src'), exist_ok=True)
+            os.makedirs(os.path.join(d, 'place', 'libs'), exist_ok=True)
+            for f in REG_FILES:
+                shutil.copyfile(os.path.join(EP1, f), os.path.join(d, f))
+            # (check.py finds place/libs and the binding files relative to the --place map: the
+            # same layout, the library lists hard-linked: nothing writes them)
+            for f in ('defined.txt', 'externs.txt'):
+                if os.path.exists(os.path.join(EP1, 'place', 'libs', f)):
+                    os.link(os.path.join(EP1, 'place', 'libs', f), os.path.join(d, 'place', 'libs', f))
+            open(os.path.join(d, 'ready'), 'w').close()
+        mp = os.path.join(d, 'place', 'src', it.map)
+        out = run(check_args(it, d, mp))
+        adds = {}
+        for f in REG_FILES:
+            with open(os.path.join(d, f), 'r+b') as fh:
+                fh.seek(base[f])
+                adds[f] = fh.read()
+                fh.truncate(base[f])
+        mapraw = None
+        if os.path.exists(mp):
+            mapraw = open(mp, 'rb').read()
+            os.remove(mp)
+        return adds, mapraw, out
+    finally:
+        slots.put(d)
+
+
+def register_many(batch):
+    """(11 Dec) Register a batch like `for it in batch: register(it)`, but run check.py for every
+    item at once (INTQ_REG_JOBS), each against private copies of the binding files of the state
+    before the batch, then merge the results in queue order. An item whose object or results share
+    a name or an address with what an earlier item of the batch added is registered again, serially,
+    on the merged state, so the result is the serial one. Returns [(item, error or None)]."""
+    if REG_JOBS <= 1 or not batch:
+        return [(it, register(it)) for it in batch]
+    t0 = time.time()
+    sys.path.insert(0, os.path.join(D, 'tools'))
+    for it in batch:
+        for rel in sorted(set([it.full, it.old or it.full])):
+            filter_lines(os.path.join(EP1, 'decompiled.txt'), '  src/' + rel)
+            filter_lines(os.path.join(EP1, 'symbols_src.txt'), '  # src/' + rel)
+    shutil.rmtree(REGDIR, ignore_errors=True)
+    base = {f: os.path.getsize(os.path.join(EP1, f)) for f in REG_FILES}
+    # names the state before the batch already has: check.py's lookups are first-wins (setdefault)
+    # over these append-only files, so a later copy of such a name (e.g. every generated file's
+    # static _$E2) does not change another item's result; only names new to the tree count
+    # (per file: a name new to symbols.txt or to the placeholders changes another item's result
+    # even when, say, decompiled.txt already mentions it)
+    known = {}
+    for f in REG_FILES:
+        known[f] = set(open(os.path.join(EP1, f), encoding='latin-1').read().split())
+    import check as _check
+    known['map'] = set()
+    for lines in _check.src_map_lines(os.path.join(EP1, 'place', 'src')).values():
+        known['map'].update(l.split()[1] for l in lines if len(l.split()) > 1)
+    from concurrent.futures import ThreadPoolExecutor
+    res, nredo, rounds, pending = [], 0, 0, list(batch)
+    # rounds: every pending item is registered at once against the current state and merged in
+    # order up to the first one that shares a name or an address with an item merged before it in
+    # this round; the rest start a new round on the merged state (the first item of a round always
+    # merges). After INTQ_REG_ROUNDS rounds a clashing item is registered serially instead.
+    tspec = 0.0
+    while pending:
+        rounds += 1
+        last = rounds >= REG_ROUNDS
+        base = {f: os.path.getsize(os.path.join(EP1, f)) for f in REG_FILES}
+        if len(pending) == 1:
+            specs = [None]
+        else:
+            import queue
+            nj = min(REG_JOBS, len(pending))
+            slots = queue.Queue()
+            for j in range(nj):
+                slots.put(os.path.join(REGDIR, 'r%d_%d' % (rounds, j)))
+            t1 = time.time()
+            with ThreadPoolExecutor(nj) as ex:
+                specs = list(ex.map(lambda it: _spec_register(it, slots, base), pending))
+            tspec += time.time() - t1
+        seen_names, seen_spans = set(), []
+        k = 0
+        while k < len(pending):
+            it = pending[k]
+            clash = True
+            if specs[k] is not None:
+                adds, mapraw, out = specs[k]
+                maplines = mapraw.decode('latin-1').splitlines() if mapraw is not None else []
+                names, spans = _news({f: adds[f].decode('latin-1').splitlines() for f in REG_FILES},
+                                     maplines, known)
+                try:
+                    mine = _obj_names(it) | names
+                except Exception:
+                    mine = None
+                clash = mine is None or 'Traceback' in out or bool(mine & seen_names) or any(
+                    a < b + m and b < a + n for a, n in spans for b, m in seen_spans)
+                if clash and os.environ.get('INTQ_REG_DEBUG'):
+                    log('REGDEBUG %s: names %s spans %s' % (it.stem, sorted((mine or set()) & seen_names)[:5], [
+                        '%08X+%X' % (a, n) for a, n in spans for b, m in seen_spans if a < b + m and b < a + n][:5]))
+            if clash and k > 0 and not last:
+                break           # (a new round from this item on)
+            if clash:
+                if specs[k] is not None:
+                    nredo += 1
+                bk = {f: os.path.getsize(os.path.join(EP1, f)) for f in REG_FILES}
+                out = run(check_args(it, EP1, os.path.join(EP1, 'place', 'src', it.map)))
+                mp = os.path.join(EP1, 'place', 'src', it.map)
+                maplines = open(mp, encoding='latin-1').read().splitlines() if os.path.exists(mp) else []
+                adds = {}
+                for f in REG_FILES:
+                    with open(os.path.join(EP1, f), 'rb') as fh:
+                        fh.seek(bk[f])
+                        adds[f] = fh.read().decode('latin-1').splitlines()
+                names, spans = _news(adds, maplines, known)
+            else:
+                for f in REG_FILES:
+                    if adds[f]:
+                        with open(os.path.join(EP1, f), 'ab') as fh:
+                            fh.write(adds[f])
+                mp = os.path.join(EP1, 'place', 'src', it.map)
+                if mapraw is not None:
+                    with open(mp, 'wb') as fh:
+                        fh.write(mapraw)
+            seen_names |= names
+            seen_spans += spans
+            it.newnames = names      # (fsplit: who added the name a first difference references)
+            it.newspans = list(getattr(_news, 'allspans', []))
+            res.append((it, register_tail(it, out)))
+            k += 1
+        pending = pending[k:]
+        if pending:     # (what this round merged is now part of the state)
+            for f in REG_FILES:
+                known[f] = set(open(os.path.join(EP1, f), encoding='latin-1').read().split())
+            known['map'] |= seen_names
+        shutil.rmtree(REGDIR, ignore_errors=True)
+    log('REGISTER %d in %d round(s)%s (check.py at once %.1f s, all %.1f s)' % (
+        len(batch), rounds, (', %d serially' % nredo) if nredo else '', tspec, time.time() - t0))
+    layout.source_index(refresh=True)
+    shutil.rmtree(REGDIR, ignore_errors=True)
+    return res
+
+
+def register_tail(it, out, refresh=False):
+    with open(it.logpath(), 'a') as f:
+        f.write('\n--- register\n' + out)
+    if 'Traceback' in out:
+        return 'check.py failed'
+    m = re.search(r'^BINDING CONFLICT .*$', out, re.M)
+    if m:
+        return m.group(0)[:200]
+    dest = os.path.join(EP1, 'src', it.full)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    shutil.copy(it.src, dest)
+    if it.old and it.old != it.full:
+        os.remove(os.path.join(EP1, 'src', it.old))
+    if refresh:
+        layout.source_index(refresh=True)
+    return None
+
+
 def finalize(confirm=False, msvc=True, lld=None):
     t0 = time.time()
     r = _finalize(confirm, msvc, lld)
@@ -299,6 +613,24 @@ def lld_precheck():
     return verdict, out
 
 
+class Stages:
+    """(11 Dec) per-stage wall time of a finalize: one 'TIMING stages a=1.2 b=...' line."""
+
+    def __init__(self):
+        self.t = time.time()
+        self.parts = []
+
+    def __call__(self, name):
+        now = time.time()
+        self.parts.append('%s=%.1f' % (name, now - self.t))
+        self.t = now
+
+    def log(self):
+        if self.parts:
+            log('TIMING stages ' + ' '.join(self.parts))
+            self.parts = []
+
+
 def _finalize(confirm=False, msvc=True, lld=None):
     """Regenerate, upload what changed, build. Returns (identical, output).
     With INTQ_PRECHECK=1 a pre-check that is not IDENTICAL returns before the build, unless
@@ -307,33 +639,46 @@ def _finalize(confirm=False, msvc=True, lld=None):
     runs later on a snapshot), lld=False runs the MSVC build without a pre-check."""
     state['precheck'] = None
     state['prepfail'] = False
+    snap_barrier()
+    st = Stages()
     run([PY, os.path.join(D, 'tools', 'addstarts.py')])
+    st('addstarts')
     shutil.rmtree(os.path.join(EP1, 'scaffold', 'text'), ignore_errors=True)
     out = run([PY, os.path.join(D, 'tools', 'gen_scaffold.py'), os.path.join(D, 'work', 'reference.exe'),
                os.path.join(D, 'work', 'functions_all.tsv'), os.path.join(EP1, 'scaffold'),
                os.path.join(EP1, 'decompiled.txt'), os.path.join(EP1, 'place', 'libs', 'ranges.txt')])
+    st('gen_scaffold')
     if 'overlaps' in out:
         return False, out
     # (coverage overcounts and oversized vtables: tools/audit.py; new findings fail)
-    r = subprocess.run([PY, os.path.join(D, 'tools', 'audit.py'), '--check'], capture_output=True)
+    # (11 Dec: audit, mkdrops, mkalias and mkincludes read the registered tree and the scaffold and
+    # each write their own outputs: run at once, ~4 s instead of ~10 s)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex:
+        fa = ex.submit(subprocess.run, [PY, os.path.join(D, 'tools', 'audit.py'), '--check'], capture_output=True)
+        fd = ex.submit(sh, 'mkdrops.sh')
+        fl = ex.submit(run, [PY, os.path.join(D, 'tools', 'mkalias.py'), EP1])
+        fi = ex.submit(run, [PY, os.path.join(D, 'tools', 'mkincludes.py'), EP1])
+        r, _, a, inc = fa.result(), fd.result(), fl.result(), fi.result()
+    st('audit+mkdrops+mkalias+mkincludes')
     if r.returncode:
         return False, out + (r.stdout + r.stderr).decode(errors='replace')
-    sh('mkdrops.sh')
-    a = run([PY, os.path.join(D, 'tools', 'mkalias.py'), EP1])
     if 'mkalias:' in a or 'Traceback' in a:
         return False, out + a     # (no alias files: the link would fail with LNK1104)
-    inc = run([PY, os.path.join(D, 'tools', 'mkincludes.py'), EP1])
     if 'mkincludes:' in inc or 'Traceback' in inc:
         return False, out + inc   # (stale srcinc*.rsp would keep /INCLUDEs of removed names)
     out += run([PY, os.path.join(D, 'tools', 'sync.py')])
+    st('sync')
     pv, pout = None, ''
     if (PRECHECK in ('1', 'shadow')) if lld is None else lld:
+        st.log()
         pv, pout = lld_precheck()
         state['prepfail'] = 'prep (build.bat compile/place) failed' in pout or 'flagcheck refused' in pout
         if not msvc:
             return pv == 'IDENTICAL', out + '\n--- lld pre-check (tools/lldcheck.py)\n' + pout
         if PRECHECK == '1' and pv != 'IDENTICAL' and not (confirm and PRECHECK_CONFIRM):
             return False, out + '\n--- lld pre-check (tools/lldcheck.py), MSVC build skipped\n' + pout
+    st.log()
     out += sh('build.sh')
     ok = bool(re.search(r'^IDENTICAL', out, re.M)) and 'BUILD FAILED' not in out
     if pv is not None:
@@ -417,6 +762,7 @@ PLACED = os.path.join(D, 'buildroot', 'SC4000Projects', 'Ep1', 'out', 'ReleaseSR
 
 
 def full_check(why):
+    snap_barrier()
     for p in glob.glob(os.path.join(PLACED, '*.obj')):
         os.remove(p)
     # (the MSVC build decides here, whatever the pre-check says; fast mode skips the pre-check)
@@ -433,6 +779,7 @@ def full_check(why):
 
 
 def process(batch):
+    snap_barrier()
     if state['stopped'] or os.path.exists(STOP):
         state['stopped'] = True
         for it in batch:
@@ -625,7 +972,32 @@ def link_bat_lines(cdir):
             ['echo BUILD OK', 'exit /b 0', ':fail', 'echo BUILD FAILED', 'exit /b 1'])
 
 
+SNAPS = {}      # snapshot folder -> future of its creation (11 Dec: made in the background)
+_snapper = []
+
+
 def obj_snapshot(tag):
+    """(11 Dec) Starts _obj_snapshot in a background thread and returns its folder at once; the
+    link inputs are only rewritten by the next finalize/full check/exclusion, which call
+    snap_barrier() first, so the snapshot overlaps the next batch's registration."""
+    if not _snapper:
+        from concurrent.futures import ThreadPoolExecutor
+        _snapper.append(ThreadPoolExecutor(1))
+    d = os.path.join(MSNAP, tag)
+    SNAPS[d] = _snapper[0].submit(_obj_snapshot, tag)
+    return d
+
+
+def snap_barrier(d=None):
+    """Wait for the background snapshot of `d` (None: all of them)."""
+    for k in ([d] if d else list(SNAPS)):
+        f = SNAPS.get(k)
+        if f is not None:
+            f.result()
+            SNAPS.pop(k, None)
+
+
+def _obj_snapshot(tag):
     """The link inputs as the last prep left them, hard-linked into buildroot/msnap/<tag> (build.bat
     and sync.py only ever delete and recreate those objects; syms.obj, simcity4.res, the response
     files and pefix are rewritten in place, so they are copied). ~1.5 s for ~13,800 objects."""
@@ -663,6 +1035,7 @@ def obj_snapshot(tag):
 def msvc_link(d):
     """(thread) MSVC link + pefix of a snapshot in the container; (identical, seconds, detail)."""
     t0 = time.time()
+    snap_barrier(d)
     import cjob
     try:
         cjob.run(CMSNAP + '\\' + os.path.basename(d) + '\\run.bat', timeout=1500)
@@ -686,6 +1059,7 @@ def msvc_link(d):
 
 def drop_snap(s):
     if s.get('snap'):
+        snap_barrier(s['snap'])
         shutil.rmtree(s['snap'], ignore_errors=True)
         s['snap'] = None
 
@@ -783,6 +1157,7 @@ def libfalse(it):
 
 
 def apply_excl(it, excl):
+    snap_barrier()
     with open(os.path.join(EP1, 'place', 'exclude.txt'), 'a') as f:
         f.write(excl + '\n')
     log('EXCL  %s: %s' % (it.stem, ' '.join(l.split()[0] for l in excl.splitlines())))
@@ -827,8 +1202,7 @@ def fprocess(batch, known_bad=False):
     j = Journal(batch)
     live = []
     bad = False
-    for it in batch:
-        err = register(it)
+    for it, err in register_many(batch):
         if err:
             log('FAIL  %s: %s' % (it.stem, err))
             bad = True
@@ -848,10 +1222,18 @@ def fprocess(batch, known_bad=False):
         state['nstate'] = state.get('nstate', 0) + 1
         tag = 's%03d' % state['nstate']
         s = dict(kind='chain', tag=tag, items=live, journal=j, status='waiting', future=None,
-                 snap=obj_snapshot(tag))
+                 snap=None)
+        # (11 Dec) a snapshot (~10 s of hard links on the critical path) only while fewer than
+        # INTQ_CHAIN_LINKS accepted states wait for or run their MSVC link: a newer state's link
+        # confirms the older ones, and the final full build confirms them all anyway
+        if sum(1 for c in CHAIN if c['status'] in ('waiting', 'running')) < CHAIN_LINKS:
+            s['snap'] = obj_snapshot(tag)
+        else:
+            s['status'] = 'nolink'
         CHAIN.append(s)
         state['ok_builds'] = state.get('ok_builds', 0) + 1
-        log('PASS  batch of %d: lld IDENTICAL, accepted as %s (MSVC link of its snapshot pending)' % (len(live), tag))
+        log('PASS  batch of %d: lld IDENTICAL, accepted as %s (%s)' % (len(live), tag, 'MSVC link of its snapshot pending'
+            if s['snap'] else 'confirmed by a later MSVC link or the final build'))
         pump()
         return True
     for it in live:
@@ -859,7 +1241,23 @@ def fprocess(batch, known_bad=False):
             f.write('\n--- build of a batch of %d\n%s' % (len(live), out))
     verdict = state.get('precheck')
     snap = None
-    if len(live) == 1 and verdict in ('DIFFERENT', 'ERROR') and not state.get('prepfail') and PRECHECK_CONFIRM:
+    sure = None
+    if len(live) == 1 and verdict == 'DIFFERENT' and CONFIRM_SKIP:
+        # (11 Dec) lld's first difference pins it on this file: inside its own object, or at a
+        # relocation to a name only its registration added. Recorded as an lld verdict, no MSVC link.
+        it0 = live[0]
+        m = re.search(r'first difference: \S+ 0x[0-9A-Fa-f]+ in obj\\src\\(\S+?)\.obj', out)
+        if m and os.path.splitext(it0.name)[0].upper() == m.group(1).upper():
+            sure = 'first difference in its own object'
+        else:
+            sym = reloc_at_first_difference(out)
+            tva = getattr(reloc_at_first_difference, 'target', None) if sym else None
+            if sym and sym in getattr(it0, 'newnames', ()):
+                sure = 'first difference at a reference to %s, which it adds' % sym
+            elif tva and any(a <= tva < a + n for a, n in getattr(it0, 'newspans', ())):
+                sure = 'first difference at a reference to %08X, where it adds a binding or range' % tva
+    if len(live) == 1 and verdict in ('DIFFERENT', 'ERROR') and not state.get('prepfail') and PRECHECK_CONFIRM \
+            and not sure:
         state['nconf'] = state.get('nconf', 0) + 1
         snap = obj_snapshot('c%03d' % state['nconf'])       # (the failing state, for MSVC's opinion)
     j.undo()
@@ -889,6 +1287,8 @@ def fprocess(batch, known_bad=False):
         pump()
     else:        # (no link ran: a compile or scaffold failure, which the MSVC build repeats; or CONFIRM=0)
         only_lld = verdict in ('DIFFERENT', 'ERROR') and not state.get('prepfail')
+        if sure:
+            log('BAD   %s: recorded from the lld verdict (%s; INTQ_CONFIRM_SKIP=1 set)' % (it.stem, sure))
         record_bad(it, ('lld pre-check only: ' if only_lld else '') + why)
     return False
 
@@ -903,6 +1303,27 @@ def fsplit(live, out):
         if r:
             va = int(r.group(1), 16)
             sus = [it for it in live if any(a <= va < a + n for a, n in item_ranges(it))][-1:]
+    if not sus and len(live) > 1:
+        # (11 Dec) a first difference in another object (a library's, an integrated source's) at a
+        # relocation: the items that newly bound/defined/placeholdered the symbol it references, or
+        # whose objects reference it, go out first, all at once, and are then tried one by one
+        sym = reloc_at_first_difference(out)
+        if sym:
+            many = [it for it in live if sym in getattr(it, 'newnames', ())]
+            tva = getattr(reloc_at_first_difference, 'target', None)
+            if not many and tva:     # (or added a binding or range at the address the original uses)
+                many = [it for it in live if any(a <= tva < a + n for a, n in getattr(it, 'newspans', ()))]
+            if not many:     # (or whose objects define it: the link may take their copy)
+                many = [it for it in live if sym in obj_defs_cached(it)]
+            if many and len(many) <= max(1, len(live) // 2):
+                log('BLAME %s: %s at the first difference, which %s; the batch without %s first' % (
+                    ' '.join(it.stem for it in many), sym,
+                    'they add' if any(sym in getattr(it, 'newnames', ()) for it in many) else 'they add or define',
+                    'them' if len(many) > 1 else 'it'))
+                whole = fprocess([it for it in live if it not in many])
+                for it in many:
+                    fprocess([it])
+                return False
     if sus and len(live) > 1:
         log('BLAME %s: the first difference is in its object; the batch without it first' % sus[0].stem)
         whole = fprocess([it for it in live if it is not sus[0]])
@@ -912,6 +1333,62 @@ def fsplit(live, out):
     whole = fprocess(live[:half])
     fprocess(live[half:], known_bad=whole)
     return False
+
+
+def reloc_at_first_difference(out):
+    """The symbol a relocation at lldcheck's first difference refers to ("first difference: .text
+    0x.. in obj\\libs\\x.obj:(.text$VA)+0xN"), from the build's object; None if not one."""
+    m = re.search(r'first difference: \S+ 0x[0-9A-Fa-f]+ in obj\\(\S+?\.obj):\((\S+?)\)\+0x([0-9A-Fa-f]+)', out)
+    if not m:
+        return None
+    try:
+        import coff
+        obj = coff.Obj(os.path.join(OBJB, *m.group(1).split('\\')))
+        off = int(m.group(3), 16)
+        for sec in obj.sections:
+            if sec.name != m.group(2):
+                continue
+            for roff, si, typ in sec.relocs:
+                if roff <= off < roff + 4 and si in obj.symbols:
+                    reloc_at_first_difference.target = None
+                    try:     # (where the original's reference goes: REL32 or DIR32 at .text$<VA>+roff)
+                        fva = int(m.group(2).split('$')[1][:8], 16) + roff
+                        import gen_scaffold
+                        if not _ref_secs:
+                            _ref_secs.append(gen_scaffold.load_pe(os.path.join(D, 'work', 'reference.exe')))
+                        for sva, _vs, blob in _ref_secs[0].values():
+                            if sva <= fva < sva + len(blob) - 3:
+                                v = int.from_bytes(blob[fva - sva:fva - sva + 4], 'little')
+                                reloc_at_first_difference.target = (fva + 4 + v) & 0xFFFFFFFF if typ == 0x14 else v
+                    except Exception:
+                        pass
+                    return obj.symbols[si].name
+    except Exception:
+        return None
+    return None
+
+
+_ref_secs = []
+
+
+def obj_defs_cached(it):
+    if not hasattr(it, 'objdefs'):
+        try:
+            import coff
+            obj = coff.Obj(os.path.join(D, 'work', it.stem + '.obj'))
+            it.objdefs = {x.name for x in obj.symbols.values() if x.defined and x.external}
+        except Exception:
+            it.objdefs = set()
+    return it.objdefs
+
+
+def obj_names_cached(it):
+    if not hasattr(it, 'objnames'):
+        try:
+            it.objnames = _obj_names(it)
+        except Exception:
+            it.objnames = set()
+    return it.objnames
 
 
 def disagree_redo():
@@ -982,6 +1459,14 @@ def fast_main(ready, size):
         return fast_end_serial()
     if state['stopped']:
         # the tree must be MSVC-confirmed: wait for the newest state's link; undo what it rejects
+        if CHAIN and CHAIN[-1]['status'] == 'nolink':
+            # (accepted without a link of its own: prepare the tree again, snapshot it, link it)
+            ok, _out = finalize(msvc=False, lld=True)
+            if ok:
+                CHAIN[-1]['snap'] = obj_snapshot(CHAIN[-1]['tag'])
+                CHAIN[-1]['status'] = 'waiting'
+            else:
+                state['disagree'] = CHAIN[-1]
         pump(wait=True)
         if state.get('disagree'):
             state.pop('disagree')
@@ -1006,6 +1491,13 @@ def fast_main(ready, size):
             pump(wait=True)
             if state.get('disagree'):
                 state.pop('fullcheck_failed', None)
+                disagree_redo()
+                return fast_end_serial()
+            if any(c['status'] == 'nolink' for c in CHAIN):
+                # (states accepted without a link of their own: any of them may be the one MSVC
+                # rejects; undo them all and redo them with the serial procedure)
+                state.pop('fullcheck_failed', None)
+                state['disagree'] = CHAIN[-1]
                 disagree_redo()
                 return fast_end_serial()
             log('final MSVC build NOT IDENTICAL, the MSVC links of the accepted states IDENTICAL: '
@@ -1071,6 +1563,77 @@ def drop_overlaps(ready):
     return out
 
 
+def scaffold_preflight(ready):
+    """(11 Dec) gen_scaffold's data-hole check per item, before any registration: a placed data
+    range that leaves its section (e.g. a "bss" object inside the file-backed part of .data) or
+    overlaps a range the tree already places makes gen_scaffold refuse the whole batch, and finding
+    such items one by one cost a full re-registration of the batch each (the 11 Dec slow run:
+    9 x ~190 s). Fails them at once; returns the rest."""
+    sys.path.insert(0, os.path.join(D, 'tools'))
+    import bisect
+    import gen_scaffold
+    t0 = time.time()
+    secs = gen_scaffold.load_pe(os.path.join(D, 'work', 'reference.exe'))
+    rva, rsize, _ = secs['.rdata']
+    dva, dsize, ddata = secs['.data']
+    init_end = dva + len(ddata)
+    v1, s1, _ = secs['.data1']
+    bounds = {'rdata': (rva, rva + rsize), 'data': (dva, init_end), 'bss': (init_end, dva + dsize),
+              'data1': (v1, v1 + s1)}
+    tree = {k: [] for k in bounds}      # kind -> sorted [(va, size, owner src)]
+    for path in (os.path.join(EP1, 'decompiled.txt'), os.path.join(EP1, 'place', 'libs', 'ranges.txt')):
+        for line in open(path):
+            body, _, comment = line.partition('#')
+            tok = body.split()
+            if len(tok) > 2 and tok[2] in tree:
+                tree[tok[2]].append((int(tok[0], 16), int(tok[1], 16), comment.split()[-1] if comment.split() else ''))
+    for k in tree:
+        tree[k].sort()
+    out = []
+    for it in ready:
+        own = ('src/' + it.full, 'src/' + (it.old or it.full))
+        err = None
+        try:
+            txt = open(it.logpath(), encoding='utf-8', errors='replace').read().split('\n--- ')[0]
+        except OSError:
+            txt = ''
+        for m in re.finditer(r'^PLACE\s+([0-9A-F]{8})\s+(\d+)\s+(\w+)', txt, re.M):
+            va, n, kind = int(m.group(1), 16), int(m.group(2)), m.group(3)
+            if kind not in bounds:
+                continue
+            if kind in ('rdata', 'data'):       # (check.py's kind_at: the original's section at va decides)
+                if rva <= va < rva + rsize:
+                    kind = 'rdata'
+                elif dva <= va < dva + dsize:
+                    kind = 'data' if va < init_end else 'bss'
+            lo, hi = bounds[kind]
+            if va < lo or va + n > hi:
+                err = 'range %08X+%X (%s) leaves its section (gen_scaffold would refuse the build)' % (va, n, kind)
+                break
+            lst = tree[kind]
+            k = bisect.bisect_left(lst, (va, -1, ''))
+            js = list(range(max(0, k - 2), k))
+            j = k
+            while j < len(lst) and lst[j][0] < va + n:
+                js.append(j)
+                j += 1
+            for j in js:
+                a, sz, who = lst[j]
+                if (a, sz) != (va, n) and who not in own and a < va + n and va < a + sz:
+                    err = 'range %08X+%X (%s) overlaps %08X+%X of %s (gen_scaffold would refuse the build)' % (
+                        va, n, kind, a, sz, who)
+                    break
+            if err:
+                break
+        if err:
+            log('FAIL  %s: %s' % (it.stem, err))
+            record_bad(it, err)
+        else:
+            out.append(it)
+    log('TIMING preflight %d files %.1f s' % (len(ready), time.time() - t0))
+    return out
+
+
 def fast_prechecks(items):
     """Queue hygiene, then dec.sh for the rest, INTQ_JOBS at once. Returns the ready items."""
     classes()
@@ -1100,7 +1663,7 @@ def fast_prechecks(items):
             ready.append(it)
     ready = drop_overlaps(ready)
     log('TIMING prechecks %d files %.0f s (%d at once)' % (len(todo), time.time() - t0, PJOBS))
-    return ready
+    return scaffold_preflight(ready)
 
 
 def main():
@@ -1124,6 +1687,7 @@ def main():
         log('MODE  fast (INTQ_MODE=serial: the serial procedure); batch %d, %d..%d; %d MSVC links at once'
             % (size, BATCH_MIN, BATCH_MAX, MSVC_JOBS))
         fast_main(fast_prechecks(items), size)
+        snap_barrier()
         for d in glob.glob(os.path.join(MSNAP, '*')):
             shutil.rmtree(d, ignore_errors=True)
         if state['stopped'] and os.path.exists(STOP):

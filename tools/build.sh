@@ -1,5 +1,6 @@
 #!/bin/sh
 # Build in the container and compare the result with the reference image.
+# (The XP-VM original of this script is preserved in tools/vm/.)
 D=$(cd "$(dirname "$0")/.." && pwd)
 R=$D/buildroot   # the build tree: the only folder mounted in the container
 bat='C:\SimCity4\SC4000Projects\Ep1\build.bat'

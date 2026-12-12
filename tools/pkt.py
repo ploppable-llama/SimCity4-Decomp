@@ -22,6 +22,8 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shell import SH  # noqa: E402
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEG = re.compile(r'^#pragma code_seg\("\.text\$([0-9A-Fa-f]{8})"\)\s*$', re.M)
 GHIDRA = os.path.join(D, 'ext', 'win', 'artifacts', 'code', 'SimCity4-deep', 'functions')
@@ -52,7 +54,7 @@ _dec = {}
 
 def dec_notes(path):
     if path not in _dec:
-        out = sh(['sh', 'tools/dec.sh', path])
+        out = sh([SH, 'tools/dec.sh', path])
         keep = [l for l in out.splitlines()
                 if re.match(r'(WRONG|TAKEN|EXTRA)\b', l) or ' error ' in l or l.startswith('==')]
         _dec[path] = '\n'.join(keep[:40])
@@ -107,6 +109,11 @@ def register_args(va, size):
     insns = list(md.disasm(code, a))
     # a push of a register the function never pops is an argument push, i.e. a read
     popped = {full(i.reg_name(r)) for i in insns if i.mnemonic == 'pop' for r in i.regs_access()[1]}
+    if any(i.mnemonic == 'leave' for i in insns):
+        popped.add('ebp')           # leave restores ebp: a frame-pointer prologue saves it
+    if len(insns) > 1 and insns[0].mnemonic == 'push' and insns[0].op_str == 'ebp' and \
+            insns[1].mnemonic == 'mov' and insns[1].op_str == 'ebp, esp':
+        popped.add('ebp')           # push ebp; mov ebp, esp: a frame, not an argument push
     for i in insns:
         if i.mnemonic == 'push' and i.operands and i.operands[0].type == x86.X86_OP_REG:
             n = full(i.reg_name(i.operands[0].reg))
@@ -120,6 +127,8 @@ def register_args(va, size):
             if i.mnemonic in ('push', 'pop'):
                 continue
             break
+        if i.mnemonic in ('pushal', 'pushad', 'pushfd', 'pushfl'):
+            continue                # saves every register: not an argument read
         rd, wr = i.regs_access()
         same = len(i.operands) == 2 and i.mnemonic in ('xor', 'sub', 'mov') and \
             i.operands[0].type == i.operands[1].type == x86.X86_OP_REG and i.operands[0].reg == i.operands[1].reg
@@ -149,7 +158,7 @@ def known_callees(asm, limit=12):
     if _NAMES is None:
         _NAMES = {}
         for l in open(os.path.join(D, 'reconstruction', 'decompiled.txt'), encoding='utf-8', errors='replace'):
-            m = re.match(r'([0-9A-F]{8}) \d+ text\s+#\s+(\S+)\s+(src/\S+)', l)
+            m = re.match(r'([0-9A-F]{8}) [0-9A-F]+ text\s+#\s+(\S+)\s+(src/\S+)', l)
             if m:
                 _NAMES[int(m.group(1), 16)] = (m.group(2), m.group(3))
     out, seen = [], set()
@@ -188,6 +197,31 @@ def neighbour_flags(a):
             flags = first if first.startswith('// flags') else '(no flags line: game /O2)'
             out.append('%08X %s: %s' % (va, os.path.basename(src), flags))
     return '; '.join(out)
+
+
+MILES = (0x864E00, 0x874340)      # the Miles Sound System objects: much of it built with VC6
+
+
+def range_flags_hint(a, lo=MILES[0], hi=MILES[1], name='Miles Sound System'):
+    """For a VA in [lo, hi): which flags lines the integrated functions of that range use, most common
+    first, so a packet can say "try vc6" even when the two nearest neighbours disagree."""
+    if not lo <= a < hi:
+        return ''
+    neighbour_flags(lo)             # loads _NEIGH
+    count, cache = collections.Counter(), {}
+    for va, src in _NEIGH:
+        if lo <= va < hi:
+            if src not in cache:
+                p = os.path.join(D, 'reconstruction', src)
+                first = open(p, encoding='utf-8', errors='replace').readline().strip() if os.path.exists(p) else ''
+                cache[src] = first if first.startswith('// flags') else '(no flags line: game /O2)'
+            count[cache[src]] += 1
+    if not count:
+        return ''
+    tot = sum(count.values())
+    return ('hint: VA in the %s range (0x%X-0x%X); its %d integrated functions use: %s. Try the vc6 line '
+            'first when a cl 7.1 build differs in register use, imul vs shifts or tail calls.' % (
+                name, lo, hi, tot, '; '.join('%d x %s' % (n, f) for f, n in count.most_common(3))))
 
 
 SLIM = False      # --slim: near functions get no full assembly / source copy / Ghidra; diffs capped
@@ -266,9 +300,20 @@ def one(row, outdir):
                          'often a sign of wrong code: check that block against the asm first): '
                          + ' | '.join(d.strip() for d in dead[:3]))
     try:
+        known_callees('')           # loads the integrated set (reconstruction/decompiled.txt)
+        if int(va, 16) in _NAMES:
+            parts.insert(1, 'WARNING: already integrated (reconstruction/%s): nothing to match. Only a clean '
+                            'rewrite of a volatile/asm source is wanted (./sc4 submit --replaces-volatile).'
+                         % _NAMES[int(va, 16)][1])
+    except Exception:
+        pass
+    try:
         hint = neighbour_flags(int(va, 16))
         if hint:
             parts.append('neighbours: ' + hint)
+        rh = range_flags_hint(int(va, 16))
+        if rh:
+            parts.append(rh)
     except Exception:
         pass
     try:
@@ -283,8 +328,10 @@ def one(row, outdir):
         pass
     try:
         asm = original_asm(va, int(row['size'] or 0))
-        if re.search(r'\bleave\b', asm) or re.search(r'\s8d742600\s', asm):
-            parts.append('WARNING: the original uses `leave` or GNU-assembler filler (lea esi,[esi]): this is probably '
+        # (`leave` alone is not a sign: VC6 frame-pointer code uses it, e.g. the Miles Sound System
+        # objects; GNU-assembler filler lea esi,[esi+0] is never emitted by MSVC/ICL)
+        if re.search(r'\s8d742600\s', asm):
+            parts.append('WARNING: the original uses GNU-assembler filler (lea esi,[esi]): this is probably '
                          'not MSVC/ICL output (hand-written or gcc-built library code). Try a couple of flags lines; '
                          'if none comes close, leave a note and move on.')
         regs = register_args(va, int(row['size'] or 0))

@@ -52,9 +52,25 @@ def tree_problems(root):
                     yield p, why
 
 
+def tree_problems_parallel(roots, jobs=16):
+    """tree_problems over several roots, the same result in the same order; the files are read by
+    `jobs` threads (11 Dec: ~26,000 opens took ~4-10 s serially, before every pre-check and build)."""
+    todo = []
+    for root in roots:
+        for d, _, files in os.walk(root):
+            parts = os.path.relpath(d, root).replace(os.sep, '/').lower().split('/')
+            for f in files:
+                if f.lower().endswith(('.c', '.cpp')):
+                    todo.append((os.path.join(d, f), parts[0] in ('vc6', 'icl')))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(jobs) as ex:
+        whys = list(ex.map(lambda a: problem(*a), todo))
+    return [(p, why) for (p, _s), why in zip(todo, whys) if why]
+
+
 def main(args):
     if args[:1] == ['--tree']:
-        bad = [x for root in args[1:] if os.path.isdir(root) for x in tree_problems(root)]
+        bad = tree_problems_parallel([root for root in args[1:] if os.path.isdir(root)])
     else:
         bad = [(p, why) for p in args for why in [problem(p)] if why]
     for p, why in bad[:20]:

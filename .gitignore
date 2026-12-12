@@ -23,6 +23,7 @@ __pycache__/
 *.tmp
 *.err
 
+# --- proprietary, copyrighted or third-party inputs --------------------------
 # community RE repos and data (see docs/external_sources.md)
 /external/
 # the three toolchain zips in buildenv/ ARE tracked (icl60_ia32, vs2003_vc71, vc6);

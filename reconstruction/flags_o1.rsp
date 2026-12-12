@@ -1,1 +1,1 @@
-/Og /Os /Oy /Ob2 /Gs /GF /MT /W3 /Zl /Iinclude /IC:\SimCity4\ThirdParty\STLport-4.6.0\stlport
+/Og /Os /Oy /Ob2 /Gs /GF /MT /W3 /Zl /DSC4_SUPPORTS_MMX /DSC4_SUPPORTS_SSE /DSC4_SUPPORTS_3DNOW /Iinclude /IC:\SimCity4\ThirdParty\STLport-4.6.0\stlport

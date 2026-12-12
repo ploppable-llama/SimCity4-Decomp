@@ -36,3 +36,107 @@ sub12110930_00A797D0_m	4ab4e45723b519144736752201eb87f4fd456fb9	range 00BACFD4+1
 sub12110930_00A79800_m	3e84b640eb9dd08c69570f9bb6f3b831ab20a06b	range 00BACFBC+10 overlaps or leaves its section
 sub12110930_00A79860_m	0861197346c150e859d6bde9f054e72a81d7f9b0	range 00BACFB0+10 overlaps or leaves its section
 sub12110930_00A798C0_m	cb4b137966491734da1f29e54d518e3c22d575cf	range 00BACFEC+10 overlaps or leaves its section
+sub12112103_008627B0_m	0a4dca0d9efb3f2a629ee1f0c089aefe2c668007	first difference: .text 0x00407A6D in obj\libs\collate.obj:(.text$00407A50)+0x1D PRECHECK DIFFERENT
+sub12112103_00862DC0_m	969bdc2fdc896e8aef1a0112c43f91fe13bc6e72	first difference: .text 0x00407A6D in obj\libs\collate.obj:(.text$00407A50)+0x1D PRECHECK DIFFERENT
+sub12112103_00A72160_m	71b6397eaa351575eec8af5b9b71600f415cc45d	first difference: .text 0x005055F1 in obj\src\GM174_005055F0_M.obj:(.text$005055F0)+0x1 PRECHECK DIFFERENT
+sub12112103_00A722A0_m	415a4c6d6849697c665696a1aa8f0684848e2ef2	first difference: .text 0x005055F1 in obj\src\GM174_005055F0_M.obj:(.text$005055F0)+0x1 PRECHECK DIFFERENT
+sub12112103_00A70960_m	bf794006bf08993ce8ee5c21c7de4c891254bfd8	range 00B20E0C+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A727B0_m	cfa7e7f2905d29b239efb8c46f11dc46c7986e10	range 00B09988+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A72EA0_m	7049ea47d0f3606aa4fdfe91f5e34e3ad92a0321	range 00B0A59C+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A72EB0_m	e4f7d3b0c8fb8610c6c05a08c319af676c13cac6	range 00B0A5C8+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A73040_m	f214bf7ff08009c57f7f287f49d4978892dad863	range 00B0A684+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A73080_m	817e5086d8edb9e95ee2ac8bfc2d3d12de514ad1	range 00B0A69C+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A73840_m	0a2805e8078bbbd20fbad3a3164e57ff6ec2ba12	range 00B0A930+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A73870_m	ac379d2985b76aefe682c086896819f56558a979	range 00B0A940+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A74E20_m	907016de17c050660f735cc72636b12e10d29267	range 00B0D3E4+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A794E0_m	4f52e59d5b808b8befbe838d84b48a2297d22c8b	range 00B17AB4+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A794F0_m	a2d54eb3e4f01439b53949f6240b7d00c8ffd7fc	range 00B17AC4+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A79500_m	6253a89809b0d998d11090058a2da45f701db8c7	range 00B17AD4+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A795F0_m	3fe377669cd82f9307076cc384b9fc8b700eda26	range 00BACBE4+4 (bss) overlaps 00BAC198+A61 of locale_impl:?_S_count@_Loc_init@ios_base@_STL@@0JA (gen_scaffold would refuse the build)
+sub12112103_00A79620_m	21be865d4dbf7e0034e9ce11eb3194ef4c80b4ab	range 00BACBEC+10 (bss) overlaps 00BAC198+A61 of locale_impl:?_S_count@_Loc_init@ios_base@_STL@@0JA (gen_scaffold would refuse the build)
+sub12112103_00A797D0_m	f1d04115c37872ee37be1b0f930f942c464d81f1	range 00BACFD4+10 (bss) overlaps 00BACFC8+10 of src/game/_unsorted/SUB12110930_00A79770_M.cpp (gen_scaffold would refuse the build)
+sub12112103_00A79800_m	beb68adffb73f7897386cc83786a9b0c4ff9ef3b	range 00BACFBC+10 (bss) overlaps 00BACFB0+10 of src/game/_unsorted/SUB12110930_00A797A0_M.cpp (gen_scaffold would refuse the build)
+sub12112103_00A79860_m	d80a0c1741ee9b17ecd103751111d86090120c0d	range 00BACFA4+10 (bss) overlaps 00BACFB0+10 of src/game/_unsorted/SUB12110930_00A797A0_M.cpp (gen_scaffold would refuse the build)
+sub12112103_00A798C0_m	570a74fc9e62722f0add383e745e23e7bdd95229	range 00BACFEC+10 (bss) overlaps 00BACFE0+10 of src/game/_unsorted/SUB12110930_00A79830_M.cpp (gen_scaffold would refuse the build)
+sub12112103_008627B0_m	0a4dca0d9efb3f2a629ee1f0c089aefe2c668007	first difference: .text 0x00407A6D in obj\libs\collate.obj:(.text$00407A50)+0x1D PRECHECK DIFFERENT
+sub12112103_00862DC0_m	969bdc2fdc896e8aef1a0112c43f91fe13bc6e72	first difference: .text 0x00407A6D in obj\libs\collate.obj:(.text$00407A50)+0x1D PRECHECK DIFFERENT
+sub12112103_00A72160_m	71b6397eaa351575eec8af5b9b71600f415cc45d	first difference: .text 0x005055F1 in obj\src\GM174_005055F0_M.obj:(.text$005055F0)+0x1 PRECHECK DIFFERENT
+sub12112103_00A722A0_m	415a4c6d6849697c665696a1aa8f0684848e2ef2	first difference: .text 0x005055F1 in obj\src\GM174_005055F0_M.obj:(.text$005055F0)+0x1 PRECHECK DIFFERENT
+sub12112103_00A78FD1_m	60122e1775d1219e7c7c7a333e126aa5c11d81a8	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79118_m	f7e8ea01c4cb176c1e4f4e428bd48f67e6ea2482	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A7913A_m	11ed7ae4b5e601e056c1baeee4c95e2930628afe	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A7915A_m	364c4f30fcac5821a96ac01bab06062909c544b0	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A791B0_m	10464c83315a509884e3ef027ff79a4ae8971fb4	first difference: .text 0x009116DF in obj\src\RZUnicode.obj:(.text$0091169F)+0x40 PRECHECK DIFFERENT
+sub12112103_00A79260_m	0963ed4831f51589778b9ad7088ab42018304ba4	first difference: .text 0x009361F0 in obj\src\COMDirector9B2D3D2F.obj:(.text$009361D5)+0x1B PRECHECK DIFFERENT
+sub12112103_00A7926C_m	a40feed9cf55a247418e321e9c94dab8ddedbc5f	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79278_m	d0b048bc3c04a79823359d84e779e48b3f872522	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79293_m	5e00fe8fe2581174274d5a7dc37bdf2cbcb0b1cc	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A792F0_m	876184b5d96ded62a7047726a314b4ac307db4fe	first difference: .text 0x009361F0 in obj\src\COMDirector9B2D3D2F.obj:(.text$009361D5)+0x1B PRECHECK DIFFERENT
+sub12112103_00A793D6_m	031200011bf05cec69f9aa698f0cf0e9a69ab3ce	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A793F1_m	dd8f8bb4e49fd993441bed092a352212a16a8c28	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79438_m	506fb85cc07038a4b359149fefb29556c7b1a2a8	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79444_m	c16a55868119818273bf5e8683ce7f2d86237913	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A7991C_m	ab1f19d0dae7f785f111597e2eb26fd8f0c3d593	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+mg12112103_00A73C30_m	868fc370ee34a6d9dcf4deaac9b239cde6cc095d	first difference: .text 0x00664B88 in obj\src\COMDirector84FE3294.obj:(.text$00664B60)+0x28 PRECHECK DIFFERENT
+mg12112103_00A73D40_m	5a8d60031b6eba57cf713936f2c9b97ad0d838dc	first difference: .text 0x00664B88 in obj\src\COMDirector84FE3294.obj:(.text$00664B60)+0x28 PRECHECK DIFFERENT
+mg12112103_00A73D80_m	e189c4f50f9e91899eee4c188607eff4061f98f5	first difference: .text 0x00664B88 in obj\src\COMDirector84FE3294.obj:(.text$00664B60)+0x28 PRECHECK DIFFERENT
+mg12112103_00A73FB0_m	abd96df8552305f01ef076abe02005546d71571f	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A73FF0_m	51abd9f1f288242f47765c528ce21704c4a8ade9	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74030_m	833095d5daa058cbe01f35523dae37bb860184b8	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74070_m	397874175d2cbadb6435d9f436268c77c9e6afb9	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A740B0_m	3b9d3da811a039e64d2f749ed83911f4ab6f9ea1	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A740F0_m	54b419dde411b069279a420d4955d638f4251b38	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A746C0_m	8f4414b8f2f8aa1c53dc02af72980be58c8f1222	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74740_m	19f891cd8658cdd32befb0dbf4b506f76c96ebb3	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74A80_m	ae6a4d2c394bb83e7a5e3ef1a2e28cdb4800a547	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74B00_m	42037c4369d2730cc631719589b0a4b7440ed8e0	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74B90_m	fd326f78c2c01164b6ab5d3168d0d29c5bf5c5fa	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74BD0_m	a4e90d5cf940a5aa509136302c26d2670f89978d	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74C10_m	a1a21d926b091299628b3722b1e6da334d34391e	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74C60_m	2d625ecb91cd246ef34355a29844d699803e2255	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74CA0_m	19b17019095bbec4e39e322063e2f450758ee0a9	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A75110_m	c1113f0a664bafc64bf139cf739eea095fadf296	first difference: .text 0x007C5E37 in obj\src\MB_007C5E20_MUU.obj:(.text$007C5E20)+0x17 PRECHECK DIFFERENT
+mg12112103_00A78470_m	e28dc1a241792922927c2719740d57b0e5305aa8	first difference: .text 0x00825C68 in obj\src\COMDirector0B2EA939.obj:(.text$00825C40)+0x28 PRECHECK DIFFERENT
+sub12112103_00A70960_m	bf794006bf08993ce8ee5c21c7de4c891254bfd8	range 00B20E0C+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A727B0_m	cfa7e7f2905d29b239efb8c46f11dc46c7986e10	range 00B09988+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A72EA0_m	7049ea47d0f3606aa4fdfe91f5e34e3ad92a0321	range 00B0A59C+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A72EB0_m	e4f7d3b0c8fb8610c6c05a08c319af676c13cac6	range 00B0A5C8+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A73040_m	f214bf7ff08009c57f7f287f49d4978892dad863	range 00B0A684+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A73080_m	817e5086d8edb9e95ee2ac8bfc2d3d12de514ad1	range 00B0A69C+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A73840_m	0a2805e8078bbbd20fbad3a3164e57ff6ec2ba12	range 00B0A930+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A73870_m	ac379d2985b76aefe682c086896819f56558a979	range 00B0A940+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A74E20_m	907016de17c050660f735cc72636b12e10d29267	range 00B0D3E4+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A794E0_m	4f52e59d5b808b8befbe838d84b48a2297d22c8b	range 00B17AB4+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A794F0_m	a2d54eb3e4f01439b53949f6240b7d00c8ffd7fc	range 00B17AC4+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A79500_m	6253a89809b0d998d11090058a2da45f701db8c7	range 00B17AD4+4 (bss) leaves its section (gen_scaffold would refuse the build)
+sub12112103_00A795F0_m	3fe377669cd82f9307076cc384b9fc8b700eda26	range 00BACBE4+4 (bss) overlaps 00BAC198+A61 of locale_impl:?_S_count@_Loc_init@ios_base@_STL@@0JA (gen_scaffold would refuse the build)
+sub12112103_00A79620_m	21be865d4dbf7e0034e9ce11eb3194ef4c80b4ab	range 00BACBEC+10 (bss) overlaps 00BAC198+A61 of locale_impl:?_S_count@_Loc_init@ios_base@_STL@@0JA (gen_scaffold would refuse the build)
+sub12112103_00A797D0_m	f1d04115c37872ee37be1b0f930f942c464d81f1	range 00BACFD4+10 (bss) overlaps 00BACFC8+10 of src/game/_unsorted/SUB12110930_00A79770_M.cpp (gen_scaffold would refuse the build)
+sub12112103_00A79800_m	beb68adffb73f7897386cc83786a9b0c4ff9ef3b	range 00BACFBC+10 (bss) overlaps 00BACFB0+10 of src/game/_unsorted/SUB12110930_00A797A0_M.cpp (gen_scaffold would refuse the build)
+sub12112103_00A79860_m	d80a0c1741ee9b17ecd103751111d86090120c0d	range 00BACFA4+10 (bss) overlaps 00BACFB0+10 of src/game/_unsorted/SUB12110930_00A797A0_M.cpp (gen_scaffold would refuse the build)
+sub12112103_00A798C0_m	570a74fc9e62722f0add383e745e23e7bdd95229	range 00BACFEC+10 (bss) overlaps 00BACFE0+10 of src/game/_unsorted/SUB12110930_00A79830_M.cpp (gen_scaffold would refuse the build)
+sub12112103_008627B0_m	0a4dca0d9efb3f2a629ee1f0c089aefe2c668007	first difference: .text 0x00407A6D in obj\libs\collate.obj:(.text$00407A50)+0x1D PRECHECK DIFFERENT
+sub12112103_00862DC0_m	969bdc2fdc896e8aef1a0112c43f91fe13bc6e72	first difference: .text 0x00407A6D in obj\libs\collate.obj:(.text$00407A50)+0x1D PRECHECK DIFFERENT
+sub12112103_00A78FD1_m	60122e1775d1219e7c7c7a333e126aa5c11d81a8	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79118_m	f7e8ea01c4cb176c1e4f4e428bd48f67e6ea2482	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A7913A_m	11ed7ae4b5e601e056c1baeee4c95e2930628afe	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A7915A_m	364c4f30fcac5821a96ac01bab06062909c544b0	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A791B0_m	10464c83315a509884e3ef027ff79a4ae8971fb4	first difference: .text 0x009116DF in obj\src\RZUnicode.obj:(.text$0091169F)+0x40 PRECHECK DIFFERENT
+sub12112103_00A79260_m	0963ed4831f51589778b9ad7088ab42018304ba4	first difference: .text 0x009361F0 in obj\src\COMDirector9B2D3D2F.obj:(.text$009361D5)+0x1B PRECHECK DIFFERENT
+sub12112103_00A7926C_m	a40feed9cf55a247418e321e9c94dab8ddedbc5f	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79278_m	d0b048bc3c04a79823359d84e779e48b3f872522	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79293_m	5e00fe8fe2581174274d5a7dc37bdf2cbcb0b1cc	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A792F0_m	876184b5d96ded62a7047726a314b4ac307db4fe	first difference: .text 0x009361F0 in obj\src\COMDirector9B2D3D2F.obj:(.text$009361D5)+0x1B PRECHECK DIFFERENT
+sub12112103_00A793D6_m	031200011bf05cec69f9aa698f0cf0e9a69ab3ce	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A793F1_m	dd8f8bb4e49fd993441bed092a352212a16a8c28	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79438_m	506fb85cc07038a4b359149fefb29556c7b1a2a8	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A79444_m	c16a55868119818273bf5e8683ce7f2d86237913	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+sub12112103_00A7991C_m	ab1f19d0dae7f785f111597e2eb26fd8f0c3d593	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
+mg12112103_00A73C30_m	868fc370ee34a6d9dcf4deaac9b239cde6cc095d	first difference: .text 0x00664B88 in obj\src\COMDirector84FE3294.obj:(.text$00664B60)+0x28 PRECHECK DIFFERENT
+mg12112103_00A73D40_m	5a8d60031b6eba57cf713936f2c9b97ad0d838dc	first difference: .text 0x00664B88 in obj\src\COMDirector84FE3294.obj:(.text$00664B60)+0x28 PRECHECK DIFFERENT
+mg12112103_00A73D80_m	e189c4f50f9e91899eee4c188607eff4061f98f5	first difference: .text 0x00664B88 in obj\src\COMDirector84FE3294.obj:(.text$00664B60)+0x28 PRECHECK DIFFERENT
+mg12112103_00A73FB0_m	abd96df8552305f01ef076abe02005546d71571f	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A73FF0_m	51abd9f1f288242f47765c528ce21704c4a8ade9	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74030_m	833095d5daa058cbe01f35523dae37bb860184b8	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+mg12112103_00A74070_m	397874175d2cbadb6435d9f436268c77c9e6afb9	first difference: .text 0x00707DB6 in obj\src\GM1048_00707D90_M.obj:(.text$00707D90)+0x26 PRECHECK DIFFERENT
+i0312_00A7F8C0	1f99da29ad0ef68e267cfd20ac35ac6372832b24	range 00AE4D64+4 (rdata) overlaps 00AE4D60+8 of fstream:??_7?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@6B@ (gen_scaffold would refuse the build)

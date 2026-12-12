@@ -11,8 +11,10 @@
     ./sc4 packet <VA> [VA ...]          packet + start file for any function (a caller, a sibling)
     ./sc4 note <VA> "<text>"            leave what you learned for the next contributor (shown in packets)
     ./sc4 release <VA> [VA ...]         give back a function `next` reserved that you will not work on
+                                        (`next` leaves released/noted functions out for 12 h)
     ./sc4 check <file.cpp> [--json]     compile in the container and grade every function in the file
     ./sc4 submit <file.cpp> <VA> [VA ...] [--author NAME] [--model MODEL] [--fixes-bug WHAT] [--merge]
+                 [--replaces-volatile WHY] [--with-caller VA] [--dry-run]
                                         file a match (or an improved near miss) under submissions/
     ./sc4 status                        headline progress numbers
     ./sc4 readme                        regenerate README.md and its charts
@@ -59,11 +61,9 @@ def run(args, **kw):
 
 
 def bash():
-    """sh on Windows hosts lives in Git for Windows; elsewhere it is on PATH."""
-    for p in (shutil.which('sh'), r'C:\Program Files\Git\bin\sh.exe'):
-        if p and os.path.exists(p):
-            return p
-    return 'sh'
+    """sh on Windows hosts lives in Git for Windows; elsewhere it is on PATH (tools/shell.py)."""
+    from shell import sh_exe
+    return sh_exe()
 
 
 # ----------------------------------------------------------------- data
@@ -81,7 +81,7 @@ def va_list(path):
 
 def submitted():
     s = set()
-    for sub in ('match', 'improved'):
+    for sub in ('match', 'improved', 'merge'):
         d = os.path.join(SUBM, sub)
         if os.path.isdir(d):
             for f in os.listdir(d):
@@ -176,10 +176,51 @@ def queue_rows(db, exclude):
     return rows
 
 
-def excluded():
+def integrated_vas():
+    """VAs already built from source (reconstruction/decompiled.txt rows that name a src/ file): the
+    ground truth for "done", even when work/fndb.tsv has not been regraded since (merges, renames)."""
+    p = os.path.join(ROOT, 'reconstruction', 'decompiled.txt')
+    if not os.path.exists(p):
+        return set()
+    return {l[:8].upper() for l in open(p, encoding='utf-8', errors='replace')
+            if re.match(r'[0-9A-Fa-f]{8}\b', l) and re.search(r'\ssrc/\S+\s*$', l)}
+
+
+RELEASE_COOLDOWN = 12 * 3600      # seconds a released or noted function stays out of `next`
+
+
+def recently_given_up(now=None):
+    """VAs released here (.local/released.txt: VA and time) or noted (submissions/notes/<VA>_<time>.txt,
+    not yet integrated into the packets' "tried before") in the last RELEASE_COOLDOWN seconds."""
+    import time
+    now = now or time.time()
+    vas = set()
+    p = os.path.join(LOCAL, 'released.txt')
+    if os.path.exists(p):
+        for l in open(p, encoding='utf-8', errors='replace'):
+            w = l.split()
+            if len(w) >= 2 and now - float(w[1]) < RELEASE_COOLDOWN:
+                vas.add(w[0].upper())
+    nd = os.path.join(SUBM, 'notes')
+    for f in (os.listdir(nd) if os.path.isdir(nd) else []):
+        m = re.match(r'([0-9A-Fa-f]{8})_(\d{14})\.txt', f)
+        if m:
+            try:
+                t = time.mktime(time.strptime(m.group(2), '%Y%m%d%H%M%S'))
+            except ValueError:
+                continue
+            if now - t < RELEASE_COOLDOWN:
+                vas.add(m.group(1).upper())
+    return vas
+
+
+def excluded(include_released=False):
     ex = va_list(os.path.join(WORK, 'gx', 'mmx.txt')) | va_list(os.path.join(WORK, 'gx', 'hold.txt'))
     ex |= submitted()
     ex |= va_list(os.path.join(LOCAL, 'issued.txt'))
+    ex |= integrated_vas()
+    if not include_released:
+        ex |= recently_given_up()
     return ex
 
 
@@ -280,12 +321,14 @@ def cmd_next(a):
     --batch N    deal N functions at once; writes an index .local/batch_<time>.txt to work through
     --lane L     only functions of lane L (work/burn/lane_L.tsv: spill, sched, cond, small, stl, mix, regframe),
                  easiest first; with --batch the index groups them by diff kind
-    --from FILE  deal from a list of VAs (first column), in order, skipping ones already dealt"""
+    --from FILE  deal from a list of VAs (first column), in order, skipping ones already dealt
+    --include-released  also deal functions released (./sc4 release) or noted (./sc4 note) in the last
+                 12 hours; by default they stay out so `next` does not hand them straight back"""
     as_json = '--json' in a
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
     slim, nb = '--full' not in a, int(opt('--batch', 1))
     db = fndb()
-    ex = excluded()
+    ex = excluded('--include-released' in a)
     rows = queue_rows(db, ex)
     rnd = random.Random(int(opt('--seed')) if opt('--seed') else None)
     li = lane_info() if (opt('--lane') or nb > 1) else {}
@@ -366,6 +409,86 @@ def va_list_ordered(path):
 def strip_comments(text):
     """C/C++ source without // and /* */ comments (string literals kept), for the banned-word checks."""
     return re.sub(r'//[^\n]*|/\*.*?\*/|("(?:\\.|[^"\\])*")', lambda m: m.group(1) or ' ', text, flags=re.S)
+
+
+ASM_GUARDS = ('SC4_SUPPORTS_MMX', 'SC4_SUPPORTS_SSE', 'SC4_SUPPORTS_3DNOW')     # defined by flags*.rsp
+ASM_OK = os.path.join(WORK, 'gx', 'asmok.txt')
+
+
+def asm_ok_vas():
+    """VAs the owner allows inline asm for (work/gx/asmok.txt, policy of 11 Dec 2026)."""
+    if not os.path.exists(ASM_OK):
+        return set()
+    return {l.split()[0].upper() for l in open(ASM_OK, encoding='utf-8', errors='replace')
+            if l.strip() and not l.lstrip().startswith('#')}
+
+
+def asm_policy(code, vas):
+    """(why refused or None, uses asm) for comment-stripped source `code` submitted for `vas`.
+    __asm is allowed only in the first branch of `#ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW>` (or
+    `#if defined(...)`) that has an `#else` branch, never under any such #else, and only when
+    every VA is on work/gx/asmok.txt; including sc4_mmx.h (shared asm kernels) counts as asm."""
+    lines = re.sub(r'\\\r?\n', ' ', code).split('\n')      # join continued #define lines
+    stack = []      # [guard?, part ('if'/'else'), has asm in the if part]
+    uses = False
+    for line in lines:
+        s = line.strip()
+        m = re.match(r'#\s*(\w+)\s*(.*)', s)
+        d = m.group(1) if m else ''
+        if d in ('if', 'ifdef', 'ifndef'):
+            arg = m.group(2).strip()
+            df = re.fullmatch(r'defined\s*(?:\(\s*(\w+)\s*\)|\s(\w+))', arg) if d == 'if' else None
+            g = (d == 'ifdef' and arg in ASM_GUARDS) or bool(df and (df.group(1) or df.group(2)) in ASM_GUARDS)
+            stack.append([g, 'if', False])
+            continue
+        if d == 'elif':
+            if stack and stack[-1][0]:
+                return 'no #elif in a SC4_SUPPORTS_* guard', True
+            continue
+        if d == 'else':
+            if stack:
+                stack[-1][1] = 'else'
+            continue
+        if d == 'endif':
+            if stack:
+                g, part, had = stack.pop()
+                if g and had and part != 'else':
+                    return '__asm under #ifdef SC4_SUPPORTS_* needs an #else branch with portable C/C++', True
+            continue
+        if re.search(r'#\s*include\s*[<"]sc4_mmx\.h[>"]', s):
+            uses = True
+        if not re.search(r'\b__asm\b', s):
+            continue
+        uses = True
+        if any(f[0] and f[1] == 'else' for f in stack):
+            return '__asm in the #else (portable) branch of a SC4_SUPPORTS_* guard', True
+        guards = [f for f in stack if f[0] and f[1] == 'if']
+        if not guards:
+            return '__asm outside #ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW> ... #else ... #endif', True
+        guards[-1][2] = True
+    if uses:
+        ok = asm_ok_vas()
+        off = [v for v in vas if v not in ok]
+        if off:
+            return 'inline asm (or sc4_mmx.h) is allowed only for VAs on work/gx/asmok.txt, not %s' % ' '.join(off), True
+    return None, uses
+
+
+def portable_problem(src):
+    """Compile a copy of `src` without the SC4_SUPPORTS_* defines: the error, or None."""
+    path = os.path.join(ROOT, src) if not os.path.isabs(src) else src
+    lines = open(path, encoding='utf-8', errors='replace').read().split('\n')
+    undef = ''.join('#undef %s\n' % g for g in ASM_GUARDS)
+    at = 1 if lines and lines[0].lstrip().startswith('//') else 0
+    stem = os.path.splitext(os.path.basename(path))[0]
+    tmp = os.path.join(LOCAL, '%s_portable.cpp' % stem)
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(lines[:at] + [undef.rstrip('\n')] + lines[at:]))
+    res, errors, text = grade(os.path.relpath(tmp, ROOT).replace(os.sep, '/'))
+    errs = [l for l in text.splitlines() if re.search(r'\berror [CL]\d+|fatal error', l)]
+    if errs or not res:
+        return (errs or errors or ['no functions compiled'])[0][:300]
+    return None
 
 
 def cmd_bytes(a):
@@ -596,6 +719,76 @@ def submit_merge(src, vas, meta, as_json):
     return OK
 
 
+BANNED_RE = r'\b(volatile|__asm|_emit)\b'
+
+
+def submit_replace(src, vas, opts, as_json):
+    """--replaces-volatile: a clean match for functions whose integrated source uses volatile, __asm or
+    _emit. Accepted only when that source really does, and when this file matches every function
+    the source holds (the whole integrated file is replaced). Filed under submissions/match/ with a
+    `// replaces: src/...` line; ./sc4 integrate queues it as "dec/x.cpp:!Old.cpp" (intq2 replace)."""
+    owners = {v: integrated_source_of(v) for v in vas}
+    if not all(owners.values()) or len(set(owners.values())) != 1:
+        out({'error': 'not one integrated source', 'owners': owners}, as_json,
+            '--replaces-volatile: every listed VA must be integrated, from one source file; found %s'
+            % ', '.join('%s: %s' % kv for kv in sorted(owners.items())))
+        return FAILED
+    owner = owners[vas[0]]
+    old = open(os.path.join(ROOT, 'reconstruction', owner), encoding='utf-8', errors='replace').read()
+    if not re.search(BANNED_RE, strip_comments(old)):
+        out({'error': 'integrated source is clean', 'source': owner}, as_json,
+            'Not accepted: reconstruction/%s uses no volatile/__asm/_emit; nothing to replace.' % owner)
+        return FAILED
+    body = open(os.path.join(ROOT, src) if not os.path.isabs(src) else src, encoding='utf-8', errors='replace').read()
+    if re.search(BANNED_RE, strip_comments(body)):
+        out({'error': 'forbidden construct'}, as_json, 'Not accepted: the replacement itself uses volatile/__asm/_emit.')
+        return FAILED
+    held = sorted({l[:8].upper() for l in open(os.path.join(ROOT, 'reconstruction', 'decompiled.txt'),
+                                                 encoding='utf-8', errors='replace')
+                   if re.search(r'\s%s\s*$' % re.escape(owner), l) and re.match(r'[0-9A-Fa-f]{8}\s', l)})
+    missing = [v for v in held if v not in vas]
+    if missing:
+        out({'error': 'replacement must cover the whole integrated file', 'missing': missing}, as_json,
+            'reconstruction/%s also holds %s: put those functions in your file too (copy them from that '
+            'source) and list them, so the whole file can be replaced.' % (owner, ' '.join(missing)))
+        return FAILED
+    dst = 'submissions/match/%s.cpp' % vas[0]
+    if os.path.exists(os.path.join(ROOT, dst)):
+        print('%s exists already' % dst)
+        return FAILED
+    os.makedirs(os.path.join(SUBM, 'match'), exist_ok=True)
+    shutil.copyfile(os.path.join(ROOT, src) if not os.path.isabs(src) else src, os.path.join(ROOT, dst))
+    why = None
+    try:        # the integrator's own check, as a replacement of the integrated file
+        import intq2
+        it = intq2.Item('%s:!%s' % (dst, os.path.basename(owner)))
+        why = intq2.precheck(it)
+        log = open(it.logpath(), encoding='utf-8', errors='replace').read() if os.path.exists(it.logpath()) else ''
+        unmatched = [v for v in vas if not re.search(r'^MATCH\s+%s\b' % v, log, re.M)]
+        if not why and unmatched:
+            why = 'does not MATCH as a replacement: %s' % ' '.join(unmatched)
+    except Exception as e:
+        why = 'integration pre-check could not run: %s' % e
+    if why or opts.get('--dry-run'):
+        os.remove(os.path.join(ROOT, dst))
+    if why:
+        out({'error': 'would not integrate', 'detail': why}, as_json, 'Would not replace %s: %s' % (owner, why))
+        return FAILED
+    meta = '// submitted: %s%s\n// replaces: %s\n// replaces-volatile: %s\n' % (
+        opts.get('--author', 'anonymous'), ('; model ' + opts['--model']) if '--model' in opts else '',
+        owner, opts['--replaces-volatile'].replace('\n', ' '))
+    if opts.get('--dry-run'):
+        out({'dry_run': True, 'kind': 'replace', 'replaces': owner, 'vas': vas}, as_json,
+            'dry run: would file %s replacing %s (%s)' % (dst, owner, ' '.join(vas)))
+        return OK
+    with open(os.path.join(ROOT, dst), 'a', newline='\n') as f:
+        f.write(meta)
+    hint = 'git add %s && git commit, then open a pull request' % dst
+    out({'submitted': dst, 'kind': 'replace', 'replaces': owner, 'vas': vas, 'next': hint}, as_json,
+        'Filed %s (replaces %s: %s)\nnext: %s' % (dst, owner, ' '.join(vas), hint))
+    return OK
+
+
 def cmd_submit(a):
     """File your work under submissions/ for a pull request. List the VAs of the functions you
     worked on (not ones that are already integrated; those are dropped).
@@ -611,18 +804,27 @@ def cmd_submit(a):
                                 file (a callee whose body must be visible, the caller of a
                                 file-static helper): the whole file goes to submissions/merge/
                                 and the integrator merges it into that source
+      --replaces-volatile "<why>"  the listed VAs are integrated, but from a source that uses
+                                volatile/__asm/_emit: a clean match of every function of that
+                                source replaces it (submissions/match/, `// replaces:` line)
+      --with-caller <VA>     the listed VAs are file-static helpers (register arguments) that
+                                MATCH while their caller <VA> in the same file does not yet: the
+                                file is filed as an improvement recording the helpers' matches
+                                (and the caller's, if its rel improved); the helpers are
+                                integrated together with the caller once it matches
+      --dry-run              grade and decide, print where it would be filed, write nothing
     --author and --model are recorded with the submission."""
     opts = {}
     pos = []
     i = 0
     while i < len(a):
-        if a[i] in ('--author', '--model', '--fixes-bug', '--cleaner'):
+        if a[i] in ('--author', '--model', '--fixes-bug', '--cleaner', '--replaces-volatile', '--with-caller'):
             if i + 1 >= len(a) or a[i + 1].startswith('--'):
                 print('%s needs a value, e.g. %s "<what>" (./sc4 submit --help)' % (a[i], a[i]))
                 return USAGE
             opts[a[i]] = a[i + 1]
             i += 2
-        elif a[i] in ('--json', '--merge'):
+        elif a[i] in ('--json', '--merge', '--dry-run'):
             opts[a[i]] = True
             i += 1
         else:
@@ -633,8 +835,14 @@ def cmd_submit(a):
         return USAGE
     src, vas = pos[0], [v.upper().replace('0X', '').zfill(8) for v in pos[1:]]
     as_json = '--json' in opts
+    if opts.get('--replaces-volatile'):
+        return submit_replace(src, vas, opts, as_json)
+    caller = opts['--with-caller'].upper().replace('0X', '').zfill(8) if opts.get('--with-caller') else None
+    if caller and caller not in vas:
+        vas.append(caller)
     db = fndb()
-    dropped = [v for v in vas if db.get(v, {}).get('status') == 'covered']
+    done = integrated_vas()
+    dropped = [v for v in vas if db.get(v, {}).get('status') == 'covered' or v in done]
     vas = [v for v in vas if v not in dropped]
     if dropped:
         print('left out (already integrated): %s' % ' '.join(dropped))
@@ -644,11 +852,24 @@ def cmd_submit(a):
         return FAILED
     body = open(os.path.join(ROOT, src) if not os.path.isabs(src) else src, encoding='utf-8', errors='replace').read()
     code = strip_comments(body)
-    banned = [w for w in ('__asm', '_emit', 'volatile') if re.search(r'\b%s\b' % w, code)]
+    banned = [w for w in ('_emit', 'volatile') if re.search(r'\b%s\b' % w, code)]
     if banned:
         out({'error': 'forbidden construct', 'found': banned, 'next': 'remove them (AGENTS.md hard rules)'}, as_json,
             'Not accepted: the file uses %s (AGENTS.md, hard rules).' % ', '.join(banned))
         return FAILED
+    why, uses_asm = asm_policy(code, vas)
+    if why:
+        out({'error': 'forbidden construct', 'found': ['__asm'], 'detail': why,
+             'next': 'remove it, or see work/gx/asmok.txt and reconstruction/include/sc4_mmx.h (AGENTS.md hard rules)'},
+            as_json, 'Not accepted: %s (AGENTS.md, hard rules).' % why)
+        return FAILED
+    if uses_asm:
+        why = portable_problem(src)
+        if why:
+            out({'error': 'portable path does not compile', 'detail': why,
+                 'next': 'the #else branch (built without SC4_SUPPORTS_*) must compile'}, as_json,
+                'Not accepted: the portable path (without SC4_SUPPORTS_*) does not compile: %s' % why)
+            return FAILED
     res, errors, _ = grade(src)
     by = {d['va']: d for d in res}
     missing = [v for v in vas if v not in by]
@@ -667,11 +888,15 @@ def cmd_submit(a):
         ready = p.stdout.startswith('READY')
         if not ready and opts.get('--merge'):
             os.remove(os.path.join(ROOT, dst)) if os.path.exists(os.path.join(ROOT, dst)) else None
+            if opts.get('--dry-run'):
+                print('dry run: not ready alone; would try a merge (submissions/merge/)')
+                return OK
             return submit_merge(src, vas, meta, as_json)
         if not ready:
             os.remove(os.path.join(ROOT, dst)) if os.path.exists(os.path.join(ROOT, dst)) else None
             hint = ('if it matches only next to a function that is already integrated (TAKEN in check), '
-                    'submit with --merge' if 'MISSING' in p.stdout else '')
+                    'submit with --merge; if the listed VAs are file-static helpers whose caller does not '
+                    'match yet, submit with --with-caller <caller VA>' if 'MISSING' in p.stdout else '')
             out({'error': 'not ready', 'detail': p.stdout[-800:], 'next': hint}, as_json,
                 p.stdout + ('\nnext: ' + hint if hint else ''))
             return FAILED
@@ -689,6 +914,11 @@ def cmd_submit(a):
             out({'error': 'would not integrate', 'detail': why, 'next': hint}, as_json,
                 'Matches, but would not integrate: %s\nnext: %s' % (why, hint))
             return FAILED
+        if opts.get('--dry-run'):
+            os.remove(os.path.join(ROOT, dst))
+            out({'dry_run': True, 'kind': 'match', 'vas': vas}, as_json,
+                'dry run: READY and passes the integration pre-check; would file %s' % dst)
+            return OK
         with open(os.path.join(ROOT, dst), 'a', newline='\n') as f:
             f.write(meta)           # trailing comment: cannot change the code
         kind = 'match'
@@ -712,6 +942,16 @@ def cmd_submit(a):
                 better.append(v)
             elif 'rel' in d and d['rel'] < base.get(v, 1.0) - 1e-6:
                 better.append(v)
+        if caller:
+            helpers = [v for v in vas if v != caller]
+            if not helpers or not all(by[v]['verdict'] == 'MATCH' for v in helpers):
+                out({'error': '--with-caller needs every other listed VA to MATCH',
+                     'functions': [by[v] for v in vas]}, as_json,
+                    '--with-caller %s: every other listed VA (the helpers) must MATCH.' % caller)
+                return FAILED
+            # (the caller only when its rel improved: superseding a better draft of it would lose work)
+            meta += '// helpers-match: %s (file-static; integrated with their caller %s once it matches)\n' % (
+                ' '.join(helpers), caller)
         if not better and opts.get('--fixes-bug'):
             better = [v for v in vas if 'rel' in by[v]]      # correct code beats a wrong best draft
         if not better and opts.get('--cleaner'):
@@ -733,6 +973,15 @@ def cmd_submit(a):
         meta += '// improves: %s\n' % ' '.join(better)
         if opts.get('--cleaner'):
             meta += '// cleaner: %s\n' % opts['--cleaner'].replace('\n', ' ')
+        # (an improvement that needs an integrated function in the same file stays an improvement:
+        # submissions/merge/ is for matches only, the integrator turns it into a replacement build)
+        taken = sorted({integrated_source_of(d['va']) for d in res if d['verdict'] in ('TAKEN', 'INTEGRATED')} - {None})
+        if taken:
+            meta += '// needs-merge-with: %s\n' % ' '.join(taken)
+        if opts.get('--dry-run'):
+            out({'dry_run': True, 'kind': 'improved', 'vas': better, 'meta': meta}, as_json,
+                'dry run: would file submissions/improved/%s.cpp (improves %s)\n%s' % (vas[0], ' '.join(better), meta))
+            return OK
         os.makedirs(os.path.join(SUBM, 'improved'), exist_ok=True)
         dst = 'submissions/improved/%s.cpp' % vas[0]
         shutil.copyfile(os.path.join(ROOT, src) if not os.path.isabs(src) else src, os.path.join(ROOT, dst))
@@ -1192,7 +1441,12 @@ def cmd_integrate(a):
         for f in matches:
             d = 'dec/sub%s_%s_m.cpp' % (stamp, os.path.splitext(f)[0])
             shutil.move(os.path.join(md, f), os.path.join(ROOT, d))
-            staged.append(d)
+            rp = re.findall(r'^// replaces: (src/\S+)', open(os.path.join(ROOT, d), encoding='utf-8',
+                                                               errors='replace').read(), re.M)
+            if rp:      # --replaces-volatile: replace the integrated file (intq2 "!"), no uniqify/namefix
+                merge_lines.append('%s:!%s' % (d, os.path.basename(rp[0])))
+            else:
+                staged.append(d)
         open(q, 'w', newline='\n').write(''.join(s + '\n' for s in staged))
         if staged:
             for step in ([PY, 'work/gx/uniqify.py', 'work/gx/q_%s.txt' % name, '--jobs', '6'],
@@ -1229,8 +1483,12 @@ def cmd_release(a):
     keep = [l for l in lines if l.strip().upper()[:8] not in vas]
     with open(p, 'w') as f:
         f.write(''.join(l + '\n' for l in keep))
+    # remember when: `next` leaves a released function out for RELEASE_COOLDOWN (--include-released overrides)
+    with open(os.path.join(LOCAL, 'released.txt'), 'a') as f:
+        f.write(''.join('%s\t%d\n' % (v, __import__('time').time()) for v in sorted(vas)))
     out({'released': sorted(vas), 'next': './sc4 next'}, '--json' in a,
-        'Released %d (back in the queues).' % (len(lines) - len(keep)))
+        'Released %d (back in the queues after %d hours; ./sc4 next --include-released deals them now).'
+        % (len(lines) - len(keep), RELEASE_COOLDOWN // 3600))
     return OK
 
 

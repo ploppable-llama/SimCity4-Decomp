@@ -1,0 +1,1 @@
+0067C8C0	ploppable-llama	I-07 review 12 Dec: start from sub12040127_0067C8C0_nm.cpp next to integrated static 0067C380 (reconstruction/src/game/cSCResExemplar/GM1342_0067C380_MU.cpp), submit --merge; remaining ebx/edi caching of m18.last/id unresolved (see earlier note). Not re-attempted.

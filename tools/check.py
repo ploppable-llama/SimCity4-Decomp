@@ -67,6 +67,57 @@ def read_gamecopies(ep1, src):
     return gc
 
 
+_MAPS = {}
+
+
+def src_map_lines(sdir):
+    """{map file name: its "S "/"L " lines} for place/src (11 Dec: reading the ~13,000 maps
+    three times was ~6 s of every check; now one scandir plus a pickle cache in
+    work/mapcache.pkl, re-reading only maps whose size or mtime changed)."""
+    if sdir in _MAPS:
+        return _MAPS[sdir]
+    import pickle
+    cpath = os.path.join(HERE, '..', 'work', 'mapcache.pkl')
+    try:
+        with open(cpath, 'rb') as f:
+            cache = pickle.load(f)
+        if cache.get('dir') != os.path.abspath(sdir):
+            cache = {}
+    except Exception:
+        cache = {}
+    old = cache.get('maps', {})
+    new, changed = {}, False
+    for e in os.scandir(sdir):
+        if not e.name.endswith('.map'):
+            continue
+        st = e.stat()
+        key = (st.st_mtime_ns, st.st_size)
+        hit = old.get(e.name)
+        if hit and hit[0] == key:
+            new[e.name] = hit
+            continue
+        try:
+            with open(e.path) as f:
+                lines = [l.rstrip('\n') for l in f if l.startswith(('S ', 'L '))]
+        except OSError:
+            continue
+        new[e.name] = (key, lines)
+        changed = True
+    if changed or len(new) != len(old):
+        tmp = '%s.%d.tmp' % (cpath, os.getpid())
+        try:
+            with open(tmp, 'wb') as f:
+                pickle.dump({'dir': os.path.abspath(sdir), 'maps': new}, f, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, cpath)
+        except OSError:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+    _MAPS[sdir] = {k: v[1] for k, v in new.items()}
+    return _MAPS[sdir]
+
+
 def read_symbols(path):
     syms = {}
     if os.path.exists(path):
@@ -132,9 +183,8 @@ def main():
         os.path.splitext(os.path.basename(opts.get('--src', '')))[0] + '.map'
     sdir = os.path.join(ep1, 'place', 'src')
     if os.path.isdir(sdir):
-        for fname in os.listdir(sdir):
-            if fname.endswith('.map') and fname != own_map:
-                lines = open(os.path.join(sdir, fname)).read().split('\n')
+        for fname, lines in src_map_lines(sdir).items():
+            if fname != own_map:
                 local = {l.split()[1] for l in lines if l.startswith('L ')}
                 for line in lines:
                     w = line.split()
@@ -408,9 +458,8 @@ def main():
     local_elsewhere = set()
     srcmaps = os.path.join(ep1, 'place', 'src')
     if os.path.isdir(srcmaps):
-        for fname in os.listdir(srcmaps):
-            if fname.endswith('.map'):
-                local_elsewhere.update(l.split()[1] for l in open(os.path.join(srcmaps, fname)) if l.startswith('L '))
+        for fname, lines in src_map_lines(srcmaps).items():
+            local_elsewhere.update(l.split()[1] for l in lines if l.startswith('L '))
     for path in (os.path.join(ep1, 'decompiled.txt'), os.path.join(ep1, 'place', 'libs', 'defined.txt')):
         if not os.path.exists(path):
             continue
@@ -552,10 +601,10 @@ def main():
         own_map = os.path.basename(opts.get('--place', ''))
         srcdir = os.path.join(ep1, 'place', 'src')
         if os.path.isdir(srcdir):
-            for fname in os.listdir(srcdir):
-                if not fname.endswith('.map') or fname == own_map:
+            for fname, lines in src_map_lines(srcdir).items():
+                if fname == own_map:
                     continue
-                for line in open(os.path.join(srcdir, fname)):
+                for line in lines:
                     w = line.split()
                     m = len(w) >= 3 and w[0] == 'S' and re.search(r'\$([0-9A-Fa-f]{8})$', w[2])
                     if m:

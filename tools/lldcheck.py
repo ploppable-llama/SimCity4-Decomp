@@ -57,6 +57,7 @@ import time
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 import pecmp  # noqa: E402
+from shell import SH  # noqa: E402
 
 D = os.path.dirname(TOOLS)
 BR = os.path.join(D, 'buildroot')
@@ -556,7 +557,7 @@ def write_prep():
 
 
 def container(bat):
-    return subprocess.run(['sh', os.path.join(TOOLS, 'cbox.sh'), 'run', 'cmd', '/c', 'call ' + bat],
+    return subprocess.run([SH, os.path.join(TOOLS, 'cbox.sh'), 'run', 'cmd', '/c', 'call ' + bat],
                           capture_output=True, cwd=D)
 
 

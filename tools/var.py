@@ -49,6 +49,7 @@ os.chdir(D)
 sys.path.insert(0, os.path.join(D, 'tools'))
 import fdiff  # noqa: E402
 from objmatch import RELOC_SIZES, load_obj  # noqa: E402
+from shell import SH  # noqa: E402
 
 PY = os.path.join(D, 'venv', 'Scripts', 'python.exe')
 FN_RE = re.compile(r'^([A-Z]+)\s+([0-9A-F]{8})\s+(\d+)\s+(.+)$')
@@ -59,7 +60,7 @@ FN_RE = re.compile(r'^([A-Z]+)\s+([0-9A-F]{8})\s+(\d+)\s+(.+)$')
 def dec_run(path):
     """Compile+check one file; returns (records, errors, out).
     records: [{status,va,size,name,diffs}] in output order."""
-    r = subprocess.run(['sh', 'tools/dec.sh', path], capture_output=True,
+    r = subprocess.run([SH, 'tools/dec.sh', path], capture_output=True,
                        text=True, errors='replace', timeout=600)
     return parse_dec(r.stdout + r.stderr)
 

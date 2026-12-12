@@ -18,6 +18,11 @@ Each item: what the original shows = the source form that produces it. Example V
 - SAME-FILE CALLEE REGISTER KNOWLEDGE: a thiscall after another call that skips `mov ecx,esi` (reuses ecx) means the
   earlier callee's body was compiled EARLIER IN THE SAME FILE (cl knows it preserves ecx). Example 004D95D0 (with
   004D8AC0's body above it); 004D96E0 same pattern. Put the callee in the caller's file.
+- FILE-STATIC REGISTER-ARGUMENT HELPERS (packet: "reads eax/esi/... before writing it"): cl 7.1 gives a static
+  function a custom convention (arguments in eax/edx/esi/edi) only when it sees the body and every caller in one
+  file. Write the helper `static __declspec(noinline)` ABOVE its caller in the same file and submit both VAs
+  (`--with-caller <VA>` while only the helpers match). Families 0078EAC0, 007DB6A0 (007DB450 file), 007BDE90,
+  0058E720, 0048F380/00490820 (caller 004933A0); noratheexplora, 12 Dec.
 - STALE DUMMY-VTABLE COUNTS: check that vNN names in dummy virtual runs match the computed slot of each call offset
   (a 'v36' sitting at slot 44 is a common draft error).
 

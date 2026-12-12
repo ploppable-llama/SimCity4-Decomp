@@ -46,6 +46,10 @@ get stuck there.
 | `python tools/wk.py sib <VA>` | matched relatives of a function, to copy from |
 | `python tools/wk.py perm base.cpp out.txt` | one variant per order of marked statements |
 | `python tools/fndb.py show <VA>` | everything recorded about a function |
+| `./sc4 release <VA>` / `./sc4 note <VA> "..."` | give a function back; `next` then leaves it out for 12 hours (`--include-released` deals it anyway) |
+| `./sc4 submit ... --dry-run` | grade and run the pre-checks, print where it would be filed, write nothing |
+| `./sc4 submit <file> <helper VAs> --with-caller <VA>` | file-static register-argument helpers that MATCH while their caller does not: filed as an improvement recording the helpers' matches |
+| `./sc4 submit <file> <VAs> --replaces-volatile "<why>"` | a clean match for every function of an integrated source that uses volatile/`__asm`/`_emit`: replaces that source |
 
 Write your own small variant scripts in `.local/` if you need them.
 
