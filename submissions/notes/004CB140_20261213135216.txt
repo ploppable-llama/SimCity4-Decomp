@@ -1,0 +1,1 @@
+004CB140	noratheexplora	copy l4 into a local right after the node Alloc (before self-link stores) = 0.006 (as 004CAF80/004CB340 matches). Left: list.n=h store before m vptr load; declaring list in the inner if (with list.n=0 right after the decl, separate X* x) sinks it, but then the fild temp takes sp's slot (0x10) not l8's (0x18): 0.011

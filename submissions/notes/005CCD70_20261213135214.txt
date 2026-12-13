@@ -1,0 +1,1 @@
+005CCD70	noratheexplora	last unrolled loop iteration keeps dx live (fmul st(1) + 2x fstp st(0)); tried area local, bestArea<area, dz*dx, best=i before bestArea, Box& p=c[i], dz/dx decl order: none beat 0.035

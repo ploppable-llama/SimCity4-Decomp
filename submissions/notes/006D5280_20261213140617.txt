@@ -1,0 +1,1 @@
+006D5280	noratheexplora	batch28: the 0xcc call is q->Lookup(p->AsPropertyHolder(), 0xca639989, &k) (occupant slot 6 takes no args, as in 006E08D0/006F8710 matches) with k.z an SC4Percentage zeroing ctor; clean version 0.379. Still left: p reloaded from its param slot after each call (address escapes to 6D5200), orig keeps p in edi and this in ebx.

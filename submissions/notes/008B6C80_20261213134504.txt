@@ -1,0 +1,1 @@
+008B6C80	noratheexplora	The original converts this-8 (cLuaCombo*) back to cLuaSecX* branch-free (lea eax,[esi-8]; neg; sbb; and eax,esi); ours branches (test/je/add 8). Operand order reversed, cast through void*/C cast: same 0.129; the conversion in a local (cLuaSecX* or cLuaCombo*) is worse (0.19).

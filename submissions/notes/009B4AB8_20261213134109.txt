@@ -1,0 +1,1 @@
+009B4AB8	noratheexplora	Only diff: cross-jump direction of the shared flag!=0 tail (orig: mode0 jumps into mode1's copy; ours: mode1 jumps into mode0's). Restructuring into one shared tail, early returns, gotos, inverted flag tests, folding the empty-rows test into each mode test: all worse (0.062-0.54).

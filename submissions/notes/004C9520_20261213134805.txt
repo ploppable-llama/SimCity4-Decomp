@@ -1,0 +1,1 @@
+004C9520	noratheexplora	o->f50[i] in the pollution loop: orig loads base [esi+0x50] and i before the v spill/push ecx and derefs [ecx+edx*4] after; tried direct o->f50[i]->F (0.003), array local cv=o->f50 (0.014), idx copy, G459Curve*& ref (0.021), map local: none beat the draft's c local (0.001)

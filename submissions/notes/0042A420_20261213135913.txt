@@ -1,0 +1,1 @@
+0042A420	noratheexplora	in the loop the original reads g's vptr from [esp+0x20] but loads g->S14's this from [esp+0x24] (two stack copies of the same pointer?), while ours uses [esp+0x20] for both; int/unsigned dist, (unsigned) cast, local gg=g copy: no change (0.022)
