@@ -1,0 +1,1 @@
+005D1090	noratheexplora	b27: real classes Occ : B0, MT, If8, virtual VB (DoMessage overrides the MT slot at this+4, as in 0x005CA960 MATCH) compile to the same 0.103; m13c=2 literal 0.106. Left: whole-function ebp vs ebx plus the constant-2 register

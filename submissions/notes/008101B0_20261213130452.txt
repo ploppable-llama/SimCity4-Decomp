@@ -1,0 +1,1 @@
+008101B0	noratheexplora	b27: X::Shutdown on a Pre81-derived class with static_cast<C81*>(this), a polymorphic Pre81, and helpers taking Mid81*/Mid81& (those give a null test of this+0xd8, not of this): no null test of this before the vbase conversion. Real virtual inheritance does give that test where this is adjusted (0x005F4E90 MATCH: override of a non-primary base slot)
