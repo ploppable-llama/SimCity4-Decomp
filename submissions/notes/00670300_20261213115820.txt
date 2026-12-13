@@ -1,0 +1,1 @@
+00670300	noratheexplora	b26: twin 00670010 lever (Assign(..., &out) instead of tag temp) fixes the tag slot (lea 0x64) but makes out address-taken, so the final fstp moves before the dtor's load of t.b.s (rel 0.017); float/long double atof return, local float*, no cast: same. Left: tag in out's slot without &out.

@@ -1,0 +1,1 @@
+0094C0AF	noratheexplora	b26: ctor in the integrated ChildContainer5A35.cpp: orig puts lea ecx,[esi+8] between the two base vptr stores; ours computes it first. Base ctor not forceinline (worse 0.2), refCount in body, items() in init list, explicit : cChildListBase(): all 0.083.
