@@ -1,0 +1,1 @@
+00842600	noratheexplora	MMX 565-target plain stores (00840AF0, 00841890, 00842600, 00843200, 00845060): rel ~0.05, the 565 pack ((m&0xfc00)*8 + (m&0xf800f8)*0x21)>>8 puts the masked copy in eax instead of esi. Seven spellings (temps, accumulate, reversed) give the same code; the tiled 555 forms match with the same To565.
