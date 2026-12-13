@@ -1,0 +1,1 @@
+006FC0C0	noratheexplora	batch30: real STLport std::vector<Pt> inlines _M_insert_overflow here (only 2 push_backs; 006ED1C0 with 9 keeps the call to 0x7C61A0); hand PV model with Pt user copy ctor 0.218 (rec takes a frame slot instead of the dead o param slot, pt.y reloaded). Best stays 0.144.

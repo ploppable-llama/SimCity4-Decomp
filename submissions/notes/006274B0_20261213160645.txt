@@ -1,0 +1,1 @@
+006274B0	noratheexplora	batch30: real std::vector<Q> push_back: Q needs NO user copy ctor (with one, cl calls _M_insert_overflow out of line; the original inlines the __false_type overflow with __uninitialized_copy 0x637e20). Clean rewrite with cached end 0.629 vs draft 0.496: this/e register roles and late ebx/ebp pushes differ.

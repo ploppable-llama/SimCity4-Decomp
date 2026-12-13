@@ -1,0 +1,1 @@
+0053F6C0	noratheexplora	batch30: stack-layout pattern. Declaration order, const locals, array grouping and fully reversed declarations had zero effect on frame slot order (cl's packer is not driven by declaration order); unchanged rel.
