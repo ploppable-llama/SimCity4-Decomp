@@ -1,0 +1,1 @@
+005F4620	noratheexplora	005F4620 | note | clean std::vector<Pt> SetProp loop (with/without Pt copy ctor, named or temp Pt) all 0.557: original keeps _M_finish in edi across the loop and writes it back without reloading after the construct store; ours reloads. Not cracked.

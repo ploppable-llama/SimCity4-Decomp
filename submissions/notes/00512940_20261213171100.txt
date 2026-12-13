@@ -1,0 +1,1 @@
+00512940	noratheexplora	00512940 | note | clean rewrite as sibling 00512860 (hash_map<ulong, SpawnRecall{4 floats; Curve}> find/insert + vector<Pt> defaults) reaches 0.455 (volatile best 0.271): original keeps ebp=0 and loads the insert result pair into edi/ebp/ebx before the temp's dtor, it._M_cur in esi; ours keeps it in memory like the sibling
