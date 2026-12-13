@@ -1,0 +1,1 @@
+00A64140	noratheexplora	thiscall copy n ints into this+0xac+start*4 (dec counter loop). Default /O2, o1, vc6 flags: rel 0.60-0.67, the original keeps n in esi (push esi first) and src in edx, ours n in edx/src in ecx; 7 loop forms no change. Left as is.
