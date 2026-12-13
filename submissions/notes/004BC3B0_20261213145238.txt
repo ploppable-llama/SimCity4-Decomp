@@ -1,0 +1,1 @@
+004BC3B0	noratheexplora	b29: Tag temp with empty user ctor (lands in dead r slot) keeps 0.049; t copy at loop top into fn-scope c_38 0.238; whole STLport push_back inline 0.50. Left: orig stores the copy t before the f!=e test (ours sinks the stores into the overflow arm)

@@ -1,0 +1,1 @@
+006258C0	noratheexplora	b29: clean rewrite 0.344 (volatile best 0.129 only kept stack slots alive). Orig frame is 8 bytes larger: it stores &gMap (hash_map find iterator's table pointer) to [esp+0x40] and oend to [esp+0x20]; HIt struct local / inline HFind returning an iterator by value are scalar-replaced, no gain

@@ -1,0 +1,1 @@
+0077BEC0	noratheexplora	b29: s42 order: orig spills w->s42 to [esp+0x50] and keeps a in ebx; b in low slot [esp+0x18], obj 4 bytes higher (one more frame local). Tried -w+a / -(w-a) forms, aa/bb at function scope, w->s42 into a local: no gain (0.029-0.072); s41 part already right

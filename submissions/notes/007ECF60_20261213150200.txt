@@ -1,0 +1,1 @@
+007ECF60	noratheexplora	b29: b->A4() - (w->A4() + 8) and b->A4() - w->A4() - 8 forms: same 0.063. Same unsolved pattern as 0077BEC0/004C4630: orig loads the outer call's object vptr into ebp before evaluating the args and reuses it for the inner w->A4()

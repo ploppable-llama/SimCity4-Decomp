@@ -1,0 +1,1 @@
+007E9FA0	noratheexplora	b29: case 0x6a2b245f tail: orig loads esi=this ([esp+8]) before edi=r.p after r.Ctor; tried self=this copy, w declared first, SetTool(tl=r.p), r.p everywhere, TR5 with releasing dtor: all same or worse (0.002-0.117)

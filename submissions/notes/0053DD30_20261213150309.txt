@@ -1,0 +1,1 @@
+0053DD30	noratheexplora	b29: orig keeps an 8-byte find iterator in the frame and stores only its table pointer (mov [esp+0x10], ecx=&set); same in 006258C0. Hand-made HIt with user copy ctor, operator!=/== taking const&, end() temp: all scalar-replaced (0.392); real hash_map 0.291
