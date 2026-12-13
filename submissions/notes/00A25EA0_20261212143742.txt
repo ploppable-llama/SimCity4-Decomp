@@ -1,0 +1,1 @@
+00A25EA0	noratheexplora	b22: icl source for the row-pitch switch (bpp 15->16; fmt 2-5,7,8,12,15,17,18 -> 8-bit align, else 16; bytes = aligned/8) compiles byte-identical code, but icl puts the jump table in non-COMDAT .data1 so check reports UNPLACED (cannot be placed by the current tool). Variant without break-merged returns: rel 0.21.
