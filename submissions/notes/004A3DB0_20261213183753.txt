@@ -1,0 +1,1 @@
+004A3DB0	noratheexplora	fixes-bug rewrite rel 0.328 (real hash table type, STLport-style iterator ++, Max(const&,const&)). Left: frame 0x6c vs 0x64: original packs the loop counter i and the empty find-tag temporary both into the dead flag param slot (0x80), ours packs only the tag; insert path temporaries (empty vector temp has no dtor in the original)
