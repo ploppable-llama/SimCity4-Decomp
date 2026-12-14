@@ -1,0 +1,1 @@
+00742F60	noratheexplora	Tried hoisting the divisor into a local d, cached table pointer, row/col /= forms and a ushort temp: all much worse (rel 0.39-0.45); the draft's direct expression stays best. Left: idx load goes straight to ecx instead of edx+mov.

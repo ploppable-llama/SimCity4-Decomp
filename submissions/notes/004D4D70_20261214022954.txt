@@ -1,0 +1,1 @@
+004D4D70	noratheexplora	agentE b47: obj scoped in a block (first outside), separate oz local for Conv, bool left: no change (0.135-0.146); y still cached in ebx where orig reloads x/y each use.

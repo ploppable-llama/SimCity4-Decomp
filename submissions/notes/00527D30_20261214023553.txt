@@ -1,0 +1,1 @@
+00527D30	noratheexplora	b47 agentD: counted loops i=0..3 with (dir+i)%4 (0.173: right edi=4 counter shape but d lands in edi, esi/edi swapped through the body), d++ with separate counter forms 0.224-0.232, (d+i)%4 with int d 0.431. Best stays k=d..d+4 at 0.113.

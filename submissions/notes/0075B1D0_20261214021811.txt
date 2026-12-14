@@ -1,0 +1,1 @@
+0075B1D0	noratheexplora	Tried local e for the first call args (no change), goto-found layout with do-while ++*a2 (0.141), explicit k with continue/break/do-while (all 0.097 identical). Left: first-call arg load order and esi/eax copy in the ++*a2 tail; layout-insensitive.

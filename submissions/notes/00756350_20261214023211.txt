@@ -1,0 +1,1 @@
+00756350	noratheexplora	rel 0.030 with r0 = rows + w*row, dr/sr row pointers, r1 = r0 + w (w re-read from the global), d = (C*)dr->p + i. Left: two 'add ecx,ebx' address materialisations in the inline 8-int copies sit one load early; operator= forms (loop, ref return, src pointer) do not move them.

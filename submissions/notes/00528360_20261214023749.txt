@@ -1,0 +1,1 @@
+00528360	noratheexplora	agentE b47: ending with 'IOcc* r = result.p; if (r) { r->Release(); return r; } return 0;' gives 0.059 (not kept, small). Still missing the orig threaded found-path tail (cmp [mem] jne -> duplicated unconditional Release block); early 'if (result.p) {Release; return}' gives the tail inline + shrink-wrap (0.149); goto/==0/operator forms no change.

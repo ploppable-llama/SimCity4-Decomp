@@ -1,0 +1,1 @@
+00701BB0	noratheexplora	Tried bb=buf.b locals, off temp, (buf.b-1)[..], x+last*ww, z1 temp in loops 2/4: all identical 0.091. Register-only (w in eax vs edi in loop 4, imul operand order in loop 2). Dead-code warning is a false positive (braceless if return).

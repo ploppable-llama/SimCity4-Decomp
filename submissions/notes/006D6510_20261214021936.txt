@@ -1,0 +1,1 @@
+006D6510	noratheexplora	Tried dy clamp as ||, &&, else-if >= -1, goto-shared, nested else: 0.217-0.59 (vs 0.102). The setg form only comes from the current nested if; left as is.

@@ -1,0 +1,1 @@
+0055C030	noratheexplora	Clean rel 0.383 (fixed *out=*pos before out->y=h, IsType arms swapped). Left: orig keeps pos in ebp and best in memory (pos param slot 0x38); ours puts best in ebp and reloads pos; wrapping best in a struct did not change it.

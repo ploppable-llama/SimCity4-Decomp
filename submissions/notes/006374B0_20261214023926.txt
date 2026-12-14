@@ -1,0 +1,1 @@
+006374B0	noratheexplora	agentE b47: reviewed only; latch spill-reload order (off vs ebx value) is register-allocator detail, previous rounds tried decl/loop forms; no new attempt.

@@ -1,0 +1,1 @@
+00700490	noratheexplora	b47 agentD: callee 00700430 is vector<list>::resize(n, const T& = T()); modelled H2 as list with ctor (Alloc + self-links) + dtor passed as temp/named: Hold loc at function scope keeps two slots. p-store-first ctor 0.026 (same diff), links-then-p 0.051 (links before push), init-list/chained/p-> forms 0.051-0.165.

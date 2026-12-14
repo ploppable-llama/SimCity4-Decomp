@@ -1,0 +1,1 @@
+006E56E0	noratheexplora	Not attempted: needs real 4-base MI with inline base ctors (vtables 0xa81174/0xab0d68/0xa80784 then 0xab2630..0xab25e8) for the double vptr stores; double 0.0 at 0x158/0x190 (fld [0xa80990]) and three 8-byte zeroed structs at 0x210. Too big for a near-miss pass.

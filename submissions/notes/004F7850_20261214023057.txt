@@ -1,0 +1,1 @@
+004F7850	noratheexplora	Skipped in batch47 pass: stack-slot/register shuffles around cached list iterators, as wave28-b described; nothing new tried.

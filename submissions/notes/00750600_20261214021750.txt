@@ -1,0 +1,1 @@
+00750600	noratheexplora	agentE b47: bool in bl: two separate ifs (if(on)/if(!on)), on?true:false store, on==true test, negated branch order: all still reload from arg slot (best 0.032).

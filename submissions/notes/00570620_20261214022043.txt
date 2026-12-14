@@ -1,0 +1,1 @@
+00570620	noratheexplora	Clean (no volatile) fixed version rel 0.451: flags=0 before Push, pick read after PickNewDir, signed d, signed short z, level ternary. Left: this/&vec register swap (orig edi=this, esi=&vec), frame 8 bytes larger, pick/attempt slot order, temp WTp copies via stack.

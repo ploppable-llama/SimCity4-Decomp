@@ -1,0 +1,1 @@
+006D4C10	noratheexplora	Clean rewrite rel 0.477, size 1075 = orig. Left: orig pushes ebp/edi up front and keeps props in edi with ebx=0 set after the Get call; ours sets ebx=0 first and pushes ebp/edi lazily, which shifts registers through the whole body. The second excess loop does not advance on a non-matching node in the orig (game bug), reproduced.

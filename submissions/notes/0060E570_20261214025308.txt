@@ -1,0 +1,1 @@
+0060E570	noratheexplora	Clean rel 0.305 (begin-search then walk; bucket array cached in a local is the best form). Left: orig iterator increment reads bucket begin/end twice (no CSE of size between div and loop), ours CSEs; the STLport cur=next/while(!cur && ++k<size) form went to 0.481. Size 503 vs 548: orig also duplicates the clear+return tail after an empty begin-search.

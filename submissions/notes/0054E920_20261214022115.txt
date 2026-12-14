@@ -1,0 +1,1 @@
+0054E920	noratheexplora	Tried type as int, mask-then-shift, sub before type, type from k, extra copy of p: all rel 0.136 (k-based worse). Pure ebp/edi swap of p/o vs type remains.

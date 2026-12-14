@@ -1,0 +1,1 @@
+0075EDC0	noratheexplora	Also tried: zero local shared with Set5 args, Info* pointer, value temp assigned to decals[key], two operator[] calls, 64-bit store of (unsigned)d, (d==0)*0: all keep mov [eax+4],0 (0.013-0.031).

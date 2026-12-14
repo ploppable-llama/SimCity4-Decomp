@@ -1,0 +1,1 @@
+0055F930	noratheexplora	Original passes &d (the dir byte) to Pick and d to Nearby (one variable, slot [base+0x14]); with that merge, 5 declaration orders (result/opp/d/id) all stay at rel 0.161: d lands next to result and esi is not pushed in the prologue. Stack-slot/register only.

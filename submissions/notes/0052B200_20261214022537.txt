@@ -1,0 +1,1 @@
+0052B200	noratheexplora	Tried found/t declared at function top (T8* t=0; res.p=t), res.p used directly at the end (0.226), operator= ref with t=res.p after assign: all 0.095. Left: edi as second zero register holding res.p, one extra stack local in the original, GV8 zero stores after the push.

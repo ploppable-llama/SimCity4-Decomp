@@ -1,0 +1,1 @@
+006D01E0	noratheexplora	Skipped in batch47 pass: only scratch-register choices remain (as wave25-a noted); nothing new tried.

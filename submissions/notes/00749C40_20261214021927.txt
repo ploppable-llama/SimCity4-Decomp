@@ -1,0 +1,1 @@
+00749C40	noratheexplora	b47 agentD: hoisting u2=*i2.p (0.092 same), CX/CZ with named quotient local (0.178), copying *it to a local first (0.503). Register this/it swap and w reload remain.

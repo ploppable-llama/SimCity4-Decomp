@@ -1,0 +1,1 @@
+00646260	noratheexplora	Clean rel 0.327: colour filled before the +0x58 call, r.p=0 before query, signed cols division. Left: register assignment (orig edi=w1000, ebx=w1001, ebp=0; ours esi/ebp/edi) shifts most of the body.

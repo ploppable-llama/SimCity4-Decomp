@@ -1,0 +1,1 @@
+005C11B0	noratheexplora	Fixed order (kv parse before loop, size before, *outId before Create, n3=3 initialised): rel 0.251. Left: frame 0x234 vs 0x244 (orig has 0x10 more locals; fm slot reused for size), so most remaining diffs are stack offsets; one under/underline branch shape.

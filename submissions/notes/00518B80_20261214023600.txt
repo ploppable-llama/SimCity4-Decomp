@@ -1,0 +1,1 @@
+00518B80	noratheexplora	agentE b47: memberwise copy (both orders) and user copy ctor forward the float via fst (0.088/0.114); pack(2) 6-byte F3Time inside an 8-byte slot struct gives the orig dword+word copy but shifts dt slot and vcall regs (0.198-0.219). Best 0.037 stands.

@@ -1,0 +1,1 @@
+00750CF0	noratheexplora	agentE b47: 0.101->0.047 with int comb = t->combiner local and unsigned long ty = tk.type before the key compare + fieldwise key copy. Left: Color copy load order (orig loads r,g,b then stores; default struct copy 0.071, temp/ctor/memcpy/loop no), mov cl,al for mode, edx/ecx choice for this reloads.

@@ -1,0 +1,1 @@
+00749AF0	noratheexplora	b47 agentD: rect ctor, rect declared before the empty check, if-not-empty block form: all 0.068 (ash stays in eax, constants via ecx).

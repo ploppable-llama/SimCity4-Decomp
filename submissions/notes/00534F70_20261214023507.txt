@@ -1,0 +1,1 @@
+00534F70	noratheexplora	With one float lim local, clamp signatures (const& v / by-value lo / const& hi, template) all give identical code, rel 0.184: lim gets homed straight in t's slot, while the original keeps lim in a local and int-copies it into t's slot before each clamp. Draft's per-call t*100 stays best.

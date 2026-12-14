@@ -1,0 +1,1 @@
+0070B440	noratheexplora	agentE b47: LList ctor writing head directly (head=rz_alloc; head[0]=head[1]=head) is worse (0.015); head store vs mov edi,ecx order remains.

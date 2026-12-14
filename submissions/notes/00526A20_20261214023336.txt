@@ -1,0 +1,1 @@
+00526A20	noratheexplora	Skipped in batch47 pass: remaining tail-merge of the LinesIntersect2D returns vs V2 slot shuffle already covered by x5-a; nothing new tried.

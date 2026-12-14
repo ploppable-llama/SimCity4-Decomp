@@ -1,0 +1,1 @@
+005500D0	noratheexplora	Dead-code warning is a false positive (return inside the if). Only the this-vptr load order before Slot136 remains (original loads it right after Get, before k); covered by earlier notes.

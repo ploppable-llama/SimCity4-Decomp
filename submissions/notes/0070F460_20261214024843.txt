@@ -1,0 +1,1 @@
+0070F460	noratheexplora	rel 0.038 clean rewrite. Left: the 0xff clamp of the second value is stored via mov eax,0xff + al in orig (ours stores the immediate; v=0xff then store gets folded, shared store after if/else gives the eax form but swaps ecx/edx), curve arg loaded into eax/ecx in orig vs ecx/edx.

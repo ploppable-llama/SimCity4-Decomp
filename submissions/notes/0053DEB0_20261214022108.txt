@@ -1,0 +1,1 @@
+0053DEB0	noratheexplora	agentE b47: clean forms (char c at top/in loop/block, for(;;) break, goto loops, else-if, Push(char) inline, explicit copy) all 179 B rel 0.363: loop is always rotated (orig jmps back to the top test) and s/in get edi/ebx swapped; volatile best 0.100 not reachable cleanly.

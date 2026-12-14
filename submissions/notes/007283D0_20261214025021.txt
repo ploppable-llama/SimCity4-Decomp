@@ -1,0 +1,1 @@
+007283D0	noratheexplora	Clean rel 0.340 (out->e = erase(...), cdecl helper). Left: orig loads w/h inside both rgn arms and keeps z0 in edi; frame slot order (mn 0x44, x0 0x34, z0 0x14, x1 0x48) differs; clear-loop counter in esi vs stack.

@@ -1,0 +1,1 @@
+006E1C90	noratheexplora	Skipped after review: orig packs both the &list spill and erase's return temp into the dead param_2 slot (same address); wave27-b's clean file is gone from .local. Nothing new tried.

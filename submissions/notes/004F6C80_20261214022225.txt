@@ -1,0 +1,1 @@
+004F6C80	noratheexplora	b47 agentD: dropping the (float) cast on sqrt (0.089 same), F2() / bitfield for the flags test (0.093/0.108), d<=rad / reversed compares / continue form (0.089-0.136). sqrt fstp st(3)+fst and loop-top alignment remain.

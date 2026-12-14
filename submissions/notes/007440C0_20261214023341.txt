@@ -1,0 +1,1 @@
+007440C0	noratheexplora	Rechecked: the current best's conditional stores are equivalent (same values) but the wrong shape; the unconditional form is covered by earlier notes (r-in-eax register choice open). No new lever.

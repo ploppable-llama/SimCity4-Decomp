@@ -1,0 +1,1 @@
+004F31C0	noratheexplora	b47 agentD: skipped; still blocked on file-static custom-convention helper 0x4F27A0 (edi = dest list) not being integrated; frame size also differs (0x44 vs 0x38).

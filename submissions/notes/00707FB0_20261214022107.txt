@@ -1,0 +1,1 @@
+00707FB0	noratheexplora	b47 agentD: M2C returning short/char/uchar/ushort with short/char/int s (0.019-0.024; int s from short gives movsx ecx,ax); int s + inline SetRect(a<<s, b<<s, ...) in 4 arg/local orders 0.15-0.198. short s 0.014 stays best.

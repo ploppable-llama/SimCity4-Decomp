@@ -1,0 +1,1 @@
+0054E1A0	noratheexplora	b47 agentD: the slot warning comes from block layout (Go path falls through in ours, Stop in orig), not a wrong slot. goto-shared Stop label, inverted test with Stop at the end, if/else: all 0.110.

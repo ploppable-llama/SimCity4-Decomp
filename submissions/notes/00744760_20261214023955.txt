@@ -1,0 +1,1 @@
+00744760	noratheexplora	b47 agentD: skipped after review; only the x/mask register choice (orig mask in dl, x copied to ecx) is left, and earlier notes cover decl orders and helpers.

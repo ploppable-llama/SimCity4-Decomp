@@ -1,0 +1,1 @@
+006E7B60	noratheexplora	Clean rewrite (real members, occupant list loops, per-occupant 64-bit sum) reaches rel 0.031; only diff is the sum order: original adds (a168+a170)+total then a160, cl always folds a160 in before total (tried 6 expression forms, unsigned types).

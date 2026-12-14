@@ -1,0 +1,1 @@
+00715790	noratheexplora	Found-first branch + HIt* f = find(); if (f->node) { it = *f; erase(&it); } in both lookups: 0.035 (kept). Left: orig stores it.tab before the test and node+tab inside the branch; user copy ctor/op=, by-value find, tab pre-store all worse.

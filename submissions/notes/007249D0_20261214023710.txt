@@ -1,0 +1,1 @@
+007249D0	noratheexplora	b47 agentD: skipped after review; only ebx/ebp register swaps in case 1 and case 2 are left, earlier notes cover the obvious forms.

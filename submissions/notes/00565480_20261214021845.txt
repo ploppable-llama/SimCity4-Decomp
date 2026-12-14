@@ -1,0 +1,1 @@
+00565480	noratheexplora	b47 agentD: Grp65 init-list (0.055) and a plain 3-pointer struct for v30 (0.036, same) do not move the +0x38 store or the list-alloc add esp,4; scheduling-only, left at 0.036.

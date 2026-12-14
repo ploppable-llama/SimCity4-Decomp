@@ -1,0 +1,1 @@
+00563970	noratheexplora	Clean rewrite rel 0.247 (correct loops, reset order, lua ptr release). Left: zero register is ebx in ours vs ebp in orig (orig also uses ebp as the table loop counter and ebx for this+0x28); a cached sub pointer local did not move it; redundant inner null test of +0x60 folded in ours.

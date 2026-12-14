@@ -1,0 +1,1 @@
+0052F9A0	noratheexplora	Skipped after review: late push ebx + bl=1 across the loop is the unsolved pattern earlier notes (incl. 2026-12-12) document; nothing new tried.

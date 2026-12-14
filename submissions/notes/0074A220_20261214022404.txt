@@ -1,0 +1,1 @@
+0074A220	noratheexplora	b47 agentD: raw byte test at +0x22, ==0 form, uchar bitfield (0.118), split 1-bit fields (0.182): the test still loads al because ours folds idx into the address (orig lea ecx first). Left as 0.103.

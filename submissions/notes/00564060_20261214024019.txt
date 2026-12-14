@@ -1,0 +1,1 @@
+00564060	noratheexplora	agentE b47: AR a(0) / AR a((IWin*)0) via the AddRef ctor: same 0.099; AsPPVoid into a pp local first: worse (0.211). a.p=0 store still sinks below the vptr load. Most of rel is the unrelocated jump table.

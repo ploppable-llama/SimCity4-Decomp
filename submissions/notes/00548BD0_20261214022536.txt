@@ -1,0 +1,1 @@
+00548BD0	noratheexplora	b47 agentD: identity stores in original store order, row-wise, named one/zero locals: all 0.082 (1.0f stores still grouped after zeros); a loop form 0.368. Scheduling of 1.0f stores, vbtable load and fmul operand form remain.

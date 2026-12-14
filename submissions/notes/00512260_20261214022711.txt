@@ -1,0 +1,1 @@
+00512260	noratheexplora	Skipped in batch47 pass: macro-offset draft; the remaining diffs (0x108 lea/add eax,4 zeroing, shared 100/byte-const registers) are what the wave24-a real-type rewrite could not reproduce. Nothing new tried.

@@ -1,0 +1,1 @@
+006E3820	noratheexplora	The min() result goes back into avail's slot in the original (avail = min(avail, cap)); writing it that way gives rel 0.102 (worse), the frame slots stay permuted. Frame-slot only.

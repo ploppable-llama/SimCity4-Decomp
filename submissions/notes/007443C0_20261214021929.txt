@@ -1,0 +1,1 @@
+007443C0	noratheexplora	agentE b47: reviewed only; variable-count 4x auto-unroll (known unsolved, same family as 007CC200/004BE9A0), no new attempt.

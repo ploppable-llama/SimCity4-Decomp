@@ -1,0 +1,1 @@
+0064E3E0	noratheexplora	Clean rel 0.493 (tb read after fill_insert, fill value v3/v4 passed, float field at +0xa0, char dir). Left mostly a register rename: orig this=ebx, o=esi, a=ebp, b=edi; ours swaps them (the volatile draft got 0.313 with similar swaps plus fewer). Moving W w; later and int a/b did not help.

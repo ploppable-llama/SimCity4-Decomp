@@ -1,0 +1,1 @@
+00731F60	noratheexplora	Skipped after review: raw Ghidra draft (volatile x11, 'int local_24_ip401 = local_24 + 1' drops the counter increment, iterator loop never advances) and the register-convention callee 00729F90 must be in the same file; needs a full rewrite with that static helper.

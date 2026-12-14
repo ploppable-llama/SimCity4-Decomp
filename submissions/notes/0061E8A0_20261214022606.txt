@@ -1,0 +1,1 @@
+0061E8A0	noratheexplora	Made the +0x144 Add call reachable in the right order (SetOcc before AddRef), stripped volatile: rel 0.440 clean. Draft is goto spaghetti (2.9 KB); a structured rewrite is the next step, not tried.

@@ -1,0 +1,1 @@
+00508740	noratheexplora	rel 0.162: float dt, tween {start,target,dur,t}, df struct for dest-pos (df.x/df.y spill like orig). Left: orig stores dir.z via a stack temp + int copy (x,y via fstp), and w*dt+pos x87 order; operator* returning V3 made it worse (0.21/0.28).

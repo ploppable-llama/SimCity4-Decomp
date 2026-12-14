@@ -1,0 +1,1 @@
+00508AA0	noratheexplora	agentE b47: push edi placement: early 'if (empty()) return r', Handler* local, goto done with r=1, if(!empty()) s=back() else return 1: all worse (0.153-0.209). Most of the 0.139 is jump-table bytes shifted by the push.

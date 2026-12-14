@@ -1,0 +1,1 @@
+00746AD0	noratheexplora	Tried hoisting water->cells before the branch, int vs unsigned idx, idx++ in body, block-local x, cached c->h: x stays in edi and c in edx (original: c in edi via lea, x in edx). Register-only, no progress from 0.147.

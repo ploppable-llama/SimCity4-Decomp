@@ -1,0 +1,1 @@
+00751540	noratheexplora	Clean (no volatile) rewrites with an inline buckets struct reach only rel 0.21: cl folds the col bytes from c=0 (original re-reads them from the stack byte by byte) and merges the not-found test into the loop (original: jmp + separate n!=0 test). The d1/d3 vs d0/d2 two-register store hints at two pair-like sub-objects.

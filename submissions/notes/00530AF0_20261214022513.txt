@@ -1,0 +1,1 @@
+00530AF0	noratheexplora	Rechecked: only scratch-register swaps around GetName/AddRef/Release remain, covered by earlier notes; no new lever.

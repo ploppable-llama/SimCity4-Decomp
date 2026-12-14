@@ -1,0 +1,1 @@
+004F0EA0	noratheexplora	b47 agentD: ctor reading g->r itself or const float& r both jump to rel 0.196; the add esp,4 one-store scheduling nit remains, left at 0.006.

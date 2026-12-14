@@ -1,0 +1,1 @@
+0071DC90	noratheexplora	agentE b47: reviewed only; count=0 store register (edi=n vs ebx) is register-only and prior variants cover the obvious levers; no new attempt.

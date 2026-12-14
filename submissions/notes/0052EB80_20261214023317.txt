@@ -1,0 +1,1 @@
+0052EB80	noratheexplora	Finding: Sit v54's 2nd param is bool, not int (orig pushes the whole dword of b from [esp+0x6c], the msg param slot, no movzx). With bool the b spill goes to a new slot (frame 0x58 vs 0x54, rel 0.239); b at function scope, return in case, c inline: same. Need b homed in msg's dead slot.

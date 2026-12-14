@@ -1,0 +1,1 @@
+007418F0	noratheexplora	agentE b47: early return, nested ifs, x+z*stride, upd local, Cell() accessor, C* pointer, ternary, f==true, !f order: none move the pops/test bl (best 0.091 stays).

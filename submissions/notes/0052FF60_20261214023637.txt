@@ -1,0 +1,1 @@
+0052FF60	noratheexplora	b47 agentD: skipped after review; the dead-code warning is a false positive (else return chain). Only the push-const vs mov ecx,edi swap in the case 0/2/4/5/6 Post is left, and earlier notes cover the obvious forms.

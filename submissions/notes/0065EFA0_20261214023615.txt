@@ -1,0 +1,1 @@
+0065EFA0	noratheexplora	agentE b47: reviewed only; frame layout (8-byte insert_unique pair without and esp,-8) is the blocker per x5-a; no new attempt.

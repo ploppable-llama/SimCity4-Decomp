@@ -1,0 +1,1 @@
+00745800	noratheexplora	agentE b47: branch order swapped (mode!=0&&mode!=2 first), return in each branch, lo declared first, while loop: all identical 0.141 (else-branch reg rotation + missing loop-top alignment padding).

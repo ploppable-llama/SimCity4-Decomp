@@ -1,0 +1,1 @@
+00616F60	noratheexplora	Clean rewrite (no volatile, no gotos) rel 0.514; old best was wrong code (dead e++/copies after gotos). Left: this in ebx not ebp, frame 0x2b0 vs 0x2b4, load order of idx[i]/idx[nx] and pass-1 tail merging; shared char tmp for the __true_type made it worse (0.56).

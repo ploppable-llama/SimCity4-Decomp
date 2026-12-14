@@ -1,0 +1,1 @@
+0053A360	noratheexplora	Tried string temp in the call (0.242), Rep temp before AddRepulsor (0.161), cast this to a local: 0.129. Remaining eax/edx vtable scratch swap in all three vcalls; likely needs the real class layout (both Make calls use slot 5 of this).

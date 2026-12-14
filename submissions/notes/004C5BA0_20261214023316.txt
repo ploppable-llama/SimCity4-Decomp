@@ -1,0 +1,1 @@
+004C5BA0	noratheexplora	Rechecked: la/lb already land in the dead a/b arg slots; left is x's vptr hoisted above the f3 call and lb read before la. Covered by earlier notes, no new lever tried.

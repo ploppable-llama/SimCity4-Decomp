@@ -1,0 +1,1 @@
+00535820	noratheexplora	float alt = GetAltitude(out); then max(pos->y, alt + 100.0f) gives 0.009 (kept). Left: fld [esi] (out->x) scheduled above the int store of out->y; per-field -=, int pun, ref temp, by-value operator-= no help.

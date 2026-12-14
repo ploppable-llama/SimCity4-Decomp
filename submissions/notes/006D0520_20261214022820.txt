@@ -1,0 +1,1 @@
+006D0520	noratheexplora	agentE b47: reviewed only; two-exit shrink-wrap of ebx/esi pushes is the known unsolved pattern from wave23-a; no new attempt.

@@ -1,0 +1,1 @@
+006493B0	noratheexplora	b47 agentD: skipped after review; 60+ earlier variants on the y/z sum operand order, no new lever to try.

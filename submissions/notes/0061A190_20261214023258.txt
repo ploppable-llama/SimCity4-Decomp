@@ -1,0 +1,1 @@
+0061A190	noratheexplora	agentE b47: clean rewrite (thiscall Write, real OStream slots, Rec{a,b,c,4 bytes,e,f}, std::vector<Entry{id;Rec[3]}>) = 0.204, code identical except the inner loop address: ours lea [j24+k76]+begin, orig (begin+j24)+[k76+off]. (rec+j), begin()[k], (&v[0]+k), int j, j/k declared at top, do-while: all identical. Not kept (volatile best 0.133).

@@ -1,0 +1,1 @@
+004E7010	noratheexplora	rel 0.031: fixed dtor order (vt store before free), ctor vt store, one shared local for map key + vector push (lands in id slot). Left: orig keeps id in esi and passes &id to the map without storing a copy (ours stores key=id); &id directly reloads id everywhere (rel 0.25); const& signature no help. Minor eax/edx swap at Init call.

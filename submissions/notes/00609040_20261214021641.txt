@@ -1,0 +1,1 @@
+00609040	noratheexplora	b47 agentD: tmp.b[x*h+y] (0.645), per-column out=tmp.b+x*h (0.274), int offset off+=h (0.482) all worse; out pointer carried over x stays best (0.108, store operand order + out+=h register).

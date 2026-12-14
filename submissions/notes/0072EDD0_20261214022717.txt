@@ -1,0 +1,1 @@
+0072EDD0	noratheexplora	Fixed dead test order at 0x72F2F5 (test uVar13>=uVar1 before uVar8=uVar13), stripped 2 volatile reads: rel 0.570 clean. Draft is raw Ghidra (2.5 KB, gotos); needs structured rewrite.

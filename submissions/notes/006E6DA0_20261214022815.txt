@@ -1,0 +1,1 @@
+006E6DA0	noratheexplora	Tried lh before / it after the xfc test (0.179), uninitialised decls after the test (0.077, same as before), if(!xfc) goto zero sharing the tail (0.226, block merged instead of duplicated), for loop: none beat 0.014. Left: lh/it loads hoisted above the early return vs shrink-wrapped pushes.

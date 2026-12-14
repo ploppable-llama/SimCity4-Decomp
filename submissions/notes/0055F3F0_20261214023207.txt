@@ -1,0 +1,1 @@
+0055F3F0	noratheexplora	rel 0.058: float Xf/position fields, tm=f174() as its own statement, real args. Left: orig fills Mat rows 1-2 from ecx/edx copies of g (three separate locals x,y,z = g?); separate int locals, V3 struct rows and float splat all got copy-propagated or worse.

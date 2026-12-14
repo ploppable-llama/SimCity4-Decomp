@@ -1,0 +1,1 @@
+0051BCA0	noratheexplora	agentE b47: reviewed only; vptr-into-eax-after-push is register allocation, many variants tried already (incl. sibling 0051BFB0 shape); no new attempt.

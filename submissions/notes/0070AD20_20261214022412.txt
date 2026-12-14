@@ -1,0 +1,1 @@
+0070AD20	noratheexplora	Rechecked: diffs are prologue push placement (pushes sunk below the Can() test) and an ebp/edi swap only; code matches the asm. No new lever found.

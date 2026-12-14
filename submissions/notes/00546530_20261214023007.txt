@@ -1,0 +1,1 @@
+00546530	noratheexplora	The slot-13 warning is a false alarm (draft duplicates the Stop block, original shares one). Original converts both ftol coords before GetGrid (int cx, cz locals); that fixes the Cell call but swaps edi/ebx in the leader loop (rel 0.184-0.225 with ||, split ifs, d.z-first, a Grid* local). Draft stays best.

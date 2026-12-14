@@ -1,0 +1,1 @@
+0070FB70	noratheexplora	Rechecked: besides the pair-zero register (edx vs ecx), the original loads row and col args before the pushes and stores key after the dup stores. Not attacked further; covered by earlier notes.

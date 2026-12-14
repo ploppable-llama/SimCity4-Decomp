@@ -1,0 +1,1 @@
+0064A6C0	noratheexplora	b47 agentD: Length() without (float) cast, Normalize() returning len (0.02 same), Normalize via *this*=, d=d*(1/len) (0.044), explicit double l (0.157), assignment-in-expression (0.19). fst len + fdiv st(1) still unsolved.

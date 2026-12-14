@@ -1,0 +1,1 @@
+006F3B70	noratheexplora	Skipped in batch47 pass: 1284 B generator-shaped draft; needs the full real-type rewrite the wave17-a note describes (out value in the dead occ param slot, occ in edi). Nothing new tried.

@@ -1,0 +1,1 @@
+004F3410	noratheexplora	agentE b47: skipped, same unsolved SIB base/index order ([edx+ebx] vs [ebx+edx]) as earlier notes; nothing new tried.
