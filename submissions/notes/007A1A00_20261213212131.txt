@@ -1,0 +1,1 @@
+007A1A00	noratheexplora	b40: retried Xf/Vec3 shapes (inline init-list Vec3 ctor, Xf without _pad_prm, Vec3 t member): all 0.114, base 0.113. The 3-iteration g_zero loop (0x7a1cc4) still vanishes in ours (unrolled+dead-store eliminated); frame 0x98 vs 0x84 follows from that. Unsolved.
