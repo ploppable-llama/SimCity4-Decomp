@@ -1,0 +1,1 @@
+00821320	noratheexplora	b53: in SKT_0081FED0_M.cpp context also tried bool ok flag (rel 0.18-0.27), return open=false, closesocket test nested with sock=-1 in both arms: all keep add esp,4 right after the Conv call (rel 0.077). Looks like a scheduler choice not driven by source shape.
