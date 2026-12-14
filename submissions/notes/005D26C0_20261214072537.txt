@@ -1,0 +1,1 @@
+005D26C0	noratheexplora	b50: Assign-then-f20 with member h, base-class h, nested ifs, early-return, inline Clear()/Busy(), hx local: all .119 (lea &h CSE'd into ebx); draft .111 stays

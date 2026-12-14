@@ -1,0 +1,1 @@
+00479F70	noratheexplora	b50: fixed the two bitset loops (b/cnt/nb/w order); rel 0.464. Left: loop index lives in a stack slot ([esp+0x14]) in the original; old draft forced it with volatile.

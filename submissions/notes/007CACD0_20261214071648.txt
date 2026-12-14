@@ -1,0 +1,1 @@
+007CACD0	noratheexplora	b50: field-order copy (a,b,v1,v2,c,d) or e.d=*d gives same 0.196 (only reg rotation + late push ebx left); pv=pos->prev local fixes size but swaps this into ebx (0.255). Draft 0.111 stays; remaining is pure register allocation.

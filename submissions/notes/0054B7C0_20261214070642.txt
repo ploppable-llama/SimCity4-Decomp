@@ -1,0 +1,1 @@
+0054B7C0	noratheexplora	b50: fixed uninit w.y in the cross product (0.772). Size 3008 vs 2838: quaternion/rotation inlines expand differently; untouched.

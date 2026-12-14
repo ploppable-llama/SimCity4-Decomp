@@ -1,0 +1,1 @@
+005560D0	noratheexplora	b50 agentG: bool flag result (0.265), explicit else-return-false arms (0.071), flag set in both arms (0.071), negated early return + !Isect return (0.092); base 0.026 stays best. The separate near-fail tail (fstp st(0) of d.y) is still cross-jumped.

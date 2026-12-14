@@ -1,0 +1,1 @@
+00541AE0	noratheexplora	b50: fixed node read after begin() and outcode zero-init per vertex; volatiles gone, rel 0.457. Left: original keeps the outcode in a stack slot ([esp+0x2c]) updated after every test (address-taken or spilled) and rect in its arg slot; old draft mimicked that with volatile.

@@ -1,0 +1,1 @@
+0058CA50	noratheexplora	b50: volatiles are only on member declarations (E56::ae/be, Table first/last); stripping them gives 0.548 (cast-only, not kept). No logic bug found in a quick pass; diffs are scheduling around the vector inserts.

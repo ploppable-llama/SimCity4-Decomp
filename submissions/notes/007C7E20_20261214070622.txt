@@ -1,0 +1,1 @@
+007C7E20	noratheexplora	b50: fixed uninit mw in the ground intersection z (0.699 clean). Left: (float)(double) casts and clip-loop scheduling.

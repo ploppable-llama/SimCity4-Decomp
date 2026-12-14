@@ -1,0 +1,1 @@
+0059E600	noratheexplora	b50 agentG: 0.023 with obj->seq as cRZAutoRefCount-like member (operator=), restores the null check before the VB2 conversion. Left: s's zero stores before the arg pushes; const-ref copy same, begin/end range ctor 0.038, default+assign 0.387.

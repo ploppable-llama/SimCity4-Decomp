@@ -1,0 +1,1 @@
+00582FE0	noratheexplora	batch50 agentF (2): same 3-register copy shape as 007CC290's V3 o3(g,g,g) temp; tried float V3 temp with .y/.z copied (0.048 fld/fstp; via *(V2*)&t.y 0.061, 3 stack slots), SetH(const H&) with H(g) temp (0.033). Orig temp is only 4 bytes.

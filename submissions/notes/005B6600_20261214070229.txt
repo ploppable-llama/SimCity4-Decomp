@@ -1,0 +1,1 @@
+005B6600	noratheexplora	b50: fixed dead pos.z update after return (0.537). Size 1697 vs 1594: Hermite basis block differs; W_addr scaffolding still in U.x.

@@ -1,0 +1,1 @@
+00594A30	noratheexplora	batch50 agentF: tried holder ctor after the s10 call/vtable fetch (0.004: zero store moves after push ecx but still before push const), ctor after storing the s10 result in a local (0.022), Out() accessor (0.004), forceinline QI wrapper taking V0** (0.002 same). Left: the zero store must follow push const + mov ecx,eax.

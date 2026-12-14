@@ -1,0 +1,1 @@
+005E7CD0	noratheexplora	Kept fixes-bug (quaternion xy, product temps, successor loop, volatile removed). Left: frame 0xa0 vs 0xd0 and the identity/transform temp layout; quaternion term order.

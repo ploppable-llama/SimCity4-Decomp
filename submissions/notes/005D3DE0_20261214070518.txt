@@ -1,0 +1,1 @@
+005D3DE0	noratheexplora	agentD b50: skipped for time. The function has a try/catch (catch funclet 0x5D3FD9; Ghidra cut it off at the funclet call), two map walks and a progress callback (slot 13, +0x34). The start file is a whole-file draft with no usable block for this VA (rel 1.0). It needs a full rewrite from the asm with an explicit try/catch around the per-entry write.

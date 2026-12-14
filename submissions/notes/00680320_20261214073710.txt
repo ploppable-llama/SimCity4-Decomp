@@ -1,0 +1,1 @@
+00680320	noratheexplora	b50 agentG: skipped (stack-slot sharing of the Tokenize count with the find iterator; earlier scope tries cover it).

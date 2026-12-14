@@ -1,0 +1,1 @@
+0043D6C0	noratheexplora	Kept fixes-bug version (slot 0xcc, landmark TBuf, crime grid order, m_240 not written, no volatile). Real match needs merge with integrated 0043D1F0 file (SetTableNumber takes table in esi) and 00425B80 SetTableString (ecx/esi/edi regs).

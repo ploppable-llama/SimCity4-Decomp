@@ -1,0 +1,1 @@
+005F3270	noratheexplora	b50: fixes-bug keep 0.192 (y2 clamp moved before the loops; best draft clamps after = no clamp). Left: o's param slot holds 'any' instead of y2, push_back value reloaded from the c_6 copy.

@@ -1,0 +1,1 @@
+007C7370	noratheexplora	Hoisting x-(x0+1) and z-zs gives 0.246. Clamp out-param declaration order has no effect on slots. Remaining: the original keeps x at [esp+0x14], z in [esp+0x10]/ebp with row offset x*12 in [esp+0x34]; register assignment in the nested loops differs.

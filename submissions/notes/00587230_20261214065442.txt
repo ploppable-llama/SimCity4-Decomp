@@ -1,0 +1,1 @@
+00587230	noratheexplora	Fixed begin() order, loop condition, Vis650 slots, no volatile. Remaining: per-table hash iteration register use (esi/edi/ebp) and the inline first()/nextN shape.

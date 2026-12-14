@@ -1,0 +1,1 @@
+004B93B0	noratheexplora	b50: fixed Check slot (+0xc), member offsets (-4 from rect on), Make before Set; rel 0.548. Left: this kept in ebp in the original (ours edi), frame 0x4c vs 0x48; volatile-based register steering gone.

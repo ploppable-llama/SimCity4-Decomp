@@ -1,0 +1,1 @@
+004B1110	noratheexplora	Kept fixes-bug 0.374 (per-node key compare, C search y reset, no volatile). Left: frame 0x54 vs 0x44 and set init order (original inits the 0x34 set first); reordering the three inits/declarations did not help.

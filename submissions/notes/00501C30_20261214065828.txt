@@ -1,0 +1,1 @@
+00501C30	noratheexplora	Read only: Ghidra soup with stack-push artifacts (ppiStack_80/puStack_7c used as pushed return addresses and as floats, dead fVar12_ip* stores dropping the clip scaling); needs a full rewrite. Not attempted.

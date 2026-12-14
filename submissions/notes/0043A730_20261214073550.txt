@@ -1,0 +1,1 @@
+0043A730	noratheexplora	batch50 agentF (2): b as a manual POD (Ctor call + hand vt store/free) in the same scope as ab, ab read before/after with Append(a.s.b,..) or (ab,ae): all 0.010 with the eax->edi copy.

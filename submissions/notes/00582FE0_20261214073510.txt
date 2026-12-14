@@ -1,0 +1,1 @@
+00582FE0	noratheexplora	batch50 agentF (3): T2 member {x,y} with ctor from const T& bound to an rvalue (inline getter, unary +, cast), float or unsigned: 0.033-0.038, no stack temp appears.

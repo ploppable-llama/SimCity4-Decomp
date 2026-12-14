@@ -1,0 +1,1 @@
+007B7A80	noratheexplora	batch50 agentF: looked only (orig keeps const 0x1e0 and root in ebp; register-only diff).

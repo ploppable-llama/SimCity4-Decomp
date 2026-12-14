@@ -1,0 +1,1 @@
+00569940	noratheexplora	Checked draft against asm: logic matches (F74 is a no-arg call, final F74 result discarded). Remaining is x87 register/scheduling (regalloc triage); no bug found, not worked further.

@@ -1,0 +1,1 @@
+00759A80	noratheexplora	Fixed G459Lot slot (+0x170). Remaining diffs are register/slot choices in the cell loop; not worked further.

@@ -1,0 +1,1 @@
+004217C0	noratheexplora	b50 agentG: O24 with inline dtor (same 0.042), if(ok) arm (0.197), o.win per call / IWin*& (0.338), Win() getter, fc0 = Get22 direct (0.108): receiver still loaded into ecx before push ebp/esi.

@@ -1,0 +1,1 @@
+007BA580	noratheexplora	b50: passing &m40 directly (no named std::string* local) restores size 330 but rel stays 0.086: orig null-tests the +0x40 pointer with cmp eax,ebx after the s alloc and reuses it (add eax,4); ours lea edx early + test. Casting m60/m78 inline: 0.27.

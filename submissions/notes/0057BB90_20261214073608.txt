@@ -1,0 +1,1 @@
+0057BB90	noratheexplora	b50: skipped; stack-layout only (prior note).

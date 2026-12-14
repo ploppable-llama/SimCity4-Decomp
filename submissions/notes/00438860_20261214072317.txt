@@ -1,0 +1,1 @@
+00438860	noratheexplora	batch50 agentF: same unsolved pattern as twin 0043A730 (b1 = s1.b lands in eax then copied to edi); variants tried there (ae/ab after the vcall, SAB copy, assign after Append) did not help.

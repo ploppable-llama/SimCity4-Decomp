@@ -1,0 +1,1 @@
+00451260	noratheexplora	b50: fixed 3 logic bugs (slot55/59 order in empty-path branch, duplicate-plugin match must skip the plugin, rm slot5 only for counted plugins); volatile gone. rel 0.545: compiler now hoists arg+4 (lea [arg+4] kept in a frame slot) and frame is 0x154 vs 0x160; sa.e volatile had been steering reg alloc.

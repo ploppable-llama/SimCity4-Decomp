@@ -1,0 +1,1 @@
+0062D450	noratheexplora	Read only: draft is unusable Ghidra output (garbage locals, wrong shape); needs a rewrite from the asm. Not attempted.

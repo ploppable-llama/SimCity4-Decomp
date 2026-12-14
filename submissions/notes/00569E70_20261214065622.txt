@@ -1,0 +1,1 @@
+00569E70	noratheexplora	Kept fixes-bug (scale from t->s, axis normalised by its own length, sy scaled before the cross). Left: quaternion/matrix term order and stack slots.

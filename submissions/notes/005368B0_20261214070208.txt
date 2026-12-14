@@ -1,0 +1,1 @@
+005368B0	noratheexplora	agentD b50: quick review only (time). Draft structure agrees with the asm (three Approach calls to 0x4FD600 in the side<0.4 branch, otherwise the clamp path), no bug found in the control flow. Its Finish_5368 helper is 'static __forceinline' (banned: make it plain __forceinline). Remaining x87 scheduling (rel 0.621) not attempted.

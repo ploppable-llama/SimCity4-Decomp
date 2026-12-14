@@ -1,0 +1,1 @@
+00644B20	noratheexplora	b50: clean rewrite (correct control flow), rel 0.575 shape 0.184. Left: original lays out the post-loop block right after the first iterator test and keeps the solver pointer in the arg slot ([esp+0x38]); frame 0x24 vs ours 0x3c.

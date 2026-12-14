@@ -1,0 +1,1 @@
+0078DD80	noratheexplora	batch50 agentF: k built in order a,b,c right before create (fields or aggregate) gives the orig k stores but swaps dlg/parent between esi/edi (0.111); H/W into locals in call order is worse (0.22-0.355).

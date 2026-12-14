@@ -1,0 +1,1 @@
+005919D0	noratheexplora	Kept fixes-bug (for loop so continue increments i, matrix product computed before writes, no volatile). Left: bf cached on stack vs re-read, erase-loop register allocation, Xform copy scheduling.

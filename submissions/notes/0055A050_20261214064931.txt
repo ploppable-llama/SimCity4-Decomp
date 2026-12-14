@@ -1,0 +1,1 @@
+0055A050	noratheexplora	Not fixed: draft never advances p (p_ip177 = p+1 is dead) so the actor loop cannot end; slots +0x228/+0x23c where the asm calls +0x210/+0x224; heavy volatile scaffolding around the deque iterator. Needs a rewrite.

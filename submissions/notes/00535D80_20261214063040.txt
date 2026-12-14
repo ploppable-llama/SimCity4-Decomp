@@ -1,0 +1,1 @@
+00535D80	noratheexplora	Kept fixes-bug rewrite of the tail (slot 75 call, in-place Xf transposed matrix writes). Left: original copies m[1],m[2] via fld/fstp and m[5] through a stack temp, plus scheduling of the 0x104/0x10c/0xfc Calc args among the member zero stores.

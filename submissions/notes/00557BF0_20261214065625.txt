@@ -1,0 +1,1 @@
+00557BF0	noratheexplora	Kept fixes-bug 0.525 (rotate tr itself, identity reset before GetTr in the car loop, no volatile). Left: x87 scheduling inside the two inlined quaternion rotations.

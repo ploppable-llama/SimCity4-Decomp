@@ -1,0 +1,1 @@
+00661260	noratheexplora	Fixed rotation block: r[2].x was written into a dead Mat3 copy and r[0].x stored before the flip negation. Remaining: x87 scheduling of the rotation, volatile casts (c_458, itMap, res) still in the draft, moved-flag logic.

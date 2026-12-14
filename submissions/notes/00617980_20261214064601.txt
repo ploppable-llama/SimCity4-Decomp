@@ -1,0 +1,1 @@
+00617980	noratheexplora	Kept fixes-bug 0.500 (ep++ before nf test, both-outside branch, n = ep - ents before pass 2). Left: this lands in ebx instead of ebp, frame 0x308 vs 0x30c; clean index rewrite did not help (0.510).

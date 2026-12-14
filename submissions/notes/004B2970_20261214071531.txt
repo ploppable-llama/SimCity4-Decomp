@@ -1,0 +1,1 @@
+004B2970	noratheexplora	batch50 agentF: FT tag with empty user ctor (no zero store, 161 B) still picks ebx for eos instead of edi (0.148 in check); e==c test order (0.41), c!=e, placement-new copy: same. Same problem as clone 004B28C0.

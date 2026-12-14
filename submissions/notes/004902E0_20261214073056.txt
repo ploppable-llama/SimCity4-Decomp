@@ -1,0 +1,1 @@
+004902E0	noratheexplora	b50 agentG: skipped after review (vptr copy mov eax,esi before call [eax+0x34] and the follow-on eax/edx naming; no new lever).

@@ -1,0 +1,1 @@
+005D4880	noratheexplora	b50: inline Ready() (m34&&m28) gives orig size/early lea but esi/edi swap (0.167); early-return, r local, ternary return, self local all worse. Left: s in esi, adjusted this in edi.

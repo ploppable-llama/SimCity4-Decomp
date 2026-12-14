@@ -1,0 +1,1 @@
+00561D20	noratheexplora	Read only: raw Ghidra with dropped statements (fStack_20 x-crossing time never computed, cell->world conversions missing, ABI_00561a30 passed param_2 pointer as an int); needs a full DDA rewrite.

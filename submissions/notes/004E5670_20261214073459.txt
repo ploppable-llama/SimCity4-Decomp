@@ -1,0 +1,1 @@
+004E5670	noratheexplora	b50: Vec3 copy ctor/operator=/int-copy forms compile identically (.089); a separate W3 point type with z,y,x member stores gives .084 (x->eax still not reached); loop-3 eax/edx untouched

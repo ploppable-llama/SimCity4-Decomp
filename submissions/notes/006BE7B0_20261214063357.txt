@@ -1,0 +1,1 @@
+006BE7B0	noratheexplora	Checked cases 2, 6, 7 against asm (5e5390 arg order, slot 24/13 calls, 6bda30 args): correct. Removing the one volatile read in case 3 gives a clean 0.281 (best 0.273 is volatile); no bug found, rest is register/frame allocation.

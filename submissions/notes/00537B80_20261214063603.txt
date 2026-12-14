@@ -1,0 +1,1 @@
+00537B80	noratheexplora	Kept fixes-bug 0.257. Left: original stores inv and vz to stack and reloads dir members from memory in the 3x3 transform (reads after stores, nz via an int copy); ours keeps them in x87 regs.

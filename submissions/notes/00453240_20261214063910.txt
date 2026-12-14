@@ -1,0 +1,1 @@
+00453240	noratheexplora	Kept fixes-bug 0.331 (single zeroed pL for the query/use/release, no volatile). Draft is LAZY53/RSNEW53 macro scaffolding; left: frame 0xd4 vs 0xb0 and ebx/edi swap for this.

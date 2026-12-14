@@ -1,0 +1,1 @@
+005C65B0	noratheexplora	b50: named Tag5 t gives .077 (f right, but l takes the dead k slot instead of the tag); decl permutations, block scopes, temp/named mixes, inline distance(by value) all .077 or .103

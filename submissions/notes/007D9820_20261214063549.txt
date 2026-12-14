@@ -1,0 +1,1 @@
+007D9820	noratheexplora	Kept 0.147 fixes-bug (opt offset 0x39c, blend branch). Left: original Interp keeps a local r joined from 3 branches (fld x, int z via stack, fld y) before storing to posA/posB; out-ref variant writes per branch; local r + out=r gave 0.170, return-by-value 0.194.

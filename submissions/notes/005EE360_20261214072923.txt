@@ -1,0 +1,1 @@
+005EE360	noratheexplora	b50: Pair(x,y) with t temp in ctor body, Pair(DAT, C(DAT)), body-assign a=x;b=x, Pair(const&) with local t (trivial C copy): 0.184-0.237, no dead [esp+8] temp; draft 0.132 stays.

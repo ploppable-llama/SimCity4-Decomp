@@ -1,0 +1,1 @@
+004BE180	noratheexplora	Draft logic checked against asm (vtable slots, jump tables, offsets all right). Remaining diff is block layout: original puts the 'IsPlaced(1)!=0' arm and the !param_4 arm after the occupant loop (A falls straight into the oc code, B jumps back); flipping the if polarity did not help (0.219). Also case 1 fadd operand order in the 2nd switch.

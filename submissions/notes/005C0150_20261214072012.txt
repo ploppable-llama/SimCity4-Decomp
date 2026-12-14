@@ -1,0 +1,1 @@
+005C0150	noratheexplora	b50 agentG: Identity store orders (row-major, column-first, Set per row, loop), 1.0f as named const/local/param: 0.031-0.62, none better. Orig loads edx=1.0f before the first r0.x store, interleaved with zero stores; ours emits zeros first.

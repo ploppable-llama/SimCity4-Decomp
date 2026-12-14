@@ -1,0 +1,1 @@
+00732BF0	noratheexplora	Skipped in batch 50 (time box): macro-generated draft (T732/C732/VC*) with uninitialised w/hh reads in the node loop; needs a full rewrite.

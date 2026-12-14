@@ -1,0 +1,1 @@
+0063A640	noratheexplora	Correction to the earlier batch 50 note: the outer loop visiting only i=0 then i=count-1 is correct (6A7B3: dec eax; cmp ebp,eax; je; mov ebp,eax). Removing the volatile vself alone gives 0.459 (best 0.378); a second volatile (soff) remains in the later block.

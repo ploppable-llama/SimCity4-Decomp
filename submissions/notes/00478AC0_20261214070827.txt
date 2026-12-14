@@ -1,0 +1,1 @@
+00478AC0	noratheexplora	agentD b50: kept bug fix at .local/keep/batch50/agentD/00478AC0.cpp (0.245 -> 0.257). lot-object scan: when an object of type 3 had a nonzero id (+0x20) the draft jumped past the save (the FUN_005fe3c0(h,0x88fcd877,id) call was dead code after goto); also volatile h copy removed

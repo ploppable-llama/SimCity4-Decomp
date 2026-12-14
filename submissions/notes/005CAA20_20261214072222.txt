@@ -1,0 +1,1 @@
+005CAA20	noratheexplora	b50: M*v as m*v, v*m, x+(y+z) groupings, separate negated temp nt, local copy of t before the multiply, const M3& alias: all 0.082-0.098; fld/fmul operand order not source-controlled here.

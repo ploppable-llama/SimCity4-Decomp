@@ -1,0 +1,1 @@
+006278A0	noratheexplora	Looked only (2794 B, regalloc): draft is a careful reconstruction, the diff starts with this in ebp instead of ebx and a frame of 0xc8 instead of 0xb4 (extra locals: ecopy/sa/sb etc.). No bug spotted in the first 300 lines; not attempted under the time box.

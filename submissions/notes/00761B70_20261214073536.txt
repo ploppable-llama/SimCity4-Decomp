@@ -1,0 +1,1 @@
+00761B70	noratheexplora	b50 agentG: reloading d.map for the final free (orig re-reads [esp+0x38]) gives 0.113 (frame shrinks, ebx unused); full uncached dtor or inline ~DQ873 0.155. Early pushes + 0x30 frame (spilled y) still unsolved.

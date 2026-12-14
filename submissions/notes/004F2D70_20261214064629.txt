@@ -1,0 +1,1 @@
+004F2D70	noratheexplora	Read only: draft is raw Ghidra with unaff_EBP/stack0x names, writes the globals DAT_00b21ac4 inside the second loop and never advances iVar1 there (iVar1_ip218 unused) - wrong code; needs a full rewrite with cRZString/vector types.

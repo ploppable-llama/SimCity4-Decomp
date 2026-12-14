@@ -1,0 +1,1 @@
+00503CB0	noratheexplora	Clean version (no volatile) with ang = 0 before the !hit block. The velocity/position integration is a Vec-operator chain (acc*inv stored via temps, *dt, +vel, (nv+vel)*(dt*0.5)+old) but plain inline operators give rel 0.43; needs forceinline operators returning by value with the right temp pattern.

@@ -1,0 +1,1 @@
+0042C0E0	noratheexplora	Kept fixes-bug 0.430 (real layout, ++it at loop end, STLport tree increment, rm.start read after the walk, no volatile). Left: this in ebp instead of ebx, frame/ordering of the four container clears; removing NodeVec _pad_prm gave frame 0x38 vs 0x3c and 0.452.

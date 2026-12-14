@@ -1,0 +1,1 @@
+0051F5C0	noratheexplora	Fixed begin()/it.cur order, ht offset 0x4c, f2c/f120 order, ff8(h4c) before the -2 store, short/bool types; no volatile. Left: node in edi/Grp in ebp swapped, frame 0x2c vs 0x30.

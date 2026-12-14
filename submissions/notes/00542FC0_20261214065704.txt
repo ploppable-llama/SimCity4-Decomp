@@ -1,0 +1,1 @@
+00542FC0	noratheexplora	Batch 50 look only: clean-ish draft; one volatile (tab->be) in the hash-iterator advance. Unverified suspect: the arrow back-walk recomputes d from it[-1] before --it. Not changed.

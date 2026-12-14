@@ -1,0 +1,1 @@
+005B2730	noratheexplora	batch50 agentF: looked only (orig hoists desc and ecx=rand above the flag je but not the fld desc->c; ours hoists the fld too).

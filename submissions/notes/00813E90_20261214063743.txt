@@ -1,0 +1,1 @@
+00813E90	noratheexplora	Rewrote FTP layout from the asm offsets (want 0x10, time 0x1c, bytes 0x24, listener 0x28, ctl 0xf0, data 0x150, state 0x1b8, code 0x1c4, cmd 0x1c8.., a14 0xa14, dir 0xa18, a40 0xa40), state!=2 early return first, upload loop order fixed. Left: this in esi instead of ebp (esi=0 in orig), frame 0xbc vs 0xd0 (orig has one more 20-byte temp).

@@ -1,0 +1,1 @@
+005D38D0	noratheexplora	Not attempted (time): raw Ghidra draft of cGZDBSegmentPackedFile::GetResourceKeyList (EH frame, two set temporaries copied through 005D2EB0/insert_unique 005D3390, key iteration with QueryInterface); needs a full typed rewrite.

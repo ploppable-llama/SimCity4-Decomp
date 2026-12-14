@@ -1,0 +1,1 @@
+00585C20	noratheexplora	Draft logic matches asm (dead-code warning is the brace-less early return). Left: stack slot layout of cell/half/h0/h1 floats and corner-array placement (frame 0xe0 vs 0xf8); no bug found.

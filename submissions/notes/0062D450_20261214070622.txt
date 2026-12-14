@@ -1,0 +1,1 @@
+0062D450	noratheexplora	Kept fixes-bug (Make before if(occ), SetXform slot 7, begin loop, z before 00609A00, string init). Zeroing s2 before its allocation went to 0.655. Left: the transform/rotation block layout and the string temporaries; the frame is 0x134 in the original.

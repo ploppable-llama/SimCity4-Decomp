@@ -1,0 +1,1 @@
+007B4150	noratheexplora	Fixed slots (Label width +0xc0, Serv style +0x8c) and ds.b offset before blit: rel 0.268 kept as fixes-bug. Remaining diffs spread through the whole function (reg alloc, first tile loop).

@@ -1,0 +1,1 @@
+005B8DC0	noratheexplora	agentD b50: bug fix at .local/keep/batch50/agentD/005B8DC0.cpp (rel 0.694, clean). Fixed: q.y = m[1] row is computed with q.x and q.z before the bounds/depth test; done: t->Release(); return true (the draft returned first and leaked). x87 scheduling not tuned.

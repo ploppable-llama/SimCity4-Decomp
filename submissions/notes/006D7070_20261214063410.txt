@@ -1,0 +1,1 @@
+006D7070	noratheexplora	Kept fixes-bug 0.275 (cnt init before loop, volatile removed). Left: the out->clear() at entry keeps a cmp eax,eax + memmove in the original (erase(end,end)-like, not folded) while ours folds to e=b; frame 0x12c vs 0x128.

@@ -1,0 +1,1 @@
+0067F7D0	noratheexplora	Not attempted in depth: draft is scrambled (binary branch: reserve after loop/dead; text branch uses uninitialised c_10/r instead of the new Prop; slots +0x64/+0x68 vs draft +0xb4/+0xb8; volatile mgr/res). Needs a full rewrite from the asm.

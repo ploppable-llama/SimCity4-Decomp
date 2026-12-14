@@ -1,0 +1,1 @@
+005E6B40	noratheexplora	Fixed SetTransform argument (composed transform, not an uninitialised Xf). The original copies the composed Xf into a second frame slot before the call (an explicit copy scores worse, 0.826); main gap is the inline quaternion/matrix x87 code.

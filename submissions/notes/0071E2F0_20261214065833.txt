@@ -1,0 +1,1 @@
+0071E2F0	noratheexplora	Read only: Ghidra soup (push-artifact locals, unaff_EBX/unaff_retaddr, ABI_ calls with zero args); needs a full rewrite with the traffic-sim multimap types. Not attempted.

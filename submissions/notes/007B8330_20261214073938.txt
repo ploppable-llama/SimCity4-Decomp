@@ -1,0 +1,1 @@
+007B8330	noratheexplora	b50: SanityCheck temp without volatile (plain tb, string-free self-check form, separate te): all .100 (size 2237 vs 2179); orig uses ebp for s1's first buffer, then tb, then a reload of a; whole-function regalloc, not a local fix

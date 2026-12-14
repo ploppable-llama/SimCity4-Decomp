@@ -1,0 +1,1 @@
+005BA080	noratheexplora	b50: skipped after review (x87 int-copy of axis.y; wave22 list already covers the obvious levers).

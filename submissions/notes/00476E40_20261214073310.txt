@@ -1,0 +1,1 @@
+00476E40	noratheexplora	b50 agentG: fixes-bug kept (alloc must be cdecl; draft's __stdcall drops add esp,4) at 0.056. Left: orig reads find() result from the temp slot (mov edi,[esp+8]), ours via [eax]; named iterator with operator== / end() forms 0.32-0.44.

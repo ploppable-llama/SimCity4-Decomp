@@ -1,0 +1,1 @@
+004FE050	noratheexplora	agentD b50: small bug fix at .local/work/../agentD/004FE050.cpp (rel 0.515): cx = cx * ci now happens before dz and the m[0] store (the original scales cx, cy and dt by 1/len at 0x4FE7AF..BB before using them). The rest of the x87 scheduling is not tuned.

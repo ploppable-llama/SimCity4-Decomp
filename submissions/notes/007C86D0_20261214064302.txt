@@ -1,0 +1,1 @@
+007C86D0	noratheexplora	Checked the node loop against the asm (life/falloff skip, SampleF/SampleP floor+lerp, min(age,dt), type 0/1 vectors, 0.6^pw scale): draft logic is right; the dead-code warning is a false positive (early returns in inline samplers). Remaining diff is register/stack allocation of the per-node FVec copies; no bug-fix keep.

@@ -1,0 +1,1 @@
+007B3670	noratheexplora	b50: skipped; score relies on 9 volatile ints (w/h/y16/row reloads) in a pixel loop, needs a full typed rewrite.

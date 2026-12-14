@@ -1,0 +1,1 @@
+007F0A70	noratheexplora	Skipped in batch 50: only a Ghidra .c draft (rel 1.0). cSC4View3DWin ctor (cGZWin base, cSpinTimer member, sDerivedF95, RZSTLAlloc); needs a full class-layout rewrite.

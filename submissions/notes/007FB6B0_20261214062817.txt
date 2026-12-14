@@ -1,0 +1,1 @@
+007FB6B0	noratheexplora	Identity store-order variants (chained, row/col order, z/o locals) no gain (0.175-0.191). Left: x87 operand order and 28 B of extra fld/fstp spills in the 2-rotation cases (3,5,6); likely a different Vec3 temp form for the second rotation.

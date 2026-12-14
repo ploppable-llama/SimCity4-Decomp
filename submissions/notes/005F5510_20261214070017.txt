@@ -1,0 +1,1 @@
+005F5510	noratheexplora	Not attempted (time box): 1028 B constructor with a virtual base (vbptr at +0x70, most-derived flag arg), bases 005EE050 at +4 and 00801CF0 at +0x6c, an RZ string-like member at +0x98 and several transform members defaulted from 0xB43C18 then set to identity; the only draft (.c) does not compile. Needs a class rewrite with real virtual inheritance.

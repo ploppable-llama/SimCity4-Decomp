@@ -1,0 +1,1 @@
+0049D5A0	noratheexplora	b50: skipped; float->int is an inline-asm fistp helper (prior note), not expressible without __asm.

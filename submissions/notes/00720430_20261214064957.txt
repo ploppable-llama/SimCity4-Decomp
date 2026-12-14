@@ -1,0 +1,1 @@
+00720430	noratheexplora	b50: not attempted beyond review: original inlines cpuid+rdtsc (inline asm timestamp helper) three times; function is not on work/gx/asmok.txt, so the remaining diff cannot be closed cleanly. Draft also relies on volatile __int64* to mimic the asm store of the TSC.

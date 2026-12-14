@@ -1,0 +1,1 @@
+00672670	noratheexplora	batch50 agentF: tried pi + body in an inner block, explicit pi.Dtor() after the frees, explicit return at the end: all 0.008 (pop esi/ebx still hoisted above the last Free).

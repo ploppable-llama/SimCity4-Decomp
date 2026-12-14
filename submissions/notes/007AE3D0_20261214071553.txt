@@ -1,0 +1,1 @@
+007AE3D0	noratheexplora	b50 agentG: Sz init-list/assign order (0.055), named w/h locals (0.080), Rc W()/H() methods, const Rc& alias, r+2-l order, named Fmt: all 0.030. Left: register choice for the rect loads (orig ecx=t,eax=b,edx=l then ecx=r).

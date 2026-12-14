@@ -1,0 +1,1 @@
+005AF390	noratheexplora	agentD b50: skipped for time. The raw Ghidra draft is wrong code: piVar4 is used uninitialised before slot 2 Release, the matrix-fill loops never decrement (iVar11_ip255 dead), and the slot 3/8/13 virtual calls the original makes are missing (packet warning). It needs a full rewrite from the asm.

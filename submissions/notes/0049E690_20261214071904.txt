@@ -1,0 +1,1 @@
+0049E690	noratheexplora	b50: CellOf into new locals cx,cy (not &x,&y) puts the fild temps into x's dead arg slot like the orig, but the frame shrinks to 0x38 (orig 0x3c has a 4-byte hole at esp+0xc between res and the lock-ptr spill), so all offsets shift (rel 0.32, loose 10). int ix/iy, lock ptr local, hoisted o, cy/cx order: no change. Need the missing 4-byte local.

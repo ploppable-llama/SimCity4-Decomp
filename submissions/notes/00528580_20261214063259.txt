@@ -1,0 +1,1 @@
+00528580	noratheexplora	b50: fixed Model vtable slots, rebuilt args.t rotation (old draft wrote dead copies), Vec3/Mat3 ctor zero-init gives the mov-copy pattern. rel 0.313; left: dy is spilled into dir.y in the original (dir = b - a with x/z in st regs), sin/cos operand order, frame slots.

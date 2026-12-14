@@ -1,0 +1,1 @@
+004773D0	noratheexplora	b50: ctor-built V477 temps, float locals, local struct copy, ref aliases for mn/mx, pointer alias, reversed/16+y orders: none beat 0.056; only the mn.y int store placement vs fld p.y is left (scheduler).

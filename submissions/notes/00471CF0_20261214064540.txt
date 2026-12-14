@@ -1,0 +1,1 @@
+00471CF0	noratheexplora	b50: fixed list read after resize, resize default element, v.e init; rel 0.609. The old 0.312 depended on a volatile float* in the triangle search loop; clean search loops either unroll 4x or shift reg alloc. Frame 0x11c vs original 0xdc (Tri tmp/Init temps not shared).

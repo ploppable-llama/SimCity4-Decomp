@@ -1,0 +1,1 @@
+0074A470	noratheexplora	b50 review: best draft logic checks out against asm (slots, InRange/7404E0, case 1 ftol twice); remaining diff is frame 0xb4 vs 0xb8 (one 4-byte local missing) and stack-slot assignment of case 3/6 locals. Not attempted further.

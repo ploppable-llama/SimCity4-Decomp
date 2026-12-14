@@ -1,0 +1,1 @@
+00422B40	noratheexplora	Read only: draft is raw Ghidra (CONCAT on uStack_3c flags, local_30 used uninitialised as QI target, map upper_bound loop starts from a stale node); needs a full rewrite with real map/advice types.

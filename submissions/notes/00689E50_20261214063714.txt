@@ -1,0 +1,1 @@
+00689E50	noratheexplora	Kept fixes-bug: switch case groups rebuilt from the jump table at 0x68A624/0x68A634. Left: frame 0x58 vs 0x78 (RZStr temp layout, likely real cRZString), Sprintf via import, register allocation of grid.p/vtable in loops.

@@ -1,0 +1,1 @@
+004A6330	noratheexplora	b50: fixes-bug kept (0.090): h->prev = h now right after the alloc (draft stored it at function end), splice written as STLport _Transfer(pos, first, last) inline. Left: splice register use (orig keeps pos in ebp) and epilogue pop order.

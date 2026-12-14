@@ -1,0 +1,1 @@
+005AA700	noratheexplora	Draft logic matches asm (e = *m not indexed, erase via copy with &dir tag). Tried: drop dead volatile local + RZSTLFree dtor (0.258), drop _pad_prm[15] frame padding (0.283, frame 0x34 vs 0x28), pts declared before Count() (0.293). Left: vector end kept in ebp across the resize, def stores order.

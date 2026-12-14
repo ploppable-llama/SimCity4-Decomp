@@ -1,0 +1,1 @@
+007D7940	noratheexplora	batch50 agentF (2): float hh = H(pos); p.z = pos.z; p.y = pos.y - hh puts the z load before the subtract but keeps hh on the FP stack (fld y; fsub st(1); fstp st(0)) 0.024; locals + 3-arg ctor 0.333; p.y = pos.y; p.y -= H 0.328.

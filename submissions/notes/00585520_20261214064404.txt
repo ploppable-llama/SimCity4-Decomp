@@ -1,0 +1,1 @@
+00585520	noratheexplora	Fixed in-place n->xf update, Normal(&nr) with the preset nr, ng.z order, float 1e-06f; no volatile. Frame now 0x48 vs 0x60: the original keeps more locals (probably separate normals/vel temps per loop).

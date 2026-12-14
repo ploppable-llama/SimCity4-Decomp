@@ -1,0 +1,1 @@
+0055ED10	noratheexplora	Kept fixes-bug (vtable slots 16/189, H8Obj offsets, float angle, n.y before sqrt). Left: x87 scheduling of the rotation basis (orig builds ex*c-ez*s via fst chains) and frame layout.

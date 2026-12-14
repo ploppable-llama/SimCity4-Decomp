@@ -1,0 +1,1 @@
+00443410	noratheexplora	Not fixed (time): rough draft with 6 volatile uses and scrambled token tests (the <!-- / --> skip condition mixes || and && wrongly). Needs a rewrite around cRZString find/substr.

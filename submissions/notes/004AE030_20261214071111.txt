@@ -1,0 +1,1 @@
+004AE030	noratheexplora	b50: real signature types (uchar,uchar,enum tPathType, const bool vf) keep 0.083; for/early-return/!r loop forms worse. e=ebx c=ebp swap remains.

@@ -1,0 +1,1 @@
+007A7FF0	noratheexplora	b50: fixed L.z computed before loop and n.z init (was zeroed after normalize); rel 0.428. Left: frame 0xc64 vs 0xc68 (one 4-byte local missing) which flips esi/edi for the terrain pointer.

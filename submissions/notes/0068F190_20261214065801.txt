@@ -1,0 +1,1 @@
+0068F190	noratheexplora	Skipped in batch 50: Ghidra-preamble draft (undefined4/VC macros), and case 5 has a function-local static (guard bit at b47b68). Needs a full rewrite.

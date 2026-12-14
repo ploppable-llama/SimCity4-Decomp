@@ -1,0 +1,1 @@
+00743B60	noratheexplora	Kept fixes-bug 0.530 (local below vertex, below[1] diagonal, real cur/prev swap, no volatile). Struct-copy of the rect (lr = *r) made it worse (0.612). Left: the original computes dB, dBR, dR heights first then n = (dB*k - dBR*k, 256, ...) with stores; register layout differs from the start (r in esi).

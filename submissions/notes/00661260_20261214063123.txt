@@ -1,0 +1,1 @@
+00661260	noratheexplora	Clean version (no volatile): grid is float, rotation r[2].x/r[0].x-after-flip fixed. Frame is 0xd0 vs original 0xe4, so every stack offset differs; the original keeps a double g at esp+0x28 and more locals below p.

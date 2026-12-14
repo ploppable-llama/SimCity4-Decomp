@@ -1,0 +1,1 @@
+007B5430	noratheexplora	Read only: draft is volatile-heavy (float temps, vector ptr copies) and sets pts.c after passing &pts to the slot-72 call; needs a full rewrite with real vector/transform types.

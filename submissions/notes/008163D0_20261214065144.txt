@@ -1,0 +1,1 @@
+008163D0	noratheexplora	b50: skipped (rough Ghidra-generator draft, 3 volatiles over raw int* locals; needs a full typed rewrite beyond budget).

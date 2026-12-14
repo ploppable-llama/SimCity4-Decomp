@@ -1,0 +1,1 @@
+0052C4E0	noratheexplora	Kept fixes-bug 0.505 (switch per jump table, W/H slots 93/94, no volatile). Slot fix alone gives 0.356; the switch fix loses the ebp loop register in case 4 (original keeps x in ebp, frame 0x68). Note maxy is min()-ed in the original too (game bug, keep).

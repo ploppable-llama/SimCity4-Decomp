@@ -1,0 +1,1 @@
+007C1670	noratheexplora	b50: reviewed, scattered schedule/regalloc diffs (dead [esp+0x20]=0 store, fdiv order); not attempted further.

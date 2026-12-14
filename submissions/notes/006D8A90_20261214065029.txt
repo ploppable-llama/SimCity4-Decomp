@@ -1,0 +1,1 @@
+006D8A90	noratheexplora	Fixed the DAT_00b43d08 slot (+0x18). Draft is goto-style; remaining diff is regalloc in the level/net/dir loops.

@@ -1,0 +1,1 @@
+006ED6E0	noratheexplora	b50: full rewrite from asm (old draft was wrong function), rel 0.092 size 1119 exact. Left: 4 URect stack slots permuted (orig D/q 0x4c, B 0x5c, A 0x6c, C/copy 0x7c; declaration order and case order do not move them) and second x/y loop entered with jmp+align instead of fall-through.

@@ -1,0 +1,1 @@
+005BC3B0	noratheexplora	Kept fixes-bug 0.721: copy b's t/s at entry and do not overwrite them after the composition. Frame grows to 0xa0 (original 0x5c); a struct copy of the whole R from b scored 0.738. Left: b->m load order, and which temporaries share slots.

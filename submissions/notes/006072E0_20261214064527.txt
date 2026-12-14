@@ -1,0 +1,1 @@
+006072E0	noratheexplora	Not fixed: many draft bugs (node read from an uninitialised iterator instead of begin() result, next-bucket node never assigned, vel.z = d.y stored after the s14(&vel) call, slot +0xb8 where the asm calls +0xb0, volatile rotation temps). Needs a full rewrite.

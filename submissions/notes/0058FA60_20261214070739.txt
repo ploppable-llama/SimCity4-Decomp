@@ -1,0 +1,1 @@
+0058FA60	noratheexplora	batch50 agentF: tried b3/b25 both declared before the stores (0.005), b25 = b3+0x22 (0.005), b3[1] for the +0x10 store (0.009). Pointer locals cannot hoist the +0x94 lea; still needs the real MI class rewrite.

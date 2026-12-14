@@ -1,0 +1,1 @@
+00816230	noratheexplora	b50: dropping cRZString's user virtual dtor (lever that MATCHed 00485B00) removes the vptr re-store for s but also for t.name (orig keeps it for t): rel 0.054; s's 3 zero stores still present. Maybe s and t.name are different string classes.

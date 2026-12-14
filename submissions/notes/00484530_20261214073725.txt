@@ -1,0 +1,1 @@
+00484530	noratheexplora	b50: Lot48 *b = begin() named before n = end() - b keeps begin in a register across the scan (orig-like) but loads begin before finish (orig: finish first) and push_back eos compare still late: rel 0.078 unchanged; end()-begin() inline 0.172.

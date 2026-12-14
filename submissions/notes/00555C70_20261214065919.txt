@@ -1,0 +1,1 @@
+00555C70	noratheexplora	Batch 50 look only: vtable slots check out against the asm (v32 +0x80, v57 +0xe4, GetPos +0x1c, GetDir +0x3c, GetLen +0x44, v31 +0x7c, v33 +0x84, v83 +0x14c). The original keeps this in ebx as prev. Not attempted.

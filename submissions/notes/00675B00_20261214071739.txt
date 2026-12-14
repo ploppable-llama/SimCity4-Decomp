@@ -1,0 +1,1 @@
+00675B00	noratheexplora	batch50 agentF: tried this->s41(this->s42()) inline (0.127, caches this-vptr), comma expr in the arg, P* copy local, forceinline X(){t=s42();return s41(t);} as the arg (0.008 same) or into a local first (0.082). p's vptr load still after the s42 call.

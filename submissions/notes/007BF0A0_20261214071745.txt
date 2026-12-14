@@ -1,0 +1,1 @@
+007BF0A0	noratheexplora	b50: inline Hgt()/Wid() accessors, m28+(..)/2 order, forceinline Ctr(lo,hi,sz) helper: all give same 0.111; original reloads [esi+0x28] after the cdq/div (no CSE), cause not found.

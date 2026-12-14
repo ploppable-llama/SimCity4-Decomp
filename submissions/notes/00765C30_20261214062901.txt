@@ -1,0 +1,1 @@
+00765C30	noratheexplora	Fixed uninitialised i/id (set before the loop as in the original). Scoping the cSLString temporaries per block and dropping Z_prmz zero-init shrinks the frame to 0x74 (orig 0x7c) but flips ebp/edi allocation (rel 0.32); the original has one more 8-byte local, likely a 64-bit temp in the spin block.

@@ -1,0 +1,1 @@
+00738A50	noratheexplora	b50: skipped per batch rules; uses a function-local static vector (s_vec, atexit dtor). Packet dead-code warning is a false positive (if-return then Mat ctor).

@@ -1,0 +1,1 @@
+0066A590	noratheexplora	batch50 agentF: tried top in its own nested block (same), view+QI in a block (0.104), int top[2] (0.055), prop declared next to coll, coll declared first in the big block (both same 0.005). top still shares coll's slot instead of msg's.

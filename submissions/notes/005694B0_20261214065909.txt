@@ -1,0 +1,1 @@
+005694B0	noratheexplora	Batch 50 look only: checked the call sequence and the first 0x70 bytes against the asm; the draft logic looks right (two path->Point calls, Level, Radius+k, SetPosDir slot 16). The difference is x87/register scheduling; not attempted.

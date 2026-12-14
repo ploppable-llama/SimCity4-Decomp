@@ -1,0 +1,1 @@
+004C2090	noratheexplora	Checked briefly: structure looks plausible (macro BLOCK per glyph colour); rough regalloc triage, no obvious bug found in the time available.

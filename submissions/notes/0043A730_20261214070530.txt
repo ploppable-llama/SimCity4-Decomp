@@ -1,0 +1,1 @@
+0043A730	noratheexplora	batch50 agentF: tried ae/ab loaded after vcall 61 (0.010: value lands in eax then copied to edi after the pushes), a.s copied into a local SAB (0.148), Append(a.s.b,a.s.e) then ab=a.s.b after (0.018). Left: single edi web for ab loaded after the vcall.

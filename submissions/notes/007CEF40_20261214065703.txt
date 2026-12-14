@@ -1,0 +1,1 @@
+007CEF40	noratheexplora	Kept fixes-bug (printf value args moved from 00679CB0 to the slot-0x6c printf). Still Ghidra-shaped: fake puStack_18_s1/ppuStack_1c_s1 locals freed uninitialised, iStack_28 uninitialised at the strings loop; needs a full rewrite with cRZString.

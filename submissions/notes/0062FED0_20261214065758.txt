@@ -1,0 +1,1 @@
+0062FED0	noratheexplora	b50: fixed j = segs[i].a init in the forward corner loop and the final Has/Height loop; rel 0.514. Left: original keeps segs/pts reloaded from this each use; old 0.405 came from volatile reloads.

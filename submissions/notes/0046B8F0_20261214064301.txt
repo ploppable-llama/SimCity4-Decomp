@@ -1,0 +1,1 @@
+0046B8F0	noratheexplora	Kept 0.077 fixes-bug. Left: frame 0x9c vs 0x90 (12 extra bytes; original puts zoom at the top slot 0x98 and Mat at 0x84) and pos.y+10 kept on x87 (fadd st(1)/fstp st(0)) vs faddp; moving zoom/rot decl and inlining the colour temp did not help.

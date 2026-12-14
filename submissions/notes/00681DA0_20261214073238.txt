@@ -1,0 +1,1 @@
+00681DA0	noratheexplora	b50: forceinline helpers (MakeStr tag, AssignS tag, Reg(this,spec) holding Ref p) give loose 0 but frame 0x3c vs 0x40 and the range_init tag in the path slot (rel .199-.225); orig has both tags + p in the flags slot plus one unused frame dword

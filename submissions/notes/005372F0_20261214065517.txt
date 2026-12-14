@@ -1,0 +1,1 @@
+005372F0	noratheexplora	Kept fixes-bug (spot +0x200, AXf layout and float scale, q2 negation, yz term, final rotate into temp). Left: frame 0xe0 vs 0xac (AVec still padded via Z_prmz/_pad_prm[12], removing it went to 0.82), quaternion term order.

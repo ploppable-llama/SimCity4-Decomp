@@ -1,0 +1,1 @@
+0056A440	noratheexplora	Skipped in batch 50: raw Ghidra-preamble draft (undefined4, stack0x locals, VC macros); needs a full rewrite from the asm.

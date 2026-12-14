@@ -1,0 +1,1 @@
+0067E780	noratheexplora	agentD b50: kept bug fix at .local/keep/batch50/agentD/0067E780.cpp (0067E780 0.237 -> 0.260, 0067F0D0 MATCH (was near 0.017)). 0067E780 is a file-static helper taking its string in eax: the draft read an uninitialised in_EAX; now static __declspec(noinline) H(S338 *src /*eax*/, int *obj) next to its caller 0067F0D0, which matches

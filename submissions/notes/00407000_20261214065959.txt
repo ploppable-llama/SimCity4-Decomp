@@ -1,0 +1,1 @@
+00407000	noratheexplora	Not attempted: MMX pmaddwd filter (__m64 args), listed in work/gx/asmok.txt as not yet confirmed asm-only; needs an intrinsics attempt first.

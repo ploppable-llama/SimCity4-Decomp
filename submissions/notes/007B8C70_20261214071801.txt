@@ -1,0 +1,1 @@
+007B8C70	noratheexplora	batch50 agentF: looked only; the two diffs (push edi before the m44 zero store; lea edx,[eax+8] after the 5th alloc) are scheduling inside the junk-helper draft; not retried, needs the real STLport string/vector member rewrite.

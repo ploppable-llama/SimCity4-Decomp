@@ -1,0 +1,1 @@
+005ADD50	noratheexplora	b50: fixed SetParam(3,&alpha) (was uninit local) and f1dc rate scaling order; volatile gone, rel 0.329. Remaining: stack slot/x87 order in rotation and colour interpolation.

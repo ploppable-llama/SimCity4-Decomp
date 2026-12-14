@@ -1,0 +1,1 @@
+00643FB0	noratheexplora	Kept fixes-bug (&ev local copy of edges, P1.y/P2.y swap, no volatile). Left: Vec3 needs 8 padding bytes to reach the 0x48 frame (real 12-byte Vec3 gives 0x38 frame, 0.371); register/slot choices in the 4-corner average blocks.

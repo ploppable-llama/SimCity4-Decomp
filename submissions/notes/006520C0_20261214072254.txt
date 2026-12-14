@@ -1,0 +1,1 @@
+006520C0	noratheexplora	b50 agentG: repeated x/z-before-pole (0.061), with cached occ (0.063), via const ref (0.061); occ local with explicit OccB cast 0.037. Draft 0.034 stays best.

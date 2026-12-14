@@ -1,0 +1,1 @@
+0048AD40	noratheexplora	Fixed hash begin() placement, hash ++it (next bucket kept), tree ++it (parent walk), no volatile. Stack slots now differ (set head at 0x34 vs 0x44, iter 0x38 vs 0x30, node in eax/spill instead of edi): local declaration order needs rework.

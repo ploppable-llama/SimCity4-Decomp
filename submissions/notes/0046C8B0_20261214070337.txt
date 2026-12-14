@@ -1,0 +1,1 @@
+0046C8B0	noratheexplora	b50: the dead 3x3 fill from DAT_00b21600 at 0046CF21 survives only with volatile; a ctor-array V46d m3[3] and plain stores are both removed by cl. B.z = ks + c in the asm (u.z = ks); draft's b2 equals that. No clean improvement kept (0.583-0.584).

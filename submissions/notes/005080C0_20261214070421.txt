@@ -1,0 +1,1 @@
+005080C0	noratheexplora	b50: *v = v->Normalize() with int-copy operator= reproduces the fst/fstp + int self-copy tail cleanly (0.605). Left: mat[1,3,5,7] stores before the p3 copy and register choice (ebp=this in original).

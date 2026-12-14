@@ -1,0 +1,1 @@
+0047CC30	noratheexplora	batch50 agentF: result declared after LoadWindow (0.026); no change to the mov esi,ecx placement.

@@ -1,0 +1,1 @@
+00818F00	noratheexplora	batch50 agentF: looked only (prev worker covered operator= spellings); not retried.

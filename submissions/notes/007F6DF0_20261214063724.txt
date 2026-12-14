@@ -1,0 +1,1 @@
+007F6DF0	noratheexplora	b50: fixed member layout (pad108[6], m208[8], i23c[12], pad2cc[6]) so all stores hit the original offsets; rel 0.475 because the vector-ctor base pointers now get esi/edi instead of ebx/esi (original pushes edi late). Register-only diff left.

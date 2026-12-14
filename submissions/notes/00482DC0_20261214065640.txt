@@ -1,0 +1,1 @@
+00482DC0	noratheexplora	b50: clean rewrite with correct slots, rel 0.211 shape 0.023. Left: stack slot order (v at +0x3c, mgr +0x34, this spilled at +0x18 in the original); hoisting all locals to function top made it worse (0.242).

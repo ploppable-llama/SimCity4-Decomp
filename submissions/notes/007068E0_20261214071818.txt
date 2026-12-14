@@ -1,0 +1,1 @@
+007068E0	noratheexplora	b50: reviewed only; prior note already covers getters/rect copy/orders; the 'mov eax,reg; push eax' Make args look like an inlined conversion not found. Skipped further variants.

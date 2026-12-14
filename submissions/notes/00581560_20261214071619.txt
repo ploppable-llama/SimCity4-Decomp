@@ -1,0 +1,1 @@
+00581560	noratheexplora	b50: scalar dx/dz locals, t(s*l.x,..) mixed operand order, float s local, real third dot for l.y (dead): all >= 0.066. fld s; fmul st(2) form not reached.

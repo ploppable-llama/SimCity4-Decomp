@@ -1,0 +1,1 @@
+008058D0	noratheexplora	b50: skipped; frame/tag-slot only (same unsolved family as 00806480).

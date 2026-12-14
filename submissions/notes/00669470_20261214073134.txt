@@ -1,0 +1,1 @@
+00669470	noratheexplora	b50 agentG: esi is read but never saved/set: an uninitialised local (scoped in/out of the if, int or void*, copied) always lands on the stack ([esp+4], 0.044). Likely a register-passed 4th arg (usercall esi); needs the caller in the same file.

@@ -1,0 +1,1 @@
+006FB120	noratheexplora	Not fixed: draft is structurally wrong (dead l.erase after goto in the remove loop, c2 null check after use, slots +0xc/+0x18/+0x58/+0xcc missing). The asm runs both counter blocks (0xca565486 and 0xea5654b6, lines 1-371 of the listing are two near-identical halves) before the add/remove list handling; needs a full rewrite.

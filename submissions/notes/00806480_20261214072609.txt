@@ -1,0 +1,1 @@
+00806480	noratheexplora	b50: loop shapes (for --last, while + --last, local copy of last, direct __pop_heap_aux) all identical 0.122; hoisted 0x10-first temp still gets its own slot instead of dead 'last' slot.

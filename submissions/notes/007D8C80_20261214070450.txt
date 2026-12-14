@@ -1,0 +1,1 @@
+007D8C80	noratheexplora	agentD b50: skipped for time (2964 B of x87 shadow-projection math, rel 0.919, raw Ghidra draft). It needs a full rewrite from the asm; not attempted.

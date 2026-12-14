@@ -1,0 +1,1 @@
+00561D20	noratheexplora	Rewritten from asm (0.632 -> 0.488): FloorCell inline, DDA loop with break and result flag. Tried passing the point as a V2 struct by value (0.546). Left: the original keeps from in ebp and x0 in edi, and copies from->x/z into stack slots around the first 00561A30 call (maybe a named point local); register roles differ from the first conversion on.

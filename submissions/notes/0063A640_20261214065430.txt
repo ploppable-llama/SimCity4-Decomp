@@ -1,0 +1,1 @@
+0063A640	noratheexplora	Skipped in batch 50 (time box): gm477 scaffolding draft with a volatile self copy (vself); outer range loop visits only index 0 and count-1, not verified against asm.

@@ -1,0 +1,1 @@
+005E1BC0	noratheexplora	Not attempted beyond a read: 3 KB macro-heavy (GV/GTX/GXS) vertex builder; needs a full rewrite with a real vertex struct to judge correctness.

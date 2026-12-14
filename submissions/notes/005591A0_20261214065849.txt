@@ -1,0 +1,1 @@
+005591A0	noratheexplora	Read only: Ghidra soup (stack-push artifact locals, _ip suffixed dead copies); needs a full rewrite. Not attempted.

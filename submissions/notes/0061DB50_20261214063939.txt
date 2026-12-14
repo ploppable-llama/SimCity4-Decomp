@@ -1,0 +1,1 @@
+0061DB50	noratheexplora	Skipped in batch 50 (time box): only issue found is the volatile f3c read (vbptr at +0x3c); a clean fix wants real virtual inheritance for the this-vs-model compare, plus the static __forceinline helpers should become plain __forceinline.

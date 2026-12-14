@@ -1,0 +1,1 @@
+005BA2F0	noratheexplora	agentD b50: kept bug fix at .local/keep/batch50/agentD/005BA2F0.cpp (0.306 -> 0.322). first contact test multiplied by an uninitialised proj (it was computed after the use; original computes d.y*rot.y + d.x*rot.x before C3RelVel); the 4th C3Closest direction truncated -b->rot.y to int (int a_306) instead of passing the float

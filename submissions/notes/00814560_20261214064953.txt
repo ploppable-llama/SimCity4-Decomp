@@ -1,0 +1,1 @@
+00814560	noratheexplora	Not fixed (time): FTP download sibling of 00813E90. Draft reads s2_s1 uninitialised in the remote-path copy (the path selection is scrambled), TYPE command patch order differs between branches. Use the FTP layout from the 00813E90 note when rewriting.

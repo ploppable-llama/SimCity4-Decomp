@@ -1,0 +1,1 @@
+0063B340	noratheexplora	Fixed slot +0x98, next-bucket scan, k before At(), final Ovf(&t); no volatile. Remaining: register allocation and spill slots in the nested cell/hash loops.

@@ -1,0 +1,1 @@
+005E6160	noratheexplora	Kept fixes-bug 0.730 (o = n->obj at loop top, no volatile). Not verified: the trailing ECpy(&r.s, &xf.s, 1) after the branch looks suspicious (overwrites r.s = 1.0 of the no-parent-flag path); original ends with a 0x3f800000 store into the final transform at 5E69EB. Size 2256 vs 2515.

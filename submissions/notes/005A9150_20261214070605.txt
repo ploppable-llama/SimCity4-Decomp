@@ -1,0 +1,1 @@
+005A9150	noratheexplora	b50: fixed inner loop counter (was the p parameter); rel 0.690. Left: x87 scheduling of the row/uv setup.

@@ -1,0 +1,1 @@
+00802950	noratheexplora	b50 agentG: same identity-store pattern as 005C0150 (orig loads edx=1.0f after two zero stores). On 005C0150 tried chained assignments, float* m[9] form, 0.0f literals, row/column orders, named const one: none moves the 1.0f stores; not retried here.

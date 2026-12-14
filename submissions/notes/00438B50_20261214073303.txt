@@ -1,0 +1,1 @@
+00438B50	noratheexplora	b50: skipped: draft relies on a function-local static HS (b20e20) with a dtor; would need a file-scope global model.

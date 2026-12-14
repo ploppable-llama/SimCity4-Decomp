@@ -1,0 +1,1 @@
+0059C280	noratheexplora	Fixed inject resize value, speed jitter init and trigger||retrigger; no volatile. Remaining diffs mostly register/slot choices in the velocity and dir blocks.

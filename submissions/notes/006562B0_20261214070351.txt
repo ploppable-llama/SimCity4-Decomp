@@ -1,0 +1,1 @@
+006562B0	noratheexplora	Not attempted (time): raw Ghidra draft of cSC4UndergroundConnectionOccupant::CreateGeometry (two inline rotation-matrix compositions on this+0xd0/+0x110); needs a full rewrite with a Mat4 type.

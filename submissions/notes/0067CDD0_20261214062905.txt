@@ -1,0 +1,1 @@
+0067CDD0	noratheexplora	File-static with register args (eax=key ptr, ecx=id, esi=writer, edi=variant), needs its caller. Best draft is wrong code: writer/variant pointers uninitialised, case 1 falls through into Sint8, Uint8 (case 2) unreachable, Sint64 array tail reads q before reloading; no vcall +0x70 write. Not rewritten (2.5 KB, time box).

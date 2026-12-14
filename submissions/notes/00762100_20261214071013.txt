@@ -1,0 +1,1 @@
+00762100	noratheexplora	batch50 agentF: tried cy split with min stores between cx and cy (0.025), min stores before cx (0.025), chained b->miny=b->minx= (0.019), sin*k into a local then +b->y after all stores (0.006 same).

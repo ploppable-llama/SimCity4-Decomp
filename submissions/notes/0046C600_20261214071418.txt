@@ -1,0 +1,1 @@
+0046C600	noratheexplora	b50 agentG: 0.012 with s.count(key)==0 (fixes cmp [eax]) and for(n=s.begin(),e=s.end();n!=e;) (ebp kept). Left: both k!=0 loops: orig copies first to it (mov esi,ebx; cmp esi,edx), ours compares first directly; TIt struct iterator, while loops, separate loop vars all same.

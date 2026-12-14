@@ -1,0 +1,1 @@
+006CB9A0	noratheexplora	batch50 agentF: h first then aggregate int r[4]={0,0,s93()/4-1,h}, then explicit rect[0]=rect[1]=0 after h in both orders: all 0.009 (zero stores land after the add/before mov edi,eax; orig puts them after the s93 vtable load and dec edi).

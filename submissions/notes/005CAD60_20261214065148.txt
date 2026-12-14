@@ -1,0 +1,1 @@
+005CAD60	noratheexplora	Fixed m6c->Get slot, float height min, loop counter clobber (i*20), no volatile. Draft holds a function-local static float s_off[8] with dynamic init (guard) - check it does not block submit; remaining diffs are x87/regalloc in the vertex fill loops.

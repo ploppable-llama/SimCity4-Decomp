@@ -1,0 +1,1 @@
+00437500	noratheexplora	b50 agentG: b17 test as bitfield f48.b17, int (m48>>17)&1, (uchar)((m48>>17)&1), bool cast, uchar local: 0.041-0.043; the extra mov ebx,1 before test bl,cl stays (ebx already 1 from the prologue).

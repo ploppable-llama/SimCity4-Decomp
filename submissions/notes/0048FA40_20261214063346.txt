@@ -1,0 +1,1 @@
+0048FA40	noratheexplora	Fixed uninitialised dv (global loaded before the v/angle stores). Remaining: Euler48 x87 schedule (fcos/fsin order, flags byte update position), -r pass via fstp [esp] slot, 5d7710 arg count (orig add esp 0x14).

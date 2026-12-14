@@ -1,0 +1,1 @@
+004A86F0	noratheexplora	b50: inline Ins1(pos,val) helper, smart-ptr copy ctor via placement new, iterator structs by value, lazy-getter forceinline: all keep shrink-wrapped pushes (rel 0.111-0.156); known unsolved push-before-test pattern (TECHNIQUES Unsolved).

@@ -1,0 +1,1 @@
+00680EA0	noratheexplora	Skipped in batch 50: only a Ghidra .c draft exists (does not compile). The function is nSCRes::cFileParser::DoParseFile: cRZTextFile open, throws ParseError (0067A180/0067A250), line loop with comment stripping, recursive include via itself, and a catch funclet at 00681176. Needs a full rewrite with try/catch.

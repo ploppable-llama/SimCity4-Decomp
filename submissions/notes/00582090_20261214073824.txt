@@ -1,0 +1,1 @@
+00582090	noratheexplora	b50: fixes-bug 0.206: zero P_s1.a/b (not a dead P), +0x114=t moved to the end after SetB; left ebx/ebp swap (&rc in ebp in orig) and the mode if/else shape.

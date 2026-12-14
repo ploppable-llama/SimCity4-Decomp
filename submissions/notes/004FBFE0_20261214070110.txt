@@ -1,0 +1,1 @@
+004FBFE0	noratheexplora	Typed rewrite at 0.479 (three property blocks: airport, heliport, landing pad list push_back). Remaining: original keeps occ in esi and this in edi although &occ is passed to map operator[] (0x497a00); ours reloads occ from the arg slot after each call; orientation smart pointer spilled at [esp+0x1c] in the original (ours ebx).

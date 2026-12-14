@@ -1,0 +1,1 @@
+00746F40	noratheexplora	Tried int flags at +0x20 (&0x40000000, worse 0.838), signed char flags and testing cl[i].fl before taking &cl[i] (both 0.745). Left: register roles swapped (original cells ptr in edi, neighbour offset in edx, test byte ptr mem directly instead of loading al).

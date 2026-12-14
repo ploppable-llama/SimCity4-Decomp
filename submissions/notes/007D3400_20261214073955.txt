@@ -1,0 +1,1 @@
+007D3400	noratheexplora	b50: fixes-bug 0.165: row 0 of view.r*T computed into temps before storing (draft reused updated r[0], r[1]); store order r2,r0,r1,r5,r3,r4,r8,r6,r7 best. Left: frame 0x24 vs ours, ver++ via dl, product term order.

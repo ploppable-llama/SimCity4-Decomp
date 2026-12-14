@@ -1,0 +1,1 @@
+006EE110	noratheexplora	b50: single volatile cast (c_199) removed gives 0.504 vs 0.503; cast-only, not kept. Draft is Ghidra-style (puStack_ names), needs a typed rewrite.

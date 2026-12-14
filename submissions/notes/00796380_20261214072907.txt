@@ -1,0 +1,1 @@
+00796380	noratheexplora	batch50 agentF: looked only; draft already has the hand-stored cRZString vptr lever; the deferred add esp/push 4 scheduling is untouched.

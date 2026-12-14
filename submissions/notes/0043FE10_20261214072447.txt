@@ -1,0 +1,1 @@
+0043FE10	noratheexplora	b50: f2c=0 first + cw==true/cw/(int)cw==1/cw==f29 (.143), dir-then-cx=x+dir, ternary d, d=1 default: none CSEs 1 into ebx; draft stays .104

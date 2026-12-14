@@ -1,0 +1,1 @@
+007A8EA0	noratheexplora	batch50 agentF: Rc4 with 4 named int fields (0.013 same), Rc4 rr = *m->f15() local copy (0.083). Rect copy still ld/st pairs.

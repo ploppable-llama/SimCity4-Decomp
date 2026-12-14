@@ -1,0 +1,1 @@
+00492CC0	noratheexplora	b50: fixed 4 bugs (mip size index in convert loop, desc.data before f7/f4, early exit releases img+fac, fac=0 init); rel 0.483. Left: without volatile cl folds the duplicated fmt==3&&type==13 test and drops the re-read of slot[idx] in the else (AsOutParam release); ebx/ebp swapped.

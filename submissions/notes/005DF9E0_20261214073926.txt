@@ -1,0 +1,1 @@
+005DF9E0	noratheexplora	batch50 agentF: bbox via a BBox* pointer for all accesses after Reset (0.036) or only for the grow/fix tail (0.034): worse; mx.y reload and fstp/fld not reproduced.

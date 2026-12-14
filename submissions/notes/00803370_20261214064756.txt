@@ -1,0 +1,1 @@
+00803370	noratheexplora	Skipped in batch 50: Ghidra-preamble draft (CONCAT macros, undefined types) with a volatile; needs a full rewrite.

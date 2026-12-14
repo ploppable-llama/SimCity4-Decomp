@@ -1,0 +1,1 @@
+004E16F0	noratheexplora	b50: fixed clamp (signed v>0?v:0, draft's unsigned v!=0 was a no-op) rel 0.182; left eax/edx swap of tab load vs clamp result; tried r temp, t=tab, v<=0?0:v, (v>0)*v, Mx.

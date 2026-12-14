@@ -1,0 +1,1 @@
+00575DE0	noratheexplora	b50: if (s2.valid) without the v2 local: 0.191; moving the three float += after the prev-point stores, (v2 = s2.valid) in the condition: no change (0.061).

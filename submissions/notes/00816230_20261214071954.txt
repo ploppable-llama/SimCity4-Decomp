@@ -1,0 +1,1 @@
+00816230	noratheexplora	b50: s as plain std::string is wrong (orig stores the cRZString vptr for s after the alloc, rel 0.239); keep cRZString s. Zero-store drop for s still unexplained.

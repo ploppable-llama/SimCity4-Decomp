@@ -1,0 +1,1 @@
+006ED6E0	noratheexplora	b50 update: block-scoped rects with 'URect rc; rc = q;' in the cell loop gives 0.090 and fixes loop2 fall-through; case order (all 24) and if-chain (0.268) do not move the rect slots.

@@ -1,0 +1,1 @@
+007CB0B0	noratheexplora	b50: orig emits the shared Redraw block (0x6acb92a9/0xa6b79621) right after the 0x26d31ec1 body; ours puts it after the Reset case. Swapped label order: no change; separate duplicated case bodies: 0.223. Also the 0x8acaa95f case has sp/show slots swapped (sp at esp+0xc in orig).

@@ -1,0 +1,1 @@
+00582FE0	noratheexplora	batch50 agentF: forceinline SetH(H v) by value (0.033: no copies, no dead store), SetH2 chain (0.019), H with user operator= chain (0.019), named temp t + two assigns (0.033). Third register copy + dead [esp+8] store still missing.

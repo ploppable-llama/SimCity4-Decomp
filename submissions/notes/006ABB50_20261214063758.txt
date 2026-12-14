@@ -1,0 +1,1 @@
+006ABB50	noratheexplora	Draft logic matches asm (slot 0x2c call result discarded is in the original too). Dropping the _pad_prm frame padding makes cl align the frame (and esp) because of the __int64 cur/tot locals: 0.405. Left: frame layout without padding scaffolding, volatile on the iterator copy.

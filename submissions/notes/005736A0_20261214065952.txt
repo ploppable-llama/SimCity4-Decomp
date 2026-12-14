@@ -1,0 +1,1 @@
+005736A0	noratheexplora	Kept fixes-bug (threshold not truncated to a byte, it1[0] read after begin(), float arg to 0050A7B0, if/else order). Left: the hash-iterator locals sit at esp+0x98.. instead of esp+0x28 (frame locals order), and the original keeps n in ebx and the table in esi.

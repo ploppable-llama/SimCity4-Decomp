@@ -1,0 +1,1 @@
+007658A0	noratheexplora	b50 agentG: 0.009 with the +0x1c vector as struct {b,e; PX c;} (PX ctor p=0, then body b=0; c.p=0; e=0) giving orig's 24,1c,24,20 stores. Left: our lea ebp,[esi+8] is hoisted to the vptr store; local cb, WinCB ctor, Self() getter, w=f10 copy all same.

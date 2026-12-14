@@ -1,0 +1,1 @@
+00609A00	noratheexplora	Kept fixes-bug 0.385 (slot 71, f11c before compare, pt.z before push, v3/tr passed, fail2 releases). Left: reg alloc throughout (ebx=this, edi=0 zero reg in the original) and 53 B shorter.

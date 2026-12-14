@@ -1,0 +1,1 @@
+007943B0	noratheexplora	b50: Rg* return / const Rc& param, buf local, const ref rect: eax/edx swap stays (0.085).

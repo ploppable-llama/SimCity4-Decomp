@@ -1,0 +1,1 @@
+00542900	noratheexplora	agentD b50: bug fix at .local/keep/batch50/agentD/00542900.cpp (rel 0.529, clean). Fixed: read hv, then info->s17(hv!=0); Stream::s52 at slot 52; Info::s17 at slot 17; Str padding removed. The slot multiset now matches the original. Not tuned: the FAIL vs FAIL0 cleanup paths and the frame.

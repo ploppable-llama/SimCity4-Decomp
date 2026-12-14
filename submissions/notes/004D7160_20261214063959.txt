@@ -1,0 +1,1 @@
+004D7160	noratheexplora	b50: fixed inner switch (one action per case, BldTip only for 0x278128a0 then r=v8), Ctor strings after the +0x50 test. rel 0.339; frame is 0x114 in the original vs 0xdc (temps t1/t2/c/d/buf/buf2 all get distinct slots there) and ebp pushed at entry.

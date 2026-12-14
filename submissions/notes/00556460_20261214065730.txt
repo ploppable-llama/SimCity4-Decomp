@@ -1,0 +1,1 @@
+00556460	noratheexplora	b50: fixed 4 slots and the deque iterator step (nn uninit, fst read before node advance); rel 0.601, size 1298 vs 1478. Needs a real deque<Item> iterator (8-byte items, 16 per block) rewrite of the walk-back loop.

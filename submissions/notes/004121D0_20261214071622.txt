@@ -1,0 +1,1 @@
+004121D0	noratheexplora	b50: with mC4 moved up (rel .161, code order exact, ebx/ebp pmsg<->type swap only) tried ++/--/+=, pmsg vs msg for GetType and final DoMessage, no key var, bo copy, gSvc direct, insert in condition: swap unchanged

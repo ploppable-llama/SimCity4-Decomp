@@ -1,0 +1,1 @@
+004138E0	noratheexplora	b50 agentG: this->Base::DoMessage, return Base::DoMessage()||true, bool r temp: all 0.040 (case bodies still push edi before mov ecx,esi).

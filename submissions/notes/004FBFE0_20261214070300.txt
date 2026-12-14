@@ -1,0 +1,1 @@
+004FBFE0	noratheexplora	Now 0.103: occ copied to a local (kept in esi) while map operator[] gets the arg slot (aircraft[occArg]); dir copied member-wise through Pt *d = &dirs[orient]. Remaining: prologue loads occ before push edi in the original; NaN Vec3 ctor store order (y,x,z) and pos.y = mn.y store placement.

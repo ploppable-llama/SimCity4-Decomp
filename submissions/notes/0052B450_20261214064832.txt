@@ -1,0 +1,1 @@
+0052B450	noratheexplora	Fixed set.v.c init and SetRect-after-shrink; no volatile. Left: register/slot assignment of the spiral iterator and clamp locals.

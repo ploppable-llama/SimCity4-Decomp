@@ -1,0 +1,1 @@
+004CA460	noratheexplora	Fixed mask test order/&=, second-loop advance, no volatile. Left: the original stores the s84() result to a stack slot (alt, [esp+0x34]) and the th[] table sits at esp+0x74 (frame layout differs); FUN_004c38d0 is a register-arg static callee, so a MATCH needs it in the same file.

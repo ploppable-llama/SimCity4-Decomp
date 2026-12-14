@@ -1,0 +1,1 @@
+0047B890	noratheexplora	batch50 agentF: AsPPVoid as T*old=p;if(old){p=0;...}, if(T*old=p){...}, and with else p=old (0.012): p=0 still an imm store, orig stores eax (known 0).

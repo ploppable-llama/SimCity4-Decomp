@@ -1,0 +1,1 @@
+007DCB30	noratheexplora	b50: px.r/g/b/a member stores in r,g,b,a order (by-value and const float& converters), named byte locals, four float locals: 0.277-0.51, all worse than 0.135.

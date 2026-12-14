@@ -1,0 +1,1 @@
+0065B700	noratheexplora	b50: quick review: draft logic agrees with the asm start (reset block, Y rotation of columns 0/2); 2414 B of 4x4 matrix inlines, no bug found, not attempted further.

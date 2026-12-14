@@ -1,0 +1,1 @@
+006A8300	noratheexplora	b50: reviewed only; fcomp st(1) comparator form unsolved per 17+ prior spellings; skipped

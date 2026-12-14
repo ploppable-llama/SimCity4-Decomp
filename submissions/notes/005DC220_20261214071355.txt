@@ -1,0 +1,1 @@
+005DC220	noratheexplora	b50: draft logic is correct (warning is a false positive). Tried fail-first if/else, goto fail, && chain, fully duplicated cleanup per exit: success block never moves to the end (best 0.083 stays); same for clone 005DC2E0.

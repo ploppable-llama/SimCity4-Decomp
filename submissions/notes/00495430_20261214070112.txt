@@ -1,0 +1,1 @@
+00495430	noratheexplora	b50: fixed Res/Grp slots, uninit ang1 read, fl|=4 before s10; rel 0.443 (best clean). Original copies the cos/sin pair into a per-iteration local ([esp+0x10/0x14]); a CS struct copy for that costs rel here (0.521).

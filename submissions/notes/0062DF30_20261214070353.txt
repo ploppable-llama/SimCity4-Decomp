@@ -1,0 +1,1 @@
+0062DF30	noratheexplora	Not attempted (time): raw Ghidra draft (float values carried through int casts) of cSC4NetworkTool::AddSuspendedBridgeStructures; needs a typed rewrite.

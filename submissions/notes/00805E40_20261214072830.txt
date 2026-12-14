@@ -1,0 +1,1 @@
+00805E40	noratheexplora	b50: reviewed only; inner-while rotation of STLport __unguarded_partition is a known header-version shape; skipped

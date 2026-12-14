@@ -1,0 +1,1 @@
+006CBF40	noratheexplora	b50 agentG: 0.024 with if ((!on && st==0) || (on && st==1)) o->f36(!on) (size 656 matches). Left: orig pushes 1/0 per path into one shared call; f36(st==0), bool b=!on&&st==0 (0.022 but contrived), if/else pairs (0.047-0.064) do not get it.

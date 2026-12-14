@@ -1,0 +1,1 @@
+0056FD60	noratheexplora	Typed rewrite at 0.545 (first draft that compiles). Remaining: frame is 0x78 vs 0x64 (original reuses the arg slots: speed lives in the trip arg slot, the Find out-pointer in arg1, this saved at [esp+0x10]); vec locals share slots across the three branches; inline refcount operator= keeps old in ecx/spill instead of ebx.

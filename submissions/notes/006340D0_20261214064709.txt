@@ -1,0 +1,1 @@
+006340D0	noratheexplora	b50: fixed E size (12), key passed to insert/erase, a3 iterator node, Obj size; rel 0.530 shape 0.080. Left: original keeps this in a stack slot and a1 in edi; frame 0x9c vs ours larger; the end-iterator .t store ([esp+0x58]) per find.

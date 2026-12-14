@@ -1,0 +1,1 @@
+0054AAE0	noratheexplora	b50 review: control flow matches the asm (the doubled 0x7c/0x80 tests are real); the draft's score depends on 14 volatile floats mimicking x87 spills in the quaternion rotation; not reworked (no clean lever in budget).

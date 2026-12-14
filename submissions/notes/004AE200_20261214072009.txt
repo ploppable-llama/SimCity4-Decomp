@@ -1,0 +1,1 @@
+004AE200	noratheexplora	batch50 agentF: double p at function scope, copy q=p before the call, !(p < rnd()) compare (0.019): p still stored right after the fdivr merge instead of after the rem/z update.

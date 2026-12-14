@@ -1,0 +1,1 @@
+00410100	noratheexplora	agentD b50: kept bug fix at .local/keep/batch50/agentD/00410100.cpp (0.183 -> 0.195). second advisor-name string (s2) was assigned/converted into the member string at this+0x10 instead of this+0x30 (p switched only after the calls); return type is bool (xor al,al / mov al,1)

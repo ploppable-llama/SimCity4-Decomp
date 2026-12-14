@@ -1,0 +1,1 @@
+00581F80	noratheexplora	b50: with notIdentity=false/version++ at the end (orig order) cl sinks all four 1.0f stores to the end and does mov al/inc al (0.304); tried swapped flag order, ++version, +=1, Touch() helper, const float one, chained zeros. Draft 0.136 (flags first) stays.

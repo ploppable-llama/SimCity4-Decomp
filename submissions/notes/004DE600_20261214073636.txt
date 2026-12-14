@@ -1,0 +1,1 @@
+004DE600	noratheexplora	b50 agentG: fixes-bug kept: draft's extra global store (c_472) is not in the original. Clean forms (bool/char/int param, member Set, ternary, bool local, thiscall) all give pointer in ecx / value in al (0.50-0.56); orig eax/cl.

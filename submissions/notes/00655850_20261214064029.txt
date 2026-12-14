@@ -1,0 +1,1 @@
+00655850	noratheexplora	Kept fixes-bug (5 logic bugs, see RESULTS). Left: ebx/ebp swap for the zero register, frame 0x60 vs 0x58 (original shares Height out-floats with the bounds floats; macro-aliasing them was worse, 0.424), maxZ kept on the x87 stack.

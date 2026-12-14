@@ -1,0 +1,1 @@
+007D4B80	noratheexplora	Kept fixes-bug (product into temp, correct transpose copy). Left: element order/scheduling of the 12 products (original builds a 4x4 temp at esp+0x4c..0x88); explicit unrolled statements were worse (0.630) than the row loop (0.564).

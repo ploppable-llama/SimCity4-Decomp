@@ -1,0 +1,1 @@
+006C4BD0	noratheexplora	b50 agentG: int n with i<n / n>i / ++i / casts all 0.043 (cl emits mov edi,4; sub edi,eax and moves area to 0x18). Draft also still has junk (dead RZRandom copy c_119, W_addr). Not solved.

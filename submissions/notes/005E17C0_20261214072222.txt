@@ -1,0 +1,1 @@
+005E17C0	noratheexplora	b50 agentG: signed c78=-1 with init-list for c64..f98 (and c78/f7c/f80), LOD sub-struct ctor, f9c..fa4 as a 3-pointer struct with ctor (body or init list): all 0.034; cl still groups the f9c..fa4 ebx stores before the c78/f7c/f80 stores.

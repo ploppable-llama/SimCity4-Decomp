@@ -1,0 +1,1 @@
+005BAF30	noratheexplora	Kept clean fixes-bug at 0.475 (mid passed to RelVel/Resolve/Sep, d.x after pb.x, no volatile). The 0.278 best depended on a volatile node local; without it the hash-iteration loop rotates differently and the frame is 0x70 vs 0x58 (It _pad_prm removal did not help).

@@ -1,0 +1,1 @@
+006FA450	noratheexplora	b50: fixed height getter slot (+0x34, was +0x30), stripped 4 volatiles -> rel 0.294. Original spills EffMgr and FMap* p[0] copies to stack slots ([esp+0x14/0x18]); no clean lever found for that yet.

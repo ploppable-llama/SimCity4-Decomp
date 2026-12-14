@@ -1,0 +1,1 @@
+007FC4B0	noratheexplora	Draft logic matches asm; rest is x87 operand order in Rot{X,Y,Z} (orig loads scalar from [esp+48] and multiplies by vector elem, plus a fstp st(0) drop) and Identity store scheduling. Tried scalar-first operator*(float,V3) and const float& scalar: both worse (0.178/0.206).

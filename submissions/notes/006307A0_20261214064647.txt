@@ -1,0 +1,1 @@
+006307A0	noratheexplora	Not fixed (time): draft has several bugs: vector grow path in the Z loop uses uninitialised d (e = d + 1) and never stores the new end, segment loop overwrites dz with dz*s1 each iteration (should be a temp), volatile gn/tp/ep. Needs a rewrite with a real float vector push_back.

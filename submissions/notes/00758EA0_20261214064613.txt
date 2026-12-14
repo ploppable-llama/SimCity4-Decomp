@@ -1,0 +1,1 @@
+00758EA0	noratheexplora	Kept fixes-bug (globals 0xB4C75C/0xB4C6C4 written, no volatile). Left: Ghidra-shaped index-buffer loop and vertex init loop need real vertex/index structs.

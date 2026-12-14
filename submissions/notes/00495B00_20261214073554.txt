@@ -1,0 +1,1 @@
+00495B00	noratheexplora	b50: early return with duplicated FUN_005f8610 in Load branch and inverted if (list branch first): both 0.135, cl still tail-merges after the list branch.

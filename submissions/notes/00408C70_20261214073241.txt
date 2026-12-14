@@ -1,0 +1,1 @@
+00408C70	noratheexplora	batch50 agentF: looked only; junk draft with all 7 strings at function scope, a block-scoped rewrite is the likely fix for the s5/s6 slots (not attempted).

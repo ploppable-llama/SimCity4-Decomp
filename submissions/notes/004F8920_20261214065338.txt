@@ -1,0 +1,1 @@
+004F8920	noratheexplora	Kept fixes-bug (sz accumulation, avg.z before store, ax normalised before use, no volatile). Left: register allocation (original keeps this in edi and the list head in ebx), stack slot order of the sums.

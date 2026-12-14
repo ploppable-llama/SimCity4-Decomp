@@ -1,0 +1,1 @@
+00597140	noratheexplora	Fixed lo.x/lo.z final stores and -box hi order; no volatile. Frame grows 0x3c->0x48 once lo.x/lo.z are really stored; original keeps lo/hi at esp+0x34..0x48 (partly arg area) with x87 values in registers; struct assigns are worse (0.55).

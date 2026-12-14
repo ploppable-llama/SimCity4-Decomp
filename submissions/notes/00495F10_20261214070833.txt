@@ -1,0 +1,1 @@
+00495F10	noratheexplora	batch50 agentF: tried v4c result into an unused local, if(v4c()){}, ptr copied to a local before the call: all 0.005 (a/b still in ebx/ebp swapped).

@@ -1,0 +1,1 @@
+004555F0	noratheexplora	b50 agentG: direct-arg m50->s6(m4c->o->s27()) (0.071), same name r2 for both MRef blocks (0.025 no change), one shared MRef reused (0.043). Orig keeps key in the dead city slot (0x5c) and r2/r3 both in the dead path slot (0x58); unsolved.

@@ -1,0 +1,1 @@
+006D42B0	noratheexplora	batch50 agentF: unsigned a/bb with x0/y0 locals before Rect (0.016), all fields via r.* (0.175), x1/y1 stored first (0.096). Scheduling of movzx/vtable load unchanged.

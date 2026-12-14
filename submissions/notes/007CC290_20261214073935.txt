@@ -1,0 +1,1 @@
+007CC290	noratheexplora	batch50 agentF: looked only; o3 sits at up-4 in the original (partial overlap with up's slot), same 3-register copy shape as 00582FE0; no variant tried.

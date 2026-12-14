@@ -1,0 +1,1 @@
+00579AE0	noratheexplora	b50: named local return, D() {} user ctor, non-novtable C, static Set(p) helper, static_cast at return: all 0.064; mov ecx,esi before the global store still missing.

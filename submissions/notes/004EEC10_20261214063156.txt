@@ -1,0 +1,1 @@
+004EEC10	noratheexplora	Clean rewrite kept (fixes-bug, rel 0.323): two shared failure blocks via gotos (in cases 0x49e7b1e2 and 0xc9e7b1e8) mirror the original layout. Reusing the param slot for data (like the original) costs ebp/edi register swap (0.335); left: v=pos copy scheduling and reg alloc.

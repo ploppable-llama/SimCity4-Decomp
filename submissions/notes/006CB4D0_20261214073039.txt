@@ -1,0 +1,1 @@
+006CB4D0	noratheexplora	b50 agentG: size test as v.size()>0 gets sar+test but jbe (0.040, orig jle signed); end()-begin()>0 folds to test eax,-4 (0.042); !empty() 0.320. Dead-code warning is a false positive (continue inside if). eax/ecx swaps in the find loop remain.

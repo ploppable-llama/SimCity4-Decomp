@@ -1,0 +1,1 @@
+00470EC0	noratheexplora	b50 agentG: written operand order of n.y/n.z products (e1.z*e2.x, e1.y*e2.x etc.), named temp, member stores (0.204): cl canonicalises the fmul operands, 0.049 stays.

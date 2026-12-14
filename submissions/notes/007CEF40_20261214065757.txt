@@ -1,0 +1,1 @@
+007CEF40	noratheexplora	Fixes kept: printf values moved from 00679CB0 to the 0x6c printf vcall, iStack_28=0 before the strings loop. Rel 0.407->0.796, mostly from the listing realigning. Still Ghidra-shaped (fake _s1 locals); needs a rewrite with cRZString.

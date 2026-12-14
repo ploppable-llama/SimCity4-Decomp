@@ -1,0 +1,1 @@
+005B8020	noratheexplora	batch50 agentF: matrix cleanup moved into an inline non-virtual dtor (p->flag=0; break;) gives the orig store placement but still the eax->edi copy (0.018); dtor using rows directly 0.049. Same eax->edi pattern as 0043A730/00438860.

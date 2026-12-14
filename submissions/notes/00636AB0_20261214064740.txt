@@ -1,0 +1,1 @@
+00636AB0	noratheexplora	Fixed ci0 read-before-advance, separate xhi, x_s1 = a init; no volatile. Without the volatile q reloads the this pointer moves from ebp to esi and the whole function shifts (rel 0.61); the original keeps q in a stack slot ([esp+0x18]) and this in ebp.

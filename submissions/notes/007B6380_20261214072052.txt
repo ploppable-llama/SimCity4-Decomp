@@ -1,0 +1,1 @@
+007B6380	noratheexplora	b50: 24-combo grid (param bool/uchar/int/unsigned x Slot bool/uchar/int x fit bool/uchar) with draft shape, and 36-combo grid with &&-shape: best .170; xor/mov al reload not reproduced

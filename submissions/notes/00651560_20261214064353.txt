@@ -1,0 +1,1 @@
+00651560	noratheexplora	Kept fixes-bug (adjacency loop counter, f24 gets computed pos). Pos fix alone 0.335. Left: register allocation across the large body; not studied further (2.9 KB).

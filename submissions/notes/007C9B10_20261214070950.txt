@@ -1,0 +1,1 @@
+007C9B10	noratheexplora	b50: skipped; Ghidra-only draft of the cSC43DRender constructor (3 vtables, many members); needs class layout work beyond a 15-minute slot.

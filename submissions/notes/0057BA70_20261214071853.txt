@@ -1,0 +1,1 @@
+0057BA70	noratheexplora	b50: kept fixes-bug at .100 (s=(S*)new, o=(O*)s, s=&o->sub). Orig keeps o/s in esi and sub temp in edi; t temp, o reuse, casts tried: t coalesces with s (.232) or o gets edi (.172)

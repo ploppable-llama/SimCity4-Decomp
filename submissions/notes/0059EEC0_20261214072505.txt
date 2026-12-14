@@ -1,0 +1,1 @@
+0059EEC0	noratheexplora	b50: skipped; needs a full real virtual-inheritance (3 vbases + vtordisp) class rewrite of a 1253 B ctor, beyond a 15-min slot.
