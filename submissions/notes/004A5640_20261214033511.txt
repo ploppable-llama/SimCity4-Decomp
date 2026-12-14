@@ -1,0 +1,1 @@
+004A5640	noratheexplora	Correct rewrite 0.554 (draft: wrong slot +0x84, continue-in-do-while hang, bit-set order). Left: frame 0x44 vs 0x40 (the erase tag lives in a dead param slot in the original), register roles (ebp=img, edi=this).

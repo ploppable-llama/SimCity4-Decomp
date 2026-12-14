@@ -1,0 +1,1 @@
+00726510	noratheexplora	Correct rewrite 0.466 (draft: wrong w/h offsets, n uninitialised, clamp after fill). A local Rect copy helps (frame). Left: frame 0x30 vs smaller, this kept in [esp+0x10] with edi reloads, i*20 row offset in ebx.

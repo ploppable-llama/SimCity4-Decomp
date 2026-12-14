@@ -1,0 +1,1 @@
+0075B010	noratheexplora	Correct rewrite 0.543 (draft used hi uninitialised). Left: original keeps hi in ebp and the temp list header in esi, and duplicates the node FNew into both arms of if(!cur); ours merges them and spills hi.

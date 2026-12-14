@@ -1,0 +1,1 @@
+00611D50	noratheexplora	Rewrite fixing stride/continue/cont/range-end bugs, rel 0.504. Left: register allocation (original keeps rot in ebp, entry in edi, iterates r.first in memory) and the inlined _Ht_iterator ++ which reloads the bucket vector bounds twice.

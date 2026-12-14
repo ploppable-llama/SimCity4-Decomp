@@ -1,0 +1,1 @@
+005423D0	noratheexplora	Correct rewrite 0.526 (draft: table offset +0x24 vs +0x1c, uninitialised k_s1). Left: original keeps &tbl in esi and this spilled ([esp+0x10]); ours keeps this in esi; the per-find iterator table store ([esp+0x30]) appears once It is returned by value.

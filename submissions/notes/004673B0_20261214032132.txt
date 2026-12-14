@@ -1,0 +1,1 @@
+004673B0	noratheexplora	Needs both register helpers 004672E0 (esi=&local, clone-fresh scaffold) and 00466A90 (esi/edi args) in the same file; caller draft 0.165. Not attempted: do the three together.

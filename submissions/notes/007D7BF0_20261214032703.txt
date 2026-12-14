@@ -1,0 +1,1 @@
+007D7BF0	noratheexplora	Draft logic is correct (volatile scaffolding only). Clean for/do-while rewrites land at 0.55-0.57: original holds m in ecx, o+1 in edx, p biased +4 in esi and computes t0 before t1/t2; volatile-free code changes the frame (0x60 vs 0x6c) and register roles.

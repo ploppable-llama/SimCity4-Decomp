@@ -1,0 +1,1 @@
+005863D0	noratheexplora	Correct rewrite 0.312 (draft was wrong code). Left: original keeps map-1 in ebp spilled to its param slot and rc.r in ebx per pass; ours keeps idx in ebx. Hoisting x0/x1 into locals makes cl unroll (worse).

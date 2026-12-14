@@ -1,0 +1,1 @@
+006C10F0	noratheexplora	Clean rewrite 0.365 fixes the draft's total += counts[i] after ++i (off by one). Left: register roles (original ebx=out then cfg vec, edi=i, ebp=cnt) and the byte-offset (i*12) addressing of both map vectors.

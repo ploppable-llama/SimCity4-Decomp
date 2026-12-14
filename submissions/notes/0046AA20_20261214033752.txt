@@ -1,0 +1,1 @@
+0046AA20	noratheexplora	Correct version 0.594 (draft read n before n = ic+1, used off.y/B.z out of order). Left: original checks p then st with p in edi/st in ebp, and the B.y/B.z default stores are sunk; frame offsets differ by 8.

@@ -1,0 +1,1 @@
+004A4CE0	noratheexplora	Clean version 0.280 (no volatile): clear first, CitySet needs a 3rd member (12 bytes) or the frame gets and-esp aligned, HIt needs a ctor (non-POD hidden return). Left: original copies begin() temp into esi/edi and reloads ht->buckets each probe; ours strength-reduces the bucket scan; tried inc variants (explicit cur=0, split locals), no gain.

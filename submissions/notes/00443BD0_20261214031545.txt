@@ -1,0 +1,1 @@
+00443BD0	noratheexplora	Clean rewrite 0.399 (fixes the uninitialised-read draft). tut is a ref slot reassigned by 005447B0 operator= and also held in ebp; left: register allocation (original ebp=tut, ebx=step, edi=count pushed late; ours ebx=tut) and frame 0x20 vs 0x28.

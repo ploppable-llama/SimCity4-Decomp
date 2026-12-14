@@ -1,0 +1,1 @@
+004293B0	noratheexplora	Draft is raw Ghidra scaffolding (VCn macros, uninitialised stack reads, missing args to 40AE00/603580/90F574); needs a full rewrite with cRZString/cSLString temporaries (5 explicit ~cRZString, no EH frame). Not attempted in batch 48.

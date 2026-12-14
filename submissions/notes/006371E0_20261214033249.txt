@@ -1,0 +1,1 @@
+006371E0	noratheexplora	Correct rewrite 0.522 (draft frees the new buffer, takes the value before the search). Left: register roles (original ebx=this, edi=found value, ebp=point ptr, esi=cell) and the dead store of the end iterator's table pointer (0xb452b0) from the hash find.

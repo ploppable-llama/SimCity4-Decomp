@@ -1,0 +1,1 @@
+004698F0	noratheexplora	Fixed GetId slot (+0x14) and the read of ref.p before its init (rel 0.150). Left: InRef local lands at esp+0x5c instead of esp+0x10 (moving its declaration does not change it) and xor/mov ax vs movzx for p->a8.

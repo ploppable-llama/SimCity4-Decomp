@@ -1,0 +1,1 @@
+00455AE0	noratheexplora	Shape already exact (shape 0.000); rel 0.14 is stack-slot layout of the many string/SLS temporaries plus one al store order. Draft is generator scaffolding (dead copies c_632/c_458/c_505 steer the frame); not attempted beyond reading.

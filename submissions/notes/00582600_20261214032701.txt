@@ -1,0 +1,1 @@
+00582600	noratheexplora	Fixed store order (px/pz/sc after the parent combine), rel 0.332. Left: original keeps only m00/tx on the x87 stack and int-copies s/tz/m20 to stack slots (ours keeps s/tz in x87), and (flags>>6)&1 compiles to test al,0x40 instead of shr/test dl,1 (bitfield did not help).

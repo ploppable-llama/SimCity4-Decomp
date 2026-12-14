@@ -1,0 +1,1 @@
+005AC200	noratheexplora	Clean for-loop rewrite 0.407 fixes the draft's continue-in-do-while infinite loop. Left: original keeps vbB[i] in ebx across the format call, strength-reduces src/dst with a +4 bias and uses i*12/j*12 byte offsets for the normal lookup; vb local and u/v temporaries made it worse.

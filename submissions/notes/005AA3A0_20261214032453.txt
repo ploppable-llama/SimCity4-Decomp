@@ -1,0 +1,1 @@
+005AA3A0	noratheexplora	Looked only: 550 B junk draft (volatile, wrong arg flow); needs a full rewrite with two inline vectors (Vec490B80 + an n-element 8-byte vector) and the 0x5a9ff0 loop. Not attempted.

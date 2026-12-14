@@ -1,0 +1,1 @@
+0045D690	noratheexplora	Clean rewrite 0.246 (draft used unaff_ESI). switch(type) for the two lot classes reproduces the block order (0.255 with if/else, 0.346 with wrong order). Left: original keeps 0 in ebp for the whole function and the iterator in esi with a stack copy; frame 0x3c vs 0x34 (two GetId outputs at 0x20/0x24 and the Remove arg slot).

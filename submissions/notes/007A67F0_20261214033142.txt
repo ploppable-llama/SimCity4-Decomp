@@ -1,0 +1,1 @@
+007A67F0	noratheexplora	Correct rewrite 0.445 (draft used unaff_retaddr). Note GetStride is a no-arg +0x8c getter; the 2 pushes before it belong to 007A65D0(rotation, pitch, &dx, &dy). Left: frame slot order of the 4 step locals and ebx/edi roles (original ebx=src pixels, edi=rotation); declaration order had no effect.

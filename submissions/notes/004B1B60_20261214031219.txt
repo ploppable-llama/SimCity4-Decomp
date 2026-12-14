@@ -1,0 +1,1 @@
+004B1B60	noratheexplora	Clean rewrite, buckets at +0x44/+0x48 (draft had +0x4c, plus volatile), rel 0.338. Left: original reloads bucket base after div and pushes ebp only around the div (inline hashtable find); a find() helper made it worse (0.50).

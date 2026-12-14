@@ -1,0 +1,1 @@
+00823310	noratheexplora	Register allocation only (orig: edx=e kept, ecx=count, eax=i). Tried e/b load order, hoisted n, i!=n, int counter, size() in the condition: all same or worse.

@@ -1,0 +1,1 @@
+0067C2B0	noratheexplora	File-static with len in eax (custom convention); only compiles next to its caller 0067CDD0 (2548 B draft, rel 0.204), so not attempted standalone. Draft logic matches the asm; needs static __declspec(noinline) inside the caller's file.

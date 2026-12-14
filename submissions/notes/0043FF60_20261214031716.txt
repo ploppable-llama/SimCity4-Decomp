@@ -1,0 +1,1 @@
+0043FF60	noratheexplora	Clean cRZAutoRefCount rewrite 0.438 (fixes off-by-one index in the draft). Left: register roles of win/cur swapped (original cur=edi, win=esi) in the inner parent walk; tried cur(w)/cur(win), for(;;) form, decl order.

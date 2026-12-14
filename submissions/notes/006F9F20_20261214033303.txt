@@ -1,0 +1,1 @@
+006F9F20	noratheexplora	Draft logic matches the asm (volatile is scaffolding only); not reworked. Left: the query struct is a local object with vptr 0xa80810 (likely a real class with ctor/dtor), its field init order, and i kept in a spilled slot.

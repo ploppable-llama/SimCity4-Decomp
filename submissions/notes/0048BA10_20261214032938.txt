@@ -1,0 +1,1 @@
+0048BA10	noratheexplora	Correct rewrite 0.711 (draft clobbers its loop counter with the id). Left: out->erase(begin,end) shape (original compares end with itself before computing the memmove size, both cl folds differ), globals order (g68 in ecx, g10/g80 spilled), id kept in the out param slot.

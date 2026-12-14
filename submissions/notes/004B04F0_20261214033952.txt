@@ -1,0 +1,1 @@
+004B04F0	noratheexplora	Correct rewrite 0.429 (draft's clamp sequence was wrong). Members accessed via this (m60 rect) plus an inline Rect::Inflate through a pointer reproduces the original's mixed [ebx]/[esi+x] addressing. Left: register roles (original ebx=&m60, edi=vtable/cam.r) and frame slot order.

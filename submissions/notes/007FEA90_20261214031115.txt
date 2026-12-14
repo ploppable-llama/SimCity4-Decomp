@@ -1,0 +1,1 @@
+007FEA90	noratheexplora	rel 0.046 kept: V3 d(m[-0x12c],m[-0x120],m[-0x114]) copy gives the stack y temp. Left: e8/e7 byte stores scheduled after the fld (original before), vertex-store and mov ecx,edi scheduling.

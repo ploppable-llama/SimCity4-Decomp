@@ -1,0 +1,1 @@
+00663130	noratheexplora	It is STLport __adjust_heap<cRZString*,int,cRZString,less<cRZString> >: 3-line file (cRZString.h + template make_heap instantiation + @place) gives rel 0.014. Only diff: the two base-class vptr stores of the value copy land before the string copy-ctor call; the original stores all three vptrs after it.

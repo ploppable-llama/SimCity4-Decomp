@@ -1,0 +1,1 @@
+00818ED0	noratheexplora	Register helper (eax = source object, ecx = this vector; operator= via 00408A70 with a tag byte). Needs its caller 00819800 (3172 B draft, rel 0.33) in the same file; skipped until the caller is close.

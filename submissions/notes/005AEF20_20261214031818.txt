@@ -1,0 +1,1 @@
+005AEF20	noratheexplora	Clean 0.158 kept (fixes free-list pop bug). An empty() member gives the original add eax,0x160 but flips this to edi (0.33); left: edx/eax swaps in vtable calls and the name-check form.

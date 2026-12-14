@@ -1,0 +1,1 @@
+005A9FF0	noratheexplora	Correct rewrite 0.483 (draft pushed m before setting m.y/m.z). Left: original keeps this in ebx spilled, edi=tri, loads the edge operands x-first; the inline length leaves sqrt result via fstp st(3) pattern; ours orders the subtractions differently.

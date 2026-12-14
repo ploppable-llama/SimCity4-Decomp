@@ -1,0 +1,1 @@
+00584740	noratheexplora	Fixed uninitialised nd->next read and offsets (buckets +0x18/+0x1c, table +0x14, rb +0x34), rel 0.520. Left: original keeps max(x-r,0)/max(z-r,0) temporaries in the x/z/r arg slots and counts rows/cols down with key += 0x10000; draft-shaped loops scored 0.57.

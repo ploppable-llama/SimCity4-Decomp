@@ -1,0 +1,1 @@
+00451FD0	noratheexplora	Draft is wrong: builds the path strings before calling LanguageManager slot 15 (+0x3c; draft calls +0x48) and has uninitialised/dead string stores. Needs a full rewrite with cRZString A/B/C and three basic_string temporaries per iteration (Get first, then dir+'\'+name, +"*.str*" / "*.dat" with exists check 0091B312, Reg slot 5).

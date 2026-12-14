@@ -1,0 +1,1 @@
+00679530	noratheexplora	map<string,string>::operator[]: rewrite rel 0.364 (draft had uninitialised write + dead free). Left: original keeps it in the dead k arg slot and passes &it as both the insert return slot and the range tag; our insert temp gets its own slot and frame is 0x1c vs 0x18.

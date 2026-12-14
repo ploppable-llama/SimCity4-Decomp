@@ -1,0 +1,1 @@
+007AA6A0	noratheexplora	File-static helper (img in eax, outX/outY on stack, caller 007AE510 is a 668B draft at 0.187). Draft bug: a.y is zeroed after the inner loop instead of before (uninitialised accumulate); fix together with the caller.

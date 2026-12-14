@@ -1,0 +1,1 @@
+0050D6A0	noratheexplora	Correct rewrite 0.238 (draft: null c deref, Has slot 16 vs 17, value offset). Inline HT854::End() returning {0,this} was the big lever (0.384 -> 0.256). Left: original keeps hi.node in eax and hi.t in ebp (ours node in ebp), and e/hi frame slots swapped; p1 test compares with bl (flag) instead of test dl.

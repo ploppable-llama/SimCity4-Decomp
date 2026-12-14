@@ -1,0 +1,1 @@
+0068B630	noratheexplora	Fixed draft 0.413: array ctor gets mem+1, total = b[i]+a[i] kept separate from i. Left: register/slot allocation in the distribution loops (original keeps i in ebp, cl in ebx, total in a spilled slot).

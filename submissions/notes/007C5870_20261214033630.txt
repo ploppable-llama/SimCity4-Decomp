@@ -1,0 +1,1 @@
+007C5870	noratheexplora	STLport copy() of a 0x30-byte element (int, 2 chars, 4 ints, two 3-float subobjects copied via lea pointers), unrolled 4x by cl; draft is Ghidra output using an uninitialised puVar3 in the unrolled loop. Needs the element type with its real member operator= order (dwords 2,3,4,5 then 9-11 then 6-8); not attempted beyond analysis.

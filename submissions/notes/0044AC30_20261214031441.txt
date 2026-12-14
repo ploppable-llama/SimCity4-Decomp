@@ -1,0 +1,1 @@
+0044AC30	noratheexplora	Reads edi before writing it (custom register convention, file-static helper); can only match next to its caller, not attempted standalone.
