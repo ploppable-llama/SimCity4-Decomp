@@ -1,0 +1,1 @@
+00638770	noratheexplora	Rewrote from asm (segment scan with Blocked(+0x88) check, 4-corner Height(+0x30) average *0.25, closest-below tracking, tan(angle)*scale*n < minD test): rel 0.681. Left: frame 0x20 vs 0x24 (original keeps i and i*12 in stack slots and copies prev to a second slot before the Height calls); merging avg into prev was worse (0.72).

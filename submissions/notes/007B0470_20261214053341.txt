@@ -1,0 +1,1 @@
+007B0470	noratheexplora	Register allocation only (ebx=0 constant register in original, a window pointer kept in [esp+0x10] instead of edi); no wrong code found in the draft. Not attempted further.

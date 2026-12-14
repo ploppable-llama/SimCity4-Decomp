@@ -1,0 +1,1 @@
+004DEF90	noratheexplora	Clean rewrite 0.265. Left: orig keeps 0 in ebx for all null tests/return false (cmp x,ebx), ours uses test/immediates; temp string frame offsets shift by 4 with it.

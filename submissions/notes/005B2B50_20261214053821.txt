@@ -1,0 +1,1 @@
+005B2B50	noratheexplora	Original fills m13c/m150/m16c/m178 by copying DAT_00b22d70 once into a stack temp (push ecx frame, int moves, y stored first) then x,z. V3f(const float&) gives int copies with reloads (rel 0.137); by-value/Set()/local t variants give fld/fst (0.147-0.157). Also Mat3 Id 1.0f constant load placement and the 0x1ac zero-run order differ.

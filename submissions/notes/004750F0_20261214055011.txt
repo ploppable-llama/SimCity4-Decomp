@@ -1,0 +1,1 @@
+004750F0	noratheexplora	Clean deque BFS rewrite (inline push_back aux with value copy, pop_front, destroy) at rel 0.593; old best was wrong code. Left: original keeps f_node in ebx and f_cur in edi across the child loop, spills list head to a 4-byte local (frame 0x2c) and reuses root's arg slot for the pushed value copy; probably real STLport deque<T*>::push_back.

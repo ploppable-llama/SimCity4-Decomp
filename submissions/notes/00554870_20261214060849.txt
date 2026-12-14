@@ -1,0 +1,1 @@
+00554870	noratheexplora	Clean deque/autoref rewrite rel 0.251 (iterator copy for back(), autoref operator= via T* form, dir stored before obj). Left: original frame 0x24 (keeps the dead finish.last copy of the back() iterator in a slot) and holds the first tile's pointer in ebx across the out-of-line push (0x554230).

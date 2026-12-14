@@ -1,0 +1,1 @@
+006B7310	noratheexplora	Rewrote as the real no-arg ctor (novtable I0 + inline-ctor bases at +4,+8; vectors at 0x50,0xa0,0xf0,0xfc,0x10c..; trees at 0xb0,0xc0; list 0xe4; v50.resize(4,0)): rel 0.031. Left: scheduling of mov eax,0x50 vs push edi and of the resize arg pushes among the tail zero stores; tried T3 struct for 0x90, int tails, int z local.

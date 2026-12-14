@@ -1,0 +1,1 @@
+007FFF10	noratheexplora	Draft logic checks out against the asm. Not matchable alone: the original keeps this in ecx across the calls to 007FF3D0 and 007FF580 (no reload), so those callees use a register-preserving custom convention and must sit in the same file as static noinline helpers; our build reloads this from esi.

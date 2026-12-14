@@ -1,0 +1,1 @@
+005F40B0	noratheexplora	b49: fixed proto.s.c zeroed after the loop (uninit read). Left: frame 0x18 vs 0x14 (orig shares the resize-arg copy and proto at frame+4, counter at frame 0), store order of f4/f8, loop body register choice. Proto inside the if and block-scoped al did not change it.

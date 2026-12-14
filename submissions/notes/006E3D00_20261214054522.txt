@@ -1,0 +1,1 @@
+006E3D00	noratheexplora	Clean member rewrite rel 0.087 (size matches). Left: stack slots only - original keeps count at esp+0x10/ratio at 0x14 and a separate temp (0x3c) for the unsigned->float fild; ours swaps count/ratio and reuses the ratio slot as the fild temp, shifting rect by 4. Declaration order and cast variants tried.

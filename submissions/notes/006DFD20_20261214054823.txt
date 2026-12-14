@@ -1,0 +1,1 @@
+006DFD20	noratheexplora	Clean rewrite fixing 3-arg cdecl 0x5fe3c0 calls (args were passed to virtual slot 6), f24 offset 0x24, bogus goto: rel 0.487. Left: original never shrink-wraps (ebx=this, edi=o, ebp=0), copies bv.data per bit access (mov edi,ebp) and does not strength-reduce the second bit loop.

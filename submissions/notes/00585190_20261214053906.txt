@@ -1,0 +1,1 @@
+00585190	noratheexplora	b49: fixed int-typed float members m34/m38/m3c and g_b22c34 (orig fld/raw copies, draft fild) and the double 0.5. rel 0.431: ours copies m34/m3c/m7c/m84 with mov through int regs where orig uses fld/fstp pairs and schedules them after the bbox subtractions; inline float accessors did not change it.

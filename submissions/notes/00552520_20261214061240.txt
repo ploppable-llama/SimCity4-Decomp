@@ -1,0 +1,1 @@
+00552520	noratheexplora	Kept fixes-bug rewrite 0.569 (slots 0x7c/0x18/0x2a4, real ++nx on the deque iterator, RZSTLFree). Left: register allocation (orig keeps this in ebx, it.cur in ebp, copies mEnd twice into stack slots).

@@ -1,0 +1,1 @@
+007558B0	noratheexplora	Clean rewrite rel 0.394 (y >= 70 test first, per-vertex pointer). Left: original strength-reduces i to an edi pointer at &strip[i][2] with an i*12 offset local and keeps the k-loop counter in memory (3 down); ptrs reloaded before each byte store.

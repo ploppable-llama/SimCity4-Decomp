@@ -1,0 +1,1 @@
+0077DAB0	noratheexplora	Fixed vtable slots (combo 2/3/26/27/28, a3 v9c slot 39) and the a5==2 early return (goto tail): rel 0.081. Left: string zero-init before alloc in the loop bodies (adding it gives right size but shifts stack slots, rel 0.146), the unfolded nested props null test, and register choice in the v9c branches.

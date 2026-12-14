@@ -1,0 +1,1 @@
+00663D80	noratheexplora	Is STLport __introsort_loop<cRZString*,less>; real <string> gives memmove copies (orig byte loops), so hand-written Str63 with Min-by-ref reaches 0.388. Left: orig keeps last/first spilled to params and a zero register ebx; ours keeps last in ebp.

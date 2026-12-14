@@ -1,0 +1,1 @@
+005637E0	noratheexplora	Draft semantics checked against asm and correct (fwd=dir*12, side=(-dir.z,dir.x)*12, corners c0=pos+side/2, +fwd, -side, -fwd). Tried locals for dir.x/z, side/fwd floats: rel 0.79 (worse than 0.749). Original has a 0x24 frame (tz loaded once via fld st0/fchs, fx/fz kept in arg slots, last z via int copy) - likely Vec3 temporaries; untried.

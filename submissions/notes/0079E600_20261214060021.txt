@@ -1,0 +1,1 @@
+0079E600	noratheexplora	Clean rewrite fixing flag-1 swap and flag-2 negations: rel 0.599. Left: original does not constant-fold the 0/0/1/1 basis (vx/uy/vy homed at [esp+0x28..0x30], ux in ebp) through the flag-1 rotation; ours folds it. Swap template and int-array basis did not change that.

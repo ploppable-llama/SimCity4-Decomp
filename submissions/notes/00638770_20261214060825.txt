@@ -1,0 +1,1 @@
+00638770	noratheexplora	Update: four explicit corner-index locals (offA/offB[k] + a/b cell index) and avg stored into prev after saving last=prev: rel 0.487. Left: register choice (orig ebx=i*12, edi=j, ecx=i) and pts[j].z spilled to a stack slot before the Blocked call; Pt copies and dropping the seg pointer did not help.

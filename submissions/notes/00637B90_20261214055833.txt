@@ -1,0 +1,1 @@
+00637B90	noratheexplora	Clean rewrite rel 0.253 (from 0.395 Ghidra draft). Lever: wx = (float)(unsigned)ix * m238 and wz temps, then (wx*a + wz*c + d)*inv. Left: original frame is 0x38 (fild temp and the lo bound get separate slots) and the min/max store copies *h via eax once before the branch; hv local / inline Set(a,b) did not reproduce it.

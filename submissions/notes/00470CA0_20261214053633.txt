@@ -1,0 +1,1 @@
+00470CA0	noratheexplora	Checked: draft semantics look right (90.0f multiplier, rx=rz=0.0 double constants CSE'd into two float copies each, flags 2/5 folded). Remaining diff is pure x87 operand order of the Euler matrix; not attempted further.

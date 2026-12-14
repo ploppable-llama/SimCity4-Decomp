@@ -1,0 +1,1 @@
+007F9B40	noratheexplora	MATCH when the Min4/Max4 callee bodies (007F6550, 007F65B0) are defined earlier in the same file (cl then keeps ecx/edx across the calls); needs a merge with two integrated sources. Standalone best 0.201 (x3/z3 read from v directly, min/max into locals first, ceil/floor in early-return form).

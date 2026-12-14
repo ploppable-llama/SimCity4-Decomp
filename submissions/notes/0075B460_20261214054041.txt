@@ -1,0 +1,1 @@
+0075B460	noratheexplora	b49: draft (volatile) has real bugs seen on review: a = base + s uses s before it is loaded from n->s, the second vertex flag store goes to off2 after the increment, vec/vec_s1 confusion (vec never used, Scan fills an uninitialised vec_s1). Needs a full rewrite from the asm; not done in this pass.

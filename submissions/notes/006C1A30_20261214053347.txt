@@ -1,0 +1,1 @@
+006C1A30	noratheexplora	b49: fixed level range (orig level=maxL=b7e for states 1..6), out[2] read before Bounds, key uninit in found path; rel 0.35. Left: orig keeps ebx=0 and occ in ebp (loaded after the GetA branch), grid/maxL/level spilled at 0x2c/0x28/0x24; ours has one extra frame slot. Found-path-inside-loop rewrite was worse (0.367).

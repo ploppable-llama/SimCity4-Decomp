@@ -1,0 +1,1 @@
+0062DCB0	noratheexplora	Skipped: reads ebx/esi/edi (and ebp-pushed args) before writing them, so it is a file-static helper with a custom register convention; needs its caller in the same file (caller not identified in packet).

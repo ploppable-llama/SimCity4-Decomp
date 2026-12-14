@@ -1,0 +1,1 @@
+007A6BD0	noratheexplora	Update: byte-offset src stride ((pitch-w)*16 added to a char*) gives shl 4 like the original: rel 0.090. Remaining diff is stack-slot assignment of the 16 pixel locals; the G/RB term order in source does not change it.

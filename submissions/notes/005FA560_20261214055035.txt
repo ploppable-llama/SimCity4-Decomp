@@ -1,0 +1,1 @@
+005FA560	noratheexplora	Fixed draft bugs (bool bind char, resize if/else, Reg close order, uninit key/disp): rel 0.498. Left: original keeps a zero in ebp from the first find (find()==0 via STL find returning npos), Eq temp read from the dead arg slot [esp+0x44]; inline FindN helper made it worse (0.646).

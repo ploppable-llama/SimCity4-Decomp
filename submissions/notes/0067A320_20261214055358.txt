@@ -1,0 +1,1 @@
+0067A320	noratheexplora	Rewrote with cRZString find/find_first_not_of/find_first_of and extern std::string globals (rel 0.287). Left: register allocation (orig keeps pos in ebp, reloads s each iteration; ours keeps s in ebp), limit==0 test duplicated into found branch in orig.

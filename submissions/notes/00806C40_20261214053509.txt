@@ -1,0 +1,1 @@
+00806C40	noratheexplora	Not attempted in batch 49 (857 B rough, Ghidra-style draft with 3 volatile casts); needs a full rewrite with real cS3DResModel/frame vector types rather than a cast-only volatile strip.

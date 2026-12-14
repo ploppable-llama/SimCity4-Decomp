@@ -1,0 +1,1 @@
+004BB590	noratheexplora	Clean rewrite with real cRZString/std::string (name.std::string::operator=(std::string(prefix)), ok = Get(...) || ok): rel 0.360. Left: original frame is 4 bytes bigger (extra zeroed dword at esp+0x14 later reused for the reg pointer), reg loaded before the Release, button pointer kept in a stack local for the final Go(0).

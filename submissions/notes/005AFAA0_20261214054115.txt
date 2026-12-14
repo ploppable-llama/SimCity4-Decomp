@@ -1,0 +1,1 @@
+005AFAA0	noratheexplora	copy_backward of a 32-byte element, original is a 4x-unrolled count loop with memberwise dword copies (same unsolved pattern as 007CC200). Tried: memberwise operator=, P4 pair struct, for/while counted loops, icl flags; cl never unrolls (62-112 B).

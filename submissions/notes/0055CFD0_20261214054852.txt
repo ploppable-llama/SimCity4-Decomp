@@ -1,0 +1,1 @@
+0055CFD0	noratheexplora	Fixed dead *out=hit after return, float init global, removed volatile/pad: rel 0.484. Left: register allocation (orig keeps b in esi, pushes ebp/edi after the epsilon test); early-return and b-a order variants did not help.

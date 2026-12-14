@@ -1,0 +1,1 @@
+005F1D00	noratheexplora	b49: draft has unsigned w (orig compares signed: jg/jle) and RZStr padded to 0x20 (orig cRZString is 0x14); fixing either raises rel to 0.36 via frame/register shifts. Left: frame layout + ebx=&tex caching + push-ternary for GetNearestPowerOfTwo.

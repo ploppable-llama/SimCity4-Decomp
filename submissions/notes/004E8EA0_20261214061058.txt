@@ -1,0 +1,1 @@
+004E8EA0	noratheexplora	Update: caching this+0x20 in a local before releasing the first message (t=m; m=0; t->Release()) gives rel 0.180 (kept). Adding a list-head local makes the code size/shape exact (loose distance 4) but rel 0.201: frame is 0x44 vs 0x40, one local too many (original seems to share the tNext slot with the property value).

@@ -1,0 +1,1 @@
+005E3AC0	noratheexplora	Clean rewrite (draft wrote stk->sp into y1, volatile): rel 0.574; the draft with only volatiles removed scores 0.564, so the 0.385 came from volatile. Left: original keeps cmp/cmpData/stk in arg slots (calls via [esp+0x68]) and get/getData in ebp/ebx; ours enregisters cmp.

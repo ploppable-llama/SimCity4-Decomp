@@ -1,0 +1,1 @@
+00656150	noratheexplora	Fixed draft bugs (ord[3] set after loop, 0x24-byte vertex, y not stored). Left: orig keeps loop index i in memory (frame 0x30) and the src pointer in ebp, loads f160[k] before the struct copy; y-first/ref variants were worse.

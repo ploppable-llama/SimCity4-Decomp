@@ -1,0 +1,1 @@
+005D8330	noratheexplora	Clean rewrite fixing list-clear (freed successor/sentinel) and map increment bugs, rel 0.454. Left: original keeps the map iterator in the msg arg slot and node in ebp, key copy via KV*->string base with null check (real cRZString header gives the check but inlines _M_range_initialize instead of calling 0x408420); tag temp must not get a zero-byte store.

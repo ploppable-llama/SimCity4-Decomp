@@ -1,0 +1,1 @@
+006C91F0	noratheexplora	b49: reviewed draft against asm (vtable slots, f39 args, terrain fallback, goto paths): no bug found; remaining diff is register/stack scheduling. Not varied.

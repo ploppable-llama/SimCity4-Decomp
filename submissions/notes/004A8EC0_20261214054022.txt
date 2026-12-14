@@ -1,0 +1,1 @@
+004A8EC0	noratheexplora	b49: fixed grid/city slots (+0x8c then +0x90), the dead-code AddRef and the erase off-by-one; volatile removed; rel 0.491. Left: orig keeps v.e in ebp (zeroed with ebp at entry) and spills grid at [esp+0x1c]; ours zeroes with edi.

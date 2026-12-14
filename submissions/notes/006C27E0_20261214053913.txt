@@ -1,0 +1,1 @@
+006C27E0	noratheexplora	Mostly register allocation (ebx/esi/ebp roles, [esp+0x1c]/[esp+0x20] slot swap). 't = 0.5f + x + C' compiles to a single fadd with a merged constant; splitting into 't = 0.5f + x; t = t + C;' restores the original two fadds (rel unchanged 0.150, shape 0.026).

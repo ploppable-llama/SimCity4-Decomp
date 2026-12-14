@@ -1,0 +1,1 @@
+007C35C0	noratheexplora	Fixed uninitialised Vec3 args and the m114/m11c offsets: rel 0.505. Left: original keeps this in edi, dir in esi, org in ebp; dir fields are loaded before the QI-result test and stored to a different slot per branch (per-branch Vec3 locals grow the size to 454, scalar dx/dy/dz gives loose 113 but rel 0.57).

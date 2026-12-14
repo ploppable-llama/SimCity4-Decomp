@@ -1,0 +1,1 @@
+0068BF80	noratheexplora	Body is built around the rdtsc instruction (cl 7.1 has no __rdtsc intrinsic); expressible only with inline asm and the VA is not on work/gx/asmok.txt. Skipped.

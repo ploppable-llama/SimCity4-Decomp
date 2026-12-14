@@ -1,0 +1,1 @@
+00675F50	noratheexplora	Kept 0.094: real virtual bases, if(ppv){switch...} form. Left: only block placement: the original puts the shared 'return false' right after the null test (jne over it); if/else chains, case order, goto fail, per-case AddRef, result flag all tried.

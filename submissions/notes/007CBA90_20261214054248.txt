@@ -1,0 +1,1 @@
+007CBA90	noratheexplora	File-static helper: ecx=dir, edx=origin, esi=out (register arg) ray/plane hit (t = -origin.y/dir.y, fails when |dir.y|<eps or t<0). Its caller 007CD330 is a draft (rel 0.364), so it cannot be matched next to a close caller yet.

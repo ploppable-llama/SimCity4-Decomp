@@ -1,0 +1,1 @@
+007FDCB0	noratheexplora	Not attempted in depth: constructor of a class with virtual bases (most-derived flag at [esp+4], vbtable stores, vtordisp write [vb+esi]=off-0x16c) plus 5 pooled-node allocations and a packed render state; needs the full class hierarchy rebuilt with real virtual inheritance and a vtordisp-producing override.

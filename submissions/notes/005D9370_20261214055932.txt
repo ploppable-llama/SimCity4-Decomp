@@ -1,0 +1,1 @@
+005D9370	noratheexplora	Body contains an inlined cpuid+rdtsc sequence (0F A2 0F 31) writing a 64-bit counter through a pointer; cl 13.10 has no __rdtsc intrinsic, so it needs __asm and the VA is not on work/gx/asmok.txt. Skipped; candidate for asmok listing.

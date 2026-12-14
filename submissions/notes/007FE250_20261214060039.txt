@@ -1,0 +1,1 @@
+007FE250	noratheexplora	Kept 0.122 (near): V3 Normalized()=*this*(1/Length()), Cross, SetCol columns, return 2 (eax=2 live at ret). Left: first normalize keeps d.z on x87 (orig stores z, keeps x; x*x first), u.y operand order sx*fz, int-copy order of m stores. Length term order/parenthesization and operator* operand order made no difference.

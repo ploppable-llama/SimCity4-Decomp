@@ -1,0 +1,1 @@
+007FFD60	noratheexplora	V3 rewrite (f = eye - t; f.Normalize() via *this = *this * (1/Len()); s = Cross(up,f) normalized; v = Cross(f,s)) gets rel 0.374 with the 0x24 frame. Left: x87 temp slots (orig keeps f.x on stack, f.y/f.z in memory) and the f29 |= 4 or-to-memory; sum order of Len does not matter.

@@ -1,0 +1,1 @@
+00654340	noratheexplora	Clone of twin 0061B1D0's draft with offsets -0x24c/-0xb4 gives rel 0.082; the remaining diff is the same 5 commuted fmul operands in M*v (fld v; fmul m vs fld m; fmul v) recorded unsolved on 0061B1D0.

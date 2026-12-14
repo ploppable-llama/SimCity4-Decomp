@@ -1,0 +1,1 @@
+0049D8B0	noratheexplora	File-static helper with an edx register argument; both callers (004A0670 rel 0.209, 004A0D70 rel 0.271) are drafts, so it cannot be matched next to a close caller yet. Not attempted.

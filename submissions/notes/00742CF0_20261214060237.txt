@@ -1,0 +1,1 @@
+00742CF0	noratheexplora	Draft checked against asm: no wrong code found (cell stride 36, normal at +4, bilinear lerp, normalize). Clean rewrite without the c_ copies scores worse (0.425; computing b0/b1 before a: 0.545). Left: x87 scheduling, original copies c1 normals and the z components via integer moves.

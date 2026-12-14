@@ -1,0 +1,1 @@
+00595870	noratheexplora	Not attempted (batch 49 time): QueryInterface of a secondary base (this at +0x4d8 of the full object): iid 0x6956babc -> *out = interface at full+0 cast through the vbptr at full+4 (vbtable slot 3), AddRef via the virtual base (slot 1); else tail-jump to 00675F50 with this-0x448. Needs real virtual inheritance; draft has dead code.

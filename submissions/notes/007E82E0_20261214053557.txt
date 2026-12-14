@@ -1,0 +1,1 @@
+007E82E0	noratheexplora	Clean rewrite 0.326. Left: frame 0x3c vs 0x34 (orig shares one V3 slot for both Box::Center results and keeps occ in the frame), orig caches g_terrain in edi and c.x/c.z in ebx/ebp for the two altitude calls (local caching made it worse).

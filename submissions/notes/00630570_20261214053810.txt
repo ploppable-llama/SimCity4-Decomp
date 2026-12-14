@@ -1,0 +1,1 @@
+00630570	noratheexplora	Fixed the out-variable bug (0062FED0(p3,p4,&out,a6,a7); 0062F760(p3,p4,1,out,a7)), rel 0.521. Not matchable alone: 0062FDB0 gets this->v48 in esi (file-static custom convention, draft 0.451), so it must be matched together with 0062FDB0; orig also keeps this in edi and puts out in a7's dead arg slot.

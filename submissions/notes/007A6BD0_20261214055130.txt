@@ -1,0 +1,1 @@
+007A6BD0	noratheexplora	Fixed precedence bug ((rb&0xff00ff0)+(g&0xff000))>>4; 16 named pixel locals, do/while loops with hoisted dst/src strides: rel 0.110. Left: src stride shl 2;shl 2 vs shl 4 and stack-slot/load order of the pixel locals.

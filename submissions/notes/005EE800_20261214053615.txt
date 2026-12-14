@@ -1,0 +1,1 @@
+005EE800	noratheexplora	Fixed sink offset (+0x6c, draft had +0x94) and removed volatile: rel 0.404. A clean rewrite without the draft's dead Xf/F1Pos copies scores 0.585 (cos/sin order cx,cz,sx,sz,cy,sy best). Left: x87 allocation; original stores cos(0)/sin(0) twice (fst+fstp, separate cx/cz vars) and keeps the angle on the stack.

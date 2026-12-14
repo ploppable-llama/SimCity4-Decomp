@@ -1,0 +1,1 @@
+00776C30	noratheexplora	File-static register helper (reads eax) of 007773B0, whose own draft is only 0.304; skipped until the caller is closer.

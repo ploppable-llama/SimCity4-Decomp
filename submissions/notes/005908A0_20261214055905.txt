@@ -1,0 +1,1 @@
+005908A0	noratheexplora	Rewrote as thiscall member with real group layout (0x38 stride, vector at +0x14/+0x18; old draft had 0x30/+0xc), flag bits via inline (flags>>n)&1 bool helper gives shr+test al,1. Left: frame slots (orig keeps world x/z in separate slots 0x20/0x28 and reuses arg slot for the group ptr), register choice ebp/ebx for occupant vs iterator.

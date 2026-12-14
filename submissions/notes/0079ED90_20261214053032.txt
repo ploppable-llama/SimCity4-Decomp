@@ -1,0 +1,1 @@
+0079ED90	noratheexplora	b49: draft checked against asm (switch cases, loop strides) and is correct; remaining diff is scheduling of the loop-invariant setup (imul/shl order, spill slots) and default-case uninit loads from [esp+0x54] vs orig [esp+0x50]. No variant tried beyond review.

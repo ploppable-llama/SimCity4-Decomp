@@ -1,0 +1,1 @@
+005CE3BC	noratheexplora	Not a standalone function: a 52-byte tail chunk (pops esi/ecx it never pushed, ret 4) of a function at 005CE3xx followed by a jump table at 005CE3E0; must be matched as part of its parent.

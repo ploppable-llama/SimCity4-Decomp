@@ -1,0 +1,1 @@
+004487F0	noratheexplora	b49: result=0 hoisted above the busy test, catch(...) does the cleanup and rethrows (orig calls _CxxThrowException(0,0)); 0.218. Left: frame 4 bytes larger (now kept in a slot), sets[i] pointer in ebx vs orig spilled [ebp-0x2c], inner for(;;) loop is rotated in ours (orig re-tests at the top).

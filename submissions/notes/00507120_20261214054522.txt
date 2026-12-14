@@ -1,0 +1,1 @@
+00507120	noratheexplora	Rewrite 0.145 (single bool result through break/default keeps bl=1 like the orig). Left: orig reloads out->x/out->z from memory for GetAltitude after storing the midpoint and spills d.z to [esp+0x3c]; ours pushes the temp's values.

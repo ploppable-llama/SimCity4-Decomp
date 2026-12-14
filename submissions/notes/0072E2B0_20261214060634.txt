@@ -1,0 +1,1 @@
+0072E2B0	noratheexplora	Clean rewrite rel 0.426 (copy x/y to locals per iteration). Left: original spills this to a frame slot, computes the find result (sete bl) before the temp autoref Release, keeps count in memory and e.x0 in ebp; size 576 vs 609.

@@ -1,0 +1,1 @@
+00580D20	noratheexplora	Fixed n.z computed after x.t = n (uninitialised z): rel 0.493. Left: original keeps par->t.x in an x87 register across both branches (fld before the copy, fstp st0 in the else arm) and sums m2*z+m0*x first; ours copies t.x to the stack and sums in a different order.

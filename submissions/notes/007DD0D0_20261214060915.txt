@@ -1,0 +1,1 @@
+007DD0D0	noratheexplora	Kept 0.477: len = (*to - *from).Length() with d separate. Tried d.Length(), by-value LenV(d), copy t=d (all 0.55). Left: frame 0x84 vs 0x8c, original keeps d.x on x87 across the h<w test (fstp st0 on the false path) while ours re-loads; d.y/d.z slots differ.

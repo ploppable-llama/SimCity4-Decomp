@@ -1,0 +1,1 @@
+00639490	noratheexplora	Clean rewrite fixing scan start index, uninitialised bb, h never updated, Span size 16: rel 0.654. Left: original copies m44 into ebx/ebp/edi (looks like an inline per-call accessor with its own param) and keeps h in the v[3] slot; our register/slot choice differs throughout.

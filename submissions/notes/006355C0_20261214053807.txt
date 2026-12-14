@@ -1,0 +1,1 @@
+006355C0	noratheexplora	Clean rewrite tried (hand vector<unsigned> push_back with inline insert_overflow + hash_set insert = resize(num+1)+insert_unique_noresize, two loops: segs [0x54]/cells [0x60], paths [0xf0..0xf4] < [0x240]/[0x244]): rel 0.784, orig keeps vector end in edi for the whole function while ours keeps it in memory. Draft is generator junk.

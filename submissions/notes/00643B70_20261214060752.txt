@@ -1,0 +1,1 @@
+00643B70	noratheexplora	Kept fixes-bug rewrite at 0.610 (draft scrambled triangle 1 vertices/uv). Left: original frame 0x64 vs ours 0x44 (scaled y values spilled to 0x44/0x4c, int copies for a[i]); precomputing the four scaled values or V3 struct copies made it worse (0.85-0.89).

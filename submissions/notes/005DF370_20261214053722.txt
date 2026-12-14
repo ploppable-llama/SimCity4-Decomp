@@ -1,0 +1,1 @@
+005DF370	noratheexplora	b49: clean (no volatile) version at 0.295. Left: frame layout (orig saved o0..o5 at frame 0x24.., ours 0x10 higher), ter kept in edx/[0x1c], x in ebp from movzx. A full rewrite with int x/z was 0.33.

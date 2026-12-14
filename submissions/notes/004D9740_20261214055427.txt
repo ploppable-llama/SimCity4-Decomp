@@ -1,0 +1,1 @@
+004D9740	noratheexplora	Clean class rewrite rel 0.344 (front() ref in the pop loop, terrain ptr cached before the free test). Left: original keeps &rect in ebx and the budget global in a frame slot (frame 0x24 vs 0x20), act partly in frame; bool any lands in cl instead of bl.

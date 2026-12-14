@@ -1,0 +1,1 @@
+00679120	noratheexplora	Update: rel 0.127 with the final throw in its own block (frame shrinks), each ids find given a fresh first->data() temporary, and the handler loop walking a pointer down from hb+j. Left: ids section keeps key in memory and first in a register (orig the reverse), loop test jns vs test/jge, ctx vbase lea target register.

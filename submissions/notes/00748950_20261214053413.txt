@@ -1,0 +1,1 @@
+00748950	noratheexplora	Fixed: Rect copy of *area (draft used uninitialised r_s1) and Curve size 16 (radii at +0x5c). Left: frame 0x50 vs 0x4c, orig keeps entry in ebp and re-tests it after found; loop-entry ordering of the y/x loops.

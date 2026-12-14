@@ -1,0 +1,1 @@
+005BBFD0	noratheexplora	b49: dt is float (draft had int and clobbered it with Floor result); operator+= for p/v updates matches the head. Left: frame 0x24 vs 0x30, ax2 stored as full V2 {-s,c} with c copy at 0x38, product temps order in v = ax1*fwd + ax2*side.

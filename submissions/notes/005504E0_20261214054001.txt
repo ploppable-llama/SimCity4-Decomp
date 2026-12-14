@@ -1,0 +1,1 @@
+005504E0	noratheexplora	Draft logic checked against asm and looks right (only volatile dir/ret). Plain volatile strip 0.531; clean V3-ctor rewrite 0.702 (temp copies of dir). Orig keeps dir and ret in memory, path in ebp, idx in edi, out in esi.

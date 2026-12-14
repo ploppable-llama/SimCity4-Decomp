@@ -1,0 +1,1 @@
+004E8EA0	noratheexplora	Not attempted in depth (812 B rough, generator draft with Ghidra stack-arg junk and V0..V5 slot tables). A rewrite needs: alarm list at this+0x4c, per-alarm float times at +0x18 with wraparound index, game-time = hour + min/60, GetCOMDirector temp with dtor flag, message posts via this+0x20 slots 0x34/0x30.

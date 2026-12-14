@@ -1,0 +1,1 @@
+006C2450	noratheexplora	Rewrote as cSC4Lot copy ctor (4 direct bases A,B,Holder(const Holder*),I1c; old draft was a different function): rel 0.009. Left: the zero store to +0x4c is scheduled after lea ecx,[esi+0x54] instead of before push; tried int pair struct, zeroing in tree ctor/body, vector ctor by pointer.

@@ -1,0 +1,1 @@
+005B3870	noratheexplora	Reviewed against asm: no wrong-code found in the gm1707 rewrite; remaining diff is x87 spill/scheduling (h on FPU, w/gk temps in memory, normalize order). Not attempted further.

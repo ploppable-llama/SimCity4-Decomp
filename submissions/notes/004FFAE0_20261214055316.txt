@@ -1,0 +1,1 @@
+004FFAE0	noratheexplora	Kept fixes-bug rewrite at 0.308 (V3 SetLen clamp, sin/cos struct, e=d*0.1 temp). Left: frame is 0x84 vs 0x98 (matrix/spill slots) and x87 scheduling of the n=p+e block.

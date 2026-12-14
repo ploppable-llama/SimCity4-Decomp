@@ -1,0 +1,1 @@
+008117A0	noratheexplora	Clean rewrite modelled on integrated mono sibling 008115F0 (rel 0.391, fixes the goto-done bug of the best draft). Left: register allocation, original keeps left ptr in ebx and ok byte in left's arg slot, c1l in edx; int/bool ok, Guard struct, src local copy all tried.

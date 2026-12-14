@@ -1,0 +1,1 @@
+006B4B90	noratheexplora	Fixed inner cell rect (draft double-shifted, wrong x1/y1) and iterator layout {state,x,y,unk,x0,y0,x1,y1}: rel 0.475. Left: original keeps the outer x0 in memory ([esp+0x28]), shift count spilled to [esp+0x14], ymin in the arg slot; ours keeps sh in ebx and x0 in a register. Hoisting rc[0]>>sh did not help (0.480).

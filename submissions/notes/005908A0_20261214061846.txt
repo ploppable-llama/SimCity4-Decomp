@@ -1,0 +1,1 @@
+005908A0	noratheexplora	Update: world position as a V3 struct (x at +0, z at +8; y dead) fixes the frame layout, rel 0.291. Left: occupant pointer in edi instead of ebp (and group pointer register), soundID=0 store scheduled earlier; moving the group pointer or using a V3 source point did not change it.

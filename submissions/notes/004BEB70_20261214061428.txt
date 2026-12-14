@@ -1,0 +1,1 @@
+004BEB70	noratheexplora	Kept fixes-bug rewrite 0.510 (V3 best/cur positions with only x,z written, const-ref V3 ctor for the unset center). Left: the result bool lands in the arg2 stack slot in ours while the original puts the cached lot manager pointer there; reordering declarations did not move it.

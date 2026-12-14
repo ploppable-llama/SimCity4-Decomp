@@ -1,0 +1,1 @@
+007B0F60	noratheexplora	Clean rewrite rel 0.338 with shape 0: only register allocation differs (original keeps this in edi, message server/loop pointer in esi; ours swaps). Pointer-walk loops, early return, no post local, if-declaration all no better.

@@ -1,0 +1,1 @@
+0061FE60	noratheexplora	Draft semantics verified against asm (4 unrolled vertex blocks, flip/flags&1 swap/flags&2 xor, f64=a7, thiscall SetVertexHeights(out,cell,a4,a8)). Tried a for-loop over the 4 vertices (with and without the inline helper): rel 0.85, worse. Left: original keeps lea'd pointers &tblx[c]/&tblz[c] in registers/locals and reloads through them; ours re-indexes.

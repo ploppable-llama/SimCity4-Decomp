@@ -1,0 +1,1 @@
+0064BFD0	noratheexplora	Rewrite fixes slot/offset/uninitialised-use bugs, 0.495. Left: frame 0x98 vs 0x80 (orig keeps pts first and fewer temps), rotation temps r0/r2 spill order, loop keeps fewer locals.

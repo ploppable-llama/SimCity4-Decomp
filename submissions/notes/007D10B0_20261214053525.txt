@@ -1,0 +1,1 @@
+007D10B0	noratheexplora	b49: fixed push_back store to e+1, uninit resize fill value, stale e before Sprintf; volatile removed. rel 0.841 (shape 0.086): orig keeps st.b in edi/st.e in ebx with ebp=this; reading STRP->e before the first Sprintf (a bug) restores that allocation (0.307). Len() member worse (0.463).

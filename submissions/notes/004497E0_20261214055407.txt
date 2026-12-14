@@ -1,0 +1,1 @@
+004497E0	noratheexplora	Skipped: file-static helper with esi-register argument; its only caller 0044C320 is a 2474-byte draft (rel 0.299), so it cannot be matched alone.

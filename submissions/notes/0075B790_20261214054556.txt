@@ -1,0 +1,1 @@
+0075B790	noratheexplora	Clean rewrite (fixes 36-byte vertex stride/slot offset 0x16, uninitialised set/vector, x before a): rel 0.388. Left: original keeps 0 in ebp and vb in edi (pushes ebp in prologue), our ebp saved late; ret-pair type and decl order did not change it.

@@ -1,0 +1,1 @@
+005174D0	noratheexplora	Fixed stream slots (+0x1c byte, +0x18 word, +0x30 dword, +0x24 count, +0x48 Bad), first loop from Begin iterator, no volatile: rel 0.585, shape 0.128. Left: original reuses the stream arg slot for the counters, keeps the first bucket scan as an index loop, register choice in Next (size recomputed).

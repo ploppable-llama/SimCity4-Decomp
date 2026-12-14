@@ -1,0 +1,1 @@
+004469B0	noratheexplora	Kept fixes-bug rewrite 0.522 (stdcall, Rect::Contains, CellVec push_back with const-ref Max). Left: register roles (orig edi=vector, ecx=rect a reloaded after calls, z in the dead arg1 slot); a separate Overflow(pos,v,1) helper was worse (0.625).

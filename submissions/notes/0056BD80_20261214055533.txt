@@ -1,0 +1,1 @@
+0056BD80	noratheexplora	Kept 0.415: V3 copy ctor + Rt local. Left: esi/edi swapped (orig esi=&pos, edi=this), the 2-D normalize+3-D distance before Radius() spills to memory in ours (orig keeps it on x87), float dt slot reused for len via int copy. operator-/Length() rewrite was worse (0.458).

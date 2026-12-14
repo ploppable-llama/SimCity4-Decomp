@@ -1,0 +1,1 @@
+00810C00	noratheexplora	b49: draft is raw Ghidra (switch with code after break, uninitialised pbVar4/iStack_14, return before the 0x1c0 store and FUN_00811c40 call); needs a full rewrite from the asm (wave-header chunk parser), not attempted in this pass.

@@ -1,0 +1,1 @@
+006BAEE0	noratheexplora	b49: clean rewrite fixing uninit ny and the off-by-one rows; rel 0.658 (shape 0.132). Left: orig copies this to eax for the rect loads, p walks as a register pointer from m.rows[offx+1] and y lives in ebx; hoisting p and a separate y counter did not help (0.684, 0.747).

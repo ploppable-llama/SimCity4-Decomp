@@ -1,0 +1,1 @@
+004B48B0	noratheexplora	Clean rewrite rel 0.137 (hashtable iterator ++ as next-or-_M_skip_to_next, std::list<Obj*>). Left: original keeps the begin() iterator in memory and reloads ht->buckets begin/size each step (no strength reduction of buckets[b]); ours copies it to registers and strength-reduces the bucket scan.

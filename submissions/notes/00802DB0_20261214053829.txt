@@ -1,0 +1,1 @@
+00802DB0	noratheexplora	Not attempted in batch 49 (time). Shape: vector<unsigned> clear via inline erase (memmove 9EEB70), loop over meshes computing bbox-center dot view dir, STLport find over a float vector (4x unrolled) then Insert (00802C00); draft calls a wrong slot +0xc and has dead code.

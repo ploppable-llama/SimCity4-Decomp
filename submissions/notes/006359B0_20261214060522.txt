@@ -1,0 +1,1 @@
+006359B0	noratheexplora	std::hash_set<unsigned long> rewrite rel 0.204 (t(100), a->find != end, erase + insert). Left: original keeps the second-loop node in a frame slot with the table ptr in ebp and &node->key in esi; a const-ref key local made it worse (0.297).

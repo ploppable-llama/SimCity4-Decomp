@@ -1,0 +1,1 @@
+00803E10	noratheexplora	Rewrite with V3/M3 structs (inline operator=, forceinline unary minus, M3 r = xf.m; if (flip) r = -xf.m) and vector size() loop reaches rel 0.003. Only diff: original has a dead 'add eax,4' after 'or byte [eax+4],8' on the Get(0) result; struct member access, inline ref-returning setters and bitfields all give mov/or/mov instead.

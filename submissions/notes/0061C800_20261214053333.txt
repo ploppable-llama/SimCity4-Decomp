@@ -1,0 +1,1 @@
+0061C800	noratheexplora	Fixed draft bug (colour 0xff stores after push_back). Left: orig re-reads idx[k] for the uv copy and keeps &parts in eax; part ctor / Vtx array / loop variants were worse (0.66-0.70).

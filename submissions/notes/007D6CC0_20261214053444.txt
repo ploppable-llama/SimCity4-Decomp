@@ -1,0 +1,1 @@
+007D6CC0	noratheexplora	Fixed the second x0 loop (test before x0--) and removed the volatile box copies: rel 0.254, frame 0x2c vs 0x34. Original spills hm strides f1cc/f1c8 to [esp+0x1c]/[esp+0x20] in the f64<=0 branches and reloads box from its arg slot; with volatile and the fix it is 0.138.

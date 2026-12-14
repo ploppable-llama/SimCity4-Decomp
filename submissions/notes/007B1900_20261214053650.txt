@@ -1,0 +1,1 @@
+007B1900	noratheexplora	Fixed float global DAT_00b0dba8 (was int), bool SetFlag arg, int index loop over the 6 texture-id pairs (gives jl), me0+0xf8 pair as a struct copy: rel 0.139. Left: register choice (eax/edx swaps for this->vt loads), push order around the 8-byte Sz temp, and stack slots of the loop temporaries.
