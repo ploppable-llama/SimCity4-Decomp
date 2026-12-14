@@ -1,0 +1,1 @@
+0052DC40	noratheexplora	tried smart-ptr element with ctor/dtor (named local and temporary, ctor checking p or q) and store-first SP0 with separate q: 0.066-0.079, best stays 0.036; original keeps q in ebp for the fast-path construct and the Release even though &sp goes to the grow call

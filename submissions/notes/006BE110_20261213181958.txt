@@ -1,0 +1,1 @@
+006BE110	noratheexplora	tried 9 loop variants (direct key expr, int/++i, value local, ref slot, ulong-key overload, const key, pointer walks): best stays 0.068; temp-key store order + i++ via register unchanged

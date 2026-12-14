@@ -1,0 +1,1 @@
+00610120	noratheexplora	clean rewrite submitted (0.679, replaces volatile 0.549 that called slot +0xc instead of +0x10). Left: register allocation across the whole body (draft's volatile pinned it); not attempted further

@@ -1,0 +1,1 @@
+0060F5F0	noratheexplora	vector<bool>-like BitVec2 with inline size()/operator[]=true in the first loop (4 forms: size() each iteration, cached n, size in loop test, cast each time): 0.245-0.278, worse than the 0.199 draft; first loop's register order unchanged

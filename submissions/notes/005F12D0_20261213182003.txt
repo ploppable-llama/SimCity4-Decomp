@@ -1,0 +1,1 @@
+005F12D0	noratheexplora	imul y0*dp operand order: scalar top copy, assignment inside loop, dp declared outside, 6 expression orders (loose distance 0: only which operand is loaded); no change
