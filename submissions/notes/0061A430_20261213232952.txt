@@ -1,0 +1,1 @@
+0061A430	noratheexplora	Skipped after review: logic matches asm; only SIB operand order [edx+ecx] (strength-reduced offset first) differs, a known dead end (see wave12-d note).

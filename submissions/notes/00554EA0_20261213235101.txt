@@ -1,0 +1,1 @@
+00554EA0	noratheexplora	batch44: kept a fixes-bug version (f20 right after f8, route dtor before best release; rel 0.121). Left: original keeps 0 in edi and c (it->data) in edi in the loop, src/bestRect slots differ; tried src field order and Rc4 decl positions: no change. Likely needs real ConnRef/List/deque classes.

@@ -1,0 +1,1 @@
+007A49B0	noratheexplora	batch44: reviewed diffs, no wrong code seen; palette premultiply loop as fresh int counter or do-while gives the same p+4 bias (rel 0.039). Left: many scattered stack-slot swaps ([esp+0x1c]/[0x20]), the ref-count loop counter in a stack slot (orig) vs esi, early 0x988/0x98c load placement.

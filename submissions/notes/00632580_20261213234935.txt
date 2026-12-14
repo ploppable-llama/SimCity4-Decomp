@@ -1,0 +1,1 @@
+00632580	noratheexplora	Fixed (flag loop from start, lower_bound, list test before Rel, record stride 0x178), no volatile: 0.383. Left: register choice in the bounding-box min/max block (original keeps s*12 at [esp+0x64] for the flag loop and rec in [esp+0x18]); swapping MinU arg order made it worse (0.400).

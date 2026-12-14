@@ -1,0 +1,1 @@
+00636360	noratheexplora	Tail add/store forms (reversed adds, locals a0/a1 with stores swapped, o2[i]=o2[i]+extra): 0.014 at best, others 0.047-0.107. Left: the xor index scheduling in both has() loops and o2[1] add/store order.

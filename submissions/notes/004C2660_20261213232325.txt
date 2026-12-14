@@ -1,0 +1,1 @@
+004C2660	noratheexplora	Fixed: switch case bodies, Sim slot 66 grid getter, arrow Rot applied to copy, missing |4 flag; removed volatiles (0.295). Left: the Y-rotation V3 temps (original stores both V3 temps to stack before subtracting, z goes via int copy); V3 ctor/operator variants gave 0.32-0.35.

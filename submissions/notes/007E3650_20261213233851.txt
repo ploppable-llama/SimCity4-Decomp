@@ -1,0 +1,1 @@
+007E3650	noratheexplora	batch44: removing the three volatile begin reloads from the best draft drops it to rel 0.41 (register allocation cascades: this in ebp, zero in ebx); a clean rewrite with real std::vector/std::string members is still needed, not attempted (size).

@@ -1,0 +1,1 @@
+006DA060	noratheexplora	batch44: passing the edge keys and the switch key as rvalue temporaries to inline operator[](const unsigned&) wrappers keeps the frame at 0x34 (rel 0.085); frame slot sharing (sw/key/dB, x-byte/key2) still unsolved.

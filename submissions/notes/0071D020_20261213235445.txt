@@ -1,0 +1,1 @@
+0071D020	noratheexplora	batch44: reviewed only; many scattered scheduling diffs (short-to-int sign-extension order, m914++ form, loop counter add, epilogue al placement); needs the structured rewrite suggested by wave15-a.

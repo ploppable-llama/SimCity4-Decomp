@@ -1,0 +1,1 @@
+0064C800	noratheexplora	No change (0.012) from Vec3 ctor by value/body-assign, Mul64 with locals, count as int local or wb/cnt locals, (int) size cast; named temp for SetShade 0.131. Left: same 2 scheduling spots (3rd Mul64 product after lea/push; loop push b after sub).

@@ -1,0 +1,1 @@
+005000B0	noratheexplora	0.014 kept: G35O_V3 c(cross...) ctor + n = c.Mul(g35o_one / c.Len()). Left: fld/fsub vs int-copy mov interleave in the 2nd segment (v - b2); acc += / acc + / temp d2 / l2 local: no change.

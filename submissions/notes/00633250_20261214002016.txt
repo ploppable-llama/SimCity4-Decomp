@@ -1,0 +1,1 @@
+00633250	noratheexplora	b44: checked, remaining diffs are key register (esi vs eax+reload), swapped loop-counter slots and one fadd operand order, as x2-a found; skipped per register/slot rule.

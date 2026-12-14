@@ -1,0 +1,1 @@
+00719290	noratheexplora	b44: clean fix of the 0x164 vector loop (Shutdown, Release, then store 0; size via pV->e - pV->b) at 0.122. Left: vector resize(0) erase path (orig keeps the inline memmove erase), loop-counter dec/test forms, register picks in the hash_map clear; a full rewrite with real STLport containers is still the way to go.

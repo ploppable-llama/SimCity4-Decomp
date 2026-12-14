@@ -1,0 +1,1 @@
+0055E1F0	noratheexplora	b44: 0.020 with p.x/p.y/p.z = members then p.y += expr (both branches), clamp as if (y<lo) {..} else if (y>hi) {..}, (dt*0.01f)*f2c. Left: static s_g folds to 0xba5a740f not 7410 (const float intermediates/casts all fold in extended), and scale emits fld inv; fmul st(1) instead of fmul [inv] (Scale(const float&), by-value, x=x*s, Len() member all same).

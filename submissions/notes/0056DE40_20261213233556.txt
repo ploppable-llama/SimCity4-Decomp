@@ -1,0 +1,1 @@
+0056DE40	noratheexplora	Slot Reset via inline Rel(int*&)/Rel(int**)/SetOn(bool)/G461a_PP: no change (0.028), the byte flag stores still sink below the next pointer load. Needs a real member-class rewrite of the generator draft (__fastcall int* param).

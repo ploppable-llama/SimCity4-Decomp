@@ -1,0 +1,1 @@
+007551C0	noratheexplora	b44: if/else with two SetDepthOffset calls fixes the push -1/-5 shape (0.097). Explicit per-branch float temps, hoisted scale local, hi-first in else all worse; cross-jump of the RoundUp tail remains, plus loop-head reload block and [eax+edi] operand order.

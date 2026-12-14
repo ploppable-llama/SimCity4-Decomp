@@ -1,0 +1,1 @@
+0056FA70	noratheexplora	Register-only (skip result ecx->ebx in set loop). No change from if/else ++ in tCHIt, set via reference; STLport old/cur->next form 0.116; non-const tHIt for the set loop 0.183.

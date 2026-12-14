@@ -1,0 +1,1 @@
+007F7A40	noratheexplora	Clean corner-table rewrite (correct) at 0.654; store order variants all 0.65-0.67. Left: the original never uses ecx before the G21Pj::G calls (loads with only eax/edx, interleaved with stores) and cross-jumps the last call of cases 1 and 3; ours uses ecx as a third load register. Calling a thiscall G on this was worse (0.785).

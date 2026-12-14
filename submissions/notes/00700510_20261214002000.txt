@@ -1,0 +1,1 @@
+00700510	noratheexplora	b44: skipped, ctor needs real base classes with full vtables (draft stores the primary vptr from a global variable, mov eax,[R]); store scheduling of the zeroed vectors follows from that.

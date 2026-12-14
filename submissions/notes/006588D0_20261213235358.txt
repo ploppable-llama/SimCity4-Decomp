@@ -1,0 +1,1 @@
+006588D0	noratheexplora	Checked the flagged dead code: it is a harmless 'break; continue;' in the list-find loop, not a bug. Best draft still relies on volatile (9 sites incl. a volatile flag local); a clean rewrite of this 2402-byte function is still needed.

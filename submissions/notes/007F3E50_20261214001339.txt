@@ -1,0 +1,1 @@
+007F3E50	noratheexplora	b44: 0.103 by letting case 0xd/0x14 break to the final return FUN_0099ccf0(m) (case 0x13 keeps its own return): size now 853. Left: 0x1b case frame 4 bytes lower (hole at base+0x14) and edi vs ecx/edx for m->a/m->b pushes in the Cmd8/Launch cases.

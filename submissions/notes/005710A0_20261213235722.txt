@@ -1,0 +1,1 @@
+005710A0	noratheexplora	batch44: x87 square order in the first normalize is canonicalised by cl: length spellings (reordered terms, parentheses, float/double temp, direct pr.x reads), pr built by ctor/z-first/negated-dir temp all give 0.072 or worse. Left as wave17-a describes.

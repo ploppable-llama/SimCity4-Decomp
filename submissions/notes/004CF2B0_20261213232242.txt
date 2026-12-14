@@ -1,0 +1,1 @@
+004CF2B0	noratheexplora	Reading nb=name.b before the line New90 gives 0.008 (kept). Left: lea edx,[eax+8] (name.c) scheduled before cmp edi,0x3320 and esi=nb load placed before the fld/fmul of f*100; nb read late/mid or name.b in the call: 0.016-0.059; *lp=0 first or last, name.c first: worse.

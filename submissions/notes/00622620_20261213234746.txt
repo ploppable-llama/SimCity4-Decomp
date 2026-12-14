@@ -1,0 +1,1 @@
+00622620	noratheexplora	Correct rewrite 0.174 (line string accessed at this+0x10, inline push_back with Reserve 0x40F1B0). Left: push_back stores reuse the cached finish pointer (original reloads it), and &token is kept in ebp while the original recomputes it.

@@ -1,0 +1,1 @@
+0064D510	noratheexplora	Fixed dir argument and notify slot 15, no volatile: 0.548. Left: the original shares one stack slot for z, the direction byte and the ControlPts count (frame 0xc0 vs ours 0xc8) and keeps this in ebp; reusing z for both (as the old draft did) scored 0.603.

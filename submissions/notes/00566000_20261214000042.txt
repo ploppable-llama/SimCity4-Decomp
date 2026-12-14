@@ -1,0 +1,1 @@
+00566000	noratheexplora	batch44: reviewed only; stack layout (the RZSTLAlloc(8) buffer pointer high in the frame) remains, as wave18-d describes; not retried.

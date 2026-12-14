@@ -1,0 +1,1 @@
+004F14B0	noratheexplora	batch44: separate cross-product local + dropping the c_70 copy and t=t gives loose 23 but rel 0.104 (scratch temps land at 0x3c/0x44 instead of 0x60/0x68; f.z homed in a temp, not f); copy-init/ctor/field forms of f = t - e are worse (0.126-0.139).

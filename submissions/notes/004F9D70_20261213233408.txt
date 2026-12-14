@@ -1,0 +1,1 @@
+004F9D70	noratheexplora	Clean rewrite (0.266) with SndPtr/AR auto-ref locals; fixes the old draft's uninitialised return and push_back of an uninitialised local. Left: original keeps the found Snd in a register (esi/ebp/ebx) for the early-return releases and does not tail-merge the first return; a fully manual raw-pointer version scored 0.50.

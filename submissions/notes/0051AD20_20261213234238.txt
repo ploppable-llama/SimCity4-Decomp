@@ -1,0 +1,1 @@
+0051AD20	noratheexplora	Fixed bugs (iterator bucket advance, Tmpl flags 0x58/radius 0x5c, insert of the built pair) and removed volatiles: 0.531. Left: whole-function register allocation (original: edi=this, esi=om, ebx=0 zero register, ebp=occ); an inline hash-iterator operator++ form scored 0.569.

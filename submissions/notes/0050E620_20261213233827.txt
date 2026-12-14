@@ -1,0 +1,1 @@
+0050E620	noratheexplora	Clean rewrite 0.068 (vector<Inst*>, Inst : virtual IBase). Left: register rotation around inst->GetModel()->Attach(this+4)/SetFlag(1) and the world GetPos call (original vtable in edx first); tried named owner temp, no change.

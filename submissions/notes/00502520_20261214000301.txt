@@ -1,0 +1,1 @@
+00502520	noratheexplora	b44: dir->Scale(1.0f/dir->Len()) with const float& (inv now in the flag slot like orig), t temp + *dir = t, 3-arg ctor at use: all 0.122, ours still drops the dead *dir = t pre-stores; int-copy or implicit operator= for V3r breaks the loop (0.29-0.5). Left: pre-stores of dir (y,z int-copied via stack temps, x via fld st0) before normalizing.

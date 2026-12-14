@@ -1,0 +1,1 @@
+007184E0	noratheexplora	batch44: 0.016 with float rnd local and int ax/az locals before the box test. Left: rect struct copy loads z0 after the first fmul (orig loads x0,z0 together); tried r=rect assignment, pointer copy, field copies, by-value accessor, copy ctor.

@@ -1,0 +1,1 @@
+004F7510	noratheexplora	b44: dead-code WARNING is a false positive (code after a conditional return). Tried separate n--, int n = sd->n--, *= scale, Vec& alias for pos: all 0.118; orig reloads sd->n after the pos=sum int copy (copy uses eax), plus aligned loop entry jmp at 004F763B.

@@ -1,0 +1,1 @@
+00550760	noratheexplora	t=1/sqrt lives in the dead a4 arg slot in both; orig pops it and reloads, ours fst+keeps. No change from inline Normalize member (5 sum/scale forms), const float& t, operator*=(const float&), dir*=t; ctor-built dir = Vec(...) + Normalize gives 0.077 (extra temp frame).

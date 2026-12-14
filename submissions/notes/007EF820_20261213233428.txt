@@ -1,0 +1,1 @@
+007EF820	noratheexplora	b44: int i = 0 before int cnt = cmd.argc() fixes the xor esi,esi placement (0.011). Moving the free into ~SS() (RZStr dtor only vt = VT) gets the vt store before the b load in the parts[] dtor loop, but then the loop pointer is based on s (+4) instead of the object. Left: push 8 before the b/e zero stores in the parts ctor loop (SS ctor body orders tried).

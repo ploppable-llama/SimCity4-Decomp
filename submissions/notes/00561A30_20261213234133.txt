@@ -1,0 +1,1 @@
+00561A30	noratheexplora	Tail forms: s&&Lanes nest/goto (size 723, 0.085), inverted early returns (0.075-0.114), !(len>10) return true (0.035, still duplicated return-true epilogue), inline size helper (0.037), Kind!=7||size>10 merged (0.031 but size 703). The single shared return-true block after test esi,esi is still unsolved.

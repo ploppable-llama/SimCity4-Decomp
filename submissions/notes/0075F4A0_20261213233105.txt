@@ -1,0 +1,1 @@
+0075F4A0	noratheexplora	No change: slope default+if via reference, slope at function scope (default or if/else), (water+h) operand swap for nb (0.026); if/else, !(dh<L), ternary, goto forms all 0.165. Left: K int-copy hoisted above fcom and cells[nb]/water[nb] load order.

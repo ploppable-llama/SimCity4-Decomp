@@ -1,0 +1,1 @@
+00719910	noratheexplora	Fixed the ferry tail (new link tested; mode 1 adds w1e then goes to common; else-switch case 2 adds w26 and w2a) and removed volatile: 0.449. Left: frame 0xc0 vs 0x8c (too many separate locals; the original shares slots) and register drift from that.

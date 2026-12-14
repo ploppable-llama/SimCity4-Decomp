@@ -1,0 +1,1 @@
+00653130	noratheexplora	Clean rewrite 0.006. Only diff: in the inlined Reset loop the original zeroes the offset (xor eax) before lea ecx,[esi+0x270]; tried 8 declaration orders/loop forms, none flips it.

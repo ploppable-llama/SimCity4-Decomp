@@ -1,0 +1,1 @@
+007EB320	noratheexplora	batch44: reviewed only, no wrong code found (orig 'mov al,bl' at the no-dialog exit is bl==0, same as ours); remaining diffs are slot/register swaps listed by wave19-c; goto-heavy draft would need a structured rewrite.

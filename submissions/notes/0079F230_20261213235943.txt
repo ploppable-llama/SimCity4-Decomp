@@ -1,0 +1,1 @@
+0079F230	noratheexplora	Fixed case 0 (x0=y0=0) and case 2 (p5=0) and removed volatiles: 0.298. Left: the original reloads s from its arg slot in every case and four times in default; without volatile cl CSEs one load into ecx.

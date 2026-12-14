@@ -1,0 +1,1 @@
+007F53C0	noratheexplora	b44: checked, remaining diffs are frame slot (orig 0x10 vs our param-slot reuse) and eax/edx vtable-register alternation only; skipped per register-only rule.

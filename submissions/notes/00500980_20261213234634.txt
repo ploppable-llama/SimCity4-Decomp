@@ -1,0 +1,1 @@
+00500980	noratheexplora	Normalize via Scale(float/const float&), x*inv, ctor-assign, operator*, and ctor-built h/f vectors: no gain (0.039 best). The in-place inv consume (fxch st(1); fmul st(1)) is still unsolved.

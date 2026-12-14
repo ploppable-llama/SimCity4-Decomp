@@ -1,0 +1,1 @@
+00628390	noratheexplora	b44: checked, remaining diff is cl hoisting 0 into ebp (xor ebp,ebp + push ebp in prologue) vs orig immediate-0 stores; register-only, skipped.

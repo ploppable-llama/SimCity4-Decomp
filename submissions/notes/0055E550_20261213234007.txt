@@ -1,0 +1,1 @@
+0055E550	noratheexplora	0.013 kept: v = G3cV(nx,ny,nz) in RotY (z int-copy), (f7c*1.5f)*dt*0.001f, SetLen s=(float)sqrt(l2); k=L/s. Left: nd=np-pos z should stay on x87 (fst) for z*z; and the NaN test's y copy to [esp+0xc]. NaN by value/unsigned helper, nd -= , c_127/Normalized() forms all worse.

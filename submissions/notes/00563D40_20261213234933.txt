@@ -1,0 +1,1 @@
+00563D40	noratheexplora	batch44: code is otherwise identical (jump table matches; its relocs inflate the strict diff); only the w.p=0 store sinks after the vptr load/lea. Tried if(ma4) member re-read, pp local before Get, bool ok temp: no change or worse.

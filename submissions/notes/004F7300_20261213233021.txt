@@ -1,0 +1,1 @@
+004F7300	noratheexplora	Rewrote in C++ (rel 0.005). Only diff: pool alloc reloads the impl pointer (mov ecx,[0xb098ac]) before reading *p, original after; tried ternary/temp/Node-struct/reordered count forms, none moved it.

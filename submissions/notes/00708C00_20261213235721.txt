@@ -1,0 +1,1 @@
+00708C00	noratheexplora	Fixed the s20 switch (jump table 007091E4: 0/default->0, 1->4, 2->6, 3->3) and removed volatiles: 0.381. Left: our frame is 8 bytes larger, this goes to ebp instead of edi and code to edi instead of ebp; the tree lower_bound loop layout also differs.

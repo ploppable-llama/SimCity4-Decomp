@@ -1,0 +1,1 @@
+004C3300	noratheexplora	m95 != state gives cmp cl,[state] load form (0.013); unsigned char m95 0.069; bool/unsigned char state does not compile against FUN_004c1110(char&). Original wants state in cl and cmp [esi+0x95],cl; still open with the ebp reload and m38 order.

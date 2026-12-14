@@ -1,0 +1,1 @@
+0060FC30	noratheexplora	b44: skipped after review: only the inline ScanningIterator walk of case 0x07699455 differs (register allocation of r[]/state/step/y, ah-byte key); dead-code WARNING is a false positive (if/else inside for(;;)).

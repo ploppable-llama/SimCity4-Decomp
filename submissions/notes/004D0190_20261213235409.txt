@@ -1,0 +1,1 @@
+004D0190	noratheexplora	batch44: tog as bool (0.040 but 16 B longer), unsigned char, int (0.25), dropping the early returns in the 0x1301/0x1300 arms: no real gain. Left: tog is reloaded from the dead a3 arg slot into ecx (orig eax), so cl cross-jumps our 0x1301/0x1300 CalcB tail into another one.

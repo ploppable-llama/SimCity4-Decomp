@@ -1,0 +1,1 @@
+007DAE70	noratheexplora	b44: checked, still prologue/stack-slot layout (frame 0x50 vs 0x48, ebp=0 hoisted, locals stored before the first branch); skipped per stack-slot rule.

@@ -1,0 +1,1 @@
+0056C090	noratheexplora	Saved speed kept on FPU across Engine_MovementPossible: inline SetSpeed(float/const float&/double v), inline GetSpeed() return, f2dc*1.0f/+0.0f args all still int-copy (0.027-0.040); o->f2dc = ok ? f2dc : o->f2dc gives 0.024 but stores in both paths (not kept).

@@ -1,0 +1,1 @@
+006269C0	noratheexplora	Skipped: remaining diff is the late push/pop ebx around the new-expression region, listed as unsolved shrink-wrap pattern in TECHNIQUES.md; logic matches asm.

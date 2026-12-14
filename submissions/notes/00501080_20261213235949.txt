@@ -1,0 +1,1 @@
+00501080	noratheexplora	batch44: 0.042 via implicit const char* conversion for the Fire string arg. Left: orig reloads i1ec and keeps 2 in ecx (tried const int& Lt helper, int two local: no change), len vs SetTarget-arg slots swapped (tried named tg, const float& param, sqrt on locals).

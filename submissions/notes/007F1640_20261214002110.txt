@@ -1,0 +1,1 @@
+007F1640	noratheexplora	b44: skipped (time); still needs a full rewrite with real STLport string/cRZString types, the draft is buggy Ghidra output (see ef-c).

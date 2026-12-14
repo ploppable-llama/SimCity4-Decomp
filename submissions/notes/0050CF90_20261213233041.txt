@@ -1,0 +1,1 @@
+0050CF90	noratheexplora	b44: from the 0.021 draft tried b3c=1 after the B2Str ctor (0.024), dz/dx copy order swapped (0.030), trivial B2V copy ctor (0.038), np=pos after d=d*k+vel (0.022), np before k, d default+assign (0.021). Remaining diffs are scheduling only (b3c store vs arg push, Range qword store vs dir copies, d copy stores, lea ecx tw placement).

@@ -1,0 +1,1 @@
+004F14B0	noratheexplora	batch44: reviewed only (draft already Vec3-based); remaining diffs are float temp slot placement (f copy c_70, f.z homing) and entry spill order; not retried.

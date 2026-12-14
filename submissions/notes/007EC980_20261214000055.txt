@@ -1,0 +1,1 @@
+007EC980	noratheexplora	b44: checked, diffs are stack-slot assignment only (as exp-a noted); skipped per stack-slot rule.

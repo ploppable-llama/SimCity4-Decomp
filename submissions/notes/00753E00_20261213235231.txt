@@ -1,0 +1,1 @@
+00753E00	noratheexplora	batch44: no gain. Tried pointer-stepped side loop (sp++ with side counter, < and !=), Vec2 ctor/Set for org/dir, b0/bn pointer locals, inner-loop index spellings ((*bp)[i], v+i): 0.041-0.113. Left: sp in eax not ecx + missing buf[0] reload after org stores, fld base/index operand order.
