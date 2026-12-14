@@ -1,0 +1,1 @@
+005BEC20	noratheexplora	fixed two bugs (r.t set after use; Set() given the pre-Compose copy). Size now 3802 vs 3732 B; what is left is x87 operand order in the inlined G525M*G525M / Apply (original row0: m01*o.m10 first) and frame slots

@@ -1,0 +1,1 @@
+007898A0	noratheexplora	early-return cleanup frees [esp+0x80] etc unconditionally and the original frame is 0x118 vs the draft's 0xd0: the draft is missing about 0x48 bytes of locals (string/vector temps); needs the real local objects before register work
