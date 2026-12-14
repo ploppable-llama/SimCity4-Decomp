@@ -1,0 +1,1 @@
+0085FFC0	noratheexplora	MMX 8-bit-alpha-target span loops (*d = MulColor(..) >> 24), tiled/scaled forms of 0x85E870-0x864A90: rel 0.006-0.02, only an extra 'mov ebp, eax' copy of the kernel result after movd eax,mm0. Writing the store without the m local changes nothing. Same residual as batch 23's 00863310 note.

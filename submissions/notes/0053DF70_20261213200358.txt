@@ -1,0 +1,1 @@
+0053DF70	noratheexplora	0.205 -> 0.167 with the 0053EE90 lever (PIPt user operator=, 'PIPt v; v = *from - *p;'). Left: frame 0x3c vs 0x40, Coin() gives jae instead of setb/test, len kept by fstp/fld instead of fstp st(1)+fst. All 12 sum orders/groupings tried (none gives the fst tail); best>d, !(d>=best), double fabs, bool-take forms worse.

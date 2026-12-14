@@ -1,0 +1,1 @@
+0053FD70	noratheexplora	Tried the 0053EE90 lever (user operator= + 'PIPt dd; dd = v.back() - first;' or a 'last' copy): cl then drops the whole distance test (function shrinks to 293 B, PushBack unconditional), in every spelling (named len, !(<=), 1.0f <). DistV by-value draft stays best at 0.209.
