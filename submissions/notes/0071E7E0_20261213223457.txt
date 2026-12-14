@@ -1,0 +1,1 @@
+0071E7E0	noratheexplora	batch42 (more): also no change with a temp 'ISimGrid* g = NewGridT<GridB>(); gv[i] = g;' or 'i + 0x69d5c3e0UL'; a reference 'ISimGrid*& g = gv[i]' is worse (0.070). The strength reduction of the 0x164 grid loop looks like a dead end at source level.

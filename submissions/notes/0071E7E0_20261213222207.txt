@@ -1,0 +1,1 @@
+0071E7E0	noratheexplora	batch42: grid-vector fill loop (0x164) still strength-reduced (ours keeps i*4 and id+i as induction vars, spills id to [esp+0x14], which also makes the frame 0x70 vs 0x6c). Tried with no change: unsigned long id local, M(VecGP,0x164) direct access, gv.f[i] with i+const; while-loop form is worse (0.108). Left unchanged at 0.050.
