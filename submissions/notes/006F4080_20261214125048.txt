@@ -1,0 +1,1 @@
+006F4080	noratheexplora	agentD b52: fixes-bug rewrite: ok=true was forced before if(ok), killing the s29 (+0x74) rejection branch at 006F498B; fixed (rel 0.806, frame 0xdc vs 0xec, broad register/slot churn left). Draft is generator-heavy; needs real types for further work.

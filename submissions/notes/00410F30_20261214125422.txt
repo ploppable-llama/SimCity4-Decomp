@@ -1,0 +1,1 @@
+00410F30	noratheexplora	batch52: skipped: 1595 B merge-only into SC4Advisor.cpp (file-static SendNotification helper), stack-slot layout left; out of scope for a quick lever.

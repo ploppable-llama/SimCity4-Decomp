@@ -1,0 +1,1 @@
+00515200	noratheexplora	batch52: skipped: ecx reuse after call 0x515080 (callee preserves ecx; caller relies on it) is interprocedural knowledge, no brief lever fits.

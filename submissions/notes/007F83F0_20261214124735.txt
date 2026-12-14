@@ -1,0 +1,1 @@
+007F83F0	noratheexplora	batch52 agentC: looked only; best draft depends on volatile float temporaries in CORN/SCAL macros and casts (rel 0.412 not a target); a clean rewrite of the frustum corner math with a Vec3 type is needed, not attempted.

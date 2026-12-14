@@ -1,0 +1,1 @@
+00670300	noratheexplora	batch52: skipped after review: tag-temp slot only (orig out's live slot 0x64, ours n's dead slot 0x68); every slot lever in the brief already tried in earlier notes.

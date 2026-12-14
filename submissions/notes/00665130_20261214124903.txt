@@ -1,0 +1,1 @@
+00665130	noratheexplora	batch52: return true inside calc block, cached float* pv for *v=0, vv clamp as if/else-if/else-return: all 0.018 (pop edi scheduling unchanged); !(vv<=1) worse 0.026.

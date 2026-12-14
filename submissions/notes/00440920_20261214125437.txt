@@ -1,0 +1,1 @@
+00440920	noratheexplora	batch52: skipped after review: x1/y0 ebx/edi swap only, well tried; no brief lever fits.

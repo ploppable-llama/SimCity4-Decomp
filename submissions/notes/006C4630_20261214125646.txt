@@ -1,0 +1,1 @@
+006C4630	noratheexplora	batch52: d declared first, unsigned result, b set via if, case-3 f tests as if/else-if: all 0.146; return d+1 in case 3 worse (0.181). Orig homes result in c's dead arg slot (spilled from the start) and gives ebx to b in case 3; not reproduced.

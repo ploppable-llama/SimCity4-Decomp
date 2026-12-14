@@ -1,0 +1,1 @@
+0081ED50	noratheexplora	batch52: inline string find1() member (cached e/b locals, uninitialised EqT t tag by value) with n=0x200 declared at loop top reproduces the orig n store at 81ED8F and tag push from n's slot, but rel 0.35 (ebx/ebp swap stays, tail paths merge differently); EqT() value-init writes a 0 byte (wrong). Draft structure + these: 0.49. Left: ebx/ebp for e/b.

@@ -1,0 +1,1 @@
+00460090	noratheexplora	batch52 agentC: only diff is this in esi vs edi (original: this=edi, framework=esi). No effect: if-declaration of framework, self=this copy, com declared outside the if. Untried: framework block in a forceinline helper, per-call director locals.

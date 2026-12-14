@@ -1,0 +1,1 @@
+0049B070	noratheexplora	fixes-bug kept (agentE b52): column-1 row index, c64 Set/F18 order, gApp->F18 placement. Remaining: frame 8 bytes larger (0x18c vs 0x184), register allocation in the list loops.

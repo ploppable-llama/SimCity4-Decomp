@@ -1,0 +1,1 @@
+0071A860	noratheexplora	batch52 agentC: fixed grid P() vtable slot (91->95) and removed volatiles (0.284 clean); rest of the draft not verified against the asm.

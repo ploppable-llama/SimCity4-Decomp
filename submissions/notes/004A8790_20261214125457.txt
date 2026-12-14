@@ -1,0 +1,1 @@
+004A8790	noratheexplora	batch52: skipped after review: prologue pushes/loop alignment only (orig pushes all 3 before first!=last, no aligned loop top); loop forms already tried.

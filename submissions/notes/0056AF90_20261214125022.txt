@@ -1,0 +1,1 @@
+0056AF90	noratheexplora	batch52 agentC: checked draft against asm (vtable slots, Transform ctor layout, terrain-normal transform, delta branches, prev/pos/dir2 update): no wrong code found; the dead-code warning is a false positive (goto done). Remaining 0.638 is x87 scheduling/register allocation of the inlined rotation/orient math.

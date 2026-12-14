@@ -1,0 +1,1 @@
+00534AB0	noratheexplora	batch52: operator*= as x = x*s, copy t = s inside, const float& (CREF), explicit sa local with three *=, B terms in a D4V struct for the sums: all identical 0.087 (scalar still consumed at last use; orig keeps it and pops with fstp st(0)).

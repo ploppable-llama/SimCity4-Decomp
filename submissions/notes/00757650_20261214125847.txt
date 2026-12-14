@@ -1,0 +1,1 @@
+00757650	noratheexplora	batch52 agentC: skimmed only (4x4 inverse + grid-colour loop, generator-style float code with function-local static guards); no bug confirmed in the time box, rel 0.499 is x87 scheduling of the cofactor expansion.

@@ -1,0 +1,1 @@
+008212A0	noratheexplora	b52: with SKT_Conv (0x81FED0) defined above in the same file the mov edx,eax/push edx matches (0.027); left: add esp,4 lands right after the call, orig after the 0x44/0x48 stores (same as 00821320). Tried Err struct ctor assign, inline Fail(), split temp: no change

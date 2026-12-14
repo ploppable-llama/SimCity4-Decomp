@@ -1,0 +1,1 @@
+006A3ED0	noratheexplora	Fixed struct offsets (map +0x50, wt +0xbc, c8 +0xc8), L1 via conn vtable +0x54(list,0), tail deltas (sac-savedAC, sa8-savedA8) and removed volatiles: each fix alone gives rel 0.32-0.33 but removing both volatile list-head reads together jumps to 0.70 (frame/slot layout shift); next: find a non-volatile form that keeps the Lb/Ld loop shape.

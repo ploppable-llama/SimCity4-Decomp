@@ -1,0 +1,1 @@
+004D4FD0	noratheexplora	agentD b52: skipped; best draft is raw Ghidra-style code (undefined4/puStack locals, 4 volatile casts) for a 3.2 KB GetLotHeadlines, needs a full rewrite with real types (packet's slot-33 warning is misleading: the original does call +0x84 at 004D56E9).

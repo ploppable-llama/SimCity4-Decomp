@@ -1,0 +1,1 @@
+00450350	noratheexplora	MATCH found (batch52 agentB): per-service function-scope smart-pointer locals, the two p3b0[0x4ef] services block-scoped.
