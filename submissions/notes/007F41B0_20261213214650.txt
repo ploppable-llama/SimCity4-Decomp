@@ -1,0 +1,1 @@
+007F41B0	noratheexplora	MATCH (batch41): real View3D members (flag at 0xe5, Obj* m_e8..m_f8) plus the flag store moved into both arms of the first ENSURE test: if ((!*slot ? (flag=1,1) : (flag=1,0)) && !Get(...)). Store in both arms puts it after the load/cmp.

@@ -1,0 +1,1 @@
+007ED0F0	noratheexplora	MATCH (batch41): Key gets an inline ctor Key(a,b,c); SL ctor takes const Key&; sl2/sl3 built from Key temporaries and the loop key is a fresh Key k(a, b, ffc()) in the loop scope (all share one stack slot). The ctor form schedules the a/b stores after the vtable load/push.

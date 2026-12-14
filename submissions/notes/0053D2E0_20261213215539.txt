@@ -1,0 +1,1 @@
+0053D2E0	noratheexplora	batch41: V3 class with own operator=, operator-, operator*=; prev as V3 copy, d = *p - prev, d *= 8/sqrt(s), combined early exit (path==0 || (p=path->b)==path->e): rel 0.269 (was 0.452). Original only scales d.x/d.z (d.y dead). Left: q/r/p2 store scheduling vs pushes, tail Dist interleave.
