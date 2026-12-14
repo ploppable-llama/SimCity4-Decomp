@@ -1,0 +1,1 @@
+00568570	noratheexplora	b37: orig keeps two separate Set(0x49) tails (ours tail-merges, 35 B smaller); Vec3 operator= / Norm2 via *this = *this * k, Dot member, acos>m3a8 all 0.30-0.37.

@@ -1,0 +1,1 @@
+0054E790	noratheexplora	b37: 0.269 -> 0.086 with an inline Vec3::Normalize() member on mA4 (loads via &mA4 in esi, this in edi). Left: orig keeps r=false in bl and returns mov al,bl (no constant propagation); r = true / single return forms did not change it.

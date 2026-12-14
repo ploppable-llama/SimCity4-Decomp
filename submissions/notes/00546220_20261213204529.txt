@@ -1,0 +1,1 @@
+00546220	noratheexplora	b38: Length() + extern const 1.0f Normalize (as in sibling 00546150), both sum orders: still 0.002 (fxch before the z multiply).

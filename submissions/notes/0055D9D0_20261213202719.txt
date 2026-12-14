@@ -1,0 +1,1 @@
+0055D9D0	noratheexplora	b37: 0.099 -> 0.006. q built with V3(it->x,it->y,it->z) then in-place q.x -= p.x etc. (int copy of z + d.x in q.x's slot), float l = q.Length(); distA = l; if (l < 1) (keeps fst), distB/distA declared before p. Left: distB sqrt stores fst before the temp pops (orig pops first); temp l1, chained assign, in-place A, ternary all same.

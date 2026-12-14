@@ -1,0 +1,1 @@
+009322D0	noratheexplora	b38: MATCH: float height (three x87 copies of it) and the loop running on the first row itself (stored before the second ceil).

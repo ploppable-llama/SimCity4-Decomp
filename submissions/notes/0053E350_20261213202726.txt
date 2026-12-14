@@ -1,0 +1,1 @@
+0053E350	noratheexplora	b37: in-place q/tmp length forms (the 0055D9D0 lever) give no gain here; the remaining size gap is the out-of-line vector copy ctor 0x462F00 for the return.

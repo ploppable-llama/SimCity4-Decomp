@@ -1,0 +1,1 @@
+00545B10	noratheexplora	b37: direction normalize forms (in-place, d = tgt - pp, x*x+(y*y+z*z), stored normal) no gain: strict 103 vs loose 43, mostly stack slots.

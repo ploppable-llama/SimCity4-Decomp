@@ -1,0 +1,1 @@
+0055D9D0	noratheexplora	b38: 11 more variants on the distB tail (distB = (A-p).Length(); ternary; d local; l1 in place; swapped compares): all 0.006 or worse; the fst of distB stays before the temp pops.

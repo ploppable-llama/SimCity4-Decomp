@@ -1,0 +1,1 @@
+00500D50	noratheexplora	b38: Dot as z+y+x and Dot(d2,d1): no change (0.134); the remaining diffs are commutative x87 operand order plus the res/c slot swap.

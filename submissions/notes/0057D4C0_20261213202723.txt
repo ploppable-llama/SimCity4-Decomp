@@ -1,0 +1,1 @@
+0057D4C0	noratheexplora	b37: clean rewrite 0.473 (bug fix: best calls GetCellCountX/Z at +0x180/+0x184, orig +0x174/+0x178; best is volatile). Left: orig caches 0 in ebp, keeps grid in a stack slot and x/z in ebx/edi across the IsOccupantGroup calls; cx/cz copies, do-while, for(;;), city local all worse or same.
