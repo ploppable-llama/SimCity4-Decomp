@@ -1,0 +1,1 @@
+00720F00	noratheexplora	00720F00: bug fix only. The slot-27 (+0x6c) call on the +0x3c member stood after a break (dead code); the original makes it at the end of the reset case, before the break. Rel 0.162 (best 0.161). Left: the default/0xC path skips the result test in the original (jump threading on result=1), which earlier notes already describe.

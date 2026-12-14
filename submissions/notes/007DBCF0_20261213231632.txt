@@ -1,0 +1,1 @@
+007DBCF0	noratheexplora	007DBCF0: tried local-pointer temps for r1a4.Union(&r1a4,&r) and the final m14->A() call; no change. Only register-choice differences remain (original reuses the dead this/pointer register: mov edi,[edi], mov esi,[esi+0x14], add esi,0x1a4).
