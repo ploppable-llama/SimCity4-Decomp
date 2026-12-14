@@ -1,0 +1,1 @@
+0060FA90	noratheexplora	Skipped: only the prologue xor ebx,ebx vs push ebp order differs (prologue scheduling, no source lever known); earlier notes already tried fill/memset types.

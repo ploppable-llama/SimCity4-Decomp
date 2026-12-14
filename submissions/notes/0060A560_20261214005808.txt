@@ -1,0 +1,1 @@
+0060A560	noratheexplora	Skipped: best draft is already a clean rewrite (0.204); left line-count register (esi vs edx) / imul order per earlier note.

@@ -1,0 +1,1 @@
+00727E80	noratheexplora	Dead-code warning is a false positive (returns in operator<). Left: k store of the by-value copy for 00726780 scheduled last instead of first; copy-ctor member orders (all 6), body vs init list, no copy ctor, Less functor struct with STLport __linear_insert shape, named temp copy: none beat 0.018.

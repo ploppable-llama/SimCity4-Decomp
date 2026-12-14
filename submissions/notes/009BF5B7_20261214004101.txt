@@ -1,0 +1,1 @@
+009BF5B7	noratheexplora	b45: fixed dead idx store in newline search (inline find helper, 0.257). Left: regalloc, orig keeps outer (this-0xd8) in ebx and len/k in memory ([ebp+0xc], [ebp-4]); ours puts len/k in ebx and spills outer (frame 0x1c vs 0x18)

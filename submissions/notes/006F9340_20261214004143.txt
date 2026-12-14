@@ -1,0 +1,1 @@
+006F9340	noratheexplora	Also tried *x *= n->a, *x = *x * n->a, float temp, explicit (float) cast: all still fld [n+8]; fmul [x] (rel 0.069). Left: x fmul operand order only.

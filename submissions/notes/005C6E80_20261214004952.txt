@@ -1,0 +1,1 @@
+005C6E80	noratheexplora	Fixes-bug at 0.272: strip loop breaks on non-digit (draft 'continue' = infinite loop), real inline ~Rz for the 16 parts + 'all'. Left: zero reg ebp vs orig edi and st in ebx vs ebp (whole-function colouring), 4-byte smaller frame, last-char test folds to finish-1.

@@ -1,0 +1,1 @@
+004C53A0	noratheexplora	Tried res passed as GetLot 3rd arg + single return res, float local/ref, expression forms: all 0.42-0.48 (worse than draft 0.247). Left: edi=0 res register, x87-held fld before 004C4160 call.

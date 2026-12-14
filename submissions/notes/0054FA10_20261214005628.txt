@@ -1,0 +1,1 @@
+0054FA10	noratheexplora	Kept the bug fix (0.086): best draft passed an uninitialised v_s1 to f23/f15. Only ebx/ebp swap (a1 vs lst/r) left, same as gm1781's note; float g local is worse.

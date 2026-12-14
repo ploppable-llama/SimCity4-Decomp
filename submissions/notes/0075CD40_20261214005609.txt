@@ -1,0 +1,1 @@
+0075CD40	noratheexplora	Skipped (time): ebx=0 register and vtable reg swap per earlier note.

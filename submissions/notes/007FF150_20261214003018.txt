@@ -1,0 +1,1 @@
+007FF150	noratheexplora	b45: float params/fields (V2 viewport, sz) give rel 0.226 correct code (kept as fixes-bug); orig reloads both params after the zero stores, ours keeps y in edx; inline S2(by val/ref), ctor temps, order swaps no help

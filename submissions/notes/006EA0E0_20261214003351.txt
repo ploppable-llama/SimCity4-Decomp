@@ -1,0 +1,1 @@
+006EA0E0	noratheexplora	Fixed statement order (e->f10=x before a->V1(), f8 load before push_back) gives correct instruction order but slots stay wrong (orig y=L0,x=L1,idx=L2,h=param slot; ours x=L0,y/h swap): rel 0.247 for every decl order/scope tried (6+ variants). Left: stack-slot assignment only.

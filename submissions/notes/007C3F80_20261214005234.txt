@@ -1,0 +1,1 @@
+007C3F80	noratheexplora	b45: fixed both rect fills (all 4 fields before the slot-0xc4 call; one was after the call, one after return): 0.248. Left: frame 0x10 smaller than orig (orig has 2 rect slots, near esp+0x50 and esp+0x1c; a block-scoped second Rc468 made it worse 0.275), orig loads all 4 fields into ecx/edx/ebx/eax then interleaves stores with pushes

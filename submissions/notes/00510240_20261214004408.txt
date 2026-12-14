@@ -1,0 +1,1 @@
+00510240	noratheexplora	Also tried d+z order, const int& z, z declared before t, size()!=0 and begin()!=end(): none gives mov edx,eax/test edx,edx + add eax,[d]; stays 0.130.

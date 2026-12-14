@@ -1,0 +1,1 @@
+00632060	noratheexplora	Fixed fwd/v48 uninit (orig: fwd=(rot<2), both elem fields always loaded); x9c load first, row via x54+off per arm, x40=0 after x24: 0.156. Left: stack slot swaps (idx/prev, i/off), x34 store position, imul ordering in the FUN_0062e690 block.

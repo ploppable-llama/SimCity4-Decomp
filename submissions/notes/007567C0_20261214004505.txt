@@ -1,0 +1,1 @@
+007567C0	noratheexplora	Not attempted beyond review: the edx zero for f78..f84 and the cRZUnknown ctor call placement remain (earlier float/int64/struct-ctor variants recorded); draft still carries W_prmw scaffolding.

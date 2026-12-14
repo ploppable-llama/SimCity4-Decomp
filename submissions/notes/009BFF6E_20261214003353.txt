@@ -1,0 +1,1 @@
+009BFF6E	noratheexplora	b45: moved the dead +0x28c=0 store before the final slot-0x134 call (0.056, kept fixes-bug). Left: scheduling only (0xff000000/push/lea for Assign hoisted, SetFill push order, vtable load vs 0x224/0x220 stores); moving 0x28c/0x1c4/0x1c8 stores no help

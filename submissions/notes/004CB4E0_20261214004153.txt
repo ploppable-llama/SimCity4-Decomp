@@ -1,0 +1,1 @@
+004CB4E0	noratheexplora	Orig frame locals 0x10-0x2f are used (h, a, b, sl); 0x30-0x3b (12 bytes) are never touched, so it is a dead 12-byte local the compiler kept. Dead LN struct/int[3] locals (written, copied) in several scopes are fully removed by cl and do not grow the frame.

@@ -1,0 +1,1 @@
+006FD680	noratheexplora	Kept 0.111 fixes-bug. Explicit local list head (alloc, link, Clear, free(head)) gives the esi-cached node; curve ternary before float maxv. Left: maxv should be fld/fstp across the branch join (ours int copies; tern/if/ptr/mul variants no), and stack slot packing of val/effects/id/c differs.

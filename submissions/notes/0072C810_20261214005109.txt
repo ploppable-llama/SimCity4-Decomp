@@ -1,0 +1,1 @@
+0072C810	noratheexplora	Clean list-insert rewrites (placement new for the value, cached/uncached cur) 0.125-0.169, worse than the scaffolded 0.094; esi shrink-wrap and push 0xc hoist remain.

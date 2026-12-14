@@ -1,0 +1,1 @@
+007BBD70	noratheexplora	b45: moved the dead FUN_007b72d0(1) call before t.FUN_0043af20() on the s30()==false early return (0.338, kept fixes-bug). Rest not attempted: draft still uses generator cRZString/list scaffolding

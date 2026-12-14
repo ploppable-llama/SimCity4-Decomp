@@ -1,0 +1,1 @@
+005BBC10	noratheexplora	Clean fixes-bug rewrite 0.226 (no volatile): Body layout b74..b77,key,w,h; rot = MakeCS(angle) struct return reproduces the fcos/fsin int copies. Left: frame 4 bytes smaller, ex is stored to a temp and int-copied to b.ex while ez stays on x87 (ours keeps both via fst).

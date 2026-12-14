@@ -1,0 +1,1 @@
+0063C0F0	noratheexplora	0.150 with eq written as if (size != size) return false; return memcmp(..)==0. Left: orig loads k into ebx before the bucket null test (push ebx at entry) and branches straight on repe cmpsb flags (ours sete/test); break/continue/return-p loop forms are worse.

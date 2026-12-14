@@ -1,0 +1,1 @@
+004F67C0	noratheexplora	Dead-code warning is a false positive (break). Left: register order in the fade loop (orig caches fo->l1c in edi, spilled at esp+18); caching the inner head in a local, while/for forms, i!=2 all score 0.040-0.055 vs 0.030.

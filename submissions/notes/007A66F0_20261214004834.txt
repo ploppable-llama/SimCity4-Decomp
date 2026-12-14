@@ -1,0 +1,1 @@
+007A66F0	noratheexplora	Clean correct version 0.404 (row pointer reset per row, do-while row counter). Left: orig frame 0xc keeps A*4 in a local and B*4 in ebx (precomputed inside if(n)), row pointer in the src slot, push esi sunk after Lock; explicit byte strides give 0.41 with 259 B.

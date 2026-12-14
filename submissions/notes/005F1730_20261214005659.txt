@@ -1,0 +1,1 @@
+005F1730	noratheexplora	Skipped (b45): ctor also writes a vtordisp ([vbptr+4]+this+0x3c = disp-0x188), so the class needs a virtual base plus a user ctor that triggers vtordisp; draft's +0x1ac string vptr store is dead after return.

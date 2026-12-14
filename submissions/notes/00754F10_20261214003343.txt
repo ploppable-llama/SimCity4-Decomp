@@ -1,0 +1,1 @@
+00754F10	noratheexplora	Kept 0.058: offs[4]={0,1,g_W,g_W+1} array plus for(k<4) get(v[k],t,base+col+offs[k]) gives the original frame and unroll. Left: row home store scheduled before the end compare, and the 4th unrolled copy loads w1 into ecx/uses edx for g_base; ok-local, while loops, g_verts in get, V& base ref change nothing.

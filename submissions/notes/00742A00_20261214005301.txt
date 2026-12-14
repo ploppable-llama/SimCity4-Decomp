@@ -1,0 +1,1 @@
+00742A00	noratheexplora	Correct version (i = n*4 before the unrolled loop, base += m38 after the tail) at rel 0.298, kept as fixes-bug. Left: w lives in ebp instead of edi (counter/i registers swapped) and n computed before the j*0x24 lea; statement order/local variants did not move it. Clone 007443C0 has the same base+=stride-before-tail bug.

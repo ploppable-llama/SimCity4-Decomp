@@ -1,0 +1,1 @@
+00741260	noratheexplora	Skipped: only the x87 stack-retention shape remains (earlier note lists the tried forms).

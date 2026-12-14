@@ -1,0 +1,1 @@
+006063C0	noratheexplora	Clean fixed version 0.251: GetNext(cur, &info->m1c, &cur, &flag) with cur = param 1, compare to param 2, result=0 after Destroy. Left: ours keeps &info->m1c in ebx for the GetMid key (orig reloads [esi+0x1c]), so ebx push/pop order and v[] init registers differ; V3 struct init no change.

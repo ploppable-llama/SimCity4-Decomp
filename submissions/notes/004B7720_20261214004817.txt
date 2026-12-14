@@ -1,0 +1,1 @@
+004B7720	noratheexplora	Fixes-bug rewrite at 0.207 (draft 0.137 was wrong code: list walk/insert, front-insert link order, dirty flag order, PushNil placement, stdcall Alloc). Left: this lives in ebp (orig ebx, with 0xa80810 vptr const hoisted into ebp), and walk/insert + push_front blocks are laid out inline instead of after the arr loop.

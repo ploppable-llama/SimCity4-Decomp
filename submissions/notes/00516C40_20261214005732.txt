@@ -1,0 +1,1 @@
+00516C40	noratheexplora	Also tried op= copying z first, no user op=, no user copy ctor, V516(...) temp, named r with field copies: 0.067-0.112, z int-copy spill and dead fstp st(0) not reproduced.

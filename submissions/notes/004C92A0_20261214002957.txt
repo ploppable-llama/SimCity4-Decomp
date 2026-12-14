@@ -1,0 +1,1 @@
+004C92A0	noratheexplora	Best draft was __stdcall (ret 0x10); original is __cdecl. With cdecl the x87 value of the first call stays live across the second call in the original (known skip), ours spills it; named unsigned locals give 0.296.

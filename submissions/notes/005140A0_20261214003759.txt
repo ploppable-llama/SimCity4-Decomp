@@ -1,0 +1,1 @@
+005140A0	noratheexplora	Kept rel 0.084: +0x1a4 = DAT_00b09970 (draft had k2), +0x1a0 = F(0x1a4), and the +0x170 two-V3 block Init() from the float global then Set(1,1,1)/Set(0,0,0) through a V3f* array keeps the dead stores. Left: xor ebx/edi=1.0f scheduling at the start and late or cl,0x10/cmp k3 placement (bitfield and position variants did not help).

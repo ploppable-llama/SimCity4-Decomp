@@ -1,0 +1,1 @@
+006460F0	noratheexplora	Dead-code warning is a false positive (early returns). Also tried one declaration a,b; Pt s[2] = {..}; field copies; explicit int temps; pointer q[0]/q[-1]: copies stay interleaved (0.027) or worse.

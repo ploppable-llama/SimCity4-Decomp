@@ -1,0 +1,1 @@
+005539A0	noratheexplora	Fixed order (fill vector in loop, then pick + vcall slot 13) and removed vector pad: rel 0.333 (kept as fixes-bug). Left: original keeps v.e in ebx across the loop (reload after push_back) and type re-read from its slot; ours keeps type in ebp. empty()/size() accessors did not help.

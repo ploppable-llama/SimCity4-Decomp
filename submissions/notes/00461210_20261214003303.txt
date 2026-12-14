@@ -1,0 +1,1 @@
+00461210	noratheexplora	Clean rewrite 0.148: explicit operator= with forceinline AllocCopy helper + out-of-line __copy_aux decl (CopyAux, 4 args with tag). Left: realloc tail reloads start after eos store (ours hoists load), and 3rd branch computes (finish-start)+x.start with tag byte stored before arg pushes.

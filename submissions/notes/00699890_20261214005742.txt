@@ -1,0 +1,1 @@
+00699890	noratheexplora	b45: not attempted beyond triage: best draft is raw Ghidra output with volatile, an uninitialised uVar1 read and a mangled rb-tree increment (the 'continue' skips the leftmost-descent loop); needs a full rewrite with real map<K,V*>/list types (callees 00497A00 map operator[], 0090CF54/63 alloc)

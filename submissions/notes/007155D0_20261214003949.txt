@@ -1,0 +1,1 @@
+007155D0	noratheexplora	Clean fixed version (same key for both finds, no volatile, insert returns 12-byte pair: frame 0x24 now right) is 0.368. Left: this lands in edi and t in esi (orig: this esi, t edi) once the volatile spill of m is gone; Msg ctor forms, t copy, separate it2 do not flip it. Orig also stores it.b twice (copy then erase arg).

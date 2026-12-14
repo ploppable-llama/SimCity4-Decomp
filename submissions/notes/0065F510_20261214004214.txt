@@ -1,0 +1,1 @@
+0065F510	noratheexplora	Skipped: still the uninitialised-flag read from the low byte of float arg f (mov bl,[esp+0x2c]); not attempted.

@@ -1,0 +1,1 @@
+007BE7A0	noratheexplora	b45: removed both volatile reads, n==0 now goes to trunc (draft continue'd), merged tr/tr_s1 into one flag: 0.292 (kept fixes-bug). Not tuned further

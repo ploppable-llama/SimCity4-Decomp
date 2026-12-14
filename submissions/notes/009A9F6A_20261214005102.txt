@@ -1,0 +1,1 @@
+009A9F6A	noratheexplora	b45: fixed dead m.id=7/CaptureMouse and dead 0x9a1552d4 send; this-4 written inline (a 'main' local was CSE'd into edi), separate Msg for the 0x26c/dbl/changed sends and block-scoped px/py: 0.269. Left: frame 0x44 vs 0x38 (Msg slot placement), flags byte setup order

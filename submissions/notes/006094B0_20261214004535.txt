@@ -1,0 +1,1 @@
+006094B0	noratheexplora	Clean STLport rewrite (hash_map<uchar,A> m64: begin() comes out-of-line on its own, matching the call to 004B0390) at rel 0.243, kept as fixes-bug. Left: original walks the C4 vector with a second pointer to c->y (lea eax,[edi+0xc]; a hand-written float* y loop made it worse, 0.42), Rot register choice, and (v + r) operand order in the 0xd0 map loop.

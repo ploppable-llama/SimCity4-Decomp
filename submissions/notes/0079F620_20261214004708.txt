@@ -1,0 +1,1 @@
+0079F620	noratheexplora	Dead-code warning is a false positive (early return before AR9F p). Key/mgr locals in any order, begin()/empty() accessors: no change on the vf7 this/arg load order (0.068); reversed compare worse. fst-keep of the scale still open.

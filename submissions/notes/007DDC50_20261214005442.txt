@@ -1,0 +1,1 @@
+007DDC50	noratheexplora	Clean list-insert rewrite without volatile at rel 0.305 (kept as cleaner candidate). Left: p/n esi/edi swap, a/c/f copy interleaving, info.r reload placement, epilogue merged before the dtor calls in ours.

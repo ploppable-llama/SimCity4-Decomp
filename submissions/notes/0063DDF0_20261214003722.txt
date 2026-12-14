@@ -1,0 +1,1 @@
+0063DDF0	noratheexplora	Kept clean rewrite at 0.019. Only left: original sets isF with sete byte [esp+0xf] after loading cur/end; isF = c=='.' gives sete al before the loads (0.073), so kept isF=0; if(c=='.') isF=1 (mov/jne/mov). Tried bool, ternary, reversed compare, block-local decls, do-while, st-first.

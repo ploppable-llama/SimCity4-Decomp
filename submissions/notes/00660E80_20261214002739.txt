@@ -1,0 +1,1 @@
+00660E80	noratheexplora	Only diff: f30=0x501502f9 store scheduled after mov edx,[edi] instead of between the s20 arg pushes. Tried inline Fire(this,mod,key) helper, copied locals, comma in arg, Tool& alias, local zero arg: all identical rel 0.088; shared goto tail is worse.

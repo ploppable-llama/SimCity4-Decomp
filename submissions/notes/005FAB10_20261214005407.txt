@@ -1,0 +1,1 @@
+005FAB10	noratheexplora	Clean fixes-bug rewrite 0.448 (draft volatile 0.29 with wrong length/pred order, fastcall RegCloseKey, dead dtor). Left: frame 0x44c vs 0x454, original keeps bs begin/end in esi/edi from its ctor (bs is built without the zero stores and destroyed without the vptr store, unlike a and c), slot layout.

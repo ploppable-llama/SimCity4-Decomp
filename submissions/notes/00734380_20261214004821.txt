@@ -1,0 +1,1 @@
+00734380	noratheexplora	Kept 0.043 fixes-bug. copy_trivial(last,e,first) keeps the cmp ecx,ecx/memmove; Obj* zero hoisted inside the if(i<outer) guard gives the [esp+0x28] slot. Left: orig pushes edi in the prologue (ours after the ver check), and the inner j loop head is aligned with jmp+pad in orig (size 505 vs 495); do/while/for j forms same.

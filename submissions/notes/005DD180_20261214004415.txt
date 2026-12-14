@@ -1,0 +1,1 @@
+005DD180	noratheexplora	0.087 kept (fixes-bug): auto-ref holder (dtor Release), Fm struct with user copy ctor (built in arg space), unlock chain reversed, c0..c3 load order. Left: rect loads/w-h scheduling, Create/Init failure block placed at end instead of between Init and the lock chain, outer loop jmp vs alignment.

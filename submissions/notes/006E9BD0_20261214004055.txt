@@ -1,0 +1,1 @@
+006E9BD0	noratheexplora	Inline Next() (ternary &arr[k] : 0) + Advance() on the stage iterator: cached head 0.070, uncached 0.370 (this/i esi-edi swap again). Left: orig reloads h each iteration but keeps this in edi.

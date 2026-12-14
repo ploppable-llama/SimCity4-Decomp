@@ -1,0 +1,1 @@
+0072E9B0	noratheexplora	Clean rewrite kept at 0.190 (cleaner). Left: orig keeps fx/fy in memory, y in ebx and cnt in edi; ours puts fx in bl, y in edi, cnt on the stack; bool/unsigned/array flags, split cnt, xx copy, cnt as DrawStreet arg change nothing.

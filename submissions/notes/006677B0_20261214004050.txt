@@ -1,0 +1,1 @@
+006677B0	noratheexplora	0.090 kept: Owner() inline (this-0x28) + forceinline CallA(O*,int) wrapper reloads o vptr after B(). Left: original loads W vptr [esi-0x28] before the B() call (ours after) and case 2 passes bool via setne (direct A(bool) member gives that but then w goes late). Real MI class, named w, nested direct calls all tried.

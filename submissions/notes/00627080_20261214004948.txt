@@ -1,0 +1,1 @@
+00627080	noratheexplora	Correct version (f1c = t in a base ctor so it is stored before the vptr; f14/f18/f20/f24 in body, if/else for f24) at rel 0.291, kept as fixes-bug. Left: orig keeps idx/ternary in ecx and reloads ecx=[esi+0x1c] for the call; ours uses edi and keeps t in ecx (ternary/local/if variants tried).

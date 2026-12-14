@@ -1,0 +1,1 @@
+0049FCD0	noratheexplora	Skipped (b45, budget): volatile junk draft; is a sector-grid sweep with a custom-allocator vector<uint> push_back, per-object rect removal from 0x300-entry rows, and a list notify; draft's 'break; continue;' in the find loop is harmless but the whole body needs rewriting.

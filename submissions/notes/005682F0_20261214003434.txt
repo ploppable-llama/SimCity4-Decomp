@@ -1,0 +1,1 @@
+005682F0	noratheexplora	0.127: Length z*z+(y*y+x*x), n *= s in place, m[8]=1-xx-yy, m[4]=1-xx-zz. Left: orig reuses the o arg slot (esp+0x20) for len/inv/zz where ours uses fresh locals, and the flags/cnt byte update is hoisted into the float stores in ours (orig keeps it last); |=/++ forms do not change it.

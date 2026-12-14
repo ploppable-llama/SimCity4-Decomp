@@ -1,0 +1,1 @@
+004C5690	noratheexplora	Best draft (volatile-stripped) releases a before S0C/S24: wrong order; correct order compiles at 0.256 with only an eax/edx rotation for every vptr load (orig vptr edx, arg eax). Local for S0C result, int param, decl order: no change.

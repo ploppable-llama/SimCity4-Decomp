@@ -1,0 +1,1 @@
+007731A0	noratheexplora	b45: removed volatile S4 init (now same N462 shape: b=e=m, c=m+8, no extra e=0 store) and moved the case-1 label above its S0/S1/S2 assigns (they were dead after case 0's break): 0.419, kept fixes-bug. The case-1 fix alone moves many stack offsets (z0 without it 0.322 but wrong code); rest of the draft is generator scaffolding

@@ -1,0 +1,1 @@
+009B0C08	noratheexplora	b45: clean structured rewrite (switch on layout 0x138, inner switch on 0xfc, cached style in case 2) 0.198, kept fixes-bug. Left: ours CSEs f13c across the switch into eax (orig reloads it per case), b1 load scheduled early, case 4 block layout (orig puts it right after the dispatch)

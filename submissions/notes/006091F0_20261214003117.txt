@@ -1,0 +1,1 @@
+006091F0	noratheexplora	Clean STLport hash_map/vector rewrite at rel 0.095 (kept). Left: pair-swap load order (edi=[+4] before ecx=[+0]) in the 3 vector loops, byte-swizzle reassociation (b[2]<<16 form), C4 dir uses movzx/inc ecx instead of 8-bit ops.

@@ -1,0 +1,1 @@
+00989EF0	noratheexplora	b45: correct mx==0 path (*s=0,*h=0) gives 0.194 (kept fixes-bug). Left: orig stores *h=al on sat==0 inline and puts the hue code after the mx==0 block (cl merges/reorders our zero tails in 7 structure variants); final (u8) uses fld/fistp, which only the integrated sibling's asm FistB helper produces (not on asmok)

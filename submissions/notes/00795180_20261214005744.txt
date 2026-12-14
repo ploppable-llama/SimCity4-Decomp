@@ -1,0 +1,1 @@
+00795180	noratheexplora	b45: not attempted beyond triage: best draft is raw Ghidra output with volatile and uninitialised reads (iVar5 freed before set, puVar4 used before set, store to +0x1a4 after return); needs a full rewrite with real cRZString/vector<string> types

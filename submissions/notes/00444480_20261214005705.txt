@@ -1,0 +1,1 @@
+00444480	noratheexplora	Skipped (b45, budget): 2.5 KB tutorial DoMessage; draft calls wrong vtable slots (+0x2c/+0xc0/+0xf0 vs orig +0x24/+0x34/+0xbc/+0xec) and frame 0x124 vs 0xa4; needs a rewrite from the asm.

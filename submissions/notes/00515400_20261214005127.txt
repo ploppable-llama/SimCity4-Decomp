@@ -1,0 +1,1 @@
+00515400	noratheexplora	Rechecked: only the byte stores of each floor result are scheduled earlier than in the original (4 spots); scheduling only, not attempted further.

@@ -1,0 +1,1 @@
+0072E9B0	noratheexplora	Skipped (budget): best is already the bug-fixed draft at 0.203; a clean rewrite of the generator scaffolding (nested blocks, c_ copies, goto switch) is still open.

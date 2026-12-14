@@ -1,0 +1,1 @@
+004F6A00	noratheexplora	RAII lock guard (ptr/ref), return false instead of break, base dtor calling RZSTLFree directly, virtual base dtor, T4f6 without novtable: none beat 0.074. Left: eax/edx for the Unlock vptr loads and the B-dtor vptr store scheduled after the buf load.

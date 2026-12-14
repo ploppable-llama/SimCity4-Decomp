@@ -1,0 +1,1 @@
+00603FD0	noratheexplora	Rechecked: remaining diffs are register/spill choice (ebx/edi pointer args loaded per use vs once) across the nested bit-mask loop; not attempted further.

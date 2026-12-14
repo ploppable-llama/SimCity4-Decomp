@@ -1,0 +1,1 @@
+00614A90	noratheexplora	Clean rewrite kept (fixes case-1 z=v[0], no volatile) at rel 0.303. Left: original keeps 0 in ebx for the whole function (cmp bl/bx/ebx, triple Reset stores) and reloads mode from the stack; ours uses test and keeps mode in ebx, frame 0xc vs 0x10. bool/int/ushort count variants change nothing.

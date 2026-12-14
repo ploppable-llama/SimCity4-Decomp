@@ -1,0 +1,1 @@
+00800120	noratheexplora	b45: clean correct rewrite (V3 ops, inline R^T multiply) 0.712, kept fixes-bug. Main gap: orig keeps this in ecx across the calls to 007FF580/007FF3D0 (same-file callee register knowledge: both callees must be compiled above it in one file), and reloads out[] after each store where ours keeps values in x87 regs

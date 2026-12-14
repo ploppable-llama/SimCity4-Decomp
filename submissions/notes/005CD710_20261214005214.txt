@@ -1,0 +1,1 @@
+005CD710	noratheexplora	Fixes-bug at 0.281: side switch rewritten from jump table 0x5CDD90 (local half-offset, no global write, no fallthrough, z updates in all cases), DAT_00b22f98 float. Left: frame 0x54 vs 0x4c and float slot assignment (orig shares w's slot for the half-offset, x lives in the arg slot).

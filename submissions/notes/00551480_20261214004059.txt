@@ -1,0 +1,1 @@
+00551480	noratheexplora	Clean rewrite at rel 0.019 (kept): address-taken int t = f137() in the a1==0 block, t = g->f11(x,t), a1 = t; dir loop 0..3 with i++ after the call. Left: after f11 the original stores t and re-reads it at the join; ours jumps over the reload with eax (if/assign variants E-H did not change it).

@@ -1,0 +1,1 @@
+0048D800	noratheexplora	Skipped (b45): 8-aligned frame (and esp,-8: a double/int64 local), three float returns from 0x5F4250 interleaved with x87 compares, GZ list allocator; draft's list_s1.Clear() is dead after return. Needs full rewrite.

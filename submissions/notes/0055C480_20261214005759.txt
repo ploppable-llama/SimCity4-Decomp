@@ -1,0 +1,1 @@
+0055C480	noratheexplora	Skipped: only stack slot assignment (len/cx/cz vs param slots) remains, per earlier note.

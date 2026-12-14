@@ -1,0 +1,1 @@
+006D6380	noratheexplora	Skipped (time): remaining diff is ebx push placement/spill of top (known prologue pattern from earlier notes).

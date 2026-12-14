@@ -1,0 +1,1 @@
+009C8BD1	noratheexplora	b45: fixed 38->SelectPrev (draft had it dead after break), case 27 last in source gives the orig cross-jump direction (0.233). Left: key in ecx/sel in eax->ebx at entry (ours key in eax), case 33 PageUp block laid out after the shared 'if (unkF8 != sel)' tail; goto/break/if-chain layouts no help

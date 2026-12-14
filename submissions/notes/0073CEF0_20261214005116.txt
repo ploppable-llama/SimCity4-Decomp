@@ -1,0 +1,1 @@
+0073CEF0	noratheexplora	Also tried int l[1], char l[4], a second dummy local, plain uninit l: all put l in dead a2 slot (0.296); only l=0 keeps the push ecx frame (0.018).

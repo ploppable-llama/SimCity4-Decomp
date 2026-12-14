@@ -1,0 +1,1 @@
+0073FE70	noratheexplora	Dead-code warning is a false positive (early return). h-1 register (eax vs edx): Sim* local, swapped w/h decls, pre-decremented w/h, reloading the global: all 0.028-0.034, worse than 0.017.
