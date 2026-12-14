@@ -1,0 +1,1 @@
+00698610	noratheexplora	batch51 agentB: removing the draft's dead junk (uninitialised pr/bb copies, dead Rg9 copy, unused locals) keeps rel 0.126 (shape 0.024); not kept. Prologue push ebx / bool pay slot not addressed.

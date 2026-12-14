@@ -1,0 +1,1 @@
+0048B3B0	noratheexplora	batch51 agentC: fixed uninitialised size struct + broken swap at 0.155. Left: cs = -mn + mx: orig keeps mx in x87 regs (by-value operator+ param), ours int-copies through c_152/param; a user LcV2 copy ctor fixes that spot (shape 0.019) but costs elsewhere (0.245).

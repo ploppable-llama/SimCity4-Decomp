@@ -1,0 +1,1 @@
+00411570	noratheexplora	batch51 agentO: 0.125 -> 0.017: early returns of DoMessage in case 0xC2C09554 and the mB8 path rewritten as break (shared tail), inline GetBool helper, (it++)->advice. Left: eax/edx swap in bo->M4(&buf) (tried separate local for result, bo.p->, global direct, M4(sBuf3&), int return: same or worse).

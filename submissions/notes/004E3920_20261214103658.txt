@@ -1,0 +1,1 @@
+004E3920	noratheexplora	batch51 agentB: correct order (GetWealth, GetZoneType, zone 7-9 && w==1 first, then w 3..6) gives shape 0, rel 0.354 from an esi/edi swap of this vs occ only. Tried swapped compare, occ assigned in if, occ declared outside, auto-ref RAII wrapper: all identical swap.

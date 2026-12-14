@@ -1,0 +1,1 @@
+005D43F0	noratheexplora	agentM b51: block-scoped it (first find/insert), sibling block it2 for the submap find + early return, then pr2/out in a later sibling block (out before/after pr2, pair{first,second}): it2 and pr2 still get different slots (0.054-0.30, best stays 0.043); orig puts it/it2/pr2 all at +0x10 and k/out at +0x18.

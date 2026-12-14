@@ -1,0 +1,1 @@
+007BF0A0	noratheexplora	batch51 agentC: Surf* s = mf0 before y0 in both blocks makes block 1 reload m28 like orig (shape better) but rel stays 0.111; y0 forms m28+(..)/2, (m30-(m28+hh))/2+m28, casts: same. Orig loads hh into edx and m28 into ebx first; ours subtracts hh from memory.

@@ -1,0 +1,1 @@
+004E5670	noratheexplora	b51 agentF: reviewed; register naming in loop 3 and Vec3 copy, earlier W3 z,y,x store type gives only .084; skipped.

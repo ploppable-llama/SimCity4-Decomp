@@ -1,0 +1,1 @@
+006BBD60	noratheexplora	agentL b51: correct forms (vector zeroed, for loops, forceinline push_back with Construct(p,h)/placement new of a vtable class Heap, x/y declared at top) all 0.34-0.37: x/y spilled because ebx stays the zero reg in the loop (orig reuses ebx as x, test eax,eax in loop, rotated loops with jmp into body).

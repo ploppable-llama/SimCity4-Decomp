@@ -1,0 +1,1 @@
+004DAA20	noratheexplora	batch51 agentE: reviewed only; register-only (cx in ecx->ebx copy, Region new result in ebx with edi copy) per wave17-c; skipped.

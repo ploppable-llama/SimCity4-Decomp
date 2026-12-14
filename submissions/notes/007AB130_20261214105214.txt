@@ -1,0 +1,1 @@
+007AB130	noratheexplora	batch51 agentA: d via ctor / b+a with asymmetric operator+ / zeroing as chain or p=V2(0,v.y) / d*=t / v = speed*d, d.Mul(speed), MulEq, SetMul, explicit v.x=speed*d.x: none below 0.054 (orig materialises speed into a stack float via int copy, then fld s; fmul d.x; fld d.y; fmul s).

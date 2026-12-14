@@ -1,0 +1,1 @@
+00804400	noratheexplora	batch51-H: tried unsigned short i (0.257), int-literal mx zeros, const one/zero locals, do-while with i declared first (0.016): xor ebp still before mov eax,1.0. Left: 1-instruction order at entry.

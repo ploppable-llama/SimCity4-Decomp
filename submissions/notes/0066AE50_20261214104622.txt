@@ -1,0 +1,1 @@
+0066AE50	noratheexplora	batch51 agentC: correct structured rewrite with 669470 as static esi helper in the same file (helper MATCH) at 0.251. Left: this/mgr in esi/edi swapped vs orig (orig mgr=esi, this=edi), o slot below db (orig db 0xc, r 0x10, o 0x14), c vs RZN temp slots swapped; goto layout for the fd=0 block and decl moves did not change it.

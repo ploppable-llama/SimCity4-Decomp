@@ -1,0 +1,1 @@
+0080F600	noratheexplora	agentL b51: (hi>>16)<<16 forms, lo<<16>>16, swapped operand order, | instead of +: all fold to the xor/and/xor merge (0.58); ((hi>>16)<<16)+(unsigned short)lo = 0.126 (movzx).

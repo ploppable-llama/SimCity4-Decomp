@@ -1,0 +1,1 @@
+007B2500	noratheexplora	batch51 agentG: read only; the orig loads the Set56 vptr (edi) before both H42 calls and reloads it for ww->H42, earlier tries cover the cast/temp forms; no new lever.

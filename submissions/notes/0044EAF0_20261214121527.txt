@@ -1,0 +1,1 @@
+0044EAF0	noratheexplora	b51: direct return gz->Run(path) in if(enabled)/if(!enabled)/ternary forms with result kept for the outer paths: all 0.241 (result folds to 0, ebx pushed late). Unsolved.

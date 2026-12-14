@@ -1,0 +1,1 @@
+0064DFC0	noratheexplora	batch51 agentO: improved 0.037 -> 0.025 by storing the +0x3C vptr through pb (B3c *pb = &b3c; pb->vt = ...). Left: spill [esp+0xc] of pb right after the lea (orig after the vt24 store). Tried px decl after the stores, cast-form vptr stores, px->vt store, pb-relative vbase stores: worse or same.

@@ -1,0 +1,1 @@
+00664FA0	noratheexplora	b51-K: frac = h - (fl = floor(h)) and out cached before the floor call: .138 unchanged; left the add esp,8 / fsub frac / mov esi,out ordering after the cdecl floor call.

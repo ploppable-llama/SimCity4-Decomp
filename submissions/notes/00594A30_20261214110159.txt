@@ -1,0 +1,1 @@
+00594A30	noratheexplora	batch51 agentA: Query462 forms: explicit ARef(0) ctor after the q fetch, &a.p into a local first (0.004), whole q expression inline with &a (0.002 same), VC0 result into int first (0.022). Zero store still before the const push.

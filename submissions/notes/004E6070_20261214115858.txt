@@ -1,0 +1,1 @@
+004E6070	noratheexplora	agentJ b51: original = ix=Max(ix,0); iz=Max(iz,0); grid[Min(ix,2)+3*Min(iz,2)]++ (both Max stored back, Mins inline). Tried that inline in 5 index forms (ix+iz*3, iz*3+ix, 2-D cast, named a/b, int& g): 0.100-0.108, edx/ecx choice and store order of iz still differ.

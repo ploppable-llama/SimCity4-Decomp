@@ -1,0 +1,1 @@
+0080EF40	noratheexplora	batch51 agentD (2): 0.026 with a second float y = (float)i + 0.5f for the e/f terms (gives the orig fld st(0) dup). Left only: ((c>>3)+0x20)*0x4000400 and (c+0xff00)<<16 are reassociated by cl (orig keeps add before imul/shl); split statements, | instead of +, unsigned short c: no fix.

@@ -1,0 +1,1 @@
+006C4630	noratheexplora	b51: b as d < result-1, --copy > d, !(result-1 <= d): identical 0.146 (orig keeps result homed in c's dead param slot and reuses ebx for b); result+... form worse.

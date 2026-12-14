@@ -1,0 +1,1 @@
+00442A80	noratheexplora	batch51 agentC: clean first/last fill (first=finish+1, last=first+(n-1), memset if last-first>0) 0.064 kept. Left: count is last-first (sub, jle, movsx) where orig has lea ecx,[ebp-1]/jbe/mov al; unsigned count n-1 forms sink the edi load into the if (0.143).

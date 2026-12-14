@@ -1,0 +1,1 @@
+0049EE80	noratheexplora	agentJ b51: tried L49* r=0 accessed through a pointer, int lo=0 clamp bound, L49*& cell, separate n temp: dead zero slot never appears (frame stays 0). Still open.

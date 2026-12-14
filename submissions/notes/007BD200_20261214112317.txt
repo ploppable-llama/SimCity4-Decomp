@@ -1,0 +1,1 @@
+007BD200	noratheexplora	batch51-H: clean rewrite (fixes uninit pointer to Convert) rel 0.013 kept. Tried idx in own block, bool r/ok temps, early return on !Convert (0.548): idx stays at name slot 0x3c, orig uses create slot 0x44 (shared with max() temp 'one').

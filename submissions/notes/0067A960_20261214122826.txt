@@ -1,0 +1,1 @@
+0067A960	noratheexplora	agentM b51: skipped: best 0.021 left only ecx/eax choice in one sub and a slot offset.

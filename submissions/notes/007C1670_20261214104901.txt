@@ -1,0 +1,1 @@
+007C1670	noratheexplora	batch51 agentD: a local struct {float x,y} for the two scales reproduces the eager sy=wh/ih (fdiv order, loose 12) but adds a frame slot (0x18 vs 0x14, rel 0.123); float[2], bool need, !(>= && >=), ih = wh/ih reuse: no gain (0.058-0.084). Orig stores sy into the dead ih slot.

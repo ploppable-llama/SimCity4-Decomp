@@ -1,0 +1,1 @@
+006CB4D0	noratheexplora	batch51 agentE: size test as >=1 (0.052), int n local (0.072), 0<(int)size, long: no sar kept; Ref operator== (member/friend) 0.042; manual find loop 0.115; find with raw x 0.315. Left: sar+jle and eax/ecx swap in the find loop.

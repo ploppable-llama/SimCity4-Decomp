@@ -1,0 +1,1 @@
+0058D4D0	noratheexplora	b51: tried 5 orders of b/e/*b=0/c=b+8 stores (temp pointer, chained assign, c after the terminator): base order stays best (0.071), others 0.19-0.20. Only the c store scheduling is left.

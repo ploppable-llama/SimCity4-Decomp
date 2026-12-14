@@ -1,0 +1,1 @@
+00480170	noratheexplora	batch51-H: name ctor variants (*p=0 first: 0.114; STLport b=alloc,e=b,c=b+n,*e=0: 0.048 same) and Sprintf(name.b) before the nb copy (0.118): name b/e/c stores still right after the alloc (orig sinks them past msg's push 8) and nb in eax not ebp.

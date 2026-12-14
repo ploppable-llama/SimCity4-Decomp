@@ -1,0 +1,1 @@
+0043FE10	noratheexplora	batch51 agentC: f2c=0 first with int d=cw?1:-1 (0.446), cw==f29/dir=f29 (0.143), const int one (0.143), dir before cx (0.206): constant 1 still not CSE'd into ebx once f2c=0 precedes f29.

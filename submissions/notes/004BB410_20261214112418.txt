@@ -1,0 +1,1 @@
+004BB410	noratheexplora	batch51-H: tried flag as 1-bit bitfield, explicit byte temps loaded fl-then-cnt, signed char fields, V3i *q=&e->pos for y/z stores (0.015): cnt load still hoisted above the [edi+30] store. Left: 1 load scheduling.

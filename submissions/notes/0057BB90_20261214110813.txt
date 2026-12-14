@@ -1,0 +1,1 @@
+0057BB90	noratheexplora	batch51 agentA: r/lim+Burn in a block plus FastInt temp in its own block (0.129, frame 0x28 vs 0x24); orig has the double p and y sharing [esp+0x14] and x in the dead inst slot, ours keeps p at 0x18 apart from y: p as condition temp (p > Range), bool hit computed in a closed block, or the spread part as a forceinline member all leave p unshared.

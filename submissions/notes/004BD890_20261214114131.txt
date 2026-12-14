@@ -1,0 +1,1 @@
+004BD890	noratheexplora	b51 agentI: Info() vptr in eax vs edx: ternary/plain/bool-temp/switch forms of mode = (md==0||md==2) same or worse (0.012-0.08).

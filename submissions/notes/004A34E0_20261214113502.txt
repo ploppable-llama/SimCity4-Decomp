@@ -1,0 +1,1 @@
+004A34E0	noratheexplora	b51 agentI: 0.014 with a Loc struct holding z,col,c3,alpha,p,key in frame order + V3 user copy ctor (x(o.x)...). Left: x/z load order for p and col.y copy order around sub esp,0xc; body-copy, z-before-y copy, 3-arg ctor, h temp, z local: same or worse.

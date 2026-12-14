@@ -1,0 +1,1 @@
+004F2580	noratheexplora	agentJ b51: tried int-cast address (dst+i), break-inside-loop, local copy of dst, per-block locals, no helper: all keep [ecx+esi] or worse. SIB base/index order still open.

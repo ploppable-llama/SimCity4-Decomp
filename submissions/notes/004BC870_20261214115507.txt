@@ -1,0 +1,1 @@
+004BC870	noratheexplora	b51-K: on the .068 Pt draft: grid/Mark with ix/iy locals (.126-.28), grid[y*stride+x] and a row local (.068 same), Mark(Pt) by value (.238). Left: mov ecx,edi copy and late lea ecx,[esi+0x40].

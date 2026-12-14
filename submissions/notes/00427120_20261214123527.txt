@@ -1,0 +1,1 @@
+00427120	noratheexplora	b51-K: &cur via a pointer local for Apply(): .142 unchanged (ctl load still after the lea). Left: eax/edx vtable-load alternation and that arg/this order.

@@ -1,0 +1,1 @@
+00794430	noratheexplora	b51-K: __declspec(novtable) intermediate class holding bD8..fEC (inits before the vptr store) + derived body e=-255/fF0..=0 gets the first 11 instrs exact but cl then hoists fF0..fF8 zero stores above the vptr (.143); fEC float/ptr/bool types, assignment orders, derived init-list fF0: .095-.238.

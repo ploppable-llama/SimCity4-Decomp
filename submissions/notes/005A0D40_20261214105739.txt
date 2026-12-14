@@ -1,0 +1,1 @@
+005A0D40	noratheexplora	batch51 agentC: fixed the nest-effects throw (ctor before throw, single site) at 0.147. Left: frame 0x5c vs 0x3c (draft locals Str t/ED tmp/val not sharing like orig; orig err at 0x14 shares with ED tmp), throw block placed out of line in ours, len spilled.

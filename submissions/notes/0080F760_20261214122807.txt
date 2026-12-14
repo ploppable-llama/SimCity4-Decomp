@@ -1,0 +1,1 @@
+0080F760	noratheexplora	agentM b51: moving ok=1 to the top of the then-block in the gm1368 draft gives 0.167 (worse); not pursued.

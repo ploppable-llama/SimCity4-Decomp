@@ -1,0 +1,1 @@
+00575DE0	noratheexplora	batch51 agentA: looked only (no new lever beyond the earlier v2/prev-point attempts); end-of-loop float adds vs prev-point stores scheduling and the bl load remain.

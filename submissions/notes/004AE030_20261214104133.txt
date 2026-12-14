@@ -1,0 +1,1 @@
+004AE030	noratheexplora	batch51 agentA: r = s28(...) result-variable forms (while/for/do-while, char r, return r after loop) all 0.47-0.52; draft 0.083 stays (c/e ebx/ebp swap).

@@ -1,0 +1,1 @@
+00434760	noratheexplora	batch51 agentD: replacing the res[0] loop counter with block-scoped int i in the RGB and Rec loops is worse (0.160 vs 0.089): the shared res/counter slot in the draft models the orig layout.

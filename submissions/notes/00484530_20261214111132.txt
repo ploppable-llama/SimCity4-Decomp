@@ -1,0 +1,1 @@
+00484530	noratheexplora	batch51 agentD: 0.078 -> 0.067 by doing the push_back through a std::vector<Lot48>& local. Left: size() loads begin before end and the scan reloads begin (orig: end first, begin kept in ebp); begin()[i], Lot48* l, Cfg48* c local, end()-begin(): no gain.

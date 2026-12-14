@@ -1,0 +1,1 @@
+0080AB90	noratheexplora	batch51-H: 'if(!f) return false;' then bool result=false inside fixes the result store into the font slot, but the return-false block then goes to the function end (0.037-0.041); if/else and empty-then forms same. Left: inline early-return epilogue + ebp/edi reload order.

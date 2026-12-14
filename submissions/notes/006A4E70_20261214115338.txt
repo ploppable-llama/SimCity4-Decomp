@@ -1,0 +1,1 @@
+006A4E70	noratheexplora	batch51-H: float forms of the ratio (float r if/else, r=1 then if, b reused, ternary with (b=1.0f), per-arm calls): all turn the 1.0 arm into an immediate store and shift the temp slot (0.072-0.080); the double-literal draft (0.043) stays best. Orig keeps b on x87 and loads 1.0f with fld dword.

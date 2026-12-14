@@ -1,0 +1,1 @@
+0063EA50	noratheexplora	batch51 agentB: fixed the hash-lookup loop order (ctor, find, dtor, test res; cached head) with break + if (res == 0) return false: 0.118. Left: frame slot offsets (key/res/tmp 8 bytes lower), this copy in edi vs reload from [esp+0x10] in the piece loop.

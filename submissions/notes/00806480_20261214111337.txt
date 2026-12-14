@@ -1,0 +1,1 @@
+00806480	noratheexplora	batch51 agentA: looked only; frame 0x30 vs 0x2c from the hoisted 0x10-first temp not sharing the dead last slot, no new lever.

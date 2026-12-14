@@ -1,0 +1,1 @@
+004F5E30	noratheexplora	batch51-H: tried real Layer1* local (plain and with loop in {} block: 0.127, gets a frame slot), Layer1*& alias of the param slot (0.012), merge with FindLayer file irrelevant (call). Layer reload still after the id/a/b stores.

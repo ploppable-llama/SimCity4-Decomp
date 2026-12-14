@@ -1,0 +1,1 @@
+0041F2D0	noratheexplora	batch51-H: tried hoisting m0c load before s1.vt/rc stores, swapped vt/rc store order, const void* vt, forceinline RStr(q,n) ctor (with and without named q): all rel 0.004 (vtable load of m0c still after the stores). Left: scheduling of [ecx] load vs two stack stores.

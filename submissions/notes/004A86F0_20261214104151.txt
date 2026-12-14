@@ -1,0 +1,1 @@
+004A86F0	noratheexplora	batch51 agentA: skipped, the only diff is the known unsolved no-shrink-wrap push-before-test pattern (all earlier loop/helper forms tried).

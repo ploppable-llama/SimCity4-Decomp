@@ -1,0 +1,1 @@
+007943B0	noratheexplora	batch51 agentA: rect as a RcX struct member passed &rect with bool z (0.085 same), buf and Get result into locals first (0.617). eax/edx swap of this-vptr vs lea rect stays.

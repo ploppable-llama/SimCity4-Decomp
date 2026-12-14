@@ -1,0 +1,1 @@
+004E84D0	noratheexplora	b51 agentI: inline member Listener(){return this;} used as m20.p->Add(Listener()) still folds the null check (0.016). The +0xC null-checked upcast stays unsolved.

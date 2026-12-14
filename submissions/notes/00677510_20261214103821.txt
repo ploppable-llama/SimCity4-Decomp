@@ -1,0 +1,1 @@
+00677510	noratheexplora	batch51 agentE: reversed operands (*idx.b + args->b), idx.b[0], byte-offset (char*)+idx*sizeof form: all 0.017, unchanged ecx/edx/eax choice at the three FUN_0067bba0 sites.

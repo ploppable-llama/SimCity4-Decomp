@@ -1,0 +1,1 @@
+00581560	noratheexplora	batch51 agentE: reviewed only (third pass): the orig computes s*d1 as fld s; fmul st(2) and z as d2*s, then p.z + t.z from memory; prior notes cover operator forms. Not retried.

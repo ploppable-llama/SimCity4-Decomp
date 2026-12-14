@@ -1,0 +1,1 @@
+004BCEE0	noratheexplora	batch51 agentA: 0.126 kept: tail as float y = pos->y; pos->x = d.x + pos->x; pos->y = y; pos->z = d.z + pos->z (orig in-place order). V3 ctor temp / *pos = V3(...) stay 0.145. Left: frame 0x18 vs 0x28 now (the dropped r temp held 0x10 of it), the eax=2 constant compares and e3 spill.

@@ -1,0 +1,1 @@
+005628F0	noratheexplora	batch51 agentO: q as a real member with an inline Dq() ctor (implicit member construction) runs before the explicit vptr stores (0.213); would need real compiler-emitted vtables (6 vptrs) to order it right. Not pursued further.

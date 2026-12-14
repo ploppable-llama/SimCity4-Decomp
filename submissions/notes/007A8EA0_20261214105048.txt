@@ -1,0 +1,1 @@
+007A8EA0	noratheexplora	batch51 agentC: Rc4 as two P2{x,y} members (implicit copy), per-element r[i]=s->a[i], two P2 assigns: all 0.013, rect copy still ld/st pairs.

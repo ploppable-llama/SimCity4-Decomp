@@ -1,0 +1,1 @@
+007751A0	noratheexplora	batch51 agentA: looked only; orig tests the key with cmp [eax+edx],0 (never in a register) and recomputes m14[i]/key after push 0 reusing only m50 (edx) and &m14[i] (ecx); no form tried yet reproduces that partial CSE.

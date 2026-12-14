@@ -1,0 +1,1 @@
+00681DA0	noratheexplora	batch51 agentA: looked only (shape 0.000, rel 0.106 register/slot only), not attempted.

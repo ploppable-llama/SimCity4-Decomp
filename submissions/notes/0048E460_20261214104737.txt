@@ -1,0 +1,1 @@
+0048E460	noratheexplora	batch51 agentD: dropping the user operator= from the rect (implicit copy) reproduces the orig pointer-register rect copy (lea eax/lea ecx; mov edx,eax) but then Normalize/Contains keep &mRect in a register (0.106-0.141 vs 0.091); direct-field Normalize, pointer local, (mRect = t->rect).l, inline Contains expr: no net gain.

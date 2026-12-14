@@ -1,0 +1,1 @@
+004B2970	noratheexplora	batch51 agentE: hand-expanded push_back with EV* v=&r->v local, cached e local, swapped if/else arms: 0.27-0.50 (worse, 155-158 B). Original keeps tag in dead arg slot a with no store; remaining is eos register (edi vs ebx) only.

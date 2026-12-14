@@ -1,0 +1,1 @@
+0072D440	noratheexplora	batch51 agentB: best draft is wrong in case 1 (run=0 before the tail CreateLotToFaceRoad call: passes 0/start+1); the fix moves the zero register from ebp to edi everywhere (0.224). Reordering run/result/obj declarations: no change.

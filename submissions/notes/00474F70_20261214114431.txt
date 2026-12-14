@@ -1,0 +1,1 @@
+00474F70	noratheexplora	batch51-H: callee 00474DE0 (G) is the stdcall tree walk (matched in submissions/match): declaring it stdcall drops the mov ecx,ebp (0.031), so it is a thiscall member; tried l.t->G(...), l.t->f20 arg (0.050), named a=f20: f20 still in edx (0.025).

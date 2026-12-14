@@ -1,0 +1,1 @@
+00520DF0	noratheexplora	agentJ b51: reviewed only; diff is stack-slot assignment across a 1.3 KB generator-style draft (vector temp slot, int locals) plus small register spills; not reworked within budget.

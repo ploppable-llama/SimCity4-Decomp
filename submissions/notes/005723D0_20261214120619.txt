@@ -1,0 +1,1 @@
+005723D0	noratheexplora	agentJ b51: 0.091 -> 0.004 kept (int-vector zero temp for Create, 3-arg ctor direction, x*x+y*y+z*z, pos init x,y,z, {G998_Ref r(boat); push_back(r);}). Left: pop edi scheduled above the final if (b) free test; forceinline free helper / b!=0 / fb copy no change.

@@ -1,0 +1,1 @@
+00763450	noratheexplora	batch51 agentD: S41 block: Dlg* d = dlg.p before FUN_00913c46() (0.199), App* app local (0.065 same); orig holds dlg.p in edi across the service call and spills the App vptr, not reproduced.

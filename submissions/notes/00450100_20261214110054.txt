@@ -1,0 +1,1 @@
+00450100	noratheexplora	batch51 agentA: RangeCtor after Plus via const Str3e& r (0.144), CtorFrom(const Str3e&, char*) member (0.020), r->b/r->e into locals before the zero stores (0.149): zero-store order fixes always flip eax/ecx/edx naming in ~8 places; draft 0.015 stays.

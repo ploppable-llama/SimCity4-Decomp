@@ -1,0 +1,1 @@
+0047B890	noratheexplora	batch51 agentA: Reset(T* np) with np=0 literal / default arg / const& to a zero local, and operator=(T*) with self-check: all 0.006, p=0 store stays imm (orig stores eax known 0).

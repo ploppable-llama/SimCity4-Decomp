@@ -1,0 +1,1 @@
+005DD480	noratheexplora	batch51 agentG: aggregate BV v={buf,0,0}, BV2(buf) ctor, v.c=v.e=0 chain, const z for e/c: all .002; buf declared before Size() = .005. Register-only (v.b from edi vs ebx), left.

@@ -1,0 +1,1 @@
+004BE9A0	noratheexplora	agentJ b51: kept fixes-bug 0.119: count ((n-4)>>2)+1 computed before the unrolled loop (draft read it uninitialised). cl auto-unroll still the open part.

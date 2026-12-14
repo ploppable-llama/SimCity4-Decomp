@@ -1,0 +1,1 @@
+006CB260	noratheexplora	b51-K: correct single-list rewrite (list/vector inline ctor+dtor, size()) at 0.164 kept as fixes-bug. Left: lot ebx vs ebp swap with b2, v.b/v.e register reuse on the pick.

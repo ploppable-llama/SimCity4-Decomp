@@ -1,0 +1,1 @@
+0044D810	noratheexplora	batch51 agentE: skipped after review (4.5 KB; string pre-zero store pattern across many temps plus a WARNING extra vcall +0x90 in the best draft worth checking in a full pass).

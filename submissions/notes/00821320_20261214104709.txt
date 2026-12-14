@@ -1,0 +1,1 @@
+00821320	noratheexplora	batch51 agentE: in the SKT_0081FED0_M.cpp context (Conv defined above): plain code=Conv(e); native=e; open=false gives the mov edx,eax/push edx; left only add esp,4 right after the call and xor al,al before the 0x48 store (orig: after the 0x44 store). NSErr struct copy, inline SetErr, goto fail, open first: same.

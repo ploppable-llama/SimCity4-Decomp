@@ -1,0 +1,1 @@
+00470EC0	noratheexplora	batch51 agentA: looked only; orig cross product puts e1 first in n.y's second and n.z's first products (fld e1.z; fmul e2.x / fld e1.y; fmul e2.x) and loads n.x for f24 after the flat store; no new form tried beyond the earlier canonicalisation notes.

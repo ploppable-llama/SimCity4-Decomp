@@ -1,0 +1,1 @@
+004B5D80	noratheexplora	batch51-H: clean for-loop rewrite kept (0.039, no volatile); v=*p local (0.283), early-return form: same. Left: else-branch Notify vtable load in eax vs orig edx.

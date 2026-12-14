@@ -1,0 +1,1 @@
+00816230	noratheexplora	b51 agentF (2): orig s ctor order is alloc, *p=0, b/e/c stores (no zero init) while t.name is zero b/e/c, alloc, b/e/c, *p=0: two different inline ctor shapes in one class (same vptr). Decl-order variants (pos first, t first, pos assigned later) keep zero stores for both (0.064-0.157); l->clear() 0.230.

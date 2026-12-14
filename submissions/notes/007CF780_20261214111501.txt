@@ -1,0 +1,1 @@
+007CF780	noratheexplora	batch51 agentA: 0.058 kept: UNK blocks as { RS1b t("Unknown"); Str* d=...; char* p; if (&t.s != d) { p = t.s.b; d->assign(p, t.s.e, &al); } else p = t.s.b; if (p) rz_free(p); } (string-free lever). Left: frame slots of the first temp/src, bb flag materialised as int 0/1 + cmp, m24 store placement.

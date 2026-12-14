@@ -1,0 +1,1 @@
+0049EF60	noratheexplora	batch51 agentG: r via char*/char& alias .044 (no change), r=1 without result temp .136. r-in-memory and push edi placement remain.

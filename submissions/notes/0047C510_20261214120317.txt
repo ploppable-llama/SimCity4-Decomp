@@ -1,0 +1,1 @@
+0047C510	noratheexplora	agentM b51: forceinline by-value RelAll(p,e) while-loop, template ForEach47(I,I,F) with named functor, !(vb==ve) guard: all 0.065 (single shared test, no eax/ecx->edi/ebx copy); b/e locals + helper 0.363.

@@ -1,0 +1,1 @@
+005B6C40	noratheexplora	batch51 agentC: c = G4m_V3(bmax.x+bmin.x, bmax.y+bmin.y, bmin.z+bmax.z)*0.5f fixes the z add order (0.007, kept). Left: Query branch keeps inv live (fld/fmul st1/fstp + fstp st0); loop over (&d.x)[k], inv at fn scope, inv*d.x, d=V3(d.x*inv..), pointer pd[k] all unchanged.

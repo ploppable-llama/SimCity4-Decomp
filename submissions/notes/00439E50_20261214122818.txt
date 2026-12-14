@@ -1,0 +1,1 @@
+00439E50	noratheexplora	agentM b51: skipped: b74 byte store scheduling; the 005407D0 lever (bool init moved into the member struct's own ctor) is listed in earlier notes as tried (sub-struct with ctor).

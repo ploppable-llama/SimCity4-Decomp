@@ -1,0 +1,1 @@
+0079CA90	noratheexplora	batch51 agentE: Rect rc at function scope (before/after fh, wrapped struct, array) gives the right 0x3c frame but rc at the low slot and the loop strings high (0.128); block-scoped rc keeps 0x2c frame (0.083). Need rc above s.

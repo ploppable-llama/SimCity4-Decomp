@@ -1,0 +1,1 @@
+004E9870	noratheexplora	b51 agentF: reviewed; o/lr register allocation (orig o in ebx spilled to esp+0x10, lr in dead arg slot) as per earlier notes; skipped.

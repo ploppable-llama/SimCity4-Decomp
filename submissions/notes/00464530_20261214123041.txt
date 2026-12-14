@@ -1,0 +1,1 @@
+00464530	noratheexplora	b51-K: draft's __fastcall is wrong (orig cdecl, args on stack); cdecl version of the same body .364 kept as fixes-bug (esi/edi swap left); natural for(n>=4) loop .738; return d / separate m var no change.

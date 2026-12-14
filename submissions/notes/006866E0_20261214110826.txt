@@ -1,0 +1,1 @@
+006866E0	noratheexplora	batch51 agentA: looked only; draft body is generator junk (tokDummy/tmpBuf casts, c_95 dead copies) around an STLport substr/assign token loop; needs a full rewrite with real cRZString/std::string, not attempted.

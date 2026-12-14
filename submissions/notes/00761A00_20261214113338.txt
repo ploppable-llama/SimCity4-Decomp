@@ -1,0 +1,1 @@
+00761A00	noratheexplora	batch51 agentG: read only; lea esi=&rv vs folded [ebp+0x38] load, earlier hand push_back/ref/pointer forms cover it, no new lever.

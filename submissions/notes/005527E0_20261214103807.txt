@@ -1,0 +1,1 @@
+005527E0	noratheexplora	batch51 agentB: fixed pop_front order (++node; first=*node; last=first+0x7e; cur=first) and extern global for 0xb43cec: 0.114 (best 0.089 reads the freed block). Left: 2nd empty test folds to cmp mem (orig keeps p in edi), d2/dir ebp swap in the m loop.

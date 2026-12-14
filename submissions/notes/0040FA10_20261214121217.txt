@@ -1,0 +1,1 @@
+0040FA10	noratheexplora	agentL b51: GetInt() member form (0.38), Lua *const rl, rl declared outside loop, int s=sel local, if/else size, else-if tail, empty(): all 0.091-0.10, ecx->esi copy of r.L and tail eax/ecx/dl allocation unchanged.

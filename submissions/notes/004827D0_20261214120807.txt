@@ -1,0 +1,1 @@
+004827D0	noratheexplora	agentJ b51: reviewed only; 1.5 KB with stack-layout diffs (string temps/ids slots) as the earlier note says; not reworked.

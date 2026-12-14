@@ -1,0 +1,1 @@
+0080F1E0	noratheexplora	agentL b51: see 0080F600 note (same and edx,0xffff merge fold); no new form.

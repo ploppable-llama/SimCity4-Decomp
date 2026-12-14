@@ -1,0 +1,1 @@
+007CBE40	noratheexplora	batch51-H: tried eye = V3(x,y,z) with ctor (init-list/body: 0.154), member operator= x,y,z (0.078, frame +4) and z,x,y (429 B 0.053), named e + eye=e: all worse than the int-cast z copy (0.026).

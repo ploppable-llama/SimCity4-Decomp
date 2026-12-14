@@ -1,0 +1,1 @@
+004121D0	noratheexplora	batch51 agentA: looked only; orig keeps pmsg in ebx with a live-range split (ebx reused for key/svc vptr inside the 0x150A block, pmsg reloaded from the arg slot after), which the moved-mC4 version would need to reproduce; no new lever.

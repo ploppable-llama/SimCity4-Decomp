@@ -1,0 +1,1 @@
+006C7860	noratheexplora	b51 agentI: reviewed; begin pointer register (edx vs eax) before the /0x34 imul is an allocator choice; not retried beyond notes.

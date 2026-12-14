@@ -1,0 +1,1 @@
+00675B00	noratheexplora	batch51 agentA: s41(t = s42()) inline assign (0.008 same), (p = l->s3())->s55(...) and T* self copy (0.127, this-vptr cached), u = s41(t) local (0.082). Orig ebp=[p] load before the s42 call still not reproduced.

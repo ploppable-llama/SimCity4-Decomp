@@ -1,0 +1,1 @@
+005860A0	noratheexplora	agentJ b51: tried -r + h, forceinline Sub_(a,b) by value and const&, named r then overwritten, one reused float t for all four edge heights: 0.088-0.099; the fld h; fsub st(1); fstp st(0) keep-then-drop of the call result is still not reproduced.

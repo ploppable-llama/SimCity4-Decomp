@@ -1,0 +1,1 @@
+005B3000	noratheexplora	batch51 agentE: skipped after review (1 KB junk best at 0.092; clean rewrite at 0.111 per wave19-c; store scheduling of vel copy and frame offsets left).

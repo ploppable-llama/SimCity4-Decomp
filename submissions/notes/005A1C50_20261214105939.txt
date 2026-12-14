@@ -1,0 +1,1 @@
+005A1C50	noratheexplora	batch51 agentA: looked only; draft still carries a dead PB9Name copy and an erase(c.b,c.e) via a copied vector (= clear), but the frame-slot issue (tag in dead obj slot) dominates; not attempted further.

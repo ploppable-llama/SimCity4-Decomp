@@ -1,0 +1,1 @@
+0058FA60	noratheexplora	batch51 agentD: b25 declared with b3 and stored via b25[0], b25 typed as the base struct (NO894*), b25 = b3 + 0x22 with b3[0] store: all 0.005; still needs the real MI class (5 vtables) so the dtor emits both base leas up front.

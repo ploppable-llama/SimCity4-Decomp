@@ -1,0 +1,1 @@
+005CCF20	noratheexplora	batch51 agentD: fixes-bug keep at 0.283: SetRot is vtable slot +0x28 called after SetPos, box[4]/box[5] set before Remove. Left: frame is 0x38 vs 0x34 (orig box shares slots with t/temps); clean rewrites with early return or block-scoped box/pos are 0.31-0.38 (frame 0x44-0x48).

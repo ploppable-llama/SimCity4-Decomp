@@ -1,0 +1,1 @@
+005F9000	noratheexplora	agentM b51: h with ctor p(0) declared at top + explicit h.p=0 before GetSrv reproduces both zero stores (0.037, clean flat early returns); only left: first store scheduled after the mov esi,[GetKeyState] load. Not better than 0.028 best.

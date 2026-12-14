@@ -1,0 +1,1 @@
+0064CC20	noratheexplora	batch51 agentE: Index(const unsigned*) ptr-return with block-scoped keys, shared key local (0.16), ptr temp, mixed forms, float value: 0.014 at best; first two '= 0' stores still not sunk past the next push/mov ecx.

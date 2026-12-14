@@ -1,0 +1,1 @@
+00669E20	noratheexplora	batch51 agentD: label ternaries as == with swapped arms (0.073), (const char*) casts (0.069), if/else with two createLabel calls (0.067, not kept): f2 still not in ebp.

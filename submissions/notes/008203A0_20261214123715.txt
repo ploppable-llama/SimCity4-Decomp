@@ -1,0 +1,1 @@
+008203A0	noratheexplora	batch51 agentO: skipped, register-only (edx copy of WSAGetLastError across the Conv call), well tried.

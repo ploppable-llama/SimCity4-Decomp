@@ -1,0 +1,1 @@
+0074C800	noratheexplora	batch51 agentD: strlen ctor via forceinline range(s, s+strlen(s)) helper or a separate f=s copy: identical 0.028 (orig keeps last in eax then copies to edi).

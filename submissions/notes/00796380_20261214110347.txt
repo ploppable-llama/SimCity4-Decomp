@@ -1,0 +1,1 @@
+00796380	noratheexplora	batch51 agentA: looked only; deferred add esp,0x10 / push 4 placement still the only diff, no new lever.

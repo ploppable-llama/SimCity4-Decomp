@@ -1,0 +1,1 @@
+005EFF60	noratheexplora	b51 agentI: float locals x,y,z (0.123), reinterpret V3 copy from vec.begin() (0.147), float* p=vec.begin() (0.018 same): loads still interleaved.

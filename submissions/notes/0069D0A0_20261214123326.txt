@@ -1,0 +1,1 @@
+0069D0A0	noratheexplora	batch51 agentO: struct copy *e = *k (0.077 same), key passed as &id directly or id dropped for k->c (worse 0.21-0.28). o/id ebx/edi swap unchanged.

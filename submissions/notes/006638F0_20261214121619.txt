@@ -1,0 +1,1 @@
+006638F0	noratheexplora	agentL b51: skipped for time; the draft declares lower_bound (0x81d050) as extern C stdcall although it is a thiscall member, a real map<cRZString,unsigned long>::operator[] rewrite is the way forward.

@@ -1,0 +1,1 @@
+004BD4B0	noratheexplora	agentM b51: copy ctor via p(0)+operator=(o.p), T* ctor from obj.p, default ctor + assign: redundant test edi,edi before AddRef still not produced (0.012 or worse).

@@ -1,0 +1,1 @@
+00531B50	noratheexplora	b51 agentI: orig computes last-first as (last.cur-last.first) before (first.last-first.cur), i.e. source order of STLport operator-; ours reverses the loads. Not retried beyond reading; header-level difference likely.

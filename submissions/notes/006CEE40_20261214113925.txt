@@ -1,0 +1,1 @@
+006CEE40	noratheexplora	batch51 agentG: read only; orig places the 0x2890d4de block after the first unconditional jmp (end of the a==0 Scroll arm), no source form found beyond the earlier goto/switch tries.

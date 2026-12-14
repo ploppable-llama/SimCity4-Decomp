@@ -1,0 +1,1 @@
+004E94E0	noratheexplora	agentL b51: skipped after analysis: orig writes x0/y0 back into the x/y slots after the ForRect pushes while keeping them in ebp/edi (a third Pt sharing the dead x/y slots?), x1/y1 spilled to own slots; no new form found.

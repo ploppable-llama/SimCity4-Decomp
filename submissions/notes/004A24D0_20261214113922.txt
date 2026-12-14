@@ -1,0 +1,1 @@
+004A24D0	noratheexplora	batch51-H: tried forceinline SetRef(out,o) helper, Occ83*& r=*out alias with r->AddRef, AddRef through a separate Unk83 base cast: mov ecx,eax still after the *out store (0.015).

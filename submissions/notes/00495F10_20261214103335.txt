@@ -1,0 +1,1 @@
+00495F10	noratheexplora	batch51 agentE: v4c result into named local, uint a/b with b used twice, comma-expression in an if, ptr copy local: all still a/b in ebx/ebp swapped (0.005). Pure register-allocation swap; likely needs different surrounding switch layout.

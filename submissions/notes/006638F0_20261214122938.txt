@@ -1,0 +1,1 @@
+006638F0	noratheexplora	agentL b51: kept 0.099 rewrite with thiscall lower_bound member and iterator returned by value. Left: orig reads the insert result from the hidden return slot (dead key slot) late instead of [eax]; named result r / i = r forms make the frame worse (0.22).

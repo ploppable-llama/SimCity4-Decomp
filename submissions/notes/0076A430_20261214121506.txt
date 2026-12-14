@@ -1,0 +1,1 @@
+0076A430	noratheexplora	agentM b51: Show(int) with f==false/!f/f?0:1/(int)!f/f^1, int/bool copies of f: xor eax/sete al form appears but the early mov dl,[f] load does not (0.083-0.090); bool/char param stays 0.062.

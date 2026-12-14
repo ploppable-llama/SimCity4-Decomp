@@ -1,0 +1,1 @@
+00455330	noratheexplora	batch51 agentO: x18..x38 locals packed in one struct (declared before l, before end, or in place): struct lands above the Str (0.240). end slot unchanged.

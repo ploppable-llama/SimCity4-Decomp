@@ -1,0 +1,1 @@
+0049E690	noratheexplora	batch51 agentC: CellOf into int c[2], struct{x,y}, cx/cy + lock ptr local, cx/cy copied back into x/y: all loose 8 like best but frame 0x40 (rel 0.311). Orig is best's layout with the fild temp moved into x's arg slot, leaving a 4-byte hole at 0xc below the lock ptr.

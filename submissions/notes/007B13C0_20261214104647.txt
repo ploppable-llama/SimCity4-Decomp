@@ -1,0 +1,1 @@
+007B13C0	noratheexplora	batch51 agentB: w2/h2 declaration order, operand order (w != w2), eq flag with else-if for block 2, merged || test: all 0.093 or worse; cl normalises the load order, block-2 h2 still sunk below the w compare.

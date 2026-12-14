@@ -1,0 +1,1 @@
+004A4210	noratheexplora	agentM b51: forceinline operator[](unsigned long k){return At(&k);} reproduces the late key store into the dead arg slot (shape exact) but h/k get edi/ebx swapped (0.091); decl orders, struct copy *e=*key, const& key alias no fix.

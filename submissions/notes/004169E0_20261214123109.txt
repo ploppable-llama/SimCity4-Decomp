@@ -1,0 +1,1 @@
+004169E0	noratheexplora	b51-K: skipped after reading (3100 B). The packet's extra-vcall warning (+0x3c) is a false alarm: the original's cases jump to a shared tail at 0x417094 that makes that call; ours duplicates it per case.

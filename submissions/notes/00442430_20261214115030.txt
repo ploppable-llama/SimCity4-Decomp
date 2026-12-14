@@ -1,0 +1,1 @@
+00442430	noratheexplora	agentJ b51: clean rewrite (no volatile) 0.088 kept; arg forms for s37 (param reuse, ternary, uint minus, named int) all same: sub edx,R vs add eax,R and r1->p preload in edx remain.

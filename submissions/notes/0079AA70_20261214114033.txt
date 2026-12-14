@@ -1,0 +1,1 @@
+0079AA70	noratheexplora	batch51 agentG: count expr operand orders (xfc+xf8, xfc first, named step) x y-step orders: all .024; xf8/xfc load order and dst.l store unchanged.

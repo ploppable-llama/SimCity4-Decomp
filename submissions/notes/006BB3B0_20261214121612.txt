@@ -1,0 +1,1 @@
+006BB3B0	noratheexplora	b51: loop as goto-into do-while, for(;;) with goto done, while+continue, found-flag while: all identical 0.069 (loop layout and SetBounds swap unchanged).

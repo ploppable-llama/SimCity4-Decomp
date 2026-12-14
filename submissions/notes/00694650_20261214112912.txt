@@ -1,0 +1,1 @@
+00694650	noratheexplora	b51 agentF: reviewed; generator-scaffolding ctor, diffs are base-vptr stores at +4/+8 and alloc push scheduling; a real-class rewrite would be large; skipped.

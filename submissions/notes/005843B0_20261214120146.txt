@@ -1,0 +1,1 @@
+005843B0	noratheexplora	agentL b51: d for empty()/size() and desc only for the v[] index base (if or ternary) gives 0.061 (size calc matches); all-d ternary swaps esi/edi (0.29). Left: desc reload into ebp for v[], push eax before vptr load, edx/eax for desc->name. Not kept (small gain).

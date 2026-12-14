@@ -1,0 +1,1 @@
+005D22F0	noratheexplora	batch51 agentG: best draft is wrong (sets open when Ok() fails; orig returns early). Correct form if(!Ok()) return; gives esi/edi swap (.284); loading old=strm after AddRef fixes the swap (.116, kept as fixes-bug). Left: orig loads old into ebx before the s!=strm compare, early-return inline epilogue.

@@ -1,0 +1,1 @@
+0080F340	noratheexplora	agentJ b51: draft checked against asm (correct). Tried MERGE as (l&0xffff)+(h&0xffff0000), (h&M)+(l&0xffffu), (ushort)l + (h&M), h>>16<<16: & forms become the xor-merge trick, ushort forms give movzx (0.138). Open.

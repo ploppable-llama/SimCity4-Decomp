@@ -1,0 +1,1 @@
+00822F30	noratheexplora	agentL b51: this != &x order, p=&v0 local, v0.size() return, *o (no null check, 0.22): best stays 0.129; orig recomputes lea ecx,[esi+0x70] for operator= while keeping edi=&v0.

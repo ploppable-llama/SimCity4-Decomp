@@ -1,0 +1,1 @@
+006C5210	noratheexplora	b51-K: skipped after analysis: orig at 6C5314 reads [esp+0x40] = the a2/c arg slot (L+0x2c) as this-vptr after Get(c) popped its arg, i.e. a cl spill-offset quirk, not a source difference we can steer; rest is scratch-reg order.

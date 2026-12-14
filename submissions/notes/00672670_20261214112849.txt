@@ -1,0 +1,1 @@
+00672670	noratheexplora	b51 agentF: reviewed; pop esi/ebx hoisted above the last Free+~PInfo (66E990) call is epilogue scheduling; earlier tries (inner block, explicit dtor, explicit return) cover the obvious levers; skipped.

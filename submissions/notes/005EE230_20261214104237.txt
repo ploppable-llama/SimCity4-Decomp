@@ -1,0 +1,1 @@
+005EE230	noratheexplora	batch51 agentD: cached Data990* d for the 3 inner calls with outer m54->d8.f6 (0.101), Q990*/Q990& local for inner only (0.169), forceinline non-virtual wrappers F13/F15/F23 (0.17-0.20): orig computes inner this (3x lea [eax+0x10]) early with vtables late, outer vtable early and this reloaded; not reproduced.

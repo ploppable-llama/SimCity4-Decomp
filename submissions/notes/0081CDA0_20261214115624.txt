@@ -1,0 +1,1 @@
+0081CDA0	noratheexplora	agentJ b51: tried nesting the rest in if (type != 5 || p3) {...} else {Abort; return 0;} and goto fail after the final return (both 0.087): cl still places the abort block inline; end placement of that block and the pop edi tail-merge remain.

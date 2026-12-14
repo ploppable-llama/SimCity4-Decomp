@@ -1,0 +1,1 @@
+006C3100	noratheexplora	b51-K: old-state local as separate decl, after-compare decl, and if(old!=ns){...} wrapper: all .133; orig still keeps old in the dead ns slot.

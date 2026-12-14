@@ -1,0 +1,1 @@
+00583B10	noratheexplora	agentM b51: return-expression form (one && chain, inline HasRef helper for the autoref block) 0.062->0.031. Left: final r2 test inverted with true block before false and int eax materialisation (mov eax,1/xor eax,eax vs al). goto/do-while/ok-flag/ternary forms stay 0.062.

@@ -1,0 +1,1 @@
+00484330	noratheexplora	batch51 agentE: 0.080 kept: Pt2 hi(x2,z2); Pt2 lo(x1,z1); Out4(lo.x,lo.z,hi.x,hi.z,w,h). Left only slots: orig frame 0x2c with hi at +0x0c, lo at +0x14, w/h at +0x24; Pt2 sz(w,h), Pt2 zero, OutP(const Pt2&...), w/h at fn scope, lo-first (0.29) did not move them.

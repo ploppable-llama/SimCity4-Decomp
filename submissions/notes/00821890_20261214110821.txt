@@ -1,0 +1,1 @@
+00821890	noratheexplora	batch51 agentD: clean volatile-free rewrite with an inline size() on the raw {b,e} string and plain loops is 0.437 (377 vs 418 B); the orig re-reads e/b in each block, which the volatile draft emulates.

@@ -1,0 +1,1 @@
+00812B10	noratheexplora	agentJ b51: callers found by scanning E8 calls: 00813E90 (x1), 00814560 (x3), 00816EE0 (x1, lea esi,[esp+0xa4] then call); all are 1.6-1.9 KB drafts (best 00816EE0 at 0.172), none integrated, so the helper still needs a caller file; not attempted.

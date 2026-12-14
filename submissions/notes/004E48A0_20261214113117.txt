@@ -1,0 +1,1 @@
+004E48A0	noratheexplora	batch51-H: tried s = *q->Get() via forceinline operator=, IObj* local + named src pointer, q.p->Get(): q vptr load still after the G43T2 ctor stores (0.011). Merge with 004E41F0 file not useful (ctor inline).

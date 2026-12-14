@@ -1,0 +1,1 @@
+004BBAF0	noratheexplora	agentL b51: g declared at top, extra {} scope around audio block, g2 copy for spend, m38 cached local (0.43): ebx g spill to dead c slot unchanged at 0.066.

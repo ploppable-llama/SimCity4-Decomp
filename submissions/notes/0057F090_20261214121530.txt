@@ -1,0 +1,1 @@
+0057F090	noratheexplora	b51: find loop as for-with-condition (0.162), while-find (0.215), continue form (0.194), t-pointer (0.288): none beat 0.105.

@@ -1,0 +1,1 @@
+007D9DF0	noratheexplora	batch51 agentG: if(len>eps){...return true;} return false / else return false (.062, false block moves to the end), result=false init + if(len>eps) (.052). False-return block placement after the first jmp of the then-arm and edi/ecx order remain.

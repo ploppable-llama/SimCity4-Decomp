@@ -1,0 +1,1 @@
+00451A10	noratheexplora	b51 agentF: comparison operand order / size() / named len or pos locals all identical (0.139). find() variants: uncached b/e with size() check give 0.258 (ebx kept, len in [esp+0x64] like orig, but name lands in esi not edi); caching only bb or only ee gives 0.130 (bb/ee still spilled). Orig: bb=ebp, ee=esi across the search call.

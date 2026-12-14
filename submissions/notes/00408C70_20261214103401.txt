@@ -1,0 +1,1 @@
+00408C70	noratheexplora	batch51 agentA: renaming the first block's atrg/result strings onto later strings s4/s1/s2/s0 (0.017-0.109, size changes) or swapping s5/s6 roles (0.012 same); slot order not driven by names, needs a block-scoped full rewrite.

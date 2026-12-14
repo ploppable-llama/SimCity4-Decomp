@@ -1,0 +1,1 @@
+0058B580	noratheexplora	b51: tb before ta, e declared first, ta assigned inside the call arg, tb local: all identical 0.122 (orig pushes t.a straight from esi). Register-only.

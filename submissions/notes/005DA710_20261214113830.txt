@@ -1,0 +1,1 @@
+005DA710	noratheexplora	batch51 agentG: cnt++ first in Xf::SetIdentity gives .013 (identity stores in order, only 'inc byte [esi]' placed first instead of last); all 48 placements of cnt++/s/t/flags tried, cnt last gives load/inc/store (424 B).

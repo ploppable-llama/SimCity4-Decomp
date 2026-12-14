@@ -1,0 +1,1 @@
+00474A50	noratheexplora	batch51 agentG: read only; h (edi) load before operator new is a scheduling choice, no new lever beyond the earlier local-copy/ref/block tries.

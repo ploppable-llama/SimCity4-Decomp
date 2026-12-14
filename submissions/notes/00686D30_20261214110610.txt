@@ -1,0 +1,1 @@
+00686D30	noratheexplora	batch51 agentE: 0.112 kept with lw = std::min(200, W()/3) (pointer-select min shape now matches). Left: slot numbering (orig c4 at +0x18 and lw at +0x14; ours swapped) and vptr register choice around vcalls +0x110.

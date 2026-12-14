@@ -1,0 +1,1 @@
+00766680	noratheexplora	agentL b51: 0.018 via loop counter k with ids base+k, Tmp size 0x20 (frame 0x60), slider arg (int)va8()-(int)va4()-m18c. Left: orig calls va4 before va8 (int lo=va4() statement fixes order but loses a frame slot, __int64 lo stores both halves) and lea ecx,[m1c+off] CSE in loop.

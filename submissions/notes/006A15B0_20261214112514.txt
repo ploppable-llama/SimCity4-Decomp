@@ -1,0 +1,1 @@
+006A15B0	noratheexplora	batch51 agentG: r.a=r.b=0 chain, d=H();--d, map local, int z temp: all .009; r.d=H()-1 direct .046. Rect zero stores still before W vtable load.

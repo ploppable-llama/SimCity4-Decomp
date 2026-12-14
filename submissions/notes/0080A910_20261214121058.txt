@@ -1,0 +1,1 @@
+0080A910	noratheexplora	agentL b51: alpha nibble as (*p & 0xf0000000)>>16, ushort cast before mask, masked temp t, split v>>=4; v|=...: all still word load (0.090); ((*p>>24)&0xf0)<<8 worse (0.47).

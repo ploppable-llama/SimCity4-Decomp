@@ -1,0 +1,1 @@
+00818680	noratheexplora	batch51 agentD: clean rewrite 0.100 -> 0.007: the 8 sscanf buffers are one struct (orig layout b0..b7 ascending at 0x24), call orders fixed. Left: orig loads p = z.s.b into esi before the size branch (fail frees esi without reload); declaring p before the branch flips src to edi (0.030).

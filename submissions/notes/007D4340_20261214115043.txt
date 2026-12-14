@@ -1,0 +1,1 @@
+007D4340	noratheexplora	b51-K: typed stage array (stride 0x68, f24, mat at +0x28 so mE0[1].mat = +0x90) with mE0[idx]/mE0[1] Cp: same .056; struct assign and intrinsic memcpy give rep movs (.33). The add eax,0x90 after 3 disp32 stores stays.

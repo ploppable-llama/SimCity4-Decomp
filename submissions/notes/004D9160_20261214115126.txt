@@ -1,0 +1,1 @@
+004D9160	noratheexplora	agentJ b51: tried zoom/rot declared before Desc, z2 copy of zoom, struct/array out params, g local + named double: no change (array/struct worse). Double load of zoom and lea/push vs ecx order still open.

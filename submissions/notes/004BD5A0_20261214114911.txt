@@ -1,0 +1,1 @@
+004BD5A0	noratheexplora	agentL b51: cached float local g for V3(g,g,g), chained pos.x=pos.y=pos.z=g (both rel 0.23), separate bool hit + pos declared after occ init (same 0.052). x/z store vs push 0 scheduling unchanged.

@@ -1,0 +1,1 @@
+006B0900	noratheexplora	b51-K: on r1-a's key-reuse form (key=Get; key=e[..]): idx local, (unsigned) idx, e+(idx), Ent struct g[k][key] at +0x50, combined one-expression: all .082 (ours adds e before base). Left: add order (k+5)*16+base then +e, store before pop esi.

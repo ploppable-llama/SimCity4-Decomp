@@ -1,0 +1,1 @@
+004D9B90	noratheexplora	batch51-H: tried if(f6()>0){}else return 1, goto label after test, ternary bool, ==false, flattened k&&r>0&&f6()<=0, 0>=t local, >=1 (0.020): int64 compare still jg-then-jl. Left: 1 branch-order line.

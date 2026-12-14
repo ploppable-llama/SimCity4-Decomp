@@ -1,0 +1,1 @@
+004832E0	noratheexplora	agentJ b51: reviewed only; remaining hex/name slot swap in the family loop is a slot-allocation pattern the earlier note already probed; not reworked.

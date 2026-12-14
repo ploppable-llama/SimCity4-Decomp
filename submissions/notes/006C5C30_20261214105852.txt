@@ -1,0 +1,1 @@
+006C5C30	noratheexplora	batch51 agentD: orig frame 0x14 has ref at +0, x1 at +0xc and 8 unused bytes (looks like a 16-byte rect at +4 with x1 at +8). Rect struct with field inits in several orders (loose 0, frame 0x10, 0.190), whole-struct copy, float/double fabs temps: frame stays 0x10.

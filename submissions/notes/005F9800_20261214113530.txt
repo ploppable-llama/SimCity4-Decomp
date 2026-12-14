@@ -1,0 +1,1 @@
+005F9800	noratheexplora	batch51 agentG: real new-expression (class op new + declared ctor) = 181 B rel .026 with null block at end; early if(!l) return false with any null form .071-.077. Orig keeps xor esi,esi inline (no jump threading into the AddRef test).

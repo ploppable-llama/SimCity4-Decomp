@@ -1,0 +1,1 @@
+00594120	noratheexplora	batch51 agentA: bucket index forms in Find (bk = md10 local before/after the size, begin()-copy accessor) all identical 0.040; the ebx/ecx roles of start/finish in the hash bucket lookup do not move.

@@ -1,0 +1,1 @@
+004A7200	noratheexplora	batch51 agentA: kept clean fixes-bug rewrite 0.266 (volatile draft returned uninitialised ok_s1). Loop as do { for (i = b; i != e; ++i) if (match) { id = serial--; break; } } while (i != e) with STLport-style ++ (old/next) and end() returning {0,&tbl}. Left: id kept in [esp+0x10] vs ebp, e.n compared via a reg copy, bucket loop shape and string slot order.

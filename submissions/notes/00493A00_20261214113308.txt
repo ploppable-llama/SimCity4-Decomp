@@ -1,0 +1,1 @@
+00493A00	noratheexplora	batch51 agentG: q = o ? (o->s1(), o) : 0 (.438), if/else q=0 (.438), op.p via ternary (.169), q=o inside if (.150): all worse than .015. Store duplication of op.p into both paths not reproduced.

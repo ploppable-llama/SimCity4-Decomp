@@ -1,0 +1,1 @@
+004E5370	noratheexplora	batch51 agentD: 0.138 -> 0.094 with Item** a = l24c.a; a[i]->QI in the third loop (tail regalloc now matches). Left: loops 2/3 use eax for the array base and edx for vptrs (loop 1 the reverse); shared Item* it, Item** a in loop 2 too (0.155), Hit* t hoisted, ItemList& ref: no gain.

@@ -1,0 +1,1 @@
+00816230	noratheexplora	b51 agentF: reviewed; orig: s has no _String_base zero stores and no vptr store in its dtor, t.name keeps both (same vptr 0xa80810, so same class). Unexplained; skipped.

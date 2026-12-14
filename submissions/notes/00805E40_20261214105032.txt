@@ -1,0 +1,1 @@
+00805E40	noratheexplora	batch51 agentE: skipped after review (STLport __unguarded_partition inner-while rotation; header-version shape).

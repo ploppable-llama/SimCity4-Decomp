@@ -1,0 +1,1 @@
+005F7810	noratheexplora	batch51-H: tried texture as a ref-wrapper with operator T*() (with and without tex local: 0.012), AddDecal taking cIGZTexture*& (0.259): receiver still loaded after the tex arg.

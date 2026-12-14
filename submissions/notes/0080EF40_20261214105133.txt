@@ -1,0 +1,1 @@
+0080EF40	noratheexplora	batch51 agentD: 0.145 -> 0.043 (fixes-bug: loop 2 now restarts at 0xB4ECE8, loop 3 sets c = v before the clamp). Left: orig dups x (fld st(0)) and consumes it at b and f; y = x copies, Mk() forceinline, double x, statement orders: no change. Also ((c>>3)+0x20)*0x4000400 folds to sub (orig add+imul); split statement / unsigned literal no change.

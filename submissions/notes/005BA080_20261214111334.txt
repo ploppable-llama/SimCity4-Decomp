@@ -1,0 +1,1 @@
+005BA080	noratheexplora	b51 agentF: local V2 a=b->axis + float hy=b->hy + a.Perp()/V2(-a.y,a.x) into a or a new local (8 forms): best 0.087; hy local gives the orig arg-slot int copy, but cl int-copies axis.x instead of axis.y into the temp slot. Orig temp slot [0xc] holds axis.y, then axis.x (perp.y), then B.y.

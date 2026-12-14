@@ -1,0 +1,1 @@
+0040AC10	noratheexplora	batch51-H: compiled inside the integrated LuaExtensions2.cpp (real cRZAutoRefCount, between 0040AB30 and 0040AD10): same 0.022, so the merge context does not help; target ecx preload/pop esi placement remain.

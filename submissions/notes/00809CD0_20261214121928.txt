@@ -1,0 +1,1 @@
+00809CD0	noratheexplora	agentL b51: orig frame is d,w,h@0x10-0x18, params spilled @0x1c shared with TexKey k, r,g,b@0x24-0x2c, a in the dead req slot; d/w/h struct (and one struct for all locals) gives right relative order but params stays in ebx (0.20-0.27); rend() in the loop condition 0.23.

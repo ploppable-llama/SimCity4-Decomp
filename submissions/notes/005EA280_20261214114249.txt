@@ -1,0 +1,1 @@
+005EA280	noratheexplora	batch51-H: skipped: f=0 store sinking already tried in all base/member placements by two earlier passes.

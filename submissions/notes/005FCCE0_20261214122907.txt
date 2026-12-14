@@ -1,0 +1,1 @@
+005FCCE0	noratheexplora	b51-K: key written into the float's own slot (*(float*)&key = ..; key += ..: .134), union (.178), pr.key directly (.25-.27), buf declared before key (.12-.134): no gain. Left: key/buf frame slots swapped (orig buf at frame 0x10, key at 0x3c) and fadd scheduling.

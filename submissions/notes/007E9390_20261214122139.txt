@@ -1,0 +1,1 @@
+007E9390	noratheexplora	batch51 agentO: per-branch Release+return true (shared-return/cross-jump forms, 4 layouts), else-if decl with return cur!=0: all worse (0.11-0.23). Remaining is eax/edx + pop edi scheduling in the cur->Release tail only.

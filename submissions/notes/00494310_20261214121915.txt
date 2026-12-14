@@ -1,0 +1,1 @@
+00494310	noratheexplora	agentM b51: best draft pushed uninitialised e_s1; correct version (push &e) 0.240: o/t get ebx/edi swapped vs original (o in ebx, t in edi). Tried e ctor p(0) + single e.p=t, decl orders, oo copy, chained assigns: 0.20-0.30.

@@ -1,0 +1,1 @@
+00437500	noratheexplora	b51 agentF: b17 test as m48&0x20000 / (m48>>17)&1 / ==1 / bool local / &0xff: reload moves or stays (0.041-0.043); (uchar)(m48>>16)&2 gives test byte [esi+0x42],2 with no reload anywhere (size 1320) but 0.046; folding the m118/owner test into one if, hand-inlined Clear: no help. cl drops its 'ebx==1' knowledge at the first bl use in case 9.

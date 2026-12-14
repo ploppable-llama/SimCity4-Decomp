@@ -1,0 +1,1 @@
+004BA1B0	noratheexplora	batch51 agentC: inner 'bool ok=false' shadow (0.33-0.36), r=false + m2c!=8 nest (0.137), m2c in a local t (0.107 = best), do{...}while(0) with breaks (0.105): cl still proves r==0 and emits xor al,al instead of mov al,bl at the shared tails.

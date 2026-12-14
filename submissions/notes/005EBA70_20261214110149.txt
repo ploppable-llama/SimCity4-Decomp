@@ -1,0 +1,1 @@
+005EBA70	noratheexplora	batch51 agentC: forceinline _Destroy(f,l) helper, while loop with f/l/p locals, member loop (0.309), for with l in init: all 0.088; first/last still land esi/edi(+ebx copy) instead of ebx=first, edi=last, esi=cursor.

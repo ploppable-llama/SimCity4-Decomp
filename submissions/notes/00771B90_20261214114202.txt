@@ -1,0 +1,1 @@
+00771B90	noratheexplora	batch51 agentG: read only; cmp 0x2bf3269b cross-jump into the abf326da jne remains, the earlier wave11-a variants (split bodies/default/common return) cover what I had.

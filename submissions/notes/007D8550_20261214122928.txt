@@ -1,0 +1,1 @@
+007D8550	noratheexplora	b51-K: skipped after reading (1476 B, frame-slot layout of the box/corner locals is the open part).

@@ -1,0 +1,1 @@
+004202F0	noratheexplora	agentJ b51: tried nb stores in m2,m5,m8 order with IV3 nb = ... and b*c + a*sn forms, member-wise copy ctor / operator= on IV3: 0.098-0.31; the nb.z-only spill with x/y fstp straight into m[2]/m[5] still open.

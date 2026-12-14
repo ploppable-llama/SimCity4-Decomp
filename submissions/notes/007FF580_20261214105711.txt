@@ -1,0 +1,1 @@
+007FF580	noratheexplora	batch51 agentA: 0.071 kept: Ident in natural order (m00=1, m10, m20, m30, ...) fixes the n identity. Left: cl sinks m's 1.0f stores (9c/b0/c4) after the zero stores (orig keeps them interleaved) and the -1.0f m[3][2] store placement; chain assigns 0.142, const one local 0.076, m33 before InvP or both constants first 0.076.

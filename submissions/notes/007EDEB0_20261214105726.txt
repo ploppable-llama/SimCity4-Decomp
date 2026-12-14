@@ -1,0 +1,1 @@
+007EDEB0	noratheexplora	batch51 agentB: the 5-way a/b pick is a real switch(i) (jump table 0x7ef1d8: 0,1,2,3,4 -> EE230,EE248,EE254,EE260,EE23C; layout order 0,4,1,2,3); switch gives the ja/jmp table but i moves to ebx and loop-body locals shift to esp+0x70.. (0.139 vs 0.136); for-loop/continue same.

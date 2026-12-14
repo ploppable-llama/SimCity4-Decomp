@@ -1,0 +1,1 @@
+006520C0	noratheexplora	batch51 agentA: tried Occ* o = pole.occ local (0.037), x/z via const ref w (0.034), x/z read before Pt/Pole decls (0.061), v.begin()[i] (0.034), isNew && occ (0.113). Left: orig loads v[i].x/z as [eax+esi*8] before the pole field stores, and keeps pole.occ in edi for the Add null-test.

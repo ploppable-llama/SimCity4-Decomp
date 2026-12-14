@@ -1,0 +1,1 @@
+00437C90	noratheexplora	agentL b51: member sub-object form (struct with G136K k at +0xb8, k ref local), static_cast<G136K&>, C-cast, bool r temp, o/t locals: best stays 0.083 (2nd call still add ecx,0xb8 instead of eax + lea ecx).

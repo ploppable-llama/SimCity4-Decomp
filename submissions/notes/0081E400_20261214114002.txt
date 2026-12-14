@@ -1,0 +1,1 @@
+0081E400	noratheexplora	batch51-H: read only; both residuals (cached slot, e.owner vptr hoist) already covered by earlier tries; no new lever found in budget.

@@ -1,0 +1,1 @@
+007B2620	noratheexplora	batch51 agentD: oy before ox, ox declared just before use, swapped operands, r->l local: all identical 0.109 (orig keeps ox in ebx and reloads f28 per FDiv).

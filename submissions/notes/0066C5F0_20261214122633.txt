@@ -1,0 +1,1 @@
+0066C5F0	noratheexplora	agentL b51: tmp as a full 5-dword Str593 (empty()/fini() and as a derived type with inline ctor/dtor), declared first: still scalarised, frame 0x2c vs 0x3c (orig keeps a 0x14 object at local 0x28 with only b stored), 0.139.

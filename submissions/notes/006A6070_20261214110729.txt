@@ -1,0 +1,1 @@
+006A6070	noratheexplora	batch51 agentE: clean fix kept at 0.268 (key 0x21010 for block 1, f = 1.0f/f stored and reused by the later blocks, no volatile). Left: per-block x87 shape (orig keeps v in st1 and pops it after f*v) and 44 B size gap.

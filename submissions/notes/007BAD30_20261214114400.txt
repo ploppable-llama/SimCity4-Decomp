@@ -1,0 +1,1 @@
+007BAD30	noratheexplora	batch51 agentG: read only; the orig spills the new pointer to a push-ecx frame slot (which also gives the separate early-return epilogue); earlier operator= orders/const& covered, no new lever.

@@ -1,0 +1,1 @@
+007C27A0	noratheexplora	b51 agentI: MATCH via char ok = Lock(); if (ok) ok = Fill(); ... (cmp al,bl) and goto body into the if (g_s0) block for the both-created path.

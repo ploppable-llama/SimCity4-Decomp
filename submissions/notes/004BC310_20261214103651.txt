@@ -1,0 +1,1 @@
+004BC310	noratheexplora	batch51 agentC: looked only; xor ebx placement before the C vptr stores is ctor scheduling, no new lever beyond the earlier list.

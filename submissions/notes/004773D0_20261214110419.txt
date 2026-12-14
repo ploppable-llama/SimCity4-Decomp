@@ -1,0 +1,1 @@
+004773D0	noratheexplora	batch51 agentB: mn.y = c.y - 0.0f, float local copy, int-punned copy: same 0.056; mx.y before mn.y 0.111. The int copy store still lands before fld p.y.

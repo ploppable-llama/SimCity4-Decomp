@@ -1,0 +1,1 @@
+0057E870	noratheexplora	batch51 agentE: reviewed only; orig pushes all four callee-saved regs before the ver!=2 early exit (known unsolved shrink-wrap pattern); skipped.

@@ -1,0 +1,1 @@
+005D6FF0	noratheexplora	batch51 agentG: one frame struct {t,e1,e2,q} .012 (other member orders worse); inline Cross(a,b,r) helper / E=e1 pointer .039; -(e1[2]*t[0])+... .012. q[1] operand order still canonicalized.

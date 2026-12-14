@@ -1,0 +1,1 @@
+0041AAC0	noratheexplora	b51 agentI: 0.020 with if(!(Paused() ? Expired41(&timer) : false)) goto tick (gives seta/test). Left: h.p loaded into ecx then mov esi,ecx in 3 cases (orig loads esi directly); q decl split / ref forms no help.

@@ -1,0 +1,1 @@
+008226D0	noratheexplora	agentL b51: beg/fin declaration order, 2<=size(), l2/f2 order: all 0.099 (ebx/ebp swap stays); inline find2()/findc() member forms 0.33-0.53.

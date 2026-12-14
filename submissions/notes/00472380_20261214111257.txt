@@ -1,0 +1,1 @@
+00472380	noratheexplora	batch51 agentA: one shared Flame* ref declared at function top (before or after mode) for both resize temps: 0.111; mode declared before pts: 0.102 same. mode/nul slot order unchanged.

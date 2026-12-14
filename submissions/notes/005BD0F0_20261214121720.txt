@@ -1,0 +1,1 @@
+005BD0F0	noratheexplora	agentJ b51: tried Rect 4-arg ctor for a and b (cx-r, cz-r, cx+r, cz+r; h() before w()), with/without x/z locals, o->r read per use: 0.17-0.36, worse than the member-store draft (0.131).

@@ -1,0 +1,1 @@
+005EBE80	noratheexplora	agentL b51: clean bool-returning thiscall rewrite at 0.198 (kept). Left: original caches constant 2 in ebx (flags&2, count==2) with ebx pushed at entry; ours shrink-wraps ebx and reloads count.

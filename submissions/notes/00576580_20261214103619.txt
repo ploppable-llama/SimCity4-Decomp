@@ -1,0 +1,1 @@
+00576580	noratheexplora	batch51 agentC: sim pointer local before ctors, Get164 into a local before a/b, 3.0f*Get164, divisor local + for(;;) break loop: 0.019-0.43; edx vtable load still sinks below the pt ctor stores.

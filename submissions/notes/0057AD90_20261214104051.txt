@@ -1,0 +1,1 @@
+0057AD90	noratheexplora	batch51 agentA: looked only; the remaining diff still needs the real MI class with three interface bases whose vtables (0xa9e460/0xa9e0e4/0xa81174) hold 0x5D4A10 stubs, plus the remaining order diffs from the raw-store draft; too big for a quick pass.

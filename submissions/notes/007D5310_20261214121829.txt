@@ -1,0 +1,1 @@
+007D5310	noratheexplora	b51-K: kept 0.069 (fixes-bug: WrapModes before Filtering; mat->tex[i] direct indexing fixes the edi base). Tex-matrix zero fill (three regs from one load) unchanged by z/z2/z3 locals, mi[1] chains. Left: that fill, fstp sched, dl/al flag reg.

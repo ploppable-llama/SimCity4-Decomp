@@ -1,0 +1,1 @@
+005B2730	noratheexplora	batch51 agentE: (double) casts, 0.0f lo, named -lim, desc local in else, 1e-5+c order, vel via P1V2* alias: none stop the shared fld desc->c (0.012). The dead-code WARNING is a false positive (continue before stores).

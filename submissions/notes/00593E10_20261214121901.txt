@@ -1,0 +1,1 @@
+00593E10	noratheexplora	b51-K: skipped after reading; the redundant AsPP release test after '!sp' (cl folds it in all inline forms wave23-b tried) is the open part.

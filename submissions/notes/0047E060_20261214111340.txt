@@ -1,0 +1,1 @@
+0047E060	noratheexplora	batch51 agentA: looked only; scattered FPU-order and spill diffs (vb4 loop), not attempted this pass.

@@ -1,0 +1,1 @@
+007FF190	noratheexplora	batch51 agentG: b.ver++ before/after Identity (the 005DA710 lever) worse here (.095-.140). Same Xf identity-order family as 005DA710.

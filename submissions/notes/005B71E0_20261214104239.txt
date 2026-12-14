@@ -1,0 +1,1 @@
+005B71E0	noratheexplora	batch51 agentB: fixed bit-15 precedence bug and removed volatile (0.142). Left: first row sum emitted as (x*m0 + z*m2) + y*m1 vs orig (z*m2 + y*m1) + x*m0 regardless of term order (5 orders tried, dead lp.y row, direct p->pos reads); mk/cz frame slots swapped; movzx/cmp eax,0x80 int compare.

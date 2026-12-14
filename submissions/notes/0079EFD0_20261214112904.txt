@@ -1,0 +1,1 @@
+0079EFD0	noratheexplora	batch51 agentG: xi<0 as ternary/!(xi>=0)/xi>-1 still swaps x0/ymax slots (.021); xmax-before-ymax decl .021, x0-before-y .128, ymax<=y .032. Best (.011 with xi<=-1) stands.

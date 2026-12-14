@@ -1,0 +1,1 @@
+004783A0	noratheexplora	b51 agentF: reviewed only. Orig's last-loop overflow is the inlined __true_type _M_insert_overflow(atend=true) (max(sz,1) growth, memmove 9eeb70, no tail copy) while the 12 earlier push_backs call 51ca60; draft hand-inlines it and has a dead 'pos = pos + 1' uninitialised read (harmless). Unsolved: what makes cl inline only that call site.

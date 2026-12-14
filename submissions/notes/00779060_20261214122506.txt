@@ -1,0 +1,1 @@
+00779060	noratheexplora	agentJ b51: reviewed only; 1.1 KB, frame 0x80 vs 0x6c (locals not overlapped) needs the real list/string types the earlier note lists; not reworked.

@@ -1,0 +1,1 @@
+0054B030	noratheexplora	b51: v/h slot swap: put h and v in one named struct {K1Vec h; K1Vec v;} (refs to members) -> frame grows to 0x74, rel 0.169; not kept. Slot order still open.

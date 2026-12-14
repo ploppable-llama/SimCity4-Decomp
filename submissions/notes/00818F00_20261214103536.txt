@@ -1,0 +1,1 @@
+00818F00	noratheexplora	batch51 agentD: out->std::string::operator=(*(std::string*)prefix) (0.34), std::string& o=*out; o=... (0.18), explicit pp!=out assign (0.28), str/file decl swap: all worse than 0.014; real operator= keeps flipping i into ebx.

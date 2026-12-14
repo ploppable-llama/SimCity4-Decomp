@@ -1,0 +1,1 @@
+0044D810	noratheexplora	batch51 agentE: the extra +0x90 WARNING is the last block's Set call duplicated into both if/else arms (equivalent code); single call after the if/else gives 0.074 (vs 0.072) with the right shape but the h->AddRef after the inline init2 gets devirtualized (orig calls through [esi]+4) and the else (xor esi; jmp) layout differs.

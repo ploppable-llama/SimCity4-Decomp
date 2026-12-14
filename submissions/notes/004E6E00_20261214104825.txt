@@ -1,0 +1,1 @@
+004E6E00	noratheexplora	batch51 agentC: fixed the draft's two bugs (a not released on fail paths, list link wrote nn->next=nn) at 0.164. Left: frame 0x20 vs 0xc: orig keeps msg in k's dead arg slot and a key copy (b,c spilled at 0x20/0x24) in a stack temp; clean structured rewrite 0.216, Ref holder class 0.364.

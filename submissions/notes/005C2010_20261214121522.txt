@@ -1,0 +1,1 @@
+005C2010	noratheexplora	b51: Get with unsigned long& / int result local / pointer local to n: identical 0.107 (eax/edx swap on vptr vs &n); bool ok local is much worse. Register-only.

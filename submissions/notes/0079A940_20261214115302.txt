@@ -1,0 +1,1 @@
+0079A940	noratheexplora	agentJ b51: clean rewrite with bool Set and real Msg slot 146: named a=Get(), Set(Get()) nested, int v local, bool r local, items[sel] twice: none hoists this-vptr into ebx before items[sel]; best stays the draft.

@@ -1,0 +1,1 @@
+004352B0	noratheexplora	batch51 agentG: q=0 after f64 then mdl=model fixes the zero store but loads model via eax (647 B, .010); mdl before f64 .008; modelOffset(model)+m15c=model .288; mdl between f64 and q=0 .015. Left: ebp=model load order.

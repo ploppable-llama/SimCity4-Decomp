@@ -1,0 +1,1 @@
+0081F4A0	noratheexplora	batch51 agentG: buffer member structs with zeroing ctors .042; separate loop indices, char* p walk: .010. xor eax still hoisted above vptr stores.

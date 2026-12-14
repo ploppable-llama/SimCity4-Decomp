@@ -1,0 +1,1 @@
+00494DA0	noratheexplora	batch51-H: read-only pass; orig keeps a zero in edi after the occupant loop (cmp reg,edi; t.p=edi), ours CSEs the known-null g_b207e4 (mov [esp+18],ecx) and uses test. Not tried further in budget.

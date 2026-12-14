@@ -1,0 +1,1 @@
+0080B730	noratheexplora	agentL b51: v.y*=s forms, separate result struct r then *out=r (0.40), float locals x/y/z (0.31), copies y/z before scaling: all keep fld s; fmul y.

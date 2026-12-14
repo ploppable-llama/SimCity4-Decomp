@@ -1,0 +1,1 @@
+005C0150	noratheexplora	batch51 agentA: looked only; same pattern as 007FF580: natural column-order Identity is what the orig schedules (m00 store 2 slots late), but our cl sinks the 1.0f stores of the earlier diagonal entries to just before the last one; no lever found.

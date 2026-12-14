@@ -1,0 +1,1 @@
+00412530	noratheexplora	batch51 agentD: declaration moves have no effect at all (r/c/i declared up front or at top, separate r2/c2/i2 for the region block, r/c/i in a {} block, lists at top, city decl order, pos/rating order: all identical 0.037).

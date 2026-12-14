@@ -1,0 +1,1 @@
+004138E0	noratheexplora	batch51 agentE: cloned the integrated cSC4AdvisorTraffic::DoMessage shape (switch on GetType() directly, both case orders): 0.080 (worse); ((cSC4AdvisorBase*)this)->Base::DoMessage in cases: 0.040. Cases still push edi before mov ecx,esi.

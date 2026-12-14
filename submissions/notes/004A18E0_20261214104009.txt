@@ -1,0 +1,1 @@
+004A18E0	noratheexplora	batch51 agentA: kept fixes-bug 0.144: bool return, dtor-less RowInit fill for the outer resize, empty(). Left: frame 0x1c vs 0x18 (orig has an unused slot below the spilled mutex ptr) and the loop exit duplicates the Unlock tail instead of jmp. Lock guard (0.273), member mutex (same), do-while/size() loop forms worse.

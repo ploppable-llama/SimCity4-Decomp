@@ -1,0 +1,1 @@
+0067DDC0	noratheexplora	b51-K: pr.val=held after held=t, inverted if (found-path first), Pr* pp=&pr temp: all rel .051 unchanged; using item directly (no t/nv copies) worse .072. Left: eax/edx vptr naming + lea/mov ecx order before insert call.

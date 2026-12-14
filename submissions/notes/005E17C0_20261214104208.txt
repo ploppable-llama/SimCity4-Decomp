@@ -1,0 +1,1 @@
+005E17C0	noratheexplora	batch51 agentE: signed c78 with c78/f7c/f80 first, mid, last (0.045), memset first (0.17), f80=1/f7c, int bit-pattern float stores, chained f9c=fa0=fa4=0, reversed fa4..f9c: all 0.034; ebx stores always grouped before the immediates.

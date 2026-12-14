@@ -1,0 +1,1 @@
+0061DB00	noratheexplora	b51 agentI: inline this-4 cast (0.176), static_cast<B1*>(this) with Get() in a local (0.156), B1* b=this (0.030 same), qualified B1::F61 (0.111): push eax still before mov ecx,esi.

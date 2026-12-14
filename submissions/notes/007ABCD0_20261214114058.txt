@@ -1,0 +1,1 @@
+007ABCD0	noratheexplora	batch51-H: tried src copied to a local s at entry (0.467, s kept in a reg across loops), x/y declared before loops (0.019): ebp still shrink-wrapped after the first lock.

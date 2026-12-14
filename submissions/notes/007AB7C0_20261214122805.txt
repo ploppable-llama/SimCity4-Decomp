@@ -1,0 +1,1 @@
+007AB7C0	noratheexplora	agentM b51: analysis only: original spills (float)w to a float stack slot (fild w; fstp [esp+10]) and keeps fh on x87 until t = fh*g consumes it; ours keeps fw in st(3). Not reworked.

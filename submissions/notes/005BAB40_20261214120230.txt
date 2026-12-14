@@ -1,0 +1,1 @@
+005BAB40	noratheexplora	agentM b51: all 32 Max/Min arg-order and z+hz/hz+z permutations, named bound locals, lo/hi locals, /2 and 0.5f* forms: fadd operand order and cnt load scheduling unchanged (best stays 0.064).

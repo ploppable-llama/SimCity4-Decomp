@@ -1,0 +1,1 @@
+005D00F0	noratheexplora	batch51 agentA: looked only; needs the real virtual-inheritance occupant hierarchy (most-derived flag, vbase vptr fixups at +0x40/+0x19c); too large for this pass.

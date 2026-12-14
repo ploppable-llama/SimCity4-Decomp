@@ -1,0 +1,1 @@
+00679E50	noratheexplora	agentL b51: clean rewrite kept at 0.346 (vector of 0x14-byte strings, inline find(char) via find_if 0x44A4B0, isdigit 0x9EF56A). Left: orig puts the find_if char box and tag in the dead v param slot and keeps s.b in esi; passing the box as its own tag ref did not help.

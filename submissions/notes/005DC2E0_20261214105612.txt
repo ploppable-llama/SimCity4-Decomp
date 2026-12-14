@@ -1,0 +1,1 @@
+005DC2E0	noratheexplora	batch51 agentC: best draft is correct (S1c-false return skips Release like orig; packet warnings are false positives). Nested-if form with S20;S14;Release duplicated in the success arm gives the right 174-ish shape but r becomes const 0 at the fail tail (xor al,al, ebx pushed late): 0.211.

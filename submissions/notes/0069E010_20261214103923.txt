@@ -1,0 +1,1 @@
+0069E010	noratheexplora	batch51 agentB: reordered it/end/pm decls, list reference local, do-while with pm inside the guard: all keep this=ebx/pm=edi (0.139) or worse. Register naming only; likely needs a different first-half shape to free ebp.

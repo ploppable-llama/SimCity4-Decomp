@@ -1,0 +1,1 @@
+006916F0	noratheexplora	batch51 agentD: chained b.principal = b.amount = amount, field stores inside the GetDate argument via comma, GetDate object cached in a local first: all identical 0.053.

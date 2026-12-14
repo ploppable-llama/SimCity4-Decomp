@@ -1,0 +1,1 @@
+005B8020	noratheexplora	batch51 agentA: delete-loop forms (test fp.m.rows then copy, do-while, d assigned after the flag store, for-decl d) all 0.018-0.029; eax->edi copy stays.

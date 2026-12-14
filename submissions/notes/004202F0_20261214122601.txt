@@ -1,0 +1,1 @@
+004202F0	noratheexplora	agentJ b51 (2): also tried Col()/SetCol() forceinline column helpers with member-wise copy ctor / operator= and assigned temporaries: 0.214-0.397.

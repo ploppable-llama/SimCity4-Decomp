@@ -1,0 +1,1 @@
+005922A0	noratheexplora	batch51 agentA: erase as erase_to(first,last) with a copied last param (to get orig mov edi,eax; cmp edi,eax) 0.095 worse. Root diff is regalloc: orig keeps out in ebp and changed in bl, ours hoists the -1 constant into ebp and spills changed.

@@ -1,0 +1,1 @@
+007641F0	noratheexplora	batch51 agentG: read only; i64 spill of x in the b block (mov ecx,edx before store) is a register-allocation detail, earlier temps/scopes covered; nothing new tried.

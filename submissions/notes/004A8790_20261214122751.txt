@@ -1,0 +1,1 @@
+004A8790	noratheexplora	batch51 agentO: STLport shape (iterator structs with ++/!=, forceinline insert(pos,x) + _M_create_node per element) in for/while/do-while/if+do/goto forms: all 0.111; o1 is 0.516. Original saves all 3 regs before the first!=last test and does not align the loop top; ours shrink-wraps and aligns. Unknown lever.

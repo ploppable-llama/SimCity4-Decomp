@@ -1,0 +1,1 @@
+005CC820	noratheexplora	b51 agentF: reviewed; x87 scheduling in three places, extern vs literal 0.5f already tried; skipped.

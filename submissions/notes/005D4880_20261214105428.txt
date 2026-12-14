@@ -1,0 +1,1 @@
+005D4880	noratheexplora	batch51 agentB: inline Ready() with self local, if/else swapped (a==0 first), early-return + cached stream local: 0.167-0.466; this/s esi-edi swap persists with the early lea.

@@ -1,0 +1,1 @@
+008113E0	noratheexplora	b51-K: tail moved into a forceinline member Draw() of a {IDraw*,ITex*} sub-struct at 0x1f0: same .057 (m1f0 still CSE'd from the test). Left: orig reloads m1f0 after m1f4 test.

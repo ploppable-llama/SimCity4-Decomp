@@ -1,0 +1,1 @@
+007394B0	noratheexplora	batch51 agentE: F10Chord(r2,d) inline helper by value (0.386) / by const& (0.124): orig computes dz*dz twice per pair (no CSE) and frame is 0xdc vs ours 0xec; not solved.

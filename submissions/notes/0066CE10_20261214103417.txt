@@ -1,0 +1,1 @@
+0066CE10	noratheexplora	batch51 agentB: prev/next search written as for(i=0;i<size();i++) v[i].x gives orig e-then-b load and fixes the vt-constant hoist (0.003). Left: mov ecx,esi scheduled before push eax at SetCurrentPoint (shared tail with erase path); r->x via goto shared call, Pt copy, v.b[idx] tried, no gain.

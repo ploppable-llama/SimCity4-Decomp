@@ -1,0 +1,1 @@
+00415960	noratheexplora	batch51 agentG: read only; mov ecx,esi before push edi in case bodies; earlier tries (casts, shared tail, msg forms) cover my ideas.

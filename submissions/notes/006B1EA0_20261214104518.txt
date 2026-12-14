@@ -1,0 +1,1 @@
+006B1EA0	noratheexplora	batch51 agentB: correct rewrite (CanPlace head + Pick, Sea slot 29, lower_bound loop with two list cleanups) at 0.257. Left: orig caches type in ebx (zero in edi) while ours uses ebx as zero; head written 3 ways, no gain.

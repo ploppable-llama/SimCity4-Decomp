@@ -1,0 +1,1 @@
+0068DEC0	noratheexplora	b51 agentI: bool return type (orig mov al,1) -> 0.017. Left: 0xdc vector loop: ours CSEs b between size() and the loop top; real std::vector<int*>, begin()[i], end()-begin(): same.
