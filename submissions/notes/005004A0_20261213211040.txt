@@ -1,0 +1,1 @@
+005004A0	noratheexplora	b39: clean rewrites (Normalized() return, in-place, scalar locals) 0.31-0.37; the draft body without W_addr is 0.269 (best 0.201 needs W_addr on d.x). The original consumes x in place (fxch st(2); fmul st(2)) and keeps z*inv on the stack via fmulp st(1), with d at 0x10 and f at 4 (z slots unused): the same x87 pattern as 00500680. Not solved.
