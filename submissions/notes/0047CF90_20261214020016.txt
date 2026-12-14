@@ -1,0 +1,1 @@
+0047CF90	noratheexplora	batch46: the switch in the draft is scrambled (x = x + 1 dead after break, default label in the middle of case 4, case 3 recomputes x); needs checking against the jump table, not attempted (1652 B, volatile best).

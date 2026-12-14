@@ -1,0 +1,1 @@
+006416B0	noratheexplora	batch46: dead-code scan hit is a false positive (break out of the bucket loop, then return n); remaining difference is the known frame layout (values in dead param slots), not retried.

@@ -1,0 +1,1 @@
+004C4630	noratheexplora	batch46: nested y->Ge0(x->Gb4() - y->Ga4(x->Gb0())) reproduces the early ebx vptr load but then Ga4 also uses ebx (orig reloads [esi]); casting y to a second same-layout type for Ga4 or Ge0 does not break the CSE (0.159). Best stays 0.056.

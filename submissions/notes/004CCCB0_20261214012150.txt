@@ -1,0 +1,1 @@
+004CCCB0	noratheexplora	batch46: default: id = type (with/without init, first/last case, unsigned switch, *(unsigned*)&type), separate switch local t, unsigned param: none reload [esp+0x34] in default; cl still copies type into edi upfront. rel 0.012 unchanged.

@@ -1,0 +1,1 @@
+005C0740	noratheexplora	batch46: fixed the dead Compose (now before Apply, which got an uninitialised Xf) and dropped the volatile: rel 0.738. Code shape matches; left: frame 0xec vs 0xa4 (the Compose temp c and out do not share the slots the original uses), this in ebp instead of edi.

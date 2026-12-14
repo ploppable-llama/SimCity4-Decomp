@@ -1,0 +1,1 @@
+007545C0	noratheexplora	batch46: clean, correct rewrite (STLport-style min/max on long globals, both row loops from first, append path updates the count) rel 0.596. Left: frame/temps: the original keeps every min/max operand in its own local temp (frame 0x18) and w in edi, ours reuses dead param slots and keeps w in ebp.

@@ -1,0 +1,1 @@
+00496C90	noratheexplora	b46-E: correct if/else-if rewrite at 0.389 (kept, fixes-bug). Left: frame 0x34 vs 0x20: original puts val/tag/zero into the dead a1/a2 arg slots; function-scope, nested-block and single shared tail variants did not get them there.

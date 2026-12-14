@@ -1,0 +1,1 @@
+00566A70	noratheexplora	batch46: reviewed only; eax/edx naming at the two f5 vcalls, covered by earlier notes. Not retried.

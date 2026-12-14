@@ -1,0 +1,1 @@
+007EFBD0	noratheexplora	agentF b46: cached App* local, explicit n=-1 arg, inline m->d->text, negated empty tests, all case orders (incl. default first): 0.039 unchanged; eax/ecx/edx rotation in the string section unsolved.

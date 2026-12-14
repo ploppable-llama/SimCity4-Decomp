@@ -1,0 +1,1 @@
+00740160	noratheexplora	agentF b46: reviewed only; remaining is the unsolved shrink-wrapped push ebx (TECHNIQUES 'Unsolved') plus xor ebp placement.

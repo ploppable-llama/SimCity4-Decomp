@@ -1,0 +1,1 @@
+00608F20	noratheexplora	batch46: clean rewrite 0.050 (int &a=pr[0],&b=pr[1] swap; for(x<w) with x++ then dst+=h). Left: dst spill placed before the w>0 guard, two lea ebx,[ebx] loop-align nops, first-loop byte-store operand order. do-while with dst inside the guard: 0.446.

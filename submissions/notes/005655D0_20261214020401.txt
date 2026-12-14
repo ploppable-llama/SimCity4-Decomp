@@ -1,0 +1,1 @@
+005655D0	noratheexplora	batch46: kept a fixes-bug version (St at 0x24/0x28, p[2] set before use) 0.088. Clean rewrite with V3(float g,g,g) ctor reproduces the 3-register copy but flips this/o to esi/edi (0.265); int P3 ctor gives no copies; st->b before st->a swaps the ox/oy slots; F59(&x,&y) into the params 0.41.

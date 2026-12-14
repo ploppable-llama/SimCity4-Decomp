@@ -1,0 +1,1 @@
+004BBF50	noratheexplora	b46-E: correct cell-rule rewrite at 0.306 (kept, fixes-bug). Levers: idx=off+x local, swap via two temps c0/c1. Left: wrap-branch division order/spills (orig ym,xm,yp,xp with x spilled) and this kept in edi; decl order ym,xm,yp,xp gave 0.325.

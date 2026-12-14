@@ -1,0 +1,1 @@
+00535180	noratheexplora	batch46: reviewed; the remaining diff is the clamp hi copy re-stored into the dead dt slot each call (fst [esp+20]; fchs), already explored in wave16-a; not retried.

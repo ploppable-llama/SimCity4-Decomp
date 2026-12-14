@@ -1,0 +1,1 @@
+006C8AB0	noratheexplora	b46-E: fixed draft (missing lot->f17(alt) after terr call, box arg) at 0.199. Left: x87 slot assignment: original keeps bot in ebp, top in lot's param slot 0x4c, alt at frame 0x20; ours swaps (decl order, ternary, copies, scoping all no effect).

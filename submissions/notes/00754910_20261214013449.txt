@@ -1,0 +1,1 @@
+00754910	noratheexplora	b46-E: correct rewrite at 0.599 (kept, fixes-bug). Original copies every max/min operand into a temp (z0/z1 in ebp/edi copied per iteration, mc8/mcc and globals copied, xs gets its own home at esp+0xc); std::max/min refs, by-value helpers, ref-return helpers, named temps all fail to reproduce it.

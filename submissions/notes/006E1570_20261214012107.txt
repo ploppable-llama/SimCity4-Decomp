@@ -1,0 +1,1 @@
+006E1570	noratheexplora	agentD b46: dead-code warning is a false positive (return f in lfind2). No-a_5 form (correct end reload) + MRef RAII msg, forceinline Send(m) member, Dsp() via this-8: all leave p68 loaded into ebx then mov ecx,ebx (0.018-0.029); best 0.011 kept.

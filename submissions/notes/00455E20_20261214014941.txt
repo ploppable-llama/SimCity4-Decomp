@@ -1,0 +1,1 @@
+00455E20	noratheexplora	b46-E: fixed missing guard objects (cursor guard + app-switch guard were declared after return) at 0.198 (kept). Shape is 0.012; rel is all stack offsets: orig frame 0x110 with guards at esp+0xb8/0xbc/0xc0/0xf8, our other locals (5 Str, lists) take 0x40 more than the original's.

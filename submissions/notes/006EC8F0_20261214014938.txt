@@ -1,0 +1,1 @@
+006EC8F0	noratheexplora	agentF b46: 8 more declaration orders (one var per statement: slot order, reverse, use order, ratio first/last...): 0.064-0.083, decl order barely moves slots. Stack-slot only, parked.

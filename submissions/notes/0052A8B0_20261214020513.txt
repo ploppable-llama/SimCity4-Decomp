@@ -1,0 +1,1 @@
+0052A8B0	noratheexplora	batch46: orig hoists this->vptr (mov eax,[esi]) above the if(drive) branch in the loop; tried ok-flag form (0.149), one ternary condition (0.107), swapped arms (0.163): not reproduced. Also eax/ecx naming in the later StartSituation calls.

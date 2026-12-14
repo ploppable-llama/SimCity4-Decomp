@@ -1,0 +1,1 @@
+0071C250	noratheexplora	b46-E: fixed draft bugs (a20/a24 test, x12 on found path, set clear, cdecl free) at 0.249 (kept). Left: register/slot noise (this slot, edi/esi swap); a real std::set/std::list/hash_map rewrite would be the next step.

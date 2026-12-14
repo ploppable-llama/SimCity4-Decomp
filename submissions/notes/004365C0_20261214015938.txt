@@ -1,0 +1,1 @@
+004365C0	noratheexplora	batch46: moved the dead m124->v4c(getRect(&m5c)) (slot 19) before goto done: rel 0.137 (best 0.129 lacked the call). Rest of the near-miss diff not worked.

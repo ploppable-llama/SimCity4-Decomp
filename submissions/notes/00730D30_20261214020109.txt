@@ -1,0 +1,1 @@
+00730D30	noratheexplora	batch46: set bVar3 before break in the two scans where it was dead (original stores the flag in all four, e.g. 0x7310DA, 0x7314AC) and dropped the three volatile copies of param_1/param_2: rel 0.396 (the volatiles were steering registers). Ghidra-style draft, needs a structured rewrite for more.

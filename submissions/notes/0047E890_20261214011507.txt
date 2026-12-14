@@ -1,0 +1,1 @@
+0047E890	noratheexplora	b46-E: re-created clean STLport rewrite at rel 0.024 (kept). Tried p=begin + n=end-p with p[i]/p++ walk, iterator it[i], by-value element copy, unsigned while loop: all 0.12+. Left: original CSEs begin into ebx with the size.

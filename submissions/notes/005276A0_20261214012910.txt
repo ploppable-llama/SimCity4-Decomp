@@ -1,0 +1,1 @@
+005276A0	noratheexplora	agentB b46: correct code (vec.b/e/c = 0 before the loop) is 0.041 only when the loop re-reads r->e; caching e in a local (as the original does, ebp) flips the zero register to ebx and spills w (0.275) in every form tried: for/do-while, e before/after vec, chained/reordered/copied zero inits, RAII class.

@@ -1,0 +1,1 @@
+005348C0	noratheexplora	batch46: reviewed; single-compare form leaves the ebx/ebp swap, as in earlier notes; not retried.

@@ -1,0 +1,1 @@
+00680030	noratheexplora	batch46: fixed draft control flow (early return when a write fails; mode branch order c590 -> c5e0(count) -> per-property loop with the end test first) rel 0.29; still needs the register-convention statics 0067C590/0067C5E0/0067CDD0 in the same file to match.

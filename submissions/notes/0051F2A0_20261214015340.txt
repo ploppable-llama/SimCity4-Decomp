@@ -1,0 +1,1 @@
+0051F2A0	noratheexplora	batch46: reviewed only; arg-load scheduling (idx/lua) inside the twice-inlined helper, covered by the earlier note. Not retried.

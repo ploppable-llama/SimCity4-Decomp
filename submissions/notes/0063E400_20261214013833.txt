@@ -1,0 +1,1 @@
+0063E400	noratheexplora	batch46: reviewed; temp.b.b cached in ebp (xor ebp,ebp; reload in found path) across the out-of-line copy ctors is the only diff; earlier notes cover ctor/dtor/vector spellings. No new lever found.

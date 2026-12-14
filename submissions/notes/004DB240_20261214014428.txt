@@ -1,0 +1,1 @@
+004DB240	noratheexplora	b46-E: skipped (time): draft is badly wrong (control flow of the selection loops scrambled, gotos into loops, wrong vtable slots 10 vs 5/11, string dtor stores after goto); needs a full rewrite of ComputeAndMarkSelectedArea.

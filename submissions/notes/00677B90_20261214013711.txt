@@ -1,0 +1,1 @@
+00677B90	noratheexplora	b46-E: minimal bug fix of the junk draft at 0.495 (kept, fixes-bug: uninit ch, npos path). Original works on a cRZString result (vtable a80810 stored early) with inlined STLport find_first_of/append(str,pos,n)/substr; a real std::string rewrite is the way forward, not attempted (time).

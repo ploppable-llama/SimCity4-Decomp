@@ -1,0 +1,1 @@
+00604570	noratheexplora	agentF b46: plain tail (if(lo>=lo2)lo=lo2; lo2=lo; ... if(lo>0)lo2=lo-1) gives exact size 284 and identical instruction stream except a global ecx/edx swap (rel 0.29); local decl order, 8 init orders, while/for/int-go/reversed compares all keep the swap. Left: register tie only.

@@ -1,0 +1,1 @@
+007CD330	noratheexplora	batch46: rewritten in one file with 007CD000 and its static helper 007CBA90 (both MATCH there): rel 0.054 with V2(cos,-sin)*=k, b/want at function scope, off and c in sibling blocks, hit at function scope. Left: b zeroing and the fmul scheduling, want = b + off loads off first, edx/ecx order for the helper call.

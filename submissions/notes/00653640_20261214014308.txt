@@ -1,0 +1,1 @@
+00653640	noratheexplora	agentF b46 (clone pair 00653640/00648A90): inline Dist2D(PT,PT), PD{x,z}.Len() struct, pp[i++], dst pointer, float sqrtf wrapper: 0.072 or worse (0.12-0.22). fsqrt pop order (fstp st2; fstp st0; fstp mem) and pp[2]+pp[3] CSE order unchanged.

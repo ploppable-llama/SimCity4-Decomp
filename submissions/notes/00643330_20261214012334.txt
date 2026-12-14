@@ -1,0 +1,1 @@
+00643330	noratheexplora	agentD b46: dead-code warning is a false positive (early returns). Remaining diff is the key vptr/refCount store scheduling around back() load; not retried.

@@ -1,0 +1,1 @@
+00640E10	noratheexplora	batch46: reviewed; hash_map operator[] per-branch offset vs edi/ebp swap trade-off already explored with 14 variants; not retried.

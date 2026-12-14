@@ -1,0 +1,1 @@
+006D5630	noratheexplora	agentF b46: reviewed; remaining push ebp shrink-wrap is the unsolved TECHNIQUES pattern (callee-saved push around inner region); no new lever tried beyond earlier goto/decl variants.

@@ -1,0 +1,1 @@
+006EDDA0	noratheexplora	batch46: skipped (872 B generator draft; push ebp/edi shrink-wrap is the known unsolved pattern). A clean rewrite with a real STLport list and no nested scopes/gotos is the only untried route.

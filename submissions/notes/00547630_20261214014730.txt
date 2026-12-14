@@ -1,0 +1,1 @@
+00547630	noratheexplora	batch46: reviewed; scratch-register naming only (eax/ecx/edx), earlier notes cover the string/param variants. Not retried.

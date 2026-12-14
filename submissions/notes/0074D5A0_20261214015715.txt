@@ -1,0 +1,1 @@
+0074D5A0	noratheexplora	batch46: reviewed only; vptr-const/xor ebx placement and epilogue pop scheduling before the last inline dtor free are the open diffs (earlier notes). Not retried.

@@ -1,0 +1,1 @@
+004F8F00	noratheexplora	agentB b46: natural struct copies (a=o->a; b=o->b either order) with operator- or a 3-float ctor for d: 0.16-0.19, the draft's split loads stay best.

@@ -1,0 +1,1 @@
+00550F40	noratheexplora	agentB b46: Mg::f24's 2nd param is char (orig pushes rc's dword unextended; draft's int gives the movsx), c != c_79 fixes the cmp order; with those plus rot folded into rc, nw/old slots shift (best 0.021: old declared before nw puts old in a1 slot, but nw takes a2's slot instead of rc's local slot 0x18). Declaring nw at top/in block, Set() helpers: no fix.

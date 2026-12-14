@@ -1,0 +1,1 @@
+007E52A0	noratheexplora	agentF b46: UCopy variants (separate nf result var, copy of f, r incremented directly, const src): 0.065 unchanged; 3rd loop esi/edi role swap and tag slot remain.

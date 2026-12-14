@@ -1,0 +1,1 @@
+00613950	noratheexplora	batch46: the dead p()->f610b80() after return true in case 0x26d31ec2 is junk (the original returns right after fn610880), so the dead-code hit is harmless; not reworked (1964 B, volatile best).

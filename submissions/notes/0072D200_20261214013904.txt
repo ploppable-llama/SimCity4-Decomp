@@ -1,0 +1,1 @@
+0072D200	noratheexplora	batch46: clean rewrite with the four direction cases (draft merged case 3 into 2) and STLport push_back order: rel 0.455. Left: register allocation (original keeps x in ebp and spills zEnd into x's arg slot, frame 4 vs 8), reloads list->head each iteration.

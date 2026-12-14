@@ -1,0 +1,1 @@
+0051BB60	noratheexplora	agentD b46: dir*s forms tried: p = p + dir*s, Vec3 t = dir*s then field adds, 3-arg ctor temp, Mul() NRVO, AddV(by value), AddMul(d,s), separate floats: best stays 0.033 (ours spills t.x to [esp+18], orig keeps it on the x87 stack).

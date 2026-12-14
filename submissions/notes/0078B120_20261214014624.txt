@@ -1,0 +1,1 @@
+0078B120	noratheexplora	b46-E: fixed camera case (v.b/v.c set after use, r not zeroed/released) at 0.084 (kept). Left: cl tail-merges the f20==1/2 dispatch of cases 0x451/0x452 (orig duplicates them with separate returns) and the ebp shrink-wrap noted before.

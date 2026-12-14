@@ -1,0 +1,1 @@
+00544950	noratheexplora	batch46: char flag = 0 declared after the s174/f1ec/s16 early return fixes the g/e ebp/edi swap, rel 0.074->0.029. Left: flag=0 store sits right before the s40 call in orig (declaring it there brings the swap back), and the not-contained FUN_004ade80 call pushes ebx (dir) in orig.

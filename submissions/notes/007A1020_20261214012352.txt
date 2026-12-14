@@ -1,0 +1,1 @@
+007A1020	noratheexplora	agentB b46: o1/o2 as reference params = same 0.023; caching *o1 in a local ref/pointer before the loop or a rows& alias still loads ebp after the jle (and frees a frame slot, 0.24-0.29).

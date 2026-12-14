@@ -1,0 +1,1 @@
+00733770	noratheexplora	b46-E: the dead-code flag is a false positive (the 'return 0' is the fallthrough of the inline Region::Has after its if). The draft is already a real rewrite with no volatile; the 0.244 left in this 2 KB function needs register and order work. Skipped for time.

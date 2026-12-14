@@ -1,0 +1,1 @@
+00525800	noratheexplora	agentD b46: first else-branch release as ReleaseRef(mRefs[0]) (worse, 0.015), nested ifs, cached L=mpLua, local r copy, Lua() call: all keep the -2 store sunk below the next mpLua load (rel 0.005).

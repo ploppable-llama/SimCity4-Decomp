@@ -1,0 +1,1 @@
+007F6910	noratheexplora	batch46: ported sibling 007F6770 typed rewrite (V2 normal, V3 pn/pf) rel 0.064->0.030. Left: plane-sum fmul order (y first then z), same unsolved pattern as 007F6770.

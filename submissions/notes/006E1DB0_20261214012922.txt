@@ -1,0 +1,1 @@
+006E1DB0	noratheexplora	batch46: n->prev->next = n (or inline ins() helper, prev local) fixes the node link order but swaps ebx/edi for this/msg across the whole function (0.221); oc slot store still differs. Kept draft form.

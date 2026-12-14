@@ -1,0 +1,1 @@
+00603710	noratheexplora	agentF b46: real signature has bool flag (RestoreWindowLocation(cIGZWin*, bool)); bool flag + Get(int*,int*,bool) keeps 0.050 (cleaner, no char cast), y/x order, x,y at top: same. Get vptr edx vs eax rotation remains.

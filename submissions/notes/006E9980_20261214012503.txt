@@ -1,0 +1,1 @@
+006E9980	noratheexplora	batch46: reviewed; eax/edx swap for Get(x,y,1) args vs vptr, covered by earlier notes; not retried.

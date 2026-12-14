@@ -1,0 +1,1 @@
+00768750	noratheexplora	b46-E: fixed wrong code at 0.227 (kept): Balance() was dead after return, Pct() read an uninitialised value, f188/SetAmt order, volatile removed (the 0x9b1552d9 window pointer w now spills differently). The odd 'n >= 0 || n < 12' test is real (jns, then cmp 0xc/jge). What is left is register and slot allocation across the big switch.

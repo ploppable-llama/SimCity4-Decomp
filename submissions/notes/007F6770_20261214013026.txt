@@ -1,0 +1,1 @@
+007F6770	noratheexplora	batch46: z-first terms, constant-first operands, x+(y+z) grouping, pf/pn decl swap: all identical 0.030; scalar locals 0.106. Plane-sum evaluation order unsolved.

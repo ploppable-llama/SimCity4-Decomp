@@ -1,0 +1,1 @@
+00536650	noratheexplora	agentF b46: V3 struct with Length() + Normalize(){len=Length();...} and caller speed=v.Length(); v.Normalize() reproduces the two sqrt slots ([esp+4] + param slot) but stores them in the wrong order and reorders the later speed*K*speed*f mults (rel 0.057); V3 member Normalize returning len stays 0.040. fxch st2/fmul st2 for y*=inv still unsolved.

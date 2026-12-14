@@ -1,0 +1,1 @@
+00519360	noratheexplora	batch46: skipped (1340 B; frame 8 bytes too big from unshared temp slots, earlier clean rewrite went to 0.29).

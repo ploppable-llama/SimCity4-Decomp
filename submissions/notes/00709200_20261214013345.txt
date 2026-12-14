@@ -1,0 +1,1 @@
+00709200	noratheexplora	batch46: px,py declared in their own {} block around the while loop gives the dead-param slot and 0xc frame, rel 0.077->0.026. Left: a held in esi instead of ebp (x/y read order, locals, const& param all identical).

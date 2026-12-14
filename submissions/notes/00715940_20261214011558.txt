@@ -1,0 +1,1 @@
+00715940	noratheexplora	batch46: shift-count forms ((unsigned char)/(char) of layer<<2 or layer*4, char local, operand order, int mask) all leave the extra xor ecx,ecx before mov cl,bl; rel 0.005 unchanged.

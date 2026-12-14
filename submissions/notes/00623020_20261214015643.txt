@@ -1,0 +1,1 @@
+00623020	noratheexplora	agentF b46: fixed H8Rule ctor (orig zeroes a,b,x, not id) -> 0.073. Frame: orig r at frame 0x10 (32 B: id,a,b,x), a 4-byte slot at 0xc, tok 0x30, pair 0x68, frame 0x90; dropping x2 / ret[8] / bigger pair or tok all shift slots worse. cmpsb ecx=14 still unsolved.

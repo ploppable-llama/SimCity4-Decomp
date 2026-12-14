@@ -1,0 +1,1 @@
+007306C0	noratheexplora	b46-E: dead-code hit is a false positive (goto body into do-while). Re-tried char/bool plop x explicit v=0 in the out-of-range arm: 0.166-0.31, none beat 0.123. Left: x/v register swap and 14 extra bytes.

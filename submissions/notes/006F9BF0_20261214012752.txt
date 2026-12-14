@@ -1,0 +1,1 @@
+006F9BF0	noratheexplora	agentD b46: reviewed: natural nested FUN(occ,u,t->f38(),t->f30(),t->f34(&list)) gives the orig call order (f34,f30,f38) but per earlier notes shifts vptr regs; not retried.

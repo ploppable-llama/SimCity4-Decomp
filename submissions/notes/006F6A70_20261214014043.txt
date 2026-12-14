@@ -1,0 +1,1 @@
+006F6A70	noratheexplora	batch46: x,z in their own {} block around the loop, at function top, for(;;) form: all 0.074 (frame order count,z,x,a,b,c vs orig count,a,b,z,x,c); struct pair worse. Stack-slot only.

@@ -1,0 +1,1 @@
+00678000	noratheexplora	batch46: fixed the dead found = r - s.b (was after goto gotit) and dropped the volatiles: rel 0.458 (volatile-free without the fix 0.409). The draft is goto spaghetti around the parameter lookup loop; a structured rewrite (find_first_of, substr, linear name search, throw on unknown) is the next step.

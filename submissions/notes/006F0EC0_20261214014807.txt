@@ -1,0 +1,1 @@
+006F0EC0	noratheexplora	agentF b46: V3 ctor body-assign in all 6 orders and const float& params: 0.061 or worse. Orig uses 2 regs (x,z from ecx, y from edx) and loads a2c into edx after the y store; ours needs a 3rd copy (eax) because a2c takes ecx.

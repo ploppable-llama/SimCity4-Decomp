@@ -1,0 +1,1 @@
+00674140	noratheexplora	batch46: dead-code hit is a false positive (G516_SCALAR macro starts with case). The real problem is the vtable: the original calls property slot 103 (+0x19c) six times (e.g. 0x6745BF, value passed to 0x497520) and the draft never does, so its property interface slot numbering is off; not fixed.

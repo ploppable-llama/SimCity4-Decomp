@@ -1,0 +1,1 @@
+00628BD0	noratheexplora	b46-E: bug-fixed draft at 0.397 (kept, fixes-bug: missing slot-12 calls, uninit sh, rec.kind order). Still generator-shaped (VC macros, GM5 globals); a clean rewrite of AttemptNeighborConnections is the next step.

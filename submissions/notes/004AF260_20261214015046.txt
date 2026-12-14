@@ -1,0 +1,1 @@
+004AF260	noratheexplora	batch46: clean, correct rewrite rel 0.357 (V3 with member operator=, named cell coords). Left: frame layout (original keeps x0/z0/x1/z1/pts in locals, frame 0x40, and uses from's dead slot for the fild temps; ours puts x0/z0 into dead param slots, frame 0x2c) and pos->z loaded before the edge offset product.

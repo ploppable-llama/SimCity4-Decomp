@@ -1,0 +1,1 @@
+006027C0	noratheexplora	agentD b46: tried out-of-line Ref::operator=(IBuf*) (buf = b), buf.Set(b = res->Get()), buf = b = res->Get(), local IRes* r copy: all stay rel 0.004 (push edi before mov ecx,ebp). Pure scheduling difference left.

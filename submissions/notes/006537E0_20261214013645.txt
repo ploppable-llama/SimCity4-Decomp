@@ -1,0 +1,1 @@
+006537E0	noratheexplora	batch46: clean rewrite rel 0.266. Left: begin() result read through eax instead of its return slot (prev V3 should share that slot, frame 0x28 vs 0x20), the height result is forwarded with fst instead of reloading pt->y, bucket scan strength-reduced (original reloads _M_buckets begin per iteration).

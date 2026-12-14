@@ -1,0 +1,1 @@
+004FC440	noratheexplora	batch46: reviewed; only the early-return epilogue eax-set placement remains (covered by earlier notes), not retried.

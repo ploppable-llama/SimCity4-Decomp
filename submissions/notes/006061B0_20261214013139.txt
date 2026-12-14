@@ -1,0 +1,1 @@
+006061B0	noratheexplora	batch46: correct Release-then-null form kept as fixes-bug (0.063); left: o is loaded through ecx then copied to esi. (p=o)!=0 in condition, inverted if, goto skip: same 0.063.

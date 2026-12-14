@@ -1,0 +1,1 @@
+0075ABA0	noratheexplora	agentD b46: reviewed: idx reloaded from its arg slot into ebx/edi (regalloc) plus loop padding; no new lever; skipped.

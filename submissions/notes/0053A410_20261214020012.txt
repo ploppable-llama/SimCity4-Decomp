@@ -1,0 +1,1 @@
+0053A410	noratheexplora	batch46: the four stores after return 1 (0x218 = -1.0f, 0x208/0x20c/0x210 copies of 0x1f0..0x1f8) run in the middle of the original (0x53A9A1..0x53AA31), not at the end; the macro draft needs a structured rewrite, not attempted (2110 B).

@@ -1,0 +1,1 @@
+0054FC30	noratheexplora	agentF b46: assign-in-if t, early 'if(!t) return best', dir copied to a local, single tail return: 0.055 or worse. Left: orig holds best=0 in ebp for the null return and t in edi (spilled), ours t in ebp.

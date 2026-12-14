@@ -1,0 +1,1 @@
+00730A80	noratheexplora	batch46: map[k] = Ent15(a1,a2,a5) / named ctor temp: same 0.042; map[k].Set() and Ent& field stores: 0.051. ecx/edx naming left.

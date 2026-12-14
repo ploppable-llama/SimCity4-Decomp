@@ -1,0 +1,1 @@
+006F2C60	noratheexplora	agentF b46: STLport _M_skip_to_next shape (bkt_num + separate bucket_count, local i=0, while(i==0 && ++bk<sz)), as inline Skip() helper or inline block, and old=node;node=node->next form: all ~0.17 (loses the ebp=0 constant reg, size still CSEd). Draft's 0.051 stays best.

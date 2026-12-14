@@ -1,0 +1,1 @@
+00417AF0	noratheexplora	b46-E: skipped for time. It is a 2.5 KB cheat/command-string dispatcher (cRZString built from the args, then a chain of cRZString::CompareCaseInsensitive at 0x90ec57 against the strings at 0xb20860...) with 130 calls. The best draft uses volatile and misses the virtual calls in slots 7/10/14/16/18, so it needs a full rewrite from the asm.

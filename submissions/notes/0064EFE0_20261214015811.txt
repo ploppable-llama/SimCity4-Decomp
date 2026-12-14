@@ -1,0 +1,1 @@
+0064EFE0	noratheexplora	agentF b46: reviewed; first max branch-load vs pointer-select already exhausted by 3 earlier attempts, no new idea tried.

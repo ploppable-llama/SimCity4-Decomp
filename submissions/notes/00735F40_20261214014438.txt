@@ -1,0 +1,1 @@
+00735F40	noratheexplora	batch46: f9c = 1.0f (plain, W_prmw, one/zero locals in the identity ctor), W_prmw or chained-assign rows for the 2nd matrix: all 0.342 (esi/edi swap); f9c = m.r[0].x stays best 0.058. Register-only.

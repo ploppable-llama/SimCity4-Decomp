@@ -1,0 +1,1 @@
+007241B0	noratheexplora	agentD b46: (callee 0045D460 is hashtable::erase, not insert.) Tried forceinline Er(unsigned k) member, Er(hash,b,cx,cz) helper, braced {k1}/{k2} blocks, and moving IUnk* t out of its block to any/loop/QI scope: all shrink or reshuffle the frame (0.071-0.075). Best stays 0.005 (k1 slot 18 vs 1c).

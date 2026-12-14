@@ -1,0 +1,1 @@
+00744220	noratheexplora	batch46: f7c + (float)Uniform, h + r order, node pointer local, double h with float copy: all 0.087 with a single SetH (two SetH calls keep 0.043). fld h hoist unresolved.

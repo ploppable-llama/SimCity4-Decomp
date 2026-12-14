@@ -1,0 +1,1 @@
+0049E800	noratheexplora	b46-E: correct rewrite at 0.473 (kept, fixes-bug: draft had wrong lock/flag offsets and GetBounds slot). Left: this in edi vs esi, frame 4 bytes short (orig has an unused slot at esp+0x24), fild ordering of the 4 bounds; decl orders/Vec scopes tried.

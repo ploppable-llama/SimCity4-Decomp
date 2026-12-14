@@ -1,0 +1,1 @@
+006F1F30	noratheexplora	batch46: final state=2 test via cRect::Contains(cx,cy) / Contains(0,0) (0.090) and comparing against the just-zeroed cx,cy members (0.068, same): the orig memory re-reads of r are not reproduced.

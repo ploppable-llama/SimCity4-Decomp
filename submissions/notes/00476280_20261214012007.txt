@@ -1,0 +1,1 @@
+00476280	noratheexplora	b46-E: clean rewrite at 0.232 (kept). Left: register/slot choice: original keeps d1 in edi, mn in ebp, sum/count in frame; ours swaps edi/ebp and spills sum into mn's param slot. Loop forms, decl order, pointer mn, v temp: no effect or worse.

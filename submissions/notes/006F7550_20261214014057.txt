@@ -1,0 +1,1 @@
+006F7550	noratheexplora	agentF b46: CellCenter as free fn (ptr, ref, ptr-to-ptr), out-param/ref-out member, Sz() wrapper, direct expression: best stays 0.070; add edi,eax operand order + vtable-through-ecx copy unchanged.

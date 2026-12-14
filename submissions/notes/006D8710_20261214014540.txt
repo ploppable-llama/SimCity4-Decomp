@@ -1,0 +1,1 @@
+006D8710	noratheexplora	agentF b46: inline In(x,y) bounds member, px/py locals from path, Cell ctor push_front(Cell(x,y,c)): 0.078 or worse. Left: p in ecx vs eax at cell lookup, push_front loads _M_first into ecx before cmp (ours cmp eax,[esi+4]).

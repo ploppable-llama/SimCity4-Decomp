@@ -1,0 +1,1 @@
+0052C020	noratheexplora	batch46: m=mode at top with goto-skip, with cached cur local, ternary init: all 0.097-0.139 (ebx/ebp swap). Register allocation unsolved.

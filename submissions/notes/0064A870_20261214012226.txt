@@ -1,0 +1,1 @@
+0064A870	noratheexplora	agentB b46: int-punned conditional min/max copies (*(int*)&lo.x = *(int*)&e.x) and bp[j] refs also unroll x4 (rel 0.66-0.72); the int store type does not make cl treat lo/hi stores as aliasing v->e. Orig reloads only v->e (begin cached in ebp) each iteration.

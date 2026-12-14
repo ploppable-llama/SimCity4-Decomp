@@ -1,0 +1,1 @@
+0060C9B0	noratheexplora	agentF b46: separate float locals (all 6 orders) and int ori instead of struct copy: stack layout shuffles (rel >= 0.36). Struct p with y,z,x copy stays best; left is load/store scheduling + eax/edx vtable reg.

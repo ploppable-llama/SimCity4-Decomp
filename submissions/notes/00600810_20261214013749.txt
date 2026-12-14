@@ -1,0 +1,1 @@
+00600810	noratheexplora	b46-E: dead 's.vt = ...' after return is harmless (orig also drops the dead vtable store of s, frees its buffer only); no code missing. Not reworked: remaining diffs are register/slot choices around the find/erase loop.
