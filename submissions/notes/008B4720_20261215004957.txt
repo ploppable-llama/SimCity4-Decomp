@@ -1,0 +1,1 @@
+008B4720	noratheexplora	b67: 0.116 - the draft destroyed o twice (explicit o.~Obj22() plus scope exit); unused volatile VF macro dropped. Left: orig pushes ebx/ebp/edi before the level test (ours after), list link store order; reordering links, goto tail: no change.

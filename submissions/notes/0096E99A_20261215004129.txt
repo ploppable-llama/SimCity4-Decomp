@@ -1,0 +1,1 @@
+0096E99A	noratheexplora	b67: header pointer local, != false, == true: zero register stays edi (orig ebx) and test al,al (orig cmp al,bl).

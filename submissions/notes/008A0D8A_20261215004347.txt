@@ -1,0 +1,1 @@
+008A0D8A	noratheexplora	b67: 0.069 with plain while loops (while (*p == ' ' && i < 0x200) {...}; for (; n < max;)). Left: key goes to ebx (orig esi) and the zero to edi before T1Find; declaring i/n before the call grows it to 136 B.

@@ -1,0 +1,1 @@
+008A0F13	noratheexplora	b67: original passes the key string to T1Find (0x89FAA5) in esi (custom /GL-style register convention, mov esi,0xAC7234); the draft's T1_FindKey(0, end) has no such arg, so the register choice follows from that; not fixable in plain C++ here.

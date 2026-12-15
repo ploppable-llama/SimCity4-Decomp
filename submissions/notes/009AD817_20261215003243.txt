@@ -1,0 +1,1 @@
+009AD817	noratheexplora	b67: natural if/else (0.509), inverted if so bypass is last (0.494), while(total<w && x>=0) (0.391): all worse than the goto draft; zero-register edi not reproduced. 009AE48F is the same shape.

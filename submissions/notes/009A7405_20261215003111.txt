@@ -1,0 +1,1 @@
+009A7405	noratheexplora	b67: ebp frame persists: left=GetW()-bar->GetW() expr, fn-scope locals, cRZRect locals, self=this local, inline BarWin helper all keep push ebp frame (o2 flags drop it but rel 0.63).

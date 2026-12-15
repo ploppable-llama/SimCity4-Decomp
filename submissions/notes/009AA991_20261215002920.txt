@@ -1,0 +1,1 @@
+009AA991	noratheexplora	b67: 0.196 submitted (RectHas forceinline wrapper). ebx/edi swap left: decl scope/order, while/for loops, && chain, no-win local, PlaceWin inline, ref/ptr/point wrappers all keep win=ebx; x,y locals used in both Contains and Slot106 flip the regs but spill x,y (0.214).

@@ -1,0 +1,1 @@
+00971B1D	noratheexplora	b67: 0.269 (hash iterator from recordIndex->find(k) as in 00971FE2, tSpan copy). Left: original keeps key in esi only up to the KeyTGI copy and reloads [ebp+8] later, info in edi; a forceinline RemoveIndexed helper (0.312) and a KeyTGI temp in find (0.427) are worse.

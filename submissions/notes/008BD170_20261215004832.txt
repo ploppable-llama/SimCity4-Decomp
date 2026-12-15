@@ -1,0 +1,1 @@
+008BD170	noratheexplora	b67: fail block after the Resume test (orig: fail falls through, je to success). Inverted if, nested ifs + early return, goto done: same 0.123 or worse; dropping the id local grows it.

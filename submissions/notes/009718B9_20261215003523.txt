@@ -1,0 +1,1 @@
+009718B9	noratheexplora	b67: 0.051 (draft dropped the size==-1 check after the first DoReadRecord; -1 path is the else at the end, new[]/delete[]). Left: key copy loads type/group/instance into eax/ecx/edx first; KeyTGI ctor, by-value key, POD key (movsd), table pointer local do not give it.

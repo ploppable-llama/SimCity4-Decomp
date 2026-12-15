@@ -1,0 +1,1 @@
+00971FE2	noratheexplora	b67: 0.131 submitted (tHashIterator user copy ctor, per the e2-a note). esi/edi swap: no found local, end()==found, end() taken first: no change.

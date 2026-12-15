@@ -1,0 +1,1 @@
+009725FB	noratheexplora	b67 looked only: original frees the needle buffer (ebx) with no null test while the haystack dtor tests it, and keeps result in memory, needle.start in ebx; not tried further.

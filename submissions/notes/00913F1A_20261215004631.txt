@@ -1,0 +1,1 @@
+00913F1A	noratheexplora	b67: hoisting count = arguments.size() gives the original's single idiv (226 B, rel 0.112 same); left: orig keeps count in edi and i in [ebp-4], ours the reverse; i/c at function scope, ++i, nested ifs: no change.

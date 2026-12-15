@@ -1,0 +1,1 @@
+0096F9AB	noratheexplora	b67: with the key ctor (0.204): nested if instead of continue, list/filter copied to locals, key declared outside the loop all keep list=edi/filter=esi.
