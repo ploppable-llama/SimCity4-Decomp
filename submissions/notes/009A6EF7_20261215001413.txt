@@ -1,0 +1,1 @@
+009A6EF7	noratheexplora	Tried ref/ptr slot for scrollImageV (no change), bar as reference to scrollBarV (0.489: then-branch vptr then comes from the member). Original: then-branch vptr from local bar (edi) but this reloaded from +0x26c after GetRect; this in ebx, image in esi; ours this esi, image edi.

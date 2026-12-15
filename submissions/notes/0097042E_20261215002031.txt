@@ -1,0 +1,1 @@
+0097042E	noratheexplora	goto form matches the draft (0.246); left: key param in edi vs ebx (map/main temps share the other). find==, key ref, double find: no help.

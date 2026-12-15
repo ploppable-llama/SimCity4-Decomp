@@ -1,0 +1,1 @@
+0099EA70	noratheexplora	b66: size.height store scheduled before the GetRect vptr load in ours. Tried ctor for size/surfaceSize, Size() returning struct, surface local: no better than 0.005.

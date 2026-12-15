@@ -1,0 +1,1 @@
+009CE9C0	noratheexplora	Register swap only (eax/edx for the two vptr loads after GetTextEdit()->AsIGZWin()). switch form needed (if gives cmp). Tried: if/ternary/ref/local placement/temp te/negated branches/accumulate x: all 0.122 or worse.

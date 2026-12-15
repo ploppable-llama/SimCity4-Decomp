@@ -1,0 +1,1 @@
+009AD6FA	noratheexplora	0.238->0.065: entry in a local, Lookup out via param c, Measure result in param b (unsigned >0 test), fmt.field0 read twice (no font local), Method9AD684(a) into its own var first. Left: that var lands in a's slot ([ebp+8]) instead of pushing eax; direct call-arg form makes cl hoist start/vptr before the call (0.24).

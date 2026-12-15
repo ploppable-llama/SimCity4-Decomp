@@ -1,0 +1,1 @@
+009C993A	noratheexplora	Tried obj134 as wrapper with operator-> used directly (0.54), reference local, negated branch: worse. Original keeps ebp=&obj134 only inside the img block, ebx zero set after the first call.

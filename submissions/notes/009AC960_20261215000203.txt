@@ -1,0 +1,1 @@
+009AC960	noratheexplora	0.196->0.095 clean rewrite from the 009AC519 (SetCellFormat) template types: positive outer if. Left: original spills this to [ebp-8] and keeps the cell map (this+0x1e4) in ebx; ours keeps this in ebx, map in edi. map local / self local / cell at top / gotos: no better.

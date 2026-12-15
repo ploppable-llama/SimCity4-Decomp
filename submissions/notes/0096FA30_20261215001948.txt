@@ -1,0 +1,1 @@
+0096FA30	noratheexplora	Tried iterator outside a lock scope (0.167), comma temp holder (0.208), find()!=end() (0.149), local it + != end (0.277). The compare after Unlock is not reproduced.

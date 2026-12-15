@@ -10,14 +10,15 @@
 #include <list>
 #include <map>
 #include <algorithm>
+#include <math.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 
 class cIGZString : public cIGZUnknown
 {
 public:
-	virtual void FromChar(const char *otherStr) = 0;
 	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
+	virtual void FromChar(const char *otherStr) = 0;
 	virtual const char *ToChar() const = 0;
 	virtual const char *Data() const = 0;
 	virtual uint32_t Strlen() const = 0;
@@ -99,12 +100,11 @@ struct cRZRect
 		bottom += dy;
 	}
 	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
+	char Contains43FDE0(int32_t x, int32_t y) const;   // 0x0043FDE0
 	char Unknown7C1870() const;   // 0x007C1870
 	void Inset(int32_t dx, int32_t dy) { left += dx; right -= dx; top += dy; bottom -= dy; }
 	void Unknown776F50(int32_t a, int32_t b);   // 0x00776F50
 	cRZRect *Unknown798090(cRZRect *out, const cRZRect *origin) const;   // 0x00798090
-	bool Intersect(const cRZRect *a, const cRZRect *b);   // 0x0048ED90
-	char ContainsInclusive(int32_t x, int32_t y) const;   // 0x0043FDE0
 
 	int32_t left, top, right, bottom;
 };
@@ -745,6 +745,9 @@ public:
 	void InvalidateParentChain();
 	bool FocusWindow(cIGZWin *win);
 	bool SetFillColorCall(uint32_t color);   // 0x0099BF5E (the direct call)
+	bool IsMouseCaptured();   // 0x0099BE0A
+	bool CaptureMouse();   // 0x0099BDFE
+	bool ReleaseMouse();   // 0x0099BE1E
 
 protected:
 	cIGZWinMgr *winMgr;                       // +0x04
@@ -786,6 +789,7 @@ protected:
 
 #include <string>
 #include <algorithm>
+#include <math.h>
 #pragma warning(disable: 4716)
 
 // ---- cGZWinGrid (name from the Mac build symbols; interface ID 0xDAA6B9BE =
@@ -793,6 +797,70 @@ protected:
 // FIRST base (cIGZWinGrid at +0, cGZWin at +4, own members from +0xDC). cGZWin
 // overrides are compiled with `this` at +4. Interface slots are numbered; the
 // ones the code makes clear carry the Mac symbol names (inferred).
+
+struct cBitFlags
+{
+	uint32_t value;
+	operator uint32_t() const { return value; }
+	cBitFlags &operator=(uint32_t v) { value = v; return *this; }
+	void Toggle(uint32_t bit) { value = (value & bit) ? (value & ~bit) : (value | bit); }
+};
+
+// (members with destructors, as the grid's destructor shows them; each
+// destructor is a function of its own)
+struct cMember170 { ~cMember170(); uint8_t d[0x1C]; int32_t selectionRule; int32_t maxSelection; };   // 0x00A6D837
+struct cSelCell { int32_t col, row; };
+struct cSelNode { cSelNode *next; cSelNode *prev; cSelCell cell; };
+struct cSelIter
+{
+	cSelNode *node;
+	cSelIter(cSelNode *n) : node(n) {}
+	cSelIter(const cSelIter &o) : node(o.node) {}
+	cSelNode *operator->() const { return node; }
+	bool operator!=(const cSelIter &o) const { return node != o.node; }
+	cSelIter &operator++() { node = node->next; return *this; }
+	cSelIter operator++(int) { cSelIter t = *this; node = node->next; return t; }
+};
+struct cMember194;
+struct cMember194
+{
+	~cMember194();   // 0x0096EDBC
+	cSelNode *head;
+	cSelIter begin() { return cSelIter(head->next); }
+	cSelIter end() { return cSelIter(head); }
+	int32_t size();
+	void push_back(const cSelCell &cell);   // 0x0089408D
+	cSelIter erase(cSelIter it);   // 0x00949259
+};
+__forceinline int32_t SelDistance(cSelIter first, cSelIter last) { int32_t n = 0; while (first != last) { ++first; ++n; } return n; }
+__forceinline int32_t cMember194::size() { return SelDistance(begin(), end()); }
+   // 0x0096EDBC
+struct cGridSet22C { ~cGridSet22C(); uint8_t d[0xC]; };   // 0x009A8FBE
+struct cGridSet25X { ~cGridSet25X(); uint8_t d[0xC]; };   // 0x009A8FD5
+struct cGridMap2A8 { ~cGridMap2A8(); uint8_t d[0xC]; };   // 0x00671290
+struct cGridRowsA { cGridRowsA(); ~cGridRowsA(); uint8_t d[0xC]; };   // 0x009AB80B (ctor 0x009AB992)
+struct cGridRowsB { ~cGridRowsB(); uint8_t d[0xC]; };   // 0x009AB822
+struct cGridMatrixA
+{
+	cGridMatrixA();   // 0x009ABB63
+	~cGridMatrixA() { Reset(); }
+	bool Reset();         // 0x009AB9AB
+	void ClearRows();     // 0x009AB5C1
+	cGridRowsA rows;
+	int32_t cellCount;
+	int32_t rowMin, rowMax, colMin, colMax;
+	bool fixed;
+};
+struct cGridMatrixB
+{
+	~cGridMatrixB() { Reset(); }
+	bool Reset();         // 0x009AB9C5
+	void ClearRows();     // 0x009AB5EA
+	cGridRowsB rows;
+	int32_t cellCount;
+	int32_t rowMin, rowMax, colMin, colMax;
+	bool fixed;
+};
 
 class cIGZFont : public cIGZUnknown
 {
@@ -857,7 +925,7 @@ public:
 	virtual bool Slot41(int32_t *cells, int32_t *count) = 0;   // 41
 	virtual bool Slot42(int32_t *column, int32_t *row) = 0;   // 42
 	virtual bool Slot43(int32_t a, int32_t b) = 0;   // 43
-	virtual bool Slot44(int32_t a, int32_t b, int32_t c) = 0;   // 44
+	virtual bool Slot44(int32_t a, int32_t b, bool c) = 0;   // 44
 	virtual bool Slot45(int32_t a, int32_t b) = 0;   // 45
 	virtual bool Slot46() = 0;   // 46
 	virtual bool EnableFixedRanges(bool columns, bool rows) = 0;   // 47
@@ -897,14 +965,14 @@ public:
 	virtual bool SetHeadingB(int32_t index, cIGZString *text) = 0;   // 81
 	virtual bool ClearHeadingsB() = 0;   // 82
 	virtual bool ClearHeadingsA() = 0;   // 83
-	virtual bool Slot84(int32_t a, int32_t b, struct cGridFormatBase *out) = 0;   // 84
+	virtual bool Slot84(int32_t a, int32_t b, cCellFormat *out) = 0;   // 84
 	virtual void Slot85() = 0;   // 85
-	virtual void Slot86() = 0;   // 86
+	virtual bool Slot86(int32_t a, int32_t b) = 0;   // 86
 	virtual bool Slot87(int32_t a, int32_t b) = 0;   // 87
 	virtual bool Slot88(int32_t a, int32_t b) = 0;   // 88
 	virtual bool Slot89(int32_t a, int32_t b, int32_t c) = 0;   // 89
-	virtual void Slot90() = 0;   // 90
-	virtual void Slot91() = 0;   // 91
+	virtual bool Slot90(int32_t a, int32_t b, cIGZUnknown *font) = 0;   // 90
+	virtual bool Slot91(int32_t a, int32_t b, int32_t idx, int32_t value) = 0;   // 91
 	virtual void Slot92() = 0;   // 92
 	virtual void Slot93() = 0;   // 93
 	virtual void Slot94() = 0;   // 94
@@ -913,8 +981,8 @@ public:
 	virtual bool Slot97(int32_t x, int32_t y, int32_t w, int32_t h) = 0;   // 97
 	virtual bool Slot98() = 0;   // 98
 	virtual void Slot99() = 0;   // 99
-	virtual void Slot100() = 0;   // 100
-	virtual void Slot101() = 0;   // 101
+	virtual bool Slot100(int32_t first, int32_t count, int32_t mode) = 0;   // 100
+	virtual bool Slot101(int32_t first, int32_t count, int32_t mode) = 0;   // 101
 	virtual void Slot102() = 0;   // 102
 	virtual void Slot103() = 0;   // 103
 	virtual bool IsCellVisible(int32_t column, int32_t row) = 0;   // 104
@@ -923,14 +991,14 @@ public:
 	virtual bool GetFirstVisibleCell(int32_t *column, int32_t *row) = 0;   // 107
 	virtual bool SetFirstVisibleCell(int32_t column, int32_t row) = 0;   // 108
 	virtual bool GetVisibleColumnAndRowCount(float *columns, float *rows) = 0;   // 109
-	virtual void Slot110() = 0;   // 110
+	virtual bool Slot110(int32_t x, int32_t z, int32_t *kind, int32_t *cell) = 0;   // 110
 	virtual bool Slot111(int32_t a, int32_t b, cIGZString *out) = 0;   // 111
 	virtual void Slot112() = 0;   // 112
 	virtual bool Slot113(int32_t a, int32_t b, uint32_t *out) = 0;   // 113
 	virtual void Slot114() = 0;   // 114
 	virtual bool Slot115(int32_t a, int32_t b, uint32_t *out) = 0;   // 115
 	virtual void Slot116() = 0;   // 116
-	virtual bool Slot117(cIGZUnknown *obj, int32_t key, int32_t *outA, int32_t *outB) = 0;   // 117
+	virtual void Slot117() = 0;   // 117
 	virtual void Slot118() = 0;   // 118
 	virtual bool Slot119(int32_t a, int32_t b, cIGZUnknown *object) = 0;   // 119
 	virtual cIGZUnknown * GetCellExtraData(int32_t column, int32_t row) = 0;   // 120
@@ -946,7 +1014,7 @@ public:
 	virtual bool SetExtraDataObject(cIGZUnknown *object) = 0;   // 130
 	virtual void Slot131() = 0;   // 131
 	virtual void Slot132() = 0;   // 132
-	virtual void Slot133() = 0;   // 133
+	virtual bool Slot133(const char *s, int32_t len, int32_t a, int32_t b, int32_t c, int32_t d, int32_t *outA, int32_t *outB, bool exact) = 0;   // 133
 	virtual bool SetBuffer168(cIGZUnknown *buffer) = 0;   // 134
 	virtual bool GetBufferToDrawTo(cIGZBuffer **buffer, cRZRect *rect) = 0;   // 135
 	virtual bool SetScrollBarImageVertical(cIGZUnknown *image, const cRZRect *area) = 0;   // 136
@@ -968,9 +1036,17 @@ public:
 	virtual bool GZPaint();
 	virtual void SetFillColorNative(uint32_t color);
 	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta);
+	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
+	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
 	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
 	virtual bool GZOnSetFocus(cIGZWin *lostFocus);
 	virtual bool GZOnKillFocus(cIGZWin *gainedFocus);
+	virtual bool GZOnCharacter(uint8_t character);
+	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
+	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
 	virtual ~cGZWinGrid();
 	virtual bool Initialize();   // 3
 	virtual void Slot04();   // 4
@@ -1013,7 +1089,7 @@ public:
 	virtual bool Slot41(int32_t *cells, int32_t *count);   // 41
 	virtual bool Slot42(int32_t *column, int32_t *row);   // 42
 	virtual bool Slot43(int32_t a, int32_t b);   // 43
-	virtual bool Slot44(int32_t a, int32_t b, int32_t c);   // 44
+	virtual bool Slot44(int32_t a, int32_t b, bool c);   // 44
 	virtual bool Slot45(int32_t a, int32_t b);   // 45
 	virtual bool Slot46();   // 46
 	virtual bool EnableFixedRanges(bool columns, bool rows);   // 47
@@ -1053,14 +1129,14 @@ public:
 	virtual bool SetHeadingB(int32_t index, cIGZString *text);   // 81
 	virtual bool ClearHeadingsB();   // 82
 	virtual bool ClearHeadingsA();   // 83
-	virtual bool Slot84(int32_t a, int32_t b, struct cGridFormatBase *out);   // 84
+	virtual bool Slot84(int32_t a, int32_t b, cCellFormat *out);   // 84
 	virtual void Slot85();   // 85
-	virtual void Slot86();   // 86
+	virtual bool Slot86(int32_t a, int32_t b);   // 86
 	virtual bool Slot87(int32_t a, int32_t b);   // 87
 	virtual bool Slot88(int32_t a, int32_t b);   // 88
 	virtual bool Slot89(int32_t a, int32_t b, int32_t c);   // 89
-	virtual void Slot90();   // 90
-	virtual void Slot91();   // 91
+	virtual bool Slot90(int32_t a, int32_t b, cIGZUnknown *font);   // 90
+	virtual bool Slot91(int32_t a, int32_t b, int32_t idx, int32_t value);   // 91
 	virtual void Slot92();   // 92
 	virtual void Slot93();   // 93
 	virtual void Slot94();   // 94
@@ -1069,8 +1145,8 @@ public:
 	virtual bool Slot97(int32_t x, int32_t y, int32_t w, int32_t h);   // 97
 	virtual bool Slot98();   // 98
 	virtual void Slot99();   // 99
-	virtual void Slot100();   // 100
-	virtual void Slot101();   // 101
+	virtual bool Slot100(int32_t first, int32_t count, int32_t mode);   // 100
+	virtual bool Slot101(int32_t first, int32_t count, int32_t mode);   // 101
 	virtual void Slot102();   // 102
 	virtual void Slot103();   // 103
 	virtual bool IsCellVisible(int32_t column, int32_t row);   // 104
@@ -1079,14 +1155,14 @@ public:
 	virtual bool GetFirstVisibleCell(int32_t *column, int32_t *row);   // 107
 	virtual bool SetFirstVisibleCell(int32_t column, int32_t row);   // 108
 	virtual bool GetVisibleColumnAndRowCount(float *columns, float *rows);   // 109
-	virtual void Slot110();   // 110
+	virtual bool Slot110(int32_t x, int32_t z, int32_t *kind, int32_t *cell);   // 110
 	virtual bool Slot111(int32_t a, int32_t b, cIGZString *out);   // 111
 	virtual void Slot112();   // 112
 	virtual bool Slot113(int32_t a, int32_t b, uint32_t *out);   // 113
 	virtual void Slot114();   // 114
 	virtual bool Slot115(int32_t a, int32_t b, uint32_t *out);   // 115
 	virtual void Slot116();   // 116
-	virtual bool Slot117(cIGZUnknown *obj, int32_t key, int32_t *outA, int32_t *outB);   // 117
+	virtual void Slot117();   // 117
 	virtual void Slot118();   // 118
 	virtual bool Slot119(int32_t a, int32_t b, cIGZUnknown *object);   // 119
 	virtual cIGZUnknown * GetCellExtraData(int32_t column, int32_t row);   // 120
@@ -1102,7 +1178,7 @@ public:
 	virtual bool SetExtraDataObject(cIGZUnknown *object);   // 130
 	virtual void Slot131();   // 131
 	virtual void Slot132();   // 132
-	virtual void Slot133();   // 133
+	virtual bool Slot133(const char *s, int32_t len, int32_t a, int32_t b, int32_t c, int32_t d, int32_t *outA, int32_t *outB, bool exact);   // 133
 	virtual bool SetBuffer168(cIGZUnknown *buffer);   // 134
 	virtual bool GetBufferToDrawTo(cIGZBuffer **buffer, cRZRect *rect);   // 135
 	virtual bool SetScrollBarImageVertical(cIGZUnknown *image, const cRZRect *area);   // 136
@@ -1111,28 +1187,30 @@ public:
 	virtual bool MakeDropDown();   // 139
 	virtual bool GetMatrixData(void **matrix);   // 140
 	virtual bool Slot141(int32_t index);   // 141
+	bool Method9ABAEF();   // 0x009ABAEF
+	bool Method9A82C6();   // 0x009A82C6
+	bool Method9A6FD7(int32_t vertical, int32_t horizontal);   // 0x009A6FD7
 	void Method9A5CEE();   // 0x009A5CEE
+	bool Method9A71FD();
+	bool Method9A7405();
+	void Method9A85B6(uint32_t key, uint32_t modifiers);   // 0x009A85B6
 	bool Method9A7178(bool vertical, bool horizontal);   // 0x009A7178
-	void Method9AAB01(int32_t a, int32_t b, void *p, int32_t flag);   // 0x009AAB01
+	bool Method9AAB01(int32_t a, int32_t b, void *p, bool flag);   // 0x009AAB01
 	void Method9AEE63();   // 0x009AEE63
+	void Method9ACD43(int32_t first, int32_t count, int32_t value);   // 0x009ACD43
+	void Method9ACC5A(int32_t first, int32_t count, int32_t value);   // 0x009ACC5A
 	int32_t Method9AD684(int32_t index);   // 0x009AD684
 	int32_t Method9AE387(int32_t index);   // 0x009AE387
 	void Finalize();   // 0x009A5CD7
-	void Method9A60BB(struct cGridCellPaint *p);   // 0x009A60BB
-	bool CopyCellData(int32_t fromColumn, int32_t fromRow, int32_t toColumn, int32_t toRow, bool copy);   // 0x009AD512
-	bool Method9AB46A(int32_t a, int32_t b, void *srcp, int32_t c, int32_t d, void *destp);   // 0x009AB46A
-	void Method9A8F7A(void *entry);   // 0x009A8F7A
-	void PlaceWindowInCell(int32_t column, int32_t row, cIGZWin *win, bool sizeW, bool sizeH);   // 0x009A6C45
-	bool Method9A6FD7(bool vertical, bool horizontal);   // 0x009A6FD7
-	void Method9ACD43(int32_t first, int32_t count, int32_t value);   // 0x009ACD43
-	void Method9ACC5A(int32_t first, int32_t count, int32_t value);   // 0x009ACC5A
-	int32_t Method9AD6FA(int32_t a, int32_t b, struct cGridCellEntry *e);   // 0x009AD6FA
 	void RequestRedraw();   // 0x009A5FAA
 	void ScrollPageVertically(bool backward);   // 0x009A5F23
 	void ScrollPageHorizontally(bool backward);   // 0x009A5F48
+	bool Method9AE282(int32_t a, int32_t b, int32_t mode);   // 0x009AE282
+	bool Method9AE2EF(int32_t a, int32_t b, int32_t mode);   // 0x009AE2EF
+	void Method9ADE44(int32_t col, int32_t a, int32_t b, int32_t mode);   // 0x009ADE44
 
 protected:
-	uint32_t flags;   // +0xDC
+	cBitFlags flags;   // +0xDC
 	int32_t unknownE0;   // +0xE0
 	uint8_t layoutDirty;   // +0xE4
 	uint8_t padE5[3];
@@ -1162,18 +1240,25 @@ protected:
 	int32_t recentRow;   // +0x160
 	cIGZUnknown * bitmap164;   // +0x164
 	cIGZUnknown * buffer168;   // +0x168
-	uint8_t pad16C[28];
-	int32_t extraKind;   // +0x188
-	int32_t selectionRuleA;   // +0x18C
-	int32_t selectionRuleB;   // +0x190
-	uint8_t pad194[4];
+	uint8_t pad16C[4];
+	cMember170 m170;   // +0x170
+	cMember194 m194;   // +0x194
 	int32_t defaultTextAlignment;   // +0x198
-	uint8_t pad19C[72];
-	uint32_t matrixData;   // +0x1E4
-	uint8_t pad1E8[32];
+	cGridMatrixA m19C;   // +0x19C
+	cGridMatrixA m1C0;   // +0x1C0
+	cGridMatrixB m1E4;   // +0x1E4
 	cIGZFont * defaultFont;   // +0x208
 	uint32_t fontColors[6];   // +0x20C
-	uint8_t pad224[68];
+	uint8_t pad224[8];
+	cGridSet22C set22C;   // +0x22C
+	int32_t lastKind;   // +0x238
+	int32_t lastCellA;   // +0x23C
+	int32_t lastCellB;   // +0x240
+	int32_t lastKind2;   // +0x244
+	int32_t lastCell2A;   // +0x248
+	int32_t lastCell2B;   // +0x24C
+	cGridSet25X set250;   // +0x250
+	cGridSet25X set25C;   // +0x25C
 	cIGZUnknown * extraObject;   // +0x268
 	cIGZUnknown * scrollBarV;   // +0x26C
 	cIGZUnknown * scrollBarH;   // +0x270
@@ -1182,610 +1267,327 @@ protected:
 	cRZRect scrollAreaV;   // +0x27C
 	cRZRect scrollAreaH;   // +0x28C
 	uint32_t soundIDs[3];   // +0x29C
-	uint8_t pad2A8[24];
+	cGridMap2A8 m2A8;   // +0x2A8
+	cGridMap2A8 m2B4;   // +0x2B4
 	cCellFormat cellFormat;   // +0x2C0
 };
 #pragma code_seg()
-
-// (helpers the slots below only call: the maps inside the grid, at offsets of
-// its object; each is a plain member function of the original)
-struct cGridCellMap
+struct cGridSelNode
 {
-	bool Lookup(int32_t a, int32_t b, void *out);   // 0x009A9BD7
-	int32_t Method9A9B9E(int32_t index);   // 0x009A9B9E
-	int32_t Method9A92DB(int32_t lo, int32_t hi, int32_t a, int32_t b, void *buffer);   // 0x009A92DB
-	int32_t Method9A9B7D(int32_t index);   // 0x009A9B7D
-	bool Insert(int32_t a, int32_t b, void *format, int32_t flag);   // 0x009AC02F
-	bool InsertEntry(int32_t a, int32_t b, struct cGridCellEntry **entry, int32_t flag);   // 0x009AC157
-	bool Method9AB6B4(int32_t a, int32_t b, void *out);   // 0x009AB6B4
-	int32_t Method9A91D4(int32_t *p);   // 0x009A91D4
-	int32_t Method9A917D(int32_t *p);   // 0x009A917D
-	int32_t Method9A9225(int32_t *p);   // 0x009A9225
-	int32_t Method9A91A6(int32_t *p);   // 0x009A91A6
-};
-struct cGridHeadingMap
-{
-	cIGZString *Lookup(int32_t *key);   // 0x00671F80
-	void Clear();                             // 0x0066F8A0
-};
-struct cGridIndexMap
-{
-	int32_t &Lookup(int32_t *key);   // 0x0096A7B0
-};
-struct cGridCellEntry
-{
-	int32_t type;
-	int32_t pad4[2];
-	uint32_t value;
-	uint32_t pad10;
-	cIGZUnknown *extra;
-};
-struct cGridListNode
-{
-	cGridListNode *next;
-};
-
-#define GRID_AT(type, offset) (reinterpret_cast<type *>(reinterpret_cast<char *>(this) + (offset)))
-
-
-// (the format of one grid row/column/cell: 0x28 bytes, constructor 0x009A5BF2
-// for the 0x24-byte base, 0x009A5C36 for this one)
-struct cGridFormatBase
-{
-	__declspec(noinline) cGridFormatBase();   // 0x009A5BF2
-	int32_t field0;
-	int32_t colors[6];
-	uint8_t f1C; bool f1D; uint8_t f1E, f1F;
-	int32_t f20;
-};
-struct cGridFormat : public cGridFormatBase
-{
-	cGridFormat();   // 0x009A5C36
-	cGridFormat(const cGridFormat &src);   // 0x009A5C4A
-	int16_t w24, w26;
-};
-
-
-// (the surface a cell is measured against: slots 6 and 7 give the two extents)
-class cIGZCellTarget : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual int32_t GetExtentA() = 0;   // slot 6
-	virtual int32_t GetExtentB() = 0;   // slot 7
-};
-// (a font that measures a text height from the target's extents: slot 37)
-class cIGZMeasureFont : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void Unused33() = 0; virtual void Unused34() = 0; virtual void Unused35() = 0;
-	virtual void Unused36() = 0;
-	virtual int32_t Measure(int32_t a, int32_t b) = 0;   // slot 37
-	virtual void U38() = 0;
-	virtual void U39() = 0;
-	virtual void U40() = 0;
-	virtual void U41() = 0;
-	virtual void U42() = 0;
-	virtual int32_t MeasureText(const char *start, int32_t length, int32_t width) = 0;   // slot 43
-};
-struct cGridCellFormat
-{
-	cIGZMeasureFont *font;   // +0x00
-	int32_t c4, c8, cC, c10, c14, c18;
-	uint8_t f1C, alignV, alignH, f1F;
-};
-struct cGridCellRec
-{
-	uint8_t pad[0x20];
-	cGridCellFormat *format;   // +0x20
-	uint8_t pad24[4];
-	bool flagA;   // +0x28
-	bool flagB;   // +0x29
-};
-void __stdcall GridCellMetrics(cIGZCellTarget *target, cGridCellRec *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB);
-
-#pragma code_seg(".text$009A5FE3")
-void __stdcall GridCellMetrics(cIGZCellTarget *target, cGridCellRec *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB)
-{
-	cIGZMeasureFont *font = cell->format->font;
-	int32_t height = font->Measure(target->GetExtentA(), target->GetExtentB());
-	uint8_t alignV = cell->format->alignV;
-	if (alignV == 3)
-		*vertical = 1;
-	else if (alignV == 4)
-		*vertical = 2;
-	else
-		*vertical = 0;
-	if (cell->format->alignH == 6)
-	{
-		rect->top = (rect->top + rect->bottom) / 2 - height / 2;
-		rect->bottom = rect->top + height;
-	}
-	else if (cell->format->alignV != 5)
-		rect->top = rect->bottom - height;
-	if (cell->flagA)
-	{
-		*colorA = cell->format->c14;
-		*colorB = cell->format->c18;
-	}
-	else if (cell->flagB)
-	{
-		*colorA = cell->format->c4;
-		*colorB = cell->format->c8;
-	}
-	else
-	{
-		*colorA = cell->format->cC;
-		*colorB = cell->format->c10;
-	}
-}
-#pragma code_seg()
-
-class cIGZCellCanvas : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual bool Begin(uint32_t state) = 0;   // slot 6
-	virtual void End(uint32_t state) = 0;   // slot 7
-	virtual void Unused08() = 0; virtual void Unused09() = 0; virtual void Unused10() = 0;
-	virtual void Unused11() = 0; virtual void Unused12() = 0; virtual void Unused13() = 0;
-	virtual void Unused14() = 0; virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void Unused17() = 0; virtual void Unused18() = 0; virtual void Unused19() = 0;
-	virtual void FillRectColor(int32_t color, const cRZRect *rect, int32_t flag) = 0;   // slot 20
-};
-struct cGridCellPaint
-{
-	uint8_t pad0[0xC];
-	cRZRect *rect;   // +0x0C
-	cRZRect *clip;   // +0x10
-	uint8_t pad14[4];
-	cIGZCellCanvas *canvas;   // +0x18
-	uint8_t pad1C[4];
-	cGridCellFormat *format;   // +0x20
-	uint8_t pad24[4];
-	bool flagA;   // +0x28
-};
-
-#pragma code_seg()
-
-#pragma code_seg(".text$009A6C45")
-void cGZWinGrid::PlaceWindowInCell(int32_t column, int32_t row, cIGZWin *win, bool sizeW, bool sizeH)
-{
-	if (IsInitialized())
-	{
-		cRZRect visible;
-		GetCellVisibleRange(&visible);
-		if (visible.ContainsInclusive(column, row))
-		{
-			cRZRect r;
-			Slot106(column, row, &r);
-			r.left += cellGutters[0];
-			r.top += cellGutters[1];
-			r.right -= cellGutters[2];
-			r.bottom -= cellGutters[3];
-			win->ShowWindow();
-			win->GZWinMoveTo(r.left, r.top);
-			if (sizeW)
-				win->SetW(r.right - r.left);
-			if (sizeH)
-				win->SetH(r.bottom - r.top);
-			win->SetArea(r.left, r.top, r.right, r.bottom);
-		}
-		else
-			win->HideWindow();
-	}
-}
-#pragma code_seg()
-
-class cIGZScrollImage : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void *GetRect() = 0;   // slot 12
-};
-class cIGZScrollBarB : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void SetImage(void *area, cIGZUnknown *image, int32_t flag) = 0;   // slot 17
-};
-// (the framework service at 0x00913C72 seen through its control factory, slot 17)
-class cIGZCtlFactory : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual cIGZUnknown *CreateControl(uint32_t clsid, int32_t a, int32_t b, int32_t c, int32_t d) = 0;   // slot 17
-};
-cIGZCtlFactory *RZGetCtlFactory();   // 0x00913C72
-
-#pragma code_seg()
-
-// (the pool the grid's cell entries come from: seven words each)
-struct cGridEntryPool
-{
-	void *Allocate();   // 0x005A6290
-};
-extern cGridEntryPool gGridEntryPool;   // 0x00B17C0C
-struct cGridNewEntry
-{
-	cGridNewEntry() { w0 = 0; w1 = 0; w2 = 0; w3 = 0; w4 = 0; extra = 0; w6 = 0; }
-	static void *operator new(size_t) { return gGridEntryPool.Allocate(); }
-	int32_t w0, w1, w2, w3, w4;
-	cIGZUnknown *extra;
-	int32_t w6;
-};
-
-#pragma code_seg()
-
-// (a cell's text: a record with the characters from +4 to +8)
-struct cGridTextRange
-{
-	int32_t pad0;
-	const char *start;
-	const char *finish;
-	uint32_t Length() const { return finish - start; }
-};
-struct cGridTextRange2
-{
-	int32_t pad0;
-	const char *start;
-};
-// (an object that can copy its text out: slot 45)
-class cIGZTextSource : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void Unused33() = 0; virtual void Unused34() = 0; virtual void Unused35() = 0;
-	virtual void Unused36() = 0; virtual void Unused37() = 0; virtual void Unused38() = 0;
-	virtual void Unused39() = 0; virtual void Unused40() = 0; virtual void Unused41() = 0;
-	virtual void Unused42() = 0; virtual void Unused43() = 0; virtual void Unused44() = 0;
-	virtual void GetText(cIGZString *out) = 0;   // slot 45
-};
-
-#pragma code_seg()
-
-
-
-#pragma code_seg()
-
-#pragma code_seg(".text$009AD684")
-int32_t cGZWinGrid::Method9AD684(int32_t index)
-{
-	cGridFormat *format;
-	int32_t result;
-	if (GRID_AT(cGridCellMap, 0x19C)->Lookup(index, 0, &format))
-	{
-		if (format->w24 != -1)
-		{
-			result = format->w24;
-			goto done;
-		}
-		if (format->w26 != -1)
-		{
-			result = format->w26;
-			goto done;
-		}
-	}
-	else if (GRID_AT(cGridCellMap, 0x1E4)->Method9A9B9E(index) == 0)
-	{
-		result = defaultColumnWidth;
-		goto done;
-	}
-	result = defaultColumnWidth;
-	Method9ACD43(index, 1, result);
-done:
-	return result;
-}
-#pragma code_seg()
-
-struct cGridCellRef
-{
-	int32_t a, b, c;
-};
-
-#pragma code_seg(".text$009AE387")
-int32_t cGZWinGrid::Method9AE387(int32_t index)
-{
-	int32_t fallback = defaultRowHeight;
-	int32_t result = fallback;
-	if (rowLimit != 0 && rowLimit != -1)
-		result = cellHeight / rowLimit;
-	{
-	cGridFormat *format;
-	if (GRID_AT(cGridCellMap, 0x1C0)->Lookup(0, index, &format))
-	{
-		int16_t first = format->w24;
-		int32_t picked;
-		if (first != -1)
-			picked = first;
-		else
-		{
-			int16_t second = format->w26;
-			if (second == -1)
-				goto compute;
-			picked = second;
-		}
-		result = picked;
-		goto done;
-	}
-	else if (GRID_AT(cGridCellMap, 0x1E4)->Method9A9B7D(index) == 0)
-	{
-		result = fallback;
-		goto done;
-	}
-	}
-compute:
-	{
-		int32_t n = GRID_AT(cGridCellMap, 0x1E4)->Method9A9B7D(index);
-		if (n)
-		{
-			cGridCellRef *buffer = static_cast<cGridCellRef *>(::operator new(n * 12));
-			int32_t count = GRID_AT(cGridCellMap, 0x1E4)->Method9A92DB(0x80000000, 0x7FFFFFFF, index, index, buffer);
-			if (count > 0)
-			{
-				int32_t *q = &buffer->b;
-				int32_t left = count;
-				do
-				{
-					int32_t h = Method9AD6FA(q[-1], q[0], reinterpret_cast<cGridCellEntry *>(q[1]));
-					if (h > result)
-						result = h;
-					q += 3;
-				} while (--left);
-			}
-			::operator delete(buffer);
-		}
-		Method9ACC5A(index, 1, result);
-	}
-done:
-	return result;
-}
-#pragma code_seg()
-
-// (cell contents measured by slot 10 and slot 42)
-class cIGZCellSizeA : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0;
-	virtual void S04() = 0;
-	virtual void S05() = 0;
-	virtual void S06() = 0;
-	virtual void S07() = 0;
-	virtual void S08() = 0;
-	virtual void S09() = 0;
-	virtual int32_t GetSize() = 0;   // slot 10
-};
-class cIGZCellSizeB : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0;
-	virtual void S04() = 0;
-	virtual void S05() = 0;
-	virtual void S06() = 0;
-	virtual void S07() = 0;
-	virtual void S08() = 0;
-	virtual void S09() = 0;
-	virtual void S10() = 0;
-	virtual void S11() = 0;
-	virtual void S12() = 0;
-	virtual void S13() = 0;
-	virtual void S14() = 0;
-	virtual void S15() = 0;
-	virtual void S16() = 0;
-	virtual void S17() = 0;
-	virtual void S18() = 0;
-	virtual void S19() = 0;
-	virtual void S20() = 0;
-	virtual void S21() = 0;
-	virtual void S22() = 0;
-	virtual void S23() = 0;
-	virtual void S24() = 0;
-	virtual void S25() = 0;
-	virtual void S26() = 0;
-	virtual void S27() = 0;
-	virtual void S28() = 0;
-	virtual void S29() = 0;
-	virtual void S30() = 0;
-	virtual void S31() = 0;
-	virtual void S32() = 0;
-	virtual void S33() = 0;
-	virtual void S34() = 0;
-	virtual void S35() = 0;
-	virtual void S36() = 0;
-	virtual void S37() = 0;
-	virtual void S38() = 0;
-	virtual void S39() = 0;
-	virtual void S40() = 0;
-	virtual void S41() = 0;
-	virtual int32_t GetSize() = 0;   // slot 42
-};
-
-#pragma code_seg()
-
-// (a node of the tree at +0x22C: key, two values, an object with a numeric ID in slot 63)
-class cIGZKeyed : public cIGZUnknown
-{
-public:
-	virtual void K03() = 0;
-	virtual void K04() = 0;
-	virtual void K05() = 0;
-	virtual void K06() = 0;
-	virtual void K07() = 0;
-	virtual void K08() = 0;
-	virtual void K09() = 0;
-	virtual void K10() = 0;
-	virtual void K11() = 0;
-	virtual void K12() = 0;
-	virtual void K13() = 0;
-	virtual void K14() = 0;
-	virtual void K15() = 0;
-	virtual void K16() = 0;
-	virtual void K17() = 0;
-	virtual void K18() = 0;
-	virtual void K19() = 0;
-	virtual void K20() = 0;
-	virtual void K21() = 0;
-	virtual void K22() = 0;
-	virtual void K23() = 0;
-	virtual void K24() = 0;
-	virtual void K25() = 0;
-	virtual void K26() = 0;
-	virtual void K27() = 0;
-	virtual void K28() = 0;
-	virtual void K29() = 0;
-	virtual void K30() = 0;
-	virtual void K31() = 0;
-	virtual void K32() = 0;
-	virtual void K33() = 0;
-	virtual void K34() = 0;
-	virtual void K35() = 0;
-	virtual void K36() = 0;
-	virtual void K37() = 0;
-	virtual void K38() = 0;
-	virtual void K39() = 0;
-	virtual void K40() = 0;
-	virtual void K41() = 0;
-	virtual void K42() = 0;
-	virtual void K43() = 0;
-	virtual void K44() = 0;
-	virtual void K45() = 0;
-	virtual void K46() = 0;
-	virtual void K47() = 0;
-	virtual void K48() = 0;
-	virtual void K49() = 0;
-	virtual void K50() = 0;
-	virtual void K51() = 0;
-	virtual void K52() = 0;
-	virtual void K53() = 0;
-	virtual void K54() = 0;
-	virtual void K55() = 0;
-	virtual void K56() = 0;
-	virtual void K57() = 0;
-	virtual void K58() = 0;
-	virtual void K59() = 0;
-	virtual void K60() = 0;
-	virtual void K61() = 0;
-	virtual void K62() = 0;
-	virtual int32_t GetKey() = 0;   // slot 63
-};
-struct cGridKeyNode
-{
-	int32_t color;   // +0x00
-	cGridKeyNode *parent;
-	cGridKeyNode *left;
-	cGridKeyNode *right;
-	int32_t key;   // +0x10
-	int32_t valueA;   // +0x14
-	int32_t valueB;   // +0x18
-	cIGZKeyed *object;   // +0x1C
-	static cGridKeyNode *Increment(cGridKeyNode *node);   // 0x0040D4C0
-};
-
-#pragma code_seg()
-
-// (a cell entry as the grid keeps it: seven words from the entry pool)
-struct cGridCell
-{
-	cGridCell() { type = 0; column = 0; row = 0; value = 0; w4 = 0; extra = 0; w6 = 0; }
-	static void *operator new(size_t) { return gGridEntryPool.Allocate(); }
-	static void operator delete(void *p);   // 0x009A5C9F
-	int32_t type;
+	cGridSelNode *next;
+	cGridSelNode *prev;
 	int32_t column;
 	int32_t row;
-	uint32_t value;
-	int32_t w4;
+};
+struct cGridSelList
+{
+	cGridSelNode *head;
+	bool empty() const { return head->next == head; }
+	cGridSelNode &front() { return *head->next; }
+	void Unknown9A841F();   // 0x009A841F
+	void Unknown89408D(int32_t *cell);   // 0x0089408D
+};
+struct cF121Node
+{
+	int32_t color;
+	cF121Node *parent;
+	cF121Node *left;
+	cF121Node *right;
+	int32_t pad10;
+	int32_t key;
+	cF121Node *sub;
+	int32_t flag;
+};
+struct cF121Str { char *start; char *finish; char *endCap; uint32_t size() const { return finish - start; } uint32_t find(const char *s, uint32_t pos, uint32_t n) const; };
+struct cF121StrObj { uint8_t pad[4]; cF121Str str; };
+struct cF121TextCell { int32_t kind; int32_t x; int32_t y; cF121StrObj *obj; };
+struct cF121Iter
+{
+	void *tree;
+	cF121Node *outer;
+	cF121Node *inner;
+	bool Equals(cF121Iter *other);   // 0x0095BC74
+	cF121Iter *Advance();   // 0x009A903E
+};
+struct cF121Mat { void Begin(cF121Iter *out); };   // 0x009A935D
+struct cF121Ent
+{
+	int32_t kind, b, a;
+	cIGZUnknown *obj;
+	int32_t p, q, r;
+	cF121Ent(int32_t k, int32_t bb, int32_t aa, cIGZUnknown *o, int32_t x, int32_t y);   // 0x009A5C6F
+};
+struct cF121It { void *p; cF121It(void *x) : p(x) {} cF121It(const cF121It &o) : p(o.p) {} };
+struct cF121Set
+{
+	void *header;
+	void *Find(const cF121Ent *e);   // 0x009A851A
+	void Erase(cF121It it);   // 0x00927CF8
+};
+struct cF121Win
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void Slot15(cIGZUnknown *obj);
+};
+struct cF121Grid
+{
+	void Method9A9837(int32_t a, int32_t b, cIGZUnknown *obj);   // 0x009A9837
+};
+struct cF121LNode { cF121LNode *next; cF121LNode *prev; int32_t col; int32_t row; };
+struct cF121LIt { cF121LNode *p; cF121LIt(cF121LNode *x) : p(x) {} cF121LIt(const cF121LIt &o) : p(o.p) {} };
+struct cF121List
+{
+	cF121LNode *head;
+	void PushBack(int32_t *cell);   // 0x0089408D
+	__forceinline int32_t Size() { int32_t n = 0; for (cF121LNode *p = head->next; p != head; p = p->next) ++n; return n; }
+	__forceinline cF121LIt Begin() { return cF121LIt(head->next); }
+	cF121LIt Erase(cF121LIt it);   // 0x00949259
+};
+template<int N> struct F121Idx {};
+template<int N> struct F121Fill : F121Fill<N - 1> { virtual void f(F121Idx<N>) = 0; };
+template<> struct F121Fill<0> {};
+struct cF121Fmt
+{
+	void *font;
+	int32_t f4, f8, fC, f10, f14, f18;
+	uint8_t b1C, b1D, b1E, b1F;
+	int32_t f20;
+	__forceinline void Merge(const cF121Fmt *o)
+	{
+		if (o->font)
+			font = o->font;
+		if (o->f4 != 0x40000000)
+			f4 = o->f4;
+		if (o->f8 != 0x40000000)
+			f8 = o->f8;
+		if (o->f14 != 0x40000000)
+			f14 = o->f14;
+		if (o->f18 != 0x40000000)
+			f18 = o->f18;
+		if (o->fC != 0x40000000)
+			fC = o->fC;
+		if (o->f10 != 0x40000000)
+			f10 = o->f10;
+		if (o->b1C != 0xFF)
+			b1C = o->b1C;
+		if (o->b1D)
+			b1D = o->b1D;
+		if (o->b1E)
+			b1E = o->b1E;
+		if (o->b1F)
+			b1F = o->b1F;
+		if (o->f20 != 0x40000000)
+			f20 = o->f20;
+	}
+};
+struct cF121FmtSrc
+{
+	cF121Fmt *Get(int32_t a, int32_t b);
+};
+struct cF121Dummy { bool GetFormat(int32_t a, int32_t b, cF121Fmt *out); };
+struct cF121GridV : F121Fill<87>
+{
+	virtual bool S87(int32_t a, cF121Fmt **out) = 0;
+	virtual bool S88(int32_t a, cF121Fmt **out) = 0;
+};
+struct cF121Map { bool InsertCell(int32_t a, int32_t b, void *p, void *q); bool Lookup(int32_t a, int32_t b, void *out); bool RemoveCell(int32_t a, int32_t b, void *p); int32_t Count(int32_t a, int32_t b, int32_t c, int32_t d); int32_t GetCellRange(int32_t a, int32_t b, int32_t c, int32_t d, void *buf); void RemoveColumn(int32_t first, int32_t count); void RemoveRow(int32_t first, int32_t count); };
+struct cF121Ent3 { int32_t a, b; void *p; };
+struct cF121S45 : F121Fill<45> { virtual void S45(cIGZString *s) = 0; };
+struct cF121Cell { int32_t kind; uint8_t pad[8]; union { cIGZUnknown *obj; cF121StrObj *sobj; }; };
+struct cF121StrI : F121Fill<3> { virtual void FromCharLen(const char *s, uint32_t len) = 0; };
+struct cF121Cell2 { int32_t kind; uint8_t pad[8]; cIGZUnknown *obj; cIGZUnknown **slot10; };
+void F121Free9A5C20(void *p);   // 0x009A5C20
+struct cF121Pool { void *Allocate(); };   // 0x005A6290
+extern cF121Pool gF121FmtPool;   // 0x00B17BEC
+extern cF121Pool gF121EntryPool;   // 0x00B17C0C
+struct cF121Fmt0
+{
+	cIGZUnknown *font;
+	int32_t colors[6];
+	uint8_t b1C, b1D, b1E, b1F;
+	int32_t f20;
+	cF121Fmt0();   // 0x009A5BF2
+	static void *operator new(size_t) { return gF121FmtPool.Allocate(); }
+};
+struct cF121Entry
+{
+	cF121Entry() { w0 = 0; w1 = 0; w2 = 0; w3 = 0; fmt = 0; extra = 0; w6 = 0; }
+	static void *operator new(size_t) { return gF121EntryPool.Allocate(); }
+	int32_t w0, w1, w2, w3;
+	cF121Fmt0 *fmt;
 	cIGZUnknown *extra;
 	int32_t w6;
 };
-// (the cell matrix at +0x1E4)
-struct cGridCellMatrix
+struct cF121Cell3 { int32_t kind; uint8_t pad[8]; cIGZUnknown *obj; cF121Fmt0 *fmt; };
+#pragma code_seg(".text$009AA477")
+bool cGZWinGrid::Slot44(int32_t col, int32_t row, bool select)
 {
-	bool GetCellPtr(int32_t column, int32_t row, cGridCell ***cell);   // 0x009A9BD7
-	bool RemoveCell(int32_t column, int32_t row, cGridCell **cell);   // 0x009AB6B4
-	bool InsertCell(int32_t column, int32_t row, cGridCell **cell, cGridCell **old);   // 0x009AC157
-};
-
-#pragma code_seg(".text$009AD512")
-bool cGZWinGrid::CopyCellData(int32_t fromColumn, int32_t fromRow, int32_t toColumn, int32_t toRow, bool copy)
-{
-	if (IsCellWithinBounds(fromColumn, fromRow))
+	bool changed = false;
+	if (Slot45(col, row) != select)
 	{
-	if (fromColumn == toColumn && fromRow == toRow)
-		return true;
-	cGridCell *source = NULL;
-	if (IsCellWithinBounds(toColumn, toRow))
-	{
-		cGridCell **cell;
-		if (copy)
+		cSelCell cell;
+		cell.row = row;
+		cell.col = col;
+		int32_t count = m194.size();
+		if (select)
 		{
-			if (GRID_AT(cGridCellMatrix, 0x1E4)->GetCellPtr(fromColumn, fromRow, &cell))
-				source = *cell;
+			if (count < m170.maxSelection)
+			{
+				m194.push_back(cell);
+				changed = true;
+			}
+		}
+		else if (m170.selectionRule == 0)
+		{
+			for (cSelIter it = m194.begin(); it != m194.end(); )
+			{
+				if (col == it->cell.col)
+				{
+					cSelIter cur = it;
+					++it;
+					m194.erase(cur);
+					changed = true;
+				}
+				else
+					++it;
+			}
+		}
+		else if (m170.selectionRule == 1)
+		{
+			for (cSelIter it = m194.begin(); it != m194.end(); )
+			{
+				if (row == it->cell.row)
+				{
+					cSelIter cur = it;
+					++it;
+					m194.erase(cur);
+					changed = true;
+				}
+				else
+					++it;
+			}
 		}
 		else
-			GRID_AT(cGridCellMatrix, 0x1E4)->RemoveCell(fromColumn, fromRow, &source);
-		if (source)
 		{
-			cGridCell *dest;
-			if (GRID_AT(cGridCellMatrix, 0x1E4)->GetCellPtr(toColumn, toRow, &cell))
-				dest = *cell;
-			else
+			for (cSelIter it = m194.begin(); it != m194.end(); )
 			{
-				dest = new cGridCell;
-				cell = reinterpret_cast<cGridCell **>(dest);
-				GRID_AT(cGridCellMatrix, 0x1E4)->InsertCell(toColumn, toRow, reinterpret_cast<cGridCell **>(&cell), NULL);
+				if (col == it->cell.col && row == it->cell.row)
+				{
+					cSelIter cur = it;
+					++it;
+					m194.erase(cur);
+					changed = true;
+				}
+				else
+					++it;
 			}
-			if (copy)
-				Method9AB46A(fromColumn, fromRow, source, toColumn, toRow, dest);
-			else
-			{
-				Method9AAB01(toColumn, toRow, dest, 0);
-				*dest = *source;
-				dest->column = toColumn;
-				dest->row = toRow;
-				if (dest->type == 1)
-					Method9A8F7A(dest);
-				delete source;
-			}
-			return true;
 		}
-		Slot96(toColumn, toRow);
 	}
-	else if (!copy)
-		Slot96(fromColumn, fromRow);
+	RequestRedraw();
+	return changed;
+}
+#pragma code_seg()
+
+#pragma code_seg(".text$009AB8FE")
+bool cGZWinGrid::Slot86(int32_t a, int32_t b)
+{
+	void *tmp = 0;
+	bool result = false;
+	cF121Map *map = (cF121Map *)((char *)this + 0x1E4);
+	if (map->Lookup(a, b, &tmp))
+	{
+		cF121Cell2 **p = (cF121Cell2 **)tmp;
+		if (p && (*p)->slot10)
+		{
+			cIGZUnknown *o = *(*p)->slot10;
+			if (o)
+			{
+				o->Release();
+				result = true;
+			}
+			F121Free9A5C20((*p)->slot10);
+			(*p)->slot10 = 0;
+			if (!(*p)->obj)
+			{
+				map->RemoveCell(a, b, 0);
+				result = true;
+			}
+		}
+		if (result)
+			layoutDirty = 1;
+	}
+	RequestRedraw();
 	return true;
+}
+#pragma code_seg()
+#pragma code_seg(".text$009AC741")
+bool cGZWinGrid::Slot90(int32_t a, int32_t b, cIGZUnknown *font)
+{
+	if (!IsCellWithinBounds(a, b))
+		return false;
+	bool changed = false;
+	void *tmp = 0;
+	if (font)
+	{
+		font->AddRef();
+		changed = true;
 	}
-	return false;
+	cF121Map *map = (cF121Map *)((char *)this + 0x1E4);
+	if (map->Lookup(a, b, &tmp) && tmp)
+	{
+		cF121Cell3 **p = (cF121Cell3 **)tmp;
+		if ((*p)->fmt)
+		{
+			if ((*p)->fmt->font)
+			{
+				(*p)->fmt->font->Release();
+				changed = true;
+			}
+		}
+		else
+			(*p)->fmt = new cF121Fmt0;
+		(*p)->fmt->font = font;
+	}
+	else
+	{
+		cF121Entry *entry = new cF121Entry;
+		entry->fmt = new cF121Fmt0;
+		entry->fmt->font = font;
+		map->InsertCell(a, b, &entry, 0);
+	}
+	if (changed)
+	{
+		layoutDirty = 1;
+		RequestRedraw();
+	}
+	return true;
+}
+#pragma code_seg(".text$009AC866")
+bool cGZWinGrid::Slot91(int32_t a, int32_t b, int32_t idx, int32_t value)
+{
+	if (!IsCellWithinBounds(a, b))
+		return false;
+	void *tmp = 0;
+	cF121Map *map = (cF121Map *)((char *)this + 0x1E4);
+	if (map->Lookup(a, b, &tmp) && tmp)
+	{
+		cF121Cell3 **p = (cF121Cell3 **)tmp;
+		if (!(*p)->fmt)
+			(*p)->fmt = new cF121Fmt0;
+		(*p)->fmt->colors[idx] = value;
+	}
+	else
+	{
+		cF121Entry *entry = new cF121Entry;
+		entry->fmt = new cF121Fmt0;
+		entry->fmt->colors[idx] = value;
+		map->InsertCell(a, b, &entry, 0);
+	}
+	RequestRedraw();
+	return true;
 }
 #pragma code_seg()
 // submitted: noratheexplora
-// improves: 009AD512
-// needs-merge-with: src/o1/cGZWinGrid/GZWinGrid3.cpp
+// improves: 009AA477

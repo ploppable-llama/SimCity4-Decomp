@@ -1,0 +1,1 @@
+009AC741	noratheexplora	0.241->0.222 clean rewrite with the 009AC519 template types. Logic matches; left: this/font register swap (orig this edi, font esi then slot in esi, font reloaded from its slot; new cell lands in font's param slot [ebp+0x10]). Negative early return, decl order/top, Release via local: no better.

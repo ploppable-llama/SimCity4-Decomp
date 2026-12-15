@@ -1,0 +1,1 @@
+009AB8FE	noratheexplora	0.433->0.300 clean rewrite (009AC519 template types + class operator delete 0x009A5C20, cell map Remove 0x009AB6B4); format local fixes the double read. Left: registers only: orig map in edi, slot in esi, font straight into ecx; ours map esi, slot edi, font eax/edx. map local/cast/slot-as-Lookup-target: no change.

@@ -1,0 +1,1 @@
+009C9A90	noratheexplora	0.398->0.366: Ext10 returns void (no 'return false': the original leaves eax as is); scrollbar area as a cRZRect with right += left in place (keeps the add before GetH). Left: this/x register swap (orig this esi, x edi).
