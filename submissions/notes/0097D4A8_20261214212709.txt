@@ -1,0 +1,1 @@
+0097D4A8	noratheexplora	b61: in the original the empty sCodec lives at the rec param home (lea ecx,[ebp+8]) yet rec is then cached in esi, so rec's address is not taken: a named 'sCodec codec;' caches rec (0.191, own slot), sCodec() temp 0.495. Also esi/ebx swap (rowBytes vs pData). rowBytes placement: no change.

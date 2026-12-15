@@ -1,0 +1,1 @@
+008FBDE4	noratheexplora	b61: 0.148->0.014: sStrR1 inline dtor stores the cRZString vtable (0xA80810); fader calls on &FLD(0x1dc) directly (no bool/pointer locals) gives esi; rect copy + Offset(dx,dy) with dy read first and src by reference. Left: src.l load (mov edx,[edx]) lands after the movsd copy instead of before.

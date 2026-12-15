@@ -1,0 +1,1 @@
+00905AC5	noratheexplora	b61: 0.119->0.017: member m8 ctor (0x671890) after the vtable stores; reload f3c for each colour call (no cached svc). Left: first vptr store (base at +4, 0xA81174) is dead-store-eliminated with manual vt stores (needs real base classes), and lea ecx for sd4/s180 ctor scheduled before the inline sV3 zeroing.

@@ -1,0 +1,1 @@
+0097D0C5	noratheexplora	b61: only ebx/edi swap (this vs rec) left after dropping the volatile refCount member. Tried: switch->ok flag, if-chain (worse), merged early returns (worse), self/rec-ref copies: no change.

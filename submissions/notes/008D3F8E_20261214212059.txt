@@ -1,0 +1,1 @@
+008D3F8E	noratheexplora	b61: clean 0.008 via real STLport list iterator (RSIter start = IT; ++IT; ++IT in loop). Left: push ebx (DoesFileExist arg) before mov ecx,esi; ours pushes first. Tried ref val, wrapper, ternary/&& conditions (worse), const val.

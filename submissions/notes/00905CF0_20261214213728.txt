@@ -1,0 +1,1 @@
+00905CF0	noratheexplora	b61: 0.129->0.026: tag scan as 'while (p < size && S[p] != '>') p = Skip(&text, p);'. Left: text->std::string upcast: original lea ecx,[esi+0x180]/neg/sbb then a fresh lea eax,[esi+0x184]; ours derives both from one register (FLD at the call site is much worse, 0.248).
