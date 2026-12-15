@@ -1,0 +1,1 @@
+0089CF9E	noratheexplora	b59: only diff: after the head/hhea/vhea blocks (register-arg New_Head/New_Hhea, ebx=mem edi=s) the original reloads t with 'mov edi,[ebp+8]', ours copies 'mov edi,esi'. Tried block-local stream var, temp for the result, forceinline LoadHead/LoadHhea helpers (0.014). Must be submitted with --merge into F170_sfntnew.cpp (helpers integrated there).
