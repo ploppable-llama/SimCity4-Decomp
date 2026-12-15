@@ -1,0 +1,1 @@
+0097A1F8	noratheexplora	Draft logic checked against asm (it is right; the original discards the parsed values). Only esi/edi swap (orig name in edi, pos in esi, edi reused for the cRZString vptr) and string temp slots differ. const cIGZString& param, pos declared first, both strings in one declaration: no change (0.318).
