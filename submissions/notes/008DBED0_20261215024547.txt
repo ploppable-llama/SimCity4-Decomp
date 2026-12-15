@@ -1,0 +1,1 @@
+008DBED0	noratheexplora	b70: orig reloads mode from [esp+8] in the default case (ours reuses eax, which drops jmp+mov); tried inline mapper fn (return/variable), switch on (u32), m=mode before switch, assigning cases to mode itself: all 0.241.

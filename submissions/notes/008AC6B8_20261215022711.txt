@@ -1,0 +1,1 @@
+008AC6B8	noratheexplora	b70: F170 Exec types, dOrus==0 shift loop as else-branch, orgHi before curHi -> 0.446. Left: regalloc (orig keeps cur in ebx and spills zone to [ebp-0x48]; ours keeps zone in ebx); register/decl order/touch placement had no effect.

@@ -1,0 +1,1 @@
+008A1D20	noratheexplora	b70: 12 variants (short/int/ushort b, local copies, decl orders, temps, /O2) all 0.452+. Mirror of 008A1CB8: here orig enregisters b (eax, test ax/neg eax) and has no frame, while ours keeps b in memory with an ebp frame (cmp word [ebp+0xc]/neg dword [ebp+0xc]); a in ecx in orig vs eax ours.

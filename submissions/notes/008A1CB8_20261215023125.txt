@@ -1,0 +1,1 @@
+008A1CB8	noratheexplora	b70: 13 variants (formula forms/orders, decl orders, a0/b0 copies, sign forms) all 0.169 or worse. Orig keeps b in memory (ebp frame, cmp/neg [ebp+0xc], movzx word [ebp+0xc]) like the matched FixMul16; ours enregisters b in edx and drops the frame. Lever not found.
