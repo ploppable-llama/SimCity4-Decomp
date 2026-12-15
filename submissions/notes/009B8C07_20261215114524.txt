@@ -1,0 +1,1 @@
+009B8C07	noratheexplora	b91: the slot-52 warning is cl cross-jumping: ours merges the two DrawText calls (color==0x80000000 vs color) into one tail; orig keeps both and re-reads label.textBegin from memory for the push (ours loads it into ecx once for sub+push). Not tried further (891 B).

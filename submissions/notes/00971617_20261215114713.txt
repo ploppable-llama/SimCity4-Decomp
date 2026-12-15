@@ -1,0 +1,1 @@
+00971617	noratheexplora	b91: orig keeps rec in edi and puts the uncompressed-path offset in the recp param slot [ebp+8]; compressedData at [ebp-0x10], data at [ebp-0x14] (ours one slot lower). 'if (!result) { offset...; }' in place of 'if (result) return result;': 0.277 (worse). Best stays 0.250.

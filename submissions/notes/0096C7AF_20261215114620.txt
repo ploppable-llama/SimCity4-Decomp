@@ -1,0 +1,1 @@
+0096C7AF	noratheexplora	b91: without volatile 0.338: cl keeps fa/fb in x87 regs; orig copies them with integer moves into [ebp-8]/[ebp-0xc] and uses fmul mem. Local float[2] array / struct of two floats: still promoted to x87 (0.338-0.376). No clean form found at <= 0.231.

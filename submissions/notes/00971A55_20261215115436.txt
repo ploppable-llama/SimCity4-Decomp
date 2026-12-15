@@ -1,0 +1,1 @@
+00971A55	noratheexplora	b91: orig reuses the KeyTGI temp slot [ebp-0x14..-0xc] for pos/size (frame 0x14), keeps key in edi then info in ebx and re-reads key from [ebp+8]; ours caches key in ebx and spills info to the key slot. KeyTGI as a temporary in FindNode(KeyTGI(key)) and pos/size order: 0.357-0.361 (no real gain).

@@ -1,0 +1,1 @@
+009712D7	noratheexplora	b91: pure esi/edi swap (orig this in edi then rec in edi, key in esi). Dropping the flags local, inline FindNode(KeyTGI(key)), rec declared first: no change (0.368). AddRef before the pair: 0.342 but the call moves before the key copy (orig order is pair then AddRef), so not kept.

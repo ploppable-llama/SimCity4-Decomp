@@ -1,0 +1,1 @@
+009DC586	noratheexplora	b91: plain early-return form (if(!Find){...;return true;} return false) gives the exact instruction shape incl. xor al,al tail, but with esi/edi swapped (this in edi, win in esi): rel 0.286 by count. Hoisted w decl, self alias: same swap. Remaining: pure this/win register swap.

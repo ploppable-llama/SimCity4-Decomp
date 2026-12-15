@@ -1,0 +1,1 @@
+009C9A90	noratheexplora	b91: plain int locals (width/x/right/height in several orders) give 0.390-0.488, worse than the cRZRect draft 0.366. Same this/x swap.

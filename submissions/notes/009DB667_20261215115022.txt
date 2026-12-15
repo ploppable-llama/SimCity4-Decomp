@@ -1,0 +1,1 @@
+009DB667	noratheexplora	b91: orig never enregisters win (cmp/push [ebp+8] five times; push ebx only inside the if) and caches old.p in ebx after operator=; keep at [ebp-8], old at [ebp-4]. Ours caches win in ebx from the prologue and puts old in win's param slot. A prev = old.p local: 0.312; operator conversions: 0.264 (same as draft).

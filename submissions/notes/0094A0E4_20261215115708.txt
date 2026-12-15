@@ -1,0 +1,1 @@
+0094A0E4	noratheexplora	b91 (read only): the n > count clamp against count (not count - done) is what the original does. Remaining: orig keeps 0 in edi and reuses ebx (nch) as the byte stride nch*2 in [ebp-0xc], restoring nch from [ebp-0x10] after the inner loop. Not tried further.
