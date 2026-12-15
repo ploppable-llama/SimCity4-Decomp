@@ -1,0 +1,1 @@
+008E06E0	noratheexplora	b87: skipped: callee 0x8DFE70 is a naked asm helper (SGLMMXRaster.cpp) and the original omits the ecx reload before the 2nd of 3 calls only; not expressible without knowing that convention.

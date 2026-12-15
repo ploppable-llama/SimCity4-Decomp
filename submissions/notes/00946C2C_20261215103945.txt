@@ -1,0 +1,1 @@
+00946C2C	noratheexplora	b87: control3D/temp slot swap persists. Tried: fader in own block (0.167, dtor moves), frequency declared at top / after control3D / before control3D, control3D declared at function top (0.171) or before v (0.038), named full local for fadeVolume (size drops). Original: control3D +0x74 above spill/fild temp +0x70, control +0x6c, fader +0x68.
