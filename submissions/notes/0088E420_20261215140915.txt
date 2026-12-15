@@ -1,0 +1,1 @@
+0088E420	noratheexplora	b93: 31 variants of the green pack (assignment/accumulate orders, g local, p.g+=p.g>>5, split statements): all 0.586 except p.g=(p.g>>5)+p.g after r,b (0.572). Residual is the loop scaffold regalloc: original s=edi, d-s=ebx, x=ebp, g in esi; ours s=esi, d-s=edi, x=ebx with an extra ebp copy for g. Same HEAD/TAIL matches 0088E770.
