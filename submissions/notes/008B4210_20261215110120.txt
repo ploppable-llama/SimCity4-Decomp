@@ -1,0 +1,1 @@
+008B4210	noratheexplora	b88: 0.242 with uint32_t key (find(const int&) temp coalesces into key slot). Left: ebx/edi pushed late (shrink-wrapped) in ours, at entry in orig; early-return/else/bool-result/head-local forms no better
