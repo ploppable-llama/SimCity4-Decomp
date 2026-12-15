@@ -1,0 +1,1 @@
+005425C0	noratheexplora	b95: swapping k[2]/k[3] in place when reverse (instead of a/b locals) 0.441->0.413. Left: original keeps this in edi (reloaded from a spill slot after the copy loops) and the iterator cur in ebp, ebp pushed in the prologue, frame 0x1c (end() iterator materialised: &paths stored at esp+0x28). Named end local, swapped find compare, PIMap& alias: no change.
