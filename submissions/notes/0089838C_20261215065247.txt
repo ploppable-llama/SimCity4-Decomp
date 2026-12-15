@@ -1,0 +1,1 @@
+0089838C	noratheexplora	b78 rewrite 0.453->0.023: list iterator with user copy ctor, gradient loop k=1..15 step=k-1, SplitColor(uint32). Left: [table+0x1fc] vs color1 compare operand order (tried swapped operands, inline matcher helper, int table)

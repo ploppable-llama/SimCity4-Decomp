@@ -1,0 +1,1 @@
+00997C44	noratheexplora	b78: clean class rewrite with local copy of creator param still 0.289 (this/creator register roles swapped); 7 variants (early returns, nested ifs, self copy) no gain

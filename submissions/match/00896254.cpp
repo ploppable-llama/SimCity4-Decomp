@@ -3,6 +3,15 @@ typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 
 uint32_t RZCharsToBytes(const void *src, uint32_t count, int codepage);   // 0x00910855
+uint32_t RZCharLength(const uint16_t *text, uint32_t count);   // 0x0091227B
+bool RZIsThaiCharacter(uint32_t c);   // 0x009100DE
+uint32_t RZThaiClusterLength(const uint16_t *text, uint32_t count);   // 0x00911CDE
+
+struct IndexMap
+{
+	int *first, *last;
+	bool empty() const { return first == last; }
+};
 
 class cFontX
 {
@@ -20,12 +29,16 @@ public:
 	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
 	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual int GetStringWidth(const uint16_t *s, uint32_t len);   // +0xc0
+	virtual uint32_t MeasureString(const uint16_t *s, uint32_t len, int *extra);   // +0xc4
 
 	void *Convert(const void *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear);   // 0x00899BCA
 	int Layout2(const void *s, uint32_t len, uint32_t *outLen);
+	uint32_t CalculateWordsToFitInWidth(const void *s, uint32_t len, uint32_t maxWidth, uint32_t *outWidth, int mode);
 
 	char pad_0x04[0x7c - 4];
 	int codepage;            // +0x7c
+	char pad_0x80[0xd8 - 0x80];
+	IndexMap charMap;        // +0xd8
 };
 
 #pragma code_seg(".text$00896254")
@@ -63,6 +76,101 @@ int cFontX::Layout2(const void *s, uint32_t len, uint32_t *outLen)
 		}
 	}
 	return width;
+}
+#pragma code_seg()
+
+#pragma code_seg(".text$00899D81")
+uint32_t cFontX::CalculateWordsToFitInWidth(const void *s, uint32_t len, uint32_t maxWidth, uint32_t *outWidth, int mode)
+{
+	int n = 0;
+	if (maxWidth == 0 || len == 0)
+	{
+		if (outWidth)
+			*outWidth = 0;
+		return 0;
+	}
+	const uint16_t *text;
+	Convert(s, len, &text, &len, 2, true);
+	int saved = codepage;
+	codepage = 0x10;
+	uint32_t width = 0;
+	const uint16_t *p = text;
+	uint32_t w;
+	do
+	{
+		if (n >= len)
+			break;
+		uint32_t c = *p;
+		if (c == 0xa || c == 0xd)
+		{
+			n++;
+			break;
+		}
+		uint32_t count = RZCharLength(p, len - n);
+		int extra;
+		w = MeasureString(p, count, &extra);
+		if (w + width > maxWidth)
+			break;
+		width += GetStringWidth(p, count);
+		n += count;
+		p += count;
+	}
+	while (w <= maxWidth);
+	if (n == 0)
+	{
+		switch (mode)
+		{
+		case 1:
+			while (n < len)
+			{
+				const uint16_t *q = &text[n];
+				if (!*q)
+					break;
+				uint32_t ch = *q;
+				if (ch == 0xa || ch == 0xd || IsWideSpace(ch))
+					break;
+				n += RZCharLength(q, len - n);
+			}
+			break;
+		case 2:
+		{
+			uint32_t base;
+			if (n < maxWidth)
+			{
+				do
+				{
+					base = n;
+					int step = 1;
+					if (RZIsThaiCharacter(text[n]))
+						step = RZThaiClusterLength(&text[n], len - n);
+					n += step;
+				}
+				while (GetStringWidth(text, n) < maxWidth);
+				if (base > 0)
+					n = base;
+			}
+			if (n < len && !charMap.empty() && charMap.first[n - 1] == charMap.first[n])
+				n++;
+			break;
+		}
+		default:
+			goto done;
+		}
+	}
+	if (n > 1)
+	{
+		const uint16_t *q = &text[n];
+		if (!IsWideSpace(q[-1]) && n < len && IsWideSpace(*q))
+			n++;
+	}
+done:
+	codepage = saved;
+	if (!charMap.empty())
+		n = charMap.first[n];
+	uint32_t result = RZCharsToBytes(s, n, saved);
+	if (outWidth)
+		*outWidth = GetStringWidth((const uint16_t *)s, result);
+	return result;
 }
 #pragma code_seg()
 // submitted: noratheexplora

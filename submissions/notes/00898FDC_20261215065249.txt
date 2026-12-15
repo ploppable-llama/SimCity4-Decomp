@@ -1,0 +1,1 @@
+00898FDC	noratheexplora	b78 rewrite 0.647->0.351 (with MakeBorderMask 008962D7 MATCH in same file). Left: orig packs format with result slot and advance with file slot (frame 0x4c vs 0x50), file in edi later; CopyGlyph calls tail-merged; zero/t2k register roles
