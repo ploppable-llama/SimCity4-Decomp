@@ -1,0 +1,1 @@
+00917BCB	noratheexplora	b81: 0.299 submitted (walk path itself, ternary clamps, for(;*q;q++){char c=*q;}); left: original keeps p in ebx and lastSep in path's arg slot, q spilled to the c slot [ebp-8] around strncpy; 30+ clamp-form/decl-order variants no better

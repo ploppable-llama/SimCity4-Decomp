@@ -1,0 +1,1 @@
+008D6B22	noratheexplora	b81: last diff is the dropped vptr store of whole (ebp+0x48) on the shared exit cleanup; same quirk as 008D64E3, no lever found

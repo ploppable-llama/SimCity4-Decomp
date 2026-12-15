@@ -1,0 +1,1 @@
+0097C995	noratheexplora	b81: 12 forms (index/pointer/offset rows, y up/down, manual do-while) stay 0.376-0.53; original 132 B keeps int row offset ecx + base bits ebx, pointers bits+off and bits+off+2 with edi=-1 for the middle byte, w/-pitch in frame slots

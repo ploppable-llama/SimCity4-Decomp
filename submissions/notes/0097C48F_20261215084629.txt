@@ -1,0 +1,1 @@
+0097C48F	noratheexplora	b81: real STLport hash_map rewrite in the integrated file (erase(it++), cur copy, goto, map ref) 0.405-0.42; draft-struct variant 0.298 (tiny); original keeps &cacheMap in ebx and copies it.table into edi before ++it

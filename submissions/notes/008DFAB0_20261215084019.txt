@@ -1,0 +1,1 @@
+008DFAB0	noratheexplora	b81: 7 forms (per-channel macro, shifted c/v, loop, single expression) 0.75-0.78; original keeps c in ecx/v in esi with successive shr and movzx ch/dh for byte 3; regalloc far off
