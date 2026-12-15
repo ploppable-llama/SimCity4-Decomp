@@ -1,0 +1,1 @@
+008D9020	noratheexplora	b71: orig frame 0x58 holds hoisted yy=ys>>16 and row+cur.top; y0=src->top<<16 is computed before g->GetRect into top's slot. Tried explicit y0 early, yy hoist, xs/ys operand order: all 0.46-0.47 (allocator swaps the g/o registers). Base draft 0.293 stays.

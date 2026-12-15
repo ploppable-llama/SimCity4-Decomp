@@ -1,0 +1,1 @@
+0091227B	noratheexplora	b71: only esi/edi (text ptr vs char) swap left. Tried c split from ++, unsigned short c, end/c order, int count, local text copy (worse), and building inside a copy of RZUnicode.cpp (same 0.244).

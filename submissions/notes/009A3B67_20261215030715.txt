@@ -1,0 +1,1 @@
+009A3B67	noratheexplora	b71: orig keeps e (name probe) in ebx and then tmp._M_start in ebx up to the inline dtor free; ours keeps 0 in ebx. Tried e=0 before GetNameTable35, cached tmp len/data, empty()/size() tests, zero-rect spellings (chain, ctor): no change from 0.135.
