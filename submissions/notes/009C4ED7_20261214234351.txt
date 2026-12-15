@@ -1,0 +1,1 @@
+009C4ED7	noratheexplora	0.094 rewrite in a GZWinSpinner.cpp copy. Left: after 'cmp eax,1; jne', the original still compares hoverButton with imm 1 (ours reuses eax), plus src.top/src.bottom and src.right add operand order. switch form and nested ifs were worse; hoverButton as uint32 breaks CalcMousePos.
