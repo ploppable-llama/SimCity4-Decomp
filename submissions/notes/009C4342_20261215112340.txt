@@ -1,0 +1,1 @@
+009C4342	noratheexplora	b90: left: orig loads rect24.left/top into a register and adds reg,reg for the final thumb x/y (ours add eax,[esi+0x24]; 2x2 B) and pushes &r before the last store. Tried left+thumbLeft order, x=left then x+=thumbLeft, x/y offsets added after the if, int local for left/top, y before x, o2/no flags (0.486): none below 0.022

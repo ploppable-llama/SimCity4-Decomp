@@ -1,0 +1,1 @@
+009C61D1	noratheexplora	b90: only diff: begin+s computed as add eax(scroll),ecx(begin) in orig, ours add ecx,eax. Tried s+begin, &text[s] (0.093), data()/c_str()+s, scroll directly, int s, p/n locals, end-begin-s, iterator local: none below 0.027

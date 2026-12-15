@@ -1,0 +1,1 @@
+009A451A	noratheexplora	b90: orig keeps a separate SetP for the first 'path = ...+name' and jumps past the loop temp's vptr store (mov [ebp-0x60],ebx) to its free; ours tail-merges the SetP too (537 vs 549 B). Tried swapping explicit cRZString(...)/implicit forms, both explicit (508), both implicit (511), named temp in either copy (0.029/0.059): none below 0.022

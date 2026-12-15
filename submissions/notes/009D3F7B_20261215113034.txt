@@ -1,0 +1,1 @@
+009D3F7B	noratheexplora	b90: left: orig keeps recs.begin() in edi across GetWidth/GetHeight and re-forms lea ecx,[ebx+edi+4] for the Set (no reload); ours reloads [edi]. rect/record references or a begin() pointer local around the inner if (inside or outside 'if (obj)') all worse (0.127-0.188)
