@@ -1,0 +1,1 @@
+009D4F8D	noratheexplora	0.505->0.076: Items().size() for counts, x/y/t initialised to 0 inside the loop (keeps them out of loop-carried regs, frees ebx for the item), minX,maxX,minY,maxY computed in that order, real std::vector member. Left: maxX/maxY slot order (-0x18/-0x1c swapped), constant 4 CSE'd into edx at the end, lea operand order in the final loop, t=0 store scheduling.
