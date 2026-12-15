@@ -1,0 +1,1 @@
+008F9A92	noratheexplora	b73 0.155(volatile)->0.152 clean: real cB/std::vector<sEntry94> types from RZCookieManager.cpp; the name test is filter->find(e.s3) < len (thiscall on the std::string filter, old draft had it cdecl). Left: removed/count slots swapped (-8/-4) and orig keeps limit in ecx for the cmp + sub.

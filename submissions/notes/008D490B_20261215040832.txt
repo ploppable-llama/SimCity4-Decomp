@@ -1,0 +1,1 @@
+008D490B	noratheexplora	b73 no gain 0.154: bool result local, count declared late/in for-init/top, result?true:false (0.169), self-pointer alias for stations/SetStation in the loop (0.154); a cRZRadio *self alias for every member use gives 0.137 but adds an lea and is not the original shape.

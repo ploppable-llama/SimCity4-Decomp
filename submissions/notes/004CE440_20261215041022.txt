@@ -1,0 +1,1 @@
+004CE440	noratheexplora	b73 0.154->0.145: the file-static helper 004CDF80 (eax=code, esi=out) put above the caller as static __declspec(noinline) (from dec/gm1406_004CDF80.cpp, MATCH there too). Left: global ebx/edi swap (orig ebx=0, edi=vptr constant 0xa80810).

@@ -1,0 +1,1 @@
+00A08270	noratheexplora	b73 no gain 0.156 (stack slots only, loose 0): icl frame is 0x2c, ours 0x30 (+4 and fps/ncol swapped). Declaration order of gi/fps/ncol and declaring fps/ncol at first use do not change the icl layout.

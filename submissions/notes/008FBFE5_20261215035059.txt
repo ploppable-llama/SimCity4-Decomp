@@ -1,0 +1,1 @@
+008FBFE5	noratheexplora	b73 no gain 0.152: single shared tail with state local (nested 0.224, early-return 0.263: cl sinks the 0x388 store into the tail and drops ebx=1), non-ctor event stores per arm (0.152-0.165), ctor-body event (st,top,one,id order) 0.165. Orig keeps ebx=1 (cmp, ev.one, return), separate lea for ev.top vs call object.

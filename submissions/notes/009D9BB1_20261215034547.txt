@@ -1,0 +1,1 @@
+009D9BB1	noratheexplora	b73: without invented early zero stores the clean rewrite is 0.165 (= old draft). Orig keeps 0 in ebx (cmp edi,ebx; cmp [esi+40],bl; push ebx; mov [ebp-4],ebx). Tried chained m.data2=m.data3=0, early-return form, Post(&m,false): 0.165/0.407.

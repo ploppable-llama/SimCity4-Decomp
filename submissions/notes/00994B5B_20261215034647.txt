@@ -1,0 +1,1 @@
+00994B5B	noratheexplora	b73 no gain 0.148: unsigned i (0.155), i declared before PaintBase (0.177), text pointer local, off = off + clen, unsigned char reads: all 0.148. Orig: ebx=off (also the zero for cmp len), i in [ebp-4].
