@@ -1,0 +1,1 @@
+00896E63	noratheexplora	b89: orig clips in order l, t, r, b (draft: l, r, t, b). Reordering alone moves dr.r into a register (edi) and rel goes 0.372->0.473; the 16-bit setup also swaps the colour/pitch slots ([ebp+0xc] vs [ebp+0x1c]). Regalloc-heavy, not pursued further.

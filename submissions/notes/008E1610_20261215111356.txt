@@ -1,0 +1,1 @@
+008E1610	noratheexplora	b89: fixed params (mode, proc, show, keep); 0.416. Left: orig keeps ebx=0 all function, mode in edi, pcur (&curMode) in ebp spilled to a 5th frame dword (frame 0x14 vs our 0x10); in -1 arm orig stores hwnd=0 then curMode=-1 with xor ebx,ebx.
