@@ -35472,3 +35472,5 @@
 00ADABE8 8 rdata  # __real@4066800000000000  src/game/_unsorted/SUB12151207_0098A9A0_MU.cpp
 00ADABF0 8 rdata  # __real@3f91111111111111  src/game/_unsorted/SUB12151207_0098A9A0_MU.cpp
 00ADABF8 8 rdata  # __real@404e000000000000  src/game/_unsorted/SUB12151207_0098A9A0_MU.cpp
+00914C70 1A4 text  # ?ConvertStringToStringArray@cRZCmdLine_00914C70@@QAEXABVcRZString@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z  src/o1/cRZCmdLine/SUB12151221_00914C70_MU.cpp
+009C98BD 7D text  # ?Slot62@cGZWinListBox@@UAE_NPAVcIGZSliderImage@@PBUcRZRect@@@Z  src/o1/cGZWinListBox/SUB12151221_009C98BD_MU.cpp

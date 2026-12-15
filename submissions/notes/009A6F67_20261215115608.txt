@@ -1,1 +1,0 @@
-009A6F67	noratheexplora	b91: cyclic register permutation (orig this ebx, image esi, slot/bar edi; ours this esi, image edi, slot/bar ebx). No-rect-local, nested ifs, image local copy, unnamed area param, member re-read: all 0.423. Same shape as 009A6EF7 (vertical). The 009C98BD lever (ebp frame) does not apply: orig has no frame here.

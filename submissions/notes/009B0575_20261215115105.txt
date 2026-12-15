@@ -1,1 +1,0 @@
-009B0575	noratheexplora	b91: orig evaluates top (0x140), width, height, then drawX; src ctor/field-store/local-order variants (4) all 0.274 or worse (0.42-0.53).

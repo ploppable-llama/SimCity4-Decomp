@@ -1,1 +1,0 @@
-00977A06	noratheexplora	b90: left: the result=true block (mov bl,1; jmp) sits after the delete/return-bl tail in orig, ours before it. Structured rewrites (early return on bpp/fmt mismatch, result flag with GetObject-fail = true, per-path DeleteObject returns) all worse (0.134-0.241); goto draft stays best

@@ -98,6 +98,7 @@
 "/alternatename:?erase@?$vector@V?$G1700ARC_004737E0_004737E0@UG1700Tgt_004737E0_004737E0@@@@V?$allocator@V?$G1700ARC_004737E0_004737E0@UG1700Tgt_004737E0_004737E0@@@@@_STL@@@_STL@@QAEPAV?$G1700ARC_004737E0_004737E0@UG1700Tgt_004737E0_004737E0@@@@PAV3@0@Z=?Erase@G245_00527180V_00527180@@QAEPAUG245_00527180E_00527180@@PAU2@0@Z"
 "/alternatename:?erase@?$vector@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@@_STL@@@_STL@@QAEPAV?$cRZAutoRefCount@VcIGZPersistResource2@@@@PAV3@0@Z=?erase@?$vector@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@_STL@@@_STL@@QAEPAV?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@PAV3@0@Z"
 "/alternatename:?erase@?$vector@V?$list@HV?$allocator@H@_STL@@@_STL@@V?$allocator@V?$list@HV?$allocator@H@_STL@@@_STL@@@2@@_STL@@QAEPAV?$list@HV?$allocator@H@_STL@@@2@PAV32@0@Z=?erase@?$vector@UcItem@@V?$allocator@UcItem@@@_STL@@@_STL@@QAEPAUcItem@@PAU3@0@Z"
+"/alternatename:?erase@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEPAVcRZString@@PAV3@0@Z=?erase@?$vector@US274_004863F0@@V?$allocator@US274_004863F0@@@_STL@@@_STL@@QAEPAUS274_004863F0@@PAU3@0@Z"
 "/alternatename:?erase@A12Vec@@QAEXPAUA12RS@@0@Z=?erase@?$vector@US274_004863F0@@V?$allocator@US274_004863F0@@@_STL@@@_STL@@QAEPAUS274_004863F0@@PAU3@0@Z"
 "/alternatename:?erase@A7Map_0078F100@@QAEXPAUA7Node_0078F100@@@Z=?Erase_0078DD40@RbTree_0078DD40_006BD9F0@@QAEXPAURbNode_0078DD40_006BD9F0@@@Z"
 "/alternatename:?erase@ByteRange_00899BCA@@QAEPADPAD0@Z=?M@G110_0040E490@@QAEPADPAD0@Z"
@@ -484,5 +485,3 @@
 "/alternatename:?g@cTarget_00614800@@QAEXXZ=?FUN_00801f00@@YIXHHPAE@Z"
 "/alternatename:?g@cTarget_007FB600@@QAEXXZ=?Set@cThing_008017A0@@QAEXG@Z"
 "/alternatename:?gAdviceMessageBox@@YAXPAVcIGZString@@0@Z=?G84R_004179A0@@YAXHH@Z"
-"/alternatename:?gAdviceMessageBox_0040AF90@@YAXPAVcIGZString@@0@Z=?G84R_004179A0@@YAXHH@Z"
-"/alternatename:?g_005B2200@C_005AC040@@QAE_NIPAIH@Z=?F005B2200@G59D_005B2200@@QAE_NHPAHH@Z"

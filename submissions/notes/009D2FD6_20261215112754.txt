@@ -1,1 +1,0 @@
-009D2FD6	noratheexplora	b90: left: orig sets up zero reg edi (w=0) before 'cmp esi,edi' and stores pad=0 from it; ours tests esi first and writes pad with 'and [ebp+8],0'. w declared before if(item) gets the size right (333) but swaps ebx/edi (0.359). Tried pad=w, item!=0, early return, decl-then-assign, pad declared first/outside: none below 0.034

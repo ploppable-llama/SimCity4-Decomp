@@ -44710,3 +44710,5 @@
 004D7ED0 F ??0cRZString@@QAE@DI@Z
 00ACEED0 D ??_C@_04BFAHMMK@?$CFlld?$AA@
 00A90B88 D __real@406fe00000000000
+004863F0 F ?erase@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEPAVcRZString@@PAV3@0@Z
+007C1870 F ?IsEmpty@cRZRect@@QBE_NXZ

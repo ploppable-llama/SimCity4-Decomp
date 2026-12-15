@@ -19017,6 +19017,7 @@
 ?ConvertRows@cGZImageConv2@@QAE_NPBUtBih@@PBE@Z
 ?ConvertStringArrayToString@cRZCmdLine@@IAEXABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@AAVcRZString@@@Z
 ?ConvertStringArrayToString@cRZCmdLine@@IAEXABVcRZString@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z
+?ConvertStringToStringArray@cRZCmdLine_00914C70@@QAEXABVcRZString@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z
 ?ConvertSurfaceFormat_00931CF0@@YA_NPAVcISurfaceCvt_00931CF0@@H@Z
 ?ConvertSwapRB8888@nSGLDX7@@YAXPAEPBEHHHH@Z
 ?ConvertToFloat64@cRZVariant@@SA_NABV1@AAV1@@Z
@@ -46108,6 +46109,7 @@
 ?IsDeviceReady@cGDriver@nSGLGL@@UAE_NXZ
 ?IsDigit9ef61d_00622870@@YAHH@Z
 ?IsDragging@cGZWinDnDMgr@@UAE_NXZ
+?IsEmpty@cRZRect@@QBE_NXZ
 ?IsEmptyRect@cRZRect@@QBE_NXZ
 ?IsEnabled@cDX7View@@QAEEI@Z
 ?IsEnabled@cGDriver@nSGLDX7@@UAE_NI@Z
@@ -58264,6 +58266,7 @@
 ?Slot5@cWaveStream@@UAE_NABVcIGZString@@@Z
 ?Slot61@cGZWinGrid@@UAE_NHH_N@Z
 ?Slot62@cGZWinGrid@@UAE_NHH_N@Z
+?Slot62@cGZWinListBox@@UAE_NPAVcIGZSliderImage@@PBUcRZRect@@@Z
 ?Slot62@cGZWinListBox@@UAE_NXZ
 ?Slot63@cGZWinGrid@@UAEXXZ
 ?Slot63@cGZWinListBox@@UAE_NXZ
@@ -64540,6 +64543,7 @@
 ?erase@?$vector@V?$vector@HV?$allocator@H@_STL@@@_STL@@V?$allocator@V?$vector@HV?$allocator@H@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@HV?$allocator@H@_STL@@@2@PAV32@@Z
 ?erase@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@IV?$allocator@I@_STL@@@2@PAV32@0@Z
 ?erase@?$vector@V?$vector@MV?$allocator@M@_STL@@@_STL@@V?$allocator@V?$vector@MV?$allocator@M@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@MV?$allocator@M@_STL@@@2@PAV32@@Z
+?erase@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEPAVcRZString@@PAV3@0@Z
 ?erase@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEPAVcRZString@@PAV3@@Z
 ?erase@?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@U32@0@Z
 ?erase@A12Vec@@QAEXPAUA12RS@@0@Z

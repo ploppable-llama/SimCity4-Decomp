@@ -33647,3 +33647,5 @@
 00000000 X __real@4066800000000000  # src/game/_unsorted/SUB12151207_0098A9A0_MU.cpp
 00000000 X __real@406e000000000000  # src/game/_unsorted/SUB12151207_0098A9A0_MU.cpp
 00000000 X __real@4076800000000000  # src/game/_unsorted/SUB12151207_0098A9A0_MU.cpp
+00000000 X ?ConvertStringToStringArray@cRZCmdLine_00914C70@@QAEXABVcRZString@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z  # src/o1/cRZCmdLine/SUB12151221_00914C70_MU.cpp
+00000000 X ?Slot62@cGZWinListBox@@UAE_NPAVcIGZSliderImage@@PBUcRZRect@@@Z  # src/o1/cGZWinListBox/SUB12151221_009C98BD_MU.cpp

@@ -19328,6 +19328,7 @@
 00000000 X ?IsDebugQueryEnabled_004D5E30@cSC4ViewInputControlQuery_004D5E30@@QAE_NXZ
 00000000 X ?IsDeviceReady@cGDriver@nSGLGL@@UAE_NXZ
 00000000 X ?IsDigit9ef61d_00622870@@YAHH@Z
+00000000 X ?IsEmpty@cRZRect@@QBE_NXZ
 00000000 X ?IsEmptyRect@cRZRect@@QBE_NXZ
 00000000 X ?IsEnabled@cGZWin_007BE4E0@@UBE_NXZ
 00000000 X ?IsEqual@cGZPersistResourceKey@@QBE_NABU1@@Z
@@ -27612,6 +27613,7 @@
 00000000 X ?erase@?$vector@V?$G1700ARC_004737E0_004737E0@UG1700Tgt_004737E0_004737E0@@@@V?$allocator@V?$G1700ARC_004737E0_004737E0@UG1700Tgt_004737E0_004737E0@@@@@_STL@@@_STL@@QAEPAV?$G1700ARC_004737E0_004737E0@UG1700Tgt_004737E0_004737E0@@@@PAV3@0@Z
 00000000 X ?erase@?$vector@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@@_STL@@@_STL@@QAEPAV?$cRZAutoRefCount@VcIGZPersistResource2@@@@PAV3@0@Z
 00000000 X ?erase@?$vector@V?$list@HV?$allocator@H@_STL@@@_STL@@V?$allocator@V?$list@HV?$allocator@H@_STL@@@_STL@@@2@@_STL@@QAEPAV?$list@HV?$allocator@H@_STL@@@2@PAV32@0@Z
+00000000 X ?erase@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEPAVcRZString@@PAV3@0@Z
 00000000 X ?erase@A12Vec@@QAEXPAUA12RS@@0@Z
 00000000 X ?erase@A7Map_0078F100@@QAEXPAUA7Node_0078F100@@@Z
 00000000 X ?erase@ByteRange_00899BCA@@QAEPADPAD0@Z

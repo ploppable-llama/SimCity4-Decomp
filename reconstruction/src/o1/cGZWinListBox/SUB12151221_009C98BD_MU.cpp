@@ -457,7 +457,7 @@ public:
 	virtual bool DoMessage(cGZMessage &msg) = 0;
 	virtual bool Init() = 0;
 	virtual bool Shutdown() = 0;
-	virtual cIGZWinNotify *Slot006() = 0;
+	virtual cIGZWinNotify *Slot006_009C98BD() = 0;
 	virtual bool SetWindowManager(cIGZWinMgr *winMgr) = 0;
 	virtual void Slot008() = 0;
 	virtual bool SetKeyboard(cIGZKeyboard *keyboard) = 0;
@@ -505,7 +505,7 @@ public:
 	virtual void SetW(int32_t width) = 0;
 	virtual void SetH(int32_t height) = 0;
 	virtual void SetSize(int32_t width, int32_t height) = 0;
-	virtual void Slot054() = 0;
+	virtual void Slot054_009C98BD() = 0;
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom) = 0;
 	virtual void GZWinMoveTo(int32_t x, int32_t y) = 0;
 	virtual void GZWinOffset(int32_t dx, int32_t dy) = 0;
@@ -620,7 +620,7 @@ public:
 	virtual bool DoMessage(cGZMessage &msg);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual cIGZWinNotify *Slot006();
+	virtual cIGZWinNotify *Slot006_009C98BD();
 	virtual bool SetWindowManager(cIGZWinMgr *winMgr);
 	virtual void Slot008();
 	virtual bool SetKeyboard(cIGZKeyboard *keyboard);
@@ -668,7 +668,7 @@ public:
 	virtual void SetW(int32_t width);
 	virtual void SetH(int32_t height);
 	virtual void SetSize(int32_t width, int32_t height);
-	virtual void Slot054();
+	virtual void Slot054_009C98BD();
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
 	virtual void GZWinMoveTo(int32_t x, int32_t y);
 	virtual void GZWinOffset(int32_t dx, int32_t dy);

@@ -626,6 +626,7 @@
 "/alternatename:?IsDebugQueryEnabled_004D5E30@cSC4ViewInputControlQuery_004D5E30@@QAE_NXZ=?G95Dbg_004C4700@@YA_NXZ"
 "/alternatename:?IsDeviceReady@cGDriver@nSGLGL@@UAE_NXZ=?Init@cDib@@UAE_NXZ"
 "/alternatename:?IsDigit9ef61d_00622870@@YAHH@Z=_isdigit"
+"/alternatename:?IsEmpty@cRZRect@@QBE_NXZ=?F@S404e_007C1870@@QAEHXZ"
 "/alternatename:?IsEmptyRect@cRZRect@@QBE_NXZ=?F@S404e_007C1870@@QAEHXZ"
 "/alternatename:?IsEnabled@cGZWin_007BE4E0@@UBE_NXZ=?IsEnabled@cGZWin@@UBE_NXZ"
 "/alternatename:?IsEqual@cGZPersistResourceKey@@QBE_NABU1@@Z=?Equals@cObj431@@QBEHPBH@Z"

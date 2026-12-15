@@ -1,1 +1,0 @@
-009B63F8	noratheexplora	b91 (read only): orig keeps the elems[j] byte offset (j*0x24) in ebx (xor ebx,ebx doubles as the zero), j*12 at [ebp-0x10], j at [ebp-0xc], ptCount in memory [ebp-0x14]; ours holds ptCount in ebx and the elems offset in memory, frame 0x30 vs 0x2c. Not tried further.

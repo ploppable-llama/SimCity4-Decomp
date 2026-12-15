@@ -1,1 +1,0 @@
-009D4720	noratheexplora	b91: orig keeps i in the x slot [ebp+0xc], a in y [ebp+0x10], and -a / -i in the w/h slots [ebp+0x14]/[ebp+0x18] (neg + store, reused for right/bottom and left later). Explicit na/ni locals: 0.495 (frame 0x64, slots shift); '-a + frame.right' inline: same as draft 0.188.

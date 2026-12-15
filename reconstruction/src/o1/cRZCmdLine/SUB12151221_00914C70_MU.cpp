@@ -62,28 +62,28 @@ protected:
 	uint32_t refCount;
 };
 
-class cRZCmdLine
+class cRZCmdLine_00914C70
 {
 public:
 	void ConvertStringToStringArray(const cRZString &str, std::vector<cRZString> &array);
 };
 
-__forceinline bool IsSpace(char c) { return c == '\n' || c == '\t' || c == ' '; }
+__forceinline bool IsSpace_00914C70(char c) { return c == '\n' || c == '\t' || c == ' '; }
 
 #pragma code_seg(".text$00914C70")
-void cRZCmdLine::ConvertStringToStringArray(const cRZString &str, std::vector<cRZString> &array)
+void cRZCmdLine_00914C70::ConvertStringToStringArray(const cRZString &str, std::vector<cRZString> &array)
 {
 	cRZString token;
 	cRZString text(str, 0, (uint32_t)-1);
 	array.erase(array.begin(), array.end());
 	for (;;) {
 		unsigned n = text.size();
-		if (n == 0 || !IsSpace(*(text.end() - 1))) break;
+		if (n == 0 || !IsSpace_00914C70(*(text.end() - 1))) break;
 		text.erase(n - 1, 1);
 	}
 	while (text.size() != 0) {
 		char c = text[0];
-		if (!IsSpace(c)) break;
+		if (!IsSpace_00914C70(c)) break;
 		text.erase(0, 1);
 	}
 	int length = text.size();
@@ -93,7 +93,7 @@ void cRZCmdLine::ConvertStringToStringArray(const cRZString &str, std::vector<cR
 		int i;
 		for (i = 0; i < length; i++) {
 			char c = text[i];
-			if (IsSpace(c)) {
+			if (IsSpace_00914C70(c)) {
 				if (!(quotes & 1)) {
 					quotes = 0;
 					token.assign(&text[start], i - start);
@@ -103,7 +103,7 @@ void cRZCmdLine::ConvertStringToStringArray(const cRZString &str, std::vector<cR
 							token.erase(0, 1);
 					}
 					array.push_back(token);
-					while (IsSpace(text[i + 1]))
+					while (IsSpace_00914C70(text[i + 1]))
 						i++;
 					start = i + 1;
 				}
