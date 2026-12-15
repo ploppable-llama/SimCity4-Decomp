@@ -1,0 +1,1 @@
+009C34A3	noratheexplora	b82: by-value Offset return (dst = imageArea.OffsetBy(rect24), src copy first) worse (0.099); movsd interleave unsolved.

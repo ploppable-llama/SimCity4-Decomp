@@ -1,0 +1,1 @@
+008A0D30	noratheexplora	b82: T1_GetBool/GetInt/GetNum (008A0C86, 008A0D5D) call static T1Find 0089FAA5 with register args (eax=font, esi=key); esi load is that convention, not dead code. Needs T1Find (rough 0.600) matched in the same file first.
