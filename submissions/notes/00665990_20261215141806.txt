@@ -1,0 +1,1 @@
+00665990	noratheexplora	b94: inlined PointToSatVal (own inline, no force arg; Contains/W/H rect helpers give the reloads of m104/m108) 0.315->0.047. Left: each 'return false' in the inline is its own xor al,al;jmp and the true paths share one mov al,1 (ours merges the falses); tried char return, result local, goto done: no change
