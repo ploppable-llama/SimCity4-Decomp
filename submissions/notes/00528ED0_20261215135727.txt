@@ -1,0 +1,1 @@
+00528ED0	noratheexplora	b92: no gain. Tried a used directly (0.411), fully nested ifs (0.336), set/this refs (0.372), dv check before p copy (0.336), separate checks after copy (0.289 same). Left: reg alloc only (orig edi=this, ebx=dv, esi=p pushed lazily after dv test).
