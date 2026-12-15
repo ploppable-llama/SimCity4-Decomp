@@ -1,0 +1,1 @@
+0091917D	noratheexplora	b68: size()/empty() forms, e reloaded in condition, reversed compare, len local: 0.138-0.193; left is eax/ecx for the 0x100 constant and e in esi

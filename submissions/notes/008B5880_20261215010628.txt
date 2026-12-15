@@ -1,0 +1,1 @@
+008B5880	noratheexplora	b68: using idx directly (no copy) makes it reload from memory (0.38); copy after the call (int n=...; int i=idx;) loads late but swaps edi/ebp (0.10). Left: late load of idx into edi after the first call

@@ -1,0 +1,1 @@
+009A0FEE	noratheexplora	b68: draft draws rows in wrong order (orig: (x,5,x+7),(x+1,6,x+6),(x+2,7,x+5),(x+3,8,x+4)); with correct order cl picks x+6 as the strength-reduced base (0.135, rel 0.129 with r=x+7 local). index loop, x<0x44, unsigned x, 7+x forms: no fix. Same base issue in 009A1163
