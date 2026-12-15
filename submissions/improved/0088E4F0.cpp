@@ -39,10 +39,10 @@ void PixelProc0088ED90(uint8_t *dst, const uint8_t *src, int dstStride, int srcS
 		{
 			uint32_t v = (((s[2] << 8) + s[1]) << 8) + s[0];
 			RGBx p;
-			p.r = (v >> 16) & 0xff;
-			p.b = (v & 0xff) << 16;
-			p.g = v & 0xff00;
-			uint32_t t = ((p.r & 0xff) + (p.b & 0xffff0000) + p.g) | 0xff000000;
+p.b = (v & 0xff) << 16;
+p.r = (v >> 16) & 0xff;
+p.g = v & 0xff00;
+uint32_t t = ((p.r & 0xff) + (p.b & 0xffff0000) + (p.g & 0xff00)) | 0xff000000;
 			d[0] = (uint8_t)t;
 			d[1] = (uint8_t)(t >> 8);
 			d[2] = (uint8_t)(t >> 16);
@@ -51,6 +51,7 @@ void PixelProc0088ED90(uint8_t *dst, const uint8_t *src, int dstStride, int srcS
 		}
 	}
 }
+
 #pragma code_seg(".text$0088EE80")
 void PixelProc0088EE80(uint8_t *dst, const uint8_t *src, int dstStride, int srcStride, int width, int height)
 {
@@ -62,21 +63,23 @@ void PixelProc0088EE80(uint8_t *dst, const uint8_t *src, int dstStride, int srcS
 		uint8_t *d = dst + y * dstStride;
 		for (int x = width; x; x--)
 		{
-			uint32_t v = *s++;
+			uint32_t v = *s;
 			RGBx p;
-			p.r = (v >> 16) & 0xff;
-			p.b = (v & 0xff) << 16;
-			p.g = v & 0xff00;
-			uint32_t t = ((p.r & 0xff) + (p.b & 0xffff0000) + (p.g & 0xff00)) | 0xff000000;
+p.b = (v & 0xff) << 16;
+p.r = (v >> 16) & 0xff;
+p.g = v & 0xff00;
+uint32_t t = ((p.r & 0xff) + (p.b & 0xffff0000) + (p.g & 0xff00)) | 0xff000000;
 			d[0] = (uint8_t)t;
 			d[1] = (uint8_t)(t >> 8);
 			d[2] = (uint8_t)(t >> 16);
-			d += 3;
+			d += 3; s++;
 		}
 	}
 }
 
 }  // namespace nSGLDX7
 #pragma code_seg()
+// submitted: noratheexplora
+// improves: 0088E4F0 0088ED90 0088EE80
 // submitted: noratheexplora
 // improves: 0088E4F0 0088ED90 0088EE80

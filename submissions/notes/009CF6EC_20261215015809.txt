@@ -1,0 +1,1 @@
+009CF6EC	noratheexplora	b69: tried erase-then-break with found flag (0.125), explicit end-check loop (0.200), tail inside the pop_front branch with goto (0.075, same), pop_front after the loop block (0.250). Block placement of the shared tail still differs.

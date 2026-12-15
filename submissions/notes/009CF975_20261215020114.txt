@@ -1,0 +1,1 @@
+009CF975	noratheexplora	b69: implicit conversion temps (push_front(*text)) 0.180 same, cRZString(*text) expression temps 0.206. vptr store in the inline dtor is still the blocker.
