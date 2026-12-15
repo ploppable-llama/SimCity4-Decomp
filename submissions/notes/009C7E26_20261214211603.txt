@@ -1,0 +1,1 @@
+009C7E26	noratheexplora	b60: volatile only in unused VF macro. Remaining: out->r/b store order and title copy c_191 (ebx). Writing r then b fixes the stores but removing c_191 makes starty take ebx instead of the zero constant (0.113); ref/h/top/zero-reuse variants no better. Best clean 0.035 (same as draft).

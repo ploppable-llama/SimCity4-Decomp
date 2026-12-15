@@ -1,0 +1,1 @@
+0099412D	noratheexplora	b60: only stack slots differ (orig e=-0x14 alone, f shares a=-0x10, frame 0x14). Tried a,b,c,d in if-branch with e/f in else, e at top, e+f at top, int e,c,d at top: best stays 0.058 (frame 0x10 or same layout). Unsolved slot packing.
