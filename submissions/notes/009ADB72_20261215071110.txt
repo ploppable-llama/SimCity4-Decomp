@@ -1,0 +1,1 @@
+009ADB72	noratheexplora	b79: same rewrite as twin 009AD9DB (thiscall map operator[] at 0x96A7B0, one address-taken key var i) 0.384 -> 0.363. Left: register choice (orig delta in ebx, this spilled).

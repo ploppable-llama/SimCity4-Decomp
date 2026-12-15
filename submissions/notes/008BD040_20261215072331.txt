@@ -1,0 +1,1 @@
+008BD040	noratheexplora	b79: logic matches; left is register choice: orig loads L into ebp after the 'already running' test and keeps nargs in memory, ours puts nargs in ebp and reloads L. Tried parent!=L order, int r at top, co declared later (0.561), cached flags local (0.328): no gain.

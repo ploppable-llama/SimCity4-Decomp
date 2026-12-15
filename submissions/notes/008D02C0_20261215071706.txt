@@ -1,0 +1,1 @@
+008D02C0	noratheexplora	b79: tried statement-sequence packing (f = f<<4 | c[8] ...; f |= 0x80000000 / return f | K / 0x80000000 | expr): cl always folds the 0x80000000 OR into the first step (or eax,0x200 before the shifts), orig ORs it last; no change from 0.656. Also loop index register differs (orig ecx=i, xor ecx before the zero stores).

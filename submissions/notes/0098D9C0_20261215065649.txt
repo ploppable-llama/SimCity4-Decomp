@@ -1,0 +1,1 @@
+0098D9C0	noratheexplora	b79: fixed mode/desc struct sizes (F118Mode 0x34, F118Desc 0x20; frame 0x64) and compare uses desc.flags&0x3F (draft read d1) -> 0.381. Left: orig keeps ok in bl, zero in ebp, i in the param slot and n in a frame slot; ours keeps i in ebp and spills ok. Tried decl orders, for-scope i, do-while, m outside loop, if(..)ok=true: no change.

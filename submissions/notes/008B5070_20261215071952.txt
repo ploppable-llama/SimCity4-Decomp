@@ -1,0 +1,1 @@
+008B5070	noratheexplora	b79: 0.397 -> 0.109: key param uint32_t with find(const int&) (the conversion temp and 'changed' both land in key's param home, key cached in ebx), sBp::f1c as bool (byte compare). Left: this/map pointer in edi/esi swapped vs ours (esi/edi); tried m as reference, no m local, split it decl, cMapIt user ctors, int k = key copy (0.344).

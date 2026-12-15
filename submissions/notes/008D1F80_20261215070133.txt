@@ -1,0 +1,1 @@
+008D1F80	noratheexplora	b79: 0.452 -> 0.023. Lever: p=col[0] declared before q=col[1]; HI/LO channel-mix macros with x1=HI(p,q) computed right before col[2], x2 right before col[3] (cl CSEs only then); dst declared first (stored before pushes). Left: shl ebp,2 scheduled before sub eax,ecx in the prologue; tried decl orders, <<, u32* dst, unsigned, inline adj.
