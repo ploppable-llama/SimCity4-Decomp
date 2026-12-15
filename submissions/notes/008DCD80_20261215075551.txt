@@ -1,0 +1,1 @@
+008DCD80	noratheexplora	b80: Fn8DD540 args read straight from the members (no w/h locals) and memset(this+0x1dc, 0, 0x20) for the zero run: 0.264 -> 0.192. Left: frame 0x54 vs 0x44 (desc in a block scope or g declared first do not help), g->v21 vtable load hoisted above the byte stores in the original, store order before Fn8DC160 (width/height locals make it worse).

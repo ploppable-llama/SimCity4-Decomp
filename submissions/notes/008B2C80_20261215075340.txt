@@ -1,0 +1,1 @@
+008B2C80	noratheexplora	b80: rewrite from the asm (line reader 0x8AEB10, assign + strip trailing CR/LF with resize(size()-1), cells 2 and 0) 0.824 -> 0.561. Left: the original calls string::assign(str,pos,n) out of line (0x44ED40) where ours inlines it; string slot order.

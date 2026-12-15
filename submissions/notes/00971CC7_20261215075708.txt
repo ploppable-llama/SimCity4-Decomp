@@ -1,0 +1,1 @@
+00971CC7	noratheexplora	b80: compressed path inserts after AdjustUsedCounts/SetRecordCompressed, and Erase/Insert go through this->recordIndex (the index local only feeds FindNode and the iterator): 0.359 -> 0.268. Left: find(key)==end() loads end first in ours (end()==find, iterator local: same); position/size/index slot order (declaration order changes nothing).

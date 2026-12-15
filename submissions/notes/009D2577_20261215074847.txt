@@ -1,0 +1,1 @@
+009D2577	noratheexplora	b80: GetID() before the msg stores (temp local or direct) changes nothing (0.490). Original keeps this in esi with a stack home [ebp-4] stored at entry (restored after each rect movsd) and the loop iterator in the flags param home; ours puts this in ebx and avoids the spill. Frame 0x24 vs ours 0x28.

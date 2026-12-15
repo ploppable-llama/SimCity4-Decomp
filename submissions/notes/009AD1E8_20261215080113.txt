@@ -1,0 +1,1 @@
+009AD1E8	noratheexplora	b80: rewrite from the asm as cGZWinGrid::SortRow (row iterator 0x9A75A3 on the cell matrix, selection rebuild loop the draft lacked) 0.574 -> 0.561, shape 0.202 -> 0.075. Left: allocator temp slot (param padding [ebp+0x13] in the original), this in esi + [ebp-4] vs ours ebx.

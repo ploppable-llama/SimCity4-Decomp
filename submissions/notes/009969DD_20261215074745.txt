@@ -1,0 +1,1 @@
+009969DD	noratheexplora	b80: clean rewrite as cGZIME::FilterMessage (real MI layout, composition/candidate members, long return) 0.486 -> 0.466. Left: original's message switch keeps cases 0x290/0x291 (pivot 0x282, 10 cases); ours drops them as default (pivot 0x281) whatever their body (break, return false, *handled=false); Msg/oldText frame slots then shift by 4.

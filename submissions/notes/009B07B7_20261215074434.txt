@@ -1,0 +1,1 @@
+009B07B7	noratheexplora	b80: padH/padW/imageH/imageW declaration order + named h/ph locals for std::max in case 4: 0.448 -> 0.389. Left: original loads style last into edx (ours keeps it in ebx from the start) and recomputes imageRect width/height in case 4 instead of reusing the prologue values; imageW stays in eax in the original.

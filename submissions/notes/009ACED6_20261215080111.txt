@@ -1,0 +1,1 @@
+009ACED6	noratheexplora	b80: rewrite from the asm as cGZWinGrid::SortColumn (column iterator ==/++ 0x9A7577/0x9A8FEC, selection list rebuild with push_back/insert, Assign 0x9AABC6) 0.717 -> 0.518. Left: the list-ctor allocator temp sits in the allSelected param padding [ebp+0x13] in the original, ours takes a local byte, shifting every slot by 4; this in ebx vs spill slot order.

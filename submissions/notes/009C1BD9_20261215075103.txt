@@ -1,0 +1,1 @@
+009C1BD9	noratheexplora	b80: rewrite from the asm 0.692 -> 0.456 (nested ifs keep the original block order; f for the first GetStringWidth/CharHeight/TextArea, this->font elsewhere; loop width=max per line, start=pos). Left: ours keeps 0 in ebx and reloads font where the original holds f in ebx with 0 in ecx; f.p / zero-local variants change nothing.
