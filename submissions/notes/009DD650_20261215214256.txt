@@ -1,0 +1,1 @@
+009DD650	noratheexplora	Code identical (loose 0) with Append(first,last,const Tag&) fed by a forceinline Category() returning a fresh tag; left: frame 0x18 vs 0x10 (original has two unused dwords between e at -8 and the tags at -0x12/-0x13). Unused inline params, two-level inline, named tag locals do not add slots.

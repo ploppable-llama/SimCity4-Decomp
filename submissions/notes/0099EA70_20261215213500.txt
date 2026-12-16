@@ -1,0 +1,1 @@
+0099EA70	noratheexplora	b105 agentB: forceinline GetRectSize(rect,size) helper, const cRZRect& area ref, ctor-from-rect temps in one == expression, both sizes declared first: all 0.005 (height store still before the GetRect vptr load).

@@ -1,0 +1,1 @@
+008D3F8E	noratheexplora	b105 agentB: *IT in find+DoesFileExist (0.261, loses ebx CSE), *IT only in DoesFileExist (0.261), cRZString& val (0.008). Same ecx-before-push quirk as 004138E0 (cSC4AdvisorFinance::DoMessage).

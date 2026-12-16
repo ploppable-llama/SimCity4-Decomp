@@ -1,0 +1,1 @@
+00938B6E	noratheexplora	b105 agentB: not retried; note the allocator temp sits at ebp+0xb, inside key's param slot (key is still live via &key), and the dead and [ebp-4],0 looks like a zero-initialised 4-byte temp; maybe a default-arg allocator/value temp of the list ctor.

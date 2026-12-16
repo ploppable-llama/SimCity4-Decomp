@@ -1,0 +1,1 @@
+009C7A8A	noratheexplora	b105 agentB: goto-free nested if(font) form with ok decl before/after early return, ok = objectC != NULL (0.025), != NULL test: final cmp still imm 0 (orig cmp ebx).

@@ -1,0 +1,1 @@
+009EB260	noratheexplora	R28 late push ebx (c in bl, memset intrinsic). Also tried: while(put<n) loop as twin 9EB1C0 (0.097), for(;;){if(put>=n)break;} (0.058, same), forceinline Fill() wrapper for memset, cached put_ area pointer, else-if overflow!=-1 form (all 0.097). Still pushes ebx after the n>0 test.

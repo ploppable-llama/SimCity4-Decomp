@@ -1,0 +1,1 @@
+009D4F8D	noratheexplora	b105 agentB: declaring minX/minY/maxX/maxY up front in 4 orders (assignments unchanged): 0.076, maxX/maxY slots unchanged.

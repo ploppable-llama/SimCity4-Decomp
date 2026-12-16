@@ -1,0 +1,1 @@
+009C7B29	noratheexplora	b105 agentB: same diff as 009C7A8A (final cmp imm 0 vs ebx); the nested if(font) rewrite gives the same 0.017 there, not retried further.

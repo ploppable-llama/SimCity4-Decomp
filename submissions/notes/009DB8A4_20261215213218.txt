@@ -1,0 +1,1 @@
+009DB8A4	noratheexplora	b105: forceinline ResetWinRef(cWinRefW&) wrapper, positive-form with a pre-zeroed local arg, nested if with pm->operator=(0): all keep push 0 before mov ecx,ebx (rel 0.013). The neighbour SetCurrentMouseWin pushes first too; the original's mov-first order at the 3-way merge block is unexplained.

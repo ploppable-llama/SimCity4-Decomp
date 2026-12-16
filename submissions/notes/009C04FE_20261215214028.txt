@@ -1,0 +1,1 @@
+009C04FE	noratheexplora	b105 agentB: mode copied to int local, n = f()+n, rest/q pointer locals, cast mode: all 0.021 (n load still before push of mode).

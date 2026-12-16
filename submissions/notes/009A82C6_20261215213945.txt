@@ -1,0 +1,1 @@
+009A82C6	noratheexplora	b105 agentB: callee is bool(bool,bool) (cmp byte ptr in 009A6FD7); declaring it bool/bool, int/bool, bool/int and calling via forceinline Self()-> all stay 0.018 (mov ecx,esi between the pushes). Same ecx-before-push family as 004138E0/008D3F8E.

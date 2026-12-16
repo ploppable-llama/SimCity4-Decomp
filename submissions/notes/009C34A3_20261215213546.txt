@@ -1,0 +1,1 @@
+009C34A3	noratheexplora	b105 agentB: src declared then assigned, area pointer local, src declared first, rect24 pointer local: all 0.007 (3rd movsd still before push eax).

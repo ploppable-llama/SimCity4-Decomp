@@ -1,0 +1,1 @@
+008D6B22	noratheexplora	b105 agentB: same quirk as 008D64E3 (dropped vptr store of whole on exit cleanup); not retried.

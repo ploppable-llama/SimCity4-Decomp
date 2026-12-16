@@ -1,0 +1,1 @@
+009B4AB8	noratheexplora	b105 agentB: natural per-case expressions (if-chain, switch, early returns) 0.49-0.69; moving the 'top + (t + m*f25c)' order to other cases or all-natural: 0.039-0.054. Cross-jump direction unchanged.

@@ -1,0 +1,1 @@
+008D64E3	noratheexplora	b105 agentB: no new variant; observed both dropped stores (here a@+0x28, 008D6B22 whole@+0x48) are objects built by the 3-arg substring ctor 0x408BE0 (src,0,-1) on the return-path cleanup, but b (same ctor) keeps its store; no lever found.

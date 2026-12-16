@@ -1,0 +1,1 @@
+00415960	noratheexplora	b105 agentB: not retried; same quirk as 004138E0/008D3F8E/009A82C6 (mov ecx,this scheduled before the arg push).

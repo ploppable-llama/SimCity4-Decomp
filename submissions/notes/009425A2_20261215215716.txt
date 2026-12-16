@@ -1,0 +1,1 @@
+009425A2	noratheexplora	b105 agentB: 0.012 via forceinline bool IsNumber(value) (return-false block inline). Left: orig loads sink into esi after the StringHashKey call (ours before); out decl after the hash, direct sink->SetValue, Put(hash,v) forceinline, SetValue(const uint32_t&) with inline expression: 0.034-0.215.

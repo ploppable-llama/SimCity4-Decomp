@@ -1,0 +1,1 @@
+0091BF93	noratheexplora	b105 agentB: forceinline NotAtEnd(it,end) helper, inline comparator functor, !(it == end): all 0.032 (loop still rotated with an entry test).

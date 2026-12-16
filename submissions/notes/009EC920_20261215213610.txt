@@ -1,0 +1,1 @@
+009EC920	noratheexplora	sign via if/else (sign=1;++first / else sign=0) gives the original's inline early-return epilogue: 0.282->0.170. Left: original zeroes edi (groupsize) before the sign test and stores sign from edi, loading plus into al; groupsize=0 declared before the sign test (any form) spills/reshuffles (0.42-0.59). Inner loop must stay '--p; p[1]=p[0]'.

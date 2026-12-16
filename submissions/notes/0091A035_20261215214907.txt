@@ -1,0 +1,1 @@
+0091A035	noratheexplora	b105 agentB: two separate 'if (flags & 8) return false; if (flags & 0x10) return false;' gives the original's inline fail block, but with the else-branch cRZString's extra vptr store the vptr constant gets cached in ebx (0.147). Needs the -0x14 object without a dtor vptr store first (same dropped-store quirk as 008D64E3/008D6B22).

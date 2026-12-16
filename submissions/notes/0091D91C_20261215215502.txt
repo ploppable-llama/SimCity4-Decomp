@@ -1,0 +1,1 @@
+0091D91C	noratheexplora	b105 agentB: 0.108 via forceinline bool SeekToSection(name) member (find + SetPosition < GetSize) as in the 0091CBB3 match. Left: sectionName at -0x3c / entryName at -0x28 (orig swapped); entryName+line inside if(SeekToSection) block: 0.142-0.264.

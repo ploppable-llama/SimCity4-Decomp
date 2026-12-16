@@ -1,0 +1,1 @@
+009DC586	noratheexplora	b105: result-var forms (flag init false, if/else result, return result), early return with w declared at top / int id at top / pointer alias &win / found bool / true?true:false: early-return forms all 0.286 (this/win esi-edi swap); result?true:false forms stay 0.093 (w loaded to ecx then copied to edi, tail test/setne). No new lever.
