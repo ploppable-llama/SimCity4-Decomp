@@ -1,0 +1,1 @@
+009C3C7D	noratheexplora	b98: double arithmetic, *= split, pos int local, separate fpos/fn locals: 0.108-0.156. Left: pageCount load scheduled before the first fild.

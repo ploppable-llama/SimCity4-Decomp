@@ -1,0 +1,1 @@
+009E5C40	noratheexplora	float put helper: rewrite at rel 0.228 (OutIt with user ctor -> hidden-ptr return, POD copy; 10 args to 9E5940 incl thousands_sep() and &ios+0x48). Left: original passes the double param through as two dword pushes, cl7.1 /O2 emits fld/fstp for a double; __int64 gives int pushes but is wrong type. o1/vc6 flags worse.

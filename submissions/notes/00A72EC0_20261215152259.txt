@@ -1,0 +1,1 @@
+00A72EC0	noratheexplora	0.158: fill part matches with per-row 4 explicit stores; second (transpose) loop: original indexes dst with ecx=0x20+4i ([ecx+0xb22d58], cmp 0x2c jle), ours walks a dst pointer. Tried i<=3 / j-i order / unrolled rows / global struct at 0xb22d58: no change.

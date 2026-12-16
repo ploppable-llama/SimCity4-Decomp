@@ -1,0 +1,1 @@
+00A72620	noratheexplora	Static initializer of a 6-entry table {ptr 0xa80810; std::string name; int 0} at 0xb21b08 (stride 0x14; names skywritingred..skywritingwhite at 0xa94e0c..), then atexit(0xa7b390). Odd: the string pointer zero stores appear for entries 1-5 but not entry 0. Needs the si2 selectany/code_seg placement used by SI2_TREE00_KU.cpp; not attempted for budget.

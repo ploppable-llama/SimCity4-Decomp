@@ -1,0 +1,1 @@
+009E8924	noratheexplora	Not a function: tail fragment of 009E8810 (wide-string _M_append, forward_iterator_tag): the catch(...) funclet { deallocate new block; throw; } (rethrow via 0x9EF84F) followed by the parent's post-try code reached by fall-through. Matches only as part of 009E8810 (see 009E87A0 MATCH: D12Str::AppendRange).

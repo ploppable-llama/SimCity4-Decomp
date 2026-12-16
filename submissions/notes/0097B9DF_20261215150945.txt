@@ -1,0 +1,1 @@
+0097B9DF	noratheexplora	b98: on the 0097B813 MATCH file (tRecData 0x18, real erase/empty) 0.168: frame right; left this in edi (orig esi) so the vptr const loads early and the data name dtor gets an extra vptr store.

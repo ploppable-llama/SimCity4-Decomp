@@ -1,0 +1,1 @@
+00979AD2	noratheexplora	b98: forceinline for_each template (iterator class + functor, and raw pointers), empty() operand swap, explicit head->next!=head test, last local first: all 0.111 or worse (0.304). The cmp [eax],eax memory-compare empty test that keeps head->next uncached is not reproduced.

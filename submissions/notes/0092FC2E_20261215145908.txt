@@ -1,0 +1,1 @@
+0092FC2E	noratheexplora	b98: on GZMessageServer.cpp types, named last=end() + named found=std::find(begin,last,target) fixes the this/targets register swap (0.228->0.038). Left: found compared from memory [ebp-4] instead of [eax] (const-ref found same), and push_back(DelayedNotificationInfo) loads msgType into eax not ecx.

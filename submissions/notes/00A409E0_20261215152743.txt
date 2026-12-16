@@ -1,0 +1,1 @@
+00A409E0	noratheexplora	mpeg2dec-style getDC (icl). Standalone function (esi is saved to [ebp-4], not an arg). Each bit peek is an inlined inline-asm bswap (word spilled to a frame local, reloaded, bswap); ICL does not turn the C shift/mask byte swap into bswap (0.880). Not expressible without __asm; skipped.

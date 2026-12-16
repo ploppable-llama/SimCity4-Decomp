@@ -1,0 +1,1 @@
+0090B5F1	noratheexplora	b100: ternary/if-else temp/e[0] local forms all 0.431 (cl hoists the common or; original keeps or eax,edx / or edx,eax per arm and swap bool in a byte of a dead param slot). Draft's two-store form stays best 0.378.

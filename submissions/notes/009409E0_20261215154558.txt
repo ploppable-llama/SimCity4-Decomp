@@ -1,0 +1,1 @@
+009409E0	noratheexplora	b100: early 'if(!hdr) return false;' form keeps rel 0.057 (same diff); forceinline LoadOne() body for the loop worse (0.136, slots move). Left: late push ebx at loop preheader (R28, unsolved).

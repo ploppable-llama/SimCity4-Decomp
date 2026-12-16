@@ -1,0 +1,1 @@
+009D4A81	noratheexplora	b98: only diff is one 'pop ecx' (sqrt arg cleanup) scheduled before the fcomp. Tried float dist local, assignment inside if, no float cast, int sq local, 1.0f>f160, !(>=), < 1.0 double: none better than 0.007.

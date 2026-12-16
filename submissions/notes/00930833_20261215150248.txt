@@ -1,0 +1,1 @@
+00930833	noratheexplora	b98: sawEOL declared at function scope (before gotAny) fixes the bool pair (0.146->0.140). Left: slot pairs pos/charSize and ch/next swapped, frame 4 bytes smaller (orig 0x9c: buf at -0x28, gap at +0x58). Decl reorders, next/ch hoisting, flat early-return form: no gain. buf[0x81] gives 0.112 but the size is invented.

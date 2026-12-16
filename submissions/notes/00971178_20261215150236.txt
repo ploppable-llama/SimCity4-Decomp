@@ -1,0 +1,1 @@
+00971178	noratheexplora	b98: code shape is right (shape 0); left: this/key esi/edi swap (rec reuses this reg) and frame order (orig KeyTGI -0x10, find it -0xc, spill of &openRecords -0x14; ours spill -0xc, k -0x20). Dropping map ptr, KeyTGI temp, it-less find, !info-first, k at outer scope: 0.359-0.406.

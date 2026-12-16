@@ -1,0 +1,1 @@
+009392C7	noratheexplora	b98: 9 variants (it local from Inc result, Read() forceinline, if(k&&v), cur reads throughout, it before/after r): all 0.164-0.333; the draft's exact shape (r from cur, if(!r) return r, it=cur after) is the only 0.074 form. Left: copy ecx=eax placed before the cur store.

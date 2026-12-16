@@ -1,0 +1,1 @@
+008EDEE0	noratheexplora	b98: copy loop written inline with 'i++, p++' (0.191->0.149); left: p/i register swap (orig p=eax, i=ecx). Tried i declared first, i,p init in for, u32 i, while loop, p++,i++ order: no change or worse.

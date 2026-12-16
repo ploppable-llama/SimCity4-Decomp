@@ -1,0 +1,1 @@
+009691BD	noratheexplora	b99: draft logic matches the asm; remaining diff is register roles (orig ebx=this, edi=v, compVPos bool in the position param slot [ebp+0xf]) and the InsertU(v) tail: original shares one InsertU call site (jmp to common push/call), ours emits a second call in the begin() branch.

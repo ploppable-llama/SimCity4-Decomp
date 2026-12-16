@@ -1,0 +1,1 @@
+008DF330	noratheexplora	b98: header forms (freeCount<n, cached freeCount local, reordered Resize arithmetic) all compile identically (0.156): n/freeCount register swap at entry is not steered by source order there.

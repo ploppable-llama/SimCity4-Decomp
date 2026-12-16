@@ -1,0 +1,1 @@
+0091B738	noratheexplora	b99: p.size()!=0 instead of empty(), seps/i declared at top: 0.419 at best. Original keeps p's buffer pointer in ebx, i in memory [ebp-8], seps in esi and n in edi+[ebp-0x14]; ours keeps i in ebx and seps in memory. p at -0x60, cur at -0x38 (ours 4 bytes smaller frame).

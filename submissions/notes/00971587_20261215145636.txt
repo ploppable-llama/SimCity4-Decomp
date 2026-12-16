@@ -1,0 +1,1 @@
+00971587	noratheexplora	b98: named iterator copy-init (no op=) fixes the find copy but frame grows to 0x2c (iterator and Insert pair<it,bool> result do not share; original has insres at -0xc overlapping find result at -8, lock at -0x14). node-pointer temp form gets frame 0x24 but lock at -8 and ebx/edi swapped (0.368). 10 variants, none beat 0.276.
