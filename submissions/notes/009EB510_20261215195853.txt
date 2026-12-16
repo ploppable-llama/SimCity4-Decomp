@@ -1,0 +1,1 @@
+009EB510	noratheexplora	Submitted 0.055 (16-bit ctype narrow range: while(first!=last){ch=*first++; if((char)ch!=ch) ch=dfault; *dst++=(char)ch;} return last). Left: original has xor ecx,ecx before the 16-bit load at the loop top and no aligned loop entry (ours: jmp + lea padding). Tried for/while/ternary/int ch/forceinline helper and o1/vc6 flags (o1 0.654, vc6 0.111).
