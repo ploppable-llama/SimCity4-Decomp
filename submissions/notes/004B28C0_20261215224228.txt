@@ -1,0 +1,1 @@
+004B28C0	noratheexplora	batch107-B: tag type with empty user ctor (FT(){}) drops the byte store (161 B) but eos goes to ebx not edi (rel 0.148 > 0.008), as gm1724 found; with that, also no change from: c != e, eos in nested struct, named tag local in else; e == c first is 0.41. Left: ebx/edi choice for the eos register.

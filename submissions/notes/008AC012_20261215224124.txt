@@ -1,0 +1,1 @@
+008AC012	noratheexplora	batch107-B: only diff is cl tail-merge of the three ox/oy store blocks (orig: all jump to B1's single oy store; ours: B3 merges 2 instrs into B2's tail and B1 jumps to B2). Tried explicit return in N==0 block (0.029) and N==0 test before the FixDiv branch (0.055): worse. Untried: restructuring B1/B2 without early returns.

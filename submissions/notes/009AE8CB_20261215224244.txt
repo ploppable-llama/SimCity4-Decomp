@@ -1,0 +1,1 @@
+009AE8CB	noratheexplora	Release-tail merge direction (orig keeps the body at the tmp release, win release jumps in) unchanged by early-return 'if (!QI(win)) return true;'; inverted QI test with else-return is worse (0.050). Draft is still vcall<> scaffolding.

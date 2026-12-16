@@ -1,0 +1,1 @@
+009BDB83	noratheexplora	lea [edi+ebx] vs ours [ebx+edi] for p+i in final loop: also no change from int i, const char *p, while-loop with step local, (const char*)p + i, &p[rel]/rel+p in TextWidth, i=rel; i+=Next(p+i), for-init decl.

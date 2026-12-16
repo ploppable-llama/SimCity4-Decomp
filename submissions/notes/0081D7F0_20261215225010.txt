@@ -1,0 +1,1 @@
+0081D7F0	noratheexplora	batch107-B: scoped lock guard object (ctor Enter, dtor Leave) with alive=0 after the guard: same 0.014; alive=0 before the guard: xor placed right but loop head aligned (229 B, 0.027) as gm1743 saw; for(;;) with int alive=0 declared after Enter + break test: 0.014.

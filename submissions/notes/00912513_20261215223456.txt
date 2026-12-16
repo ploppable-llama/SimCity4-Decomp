@@ -1,0 +1,1 @@
+00912513	noratheexplora	b107: buffer[length]='\0', while(n--) copy loop, memcpy, path.copy, length<size with length=0 else-arm: SIB [esi+edi] unchanged (copy/memcpy/ternary much worse)

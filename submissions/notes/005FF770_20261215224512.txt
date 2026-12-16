@@ -1,0 +1,1 @@
+005FF770	noratheexplora	batch107-B: ref-holder struct (ctor AddRef, dtor Release) for pr, with e.p = pr.p and either pr-> or e.p-> for GetVariant: same 0.012, e.p store still right after AddRef (orig: after the GetVariant vptr load).

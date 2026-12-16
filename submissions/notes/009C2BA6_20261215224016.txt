@@ -1,0 +1,1 @@
+009C2BA6	noratheexplora	case 1 push &rect before bmp vptr load still open; no change from Area(const cRZRect&), forceinline Rect() accessor, operator-> returning T* (not T*&), cast bmp to cIGZBuffer* for the call; a cRZRect* local is worse (0.030).

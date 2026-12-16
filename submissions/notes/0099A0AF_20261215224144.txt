@@ -1,0 +1,1 @@
+0099A0AF	noratheexplora	0.009: width clamp as if (w >= minw) { if (w > maxw) SetWidth(maxw); } else SetWidth(minw); fixes the jl branch order. Left: min arm 'add ecx,edx' not tail-merged with max arm 'add edx,ecx'; operand swaps per arm, !(w<min), goto skip: no change.

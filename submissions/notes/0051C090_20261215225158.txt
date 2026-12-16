@@ -1,0 +1,1 @@
+0051C090	noratheexplora	batch107-B: direct cdecl RZSTLAlloc(0xc) node alloc (p local / head direct / static Alloc helper) = 0.059-0.167 (imul moves after the call, add esp,4 still late); temporary list arg Resize(u*u, &L()) with new or alloc = 0.059. Best stays the new-expression draft 0.017.

@@ -1,0 +1,1 @@
+007A1390	noratheexplora	batch107-B: return types bool for Detach/Shutdown (each and both) and unsigned Release: no change to the eax/edx vtable-load naming (0.016).
