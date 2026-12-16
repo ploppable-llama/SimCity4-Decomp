@@ -1,0 +1,1 @@
+00633C10	noratheexplora	b110-B2: rewrote the loop as i=0..3 with (i-1)/(i-2)/(i-3)&3 (the original's ebp=i-1 suggests those spellings): same 0.176, cl then picks ebp=i-3. Hoisting prv above the e==0 continue (as the original computes it) 0.243; int code 0.378. Left: induction base and c2 register.

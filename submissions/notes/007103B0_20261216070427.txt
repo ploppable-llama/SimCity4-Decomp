@@ -1,0 +1,1 @@
+007103B0	noratheexplora	batch110 A: an explicit netType local (before the inline lookup, or an open-coded for/while/break or return-in-loop) folds the 1.0f stack slot again (0.38-0.40); only the inline GetNetworkInfo(gTravelTypeNetwork[t],x,z) call form keeps it (0.153). Left: the type-load hoist above the row load.

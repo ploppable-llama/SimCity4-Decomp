@@ -1,0 +1,1 @@
+0072F8E0	noratheexplora	b110-B: tried RIter ctor checks against r fields, Contains(px,py) helper, SetPos(int,int) by value and by const int&: all identical 0.166 (cl folds x<xmin and y<ymin; original keeps cmp eax,eax and cmp [r.y0],edx). Left unchanged: the unfolded ctor compare.

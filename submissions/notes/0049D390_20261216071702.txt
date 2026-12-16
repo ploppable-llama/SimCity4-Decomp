@@ -1,0 +1,1 @@
+0049D390	noratheexplora	b110-B2: early 'if (inited) return 1;' form: same 0.171 (pushes still at entry). Acquire as q = DAT; m = q; if (q) q->AddRef() or via an Acq(T**, T*) forceinline: 0.217 (stores ecx instead of an eax copy and the rect block shifts to a bl zero). Left: R28 shrink-wrap of the pushes below the static-init block, zero-register reuse, rect fill.

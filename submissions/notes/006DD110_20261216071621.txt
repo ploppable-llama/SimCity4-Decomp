@@ -1,0 +1,1 @@
+006DD110	noratheexplora	b110-B2: tried p = vec.begin() at loop start (0.170), vec.begin()/vec.end() both (0.303), !vec.empty() guard (0.194), vec.begin() != e guard (0.170). Original: p walks in edi = the pre-Shuffle begin, entry test compares vec.begin() from memory with e (ebp), cnt reloaded into ebx at the loop top except on entry. Not reproduced.

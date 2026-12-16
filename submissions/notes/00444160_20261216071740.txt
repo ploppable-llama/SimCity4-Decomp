@@ -1,0 +1,1 @@
+00444160	noratheexplora	b110-B2: WinPtr in case 0xa2bf8ad5 lands in the win param slot (orig: msg slot, then wp.p in edi). Tried switch case source order (3 orders), WinPtr copy-init, mH->Get() without the hd local: all 0.168-0.176, no slot change.
