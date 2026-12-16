@@ -1,0 +1,1 @@
+00893060	noratheexplora	original uses rdtsc twice (inline asm cycle counter), not expressible in C++ for cl 7.1; needs a work/gx/asmok.txt listing

@@ -1,0 +1,1 @@
+008AA716	noratheexplora	best draft's 0.398 rests on three volatile pointer reloads; the same code without them is rel 0.737 (the clean dec/d2_scan_nm.cpp level). SC_OutlineQ calls register-argument statics SC_DrawQuad (eax + 5 stack) and SC_AddLine (eax=s + 4 stack), so the whole scan-converter file (008A9A8B-008AAB3E) has to be rewritten together

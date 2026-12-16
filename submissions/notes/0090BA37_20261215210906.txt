@@ -1,0 +1,1 @@
+0090BA37	noratheexplora	regalloc: original keeps surf=ebx, src=edi, dst in the desc slot [ebp+0x10], stride in the surf slot, height in its own frame local [ebp-4] (frame 0x14); cl gives surf=edi, dst=ebx, height into the surf slot (frame 0x10, 502 vs 541 B). Loop-counter scope (y/x at top, if(height) guard), bool ok at top, no dst local, decl order: all no change (rel 0.523)

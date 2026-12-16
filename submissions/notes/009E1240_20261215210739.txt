@@ -1,0 +1,1 @@
+009E1240	noratheexplora	b104-A: 10 more index forms (distance helper n+=, explicit char-diff /12, int temp, %= on temp, forceinline setter taking int, ref-out index, local begin/end pointers, compare before modulo, o1 eh flags) all give the same sar edx,1-first /12 sequence (rel 0.043); orig does mov eax,edx; sar eax,1; mov edx,eax. Likely not a source-level lever.

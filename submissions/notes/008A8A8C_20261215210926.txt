@@ -1,0 +1,1 @@
+008A8A8C	noratheexplora	FindSbit calls the register-argument static Find (008A879D: edi=font, ecx, edx, one stack arg; not integrated, rel 0.479) and Find uses Closest (008A8738, integrated in F170_fontsize.cpp): must be matched together with Find in one file next to that integrated source; not attempted further

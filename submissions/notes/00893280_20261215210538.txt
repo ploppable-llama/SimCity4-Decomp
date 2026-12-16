@@ -1,0 +1,1 @@
+00893280	noratheexplora	original contains an inline-asm timing loop (mov bx,0xfa0; bsf ecx,eax; dec bx; jne) that ordinary C++ cannot produce; needs a work/gx/asmok.txt listing before it can be matched

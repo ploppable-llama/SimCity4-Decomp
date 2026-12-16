@@ -1,0 +1,1 @@
+009E16A0	noratheexplora	b104-A: char twin 009E1240 got 10 more index forms (distance helper, int temp, %= temp, forceinline setter, ref-out index, local begin/end, compare before modulo, o1 eh) with no change in the /12 register order, so there is no solution to clone; same residue here.

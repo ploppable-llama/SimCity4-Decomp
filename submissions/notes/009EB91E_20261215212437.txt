@@ -1,0 +1,1 @@
+009EB91E	noratheexplora	Skip: no proper entry. Tail fragment of an EH-framed function (reads esi and [ebp-0xc]/[ebp-0x18], stores state -1, restores fs:[0], pops and returns); it belongs to the preceding function's body, not a C function of its own.
