@@ -1,7 +1,31 @@
 // flags: eh
 // @place 009E6530 ?PutWFloat_009E6530@@YA?AUWOStreambufIter_009E6230@@U1@AAUIosBase_009E6230@@G_J@Z
 // num_put<wchar_t>::_M_do_put_float helper for long double: formats x into a narrow buffer,
-// then widens and groups it through 0x009E6230. Stand-in types written from the binary.
+// then widens and groups it through 0x009E6230.
+// Source: STLport 4.5.3, file stlport/stl/_num_put.c, template function
+// _M_do_put_float (the char-buffer form), here for the long double instantiation. The
+// statements follow that template (its body was described in the notes this was
+// matched from); the types are stand-ins written from the binary, because the
+// headers used by the check are STLport 4.6.0, whose _M_do_put_float differs.
+// Licence: the STLport licence. This is a modified copy of STLport code;
+// the original copyright and permission notice of _num_put.c follows.
+/*
+ * Copyright (c) 1999
+ * Silicon Graphics Computer Systems, Inc.
+ *
+ * Copyright (c) 1999
+ * Boris Fomitchev
+ *
+ * This material is provided "as is", with absolutely no warranty expressed
+ * or implied. Any use is at your own risk.
+ *
+ * Permission to use or copy this software for any purpose is hereby granted
+ * without fee, provided the above notices are retained on all copies.
+ * Permission to modify the code and to distribute modified code is granted,
+ * provided the above notices are retained, and a notice that the code was
+ * modified is included with the above copyright notice.
+ *
+ */
 
 struct WStreamBuf_009E6230;
 struct WOStreambufIter_009E6230
