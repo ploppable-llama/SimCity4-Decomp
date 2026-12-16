@@ -1,0 +1,1 @@
+0097042E	noratheexplora	b106: early-return forms (return inside the map hit, flags member read twice, inverted compressed test) are worse (0.316-0.368) than the done-flag draft (0.246); key param stays in ebx (orig edi).

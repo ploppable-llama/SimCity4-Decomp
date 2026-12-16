@@ -1,0 +1,1 @@
+009CF975	noratheexplora	b106: inline cRZString(const cIGZString&) (+ inline default ctor) header lever from b83/b90 does not drop the temp's dtor vptr store here (0.180 same); this/iterator esi/edi swap also unchanged.

@@ -1,0 +1,1 @@
+009CD92E	noratheexplora	b106: static_cast, this-> qualified args, false literals: same 0.067; named draw local 0.152. Left: member6C loaded before image and image vtable in edx before the zero pushes (orig: eax after them).

@@ -1,0 +1,1 @@
+009725FB	noratheexplora	b106: 0.158 (no np local, one position local). Left: haystack at -0x2c/needle at -0x20 (orig reversed; nested block for needle did not change it), orig caches needle.start in ebx and frees it with no null test, while-loop entry jmp-to-test.

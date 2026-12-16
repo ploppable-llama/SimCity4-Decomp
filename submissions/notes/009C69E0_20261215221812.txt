@@ -1,0 +1,1 @@
+009C69E0	noratheexplora	b106: POD temp struct (vp/start/finish/eos/refCount, inline dtor freeing start) with start/finish-start args, begin()/end() iterators: all 0.081. Orig CSEs begin in edi across the virtual DrawText call; not reproduced.

@@ -1,0 +1,1 @@
+009AA477	noratheexplora	b106: cell.col store scheduled one instruction early. Tried row-store/size/col-store split (same 0.009), cell after count (0.319), hand loop count, end() or begin() as named locals (0.284 loop shape changes). Left: store scheduling only.

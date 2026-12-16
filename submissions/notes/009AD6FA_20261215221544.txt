@@ -1,0 +1,1 @@
+009AD6FA	noratheexplora	b106: ternary w = flags ? 1 : MeasureText(..., Method9AD684(a)) (and folded into height) 0.310; w=1 default + if 0.091; start cached in a local 0.065. cw still lands in a's home [ebp+8].

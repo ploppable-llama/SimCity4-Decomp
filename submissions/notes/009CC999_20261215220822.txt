@@ -1,0 +1,1 @@
+009CC999	noratheexplora	b106: named 'cIGZDragBuf *b = buf.p; b->Init(...)' (braced or not) keeps 0.015; v block around Init 0.067; unnamed temp 'src = cRefNoDtor<..>(x).p' makes the temp dead (shares the spill slot) but takes -0xc with v at -8 and reads p through eax (0.030).

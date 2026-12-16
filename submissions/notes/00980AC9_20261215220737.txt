@@ -1,0 +1,1 @@
+00980AC9	noratheexplora	b106: correct loops (while(ok), for with ok=Read in the increment, label after init, ok==true, nested condition) all 0.083: cl folds the initial mov al,1/test al,al; submitted the correct while(ok) form as fixes-bug

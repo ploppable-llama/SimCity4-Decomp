@@ -1,0 +1,1 @@
+009A6FD7	noratheexplora	b106: scrollBarV/H members typed cIGZScrollBarB* (no cast at the SetImage call) and reinterpret_cast<cIGZScrollBarB *&>(member)->SetImage: both 0.021, vtable still taken from the reloaded member after GetRect.

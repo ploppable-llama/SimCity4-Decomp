@@ -1,0 +1,1 @@
+00890D3A	noratheexplora	b106: outer cRZString(std::string) temp via forceinline by-value wrapper (return temp or named r) 0.302/0.273, const-ref bound named temp in a block 0.302, cast to const cRZString& 0.029. Left: lea reload of the temp and its missing dtor vptr store (dropped-vptr-store pattern).

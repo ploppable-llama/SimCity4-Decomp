@@ -1,0 +1,1 @@
+009CA19A	noratheexplora	b106: clean version without the volatile list iterator submitted at 0.194 (volatile draft 0.173). The original keeps it/idx at [ebp+0x70]/[ebp+0x6c] in memory; declaring it first or as an iterator struct with inline ++ gives the same 0.194. Draft still carries d15StrOps casts for the cRZString ops.

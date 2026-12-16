@@ -1,0 +1,1 @@
+0099EE91	noratheexplora	b106: switch (with return or null default) 0.29; if-chain with early return on *control==0: same 0.091; original keeps a zero register (xor ecx,ecx) shared by index==0 and the *control null test

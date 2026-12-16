@@ -1,0 +1,1 @@
+009A473F	noratheexplora	b106: m56(m43(m46()-1)) line split into three named AsWin() locals, grid0 copied to a local, CTL(0) direct: 0.029/0.035, this still spilled to [ebp-0x18] (1019 vs 1007 B).

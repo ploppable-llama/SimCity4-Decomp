@@ -1,0 +1,1 @@
+008D1F80	noratheexplora	b106: swapped term order in x2 HI (p*11+q*21, constant first) and LO: no change at all (cl normalises); if (c1 < c0): 0.038. Left: prologue shl scheduling, movzx order, one lea base/index.

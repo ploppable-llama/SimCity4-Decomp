@@ -1,0 +1,1 @@
+008EE020	noratheexplora	b106: tried WriteOut(); *patch = out - 1 (0.174), and loop forms (p before/after i, i++,p++ vs p++,i++, while/for, unsigned i, (out = p) - 1, &out[-1]): best stays 0.152. Left: pure eax/ecx swap of p/i in the copy loop (original p=eax, i=ecx, then lea ecx,[eax-1]); integrated twin 008EE160 has ours' assignment with plain WriteOut().

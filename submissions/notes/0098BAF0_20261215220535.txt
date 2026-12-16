@@ -1,0 +1,1 @@
+0098BAF0	noratheexplora	b106: rel 0 only the AutoRef dtor null-skip je targets the Shutdown-path epilogue copy. Tried: early return when !gfx||!svcB, bool ok=false outer, return ok inside ok block (443B), if(!ok){Shutdown();return} first (0.184), if(!ok) Shutdown(); else post (0.161), return true/false literals (0.229). All keep or worsen.
