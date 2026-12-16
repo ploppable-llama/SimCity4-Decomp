@@ -14,40 +14,48 @@ extern const char hex_hi[];   // 0x00AE5554 "0123456789ABCDEFX"
 struct DecimalTag {};
 char *WriteDecimalBackward(char *buf, unsigned __int64 x, int flags, const DecimalTag &);   // 0x009E0540
 
+
+__forceinline void WriteHexInto(char *&p, unsigned __int64 x, int flags, const char *table)
+{
+	for (; x != 0; x >>= 4)
+		*--p = table[(int)x & 0xf];
+	if (flags & kFlagShowBase) {
+		*--p = table[16];
+		*--p = '0';
+	}
+}
+__forceinline void WriteOctInto(char *&p, unsigned __int64 x, int flags)
+{
+	for (; x != 0; x >>= 3)
+		*--p = (char)(((int)x & 7) + '0');
+	if (flags & kFlagShowBase)
+		*--p = '0';
+}
 #pragma code_seg(".text$009E0470")
 char *WriteIntegerBackward(char *buf, int flags, unsigned __int64 x)
 {
+	const char *table;
+	char *p = buf;
 	if (x == 0) {
-		*--buf = '0';
+		*--p = '0';
 		if ((flags & kFlagShowPos) && !(flags & (kFlagHex | kFlagOct)))
-			*--buf = '+';
-		return buf;
+			*--p = '+';
+		return p;
 	}
 	switch (flags & kBaseMask) {
-	case kFlagHex: {
-		const char *table = (flags & kFlagUpper) ? hex_hi : hex_lo;
-		do {
-			*--buf = table[(int)x & 0xf];
-			x >>= 4;
-		} while (x != 0);
-		if (flags & kFlagShowBase) {
-			*--buf = table[16];
-			*--buf = '0';
-		}
-		return buf;
-	}
+	case kFlagHex:
+		table = (flags & kFlagUpper) ? hex_hi : hex_lo;
+		WriteHexInto(p, x, flags, table);
+		break;
 	case kFlagOct:
-		do {
-			*--buf = (char)(((int)x & 7) + '0');
-			x >>= 3;
-		} while (x != 0);
-		if (flags & kFlagShowBase)
-			*--buf = '0';
-		return buf;
-	default:
+		WriteOctInto(p, x, flags);
+		break;
+	default: {
 		DecimalTag tag;
 		return WriteDecimalBackward(buf, x, flags, tag);
 	}
+	}
+	return p;
 }
 #pragma code_seg()
 // submitted: noratheexplora

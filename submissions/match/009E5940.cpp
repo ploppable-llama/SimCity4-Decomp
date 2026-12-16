@@ -29,7 +29,7 @@ struct GroupString
 	GroupString(const GroupString &other);  // 0x00408A20
 	~GroupString();                         // 0x00676DA0
 	unsigned size() const { return finish - start; }
-	void push_back(int c);                  // 0x00417A70; the callee reads a char, declared int: the caller sign-extends (codegen-only)
+	void push_back(char c);                 // 0x00417A70
 };
 
 struct RandomTag {};    // empty iterator-category tag

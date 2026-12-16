@@ -1,0 +1,1 @@
+009F33D7	noratheexplora	Code fragment, not a function: uses esi from the enclosing CRT function (push [table+esi*4]; push esi; call 9F28FC) followed by SEH-frame epilogue code using ebp. Hand-written/CRT fragment; skip.
