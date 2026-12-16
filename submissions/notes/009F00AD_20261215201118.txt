@@ -1,0 +1,1 @@
+009F00AD	noratheexplora	Hand-written CRT x87 math core (enters with flags/regs set by the caller, fnstcw, jumps into shared CRT error/exit code at 009FABAE/009FABBB/009FABF9): assembly-source CRT piece, not C; skipped in batch 102.

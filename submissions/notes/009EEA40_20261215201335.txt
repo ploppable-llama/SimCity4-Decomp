@@ -1,0 +1,1 @@
+009EEA40	noratheexplora	b102: 0.100 improved. Left: edi pushed at entry in the original (ours shrink-wraps it into the EOF path) and next-base computed as sub edi,[eax+8] (ours loads base into ecx first); tried int casts, local buffer pointer, negated difference, pointer compare, other flag sets.

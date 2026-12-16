@@ -1,0 +1,1 @@
+009F2491	noratheexplora	SEH __finally funclet (push 4; call unlock; ret) followed by the post-try continuation of the CRT heap realloc loop (HeapReAlloc / new-handler retry): split-function fragment, skipped in batch 102 (EH funclet / fragment rule).

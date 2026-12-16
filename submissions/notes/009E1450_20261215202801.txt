@@ -1,0 +1,1 @@
+009E1450	noratheexplora	b102: 0.345. The table's 304-byte range also holds time_put<char>::do_put at 009E1510 (unlisted VA; in the file at rel 0.071, original rematerialises lea of the 64-byte buffer 3x). In 1450 only the /12 division regalloc differs (sar eax vs sar edx); index local, casts, Distance helper no change.
