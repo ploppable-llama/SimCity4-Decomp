@@ -1,0 +1,1 @@
+00797CC0	noratheexplora	b111 agentA: typed rewrite (Slots<N> vtables, cdecl blt, d=rc then fields) again 0.339; pointer/ref/inline-expr spellings of &rc all give the same: cl CSEs rc.r into ebx and holds &rc in ebp (orig keeps &rc in ebx, re-reads rc.l/rc.r after _ftol, no ebp). else-branch: orig loads fields individually, not a block copy. Not below the 0.183 wrong-code draft.
