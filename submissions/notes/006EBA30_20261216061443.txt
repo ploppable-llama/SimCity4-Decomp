@@ -1,0 +1,1 @@
+006EBA30	noratheexplora	b108: while-form iterator, nested ifs, this copy, list ref + end() per iteration: no change (0.206) or worse. Left: this/iterator ebx/ebp swap and slot order, as before.

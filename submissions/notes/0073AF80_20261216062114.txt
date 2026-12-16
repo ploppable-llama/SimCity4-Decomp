@@ -1,0 +1,1 @@
+0073AF80	noratheexplora	b108-B: flags via inline Get/SetFlags (load/or/store) still or-to-memory (0.286); int index = dc.index after Place (orig keeps it in esi) again 0.517 (moves this to esi, tex to edi), also with overlays.b[index] instead of a vec local. Left: obj in ebx not ebp + lazy push ebx, ov 4 bytes lower (orig has a 4-byte local above ov), flags or in memory.

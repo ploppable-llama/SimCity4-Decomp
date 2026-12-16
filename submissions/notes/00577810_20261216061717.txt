@@ -1,0 +1,1 @@
+00577810	noratheexplora	b108: declaration order of zoom/w/tgt/x/z has no effect in either form (goto-scoped x/z: 0.222, frame 0x24 but zoom@0; if(Next){...}return 0: 0.345, frame 0x2c, fail path right). int cell[2] for x/z and early return inside the x/z block: no gain. Left: original puts z@0 x@4 zoom@8 with zf/mf in z/x slots; looks like cl's weight-sorted slot order.

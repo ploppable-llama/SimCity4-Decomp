@@ -1,0 +1,1 @@
+004439F0	noratheexplora	b108: fixed draft bug (Parse got literal "" instead of global 0xB213E4), same rel 0.179. Clean rewrite with a local cRZString (inline range ctor std::string(p,p+n), no pad) gives 0.293: zero register CSE'd into ebp before the doc test (known unsolved). Kept the pad as codegen-only. y=0 store: orig xor ecx/mov after both GetHeight calls, ours mov [m],0.

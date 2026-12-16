@@ -1,0 +1,1 @@
+00430800	noratheexplora	b108: orig slots (after 4 pushes, L=esp-0x10): this 0x00, tmp/i 0x04, oy 0x08, tmp 0x0c, dc 0x10, n 0x14, ox 0x18, UNUSED 0x1c, d 0x20, s 0x30 (frame 0x40); ours drops the 0x1c hole. Tried inline Rect::Offset / Rect::Set(const Rect&) helpers (0.608, they change the copy shape) and x/y at function scope (no change).

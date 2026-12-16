@@ -1,0 +1,1 @@
+008EB180	noratheexplora	b108-B: 8 more variants, no gain: f08++ before/after src, s->pitch used directly (no local), int pitch local, data+pitch*y1+bpp*x1 pointer form, slots[handle].f08++ (worse 0.375). cl always keeps srcPitch in eax and pushes it early; original keeps it in ebx loaded next to the f08 load. Must be submitted with --merge into F170_copy2d.cpp (Copy2D is TAKEN).

@@ -1,0 +1,1 @@
+0049C610	noratheexplora	b108-B: cRZRect(0,0,3,3) ctor shared before the branch, per-branch rect+map with temp bool, int size=3 per branch: all 0.196 (cl hoists all four rect stores and puts the bool at +3 of its dword); original hoists only r.y/r.w/init and keeps 3 in a register for r.h and Fn25. Draft's split stores (0.179) stay best.
