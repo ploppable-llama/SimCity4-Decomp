@@ -1,0 +1,13 @@
+# COMDATs of src/o1/cGZPlayList/SUB12152038_008D6824_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_06MHCOIGNA@Length?$AA@ .rdata$00ACC43C
+S ??_C@_05PABKJLOM@Title?$AA@ .rdata$00ACC444
+S ??_C@_04PBAHLACE@File?$AA@ .rdata$00ACC44C
+S ??_C@_0BA@IOOJIIKM@NumberOfEntries?$AA@ .rdata$00ACC454
+N ?Strlen@cRZString@@UBEIXZ ?Strlen@cRZString@@UBEIXZ$F
+N ?Erase@cRZString@@UAEAAVcIGZString@@II@Z ?Erase@cRZString@@UAEAAVcIGZString@@II@Z$F
+N ?Find@cRZString@@UBEIPBDI_N@Z ?Find@cRZString@@UBEIPBDI_N@Z$F
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?push_back@?$vector@VcGZPlayListEntry_008D6824@@V?$allocator@VcGZPlayListEntry_008D6824@@@_STL@@@_STL@@QAEXABVcGZPlayListEntry_008D6824@@@Z
+R ??_C@_01NEMOKFLO@?$DN?$AA@

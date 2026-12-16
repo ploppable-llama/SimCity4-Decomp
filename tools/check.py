@@ -147,6 +147,7 @@ def main():
     weak_names = set()  # weak externals that resolve to this object's code
     drops = set()    # COMDAT functions replaced by the original's copy (absolute symbols)
     static_drops = {}   # file-static data sections another source places: index -> section
+    eh_drops = {}       # symbol-less EH tables of a handler dropped for another source's copy: index -> section
     # code addresses other objects already fill: placed library code and the
     # other decompiled files
     occupied = set()
@@ -193,6 +194,7 @@ def main():
     own_map = os.path.basename(opts.get('--place', '')) or \
         os.path.splitext(os.path.basename(opts.get('--src', '')))[0] + '.map'
     sdir = os.path.join(ep1, 'place', 'src')
+    map_code = set()
     if os.path.isdir(sdir):
         for fname, lines in src_map_lines(sdir).items():
             if fname != own_map:
@@ -204,6 +206,8 @@ def main():
                     if m:
                         known_at.setdefault(w[1], int(m.group(1), 16))
                         bound_only.discard(w[1])   # (another source places it: old rule)
+                    if m and w[2].startswith('.text$'):
+                        map_code.add(int(m.group(1), 16))   # code another source's map places there
 
     def kind_at(t, va):
         """the kind of section the original has at va: a constant the
@@ -336,6 +340,8 @@ def main():
         problem = None
         new_bind, new_place, new_drop = {}, {}, set()
         new_sdrop = {}
+        new_xdrop = {}
+        dropchain = set()   # sections reachable only through a dropped handler
         ref_target = {}
         work = [(sec, va)]
         while work and not problem:
@@ -381,6 +387,14 @@ def main():
                     problem = 'references %s at 0x%08X and at 0x%08X' % (sym.name, prev_t, target - sym.value)
                     break
                 tva = target - sym.value
+                if s.index in dropchain and not t.is_code and not any(s2.external for s2 in t.symbols):
+                    # the EH tables of a handler dropped for the copy another source placed
+                    # there: removed too (else the associated section stays in the build)
+                    if t.index not in new_xdrop:
+                        new_xdrop[t.index] = t
+                        dropchain.add(t.index)
+                        work.append((t, tva))
+                    continue
                 tm = re.match(r'\.text\$([0-9A-Fa-f]{8})$', t.name)
                 if tm and not t.is_comdat or (tm and t.comdat_sel != 2):
                     if int(tm.group(1), 16) != tva:
@@ -428,11 +442,18 @@ def main():
                     new_drop.add(sym.name)
                     continue
                 folded = any(v == tva and k != key for k, (v, _) in list(placements.items()) + list(new_place.items()))
-                if t.is_code and t.comdat_sel == 2 and (tva in occupied or folded):
+                if t.is_code and (t.comdat_sel == 2 and (tva in occupied or folded) or t.comdat_sel in (2, 5) and tva in map_code):
                     # another object already supplies the code there (folded by
                     # /OPT:ICF in the original): use it instead of this copy
                     new_bind[sym.name] = (target, 'F' if typ == coff.REL_REL32 else 'D')
                     new_drop.add(sym.name)
+                    if t.comdat_sel == 5 and t.index not in dropchain:
+                        # (an EH handler another source's map already places: its tables
+                        # and what they reach are the other copy's; follow them for
+                        # bindings, place nothing)
+                        dropchain.add(t.index)
+                        new_xdrop[t.index] = t
+                        work.append((t, tva))
                     continue
                 if not t.is_code and t.comdat_sel == 2 and t.size <= occupied_data.get(tva, -1)                         and data_matches(img, t, tva):
                     # another object already places data there that starts with
@@ -477,6 +498,7 @@ def main():
             continue
         drops.update(new_drop)
         static_drops.update(new_sdrop)
+        eh_drops.update(new_xdrop)
         for name, b in new_bind.items():
             prev = bindings.get(name)
             if prev and prev != b:
@@ -496,6 +518,17 @@ def main():
     # original's linker folded, e.g. make_heap and the __make_heap it inlines):
     # all would be emitted there one after the other, so place one and bind
     # the others' names to it
+    # EH handlers/tables dropped for another source's copy: the build compiles a file's handlers
+    # (.text$x) and EH tables (.xdata$x) into ONE section each, so they can only be removed
+    # together: every section of that name must be a dropped one
+    for ename in sorted(set(t.name for t in eh_drops.values())):
+        total = sum(1 for s2 in obj.sections if s2.name == ename and s2.size)
+        dropped = sum(1 for t in eh_drops.values() if t.name == ename)
+        if dropped != total:
+            failed.append(ename)
+            print('EHMIX %s: %d of %d sections are duplicates of another source\'s copy; the build merges them '
+                  'into one section, so they cannot be dropped singly (put the duplicates in a file of their own)'
+                  % (ename, dropped, total))
     first_at = {}
     for key, (tva, t) in sorted(placements.items(), key=lambda x: (x[1][0], x[0])):
         if not t.is_code or t.comdat_sel != 2:
@@ -720,8 +753,6 @@ def main():
                     # instantiation): kept as an ordinary section, else
                     # /OPT:REF drops it and the code after it shifts
                     f.write('K %s\n' % t.label())
-            for name, alias in kind_renames:
-                f.write('N %s %s\n' % (name, alias))
             # an inline function or other select-any COMDAT that placed library
             # code already defines (e.g. a Scion class's inline constructor) would
             # clash with the library's definition: drop it and use the library's
@@ -749,7 +780,17 @@ def main():
             for key, t in sorted(static_drops.items()):
                 if key not in placements:
                     f.write('R %s\n' % t.label())
+            eh_done = set()
+            for key, t in sorted(eh_drops.items()):
+                if key not in placements:
+                    if t.label() != t.name:
+                        f.write('R %s\n' % t.label())   # (the handler: removed, its name bound to the other copy)
+                    elif t.name not in eh_done:
+                        eh_done.add(t.name)
+                        f.write('R %s~1\n' % t.name)   # (one merged section in the build; all of them are dropped)
             # (after R, which leaves the name undefined: N renames undefined symbols)
+            for name, alias in kind_renames:
+                f.write('N %s %s\n' % (name, alias))
             for name, alias in sorted(set(alias_renames)):
                 if alias in bindings:
                     f.write('N %s %s\n' % (name, alias))

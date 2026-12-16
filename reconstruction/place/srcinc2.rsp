@@ -1,3 +1,6 @@
+/INCLUDE:??_7cSC4NewsTickerWinProc_773@@6BB1_773@@@
+/INCLUDE:??_7cSC4NewsTickerWinProc_773@@6BI0_773@@@
+/INCLUDE:??_7cSC4ObliterateCity_0049CF90@@6BcISC4ObliterateCity_0049CF90@@@
 /INCLUDE:??_7cSC4ObliterateCity_0049CF90@@6BcSC4ViewInputControl_0049CF90@@@
 /INCLUDE:??_7cSC4PipeTool@@6BcNetTool1@@@
 /INCLUDE:??_7cSC4PipeTool@@6BcNetTool2@@@
@@ -472,6 +475,7 @@
 /INCLUDE:??_C@_02HBJMJOPF@iq?$AA@
 /INCLUDE:??_C@_02HBJNHKDB@?O?m?$AA@
 /INCLUDE:??_C@_02HDBGODGB@?2?2?$AA@
+/INCLUDE:??_C@_02HDNDEOON@?B?$KH?$AA@
 /INCLUDE:??_C@_02HFIGGPJL@Vr?$AA@
 /INCLUDE:??_C@_02HHAEMJFE@?2?1?$AA@
 /INCLUDE:??_C@_02HJDGHLHA@?5?$DO?$AA@
@@ -858,6 +862,7 @@
 /INCLUDE:??_C@_04OKPNOAGJ@aura?$AA@
 /INCLUDE:??_C@_04ONCODEJK@9?l?$JL?$JE?$AA@
 /INCLUDE:??_C@_04ONKFDMMC@?$CFs?0?5?$AA@
+/INCLUDE:??_C@_04PBAHLACE@File?$AA@
 /INCLUDE:??_C@_04PBJMOCOC@M?e?$AGE?$AA@
 /INCLUDE:??_C@_04PCJMIFHK@?4lnk?$AA@
 /INCLUDE:??_C@_04PCOOHDAD@ATI?5?$AA@
@@ -1017,6 +1022,7 @@
 /INCLUDE:??_C@_05OKMLJOMC@?$CFd?5?$CFd?$AA@
 /INCLUDE:??_C@_05OMMOCHJD@?$CF3d?4?5?$AA@
 /INCLUDE:??_C@_05OPICNPLC@dutch?$AA@
+/INCLUDE:??_C@_05PABKJLOM@Title?$AA@
 /INCLUDE:??_C@_05PBMMFKGI@death?$AA@
 /INCLUDE:??_C@_05PCENKCED@screw?$AA@
 /INCLUDE:??_C@_05PDJBBECF@pause?$AA@
@@ -1158,6 +1164,7 @@
 /INCLUDE:??_C@_06LOJAGNOB@advice?$AA@
 /INCLUDE:??_C@_06MDEHPNLG@Accept?$AA@
 /INCLUDE:??_C@_06MENCEDMD@?l?$JM?$KA?l?$JL?$JE?$AA@
+/INCLUDE:??_C@_06MHCOIGNA@Length?$AA@
 /INCLUDE:??_C@_06MHLBHCFD@filled?$AA@
 /INCLUDE:??_C@_06MLKDMCBD@parent?$AA@
 /INCLUDE:??_C@_06MMGGMIKB@ResKey?$AA@
@@ -1763,6 +1770,7 @@
 /INCLUDE:??_C@_0BA@IMJFJNNG@FileDescription?$AA@
 /INCLUDE:??_C@_0BA@IMMEAJFH@ExemplarFilters?$AA@
 /INCLUDE:??_C@_0BA@INPPLEJH@?5?$CIignore?5roads?$CJ?$AA@
+/INCLUDE:??_C@_0BA@IOOJIIKM@NumberOfEntries?$AA@
 /INCLUDE:??_C@_0BA@IPDNBMFG@SimCity?54?5Mutex?$AA@
 /INCLUDE:??_C@_0BA@IPILDAAP@_button_trigger?$AA@
 /INCLUDE:??_C@_0BA@JAMBBDOL@kUseScreenFlash?$AA@
@@ -2246,10 +2254,3 @@
 /INCLUDE:??_C@_0BG@HGBGFHAM@g_monorail_tile_count?$AA@
 /INCLUDE:??_C@_0BG@HGJEJOKB@ga_airport_efficiency?$AA@
 /INCLUDE:??_C@_0BG@HIDEODGC@g_small_airport_count?$AA@
-/INCLUDE:??_C@_0BG@HNLLMEKJ@CancelWaitForMessage2?$AA@
-/INCLUDE:??_C@_0BG@HNOMMLA@g_dirtroad_tile_count?$AA@
-/INCLUDE:??_C@_0BG@HPMJFJPP@?$DMFONT?5COLOR?$DN?$CC?$CD0f0f0f?$CC?$AA@
-/INCLUDE:??_C@_0BG@HPNECDID@glMultiTexCoord2dvARB?$AA@
-/INCLUDE:??_C@_0BG@IBCNBGGM@reward_instance_count?$AA@
-/INCLUDE:??_C@_0BG@IGNCNAJM@g_power_strike_chance?$AA@
-/INCLUDE:??_C@_0BG@IHGNKCIK@pop_select_car_dialog?$AA@

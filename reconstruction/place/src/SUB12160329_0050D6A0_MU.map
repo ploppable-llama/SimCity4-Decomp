@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4Automaton/SUB12160329_0050D6A0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z
+R ?begin@?$hashtable@U?$pair@$$CBEVcRZString@@@_STL@@EU?$hash@E@2@U?$_Select1st@U?$pair@$$CBEVcRZString@@@_STL@@@2@U?$equal_to@E@2@V?$allocator@U?$pair@$$CBEVcRZString@@@_STL@@@2@@_STL@@QBE?AU?$_Ht_iterator@U?$pair@$$CBEVcRZString@@@_STL@@U?$_Const_traits@U?$pair@$$CBEVcRZString@@@_STL@@@2@EU?$hash@E@2@U?$_Select1st@U?$pair@$$CBEVcRZString@@@_STL@@@2@U?$equal_to@E@2@V?$allocator@U?$pair@$$CBEVcRZString@@@_STL@@@2@@2@XZ

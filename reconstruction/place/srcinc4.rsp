@@ -1,3 +1,17 @@
+/INCLUDE:?QueryInterface@cClassBDD9D7A5@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassBDDA72DD@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassBDDA72DD@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassFA3562FB@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassFA3562FB@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassFA3562FB@@WBA@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassFA3562FB@@WBE@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassFA3562FB@@WBI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassFA3562FB@@WM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cCmdF101@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cDirFiles@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGDriver@nSGLDX7@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGDriver@nSGLDX7@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGDriver@nSGLDX7@@WM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGDriver@nSGLGL@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGDriver@nSGLGL@@W7AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGDriver@nSGLGL@@WBA@AE_NIPAPAX@Z
@@ -751,8 +765,3 @@
 /INCLUDE:?_M_insert_overflow@?$vector@UP_007E1000@@V?$allocator@UP_007E1000@@@_STL@@@_STL@@IAEXPAUP_007E1000@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UQ271_005BFE60@@V?$allocator@UQ271_005BFE60@@@_STL@@@_STL@@IAEXPAUQ271_005BFE60@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UQ279_00621A40@@V?$allocator@UQ279_00621A40@@@_STL@@@_STL@@IAEXPAUQ279_00621A40@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UQ279_007CF380@@V?$allocator@UQ279_007CF380@@@_STL@@@_STL@@IAEXPAUQ279_007CF380@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UQ_006D6ED0@@V?$allocator@UQ_006D6ED0@@@_STL@@@_STL@@IAEXPAUQ_006D6ED0@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@US32_91_006915E0@@V?$allocator@US32_91_006915E0@@@_STL@@@_STL@@IAEXPAUS32_91_006915E0@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@US36_279_007386A0@@V?$allocator@US36_279_007386A0@@@_STL@@@_STL@@IAEXPAUS36_279_007386A0@@ABU3@ABU__false_type@2@I_N@Z

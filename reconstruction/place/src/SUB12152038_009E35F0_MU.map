@@ -1,0 +1,4 @@
+# COMDATs of src/eh/_unsorted/SUB12152038_009E35F0_MU.cpp placed at their original addresses (tools/check.py)
+R ??1NodeString_009E35F0_009E35F0@@QAE@XZ
+R __ehhandler$?GetDecimalInteger_009E35F0_009E35F0@@YA_NAAUInIt_009E35F0_009E35F0@@0AAH@Z
+R .xdata$x~1

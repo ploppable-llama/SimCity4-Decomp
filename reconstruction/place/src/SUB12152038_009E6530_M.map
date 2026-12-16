@@ -1,0 +1,3 @@
+# COMDATs of src/eh/std/SUB12152038_009E6530_M.cpp placed at their original addresses (tools/check.py)
+S ?PutWFloat_009E6530@@YA?AUWOStreambufIter_009E6230@@U1@AAUIosBase_009E6230@@G_J@Z .text$009E6530
+K ?PutWFloat_009E6530@@YA?AUWOStreambufIter_009E6230@@U1@AAUIosBase_009E6230@@G_J@Z

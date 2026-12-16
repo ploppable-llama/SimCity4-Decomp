@@ -1,0 +1,7 @@
+# COMDATs of src/eh/_unsorted/SUB12151922_009E10F0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_GLocaleImpl_009E0E10@@UAEPAXI@Z .text$009E54A0
+S __ehhandler$??1TimeInfo_009E0E10@@QAE@XZ .text$00A6F3F0
+S ??_7LocaleImpl_009E0E10@@6B@ .rdata$00AE4C30
+S .xdata$x~1 .rdata$00B038A0
+R ??1NodeBuf_009E0E10@@QAE@XZ
+N ??1NodeBuf_009E0E10@@QAE@XZ ??1NodeBuf_009E0E10@@QAE@XZ$D
