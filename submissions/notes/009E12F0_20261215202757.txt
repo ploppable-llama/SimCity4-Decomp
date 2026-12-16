@@ -1,1 +1,0 @@
-009E12F0	noratheexplora	b102: stand-in rewrite 0.466 (submissions/improved). Left: regalloc only - original spills count to [esp+0x14] (frame 0x150), keeps in in ebx, pos in ebp; cl keeps count in ebp and reloads in. Tried decl-order permutations, index vs pointer loops, distance-by-ref count: no change.

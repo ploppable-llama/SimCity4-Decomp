@@ -1,0 +1,3 @@
+# COMDATs of src/eh/_unsorted/SUB12151922_009E6230_MU.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?PutWFloatDigits_009E6230@@YA?AUWOStreambufIter_009E6230@@PAD0U1@AAUIosBase_009E6230@@GGGABUGroupString_009E6230@@@Z .text$00A6F8D0
+S .xdata$x~1 .rdata$00B03EAC

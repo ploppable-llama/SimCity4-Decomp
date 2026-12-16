@@ -1,0 +1,7 @@
+# COMDATs of src/eh/_unsorted/SUB12151922_009E1A80_MU.cpp placed at their original addresses (tools/check.py)
+S ??_GTimeGetChar_009E1A80@@UAEPAXI@Z .text$009E1A60
+S __ehhandler$??1TimeGetChar_009E1A80@@UAE@XZ .text$00A6F480
+S ??_7TimeGetChar_009E1A80@@6B@ .rdata$00AE4C40
+S .xdata$x~1 .rdata$00B03974
+R ??_7d14F0_009E1A80@@6B@
+R ??1TimeFacetBase_009E1A80@@UAE@XZ

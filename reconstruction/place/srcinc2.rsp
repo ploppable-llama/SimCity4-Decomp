@@ -1,3 +1,8 @@
+/INCLUDE:??_7cSC4ObliterateCity_0049CF90@@6BcSC4ViewInputControl_0049CF90@@@
+/INCLUDE:??_7cSC4PipeTool@@6BcNetTool1@@@
+/INCLUDE:??_7cSC4PipeTool@@6BcNetTool2@@@
+/INCLUDE:??_7cSC4PowerLineTool_03C0@@6BIA_03C0@@@
+/INCLUDE:??_7cSC4PowerLineTool_03C0@@6BIB_03C0@@@
 /INCLUDE:??_7cSC4ProgressScreen776_00776F90@@6BcIGZWin776_00776F90@@@
 /INCLUDE:??_7cSC4ProgressScreen776_00776F90@@6BcRZRefCount@@@
 /INCLUDE:??_7cSC4PropOccupantVisualEffect@@6B@
@@ -540,6 +545,7 @@
 /INCLUDE:??_C@_03A@BMP?$AA@
 /INCLUDE:??_C@_03A@FSH?$AA@
 /INCLUDE:??_C@_03A@GIF?$AA@
+/INCLUDE:??_C@_03A@JP2?$AA@
 /INCLUDE:??_C@_03A@JPG?$AA@
 /INCLUDE:??_C@_03A@PNG?$AA@
 /INCLUDE:??_C@_03A@TGA?$AA@
@@ -687,16 +693,19 @@
 /INCLUDE:??_C@_03PHNJPPPO@?B?$IMr?$AA@
 /INCLUDE:??_C@_03PNKKKFPC@dim?$AA@
 /INCLUDE:??_C@_03PPNNPAAF@IMG?$AA@
+/INCLUDE:??_C@_04A@1?404?$AA@
 /INCLUDE:??_C@_04A@1?410?$AA@
 /INCLUDE:??_C@_04A@1?412?$AA@
 /INCLUDE:??_C@_04A@1?420?$AA@
 /INCLUDE:??_C@_04A@1?427?$AA@
 /INCLUDE:??_C@_04A@1?438?$AA@
+/INCLUDE:??_C@_04A@?$CC?$CFs?$CC?$AA@
 /INCLUDE:??_C@_04A@?$CF?42f?$AA@
 /INCLUDE:??_C@_04A@?4bmp?$AA@
 /INCLUDE:??_C@_04A@?4fsh?$AA@
 /INCLUDE:??_C@_04A@?4gif?$AA@
 /INCLUDE:??_C@_04A@?4icb?$AA@
+/INCLUDE:??_C@_04A@?4jp2?$AA@
 /INCLUDE:??_C@_04A@?4jpg?$AA@
 /INCLUDE:??_C@_04A@?4png?$AA@
 /INCLUDE:??_C@_04A@?4tga?$AA@
@@ -1365,6 +1374,7 @@
 /INCLUDE:??_C@_07PNNKHJNH@outline?$AA@
 /INCLUDE:??_C@_07POIENIBA@Refresh?$AA@
 /INCLUDE:??_C@_07PPBONNJA@MEDWake?$AA@
+/INCLUDE:??_C@_08A@JPeg2000?$AA@
 /INCLUDE:??_C@_08A@ijlWrite?$AA@
 /INCLUDE:??_C@_08BBPDDMAF@GZWinBtn?$AA@
 /INCLUDE:??_C@_08BCEHCKMA@Lot?5Plop?$AA@
@@ -2243,10 +2253,3 @@
 /INCLUDE:??_C@_0BG@IBCNBGGM@reward_instance_count?$AA@
 /INCLUDE:??_C@_0BG@IGNCNAJM@g_power_strike_chance?$AA@
 /INCLUDE:??_C@_0BG@IHGNKCIK@pop_select_car_dialog?$AA@
-/INCLUDE:??_C@_0BG@IJAFMDOF@?$DMFONT?5COLOR?$DN?$CC?$CD095a22?$CC?$AA@
-/INCLUDE:??_C@_0BG@IJFBPMBB@g_nd_count_sell_power?$AA@
-/INCLUDE:??_C@_0BG@IKBJODCC@DATATYPE_MISALIGNMENT?$AA@
-/INCLUDE:??_C@_0BG@ILJGPAHO@kShadowModelThreshold?$AA@
-/INCLUDE:??_C@_0BG@JEGLIJDM@glMultiTexCoord3fvARB?$AA@
-/INCLUDE:??_C@_0BG@JGBACBMF@BaseForwardTurnRadius?$AA@
-/INCLUDE:??_C@_0BG@JHHMDFGJ@g_landmarks_funding_p?$AA@

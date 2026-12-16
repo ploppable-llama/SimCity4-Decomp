@@ -1,1 +1,0 @@
-009E2E70	noratheexplora	stand-in digit copier rel 0.067; only diff: cl shrink-wraps the esi push (v) past the first equal() test, original pushes it in the prologue; loop shapes while/for/do-while/for(;;) all same

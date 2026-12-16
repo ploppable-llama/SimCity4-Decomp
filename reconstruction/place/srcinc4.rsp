@@ -1,3 +1,17 @@
+/INCLUDE:?QueryInterface@cGDriver@nSGLGL@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGDriver@nSGLGL@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGDriver@nSGLGL@@WBA@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGDriver@nSGLGL@@WM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZAlphaBlt@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZApp@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZApp@@WBM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZCanvasW32@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZCanvasW32@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZCanvasW32@@WBA@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZCanvasW32@@WBE@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZCanvasW32@@WBI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZCanvasW32@@WM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZCursorConv@@WBI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZDBSegmentPackedFile@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZFileSystem@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZFileSystem@@WBM@AE_NIPAPAX@Z
@@ -742,8 +756,3 @@
 /INCLUDE:?_M_insert_overflow@?$vector@UQ_006D6ED0@@V?$allocator@UQ_006D6ED0@@@_STL@@@_STL@@IAEXPAUQ_006D6ED0@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@US32_91_006915E0@@V?$allocator@US32_91_006915E0@@@_STL@@@_STL@@IAEXPAUS32_91_006915E0@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@US36_279_007386A0@@V?$allocator@US36_279_007386A0@@@_STL@@@_STL@@IAEXPAUS36_279_007386A0@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@US52_91@@V?$allocator@US52_91@@@_STL@@@_STL@@IAEXPAUS52_91@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@US64_91_006AAA80@@V?$allocator@US64_91_006AAA80@@@_STL@@@_STL@@IAEXPAUS64_91_006AAA80@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@US76_91_0061C220@@V?$allocator@US76_91_0061C220@@@_STL@@@_STL@@IAEXPAUS76_91_0061C220@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UT_00573580@@V?$allocator@UT_00573580@@@_STL@@@_STL@@IAEXPAUT_00573580@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UW376j_006A02E0@@V?$allocator@UW376j_006A02E0@@@_STL@@@_STL@@IAEXPAUW376j_006A02E0@@ABU3@ABU__false_type@2@I_N@Z

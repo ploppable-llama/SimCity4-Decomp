@@ -1,1 +1,0 @@
-009E0750	noratheexplora	0.100: twin of 009E0610 (hex/oct helpers taking char*& p, value passed as (unsigned __int64)x & 0xffffffff for the cdq + zero high word). Left: edi pushed at entry in the original.

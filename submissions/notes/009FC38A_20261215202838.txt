@@ -1,1 +1,0 @@
-009FC38A	noratheexplora	Hand-written CRT x87 math dispatch/exit code (uses the caller's ebp frame at [ebp-0x2d0]/[ebp-0x90], fldcw/fnstsw, ret into shared code): assembly-source CRT piece, not C; skipped in batch 102.

@@ -1,1 +1,0 @@
-009E3980	noratheexplora	b102: 0.031. Left: original 'fcom qword [0.0]' for result!=0, cl emits fld 0/fld st1/fucompp (tried ==, !=, 0.0!=, 0.0f, bool temp); and original does not fold start+(finish-start) for the grouping end.

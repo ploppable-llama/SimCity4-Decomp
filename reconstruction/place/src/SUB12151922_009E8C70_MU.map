@@ -1,0 +1,6 @@
+# COMDATs of src/eh/std/SUB12151922_009E8C70_MU.cpp placed at their original addresses (tools/check.py)
+S ??_GStreamBase_009E8C70@@UAEPAXI@Z .text$009E8D80
+S __ehhandler$??1StreamBase_009E8C70@@UAE@XZ .text$00A6FBF0
+S ??_7StreamBase_009E8C70@@6B@ .rdata$00AE4CBC
+S .xdata$x~1 .rdata$00B041F4
+R ??1cByteVecF101_009E8C70@@QAE@XZ

@@ -1,1 +1,0 @@
-009F1D0D	noratheexplora	Hand-written CRT x87 sqrt core (enters with flags set by the caller, fnstcw, jmp into shared CRT error/exit code at 009FABAE/009FABBB): an assembly-source CRT piece, not C; skipped in batch 102.

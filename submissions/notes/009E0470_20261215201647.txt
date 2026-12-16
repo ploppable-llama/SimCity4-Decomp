@@ -1,1 +1,0 @@
-009E0470	noratheexplora	b102: 1.000 -> 0.586 (written from the binary: zero/hex/oct paths, decimal via 009E0540 with an empty tag temp). Left: original keeps buf in eax, x in ecx:esi, saves esi/edi at entry; ours puts buf in esi and x hi in edx. Single-exit and switch-break forms did not help.

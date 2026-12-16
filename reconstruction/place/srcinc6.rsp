@@ -1,3 +1,5 @@
+/INCLUDE:?insert_unique@?$hashtable@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@VcRZString@@UsCacheHash@@U?$_Select1st@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@@2@UsCacheEq@@V?$allocator@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@@2@VcRZString@@UsCacheHash@@U?$_Select1st@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@@2@UsCacheEq@@V?$allocator@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBVcRZString@@UsCacheEntry@@@2@@Z
+/INCLUDE:?insert_unique_noresize@?$hashtable@GGU?$hash@G@_STL@@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@GU?$_Nonconst_traits@G@_STL@@GU?$hash@G@2@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@_N@2@ABG@Z
 /INCLUDE:?insert_unique_noresize@?$hashtable@IIU?$hash@I@_STL@@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@IU?$_Nonconst_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@_N@2@ABI@Z
 /INCLUDE:?insert_unique_noresize@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@KU?$_Nonconst_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@2@ABK@Z
 /INCLUDE:?insert_unique_noresize@?$hashtable@KKUHashShr2_72BA50@@U?$_Identity@K@_STL@@U?$equal_to@K@3@V?$allocator@K@3@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@KU?$_Nonconst_traits@K@_STL@@KUHashShr2_72BA50@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@2@ABK@Z
@@ -1662,18 +1664,3 @@
 /INCLUDE:?m00801940@?$vtdO244@$0A@@@$4PPPPPPPM@CEE@AEXXZ
 /INCLUDE:?m00801B40@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
 /INCLUDE:?m00801B50@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
-/INCLUDE:?m00801B80@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
-/INCLUDE:?m00801BE0@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
-/INCLUDE:?m00801BE0@?$vtdO24@$0A@@@$4PPPPPPPM@CE@AEXXZ
-/INCLUDE:?m00801DC0@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
-/INCLUDE:?m00801DC0@?$vtdO244@$0A@@@$4PPPPPPPM@CEE@AEXXZ
-/INCLUDE:?m00801DC0@?$vtdOB8@$0A@@@$4PPPPPPPM@LI@AEXXZ
-/INCLUDE:?m00801E10@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
-/INCLUDE:?m00801E10@?$vtdO114@$0A@@@$4PPPPPPPM@BBE@AEXXZ
-/INCLUDE:?m00801E10@?$vtdO130@$0A@@@$4PPPPPPPM@BDA@AEXXZ
-/INCLUDE:?m00801E10@?$vtdO138@$0A@@@$4PPPPPPPM@BDI@AEXXZ
-/INCLUDE:?m00801E10@?$vtdO15C@$0A@@@$4PPPPPPPM@BFM@AEXXZ
-/INCLUDE:?m00801E10@?$vtdO16C@$0A@@@$4PPPPPPPM@BGM@AEXXZ
-/INCLUDE:?m00801E10@?$vtdO174@$0A@@@$4PPPPPPPM@BHE@AEXXZ
-/INCLUDE:?m00801E10@?$vtdO184@$0A@@@$4PPPPPPPM@BIE@AEXXZ
-/INCLUDE:?m00801E10@?$vtdO1E4@$0A@@@$4PPPPPPPM@BOE@AEXXZ

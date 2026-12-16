@@ -1,1 +1,0 @@
-009EC780	noratheexplora	Default flags: code identical except cl shrink-wraps push ebx (after the first-path checks) while the original pushes ebx in the prologue; tried if/while/for(;;)/bool-local/int-cast forms. vc6 /O2 flags give rel 0.056 (loop loads bl) but this region is not vc6.

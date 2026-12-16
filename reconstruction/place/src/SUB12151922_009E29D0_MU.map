@@ -1,0 +1,4 @@
+# COMDATs of src/eh/_unsorted/SUB12151922_009E29D0_MU.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?do_get@NumGetChar_009E29D0@@QBE?AUIStreambufIter_009E29D0@@U2@0AAUIosBase_009E29D0@@AAHAAO@Z .text$00A6F5E0
+S .xdata$x~1 .rdata$00B03AB4
+R ??1NodeBuf_009E29D0@@QAE@XZ
