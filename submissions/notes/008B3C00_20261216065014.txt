@@ -1,0 +1,1 @@
+008B3C00	noratheexplora	b109: 0.335 (volatile) -> 0.006: the loop is do { ok = lua_getstack(L, lvl, &ar); if (ok) {...} lvl++; } while (ok); real lua_Debug fields (linedefined at +0x1c); list link through a prev local. Left: one store (head->prev = n) scheduled after the frame dtor's first load in the original; found=true position, link statement order tried

@@ -1,0 +1,1 @@
+009B4BFE	noratheexplora	b109-A: 0.096 via for(k=0;k<=col;k++) + hi = PRIM[fl]; lo = hi; pos = hi; neg = hi (no separate start local). Left: frame slot order (orig fl -4, base -8, pos -0xc, neg -0x10; ours pos/neg first, declaration placement does not move them), pos loaded before the V162 call (orig after), else-branch lo/hi both reloaded from col in orig.

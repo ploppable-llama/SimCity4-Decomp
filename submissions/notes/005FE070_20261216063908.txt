@@ -1,0 +1,1 @@
+005FE070	noratheexplora	b109: early-return forms (if (!WriteBase(s)) return 0; with any final return spelling) 0.232; int result=0 variable 0.244; WriteBase(s) != result and a named zero local stay 0.185. Left: original materialises 0 in ebx before the WriteBase test (xor ebx,ebx; cmp al,bl) and keeps it for the key zeroing; zero-register CSE, known unsolved

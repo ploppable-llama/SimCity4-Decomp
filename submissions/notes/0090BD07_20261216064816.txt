@@ -1,0 +1,1 @@
+0090BD07	noratheexplora	b109: tried reusing result for the alpha flag (0.317, result goes to memory), w/h declaration order, h in an outer scope, h assigned into the dead kind param (all 0.309). Left: register/slot choice: original keeps result+alpha in ebx from the prologue, h in ecx then the kind param slot, w in esi + [ebp-0x10]; ours puts h in ebx and w in the param slot

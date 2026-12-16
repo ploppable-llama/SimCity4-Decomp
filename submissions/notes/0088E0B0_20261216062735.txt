@@ -1,0 +1,1 @@
+0088E0B0	noratheexplora	b109: tried separate struct for the shl channel (0.174), one struct per channel (0.627), b-first accumulate (0.116), split g+r partial (0.159); left: shl channel gets eax and is computed first in ours (original: g eax, r ecx, b edx interleaved), same register-choice dead end as 0088E250

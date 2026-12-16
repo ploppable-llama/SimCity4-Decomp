@@ -1,0 +1,1 @@
+008F8C5A	noratheexplora	b109-A: not attempted (932 B). The best draft's only volatile is an unused VF macro, so its 0.373 is a real target. Lever worth trying on a rewrite: in this o1 family, real class members instead of FLD/AT pointer+offset reference locals changed CSE of member loads (00900357 went 0.328 -> MATCH that way).

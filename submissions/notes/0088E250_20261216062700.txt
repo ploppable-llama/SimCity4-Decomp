@@ -1,0 +1,1 @@
+0088E250	noratheexplora	b109: struct-conv assignment/accumulate permutations (b68) and p.b=v&0xf8 with (p.b<<7)&0x7c00 (0.108-0.146) do not beat 0.103; left: register choice for b/g (ours b in ecx first, original g ecx, b edx interleaved), the known 'which channel gets which reg' dead end

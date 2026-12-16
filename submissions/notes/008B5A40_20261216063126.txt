@@ -1,0 +1,1 @@
+008B5A40	noratheexplora	b109-A: tried nested ref inline hash (hashf/bkt_num/eq by const&), while/for-break find loops, early-return chain, sEntD3& ref, key==e->key order, single combined condition: all 0.161 or worse. Left unchanged: orig loads buckets via &ht ([ebx+4]) after count via this, keeps key in ecx and reloads from stack (ours ebp), fail epilogue at end.

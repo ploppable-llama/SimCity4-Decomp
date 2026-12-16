@@ -1,0 +1,1 @@
+007BCBB0	noratheexplora	b109: real cRZString (inline copy ctor, +=) rewrite keeps 0.290 (submitted as cleaner); else-block / bare block / result-variable forms of the failure path do not make title/text share the other/current slots (frame 0x80 vs 0x58). Left: the original drops current's vptr store and reuses its slot on the failure path (keeps current.begin in edi)
