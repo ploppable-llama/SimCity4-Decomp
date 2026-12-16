@@ -1,1 +1,0 @@
-00977A06	noratheexplora	b98: goto layout in orig block order (fail tail, bl0, okay last with goto done) gives 0.122: worse than the draft's 0.024.

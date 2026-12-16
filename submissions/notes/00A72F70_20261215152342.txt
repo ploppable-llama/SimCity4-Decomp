@@ -1,1 +1,0 @@
-00A72F70	noratheexplora	0.158, twin of 00A72EC0: fill matches; transpose loop original uses index reg ecx=0x20+4i with abs disp (165 B), ours a dst pointer (155 B). forceinline helper / flat j*4+i index give the same.

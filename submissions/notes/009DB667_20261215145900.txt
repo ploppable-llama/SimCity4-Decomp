@@ -1,1 +1,0 @@
-009DB667	noratheexplora	b98: passing keep.p instead of win to both sends keeps win in memory (0.171, submitted). Orig has win at [ebp+8] AND caches old.p in ebx through the dtor release. cWinHoldW old + explicit prev->Release() gives the right shape (diffs 21) but cl gives ebx to win and prev to the param slot (0.281); *(uint32_t*)&win and a cur local did not change that.

@@ -1,3 +1,4 @@
+/INCLUDE:?_M_insert_overflow@?$vector@UXform_4713@@V?$allocator@UXform_4713@@@_STL@@@_STL@@IAEXPAUXform_4713@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UcElemA@@V?$allocator@UcElemA@@@_STL@@@_STL@@IAEXPAUcElemA@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UcElemB@@V?$allocator@UcElemB@@@_STL@@@_STL@@IAEXPAUcElemB@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UcElemC@@V?$allocator@UcElemC@@@_STL@@@_STL@@IAEXPAUcElemC@@ABU3@ABU__false_type@2@I_N@Z

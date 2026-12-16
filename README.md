@@ -12,11 +12,11 @@ toolchain, and the progress data that the numbers below come from.
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 2,332.4 KB of 4,371.6 KB | **53.35%** | 17,280 of 19,824 |
-| Game code near or better | 3,098.1 KB | 70.87% | 18,494 |
-| Whole executable integrated | 3,679.5 KB of 6,449.9 KB | 57.05% | 31,488 of 35,643 |
+| **Game code integrated** | 2,333.6 KB of 4,371.6 KB | **53.38%** | 17,283 of 19,824 |
+| Game code near or better | 3,100.1 KB | 70.91% | 18,498 |
+| Whole executable integrated | 3,683.6 KB of 6,449.9 KB | 57.11% | 31,510 of 35,643 |
 
-"Integrated" counts functions merged into the source tree plus 33.9 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+"Integrated" counts functions merged into the source tree plus 34.5 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
 ### By region and status
 
@@ -24,25 +24,25 @@ toolchain, and the progress data that the numbers below come from.
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x870000) | 19,824 | 4,371.6 | 53.35% | 70.87% | 22.6 | 765.7 | 1,059.4 | 203.8 | 10.3 | 0.0 |
-| Framework (0x870000-0x9E0000) | 12,082 | 1,452.1 | 67.20% | 77.29% | 8.7 | 146.4 | 135.6 | 191.5 | 0.2 | 2.6 |
-| Libraries and runtime (elsewhere) | 3,737 | 626.2 | 59.29% | 60.45% | 2.6 | 7.3 | 2.9 | 224.7 | 20.1 | 0.0 |
+| Game code (0x407000-0x870000) | 19,824 | 4,371.6 | 53.38% | 70.91% | 22.6 | 766.5 | 1,057.4 | 203.8 | 10.3 | 0.0 |
+| Framework (0x870000-0x9E0000) | 12,082 | 1,452.1 | 67.30% | 77.54% | 9.1 | 148.7 | 133.0 | 190.4 | 0.2 | 2.6 |
+| Libraries and runtime (elsewhere) | 3,737 | 626.2 | 59.52% | 60.72% | 2.7 | 7.5 | 3.3 | 222.6 | 20.1 | 0.0 |
 
 ### Game code over time
 
 ![Integrated game code bytes over time](docs/img/progress_trend.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 2,332.4 KB (53.35%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 2,333.6 KB (53.38%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
 
 ### Where the work is
 
-Game code that is not integrated yet, by status (2,061.9 KB in all):
+Game code that is not integrated yet, by status (2,060.6 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Matched, not integrated | exact match found; only needs merging | 129 | 2 | 22.6 | 1.10% |
-| Near | a few bytes off; usually the cheapest wins | 1,214 | 200 | 765.7 | 37.14% |
-| Draft | compiles, larger differences | 1,048 | 348 | 1,059.4 | 51.38% |
+| Near | a few bytes off; usually the cheapest wins | 1,215 | 200 | 766.5 | 37.20% |
+| Draft | compiles, larger differences | 1,044 | 348 | 1,057.4 | 51.32% |
 | Rough | first pass, structure only | 268 | 74 | 203.8 | 9.89% |
 | Not started | no attempt yet | 14 | 3 | 10.3 | 0.50% |
 
@@ -54,7 +54,7 @@ Cells are functions / KB.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | < 64 B | 7,562 | 191.7 | 98.98% | 7,452 / 189.1 | 51 / 0.6 | 21 / 0.8 | 7 / 0.3 | 21 / 0.7 | 10 / 0.2 |
 | 64-255 B | 7,732 | 1,029.3 | 91.81% | 7,171 / 939.8 | 42 / 5.2 | 309 / 50.2 | 141 / 23.9 | 68 / 10.1 | 1 / 0.2 |
-| 256-1023 B | 3,768 | 1,685.8 | 58.91% | 2,393 / 978.4 | 34 / 14.6 | 684 / 337.9 | 552 / 302.8 | 105 / 52.0 |  |
+| 256-1023 B | 3,768 | 1,685.8 | 58.98% | 2,396 / 979.6 | 34 / 14.6 | 685 / 338.7 | 548 / 300.8 | 105 / 52.0 |  |
 | 1-4 KB | 719 | 1,224.3 | 15.97% | 133 / 193.5 | 2 / 2.1 | 188 / 306.4 | 322 / 584.8 | 73 / 136.2 | 1 / 1.3 |
 | > 4 KB | 43 | 240.6 | 3.76% | 2 / 9.0 |  | 12 / 70.5 | 26 / 147.6 | 1 / 4.8 | 2 / 8.6 |
 

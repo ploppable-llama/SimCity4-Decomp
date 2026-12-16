@@ -1,0 +1,1 @@
+009EB91E	noratheexplora	Not a function: after-catch continuation (try-state reset, delete-via-vtable-slot0 if member +0x60 is 0, SEH unlink, return) of _Stl_create_filebuf at 009EB8B0 (covered by the STLport iostream lib). The catch funclet is 009EB915/009EB91B. Only placeable together with its parent's EH funclets; skip as standalone.

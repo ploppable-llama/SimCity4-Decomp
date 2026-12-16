@@ -1,1 +1,0 @@
-0093906D	noratheexplora	b99: draft shape right; real asymmetry: loop-continue path and found path call Release with no null test, break path tests edi; found-path ref sits in the name param slot (+0x7c) and erase's return temp too. Dtor without null test made it worse (0.455). Frame 4 bytes small, ebx caches cRZString vptr 0xa80810 once.

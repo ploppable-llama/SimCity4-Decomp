@@ -1,1 +1,0 @@
-009E6A70	noratheexplora	Head fragment only: 009E6A70 (122 B) and 009E6AEA (2538 B, rough) are one function, STLport money_get<char>::do_get (vtable 00AE4A74 slot 1, long double& form; EH frame, early-out when s == end -> err |= eofbit). Must be matched as one: real template instantiated with @place on 009E6A70 (the tail is bound as part of it). Not attempted (size).

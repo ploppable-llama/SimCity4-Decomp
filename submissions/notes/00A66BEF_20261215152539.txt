@@ -1,1 +1,0 @@
-00A66BEF	noratheexplora	0.286: all but the start-frame computation match. Original uses an inlined inline-asm MulDiv (operands spilled to [ebp+8]/[ebp+0xc]/[ebp-4], then mov eax; imul m32; idiv m32); C __int64 a*b/c gives __alldiv call. Not expressible without __asm.

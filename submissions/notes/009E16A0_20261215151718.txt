@@ -1,1 +1,0 @@
-009E16A0	noratheexplora	b99: index as int local, char-ptr/sizeof, return pr instead of bool: all keep the sar edx,1 / mov eax,edx order (orig: mov eax,edx; sar eax,1; mov edx,eax). Left: the /12 expansion register order only.

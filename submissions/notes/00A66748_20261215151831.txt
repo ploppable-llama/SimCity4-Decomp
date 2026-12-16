@@ -1,1 +1,0 @@
-00A66748	noratheexplora	MMX-detect: __try { cpuid } __except, then __try { emms }. Needs inline cpuid/emms (no __cpuid intrinsic in cl 13.10); not on work/gx/asmok.txt, so not expressible under the rules. Skipped.

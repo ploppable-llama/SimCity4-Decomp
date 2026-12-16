@@ -1,0 +1,1 @@
+009E3830	noratheexplora	b102: 0.308 with the call result in its own local. Original copies the slot-1 result into in's slot and keeps in.buf/end.buf in ebp/ebx (4 saved regs); const/mutable/ctor iterator variants no change.

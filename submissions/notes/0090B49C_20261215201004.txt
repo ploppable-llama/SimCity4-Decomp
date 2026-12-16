@@ -1,0 +1,1 @@
+0090B49C	noratheexplora	b102: 10 more variants (decl order, rows/height split, row pointer declared late, y loop, while, stride local, next-row first) all stay 0.056 or worse. Left: slot rotation only: orig rowp [ebp+0xc], stride*2 [ebp-8], rows [ebp-4] (no loop copy); ours rowp [ebp-8], stride [ebp-4], rows copied to [ebp+0xc].

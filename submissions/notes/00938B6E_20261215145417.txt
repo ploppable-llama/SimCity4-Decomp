@@ -1,1 +1,0 @@
-00938B6E	noratheexplora	b98: only diff is a dead 'and [ebp-4],0' (4-byte frame local zeroed, never read) plus allocator temp at ebp+0xb instead of ebp-1. Likely an STLport new-list/pair temp shape; not found, no variants beat best.

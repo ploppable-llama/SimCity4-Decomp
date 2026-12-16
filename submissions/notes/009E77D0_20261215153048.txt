@@ -1,1 +1,0 @@
-009E77D0	noratheexplora	Head fragment only: 009E77D0 (122 B) is the start of STLport money_get<wchar_t(G)>::do_get (vtable 00AE4AF0 slot 1, long double& form; EH frame, early-out s == end via equal 0x9E48F0); the body continues at 009E784A as a separate 'function'. Twin of 009E6A70 (char). Must be matched whole via real template + @place. Not attempted (size).

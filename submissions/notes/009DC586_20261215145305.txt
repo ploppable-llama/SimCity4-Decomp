@@ -1,1 +1,0 @@
-009DC586	noratheexplora	b98: iterator-struct find==end wrappers, ref to set, ref to nextWinId, guard-return form: all 0.286-0.407 (same esi/edi swap or worse). Only volatile best gets 0.093. Pure this/win register swap remains.

@@ -1,1 +1,0 @@
-009B0575	noratheexplora	b98: src built by field stores top/bottom first (0.275-0.314) gets the top-first entry order but loses drawX-in-edi; separate dst rect in its own scope grows frame to 0x30 (orig 0x20 = src + one shared r2); dst ctor/x,y locals 0.28-0.53. Best stays 0.274.

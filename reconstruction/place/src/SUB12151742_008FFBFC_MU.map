@@ -1,0 +1,8 @@
+# COMDATs of src/o1/cPVQ/SUB12151742_008FFBFC_MU.cpp placed at their original addresses (tools/check.py)
+N ?Write@cRZFile@@UAE_NPBXI@Z ?Write@cRZFile@@UAE_NPBXI@Z$F
+N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
+N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F
+R ?swap@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXAAV12@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

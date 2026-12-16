@@ -1,0 +1,9 @@
+# COMDATs of src/eh/_unsorted/SUB12151742_009EC6A0_MU.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$??0D12StrR_009EC6A0@@QAE@PBG0@Z .text$00A6FE90
+S .xdata$x~1 .rdata$00B0452C
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPAGPBG0PAG@Z
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
+R ??0?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@@Z
+R ??1?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAE@XZ

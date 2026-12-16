@@ -1,1 +1,0 @@
-009BF162	noratheexplora	b98: orig reads [esi+8]/[esi+0xc] (the string member directly) for RZCharCount while s=this+4 sits in edi and [ebp-4]; text.data()/text.size() there reshuffles registers (0.106). Compare operand order / size()==0 / p = s->start + lines[line] made no difference.

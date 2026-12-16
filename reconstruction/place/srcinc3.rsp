@@ -377,6 +377,7 @@
 /INCLUDE:??_C@_0CJ@ODHMKBAF@?$DMIMG?5SRC?$DN?$CCsc4?3?1?1HTML?146a006b0?114@
 /INCLUDE:??_C@_0CJ@OHPOOBPN@?$DMIMG?5SRC?$DN?$CCsc4?3?1?1HTML?146a006b0?114@
 /INCLUDE:??_C@_0CK@CBFFCCGK@GZWinGenerateInputEvent?5cursorKe@
+/INCLUDE:??_C@_0CK@LGNKLHKJ@Couldn?8t?5create?5occupant?5group?5n@
 /INCLUDE:??_C@_0CK@MHONPJAB@The?5subject?5for?5camera?5jump?5is?5u@
 /INCLUDE:??_C@_0CL@EJJKLNAJ@couldn?8t?5save?5effects?5resource?5k@
 /INCLUDE:??_C@_0CL@MDDPBBGA@The?5file?5you?5selected?5was?5someho@
@@ -1879,4 +1880,3 @@
 /INCLUDE:?QueryInterface@cGZCanvasW32@@WBI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZCanvasW32@@WM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZCursorConv@@WBI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZDBSegmentPackedFile@@W3AE_NIPAPAX@Z

@@ -1,1 +1,0 @@
-009EB260	noratheexplora	fill-n xsputnc: rel 0.058 with if(n>0) do{...}while + break on overflow()==-1 (twins 9EB0E0/9EB1C0 MATCH). Left: original pushes ebx in the prologue, ours shrink-wraps push ebx after the n>0 test; tried ch local, explicit int casts, for/while, return-vs-break, statement orders.

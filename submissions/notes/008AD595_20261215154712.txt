@@ -1,1 +1,0 @@
-008AD595	noratheexplora	b100: else-arm forms (no Zone locals 0.178, z1 declared first 0.149, dy split 0.272, curX array locals 0.306, *(p+i) / i[p] spellings 0.014 same) none fix [ebx+edx] base/index order of the 3rd load.

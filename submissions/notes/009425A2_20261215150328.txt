@@ -1,1 +1,0 @@
-009425A2	noratheexplora	b98: else-if chain (no gotos) moves the shared return-false block but shrinks the frame / tail-dups the done path (0.154-0.359); reading sink after the hash (orig order in string/float cases) 0.095-0.117; inverted float check (if ok {...} else return false) no change. Draft (0.073) stays best.

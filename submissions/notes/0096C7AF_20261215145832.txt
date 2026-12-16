@@ -1,1 +1,0 @@
-0096C7AF	noratheexplora	b98: clean 0.231 (no volatile) by declaring c/fa/fb before sb/sa/k. Left: x87 stack order of sa/sb and slot order of fa/fb/t (orig fa at -8, fb -0xc, t -0x10). Swapping sa/sb decl or k first: worse.

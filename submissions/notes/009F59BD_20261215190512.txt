@@ -1,1 +1,0 @@
-009F59BD	noratheexplora	CRT libm x87 transcendental entry (fnstcw/fprem1/fcos-style hand-written asm, register-arg _ctrlfp path): not expressible in C under the rules; belongs to libcmt placement, skip.

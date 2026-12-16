@@ -1,1 +1,0 @@
-009B43C6	noratheexplora	b99: float math (fadd dword 2^32 const) instead of double: 0.350->0.285. Left: original keeps this in esi and re-reads plot.left after the ftol call; ours caches left in esi before the call. rows.empty()/front() variants no help.

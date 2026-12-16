@@ -1,1 +1,0 @@
-009A6F67	noratheexplora	b98: no-bar-local (both arms member), bar-local nested ifs, single SetImage call with ternary-like rect pointer: all worse (0.489-0.511). Original reads vptr from the cached bar reg before GetRect but reloads ecx from the member; ours cannot reproduce. Left: register permutation.
