@@ -1,0 +1,1 @@
+00729350	noratheexplora	b112-B: 0.216->0.143 via Edge with explicit copy ctor (LinIns by-value arg copy), (float)fabs(g) > 1.0f (dword fcomp), cos without float cast. Left: prev=cur struct copy hoisted with lea (fieldwise copies worse 0.170), lg loop regs (Lg helper no change), 1.0f/-1.0f constant order in edge init, comparator push placement

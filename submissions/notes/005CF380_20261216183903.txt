@@ -1,0 +1,1 @@
+005CF380	noratheexplora	b112-B: real std::vector<16-byte cell> + reserve + push_back rewrite 0.072 (no EH frame needed). Left: Create args: orig loads this->occupant into ecx before lea &texture (esi reused); ours loads it after, which recolours the later vptr loads (eax/edx). Tried a manager local, texture decl placement, this->: no change

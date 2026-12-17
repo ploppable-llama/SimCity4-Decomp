@@ -1,0 +1,1 @@
+00508D70	noratheexplora	b112: eax/edx vptr-vs-arg naming in the last 3 calls unchanged by: real secondary base at +4 passed as this (Iface*), member struct at +0x170, non-void (bool/int) returns for Do/Do/Q198. Pure register naming; skip.

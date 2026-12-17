@@ -1,0 +1,1 @@
+006D19F0	noratheexplora	b112-B: 0.173: STLport remove_if shape (find_if wrapper, else { next = first; remove_copy_if(++next, ...) }), Tag with user ctor (no zero store), for loop over list.head. Left: orig duplicates the erase call + epilogue in both remove_if arms (ours joins with jmp) and keeps the find_if temp in the type param slot (ours sub esp,8)

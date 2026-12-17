@@ -1,0 +1,1 @@
+004F99F0	noratheexplora	b112: clean rewrite from asm (submitted, 0.340; replaces volatile Ghidra draft that called Stop on null this). Left: orig keeps data in esi and stores it in msg's dead param slot, list head in ebp and spills this; ours keeps this in esi and spills head. if(data){..} / if(msg&&m5c){..} nesting helps a bit (0.367->0.340).

@@ -1,0 +1,1 @@
+004A3390	noratheexplora	b112-B: block-scoped pv + vc->v.clear() / loop over vc->v with cached end / it,e declared together (all 0.383: vc reloaded, size 210), vc declared before b (0.280 same). Left: this/b register choice (orig b=ebx, this=ebp, &v spilled to a's slot)

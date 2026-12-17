@@ -1,0 +1,1 @@
+004670C0	noratheexplora	b112: real cSC4Demolition::DemolishLots types; bool fill as by-value param of a forceinline BoolRegion ctor fixes the bool slot (+0 not +3), rel 0.177. Left: loop regs (orig node ebx, x edi, y esi, ebp reused for rows; ours node edi, x esi, y eax). Tried scoped node vars, while loops, inline Set, no o local, separate x/y decls.

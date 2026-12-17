@@ -1,0 +1,1 @@
+006ABFD0	noratheexplora	b112-B: clean 0.071: one address-taken float rate (info.rate, then *Rate(), then the ratio) passed to 6ab810, key as a temporary Key(a,b) for count, prev/delta as separate int64s. Left: stack slot packing of prev.high/delta.high/sum/tot (orig keeps fild temp and delta separate)

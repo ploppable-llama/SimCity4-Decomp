@@ -1,0 +1,1 @@
+006E1830	noratheexplora	b112: pure register permutation (orig this edi, a esi, now ebp, target ebx; ours esi/edi/ebx/ebp). No change from: target declared at top/outer scope, L before now, forceinline GetValue helper for the duplicated f51 block. A props local for a->f6() is worse (0.428).

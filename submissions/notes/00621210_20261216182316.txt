@@ -1,0 +1,1 @@
+00621210	noratheexplora	b112-B: clean fix (zero first, then codes) rel 0.287 via union{bits; 4x8 bitfields} with input read as (unsigned char)(bits>>n) (matches the byte/shr input loads). Left: original stores each code by dword RMW; bitfields give byte stores, manual masks distribute the zero-extension over Mirror's ORs (rel 0.6) even with a ref out-param or unsigned return

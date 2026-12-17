@@ -1,0 +1,1 @@
+00494B30	noratheexplora	b112: tail as forceinline erase(first,last)/clear() member (copy(last,e,first) + destroy + e=ne) fixes the ebx/ebp swap and e store sink: rel 0.178. if(b!=e) head gives the right dec/js shape but i lands in eax not edx (0.317): tried char op local, b+i, int cast, b[i].op, scoped i, first/last locals.

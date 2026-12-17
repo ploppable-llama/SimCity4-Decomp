@@ -1,0 +1,1 @@
+004E2210	noratheexplora	b112-B: 0.247->0.218 with the 867560/8675b0/867a00 chain in a forceinline bool StartEngine() (its fail tail now separate). Left: the 867500 fail tail still merges into the shared Shutdown/return-0 tail (Fail() helper, else-form, OpenOptions helper: no change); zeroing loop caches vec.begin in ebx; resize erase branch regs

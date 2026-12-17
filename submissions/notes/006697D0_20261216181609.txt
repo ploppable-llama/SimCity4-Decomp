@@ -1,0 +1,1 @@
+006697D0	noratheexplora	b112: declaration order of pr/o/isX/flag (top, scoped, before flag) has no effect; d2 as inline ternary expr or if/else no effect. Left: flag/isX and o/pr slot swaps + push ebp placement before the d2 ternary.

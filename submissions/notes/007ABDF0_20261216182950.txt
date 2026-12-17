@@ -1,0 +1,1 @@
+007ABDF0	noratheexplora	b112: sel compare (i==sel), sel decl after f34, both: no change (0.264); caching panels[idx] in a local drops the orig reload (276 B, 0.239, not faithful). Left: this/sel/idx rotation (orig ebx/edi/ebp).

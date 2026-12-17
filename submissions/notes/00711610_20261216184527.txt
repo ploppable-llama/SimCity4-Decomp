@@ -1,0 +1,1 @@
+00711610	noratheexplora	b112-B: decls at top (b/l/cnt), sel as ternary, end() reloaded per iteration, begin()==end() empty tests: none beat 0.277 (size 497-506 vs 512). Orig keeps sel memory-resident in s's param slot (mov [esp+0x28],0/1/2 then reload) and l in edi spilled to the same slot

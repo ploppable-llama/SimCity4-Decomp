@@ -1,0 +1,1 @@
+00439980	noratheexplora	b112-B: Pick(x + ox, y + oy) without temps and occ-before-pylon decl: worse (0.232); dropping the second ret = 0: 0.381. Left as wave24-c: pylon/occ slot swap, &timer in ebp, done-block layout (orig loads occ into edi before the bl=1 jmp)

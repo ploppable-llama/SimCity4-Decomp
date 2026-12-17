@@ -1,0 +1,1 @@
+00529B80	noratheexplora	b112-B: stripping the draft's volatiles (status, table end/begin reloads, slot copy) gives 0.504 (size 819 vs 836); not submitted. Needs a real rewrite: Vec3 pos built from one global (3 regs), status kept in a frame slot, two STLport hash tables (count on +0xaa8, find on +0xac8) with ushort x/z key

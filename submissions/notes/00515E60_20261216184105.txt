@@ -1,0 +1,1 @@
+00515E60	noratheexplora	b112-B: tm.h read through now->h (0.287), member-wise tm assignment and the real (float, unsigned long, const tControllerTime&) signature (both 0.269, no change). Left: dt kept in ebx/type in ebx vs ours edi, tm.h forwarded in dx
