@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4GrowthDeveloper/SUB12161327_006B7640_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7C_6B7640_006B7640@@6BI2_6B7640_006B7640@@@ .rdata$00AB145C
+S ??_7C_6B7640_006B7640@@6BI1_6B7640_006B7640@@@ .rdata$00AB1474
+S ??_7C_6B7640_006B7640@@6BI0_6B7640_006B7640@@@ .rdata$00AB1488
+R ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@ULessInt_6B7640_006B7640@@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHH@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKH@_STL@@U?$_Select1st@U?$pair@$$CBKH@_STL@@@2@ULessUL_6B7640_006B7640@@V?$allocator@U?$pair@$$CBKH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKH@_STL@@@2@@Z
+R ?clear@?$_List_base@UL_6B7640_006B7640@@V?$allocator@UL_6B7640_006B7640@@@_STL@@@_STL@@QAEXXZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_GC_6B7640_006B7640@@UAEPAXI@Z

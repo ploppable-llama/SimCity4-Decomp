@@ -153,6 +153,7 @@ def main():
     occupied = set()
     occupied_data = {}   # data ranges other objects place: start -> size
     data_names = {}      # name -> addresses other objects place data under it
+    other_data = []      # (start, size) of every data range other objects place (several per start)
     alias_renames = []   # (name, per-address alias) for references to another file's copy
     ep1 =os.path.join(HERE, '..', 'reconstruction')
     for path, own in ((os.path.join(ep1, 'place', 'libs', 'ranges.txt'), None),
@@ -165,6 +166,7 @@ def main():
                         occupied.add(int(tok[0], 16))
                     elif tok[2] in ('rdata', 'data'):
                         occupied_data[int(tok[0], 16)] = int(tok[1], 16)
+                        other_data.append((int(tok[0], 16), int(tok[1], 16)))
                         if len(tok) > 4 and tok[3] == '#':
                             data_names.setdefault(tok[4], set()).add(int(tok[0], 16))
     # where names already live (library placement, absolute bindings): a call
@@ -541,6 +543,41 @@ def main():
             print('FOLDED %08X %s (same code as %s)' % (tva, t.label(), first_at[tva]))
         else:
             first_at[tva] = t.label()
+    # (16 Dec) a select-any data COMDAT that overlaps data placed elsewhere without being the very
+    # same range: gen_scaffold refuses overlapping holes. Seen as (a) a fuller copy of a vtable an
+    # earlier source placed with fewer slots (12 bytes at the address of its 4-byte copy), and (b)
+    # an empty string literal the original linker put on the terminating NUL of another literal of
+    # this file. When its bytes equal the original's there, the original bytes already in the
+    # image (the other copy plus the scaffold) serve: drop this copy and bind its names there.
+    # The larger range at one address stays placed; anything that would leave placed code or data
+    # of this file reachable only through the dropped copy keeps the old behaviour.
+    own_kept = []
+    cand = sorted(((tva, t.size, key, t) for key, (tva, t) in placements.items()
+                   if not t.is_code and t.is_comdat and t.comdat_sel == 2 and t.label() != t.name
+                   and key not in hinted_idx), key=lambda x: (x[0], -x[1], x[2]))
+    for tva, n, key, t in cand:
+        ov = [(a, sz) for a, sz in other_data + own_kept if a < tva + n and tva < a + sz and (a, sz) != (tva, n)]
+        refs_placed = any(obj.symbols[si].defined and obj.symbols[si].secnum - 1 < len(obj.sections)
+                          and obj.sections[obj.symbols[si].secnum - 1].index in placements
+                          and obj.sections[obj.symbols[si].secnum - 1].index != key
+                          for _o, si, _ty in t.relocs)
+        if not ov or refs_placed or not data_matches(img, t, tva):
+            own_kept.append((tva, n))
+            continue
+        del placements[key]
+        for s2 in t.symbols:
+            if not s2.external:
+                continue
+            if any(a != tva for a in data_names.get(s2.name, ())) or \
+                    (s2.name in known_at and known_at[s2.name] != tva + s2.value):
+                alias = '%s$%08X' % (s2.name, tva + s2.value)
+                bindings[alias] = (tva + s2.value, 'D')
+                alias_renames.append((s2.name, alias))
+            else:
+                bindings[s2.name] = (tva + s2.value, 'D')
+            drops.add(s2.name)
+        print('OVERLAP %08X %4d %s: overlaps data placed at %s; bound to the original bytes there'
+              % (tva, n, t.label(), ', '.join('%08X+%X' % x for x in ov[:3])))
     # a binding this file needs for a name another source or the library
     # placement already defines at a different address: e.g. a vtable slot
     # naming the base class's method where the original has an override (data

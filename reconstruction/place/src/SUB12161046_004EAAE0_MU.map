@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4AudioAmbienceManager/SUB12161046_004EAAE0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??_7cSC4OccupantTypeFilter_004EAAE0@@6BIFlt2_004EAAE0@@@
+R ??_7cSC4OccupantTypeFilter_004EAAE0@@6BIFlt1_004EAAE0@@@
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?push_back@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXABK@Z

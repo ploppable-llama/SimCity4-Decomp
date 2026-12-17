@@ -1,0 +1,6 @@
+# COMDATs of src/game/cGZDBSegmentPackedFile/SUB12161046_005D2740_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7B_5D2_005D2740@@6B@ .rdata$00AA2400
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_7T_5D2_005D2740@@6BB_5D2_005D2740@@@
+R ??_7T_5D2_005D2740@@6BU_5D2_005D2740@@@
+R ??_GT_5D2_005D2740@@UAEPAXI@Z

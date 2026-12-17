@@ -1,0 +1,10 @@
+# COMDATs of src/game/std/SUB12161327_0041C110_M.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$_Rb_tree@KKU?$_Identity@K@_STL@@UL41C@@V?$allocator@K@2@@_STL@@QAEIABK@Z .text$0041C110
+K ?erase@?$_Rb_tree@KKU?$_Identity@K@_STL@@UL41C@@V?$allocator@K@2@@_STL@@QAEIABK@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??$__distance@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@_STL@@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@_STL@@@0@0ABUinput_iterator_tag@0@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+R ?erase@?$_Rb_tree@KKU?$_Identity@K@_STL@@UL41C@@V?$allocator@K@2@@_STL@@QAEXU?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@_STL@@@2@0@Z
+R ?equal_range@?$_Rb_tree@KKU?$_Identity@K@_STL@@UL41C@@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@_STL@@@_STL@@U12@@2@ABK@Z

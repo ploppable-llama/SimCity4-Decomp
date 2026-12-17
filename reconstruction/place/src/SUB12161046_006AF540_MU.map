@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4FlammabilitySimulator/SUB12161046_006AF540_MU.cpp placed at their original addresses (tools/check.py)
+R ??_7SimAux_006AF540@@6B@
+R ??_7SimImpl_006AF540@@6BSimAux_006AF540@@@
+R ??_7SimImpl_006AF540@@6BSim_006AF540@@@

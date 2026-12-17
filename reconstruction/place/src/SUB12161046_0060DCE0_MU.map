@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4NetworkLotManager/SUB12161046_0060DCE0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??_7NetLot_0060DCE0_0060DCE0@@6B@
+R ?_M_insert_overflow@?$vector@PAUCfg_0060DCE0_0060DCE0@@V?$allocator@PAUCfg_0060DCE0_0060DCE0@@@_STL@@@_STL@@IAEXPAPAUCfg_0060DCE0_0060DCE0@@ABQAU3@ABU__true_type@2@I_N@Z
+R ?reserve@?$vector@PAUCfg_0060DCE0_0060DCE0@@V?$allocator@PAUCfg_0060DCE0_0060DCE0@@@_STL@@@_STL@@QAEXI@Z

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4EffectsManager/SUB12161046_005945B0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BC@NJBPCNMB@Effects?2config?4fx?$AA@ .rdata$00A9F310
+S ??_C@_0O@IMFNPHJA@packedeffects?$AA@ .rdata$00A9F32C
+R ??_C@_03MCADLMAF@off?$AA@
+R ??_C@_00CNPNBAHC@?$AA@
+N ??_C@_00CNPNBAHC@?$AA@ ??_C@_00CNPNBAHC@?$AA@$00A9F339

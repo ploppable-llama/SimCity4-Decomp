@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSCResExemplarCohort/SUB12161046_0067E3E0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_05CBOOJDBO@?5?8?$CFs?8?$AA@ .rdata$00AAF2C0
+S ??_C@_07CEDHALFK@?$CIOther?$CJ?$AA@ .rdata$00AAF2C8
+S ??_C@_09ONJBBFFA@?$CIUnknown?$CJ?$AA@ .rdata$00AAF2D0
+S ??_C@_0BC@NOHJPCNF@?5Exemplar?5Cohort?5?$AA@ .rdata$00AAF2DC
+R ??_C@_00CNPNBAHC@?$AA@
+N ??_C@_00CNPNBAHC@?$AA@ ??_C@_00CNPNBAHC@?$AA@$00AAF2ED

@@ -84,3 +84,8 @@ sub12161046_006FCFD0_m	12881e37dacacf4ce3327de80c7d904072c09731	range 00A87C20+2
 sub12161046_0067E3E0_mu	bd9d635efa2ddeba9c98dc9eacce09e5eb4bf8cf	range 00AAF2ED+1 overlaps or leaves its section
 sub12161046_005945B0_m	b0183fd5bce3a1df4b4fd016959b52823fa3a7fc	range 00A9F339+1 overlaps or leaves its section
 sub12161046_0067E5B0_mu	69b131b221bec7aa9b290d702632bab7974b4d72	range 00AAF2FA+1 overlaps or leaves its section
+00823F4E	d9db7d356e2530124b7ca7ad517ce3532d26806d	MISALIGNED ?SKT_setsockopt_00823F4E@@YGHIHHPBDH@Z at 00823F4E: its section is 16-byte aligned with these flags, the linker would pad it and shift everything after it (an odd address: try "// flags: o1", whose code is 1-byte aligned; I-02a)
+sub12161327_00801D70_mu	b5a71a6132f13f3b93e945ddf6587cb55d4187d3	range 00ABD4B4+C (rdata) overlaps 00ABD4B4+4 of src/game/cS3DModelInstanceBasic/GM1524_00801CF0_MU.cpp (gen_scaffold would refuse the build)
+00823F54	7bb715faa31d4eb579313f75043453acf1c910ff	MISALIGNED ?SKT_getsockopt_00823F54@@YGHIHHPADPAH@Z at 00823F54: its section is 16-byte aligned with these flags, the linker would pad it and shift everything after it (an odd address: try "// flags: o1", whose code is 1-byte aligned; I-02a)
+sub12161046_006FCF30_m	8b44e1ba81c4b309db2a8da7d278df196812c6e3	first difference: .text 0x00466402 in obj\src\COMDirectorE8C5B006.obj:(.text$00466400)+0x2 PRECHECK DIFFERENT
+sub12161046_0078C8C0_m	39afac25a43994900c2944185f6a5b45a56fe591	first difference: .text 0x00466402 in obj\src\COMDirectorE8C5B006.obj:(.text$00466400)+0x2 PRECHECK DIFFERENT
