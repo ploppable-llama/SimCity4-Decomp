@@ -1,0 +1,1 @@
+004B0C10	noratheexplora	b113-A3: real MI rewrite (Net primary base 8 bytes, message target at +8, members 0x5c/0x28/0x70/0xa4c/0xa50/0xa54 of the full object) compiles identically (0.386): the msg-esi/this-edi swap and switch value in ebx (orig ebp) are untouched by MI, by dropping the msg copies, or by switch spelling. Left: pure register assignment.

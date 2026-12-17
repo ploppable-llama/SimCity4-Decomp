@@ -1,0 +1,1 @@
+004E4370	noratheexplora	b113-B: tried local copy of the param (Q *o = other; and a const copy) and an explicit return false in the QI-fail arm: no change / worse (0.370). Param-slot reuse for r still missing; also original loads r into ecx right after the QI call before the branch.

@@ -1,0 +1,1 @@
+004FFD80	noratheexplora	tried the untried lever: single-expression nv = f*im*0.1f+vel (0.383), a-only temps (0.346), float scalars (0.383): all worse than 0.319. Left as before: prev kept on x87 (fld 0; fst prev) + one extra frame slot

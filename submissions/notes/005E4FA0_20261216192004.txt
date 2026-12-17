@@ -1,0 +1,1 @@
+005E4FA0	noratheexplora	b113-B: clean rewrite 0.247 submitted (vector<vector<uchar>> rows, int result, case 0 as (==)-1). Left: original keeps y in the dead src param slot and srcRows in a frame slot (ours swapped; declaration order of y/srcRows makes no difference), case shift<0 store tail-merged in ours.

@@ -1,0 +1,1 @@
+008DF550	noratheexplora	0.413->0.120: IsCompressed forceinline (mov eax,1 bool), b=&entries[0] for the level stores, yEnd local, u8& dirty ref. Left: yEnd hoisted into y's slot before the bounds test (inline y+h or (yEnd=y+h) in the test moves it but breaks frame: 0.355); separate wl/hl from levelW/levelH did not fix slots; SIB [b+tex] order

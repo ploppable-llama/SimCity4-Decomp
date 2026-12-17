@@ -1,0 +1,1 @@
+0067C060	noratheexplora	b113-B: tried float def local passed to V3(const float&) (declared before or after size check, and return V3(r)): rel 0.373, worse; the dead 4th slot still not produced. Skip unless a new idea for the dead default copy.

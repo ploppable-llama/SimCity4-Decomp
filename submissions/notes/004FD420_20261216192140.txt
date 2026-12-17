@@ -1,0 +1,1 @@
+004FD420	noratheexplora	b113-A: Vc3 q + float w rewrite (up axis as extern Vc3 DAT_00b09904, cSC4Automaton::SetOrientation base call) 0.29-0.32, worse than bugfix draft 0.280: q.y lands at frame+8 not +4, w shares d's param slot in one arm, opposite-vector branch spills x to memory; dot-product source order/parenthesisation changes nothing but rel noise

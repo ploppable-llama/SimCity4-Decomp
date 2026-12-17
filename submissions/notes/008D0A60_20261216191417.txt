@@ -1,0 +1,1 @@
+008D0A60	noratheexplora	b113-A: clean rewrites (void*/uint16_t* params, int/uint32 nibbles, do-while vs for, statement order) all 0.355-0.53. Left: cl puts spilled nibble/count locals into the dead src/color param home slots (frame 8), original keeps 4 fresh locals (frame 0x10) and only writes the pitches back to their own slots

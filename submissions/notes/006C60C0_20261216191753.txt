@@ -1,0 +1,1 @@
+006C60C0	noratheexplora	b113-B: draft had the two params swapped (occupant is arg 1, id vector arg 2); fixed -> 0.312. Left: original keeps t in ebp and spills hi into the dead vector param slot, ours the reverse (plus ebx zero cache). Tried decl order, r2/r3 locals, if(!Has) return id, Other(0), inline (id & 0xffff0000) (worse 0.397).

@@ -1,0 +1,1 @@
+008E3040	noratheexplora	b113-B: clean rewrite 0.485 (volatile draft stripped = 0.608). Original reloads gVX0/gVY0/gVNear/gVFar from memory for the view-param copies and keeps 1.0f in a stack slot (push ecx frame); inline Set(const float&...) and index loop (jl) tried; cl still copy-propagates the params. Left: whatever blocks that propagation.
