@@ -1,0 +1,5 @@
+# COMDATs of src/game/cGZDrawContext/SUB12161046_0082EE10_MU.cpp placed at their original addresses (tools/check.py)
+S __real@322bcc77 .rdata$00AC178C
+R __real@bf000000
+R __real@00000000
+R __real@3f000000

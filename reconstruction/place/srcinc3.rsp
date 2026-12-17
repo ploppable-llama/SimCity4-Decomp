@@ -1,3 +1,7 @@
+/INCLUDE:??_C@_0BG@GIELLBDF@g_garbage_to_landfill?$AA@
+/INCLUDE:??_C@_0BG@HGBGFHAM@g_monorail_tile_count?$AA@
+/INCLUDE:??_C@_0BG@HGJEJOKB@ga_airport_efficiency?$AA@
+/INCLUDE:??_C@_0BG@HIDEODGC@g_small_airport_count?$AA@
 /INCLUDE:??_C@_0BG@HNLLMEKJ@CancelWaitForMessage2?$AA@
 /INCLUDE:??_C@_0BG@HNOMMLA@g_dirtroad_tile_count?$AA@
 /INCLUDE:??_C@_0BG@HPMJFJPP@?$DMFONT?5COLOR?$DN?$CC?$CD0f0f0f?$CC?$AA@
@@ -623,6 +627,7 @@
 /INCLUDE:??_C@_0M@DECGMCDL@Content?9MD5?$AA@
 /INCLUDE:??_C@_0M@DGDOMPDI@wrapcaption?$AA@
 /INCLUDE:??_C@_0M@DJFOMMJ@garbage_out?$AA@
+/INCLUDE:??_C@_0M@DKFNIJJL@SndCreators?$AA@
 /INCLUDE:??_C@_0M@DKKFMHBE@SINGLE_STEP?$AA@
 /INCLUDE:??_C@_0M@DMJDFHC@showcaption?$AA@
 /INCLUDE:??_C@_0M@DNECCFPG@DeleteFileW?$AA@
@@ -866,6 +871,7 @@
 /INCLUDE:??_C@_0O@CPCIKDA@radiocheckall?$AA@
 /INCLUDE:??_C@_0O@DHAEEPDO@Thread32First?$AA@
 /INCLUDE:??_C@_0O@DJNODJBJ@topdescending?$AA@
+/INCLUDE:??_C@_0O@DNINGDJD@fire_occupant?$AA@
 /INCLUDE:??_C@_0O@DNNMLIL@Belgian?5Dutch?$AA@
 /INCLUDE:??_C@_0O@EAPDGJDK@IN_PAGE_ERROR?$AA@
 /INCLUDE:??_C@_0O@EBGCNOGJ@mysim_mission?$AA@
@@ -1532,6 +1538,7 @@
 /INCLUDE:?AddRef@f104FileRd@@W7AEIXZ
 /INCLUDE:?AddRef@f104FileRd@@WCA@AEIXZ
 /INCLUDE:?AddRef@f104FileRd@@WDA@AEIXZ
+/INCLUDE:?AddToCell@cSC4OccupantManager@@QAE_NPAUcISC4Occupant@@@Z
 /INCLUDE:?Apply@cSC4Thing@@UAEHPAUcIGZStream@@PAUcIGZVariant@@@Z
 /INCLUDE:?AsIGZWin@cGZWinScrollbar@@WEM@AEPAVcIGZWin@@XZ
 /INCLUDE:?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ
@@ -1874,10 +1881,3 @@
 /INCLUDE:?QueryInterface@cClass3BC9@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass3BC9@@W7AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass3C1CF59E@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass478D1E6F@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass5A354595@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass7AF85B98@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass7AF85B98@@WBM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass7AF85B98@@WCA@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClassA2FFB5D3@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClassA73B81F0@@W3AE_NIPAPAX@Z

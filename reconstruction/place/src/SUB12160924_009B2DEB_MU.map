@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZGraph/SUB12160924_009B2DEB_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40c90fdb .rdata$00AA2A18
+L __real@40c90fdb
+R __real@3f000000
+R __real@3fc90fdb
+N __real@3fc90fdb __real@3fc90fdb$00AA8D30

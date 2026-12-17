@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4AudioEventHandler/SUB12160924_004EF170_MU.cpp placed at their original addresses (tools/check.py)
+S __real@43d40000 .rdata$00A94128
+S ?g995p_f0@?1??HandleTorchControlMessages@G995p_H_004EF170@@QAE_NPAUG995p_Msg_004EF170@@@Z@4_NA .bss$00B219F0
+S ?g995p_f1@?1??HandleTorchControlMessages@G995p_H_004EF170@@QAE_NPAUG995p_Msg_004EF170@@@Z@4_NA .bss$00B219F1
+S ?g995p_avg@?1??HandleTorchControlMessages@G995p_H_004EF170@@QAE_NPAUG995p_Msg_004EF170@@@Z@4MA .bss$00B219F4
+S ?g995p_lastB@?1??HandleTorchControlMessages@G995p_H_004EF170@@QAE_NPAUG995p_Msg_004EF170@@@Z@4HA .bss$00B219F8
+S ?g995p_lastA@?1??HandleTorchControlMessages@G995p_H_004EF170@@QAE_NPAUG995p_Msg_004EF170@@@Z@4HA .bss$00B219FC
+S ?g995p_lastTime@?1??HandleTorchControlMessages@G995p_H_004EF170@@QAE_NPAUG995p_Msg_004EF170@@@Z@4IA .bss$00B21A00
+R __real@3c888889
+R __real@3f000000
+R __real@42700000
+R __real@3c23d70a
+R __real@00000000
+R __real@4f800000

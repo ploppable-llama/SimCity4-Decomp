@@ -1,0 +1,5 @@
+# COMDATs of src/game/cLotPlacer/SUB12160924_006C4EF0_MU.cpp placed at their original addresses (tools/check.py)
+R __real@41800000
+R __real@3f000000
+R __real@3d800000
+N __real@41800000 __real@41800000$00A8D45C

@@ -1,3 +1,5 @@
+/INCLUDE:??_7cSC4NetworkToolUI_645D50_00645D50@@6BC_645D50_00645D50@@@
+/INCLUDE:??_7cSC4NetworkToolUI_645D50_00645D50@@6BcRZRefCount_645D50_00645D50@@@
 /INCLUDE:??_7cSC4NewsTickerWinProc_773@@6BB1_773@@@
 /INCLUDE:??_7cSC4NewsTickerWinProc_773@@6BI0_773@@@
 /INCLUDE:??_7cSC4ObliterateCity_0049CF90@@6BcISC4ObliterateCity_0049CF90@@@
@@ -2074,6 +2076,7 @@
 /INCLUDE:??_C@_0BE@BCGHIOOE@g_bus_station_count?$AA@
 /INCLUDE:??_C@_0BE@BHBDIKGG@max_target_distance?$AA@
 /INCLUDE:??_C@_0BE@BMBOHDKF@l_power_plant_age_h?$AA@
+/INCLUDE:??_C@_0BE@CCFCOIHA@Not?5inside?5a?5block?$CB?$AA@
 /INCLUDE:??_C@_0BE@CLBHIOGC@Add?5New?5Prop?4?4?4?5?$CIP?$CJ?$AA@
 /INCLUDE:??_C@_0BE@DCLKKIPG@Proxy?9Authorization?$AA@
 /INCLUDE:??_C@_0BE@DDBHAKNF@If?9Unmodified?9Since?$AA@
@@ -2250,7 +2253,3 @@
 /INCLUDE:??_C@_0BG@FOKEOIEC@LiftFactorLevelFlight?$AA@
 /INCLUDE:??_C@_0BG@GBAHBBKA@glMultiTexCoord2svARB?$AA@
 /INCLUDE:??_C@_0BG@GFDNDLOJ@glMultiTexCoord3ivARB?$AA@
-/INCLUDE:??_C@_0BG@GIELLBDF@g_garbage_to_landfill?$AA@
-/INCLUDE:??_C@_0BG@HGBGFHAM@g_monorail_tile_count?$AA@
-/INCLUDE:??_C@_0BG@HGJEJOKB@ga_airport_efficiency?$AA@
-/INCLUDE:??_C@_0BG@HIDEODGC@g_small_airport_count?$AA@

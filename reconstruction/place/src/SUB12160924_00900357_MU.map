@@ -1,0 +1,3 @@
+# COMDATs of src/o1/cHTMLDocument/SUB12160924_00900357_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?erase@?$vector@PAVcObjV_00900357@@V?$allocator@PAVcObjV_00900357@@@_STL@@@_STL@@QAEPAPAVcObjV_00900357@@PAPAV3@0@Z

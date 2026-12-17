@@ -1,0 +1,20 @@
+# COMDATs of src/game/anonymous_namespace/SUB12161046_0063F400_M.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@HU?$RZSTLAllocator_0063E400@H@@@_STL@@QAE@ABV01@@Z
+R ??0?$vector@MU?$RZSTLAllocator_0063E400@M@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@HU?$RZSTLAllocator_0063E400@H@@@_STL@@QAEAAV01@ABV01@@Z
+R ??4?$vector@MU?$RZSTLAllocator_0063E400@M@@@_STL@@QAEAAV01@ABV01@@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?_M_insert@?$hashtable@U?$pair@$$CBIUT63@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUT63@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUT63@@@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBIUT63@@@2@ABU32@@Z
+R ??A?$hash_map@IUT63@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUT63@@@_STL@@@3@@_STL@@QAEAAUT63@@ABI@Z
+R __real@3fc90fdb
+N __real@3fc90fdb __real@3fc90fdb$00AA8D30

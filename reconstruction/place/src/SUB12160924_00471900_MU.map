@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4FireOccupant/SUB12160924_00471900_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00A882AC
+L __real@4b400000
+S ??_C@_0O@DNINGDJD@fire_occupant?$AA@ .rdata$00A8849C
+R ??1cRZString@@QAE@XZ

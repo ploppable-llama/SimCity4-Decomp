@@ -1,3 +1,10 @@
+/INCLUDE:?QueryInterface@cClass478D1E6F@@WNI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClass5A354595@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClass7AF85B98@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClass7AF85B98@@WBM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClass7AF85B98@@WCA@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassA2FFB5D3@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClassA73B81F0@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClassBDD9D7A5@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClassBDDA72DD@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClassBDDA72DD@@W7AE_NIPAPAX@Z
@@ -738,6 +745,7 @@
 /INCLUDE:?_M_insert@?$hashtable@U?$pair@$$CBUG257K2@@H@_STL@@UG257K2@@UG257H4A4@@U?$_Select1st@U?$pair@$$CBUG257K2@@H@_STL@@@2@U?$equal_to@UG257K2@@@2@V?$allocator@U?$pair@$$CBUG257K2@@H@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBUG257K2@@H@2@ABU32@@Z
 /INCLUDE:?_M_insert@?$hashtable@U?$pair@$$CBUK_7470_00697470@@H@_STL@@UK_7470_00697470@@UH_7470_00697470@@U?$_Select1st@U?$pair@$$CBUK_7470_00697470@@H@_STL@@@2@U?$equal_to@UK_7470_00697470@@@2@V?$allocator@U?$pair@$$CBUK_7470_00697470@@H@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBUK_7470_00697470@@H@2@ABU32@@Z
 /INCLUDE:?_M_insert@?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@PAVcIGZPersistResource@@@_STL@@UcGZPersistResourceKey@@UResourceKeyHash@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVcIGZPersistResource@@@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVcIGZPersistResource@@@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBUcGZPersistResourceKey@@PAVcIGZPersistResource@@@2@ABU32@@Z
+/INCLUDE:?_M_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@J@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@J@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@J@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@J@2@ABU32@@Z
 /INCLUDE:?_M_insert_aux@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEPADPADD@Z
 /INCLUDE:?_M_insert_aux@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@IAEXU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@2@IABQAUBOcc_6CCE30_006CCE30@@@Z
 /INCLUDE:?_M_insert_aux@?$vector@_NV?$allocator@_N@_STL@@@_STL@@IAEXU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@_N@Z
@@ -757,11 +765,3 @@
 /INCLUDE:?_M_insert_overflow@?$vector@UG272S1_0045BB20@@V?$allocator@UG272S1_0045BB20@@@_STL@@@_STL@@IAEXPAUG272S1_0045BB20@@ABU3@ABU__true_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UG272S2_004658B0@@V?$allocator@UG272S2_004658B0@@@_STL@@@_STL@@IAEXPAUG272S2_004658B0@@ABU3@ABU__true_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UG315R@@V?$allocator@UG315R@@@_STL@@@_STL@@IAEXPAUG315R@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UG315_005A8C30@@V?$allocator@UG315_005A8C30@@@_STL@@@_STL@@IAEXPAUG315_005A8C30@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UGh267_006BBC10@@V?$allocator@UGh267_006BBC10@@@_STL@@@_STL@@IAEXPAUGh267_006BBC10@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UK267_0050C3B0@@V?$allocator@UK267_0050C3B0@@@_STL@@@_STL@@IAEXPAUK267_0050C3B0@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UK_00683830@@U?$A_00683830@UK_00683830@@@@@_STL@@IAEXPAUK_00683830@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UP_007DF4E0@@V?$allocator@UP_007DF4E0@@@_STL@@@_STL@@IAEXPAUP_007DF4E0@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UP_007E1000@@V?$allocator@UP_007E1000@@@_STL@@@_STL@@IAEXPAUP_007E1000@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UQ271_005BFE60@@V?$allocator@UQ271_005BFE60@@@_STL@@@_STL@@IAEXPAUQ271_005BFE60@@ABU3@ABU__false_type@2@I_N@Z

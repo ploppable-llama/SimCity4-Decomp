@@ -62,3 +62,25 @@ sub12151922_009E1AF0_mu	5e0ad8129afdbe44e54cb0d45f9eed77f8dd356d	build not IDENT
 sub12151922_009E0E10_mu	76520403b3442cd33e107daeacefd856ea60e818	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
 sub12151922_009E0E10_mu	bef5f2f89b05b72b168c549d8740ad9c75536a60	first difference: .text 0x0042462A in obj\src\GM1397_00424600_MU.obj:(.text$00424600)+0x2A PRECHECK DIFFERENT
 sub12151922_009E10F0_mu	cff341543f804f9abf0c16701d6c8bac5e7fc6f1	build not IDENTICAL
+precheck_14756	ba71e9954b4b2721a0fd62d3778cd23e8e1831f2	MISALIGNED ?SKT_gethostbyname_00823EF4@@YGPAXPBD@Z at 00823EF4: its section is 16-byte aligned with these flags, the linker would pad it and shift everything after it (an odd address: try "// flags: o1", whose code is 1-byte aligned; I-02a)
+precheck_37608	b9b308e95aca0541523c372645044e377093c580	MISALIGNED ?SKT_WSAGetLastError_00823EFA@@YGHXZ at 00823EFA: its section is 16-byte aligned with these flags, the linker would pad it and shift everything after it (an odd address: try "// flags: o1", whose code is 1-byte aligned; I-02a)
+precheck_27632	4a8f481b2e76825d95a99c49b0b0c785208a3e38	MISALIGNED ?SKT_WSAStartup_00823F06@@YGHGPAX@Z at 00823F06: its section is 16-byte aligned with these flags, the linker would pad it and shift everything after it (an odd address: try "// flags: o1", whose code is 1-byte aligned; I-02a)
+precheck_11428	2572401f4459d6594e68dd9546a68df5a9f8a513	MISALIGNED ?SKT_select_00823F24@@YGHHPAX000@Z at 00823F24: its section is 16-byte aligned with these flags, the linker would pad it and shift everything after it (an odd address: try "// flags: o1", whose code is 1-byte aligned; I-02a)
+sub12161046_004EAAE0_mu	66baf3265bf5aac43fdc8e3a260bbfb8eae07967	range 00A8EDBC+C (rdata) overlaps 00A8EDBC+4 of src/game/_unsorted/GM1247_005EA330_M.cpp (gen_scaffold would refuse the build)
+sub12161046_005D2550_mu	1a8c9708f9aac5cb1210f4de0cd1f97baa98ce98	range 00AA24F0+20 (rdata) overlaps 00AA24F0+4 of src/game/cSC4DBSegment/GM1298_005D3740_M.cpp (gen_scaffold would refuse the build)
+sub12161046_005D2740_mu	8eb1c51cb6d161a145acf27dd08c7d5e02dacefb	range 00AA2280+58 (rdata) overlaps 00AA2280+4 of src/game/_unsorted/GM1236_005D2290_M.cpp (gen_scaffold would refuse the build)
+sub12161046_005D27E0_mu	6daac6496f2161344649f00c64ae1400bd90660b	range 00AA2310+58 (rdata) overlaps 00AA2310+4 of src/game/_unsorted/GM1236_005D23B0_M.cpp (gen_scaffold would refuse the build)
+sub12161046_005FDFD0_mu	2118fd8975d5526a9f008e800ddadc5255e1cf13	range 00AA6988+20 (rdata) overlaps 00AA6988+4 of src/game/_unsorted/GM1347_005FDE80_MUU.cpp (gen_scaffold would refuse the build)
+sub12161046_0060DCE0_mu	6f15995e0a9145b66187d3198512ad7f3678dc73	range 00AA78E0+C (rdata) overlaps 00AA78E0+8 of src/game/cSC4NetworkLotManager/GM846_0060DAC0_M.cpp (gen_scaffold would refuse the build)
+sub12161046_00694650_mu	d9a6ef95a33ea0720f21ec6175cfe56ea8b3dc2a	range 00AB08E0+C (rdata) overlaps 00AB08E0+4 of src/game/_unsorted/GM1316_00694140_MU.cpp (gen_scaffold would refuse the build)
+sub12161046_006AF540_mu	3678342ad8587bb8b7db26bf43424ca8965867f8	range 00A878C0+70 (rdata) overlaps 00A878C0+4 of src/game/_unsorted/GM1247_0045F730_M.cpp (gen_scaffold would refuse the build)
+sub12161046_006FCF30_m	da92ae9f1605b86b23f5a6f3f8bdb27e401afdc3	range 00A87C20+28 (rdata) overlaps 00A87C20+4 of src/game/_unsorted/GM1248_0045F910_M.cpp (gen_scaffold would refuse the build)
+sub12161046_0078C8C0_m	56b1bc879ec2d22d04c394579fef6d502f3d1210	range 00AB5500+C (rdata) overlaps 00AB5500+4 of src/game/cSC4TipOfTheDayWinProc/GM1242_0078C9E0_MK.cpp (gen_scaffold would refuse the build)
+sub12161046_007B8C70_mu	e23e5f8b9525d14e1d316bcfce80c0553e253700	range 00AB9E54+C (rdata) overlaps 00AB9E54+4 of src/game/_unsorted/GM1322_007B77B0_MU.cpp (gen_scaffold would refuse the build)
+sub12161046_00819200_mu	ba3e57579d6fa0447356d0c673c9265d8cb0cdc6	lld-link: error: <root>: undefined symbol: void __cdecl HTTP_CharStringToRZString_00819200(class _STL::vector<char, class _STL::allocator<char>> &, class cRZString &)
+sub12161046_0057A310_mu	292c7b448f20dab56e22314ea97a52b92cb8fb73	range 00A8EDBC+C (rdata) overlaps 00A8EDBC+4 of src/game/_unsorted/GM1247_005EA330_M.cpp (gen_scaffold would refuse the build)
+sub12161046_006F6BC0_mu	9f63159d10caf6b17931cbae54e8143a74fcbedb	range 00A878C0+70 (rdata) overlaps 00A878C0+4 of src/game/_unsorted/GM1247_0045F730_M.cpp (gen_scaffold would refuse the build)
+sub12161046_006FCFD0_m	12881e37dacacf4ce3327de80c7d904072c09731	range 00A87C20+28 (rdata) overlaps 00A87C20+4 of src/game/_unsorted/GM1248_0045F910_M.cpp (gen_scaffold would refuse the build)
+sub12161046_0067E3E0_mu	bd9d635efa2ddeba9c98dc9eacce09e5eb4bf8cf	range 00AAF2ED+1 overlaps or leaves its section
+sub12161046_005945B0_m	b0183fd5bce3a1df4b4fd016959b52823fa3a7fc	range 00A9F339+1 overlaps or leaves its section
+sub12161046_0067E5B0_mu	69b131b221bec7aa9b290d702632bab7974b4d72	range 00AAF2FA+1 overlaps or leaves its section

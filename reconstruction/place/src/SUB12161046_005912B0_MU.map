@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4EffectsManager/SUB12161046_005912B0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7IEffectsManager_005912B0@@6B@ .rdata$00A9F0D8
+R ??_7IEffectsDraw_005912B0@@6B@
+R ??_7IEffectsThird_005912B0@@6B@
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_7cSC4EffectsManager_005912B0@@6BIEffectMapsSecond_005912B0@@@
+R ??_7cSC4EffectsManager_005912B0@@6BIEffectMaps_005912B0@@@
+R ??_7cSC4EffectsManager_005912B0@@6BIEffectsThird_005912B0@@@
+R ??_7cSC4EffectsManager_005912B0@@6BIEffectsDraw_005912B0@@@
+R ??_7cSC4EffectsManager_005912B0@@6BIEffectsManager_005912B0@@@
+R ??_7cSC4EffectsManager_005912B0@@6BcEffectBase94_005912B0@@@
