@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4Region/SUB12162119_004A4F00_MU.cpp placed at their original addresses (tools/check.py)
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?_M_insert@?$hashtable@U?$pair@$$CBUG257K2_004A4F00@@H@_STL@@UG257K2_004A4F00@@UG257H4A4_004A4F00@@U?$_Select1st@U?$pair@$$CBUG257K2_004A4F00@@H@_STL@@@2@U?$equal_to@UG257K2_004A4F00@@@2@V?$allocator@U?$pair@$$CBUG257K2_004A4F00@@H@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBUG257K2_004A4F00@@H@2@ABU32@@Z

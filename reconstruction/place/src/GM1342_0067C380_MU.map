@@ -1,1 +1,3 @@
 # COMDATs of src/game/cSCResExemplar/GM1342_0067C380_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__lower_bound@PAUPair5_0067DA00@@U1@ULess5_0067DA00@@H@_STL@@YAPAUPair5_0067DA00@@PAU1@0ABU1@ULess5_0067DA00@@PAH@Z
+R ?insert@?$vector@UPair5_0067DA00@@V?$allocator@UPair5_0067DA00@@@_STL@@@_STL@@QAEPAUPair5_0067DA00@@PAU3@ABU3@@Z

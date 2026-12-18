@@ -1,0 +1,13 @@
+# COMDATs of src/game/_unsorted/SUB12171229_006B3570_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV01@@Z
+R ?find@?$_Rb_tree@KU?$pair@$$CBKPAUAgent_006B3570@@@_STL@@U?$_Select1st@U?$pair@$$CBKPAUAgent_006B3570@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAUAgent_006B3570@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAUAgent_006B3570@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKPAUAgent_006B3570@@@_STL@@@2@@2@ABK@Z
+R ?find@?$_Rb_tree@KU?$pair@$$CBKULinkList_006B3570@@@_STL@@U?$_Select1st@U?$pair@$$CBKULinkList_006B3570@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKULinkList_006B3570@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKULinkList_006B3570@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKULinkList_006B3570@@@_STL@@@2@@2@ABK@Z
+R ??0LinkList_006B3570@@QAE@ABU0@@Z
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKPAUAgent_006B3570@@@_STL@@U?$_Select1st@U?$pair@$$CBKPAUAgent_006B3570@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAUAgent_006B3570@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKPAUAgent_006B3570@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKPAUAgent_006B3570@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBKPAUAgent_006B3570@@@2@@Z
+R ?push_back@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXABK@Z
+R ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKULinkList_006B3570@@@_STL@@U?$_Select1st@U?$pair@$$CBKULinkList_006B3570@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKULinkList_006B3570@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKULinkList_006B3570@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKULinkList_006B3570@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBKULinkList_006B3570@@@2@@Z

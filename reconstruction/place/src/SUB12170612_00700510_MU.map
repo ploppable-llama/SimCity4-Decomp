@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4ResidentialSimulator/SUB12170612_00700510_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4ResidentialSimulator_00700510@@6BcIGZSerializable_00700510@@@ .rdata$00AB2BE4
+S ??_7cSC4ResidentialSimulator_00700510@@6BcIGZMessageTarget2_00700510@@@ .rdata$00AB2BFC
+S ??_7cSC4ResidentialSimulator_00700510@@6BcISC4ResidentialSimulator_00700510@@@ .rdata$00AB2C10
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??_7cIGZMessageTarget2_00700510@@6B@
+R ??_7cIGZSerializable_00700510@@6B@
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ?_M_fill_insert@?$vector@PAUP267_004FBA20_00700510@@V?$allocator@PAUP267_004FBA20_00700510@@@_STL@@@_STL@@QAEXPAPAUP267_004FBA20_00700510@@IABQAU3@@Z
+R ?vfn_0x00_00700510@cSC4ResidentialSimulator_00700510@@W3AEXXZ
+R ?vfn_0x00_00700510@cSC4ResidentialSimulator_00700510@@W7AEXXZ

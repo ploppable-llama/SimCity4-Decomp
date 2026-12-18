@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/SUB12171053_00668FF0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??A?$map@KUS668_00668FF0@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUS668_00668FF0@@@_STL@@@3@@_STL@@QAEAAUS668_00668FF0@@ABK@Z

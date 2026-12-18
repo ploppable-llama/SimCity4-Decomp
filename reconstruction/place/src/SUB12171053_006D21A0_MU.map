@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4NeighborsSimulator/SUB12171053_006D21A0_MU.cpp placed at their original addresses (tools/check.py)
+R ?erase@?$list@UG626Ref_006D21A0@@V?$G626CAlloc_006D21A0@UG626Ref_006D21A0@@@@@_STL@@QAE?AU?$_List_iterator@UG626Ref_006D21A0@@U?$_Nonconst_traits@UG626Ref_006D21A0@@@_STL@@@2@U32@@Z
+R ??1?$_List_base@UG626Ref_006D21A0@@V?$G626CAlloc_006D21A0@UG626Ref_006D21A0@@@@@_STL@@QAE@XZ
+R __real@3f800000

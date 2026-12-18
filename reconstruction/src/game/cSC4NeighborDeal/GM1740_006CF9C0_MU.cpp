@@ -62,3 +62,53 @@ void G91_006CF9C0_006CF5C0::UpdateCost()
     }
 }
 #pragma code_seg()
+
+#pragma code_seg()
+#pragma code_seg()
+//@@block 006CF960
+// cSC4NeighborDeal setters that report through the file-static helper 006CF5C0
+struct cSC4NeighborDeal_006CF960 : G1232U_006CF5C0 {
+    virtual void vfn_0xc_006CF960(); virtual void vfn_0x10_006CF960(); virtual void vfn_0x14_006CF960(); virtual void vfn_0x18_006CF960(); virtual void vfn_0x1c_006CF960(); virtual void vfn_0x20_006CF960();
+    virtual void vfn_0x24_006CF960(); virtual void vfn_0x28_006CF960(); virtual void vfn_0x2c_006CF960(); virtual void vfn_0x30_006CF960(); virtual void vfn_0x34_006CF960(); virtual void vfn_0x38_006CF960();
+    virtual void vfn_0x3c_006CF960(); virtual void vfn_0x40_006CF960(); virtual void vfn_0x44_006CF960(); virtual void vfn_0x48_006CF960(); virtual void vfn_0x4c_006CF960(); virtual void vfn_0x50_006CF960();
+    virtual void vfn_0x54_006CF960(); virtual void vfn_0x58_006CF960(); virtual void Changed(); virtual void vfn_0x60_006CF960(); virtual void vfn_0x64_006CF960(); virtual void vfn_0x68_006CF960();
+    virtual void vfn_0x6c_006CF960(); virtual void vfn_0x70_006CF960(); virtual void vfn_0x74_006CF960(); virtual void vfn_0x78_006CF960(); virtual void vfn_0x7c_006CF960(); virtual void vfn_0x80_006CF960();
+    virtual void vfn_0x84_006CF960(); virtual void vfn_0x88_006CF960(); virtual void vfn_0x8c_006CF960(); virtual void vfn_0x90_006CF960(); virtual void vfn_0x94_006CF960(); virtual void vfn_0x98_006CF960();
+    virtual bool HasFlag(uint32_t mask);
+    char pad_0x4[0x34 - 4]; int amount; char pad_0x38[0x78 - 0x38]; uint32_t flags;
+    void SetAmount(int amt);
+    bool SetFlags(uint32_t mask, bool on);
+};
+#pragma code_seg(".text$006CF960")
+void cSC4NeighborDeal_006CF960::SetAmount(int amt)
+{
+    if (DAT_00b43cec_006CF5C0 && DAT_00b43cec_006CF5C0->Mgr()) {
+        if (!HasFlag(0x300)) {
+            amount = amt;
+            if (!HasFlag(0x80))
+                G1232Report_006CF5C0(this, false, 0);
+            Changed();
+        }
+    }
+}
+#pragma code_seg()
+//@@block 006CFA50
+#pragma code_seg(".text$006CFA50")
+bool cSC4NeighborDeal_006CF960::SetFlags(uint32_t mask, bool on)
+{
+    uint32_t old = flags;
+    if (on) {
+        if ((mask & 0x38) != 0 && (old & 0x100) != 0)
+            mask &= ~0x38u;
+        flags = old | mask;
+    } else {
+        flags = ~mask & old;
+    }
+    if (!HasFlag(0x80) && flags != old)
+        G1232Report_006CF5C0(this, true, 0);
+    return true;
+}
+#pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// merge-into: src/game/cSC4NeighborDeal/GM1740_006CF9C0_MU.cpp
+// merge-vas: 006CF960 006CFA50

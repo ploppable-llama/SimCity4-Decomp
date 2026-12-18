@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4DisasterInstanceFire/SUB12170612_0057AD90_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7FireI0_0057AD90@@6B@ .rdata$00A9E460
+S ??_7cSC4DisasterInstanceFire_0057AD90@@6BFireI2_0057AD90@@@ .rdata$00A9E580
+S ??_7cSC4DisasterInstanceFire_0057AD90@@6BFireI1_0057AD90@@@ .rdata$00A9E590
+S ??_7cSC4DisasterInstanceFire_0057AD90@@6BFireI0_0057AD90@@@ .rdata$00A9E5B0
+S ??_7cSC4DisasterInstanceFire_0057AD90@@6BcRZUnknown@@@ .rdata$00A9E5F4
+R ??_7FireI1_0057AD90@@6B@
+R ??_7FireI2_0057AD90@@6B@
+R ?_M_erase@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@AAEXPAU?$_Rb_tree_node@H@2@@Z
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?clear@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAEXXZ
+R ??0?$_Rb_tree_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ
+R ??_GcSC4DisasterInstanceFire_0057AD90@@UAEPAXI@Z

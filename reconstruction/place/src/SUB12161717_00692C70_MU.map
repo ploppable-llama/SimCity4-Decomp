@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4BudgetSimulator/SUB12161717_00692C70_MU.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$vector@ULoanInfo_00692C70_00692C70@@V?$allocator@ULoanInfo_00692C70_00692C70@@@_STL@@@_STL@@QAEPAULoanInfo_00692C70_00692C70@@PAU3@0@Z .text$00A647F0
+R ?_M_insert_overflow@?$vector@ULoanInfo_00692C70_00692C70@@V?$allocator@ULoanInfo_00692C70_00692C70@@@_STL@@@_STL@@IAEXPAULoanInfo_00692C70_00692C70@@ABU3@ABU__false_type@2@I_N@Z

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4RegionSignpostAnimatorWinProc/SUB12171229_007B2500_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f45d867c3ece2a5 .rdata$00AB95D8
+R __real@3ff0000000000000
+R __real@401921f9f01b866e
+R __real@41f0000000000000

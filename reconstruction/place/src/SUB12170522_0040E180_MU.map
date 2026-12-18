@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/SUB12170522_0040E180_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??F?$_Rb_tree_iterator@U?$pair@$$CBURef40E_0040E180@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBURef40E_0040E180@@H@_STL@@@2@@_STL@@QAEAAU01@XZ

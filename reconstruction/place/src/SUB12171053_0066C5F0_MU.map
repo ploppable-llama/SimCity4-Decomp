@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSCHappinessCurveEntryView/SUB12171053_0066C5F0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_06ODJMJFLN@Weight?$AA@ .rdata$00AAE164
+S ??_C@_09KJCPLCHH@Bar?5Value?$AA@ .rdata$00AAE16C
+S ??_C@_07JAJKINNN@Weight?3?$AA@ .rdata$00AAE178
+S ??_C@_0L@OLGBBFFE@Bar?5Value?3?$AA@ .rdata$00AAE180
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ?insert_unique@?$_Rb_tree@FU?$pair@$$CBFM@_STL@@U?$_Select1st@U?$pair@$$CBFM@_STL@@@2@U?$less@F@2@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBFM@_STL@@U?$_Nonconst_traits@U?$pair@$$CBFM@_STL@@@2@@2@U32@ABU?$pair@$$CBFM@2@@Z
+R ??A?$map@FMU?$less@F@_STL@@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@QAEAAMABF@Z
+R ??_C@_06JBKGCNBB@Delete?$AA@
+R ??_C@_03LDFMNCOE@Add?$AA@
+R __real@3c23d70a

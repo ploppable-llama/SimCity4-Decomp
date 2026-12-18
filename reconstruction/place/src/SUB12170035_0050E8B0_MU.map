@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4Automaton/SUB12170035_0050E8B0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_insert_overflow@?$vector@PAUModel972h_0050E8B0@@V?$allocator@PAUModel972h_0050E8B0@@@_STL@@@_STL@@IAEXPAPAUModel972h_0050E8B0@@ABQAU3@ABU__true_type@2@I_N@Z
+R __real@42000000
+R __real@3f000000

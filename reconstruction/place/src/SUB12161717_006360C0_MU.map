@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB12161717_006360C0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_find@?$hashtable@IIU?$hash@I@_STL@@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@ABEPAU?$_Hashtable_node@I@2@ABI@Z
+R ?find@?$hashtable@IIU?$hash@I@_STL@@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@QBE?AU?$_Ht_iterator@IU?$_Const_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@2@ABI@Z

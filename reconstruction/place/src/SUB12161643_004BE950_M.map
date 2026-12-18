@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/SUB12161643_004BE950_M.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_fill_n@PAUE_4BE950@@IU1@@_STL@@YAPAUE_4BE950@@PAU1@IABU1@ABU__false_type@0@@Z .text$004BE950
+K ??$__uninitialized_fill_n@PAUE_4BE950@@IU1@@_STL@@YAPAUE_4BE950@@PAU1@IABU1@ABU__false_type@0@@Z

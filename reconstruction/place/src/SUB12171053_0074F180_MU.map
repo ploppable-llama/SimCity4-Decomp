@@ -1,0 +1,19 @@
+# COMDATs of src/game/cSTETerrain/SUB12171053_0074F180_MU.cpp placed at their original addresses (tools/check.py)
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??0TexVal_0074F180@@QAE@ABU0@@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??1TexVal_0074F180@@QAE@XZ
+R ??1?$pair@$$CBIUTexVal_0074F180@@@_STL@@QAE@XZ
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?insert_unique_noresize@?$hashtable@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBIUTexVal_0074F180@@@2@@Z
+R ?resize@?$hashtable@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUTexVal_0074F180@@@_STL@@@2@@_STL@@QAEXI@Z
+R ?_M_insert_overflow@?$vector@UPt_0074F180@@V?$allocator@UPt_0074F180@@@_STL@@@_STL@@IAEXPAUPt_0074F180@@ABU3@ABU__false_type@2@I_N@Z

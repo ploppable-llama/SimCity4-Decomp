@@ -302,6 +302,7 @@
 00A800E8 D __imp__GetModuleFileNameA@12
 00A800F0 D __imp__GetModuleHandleA@4
 00A800F4 D __imp__GetVersionExA@4
+00A800F8 D __imp__SetErrorMode_005F8940@4
 00A80104 D __imp__DeleteFileA@4
 00A80108 D __imp__MultiByteToWideChar@24
 00A80118 D __imp__GetTickCount@0

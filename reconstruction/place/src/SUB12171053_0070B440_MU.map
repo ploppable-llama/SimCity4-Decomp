@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4TractDeveloper/SUB12171053_0070B440_MU.cpp placed at their original addresses (tools/check.py)
+R ?clear@?$_List_base@V?$cRZAutoRefCount@UIRef_0070B440@@@@V?$allocator@V?$cRZAutoRefCount@UIRef_0070B440@@@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$list@V?$cRZAutoRefCount@UIRef_0070B440@@@@V?$allocator@V?$cRZAutoRefCount@UIRef_0070B440@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@UIRef_0070B440@@@@@Z

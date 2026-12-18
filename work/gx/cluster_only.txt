@@ -1,0 +1,5 @@
+# Read by tools/fndb.py build: a VA listed here whose best attempt is MATCH is graded near (rel 0.001), because that MATCH only holds next to non-matching same-file callees and cannot be integrated alone. Remove a line once it matches standalone or its callees match.
+# 0075BA90 TV::DrawTexturedTerrainSurface: dec/sub12171417_0075BA90_nm.cpp matches only with callees 0075B1D0/0075B460/0075B790 (not matching) earlier in the file
+0075BA90
+# 007BAEA0 cSC4WinSnapshotAlbum::update_list_of_album_directories: dec/sub12171417_007BAEA0_nm.cpp matches only with callee 007BA9D0 (not matching) earlier in the file
+007BAEA0

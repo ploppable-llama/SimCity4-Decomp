@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/SUB12161643_007DDAA0_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_push_back_aux_v@?$deque@UE_7DDAA0@@V?$allocator@UE_7DDAA0@@@_STL@@@_STL@@IAEXABUE_7DDAA0@@@Z .text$007DDAA0
+K ?_M_push_back_aux_v@?$deque@UE_7DDAA0@@V?$allocator@UE_7DDAA0@@@_STL@@@_STL@@IAEXABUE_7DDAA0@@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_reallocate_map@?$deque@UE_7DDAA0@@V?$allocator@UE_7DDAA0@@@_STL@@@_STL@@IAEXI_N@Z

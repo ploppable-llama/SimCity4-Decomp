@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4PropDeveloper/SUB12171053_006F4E90_MU.cpp placed at their original addresses (tools/check.py)
+R ?find@?$hash_map@HV?$list@PAUProp621b_006F4E90@@V?$allocator@PAUProp621b_006F4E90@@@_STL@@@_STL@@U?$hash@H@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHV?$list@PAUProp621b_006F4E90@@V?$allocator@PAUProp621b_006F4E90@@@_STL@@@_STL@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBHV?$list@PAUProp621b_006F4E90@@V?$allocator@PAUProp621b_006F4E90@@@_STL@@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHV?$list@PAUProp621b_006F4E90@@V?$allocator@PAUProp621b_006F4E90@@@_STL@@@_STL@@@_STL@@@2@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHV?$list@PAUProp621b_006F4E90@@V?$allocator@PAUProp621b_006F4E90@@@_STL@@@_STL@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHV?$list@PAUProp621b_006F4E90@@V?$allocator@PAUProp621b_006F4E90@@@_STL@@@_STL@@@_STL@@@2@@2@ABH@Z
+R __real@3c888889
+R __real@4f800000

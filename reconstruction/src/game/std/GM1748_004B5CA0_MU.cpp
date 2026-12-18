@@ -39,3 +39,12 @@ struct L_6819E0_006819E0 { bool operator()(const K_6819E0_006819E0 &a, const K_6
 template std::_Rb_tree<K_6819E0_006819E0, K_6819E0_006819E0, std::_Identity<K_6819E0_006819E0>, L_6819E0_006819E0, std::allocator<K_6819E0_006819E0> >::iterator
 std::_Rb_tree<K_6819E0_006819E0, K_6819E0_006819E0, std::_Identity<K_6819E0_006819E0>, L_6819E0_006819E0, std::allocator<K_6819E0_006819E0> >::insert_unique(iterator, const K_6819E0_006819E0 &);
 // merge-vas: 006819E0
+
+#pragma code_seg()
+// @place 00678D80 ?insert_unique@?$_Rb_tree@UK_678D80_00678D80@@U1@U?$_Identity@UK_678D80_00678D80@@@_STL@@UL_678D80_00678D80@@V?$allocator@UK_678D80_00678D80@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@UK_678D80_00678D80@@U?$_Nonconst_traits@UK_678D80_00678D80@@@_STL@@@2@U32@ABUK_678D80_00678D80@@@Z
+struct K_678D80_00678D80 : std::string { };
+struct L_678D80_00678D80 { bool operator()(const K_678D80_00678D80 &a, const K_678D80_00678D80 &b) const { return G1748Less_4B5CA0_004B5CA0(&a, &b); } };
+template std::_Rb_tree<K_678D80_00678D80, K_678D80_00678D80, std::_Identity<K_678D80_00678D80>, L_678D80_00678D80, std::allocator<K_678D80_00678D80> >::iterator
+std::_Rb_tree<K_678D80_00678D80, K_678D80_00678D80, std::_Identity<K_678D80_00678D80>, L_678D80_00678D80, std::allocator<K_678D80_00678D80> >::insert_unique(iterator, const K_678D80_00678D80 &);
+// submitted: ploppable-llama; model claude-opus-5-5
+// merge-vas: 00678D80

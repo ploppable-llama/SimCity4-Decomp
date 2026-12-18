@@ -418,6 +418,10 @@ def _build():
                 superseded.add((c[0].upper(), c[1]))
             if len(c) >= 3:
                 preferred[c[0].upper()] = c[2]
+    # work/gx/cluster_only.txt: VAs whose only MATCH needs non-matching same-file callees (capped at near)
+    cp = os.path.join(D, 'work', 'gx', 'cluster_only.txt')
+    cluster_only = {l.split()[0].upper() for l in open(cp, encoding='utf-8')
+                    if l.strip() and not l.startswith('#')} if os.path.exists(cp) else set()
     notes, nosrc = notes_by_va()
     nm = lambda v: names.get(v, 'FUN_%08X' % v)
     rows = collections.OrderedDict()
@@ -465,6 +469,9 @@ def _build():
             'updated': prev.get('updated', '') or today(),
             'region': region_of(va),
         }
+        if status == 'match' and key in cluster_only:
+            status = rows[key]['status'] = 'near'
+            rows[key]['rel'] = '0.001'
         dif = [a for a in att if a[1] == 'DIFF']
         rows[key]['triage'] = '' if status == 'covered' else triage_of(
             va, status, min(a[6] for a in dif) if dif else None, min(a[7] for a in dif) if dif else None,
