@@ -1,0 +1,1 @@
+00866610	noratheexplora	b114: char* table with byte offsets, index local, elem+table locals (0.093): table load still sunk into each arm; unsolved

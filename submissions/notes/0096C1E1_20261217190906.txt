@@ -1,0 +1,1 @@
+0096C1E1	noratheexplora	b114: fail block placement (orig: right after the QI test, jne over it): if/else with fail: label in the then-block, nested if/else with a duplicated fail block per test, positive && chain + goto done + fail at end, while(!QI){fail:...} all compile identical (0.047). cl canonicalises the shared fail block to the end; no source lever found.

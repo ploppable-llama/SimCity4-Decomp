@@ -1,0 +1,1 @@
+0049EF60	noratheexplora	b114: real std::list<uint> (new list, l->push_front, iterator search) fixes the late push edi (prologue matches) but l lands in eax/ecx instead of esi and the search loop regs shift: 0.102-0.123, worse than the recorded 0.044. Best variant: 'rows[i].b[j] = l = new OList; if (!l) continue;'. Worth combining real list with the old r-in-memory form.

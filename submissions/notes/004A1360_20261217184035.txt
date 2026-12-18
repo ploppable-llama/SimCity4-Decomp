@@ -1,0 +1,1 @@
+004A1360	noratheexplora	b114 skip: junk volatile draft (frame 0x28 vs 0x84, wrong vfn slot +0x44 where asm calls +0xa0); it is cSC4OccupantManager vtable slot 44 (+0xb0), needs a full rewrite with real types after sibling 004A0A70 (still a draft) is solved.

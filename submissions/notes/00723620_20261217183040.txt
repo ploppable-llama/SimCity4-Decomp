@@ -1,0 +1,1 @@
+00723620	noratheexplora	b114: Box int[4] (draft had int[2]: overflow), one ARef per alloc block, l1.h=0, f declared in loop, both hash keys one ushort local (movzx ax / mov ah form, shared slot) -> 0.242, shape 0.003. Left: frame 4 B smaller than orig (locals below box shifted by 4: orig ARef at 0x20 / 0x2c), one store scheduled before xor edx.

@@ -1,0 +1,1 @@
+00889620	noratheexplora	b114 B4: tail as POD sub-struct(s) (8 named ints, int[8], two 4-int halves) gives rep movsd / block copy (0.61-0.88); implicit operator= emitted via a user + @place: same 0.175. Original moves the tail loads two ahead of the stores (as the copy ctor 008895B0 does even more freely), i.e. it treats src/dst as non-aliasing; no source form found for that.

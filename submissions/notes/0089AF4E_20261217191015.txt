@@ -1,0 +1,1 @@
+0089AF4E	noratheexplora	b114: loop with explicit temp t (for t=a|b; !(t&1); t=b|a and while form; t int/unsigned/char) - cl propagates t into the single bottom test (0.069; char 0.263); n int / for-loop count 0.316-0.345; (int)n cast in the final shift no change. Left: orig computes a|b before the jmp into the test and b|a in the body; final shift mov ecx,eax vs mov cl,al.

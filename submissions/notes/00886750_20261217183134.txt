@@ -1,0 +1,1 @@
+00886750	noratheexplora	b114: whole-function esi/edi swap (orig this in esi, index in edi; shape 0.000). index-first decl 0.195, r/index order 0.195, for(index=0;..) 0.190, result=0 before notReady + return result 0.183 (not submitted: only a reg-neutral tweak)

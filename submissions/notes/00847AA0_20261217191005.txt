@@ -1,0 +1,1 @@
+00847AA0	noratheexplora	b114 B2: x/y/d computed before r += 2 (0085CE20 MATCH order), y*pitch order, flag as UV.key struct field: all 0.391. The orig reloads ds.p each span (no reg for it), keeps r in edi and aligns both loop heads (lea esp,[esp] padding, 90 B vs our 79 B); none of these forms gives the padding.

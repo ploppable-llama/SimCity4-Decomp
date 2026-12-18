@@ -1,0 +1,1 @@
+008664F0	noratheexplora	b114: imul operand order (orig mov eax,[args ptr]; imul [result]) insensitive to source operand order, (__int64) on either/both, divisor cast; explicit pointer walk a++ gives the right imul order but swaps i/a regs (0.41-0.45), for(i=1,a=args+1;;i++,a++) 0.089

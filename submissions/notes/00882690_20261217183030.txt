@@ -1,0 +1,1 @@
+00882690	noratheexplora	b114: eax/ecx swap (orig n in ecx, mn in eax; mn spilled to dead in slot). Sibling FanToList8 decl order, mx/mn order, a-first then n, n after mn/mx (0.208), ternary mn/mx (0.278), (i&1)==0 arm swap (0.462): no fix

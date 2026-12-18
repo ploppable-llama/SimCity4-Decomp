@@ -1,0 +1,1 @@
+0088A1F0	noratheexplora	b114 B2: buffers[index].Lock, &buffers[0] base pointer, result local: all 0.154; the this-pointer computation after the arg pushes is not reproduced.

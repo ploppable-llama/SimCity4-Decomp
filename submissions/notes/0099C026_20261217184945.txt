@@ -1,0 +1,1 @@
+0099C026	noratheexplora	b114: returns void (no mov al,1 in the original): 0.014. Left: original 'cmp [esi+0x64],0' then reloads into esi; nested ifs, forceinline tail helper, s=0 before sink, direct member in the QI call all give the single load+test.

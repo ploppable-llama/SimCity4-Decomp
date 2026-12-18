@@ -1,0 +1,1 @@
+00889BF0	noratheexplora	b114 B2: 0.257->0.114: test end() != begin(), reload it/end after the d3d check, tex = buffers.begin() before 'if (it != end)', vbuf/dev cached inside, do-while, per-iteration 'long r' assigned to hr after the if/else (puts hr in ebp). Left: the first test loads begin before end, and the buffers.begin() load + push ebx sit above the je in the orig.

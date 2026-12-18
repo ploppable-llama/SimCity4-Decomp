@@ -1,0 +1,1 @@
+00873880	noratheexplora	b114: best file now checks at 0.020 (only push edi one instruction early). for-loop 0.120, early return 0.140, do-while 0.538; the while(n > i) form stays best

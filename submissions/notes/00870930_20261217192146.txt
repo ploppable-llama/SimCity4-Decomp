@@ -1,0 +1,1 @@
+00870930	noratheexplora	b114: vc6 flags line (0.353->0.137), fixed word-table copy bug (*++dst stored to e+0x4a; original copies to e+0x48), indexed for loop, inline F86C3C0 args, slot>=0 break, v>0x7f clamp: 0.074 submitted. Left: status (-9, address-taken) gets p4's dead arg slot instead of slot (decl order/scope no change), vi computed in eax vs esi, a few ecx/edx swaps.

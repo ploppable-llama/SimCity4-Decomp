@@ -1,0 +1,1 @@
+00518DC0	noratheexplora	b114: real std::vector<BPt> push_back (with p at top, scoped q, or p after mn/mx), all ints declared first, a_13 alias removed: all rel 0.306 (instruction stream unchanged, only slot layout). Orig frame 0x54 vs ours 0x50 and orig order is map/mn/mx low, ints high; ours reversed. Slot layout resists declaration order; skip unless a new frame lever appears.

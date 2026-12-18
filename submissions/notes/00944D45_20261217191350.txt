@@ -1,0 +1,1 @@
+00944D45	noratheexplora	b114 B2: empty-quote path via a cIGZString* local, out[0]=0/return 0, start = ++cursor with *start == 0: all 0.018, cl still cross-jumps the second Release into the first fail block (orig keeps its own Release and jumps to the shared '*out = 0; return false').

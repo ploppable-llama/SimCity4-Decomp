@@ -1,0 +1,1 @@
+00634D70	noratheexplora	b114: three bug fixes on the goto draft (uninit pl for limit>100, broken inlined push_back grow path, vfn 0x5c/0x68 order) -> 0.294 (block placement moved). Still a Ghidra-shaped goto draft with an align(8) frame; a structured rewrite (vector<Rec12>* push_back grow inlined, two equal_range walks on the multimap at b466d0) is what is left.

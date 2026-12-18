@@ -1,0 +1,1 @@
+0091977C	noratheexplora	b114: 0.253 -> 0.011 rewrite on models/RZString.h with SC4_MODEL_RZSTRING_INLINE_CTOR: fs = "FAT" (implicit temp, drops the dead dtor vptr store), unsigned k for the reserved-name loop (byte offset cmp 0x5c/jb). Left: add esp,8 before test al,al after the per-char call where ours emits pop ecx x2 after it (bool local, == false, text/char locals no change)

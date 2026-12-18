@@ -1,0 +1,1 @@
+00801DC0	noratheexplora	b114 A4: real struct (version byte, dirty bool, float m[3][3], t[3], scale) with column-wise stores, chained =, 0.0f literals, nested loop: 0.304-0.93; cl sinks all 1.0f (edx) stores to the end and splits version++ into mov/inc/mov. Same unsolved 1.0f-store scheduling as 00548BD0; draft (0.227) stays best.

@@ -1,0 +1,1 @@
+008703B0	noratheexplora	b114 B2: vc6 draft checks rel 0.026 but submit says no improvement over recorded 0.117 (draft already integrated in PR #6). Tried (x&0xff)*2, *sizeof(short), u[1]+u[1], <<1 with mask, unsigned 2u: all shl edx,1; the orig add edx,edx still not reproduced.

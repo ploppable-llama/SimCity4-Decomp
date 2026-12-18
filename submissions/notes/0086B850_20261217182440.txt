@@ -1,0 +1,1 @@
+0086B850	noratheexplora	b114: o1 0.526. Idea not testable: orig float != is fld/fcomp + test ah,44h/jnp (NaN-aware) with vc6 loop shapes, which suggests vc6 with /Op, but tools/flagcheck.py does not allow /Op on a vc6 flags line

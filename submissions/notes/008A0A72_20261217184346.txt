@@ -1,0 +1,1 @@
+008A0A72	noratheexplora	b114: real Font/CMap struct rewrite (same 0.333, submitted --cleaner). Left: ours caches code in bx for the whole function (push ebx at entry); orig compares tab[i] in di against the code param in memory in loop 1 and reloads bx = code every iteration of loop 2. for/do-while, c temp, forceinline FindChar helper (0.436), local code copy: no change

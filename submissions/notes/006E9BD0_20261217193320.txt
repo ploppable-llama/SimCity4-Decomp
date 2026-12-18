@@ -1,0 +1,1 @@
+006E9BD0	noratheexplora	b114: real std::list<I*> member at +0x44 with begin()/end() per iteration gives the right size/reloads but this/i esi-edi swap (0.365); i hoisted, self pointer, count>(k=idx+1): no change. Recorded 0.062 (cached head) stays best.

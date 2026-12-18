@@ -1,0 +1,1 @@
+007C9320	noratheexplora	b114: explicit AddRef/Release = holder (0.406), res decl after mode==4 test 0.574, return true in the it block 0.436. Ours keeps mode in ebx and emits 'mov bl,bl' (res=true folded with mode==1), original keeps mode in ebp; that swap is the root of the rest.

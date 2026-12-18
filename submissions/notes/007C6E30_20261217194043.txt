@@ -1,0 +1,1 @@
+007C6E30	noratheexplora	b114: inline erase call end = Copy(end, end, begin, &tmp, 0) is worse (0.154; the draft's b0/a_29 temps are load-bearing); t assigned separately, p local for e->p, q local for Release: no effect on the ebx/ebp choice.

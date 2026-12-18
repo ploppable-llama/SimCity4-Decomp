@@ -1,0 +1,1 @@
+0078DB20	noratheexplora	b114: orig frame 0x24 = w1 vptr spill at +0 + rect1 (left,right,bottom stored; top in ebp) + rect2 (right,bottom stored); w1 lives in the dead parent param slot. Whole-rect copies (init, assign, width/height temps) 0.228: cl reassociates the y sum and stores all four r1 fields. Scalar draft 0.180 stays best.

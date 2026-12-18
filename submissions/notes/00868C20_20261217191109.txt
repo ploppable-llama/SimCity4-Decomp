@@ -1,0 +1,1 @@
+00868C20	noratheexplora	b114: shift loop as while(i<cnt){ids[i]=ids[i+1];++i;} keeps 0.104; break + single Unlock, early return, guarded do-while, separate j index all 0.134. Left: our shift loop gets jmp+align pad and cnt reload before inc (orig: no pad, reload after inc).

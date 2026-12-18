@@ -1,0 +1,1 @@
+00936B57	noratheexplora	b114: end declared before it (0.021), for/it!=end guard (0.054), !(it==end) (0.054), do-while(end!=it) (0.043), (end = gSndNames.end()) != it in the guard (0.021). The cmp esi,eax-before-mov ebx order is still unsolved.

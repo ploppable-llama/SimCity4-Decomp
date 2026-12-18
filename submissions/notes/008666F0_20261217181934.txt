@@ -1,0 +1,1 @@
+008666F0	noratheexplora	b114: rp=wp then -= per arm, local r = r-n+1, local w (rel 0.39-0.40), wp-n+1 arm (0.026 same): wp load hoist above jle still unsolved

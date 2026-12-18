@@ -1,0 +1,1 @@
+00866860	noratheexplora	b114: vc6 /O2, /Ox, /O1, no-/Og, /Os, cl7.1 o1 all worse (0.57-0.96); vc6 shape is close but strength-reduces loops 2 and 3 (orig indexed); while-loop and uncached h spellings no change. Stays game /O2 0.124

@@ -1,0 +1,1 @@
+0052AD00	noratheexplora	b114 skip: 1268 B, ~40 callees (hash iteration, list query, ref holders); volatile draft also reads r_s1 uninitialised in the hash loop condition and q uninitialised in the alloc-fail arm. Needs a full rewrite from asm; not attempted for budget.

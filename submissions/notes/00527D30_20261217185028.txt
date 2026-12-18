@@ -1,0 +1,1 @@
+00527D30	noratheexplora	b114 B2: loop 'for (k = d; d + 4 - k > 0; k++)' gives the edi=4 down counter with d in esi (0.113->0.089, submitted); k-d<4 gives an up counter (0.101). Left: test edi/jg instead of dec/jne (!= 0 forms swap regs, 0.173) and pt.y loaded before the pushes.

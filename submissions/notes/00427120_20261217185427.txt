@@ -1,0 +1,1 @@
+00427120	noratheexplora	b114 B2: if (!ctl->Apply(&cur)) SetMode(1); else {SetMode(3)...} gives 0.123 (submitted) but places the 1-arm inline; the orig hoists views+vtable load above je and puts SetMode(1) after the 3-arm. bool ok/vm local/ternary SetMode: 0.142-0.260. Left: hoisted vtable load and eax/edx alternation.

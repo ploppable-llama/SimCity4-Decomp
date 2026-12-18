@@ -1,0 +1,1 @@
+0058DE30	noratheexplora	b114: clean V3/V2-by-value rewrite 0.404 (submitted, replaces volatile best). Tail (fld x, int z, fstp y into ret) matches with return cS3DVector3(r.x, Alt(q), r.z). Left: original keeps a 0x10 frame with q.x at [esp] and q.y in p's dead arg slot, p.x loaded twice; scalar x/z locals, V2 ctor temps and q-before-r all worse (0.49-0.92).

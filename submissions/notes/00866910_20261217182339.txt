@@ -1,0 +1,1 @@
+00866910	noratheexplora	b114: 0.097: shared clamp store via ((up && r>t) || (!up && r<t)); result local for start/acc. Left: _allmul arg push order (step vs a[1], insensitive to operand order) and <<24 compiles to _allshl where orig inlines shld (tried <<=, *0x1000000, local product)

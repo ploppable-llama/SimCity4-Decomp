@@ -1,0 +1,1 @@
+0087C870	noratheexplora	b114 B2: orig keeps a materialised bool (cmp 0x83F1; setle dl ... test dl; sete bl; lea [ebx*8+8]) and loads width into ebp. Tried bool dxt1 local, separate blockSize local, dxt1==false?16:8, (dxt1?1:2)*8, compressed branch first, forceinline CompressedSize(w,h,bool)/BlockBytes(bool)/IsDXT1(): cl folds the bool into setg every time, rel stays 0.103.

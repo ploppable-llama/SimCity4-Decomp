@@ -1,0 +1,1 @@
+0087A812	noratheexplora	b114: cached services.end() as a local used by loop+erase (l1/l2), for-init end, list end moved into the first loop's for-init, forceinline CallOnIdle(first,last) helper: all 0.30-0.40 (ebx taken by &criticalSection for the whole function, list iterator spilled). Original has no EH frame and caches end in ebx only after Unlock.

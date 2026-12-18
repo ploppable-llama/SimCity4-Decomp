@@ -1,0 +1,1 @@
+0086C220	noratheexplora	b114 A4: char* arr/src, bitfield or ushort-struct global for g_b5288c&0xffff, while/do/for forms, (int) cast, pointer-to-element: all 0.146 (vc6 still hoists the global load and strength-reduces arr[i]); orig reloads the global per iteration with indexed arr[eax*4].

@@ -1,0 +1,1 @@
+008723A0	noratheexplora	b114 A4: vc6 flags line (Miles range) + pointer copy local s=p gives rel 0.027; left: push ebx comes before mov edx,esi (orig after). Tried while(i--), do-while, unsigned v, byte local, index loop, |, *256, vc6 /O2: no change or worse.

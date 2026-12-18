@@ -1,0 +1,1 @@
+0062EB80	noratheexplora	b114: key in its own local (unsigned key = tab[j].Key(); r = F633220(key)) 0.410->0.337 (submitted). Left: this/e/j permutation ebp/ebx/edi vs ebx/ebp/esi; Key() via pointer, E* = ents+i, decls hoisted: no change.

@@ -1,0 +1,1 @@
+00923760	noratheexplora	b114: len local + len+len, wn=wn+wn, *2u: all still shl eax,1 and wn in [ebp-0xc]; cl canonicalises x+x to shl at o1, so add eax,eax likely comes from a different expression shape

@@ -1,0 +1,1 @@
+008B5070	noratheexplora	b114: sibling 008B4EC0 lever (key copy + iterator + header early return in one block before the out-flag local) keeps 0.109; sBp::f1c must be bool. Still this/map esi/edi swap; also tried m inside the block, real member map, member ref, nested bp test, self copy, iterator declared first (0.125). Left: pure esi/edi swap of this vs &map.

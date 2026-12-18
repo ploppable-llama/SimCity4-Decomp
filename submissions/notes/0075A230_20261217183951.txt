@@ -1,0 +1,1 @@
+0075A230	noratheexplora	b114: fixed the quad-corner bug (v[1].z/v[2].z must be (z+1)*16, v[2].x/v[3].x (x+1)*16) and removed the volatiles -> clean 0.366. Left: prologue push order (orig pushes ebp/esi/edi early), line-iterator Reset/loop-test shape (orig cmp idx,count jae), x1/z1 kept in memory [esp+0x98/0x9c] for fild, cand[] fst/fstp pairing.

@@ -1,0 +1,1 @@
+00846670	noratheexplora	b114: sibling 008466F0 signature (two SpanSurface by value + 5 ints, color, key) and hoisted/inline color>>27: 0.413-0.422, no change. Fresh push-ecx slot for alpha and stride*y-then-base order still left.
