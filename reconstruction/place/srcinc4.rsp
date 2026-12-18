@@ -1,3 +1,5 @@
+/INCLUDE:?GetRowCountForCol@?$cRZSparseMatrix@PAX@@QAEHH@Z
+/INCLUDE:?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
 /INCLUDE:?GetSize@cGZDBReadRecordRAM@@W3AEIXZ
 /INCLUDE:?GetSize@cGZDBWriteRecordPackedFile@@W3AEIXZ
 /INCLUDE:?GetSize@cGZMemRecord79@@W3AEIXZ

@@ -1,0 +1,8 @@
+# COMDATs of src/o1/_unsorted/SUB12171704_00877AD4_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_03OMLJOFL@?0?$CFs?$AA@ .rdata$00AC2D54
+S ??_C@_0BG@NOKDNJEA@sounddata?2testout?4txt?$AA@ .rdata$00AC2D58
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_02CPIDLAI@at?$AA@

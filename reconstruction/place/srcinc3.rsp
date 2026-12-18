@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_0BF@BJILOMMD@GZWinEnableUserInput?$AA@
 /INCLUDE:??_C@_0BF@BLDLHPBP@glMultiTexCoord4sARB?$AA@
 /INCLUDE:??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@
 /INCLUDE:??_C@_0BF@BPGOJPFP@ReturnToCenterFactor?$AA@
@@ -147,6 +148,7 @@
 /INCLUDE:??_C@_0BG@MOFEOLNO@No?5such?5texture?3?5?8?$CFs?8?$AA@
 /INCLUDE:??_C@_0BG@NGKGADBA@l_street_congestion_h?$AA@
 /INCLUDE:??_C@_0BG@NJKDCIDH@glMultiTexCoord3dvARB?$AA@
+/INCLUDE:??_C@_0BG@NOKDNJEA@sounddata?2testout?4txt?$AA@
 /INCLUDE:??_C@_0BG@OADABNJB@l_bridge_congestion_h?$AA@
 /INCLUDE:??_C@_0BG@OCPALDLD@?$DMFONT?5COLOR?$DN?$CC?$CD8e9499?$CC?$AA@
 /INCLUDE:??_C@_0BG@ODLOKFOC@mission_failure_money?$AA@
@@ -1929,5 +1931,3 @@
 /INCLUDE:?GetPosition@cGZDBWriteRecordPackedFile@@W3AEIXZ
 /INCLUDE:?GetPosition@cGZMemRecord79@@W3AEIXZ
 /INCLUDE:?GetPosition@f104FileRd@@W3AEIXZ
-/INCLUDE:?GetRowCountForCol@?$cRZSparseMatrix@PAX@@QAEHH@Z
-/INCLUDE:?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
