@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4FloraSimulator/SUB12181632_006B0980_MU.cpp placed at their original addresses (tools/check.py)
+R ?find@?$_Rb_tree@HU?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@@2@@2@ABH@Z
+R __real@3f800000

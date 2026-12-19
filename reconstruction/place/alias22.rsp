@@ -1,3 +1,6 @@
+"/alternatename:?IsInitialized@WinA@@QAE_NXZ=?IsInitialized@cGZWin@@QAE_NXZ"
+"/alternatename:?IsInitialized@cGZCanvasW32@@UAE_NXZ=?FUN_00680920@@YIEH@Z"
+"/alternatename:?IsInitialized@gm1254_W762@@QAE_NXZ=?IsInitialized@cGZWin@@QAE_NXZ"
 "/alternatename:?IsKeyDownNowStatic_00775BE0@@YA_NI@Z=?IsKeyDownNowStatic@cRZKeyboard@@SA_NI@Z"
 "/alternatename:?IsKeyDown_485040_00485040@@YADH@Z=?IsKeyDownNowStatic@cRZKeyboard@@SA_NI@Z"
 "/alternatename:?IsKeyIncluded@cGZPersistResourceKeyFilter@@UAE_NABUcGZPersistResourceKey@@@Z=?CanSwitchToCountry@cRZLanguageManagerStub@@UAE_NI@Z"
@@ -1039,6 +1042,3 @@
 "/alternatename:?OnIdle@cGZFramework@@UAEXXZ=_sub_0087A812"
 "/alternatename:?OnIdle@cRZDiskRadioStation@@UAE_NXZ=_sub_008D2CFD"
 "/alternatename:?OnIdle@cRZSystemService@@UAE_NH@Z=?CanSwitchToCountry@cRZLanguageManagerStub@@UAE_NI@Z"
-"/alternatename:?OnIdle@cSndSystem@@UAE_NH@Z=?CanSwitchToCountry@cRZLanguageManagerStub@@UAE_NI@Z"
-"/alternatename:?OnInstall@cCOMDirector84FE3294@@UAE_NXZ=?Init@cDib@@UAE_NXZ"
-"/alternatename:?OnInstall@cRZCOMDllDirector@@UAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"

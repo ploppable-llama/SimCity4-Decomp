@@ -1,3 +1,6 @@
+"/alternatename:?Set@PendingString_004D8830@@QAEXPAUTempString_004D8830@@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
+"/alternatename:?Set@PropRef_00575750@@QAEDPAX@Z=_sub_005F4620"
+"/alternatename:?Set@Ref@@QAEXPAUIMy@@@Z=??4G16Ref@@QAEAAU0@PAUG16Buf@@@Z"
 "/alternatename:?Set@Ref_00591730@@QAE_NPAX@Z=?Set@G46K_0058D8D0@@QAEPAU1@PAUG46K_0058D8D0_Obj@@@Z"
 "/alternatename:?Set@S405o_006335B0@@QAEXHE@Z=?Set@G20Tile@@QAEXHE@Z"
 "/alternatename:?Set@S_0056F7C0@@QAEXPAX@Z=?AddAutomaton@cSC4AutomataManager_50F790_0050F790@@QAE_NPAUcISC4Automaton_0050F790@@@Z"
@@ -1061,6 +1064,3 @@
 "/alternatename:?Slot2@cPieShapeObj@@UAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
 "/alternatename:?Slot30@cGZWinFileBrowser@@UAEXXZ=?GoToParentDirectory@cGZWinFileBrowser@@QAE_NXZ"
 "/alternatename:?Slot31@cGZWinListBox@@UAE_NXZ=?GetMessageText@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ"
-"/alternatename:?Slot32@cGZWinFileBrowser@@UAEXXZ=_sub_009A451A"
-"/alternatename:?Slot32@cGZWinListBox@@UAE_NXZ=?GetIGZUnknown@cRZMessage2Standard@@UAEPAVcIGZUnknown@@XZ"
-"/alternatename:?Slot33@cGZWinListBox@@UAE_NXZ=?GetTitleText@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ"

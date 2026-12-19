@@ -12,9 +12,9 @@ toolchain, and the progress data that the numbers below come from.
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 2,481.4 KB of 4,328.3 KB | **57.33%** | 17,447 of 19,560 |
-| Game code near or better | 3,291.1 KB | 76.04% | 18,621 |
-| Whole executable integrated | 3,866.1 KB of 6,449.9 KB | 59.94% | 31,928 of 35,645 |
+| **Game code integrated** | 2,482.2 KB of 4,328.3 KB | **57.35%** | 17,450 of 19,560 |
+| Game code near or better | 3,296.1 KB | 76.15% | 18,631 |
+| Whole executable integrated | 3,866.8 KB of 6,449.9 KB | 59.95% | 31,931 of 35,645 |
 
 "Integrated" counts functions merged into the source tree plus 16.7 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -24,7 +24,7 @@ toolchain, and the progress data that the numbers below come from.
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,560 | 4,328.3 | 57.33% | 76.04% | 5.2 | 809.6 | 898.8 | 132.5 | 5.9 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,560 | 4,328.3 | 57.35% | 76.15% | 5.2 | 813.9 | 893.8 | 132.5 | 5.9 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 67.19% | 77.76% | 9.1 | 158.0 | 137.3 | 192.7 | 0.2 | 2.6 |
 | Libraries and runtime (elsewhere) | 3,739 | 626.2 | 60.67% | 63.20% | 2.4 | 15.8 | 6.0 | 204.4 | 20.1 | 0.0 |
 
@@ -38,18 +38,18 @@ Every function of `.text` in address order, as wide as its code and coloured as 
 
 ![Integrated game code bytes over time](docs/img/progress_trend.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 2,481.4 KB (57.33%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 2,482.2 KB (57.35%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
 
 ### Where the work is
 
-Game code that is not integrated yet, by status (1,852.0 KB in all):
+Game code that is not integrated yet, by status (1,851.3 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Matched, not integrated | exact match found; only needs merging | 51 | 0 | 5.2 | 0.28% |
-| Near | a few bytes off; usually the cheapest wins | 1,174 | 231 | 809.6 | 43.72% |
-| Draft | compiles, larger differences | 795 | 309 | 898.8 | 48.53% |
-| Rough | first pass, structure only | 136 | 50 | 132.5 | 7.15% |
+| Near | a few bytes off; usually the cheapest wins | 1,181 | 233 | 813.9 | 43.97% |
+| Draft | compiles, larger differences | 785 | 307 | 893.8 | 48.28% |
+| Rough | first pass, structure only | 136 | 50 | 132.5 | 7.16% |
 | Not started | no attempt yet | 8 | 2 | 5.9 | 0.32% |
 
 ### By function size (game code)
@@ -59,9 +59,9 @@ Cells are functions / KB.
 | Size | Functions | KB | Integrated % | Integrated | Matched, not integrated | Near | Draft | Rough | Not started |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | < 64 B | 7,456 | 188.0 | 99.40% | 7,392 / 186.6 | 30 / 0.3 | 11 / 0.4 | 4 / 0.2 | 14 / 0.4 | 5 / 0.2 |
-| 64-255 B | 7,626 | 1,015.6 | 93.52% | 7,207 / 948.6 | 12 / 1.3 | 271 / 44.3 | 102 / 16.8 | 33 / 4.5 | 1 / 0.2 |
-| 256-1023 B | 3,721 | 1,666.0 | 65.49% | 2,632 / 1,087.6 | 9 / 3.5 | 661 / 336.8 | 380 / 216.5 | 39 / 21.6 |  |
-| 1-4 KB | 714 | 1,218.1 | 19.74% | 162 / 240.5 |  | 218 / 353.4 | 284 / 521.8 | 49 / 101.1 | 1 / 1.3 |
+| 64-255 B | 7,626 | 1,015.6 | 93.57% | 7,209 / 949.0 | 12 / 1.3 | 273 / 44.7 | 98 / 15.9 | 33 / 4.5 | 1 / 0.2 |
+| 256-1023 B | 3,721 | 1,666.0 | 65.51% | 2,633 / 1,087.8 | 9 / 3.5 | 664 / 338.1 | 376 / 214.8 | 39 / 21.6 |  |
+| 1-4 KB | 714 | 1,218.1 | 19.74% | 162 / 240.5 |  | 220 / 355.9 | 282 / 519.3 | 49 / 101.1 | 1 / 1.3 |
 | > 4 KB | 43 | 240.6 | 5.43% | 3 / 13.1 |  | 13 / 74.8 | 25 / 143.6 | 1 / 4.8 | 1 / 4.2 |
 
 ### Top classes by remaining bytes
@@ -93,7 +93,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4MySim` | 64 | 27.3 | 51.75% | 13.2 | 1.2 | 12.0 | 0.0 |
 | `cSC4PathInfo` | 46 | 17.9 | 26.99% | 13.0 | 1.2 | 10.7 | 1.1 |
 | `cSC4ViewInputControlPlaceLot` | 24 | 20.4 | 37.28% | 12.8 | 4.1 | 7.6 | 1.1 |
-| `cSC4WinMapView` | 27 | 19.4 | 35.81% | 12.5 | 4.4 | 8.1 | 0.0 |
+| `cSC4WinMapView` | 27 | 19.4 | 35.81% | 12.5 | 5.9 | 6.6 | 0.0 |
 | `cSC4LightingManager` | 38 | 19.2 | 35.96% | 12.3 | 5.1 | 4.3 | 2.9 |
 
 <sub>Last updated 2026-12-18 (newest date in the progress data).</sub>

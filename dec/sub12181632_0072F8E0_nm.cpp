@@ -18,18 +18,17 @@ struct EMap887 { Ent887& operator[](const Pt887&); };
 struct OSet887 { void erase(void* const&); };
 struct Row887 { int* b; int* e; int* c; };
 struct RIter887 {
-  unsigned char st; int x, y; int _pad_prm[1]; int xmin, ymin, xmax, ymax;
-  __forceinline RIter887(const Rect887& r) {
-    xmin = r.x0; ymin = r.y0; xmax = r.x1; ymax = r.y1;
-    if (xmax < xmin) xmax = xmin;
-    if (ymax < ymin) ymax = ymin;
-    x = xmin; y = r.y0; st = 0;
-    if (x < xmin || y < ymin || x > xmax || y > ymax) st = 2;
+  unsigned char st; int x, y; int _pad_prm[1]; Rect887 rc;
+  __forceinline RIter887(const Rect887& r) : rc(r) {
+    if (rc.x1 < rc.x0) rc.x1 = rc.x0;
+    if (rc.y1 < rc.y0) rc.y1 = rc.y0;
+    x = r.x0; y = r.y0; st = 0;
+    if (x < rc.x0 || y < rc.y0 || x > rc.x1 || y > rc.y1) st = 2;
   }
   __forceinline bool Next() {
     if (st == 2) return false;
     if (st == 0) st = 1;
-    else if (++x > xmax) { x = xmin; if (++y > ymax) { st = 2; return false; } }
+    else if (++x > rc.x1) { x = rc.x0; if (++y > rc.y1) { st = 2; return false; } }
     return true;
   } };
 struct Grid887 {
@@ -78,6 +77,5 @@ void Grid887::Place(IObj887* obj)
     obj->Release();
 }
 #pragma code_seg()
-// submitted: x1-a; model claude-opus-5-5
-// fixes-bug: volatile best wrote 0 to a local copy instead of rows[x].b[y]
+// submitted: ploppable-llama; model claude-fable-5-2
 // improves: 0072F8E0

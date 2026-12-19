@@ -1,3 +1,7 @@
+"/alternatename:?UpdateBothGridsByPosition_006F64F0@cSC4ProtectionSimulator_64F0_006F64F0@@QAEXMMM@Z=?F@G159_S_006F6110_006F6110@@QAEXHHM@Z"
+"/alternatename:?UpdateBudget@GM23W@@QAEXXZ=?F@W_007EA970_007EA970@@QAEXXZ"
+"/alternatename:?UpdateBudget_006B91D0@LD873_006B91D0@@QAEXXZ=_sub_006B8FB0"
+"/alternatename:?UpdateBudget_007155D0@TS_007155D0@@QAEXXZ=?Update@G998_Y_0070D8A0@@QAEXXZ"
 "/alternatename:?UpdateCameraPosition@VU@@QAEXPAX@Z=_sub_007F83F0"
 "/alternatename:?UpdateCameraPosition@ViewUtil_007CDC50@@QAEXPAUCam_007CDC50@@@Z=_sub_007F83F0"
 "/alternatename:?UpdateCameraPositionParams_007CDC50@Cam_007CDC50@@QAEXXZ=_sub_007CC290"
@@ -517,4 +521,3 @@
 "/alternatename:?_M_erase@?$_Rb_tree@UK279_00716A70@@U?$pair@$$CBUK279_00716A70@@UV279_00716A70@@@_STL@@U?$_Select1st@U?$pair@$$CBUK279_00716A70@@UV279_00716A70@@@_STL@@@3@U?$less@UK279_00716A70@@@3@V?$allocator@U?$pair@$$CBUK279_00716A70@@UV279_00716A70@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBUK279_00716A70@@UV279_00716A70@@@_STL@@@2@@Z=?Free_00426A60@d26A00426A60@@QAEXPAUd26N@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@UK6A@@U1@U?$_Identity@UK6A@@@_STL@@UL6A@@V?$allocator@UK6A@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UK6A@@@2@@Z=?Erase_006A25C0@RbTree_006A25C0_007E6030@@QAEXPAURbNode_006A25C0_007E6030@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@URefF83@@U1@U?$_Identity@URefF83@@@_STL@@U?$less@URefF83@@@3@V?$allocator@URefF83@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@URefF83@@@2@@Z=?_M_erase@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@_STL@@@2@U?$LS@$00@@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@_STL@@@2@@Z"
-"/alternatename:?_M_erase@?$_Rb_tree@US24@@U1@U?$_Identity@US24@@@_STL@@U?$less@US24@@@3@V?$allocator@US24@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@US24@@@2@@Z=?_M_erase@?$_Rb_tree@EU?$pair@$$CBEVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBEVcRZString@@@_STL@@@2@U?$less@E@2@V?$allocator@U?$pair@$$CBEVcRZString@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBEVcRZString@@@_STL@@@2@@Z"

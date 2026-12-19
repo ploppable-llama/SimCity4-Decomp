@@ -1,3 +1,6 @@
+"/alternatename:?OnIdle@cSndSystem@@UAE_NH@Z=?CanSwitchToCountry@cRZLanguageManagerStub@@UAE_NI@Z"
+"/alternatename:?OnInstall@cCOMDirector84FE3294@@UAE_NXZ=?Init@cDib@@UAE_NXZ"
+"/alternatename:?OnInstall@cRZCOMDllDirector@@UAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
 "/alternatename:?OnKeyDown@cGZCanvasW32@@QAEXPAUHWND__@@III@Z=?OnKeyDown@cGZCanvasW32Key@@QAEXPAUHWND__@@IHI@Z"
 "/alternatename:?OnKeyUp@cGZCanvasW32@@QAEXPAUHWND__@@III@Z=?OnKeyUp@cGZCanvasW32Key@@QAEXPAUHWND__@@IHI@Z"
 "/alternatename:?OnMouseMove@cGZCanvasW32@@QAEXPAUHWND__@@HHI@Z=?OnMouseMove@f98Canvas@@QAEXPAUHWND__@@HHE@Z"
@@ -958,5 +961,3 @@
 "/alternatename:?QueryInterface@cDib@@UAE_NIPAPAX@Z=?QueryInterface@cDib_008F37A0@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cEffectBase94_0058FA60@@UAEXXZ=?m0058D9E0@?$gthkD94@$0A@@@WJE@AEXXZ"
 "/alternatename:?QueryInterface@cExtMap@@UAE_NIPAPAX@Z=?QueryInterface@tS@@UAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@cF99LogBase@@UAE_NIPAPAX@Z=?QueryInterface@cRZSystemService@@UAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@cGDriver@nSGLDX7@@UAE_NIPAPAX@Z=?QueryInterface@C_00882A00_00882A00@@UAE_NIPAPAX@Z"

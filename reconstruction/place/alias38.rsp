@@ -86,6 +86,7 @@
 "/alternatename:?resize@G14k_VV@@QAEXIABUG14k_V8@@@Z=?resize@G93V_00461120@@QAEXIABUG93E_00461120@@@Z"
 "/alternatename:?resize@G213V_006BDF10_005FBE40@@QAEXIABH@Z=?resize@G213V_006BDF10@@QAEXIABH@Z"
 "/alternatename:?resize@G35N_Vec_00801380@@QAEXIABD@Z=?Resize_00616550@V@@QAEXIPBD@Z"
+"/alternatename:?resize@G991_VecUS_0075CD40@@QAEDH@Z=?A@G19V@@QAEXI@Z"
 "/alternatename:?resize@GZListVector_00700510@@QAEXI@Z=_sub_00700490"
 "/alternatename:?resize@HS_699_00699D20@@QAEFI@Z=?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z"
 "/alternatename:?resize@HSet887_0069E820@@QAEXI@Z=?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z"
@@ -853,4 +854,3 @@
 "/alternatename:?vslot346@GridI733_005F9F10@@UAEXXZ=?GetNotificationTarget@cGZWin@@UAEPAVcIGZWin@@XZ"
 "/alternatename:?vslot347@GridI733_005F9F10@@UAEXXZ=_sub_009AF168"
 "/alternatename:?vslot348@GridI733_005F9F10@@UAEXXZ=?Plot@cGZWin@@UAE_NXZ"
-"/alternatename:?vslot349@GridI733_005F9F10@@UAEXXZ=?Slot090@cGZWin@@UAEXXZ"

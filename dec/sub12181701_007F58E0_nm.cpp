@@ -13,6 +13,7 @@ struct BtnRef {
     BtnRef() : p(0) {}
     ~BtnRef() { if (p) p->Release(); }
     void** AsPPVoid();
+    BtnRef &operator=(Btn *q) { if (p) p->Release(); p = q; return *this; }
     Btn* operator->() const { return p; }
 };
 struct Holder { V16 V16 V4 V1 virtual char f37(unsigned, unsigned, void**); };
@@ -79,11 +80,10 @@ char View2::FUN_007f58e0(Win* win, int* msg)
         return 1;
     case 0x8988bc94: {
         View* b = V();
+        BtnRef ref;
         char ok = 0;
-        {
-            BtnRef ref;
-            if (b->m18c->f37(0x8988bc94, 0x8810, ref.AsPPVoid())) ok = ref->f4(1);
-        }
+        if (b->m18c->f37(0x8988bc94, 0x8810, ref.AsPPVoid())) ok = ref->f4(1);
+        ref = 0;
         b->f59();
         b->SetPanel(ok, 3);
         break;
@@ -117,5 +117,5 @@ char View2::FUN_007f58e0(Win* win, int* msg)
     return 0;
 }
 #pragma code_seg()
-// submitted: x1-a; model claude-opus-5-5
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 007F58E0

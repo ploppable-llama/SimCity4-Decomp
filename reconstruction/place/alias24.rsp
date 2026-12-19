@@ -1,3 +1,5 @@
+"/alternatename:?QueryInterface@cF99LogBase@@UAE_NIPAPAX@Z=?QueryInterface@cRZSystemService@@UAE_NIPAPAX@Z"
+"/alternatename:?QueryInterface@cGDriver@nSGLDX7@@UAE_NIPAPAX@Z=?QueryInterface@C_00882A00_00882A00@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cGZCanvasW32@@UAE_NIPAPAX@Z=?QueryInterface98B7A0@CanvasA@@QAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cGZCursorConv@@UAE_NIPAPAX@Z=?QIb@tConvQI@@QAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cGZImageConv2@@UAE_NIPAPAX@Z=?QIa@tConvQI@@QAE_NIPAPAX@Z"
@@ -1009,6 +1011,3 @@
 "/alternatename:?Release@G5_006EF7B0@@W3AEIXZ=?m006EB190@?$gthkD4@$0A@@@W3AEXXZ"
 "/alternatename:?Release@G5_006EF7B0@@W7AEIXZ=?m006EB190@?$gthkD8@$0A@@@W7AEXXZ"
 "/alternatename:?Release@G69_00543E80@@QAEXXZ=?Rel@Pc79_00543D60@@QAEXXZ"
-"/alternatename:?Release@GridA@@UAEHXZ=?FUN_0045e120@@YIHH@Z"
-"/alternatename:?Release@GridB@@UAEHXZ=?FUN_0045e120@@YIHH@Z"
-"/alternatename:?Release@GridP733_005F9F10@@UAEXXZ=?Release@cGZWinGrid@@UAEIXZ"

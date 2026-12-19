@@ -18657,6 +18657,7 @@
 00000000 X ?GetS16@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PAFI@Z
 00000000 X ?GetS8@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PACI@Z
 00000000 X ?GetScale@Info56_0056E340@@QAEPAUScale56_0056E340@@XZ
+00000000 X ?GetScore_006B0980@Flora14_006B0980@@QAEMIMM@Z
 00000000 X ?GetSeg@cPersistMgr@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistResource@@@Z
 00000000 X ?GetSegmentID@cDirFiles@@UBEIXZ
 00000000 X ?GetSegmentID@cGZDBSegmentPackedFile@@UBEIXZ
@@ -25935,6 +25936,7 @@
 00000000 X ?Uniform@Rand_6C6D@@QAEII@Z
 00000000 X ?Uniform@Rn7A_007A9D60@@QAENXZ
 00000000 X ?Uniform@Rnd6A_006A1DE0@@QAENXZ
+00000000 X ?Uniform@Rng14_006B0980@@QAENXZ
 00000000 X ?Uniform@Rng@@QAEII@Z
 00000000 X ?Uniform@Rng_0043D1F0@@QAEIXZ
 00000000 X ?Uniform@TRnd_0054EF00@@QAEII@Z
@@ -29196,6 +29198,7 @@
 00000000 X ?fill_insert_00464930_00464930@UVec_00464930_00464930@@QAEXPAIIABI@Z
 00000000 X ?fill_insert_00465480_00465480@UVec_00465480_00465480@@QAEXPANIABN@Z
 00000000 X ?fill_insert_00465C30_00465C30@UVec_00465C30_00465C30@@QAEXPAGIABG@Z
+00000000 X ?find@?$_Rb_tree@HU?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAUInfo14_006B0980@@@_STL@@@2@@2@ABH@Z
 00000000 X ?find@?$_Rb_tree@HU?$pair@$$CBHUIMap74_0070CFA0@@@_STL@@U?$_Select1st@U?$pair@$$CBHUIMap74_0070CFA0@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUIMap74_0070CFA0@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHUIMap74_0070CFA0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUIMap74_0070CFA0@@@_STL@@@2@@2@ABH@Z
 00000000 X ?find@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QBE?AU?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@2@ABI@Z
 00000000 X ?find@?$_Rb_tree@IU?$pair@$$CBIPAUCurve497_00497570@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUCurve497_00497570@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUCurve497_00497570@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIPAUCurve497_00497570@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUCurve497_00497570@@@_STL@@@2@@2@ABI@Z
@@ -32554,6 +32557,7 @@
 00000000 X ?resize@G14k_VV@@QAEXIABUG14k_V8@@@Z
 00000000 X ?resize@G213V_006BDF10_005FBE40@@QAEXIABH@Z
 00000000 X ?resize@G35N_Vec_00801380@@QAEXIABD@Z
+00000000 X ?resize@G991_VecUS_0075CD40@@QAEDH@Z
 00000000 X ?resize@GZListVector_00700510@@QAEXI@Z
 00000000 X ?resize@HS_699_00699D20@@QAEFI@Z
 00000000 X ?resize@HSet887_0069E820@@QAEXI@Z
