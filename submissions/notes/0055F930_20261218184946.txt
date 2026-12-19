@@ -1,0 +1,1 @@
+0055F930	noratheexplora	b115: real std::vector<uint> returned by Nearby (implicit dtors, no goto, if(!found) second query) with d merged (Pick writes &d) = 0.161, same as the earlier merge; found declared before/after v worse (0.225). Left: orig loads d as dword into esi (pushed in prologue) for the Occupant call; ours pushes eax and esi late.

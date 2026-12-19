@@ -1,0 +1,1 @@
+0051A350	noratheexplora	b115 A2: early 'if (!it.n) return' (brief lever), skip-continue polarity, scalar-replaced find loop with &tbl temp and key-in-param-slot: all 0.43-0.51, no gain over 0.417. Left: frame 0x18/ebp-late push and iterator scalarisation not reproduced.

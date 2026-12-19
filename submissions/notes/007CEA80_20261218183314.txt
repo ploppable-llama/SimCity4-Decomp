@@ -1,0 +1,1 @@
+007CEA80	noratheexplora	b115 B2: with the real-vector draft, ((m24&m18)^m14)!=m18 via forceinline Rec::Accepts/Rejects(flags), flags local, bits=m24&m18 local, operand orders: all 390 B rel 0.083 (m24 loaded into ecx after mov ebp,ecx, m14 needs edi). Header regalloc still open; 0.020 best stands.

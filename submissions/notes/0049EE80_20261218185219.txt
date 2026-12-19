@@ -1,0 +1,1 @@
+0049EE80	noratheexplora	b115 B4: tried int lo=0 local bound, row ref + early return, separate new-result local, base-class list pointer: dead 'push ecx; mov [esp+0xc],0' slot still never appears (rel 0.081). Still open.

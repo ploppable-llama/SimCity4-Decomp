@@ -1,0 +1,1 @@
+006B0900	noratheexplora	b115: truthful types (float x,y params like integrated Idx(float,float,bool), bool member +0xc, scores[][16] at +0x50, row/col locals or score local): still 0.082; unsigned key reuse adds uint->float code (0.129). Left: add order + spill store before pop esi.

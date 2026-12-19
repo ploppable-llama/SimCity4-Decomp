@@ -1,0 +1,1 @@
+005843B0	noratheexplora	b115 B4: submitted 0.061 (d for empty()/size(), desc for v[] base). All-d form gives the exact size 257 but a pure this/d esi<->edi swap (0.292); vector& ids local, goto form, self local, count local all keep the swap.

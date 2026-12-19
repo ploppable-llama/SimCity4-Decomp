@@ -1,0 +1,1 @@
+007FC0A0	noratheexplora	b115: resource key struct {type,group,instance} at +0xac (b4 = key.instance) + early returns + Set(unsigned,...) (movzx): 0.449 -> 0.196. Left: orig reads key.instance into ecx before the b8 store, compares with [tab+idx*4] in memory and reloads tab[idx] for the store (ours CSEs it into eax); nested-if form returns to 0.449.

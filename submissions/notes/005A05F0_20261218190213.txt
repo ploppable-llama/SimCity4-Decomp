@@ -1,0 +1,1 @@
+005A05F0	noratheexplora	b115 B4: declaring the throw helper 0x9EF84F (_CxxThrowException) __declspec(noreturn) moves the esi push into the prologue: 0.120 -> 0.094 (submitted). Left: bk in ebp instead of ebx. Declaring it as virtual slot 3 of a 4-slot handler class (thiscall, this unused) gives the same 0.094.

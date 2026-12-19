@@ -1,0 +1,1 @@
+0086E630	noratheexplora	b115: pointer-walk e++ loop, if(count>0) do-while, continue-form with explicit return: all 0.041 (VC6 still duplicates count=0/pop edi/ret into jle path). Indexing globals directly each time gives 0.260.

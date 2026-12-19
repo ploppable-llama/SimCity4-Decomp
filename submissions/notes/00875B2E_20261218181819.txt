@@ -1,0 +1,1 @@
+00875B2E	noratheexplora	b115: draft verified correct against the asm (offsets, slots, static_cast to B2L91). Only the this/&snd esi/edi swap is left: an explicit &snd pointer local (also via a reference) leaves it unchanged (.233), a this-copy local is worse (.365).

@@ -1,0 +1,1 @@
+00743460	noratheexplora	b115: tried r.x1 = x + 1 / r.x1 = ++x with clamps on r.x1/r.y1 (.404) and min/max chosen straight from p->x/q->x without x2/y2 locals (.340): all worse than the .255 x2/y2 form. Left: the y pair in edx/esi instead of esi/edi (orig reuses the p/q registers).

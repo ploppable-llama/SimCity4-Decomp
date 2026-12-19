@@ -1,0 +1,1 @@
+005A0A90	noratheexplora	b115: virtual thiscall member form (slot 3 of 00A9FE5C, this unused) = same 0.091; truthful rewrite with real std::string/throw ParseError/LightRec push_back = 0.295 (inline STLport string default ctor zero-stores + zero in ebx, orig calls 00408050 out of line). Left: cmd pointer ebx vs ebp.

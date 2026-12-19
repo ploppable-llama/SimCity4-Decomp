@@ -1,0 +1,1 @@
+00A08270	noratheexplora	b115 agentA: 5 more layout variants all identical 0.156 (w/h/trans/bpp declared at top, fps/ncol declared inside if(f) in both orders, named int alpha, int rate local for f->i12). Ours: ncol 0x10, hole 0x14, fps 0x18; orig fps 0x10, ncol 0x18, no hole (icl slot order). Code otherwise identical; skip unless a new icl layout lever is found.

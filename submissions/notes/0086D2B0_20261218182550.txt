@@ -1,0 +1,1 @@
+0086D2B0	noratheexplora	b115: under vc6 /Og every spelling of the compare (<, !(>=), 1.0f >, !(1.0f <=)) gives the same test ah,1/je (.560); icl .824, o1 .570. The original mixes cl13 traits (test ah,5/jp) with vc6 ones (xor/mov cx zero extension, shl/add for *0x104, mov [m],0 imm stores): the compiler is still unknown.

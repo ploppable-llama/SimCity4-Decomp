@@ -1,0 +1,1 @@
+005A8ED0	noratheexplora	b115: 4-byte struct wrapper for the global + Vec3(Scalar s) : x(s),y(s),z(s) by-value ctor in the init list: 0.138 -> 0.125 (codegen-only wrapper, marked). Left: orig copies s to edx and spills it to the dead push-ecx slot ([esp+4]); const-ref ctor 0.212, 3-arg ctor 0.138, body assignment 0.125.

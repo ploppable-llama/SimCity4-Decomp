@@ -1,0 +1,1 @@
+00742F60	noratheexplora	b115: real std::vector<unsigned> scale table + std::vector<unsigned short> family array, full single-expression return, commuted imul/add, x/=sz form: all rel 0.108 or worse (local scale 0.446). Left: idx loaded into ecx before the table pointer (orig loads table to esi, idx to edx, then mov ecx,edx).

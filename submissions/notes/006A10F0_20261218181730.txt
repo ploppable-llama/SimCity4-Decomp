@@ -1,0 +1,1 @@
+006A10F0	noratheexplora	batch115: real cSC4CrimeSimulator::GetNearestCrimeSim(const cS3DVector3&, float) signature + cS3DVector3 local: rel 0.119 unchanged (same slot swap); also a ref copy of pos, split bestD decl/assign (both 0.119) and v declared before bestD (0.161). The dead-param slot choice (list node in pos slot, holder in radius slot) does not follow the types.

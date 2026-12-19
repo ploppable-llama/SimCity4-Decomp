@@ -1,0 +1,1 @@
+00583860	noratheexplora	b115: tried forceinline unsigned DecA(int*) returning copy, long Dec(long*), n=--ref local, (*r=*r-1)==0 via int* r: all 0.179 (dec [esi+30]); int* r + n=*r-1;*r=n gives 0.207. Prologue copy (mov ecx,edx; test ecx) still unexplained.

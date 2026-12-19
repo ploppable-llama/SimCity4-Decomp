@@ -1,0 +1,1 @@
+005EFF60	noratheexplora	b115 B4: float size[3] with a counted copy loop (0.166) and float x,y,z = vec[0..2] then stores into the array (0.123): both worse; the 3-loads-then-3-stores copy is still unexplained.

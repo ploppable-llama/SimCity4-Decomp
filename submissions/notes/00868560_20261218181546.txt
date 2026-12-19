@@ -1,0 +1,1 @@
+00868560	noratheexplora	b115 agentA: flag sets tried on the bug-fixed draft: vc6 /O2 /MT /Zl = 0.179 (same), vc6 /Og /Os = 0.557, vc6 without /Og = 0.709; Miles /Og line stays. Left as noted: list loops strength-reduced in ours (orig keeps [ecx*2+b50960] index addressing, bl=0x10, si=0, immediate flag stores).

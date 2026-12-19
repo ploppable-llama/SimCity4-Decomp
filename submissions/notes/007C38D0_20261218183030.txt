@@ -1,0 +1,1 @@
+007C38D0	noratheexplora	b115 A2: zero-case call args (0,0,w,h,oy,oy) 0.096, (oy,ox) 0.053, (ox,oy,..,oy,oy) 0.113, (w-oy,h-oy) 0.128: none fixes the w-into-edx / literal-0 push choice.

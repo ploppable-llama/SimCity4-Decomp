@@ -1,0 +1,1 @@
+005F1D00	noratheexplora	b115 agentA: confirmed best draft bug: w declared unsigned but orig compares signed (jg/jle at 005F1DE5/1DEE); signed-only fix = 0.360 (size moves from stack slot to ebp, ternary push for GetNearestPowerOfTwo lost). Needs a full clean rewrite (real cRZString 0x14, no c_/W_addr scaffolding); not attempted within budget.

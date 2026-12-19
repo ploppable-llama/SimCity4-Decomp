@@ -1,0 +1,1 @@
+00641A50	noratheexplora	b115: unsigned long id (callee Get takes const unsigned long&) passed directly: 0.264 -> 0.247 (ebx/esi pushes move after the string dtor like edi, but id is then reloaded from its slot after each call). Orig keeps id in ebx and a separate key copy at [esp+0xc] written before the temp dtor; explicit k=id local 0.319, const id same 0.247.

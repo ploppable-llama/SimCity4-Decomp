@@ -1,0 +1,1 @@
+0086BB40	noratheexplora	b115: orig has cl7.1 traits (ebx zero CSE, tail jmp) but no loop alignment and xor eax,eax/mov al zero-extension. Clean for-loop forms under vc6 /Og (0.365: no zero reg, no tail call), icl (0.608), o1 (0.282) all worse than the /O2 best 0.058.

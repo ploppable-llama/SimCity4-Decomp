@@ -1,0 +1,1 @@
+004BCB00	noratheexplora	b115 agentA4: clean rewrite 0.004 (real slots 0x58/0x98, PositionToCell/CellToPosition, cS3DVector3 offset with unused y, loop over 4 sides with sides>>=8). Only left: orig copies pos->y to itself (mov ecx,[edi+4]; mov [edi+4],ecx) between fadd and fstp of x; cl drops y=y, Set(x,y,z), float y local; a temp/ctor assignment builds a real temp (0.091).

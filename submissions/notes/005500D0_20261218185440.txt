@@ -1,0 +1,1 @@
+005500D0	noratheexplora	b115 B4: tried Get()->Reg chain without m local, int r result then test, Slot136 result in a local before Reg: all worse (0.097-0.125). Only the this-vptr/k load order before Slot136 remains (scheduling).

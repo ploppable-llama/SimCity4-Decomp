@@ -1,0 +1,1 @@
+00761A00	noratheexplora	b115 B4: real std::list<tRipple> in Shore instead of the hand RList: worse (0.050): STLport adds the node=0 store before the allocation and a different dtor tail (orig: if (node) free(node)). Keep the hand RList; lea esi=&rv scheduling still left.

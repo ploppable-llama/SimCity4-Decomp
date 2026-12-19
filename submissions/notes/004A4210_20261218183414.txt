@@ -1,0 +1,1 @@
+004A4210	noratheexplora	b115 B2: map[id] = *key struct-copy forms with forceinline operator[](const unsigned long&) 0.376 (id reloaded from slot), by-value operator[](unsigned long) 0.109; draft's k/kc pair (0.045) stays best. ebx/edi h/k swap unsolved.

@@ -1,0 +1,1 @@
+004F1210	noratheexplora	b115: rewrite with integrated GM254 Tab type (buckets.size()/operator[], static Look -> It, inline find on member, Inst ctor with float x,y,z,radius,owner): 0.361 (ours builds a zero register edi and keeps key in ecx; orig key in edi, test reg,reg). const-ref key same; plain New + field stores 0.617. Best draft 0.238 (already devolatilised) stays.
