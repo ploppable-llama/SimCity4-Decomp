@@ -10,7 +10,9 @@
     python fndb.py record <VA> [--status S] [--file F] [--score N] --note "lever=result"
 
 One row per function start in .text (work/functions_all.tsv), with its region:
-game 0x407000-0x870000, framework 0x870000-0x9E0000, library elsewhere
+game 0x407000-0x864B60, framework 0x864B60-0x9E0000 (the VC6-built sound code,
+EA SNDSYS/AEMS and the Miles Sound System, 0x864B60-0x874340, counts with the
+framework), library elsewhere
 (next --region picks one):
 
   status      covered  placed by source or library (reconstruction/decompiled.txt, ranges.txt)
@@ -52,7 +54,10 @@ D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(D, 'work', 'fndb.tsv')
 SCAN = os.path.join(D, 'work', 'fndb_scan')
 FW = (0x401000, 0xA80000)            # all of .text (was the framework only)
-REGIONS = [(0x407000, 0x870000, 'game'), (0x870000, 0x9E0000, 'framework')]
+# 0x864B60 is the first sound-system function (SNDSYS globals at 0xB50A78..): everything from there to
+# 0x874340 is EA's sound layer and the Miles Sound System, much of it built with VC6.
+MILES = (0x864B60, 0x874340)
+REGIONS = [(0x407000, MILES[0], 'game'), (MILES[0], 0x9E0000, 'framework')]
 
 
 def region_of(va):
@@ -72,7 +77,7 @@ SHAPE_DRAFT = 0.10   # draft: the instruction sequence is right (<= 10 % of
 # older compiler (Miles: xor/mov-byte loads, unfolded shifts) and the T2K
 # scaler (16-bit idioms; its Type 1 part is /GL + /LTCG). d30 spent ~10 turns
 # rediscovering this on functions it had been handed as "rough".
-OLD_REGIONS = [(0x870000, 0x874340, 'old-compiler'), (0x89A578, 0x8A1A4A, 't2k')]
+OLD_REGIONS = [(MILES[0], MILES[1], 'old-compiler'), (0x89A578, 0x8A1A4A, 't2k')]
 _USERCALL = re.compile(r'register.arg|usercall|LTCG|/GL\b|in e[a-ds][xi] in the original|this in e[sd]i', re.I)
 
 

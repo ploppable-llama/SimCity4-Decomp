@@ -26,7 +26,7 @@ from gen_scaffold import load_pe, read_ranges  # noqa: E402
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RANGES = [os.path.join(D, 'reconstruction', 'decompiled.txt'), os.path.join(D, 'reconstruction', 'place', 'libs', 'ranges.txt')]
 BASELINE = os.path.join(D, 'work', 'audit_baseline.txt')
-FW = (0x870000, 0x9E0000)
+FW = (0x864B60, 0x9E0000)        # framework region incl. the sound code (fndb.REGIONS)
 
 
 def overcounts(secs, ranges):

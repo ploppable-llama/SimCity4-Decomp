@@ -1,0 +1,49 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/SUB12180228_004CCF60_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BL@MGIPMAL@Age?5Degradation?3?5?$CF02?42f?$CF?$CF?6?$AA@ .rdata$00A911A4
+S ??_C@_0BI@KAHHMGIE@Water?5Produced?3?5?$CFd?1?1?$CFd?6?$AA@ .rdata$00A911C0
+S ??_C@_0O@HEAAHLMK@?5?$CIunwatered?$CJ?6?$AA@ .rdata$00A911D8
+S ??_C@_0M@GAFCNKJC@?5?$CIwatered?$CJ?6?$AA@ .rdata$00A911E8
+S ??_C@_0BD@DHKGEAID@Water?5consumed?3?5?$CFd?$AA@ .rdata$00A911F4
+S ??_C@_0CF@PIMAHKNG@Recycling?5center?5?$CF?$CF?5reduction?3?5?$CF@ .rdata$00A91208
+S ??_C@_0CF@DDKALOGA@Water?5treatment?5capacity?5used?3?5?$CF@ .rdata$00A91230
+S ??_C@_0BO@GHHNFDH@Water?5treatment?5capacity?3?5?$CFd?6?$AA@ .rdata$00A91258
+S ??_C@_0BK@PPBJHJJE@Max?5power?5generated?3?5?$CFd?$CF?6?$AA@ .rdata$00A91278
+S ??_C@_0CF@ODIDLKIH@Waste?5to?5energy?5capacity?5used?3?5?$CF@ .rdata$00A91294
+S ??_C@_0BO@FAMOGONJ@Waste?5to?5energy?5capacity?3?5?$CFd?6?$AA@ .rdata$00A912BC
+S ??_C@_0CB@MMFCEHHM@Incinerator?5capacity?5used?3?5?$CFd?$CF?$CF?6@ .rdata$00A912DC
+S ??_C@_0BK@IJNKEIDD@Incinerator?5Capacity?3?5?$CFd?6?$AA@ .rdata$00A91300
+S ??_C@_0BL@NCCBBLEC@Power?5capacity?5used?3?5?$CFd?$CF?$CF?6?$AA@ .rdata$00A9131C
+S ??_C@_0BE@CMIEGIJB@Power?5produced?3?5?$CFd?6?$AA@ .rdata$00A91338
+S ??_C@_0BE@BBNGPBDH@Power?5consumed?3?5?$CFd?6?$AA@ .rdata$00A9134C
+S ??_C@_09FNHGJCDE@Wealth?5$?6?$AA@ .rdata$00A91360
+S ??_C@_0L@OJNFABEH@Wealth?5$$?6?$AA@ .rdata$00A9136C
+S ??_C@_0M@CAGNICFC@Wealth?5$$$?6?$AA@ .rdata$00A91378
+S ??_C@_0O@KIOOMCGO@Capacity?3?5?$CFd?6?$AA@ .rdata$00A91384
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD@Z
+R __real@4059000000000000
+R __real@00000000
+R __real@4b400000
+R __real@42c80000
+N __real@4b400000 __real@4b400000$00A90978

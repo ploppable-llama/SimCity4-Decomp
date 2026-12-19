@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4PathView/SUB12181234_007DDB30_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3ee4f8b588e368f1 .rdata$00A95620
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_push_back_aux_v@?$deque@UV3DD_007DDB30@@V?$allocator@UV3DD_007DDB30@@@_STL@@@_STL@@IAEXABUV3DD_007DDB30@@@Z

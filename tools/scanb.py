@@ -2,7 +2,8 @@
 
 Files sharing compile flags go through one cl call (one docker exec per batch, not per file),
 and check.py runs in long-lived processes that load the reference image and the reconstruction tables
-once. A file that needs the Intel compiler, or anything that goes wrong, falls back to the
+once. A file that needs the Intel compiler or Visual C++ 6 (`// flags: ... icl` / `vc6`, which tools/dec.sh
+routes to their own toolchains), or anything that goes wrong, falls back to the
 one-file path, var.py status.
 
     python tools/scanb.py <outdir> <file> [...]   (used directly for validation)
@@ -17,10 +18,11 @@ BATCH = 40
 
 
 def flags_of(path):
-    """(rsp, extra) as tools/dec.sh chooses them, or None for the Intel compiler."""
+    """(rsp, extra) as tools/dec.sh chooses them, or None for a file dec.sh sends to another compiler
+    (icl: Intel C++ 6.0, vc6: Visual C++ 6.0): those go to the one-file fallback."""
     with open(path, encoding='latin-1', errors='replace') as f:
         first = f.readline()
-    if re.match(r'// flags:.*\sicl(\s|$)', first):
+    if re.match(r'// flags:.*\s(icl|vc6)(\s|$)', first):
         return None
     rsp = 'flags.rsp'
     if first.startswith('// flags: o1'):
@@ -37,10 +39,19 @@ def compile_batch(k, rsp, extra, files):
     d = os.path.join(ROOT, 'try', sub)
     os.makedirs(d, exist_ok=True)
     wd = 'C:\\SimCity4\\try\\%s\\' % sub
-    names = []
+    names, gone = [], []
     for p in files:
-        shutil.copyfile(p, os.path.join(d, os.path.basename(p)))
+        try:
+            shutil.copyfile(p, os.path.join(d, os.path.basename(p)))
+        except FileNotFoundError:       # deleted or renamed mid-scan (a worker's rename, git_dec.py)
+            gone.append(p)
+            continue
         names.append(wd + os.path.basename(p))
+    if gone:
+        files = [p for p in files if p not in gone]
+        if not files:
+            shutil.rmtree(d, ignore_errors=True)
+            return {p: (None, 'GONE') for p in gone}
     with open(os.path.join(d, 'list.rsp'), 'w', newline='') as f:
         f.write(' '.join(names))
     with open(os.path.join(d, 'job.bat'), 'w', newline='') as f:
@@ -73,6 +84,8 @@ def compile_batch(k, rsp, extra, files):
             res[p] = (dst, msgs)
         else:
             res[p] = (None, msgs if not hung else 'HUNG')
+    for p in gone:
+        res[p] = (None, 'GONE')
     shutil.rmtree(d, ignore_errors=True)
     return res
 
@@ -182,6 +195,8 @@ def run(todo, jobs=4):
                     done += 1
             for p, (o, m) in res.items():
                 if not o:
+                    if m == 'GONE':                # the file is no longer there: nothing to grade
+                        continue
                     if m == 'HUNG' or not m:      # let the careful path decide
                         slow.append(p)
                     else:
@@ -195,6 +210,8 @@ def run(todo, jobs=4):
     pool.join()
 
     def one(p):
+        if not os.path.exists(p):
+            return
         r = subprocess.run([sys.executable, os.path.join(D, 'tools', 'var.py'), 'status', p], cwd=D, capture_output=True)
         open(outs[p], 'wb').write(r.stdout + r.stderr)
     with ThreadPoolExecutor(jobs) as ex:

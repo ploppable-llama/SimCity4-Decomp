@@ -16,6 +16,10 @@ toolchain, and the progress data that the numbers below come from.
 
 <!-- progress:regions -->
 
+### Map of the binary
+
+<!-- progress:map -->
+
 ### Game code over time
 
 <!-- progress:trend -->

@@ -9,7 +9,7 @@ Inputs (relative to D, the folder that holds tools/):
     work/fndb.tsv        one row per function: size, status, region, name
     work/burn/daily.tsv  integrated game bytes per day (trend chart, date stamp)
     work/gx/winmac.tsv   Windows VA -> Mac class::method (per-class table)
-Outputs: OUT, plus docs/img/progress_regions.svg and docs/img/progress_trend.svg.
+Outputs: OUT, plus docs/img/progress_regions.svg, progress_trend.svg and progress_map.svg (map of .text).
 
 Definitions match work/gx/gstat.py: "integrated" = status covered + match
 (match means an exact dec file exists that has not been merged yet), and
@@ -35,7 +35,7 @@ STATUS = [('covered', 'Integrated', '#2f9e44'), ('match', 'Matched, not integrat
           ('near', 'Near', '#3b8eea'), ('draft', 'Draft', '#8b7cf0'), ('rough', 'Rough', '#e8963a'),
           ('scaffold', 'Not started', '#8a8f98'), ('skip', 'Set aside', '#5d6470')]
 LABEL = {k: l for k, l, _ in STATUS}
-REGIONS = [('game', 'Game code', '0x407000-0x870000'), ('framework', 'Framework', '0x870000-0x9E0000'),
+REGIONS = [('game', 'Game code', '0x407000-0x864B60'), ('framework', 'Framework incl. Miles', '0x864B60-0x9E0000'),
            ('library', 'Libraries and runtime', 'elsewhere')]
 BUCKETS = [(0, 64, '< 64 B'), (64, 256, '64-255 B'), (256, 1024, '256-1023 B'),
            (1024, 4096, '1-4 KB'), (4096, 1 << 40, '> 4 KB')]
@@ -124,6 +124,109 @@ def chart_regions(reg):
     return svg(W, y + 4, body, 'Function bytes by region and status')
 
 
+# ---- map of the binary -----------------------------------------------------
+
+# Parts of .text drawn as separate blocks (each starts a new row), and labelled sub-bands inside them.
+MAP_PARTS = [('game', 'Game code', 0x407000, 0x864B60), ('framework', 'Framework incl. Miles', 0x864B60, 0x9E0000),
+             ('library', 'Libraries and runtime', 0x9E0000, None)]
+MAP_BANDS = [(0x864B60, 0x874340, 'Sound: EA SNDSYS + Miles (VC6)'), (0x89A578, 0x8A1A4A, 'T2K font scaler'),
+             (0x9FF000, 0xA62000, 'EA Gimex (libpng, zlib, jpeg; Intel C++)')]
+MAP_ROW = 0x30000          # bytes per row (192 KB)
+MAP_GAP = 64               # same-status functions this close (padding) merge into one rect
+
+
+def map_classes(fns, cls, n=20, split=0x1000):
+    """[(lo, hi, class)] for the n classes with the most function bytes: the address span of each class's
+    largest cluster (its functions in address order, split where two are more than `split` bytes apart)."""
+    size = {va: s for va, _, s, _, _ in fns}
+    by, vas = collections.Counter(), collections.defaultdict(list)
+    for va, c in cls.items():
+        if va in size and c != 'std':        # STLport instances are spread over the whole binary
+            by[c] += size[va]; vas[c].append(int(va, 16))
+    out = []
+    for c, _ in sorted(by.items(), key=lambda kv: (-kv[1], kv[0]))[:n]:
+        v = sorted(vas[c]); groups = [[v[0]]]
+        for a in v[1:]:
+            if a - groups[-1][-1] > split: groups.append([a])
+            else: groups[-1].append(a)
+        g = max(groups, key=lambda g: (sum(size['%08X' % a] for a in g), -g[0]))
+        out.append((g[0], g[-1] + size['%08X' % g[-1]], c))
+    return out
+
+
+def chart_map(fns, cls):
+    """Address-ordered map of .text: one block per part, rows of MAP_ROW bytes, each function a rect as wide
+    as its size, coloured by status (adjacent same-status functions merged)."""
+    W, X0, BW = 1100, 92, 990
+    RH, LANE = 13, 15                  # row height; label lane above each row
+    px = BW / MAP_ROW
+    col = {k: c for k, _, c in STATUS}
+    fs = sorted((int(va, 16), s, st, r) for va, _, s, st, r in fns if s > 0)
+    end_all = max(a + s for a, s, _, _ in fs)
+    used = [(l, c) for k, l, c in STATUS if any(st == k for _, _, st, _ in fs)]
+    body, lh = legend(16, 12, used + [('Padding, data, no function', '#8b949e40')], W - 32)
+    body.insert(0, "<text x='16' y='%d' fill='%s' font-size='11'>%s</text>" % (
+        12 + lh + 8, TEXT, 'Each row is %d KB of .text in address order; every function is as wide as its code. '
+        'Brackets mark sub-bands (bold) and the largest code cluster of the 20 biggest classes.' % (MAP_ROW // 1024)))
+    y = 12 + lh + 22
+    labels = map_classes(fns, cls)
+    for key, name, lo, hi in MAP_PARTS:
+        hi = hi or end_all
+        part = [f for f in fs if lo <= f[0] < hi]
+        tot = sum(s for _, s, _, _ in part)
+        integ_b = sum(s for _, s, st, _ in part if st in ('covered', 'match'))
+        y += 22
+        body.append("<text x='16' y='%d' fill='%s' font-weight='600' font-size='14'>%s</text>"
+                    "<text x='%d' y='%d' fill='%s' font-size='11'>0x%06X-0x%06X, %s KB of functions, %s integrated</text>"
+                    % (y, TEXT, name, 16 + 8.2 * len(name) + 12, y, TEXT, lo, hi, kb(tot), pct(integ_b, tot)))
+        y += 6
+        nrows = (hi - lo + MAP_ROW - 1) // MAP_ROW
+        rowy = []
+        for i in range(nrows):
+            ry = y + LANE + i * (RH + LANE)
+            rowy.append(ry)
+            ra = lo + i * MAP_ROW; rb = min(ra + MAP_ROW, hi)
+            body.append("<text x='%d' y='%d' fill='%s' font-size='10' text-anchor='end'>0x%06X</text>" % (X0 - 6, ry + 10, TEXT, ra))
+            body.append("<rect x='%d' y='%d' width='%.2f' height='%d' fill='%s' fill-opacity='0.25'/>" % (X0, ry, (rb - ra) * px, RH, GRID))
+
+        def segs(a, b):
+            """(x0, x1, row) pieces of the byte range [a, b) inside this part."""
+            a, b = max(a, lo), min(b, hi)
+            while a < b:
+                i = (a - lo) // MAP_ROW
+                e = min(b, lo + (i + 1) * MAP_ROW)
+                yield X0 + (a - lo - i * MAP_ROW) * px, X0 + (e - lo - i * MAP_ROW) * px, i
+                a = e
+        runs = []
+        for a, s, st, _ in part:
+            if runs and runs[-1][2] == st and a - runs[-1][1] <= MAP_GAP: runs[-1][1] = a + s
+            else: runs.append([a, a + s, st])
+        for a, b, st in runs:
+            for x0, x1, i in segs(a, b):
+                body.append("<rect x='%.2f' y='%d' width='%.2f' height='%d' fill='%s'/>" % (x0, rowy[i], max(x1 - x0, 0.15), RH, col[st]))
+        # labels in the lane above each row: sub-bands first (bold), then classes; skip a label that would collide
+        taken = collections.defaultdict(list)
+        items = [(a, b, t, True) for a, b, t in MAP_BANDS if a < hi and b > lo] + \
+                [(a, b, t, False) for a, b, t in labels if lo <= a < hi]
+        for a, b, text, band in items:
+            pieces = list(segs(a, b))
+            x0, _, i = pieces[0]
+            tw = (6.6 if band else 5.9) * len(text) + 4
+            tx = min(x0, X0 + BW - tw)
+            if not band and any(tx < e and s < tx + tw for s, e in taken[i]):
+                continue
+            taken[i].append((tx, tx + tw))
+            sw = 2 if band else 1
+            for p0, p1, j in pieces:
+                yy = rowy[j] - 2
+                body.append("<path d='M%.2f %d V%d H%.2f V%d' fill='none' stroke='%s' stroke-width='%d'%s/>"
+                            % (p0, yy + 2, yy, p1, yy + 2, TEXT, sw, '' if band else " stroke-opacity='0.7'"))
+            body.append("<text x='%.2f' y='%d' fill='%s' font-size='10'%s>%s</text>"
+                        % (tx, rowy[i] - 5, TEXT, " font-weight='600'" if band else '', text))
+        y = rowy[-1] + RH + 6
+    return svg(W, y + 10, body, 'Map of the binary: .text functions in address order, coloured by status')
+
+
 MB = 1024 * 1024   # binary units, matching the KB (1024 B) used in the tables
 
 
@@ -205,6 +308,12 @@ def sec_regions(reg, regn, img):
             + table(['Region', 'Functions', 'KB', 'Integrated', 'Near or better'] + ['%s KB' % l for _, l, _ in STATUS[1:]], rows))
 
 
+def sec_map(img):
+    return ('![Map of the binary](%s/progress_map.svg)\n\n'
+            'Every function of `.text` in address order, as wide as its code and coloured as in the tables above '
+            '(green integrated, blue near, purple draft, orange rough, grey not started or set aside).' % img)
+
+
 def sec_trend(pts, total, img):
     return ('![Integrated game code bytes over time](%s/progress_trend.svg)\n\n'
             'Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; '
@@ -273,11 +382,13 @@ def main():
     reg = collections.defaultdict(collections.Counter); regn = collections.defaultdict(collections.Counter)
     for va, name, s, st, r in fns: reg[r][st] += s; regn[r][st] += 1
     os.makedirs(IMG, exist_ok=True)
-    for fn, text in (('progress_regions.svg', chart_regions(reg)), ('progress_trend.svg', chart_trend(pts, total))):
+    cls = class_map(fns)
+    for fn, text in (('progress_regions.svg', chart_regions(reg)), ('progress_trend.svg', chart_trend(pts, total)),
+                     ('progress_map.svg', chart_map(fns, cls))):
         with open(os.path.join(IMG, fn), 'w', encoding='utf-8', newline='\n') as f: f.write(text)
     img = os.path.relpath(IMG, os.path.dirname(out)).replace(os.sep, '/')
     parts = {'summary': sec_summary(reg, regn), 'regions': sec_regions(reg, regn, img), 'trend': sec_trend(pts, total, img),
-             'todo': sec_todo(fns), 'sizes': sec_sizes(fns), 'classes': sec_classes(fns, class_map(fns)),
+             'todo': sec_todo(fns), 'sizes': sec_sizes(fns), 'classes': sec_classes(fns, cls), 'map': sec_map(img),
              'updated': '<sub>Last updated %s (newest date in the progress data).</sub>' % pts[-1][0].isoformat()}
     with open(TPL, encoding='utf-8') as f: md = f.read()
     for k, v in parts.items(): md = md.replace('<!-- progress:%s -->' % k, v)

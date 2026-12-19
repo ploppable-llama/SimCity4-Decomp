@@ -8,7 +8,10 @@ rules the project owner has set.
 
 - The build is byte-identical to the target (`cmp work/built.exe
   work/reference.exe`), and every integration keeps it that way.
-- Game code (0x407000-0x870000): 37.7% of bytes integrated (1,689,490 of
+- Regions (`tools/fndb.py` REGIONS): game code 0x407000-0x864B60; framework
+  0x864B60-0x9E0000, which since 17 Dec 2026 includes the VC6-built sound code
+  (EA SNDSYS/AEMS and Miles, 0x864B60-0x874340); libraries and runtime elsewhere.
+- Game code (then 0x407000-0x870000): 37.7% of bytes integrated (1,689,490 of
   4,476,577 B). `work/gx/gstat.py` prints the current figures and
   `work/status_page.html` shows them by area.
 - Function status lives in `work/fndb.tsv` (`tools/fndb.py show <VA>`):

@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4TrafficAutomataManager/SUB12172357_0054F3C0_M.cpp placed at their original addresses (tools/check.py)
+S ?SpawnAutomaton@cSC4TrafficAutomataManager@@UAEXPAUcISC4NetworkOccupant@@PAUTileInfo@@HEEM@Z .text$0054F3C0
+K ?SpawnAutomaton@cSC4TrafficAutomataManager@@UAEXPAUcISC4NetworkOccupant@@PAUTileInfo@@HEEM@Z
+R ??0cS3DVector3@@QAE@XZ

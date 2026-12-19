@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4DemandSimulator/SUB12180228_006A5350_MU.cpp placed at their original addresses (tools/check.py)
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?find@?$_Rb_tree@IU?$pair@$$CBIPAUcISC4Demand_006A5350_006A5350@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcISC4Demand_006A5350_006A5350@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcISC4Demand_006A5350_006A5350@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIPAUcISC4Demand_006A5350_006A5350@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUcISC4Demand_006A5350_006A5350@@@_STL@@@2@@2@ABI@Z
+R ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKUEconomyLink_006A2840_006A5350@@@_STL@@U?$_Select1st@U?$pair@$$CBKUEconomyLink_006A2840_006A5350@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUEconomyLink_006A2840_006A5350@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUEconomyLink_006A2840_006A5350@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUEconomyLink_006A2840_006A5350@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKUEconomyLink_006A2840_006A5350@@@2@0@Z
+R __real@3c23d70a
+R __real@4f800000

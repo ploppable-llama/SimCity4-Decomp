@@ -439,7 +439,7 @@ def ct_types(va, cap=2500):
     return vtypes.class_block(int(va, 16), cap=cap)
 
 
-MILES = (0x864E00, 0x874340)      # the Miles Sound System objects: much of it built with VC6
+MILES = (0x864B60, 0x874340)      # EA sound layer + Miles Sound System (fndb.MILES): much of it built with VC6
 
 
 def range_flags_hint(a, lo=MILES[0], hi=MILES[1], name='Miles Sound System'):

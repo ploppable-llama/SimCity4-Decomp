@@ -184,6 +184,7 @@ def is_fragment(va, size):
     return False
 
 
+SOUND = (0x864B60, 0x874340)          # fndb.MILES: VC6 sound code, region 'framework' but dealt like game code
 PARKED = {'007479B0', '0081EA30'}     # inline-asm functions parked by the owner (docs/STATE.md)
 
 
@@ -200,7 +201,9 @@ def has_rdtsc(code, a):
 def queue_rows(db, exclude):
     rows = {q[0]: [] for q in QUEUES}
     for va, r in db.items():
-        if r.get('region') != 'game' or r.get('kind') != 'code' or va in exclude:
+        # the sound code (fndb.MILES, counted with the framework since 17 Dec) is still dealt as before
+        if (r.get('region') != 'game' and not SOUND[0] <= int(va, 16) < SOUND[1]) \
+                or r.get('kind') != 'code' or va in exclude:
             continue
         try:
             size, score = int(r['size'] or 0), float(r['score'] or 999)

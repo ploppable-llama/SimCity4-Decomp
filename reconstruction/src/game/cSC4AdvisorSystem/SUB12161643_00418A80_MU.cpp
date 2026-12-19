@@ -96,3 +96,71 @@ bool G87_Mgr_004197E0_00418A80::Add_004197E0(G87_A_004197E0_00418A80 *a)
 
 
 // submitted: ploppable-llama; model claude-opus-5-5
+
+//@@block 00418A80
+#pragma code_seg()
+//@@block 004197E0
+#pragma code_seg()
+//@@block 00419BC0
+#include <map>
+#include <set>
+#include <vector>
+#include "gzcom.h"
+#include "cRZAutoRefCount.h"
+struct L419_00419EB0_00419BC0 : std::less<unsigned int> {};
+struct cISC4Advisor_00419BC0 : cIGZUnknown {};
+typedef std::map<long, cRZAutoRefCount<cISC4Advisor_00419BC0> > AdvisorMap_00419BC0;
+typedef std::set<unsigned int> SubscriberSet_00419BC0;
+typedef std::map<unsigned int, SubscriberSet_00419BC0, L419_00419EB0_00419BC0> EventMap_00419BC0;
+struct EventSub_00419BC0 {
+    EventMap_00419BC0::iterator event;
+    SubscriberSet_00419BC0::iterator subscriber;
+    EventSub_00419BC0(EventMap_00419BC0::iterator e, SubscriberSet_00419BC0::iterator s) : event(e), subscriber(s) {}
+};
+struct cSC4AdvisorSystem_00419BC0 {
+    char pad_0x0[0x4c];
+    AdvisorMap_00419BC0 advisors;     // +0x4c
+    char pad_0x58[0x68 - 0x58];
+    EventMap_00419BC0 events;         // +0x68
+    bool RemoveAdvisor(long id);
+    void Purge(std::vector<EventSub_00419BC0> &found);
+    void Collect(cISC4Advisor_00419BC0 *advisor, std::vector<EventSub_00419BC0> &found);
+};
+__forceinline void cSC4AdvisorSystem_00419BC0::Collect(cISC4Advisor_00419BC0 *advisor, std::vector<EventSub_00419BC0> &found)
+{
+    for (EventMap_00419BC0::iterator e = events.begin(); e != events.end(); ++e) {
+        SubscriberSet_00419BC0 &subs = (*e).second;
+        SubscriberSet_00419BC0::iterator s = subs.find((unsigned int)advisor);
+        if (s != subs.end())
+            found.push_back(EventSub_00419BC0(e, s));
+    }
+}
+__forceinline void cSC4AdvisorSystem_00419BC0::Purge(std::vector<EventSub_00419BC0> &found)
+{
+    while (!found.empty()) {
+        EventSub_00419BC0 &b = found.back();
+        SubscriberSet_00419BC0 &subs = (*b.event).second;
+        subs.erase(b.subscriber);
+        if (subs.empty())
+            events.erase(b.event);
+        found.pop_back();
+    }
+}
+#pragma code_seg(".text$00419BC0")
+bool cSC4AdvisorSystem_00419BC0::RemoveAdvisor(long id)
+{
+    AdvisorMap_00419BC0::iterator it = advisors.find(id);
+    if (it != advisors.end()) {
+        cISC4Advisor_00419BC0 *advisor = (*it).second;
+        Notify_00418A80_00418A80_00418A80(false, (G142_00418A80_00418A80_00418A80 *)advisor, 0x8a09fa69);
+        std::vector<EventSub_00419BC0> found;
+        Collect(advisor, found);
+        Purge(found);
+        advisors.erase(it);
+        return true;
+    }
+    return false;
+}
+#pragma code_seg()
+// merge-into: src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
+// merge-vas: 00419BC0

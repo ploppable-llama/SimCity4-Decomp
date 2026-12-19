@@ -1,0 +1,13 @@
+# COMDATs of src/game/_unsorted/SUB12180201_00616800_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$__copy_ptrs@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
+R ??$__copy_backward_ptrs@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
+R ??$fill@PAGG@_STL@@YAXPAG0ABG@Z
+R ??$fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
+R ??$__uninitialized_fill_n@PAGIG@_STL@@YAPAGPAGIABGABU__true_type@0@@Z
+R ??$uninitialized_fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
+R ??$__copy_aux@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
+R ??$__uninitialized_copy@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
+R ?_M_fill_insert@?$vector@GU?$cPoolAlloc_00616800@G@@@_STL@@QAEXPAGIABG@Z
+R ??4?$vector@UcSpan_00616800@@U?$cPoolAlloc_00616800@UcSpan_00616800@@@@@_STL@@QAEAAV01@ABV01@@Z

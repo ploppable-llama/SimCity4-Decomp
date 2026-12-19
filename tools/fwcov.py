@@ -1,4 +1,4 @@
-"""Framework coverage: how much of 0x870000-0x9E0000 comes from source or library placement.
+"""Framework coverage: how much of 0x864B60-0x9E0000 (incl. the sound code) comes from source or library placement.
 
     python fwcov.py [lo hi] [--gaps N]
 
@@ -23,7 +23,7 @@ def main():
         i = args.index('--gaps')
         gaps = int(args[i + 1])
         del args[i:i + 2]
-    lo, hi = (int(args[0], 16), int(args[1], 16)) if len(args) >= 2 else (0x870000, 0x9E0000)
+    lo, hi = (int(args[0], 16), int(args[1], 16)) if len(args) >= 2 else (0x864B60, 0x9E0000)
     secs = load_pe(os.path.join(D, 'work', 'reference.exe'))
     text_va, text_size, text = secs['.text']
     starts = sorted(int(l.split('\t')[0], 16) for l in open(os.path.join(D, 'work', 'functions_all.tsv'))

@@ -63,8 +63,8 @@ changes and about 8.5 min from clean.
 
 | Region | Compiler/flags | Notes |
 |---|---|---|
-| 0x407000-0x870000 game code | cl 7.1 /O2 (FPO), no /GS, /GR-, /MT | laid out by source file; names via Mac symbols + `gzcom-dll` cISC4* headers |
-| about 0x864E00-0x874340 Miles Sound System (starts below the framework boundary) | Visual C++ 6.0 (cl 12.00.8168, `// flags: vc6`) | VC6 idioms (xor/mov byte loads, `and eax,0x4100` FP compares, nop runs) that cl 7.1 does not produce; the hand-written mixer asm is integrated as inline asm |
+| 0x407000-0x864B60 game code | cl 7.1 /O2 (FPO), no /GS, /GR-, /MT | laid out by source file; names via Mac symbols + `gzcom-dll` cISC4* headers |
+| 0x864B60-0x874340 sound code: EA SNDSYS/AEMS layer (0x864B60-0x870000) and the Miles Sound System (0x870000-0x874340); counted with the framework region since 17 Dec 2026 (`tools/fndb.py` MILES), still dealt by `./sc4 next` | Visual C++ 6.0 (cl 12.00.8168, `// flags: vc6`) | VC6 idioms (xor/mov byte loads, `and eax,0x4100` FP compares, nop runs) that cl 7.1 does not produce; the hand-written mixer asm is integrated as inline asm |
 | 0x874340-0x9E0000 framework | cl 7.1 **/O1** mostly (`// flags: o1`); some areas /O2 (below); `eh` adds /EHsc | functions packed, 1-byte alignment |
 | /O2 framework pockets | no flags line | 0x8AEB10-0x8B0000, 0x8B0000-0x8EB000 (mostly), 0x8D0000-0x8E0000, 0x986000-0x992000, 0x8F/0x93 vary. **Check alignment** (16-byte aligned after int3 padding => /O2). The flags line follows the code, not the region |
 | 0x89A578-0x8A1A4A T2K font scaler | cl 7.1 /O1 | Type Solutions T2K; the Type 1 part was built with **/GL + /LTCG** (custom register conventions; no check route) |

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4DisasterInstanceRiot/SUB12180121_0057DFE0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00A9E77C
+L __real@3d800000
+S __real@4b400000 .rdata$00A9E780
+L __real@4b400000
+R __real@3f000000
+R __real@3f800000

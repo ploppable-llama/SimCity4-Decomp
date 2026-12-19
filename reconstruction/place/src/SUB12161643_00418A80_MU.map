@@ -1,1 +1,14 @@
 # COMDATs of src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+R ?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAEXXZ
+R ?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAEXU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@@Z
+R ?_M_find@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z
+R ?find@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QBE?AU?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@2@ABI@Z
+R ?find@?$_Rb_tree@JU?$pair@$$CBJV?$cRZAutoRefCount@UcISC4Advisor_00419BC0@@@@@_STL@@U?$_Select1st@U?$pair@$$CBJV?$cRZAutoRefCount@UcISC4Advisor_00419BC0@@@@@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$cRZAutoRefCount@UcISC4Advisor_00419BC0@@@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$cRZAutoRefCount@UcISC4Advisor_00419BC0@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJV?$cRZAutoRefCount@UcISC4Advisor_00419BC0@@@@@_STL@@@2@@2@ABJ@Z
+R ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAE@XZ
+R ?_M_insert_overflow@?$vector@UEventSub_00419BC0@@V?$allocator@UEventSub_00419BC0@@@_STL@@@_STL@@IAEXPAUEventSub_00419BC0@@ABU3@ABU__false_type@2@I_N@Z
+R ?erase@?$map@JV?$cRZAutoRefCount@UcISC4Advisor_00419BC0@@@@U?$less@J@_STL@@V?$allocator@U?$pair@$$CBJV?$cRZAutoRefCount@UcISC4Advisor_00419BC0@@@@@_STL@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJV?$cRZAutoRefCount@UcISC4Advisor_00419BC0@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJV?$cRZAutoRefCount@UcISC4Advisor_00419BC0@@@@@_STL@@@2@@2@@Z
+R ??_G?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@QAEPAXI@Z
+R ?erase@?$_Rb_tree@IU?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@@2@UL419_00419EB0_00419BC0@@V?$allocator@U?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@@2@@2@@Z

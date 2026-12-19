@@ -1,3 +1,7 @@
+// replaces: src/game/cSC4WinMapView/GM1342_007A0F30_MU.cpp
+// cSC4WinMapView button helpers and their callers in one file: 0079E540/0079E5A0 are file-static
+// register-convention helpers, and 007A56E0 DoMessage calls both (merged from GM1342_007A0F30_MU.cpp
+// and SUB12121142_0079E5A0_MU.cpp; DoMessage after noratheexplora's batch 40 note).
 //@@block 007A0F30
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
@@ -219,3 +223,324 @@ void View_007A0F30_0079E540::OnTraffic(unsigned sel, int m)
 
 
 
+
+// 007A6290 MV878_0079E5A0::Show878 and the file-static custom-convention helper
+// 0079E5A0 (window in edi, base id in ebx), which only compiles that way
+// next to its caller, so both live in this file.
+#define VP_(a,b) a##b
+#define VP(a,b) VP_(a,b)
+#define V1 virtual void VP(vslot,__COUNTER__)();
+#define V4 V1 V1 V1 V1
+#define V16 V4 V4 V4 V4
+struct WB1878_0079E5A0;
+struct IW878_0079E5A0 {
+    V1 V1 virtual void Release();
+    V1 V1 V1 virtual void s6();
+    V16 V4 V4 V4 virtual IW878_0079E5A0 *s35(unsigned id);
+    V1 virtual bool s37(unsigned id, unsigned iid, void **out);
+    V16 V16 V16 virtual void s86(WB1878_0079E5A0 *p);
+};
+struct ICtl878_0079E5A0 {
+    V1 V1 virtual void Release();
+    V16 V16 V16 V16 V1
+    virtual void s68(int a, int b);
+};
+struct WB0878_0079E5A0 { virtual void b0_0079E5A0(); int x4; };
+struct WB1878_0079E5A0 { V4 V4 V1 V1 V1 virtual IW878_0079E5A0 *s11_0079E5A0(); virtual void Show878(); };
+extern unsigned DAT_00ab8178_0079E5A0[82];
+char FUN_009afd4f_0079E5A0(IW878_0079E5A0 *w, unsigned id);
+char FUN_009afcfe_0079E5A0(IW878_0079E5A0 *w, unsigned id, bool vis, int x);
+struct ARC878_0079E5A0 {
+    IW878_0079E5A0 *p;
+    __forceinline ARC878_0079E5A0() : p(0) {}
+    __forceinline ~ARC878_0079E5A0() { if (p) p->Release(); }
+    __forceinline void **pp() { if (p) { IW878_0079E5A0 *t = p; p = 0; t->Release(); } return (void **)&p; }
+};
+struct MV878_0079E5A0 : WB0878_0079E5A0, WB1878_0079E5A0 {
+    char pad_0xc[0x9a0 - 0xc];
+    long mode;
+    char pad_0x9a4[0x9d8 - 0x9a4];
+    char flag;
+    void FUN_007a04f0_0079E5A0(int);
+    void FUN_007a5610_0079E5A0();
+    void Show878();
+    __forceinline void Finish() { flag = 1; FUN_007a5610_0079E5A0(); }
+};
+
+#pragma code_seg(".text$0079E5A0")
+static __declspec(noinline) void SetControls_0079E5A0(IW878_0079E5A0 *w, unsigned base, unsigned n, int v)
+{
+    for (unsigned i = 0; i < n; i++)
+    {
+        ICtl878_0079E5A0 *c = 0;
+        if (w->s37(base + i, 0x22ba0121, (void **)&c))
+            c->s68(2, v);
+        if (c)
+            c->Release();
+    }
+}
+
+#pragma code_seg(".text$007A6290")
+void MV878_0079E5A0::Show878()
+{
+    IW878_0079E5A0 *w = s11_0079E5A0();
+    if (!FUN_009afd4f_0079E5A0(w, 0x8a2871c3))
+        FUN_009afcfe_0079E5A0(w, 0x8a2871b1, 1, 0);
+    FUN_009afcfe_0079E5A0(w, 0x8a2871b2, 1, 0);
+    for (unsigned i = 0; i < 82; i++)
+    {
+        IW878_0079E5A0 *c = w->s35(DAT_00ab8178_0079E5A0[i]);
+        if (c)
+            c->s86(this);
+    }
+    FUN_007a04f0_0079E5A0(0);
+    if (mode == 99)
+    {
+        ARC878_0079E5A0 p;
+        IW878_0079E5A0 *x;
+        x = s11_0079E5A0();
+        if (x->s37(0x5001, 0x8810, p.pp()))
+            p.p->s6();
+        x = s11_0079E5A0();
+        if (x->s37(0x6001, 0x8810, p.pp()))
+            p.p->s6();
+        x = s11_0079E5A0();
+        if (x->s37(0x8001, 0x8810, p.pp()))
+            p.p->s6();
+        x = s11_0079E5A0();
+        if (x->s37(0x8100, 0x8810, p.pp()))
+            p.p->s6();
+        x = s11_0079E5A0();
+        if (x->s37(0x8003, 0x8810, p.pp()))
+            p.p->s6();
+        SetControls_0079E5A0(s11_0079E5A0(), 0x8003, 10, 0);
+        mode = 0x28;
+    }
+    Finish();
+}
+#pragma code_seg()
+
+// 007A56E0 cSC4WinMapView::DoMessage: calls both file-static register-convention helpers
+// (0079E540 button exclusion, 0079E5A0 control sequence), so it lives in the same file.
+#undef V1
+#undef V4
+#undef V16
+#define DM_V4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
+#define DM_V20(x) DM_V4(x##a) DM_V4(x##b) DM_V4(x##c) DM_V4(x##d) DM_V4(x##e)
+
+struct cIGZMessage2Standard { unsigned type; unsigned id; unsigned cmd; };
+
+struct cIGZWinChild {
+    virtual void s0(); virtual void s1();
+    virtual void Release();
+    virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual bool IsVisible();
+    DM_V20(p) DM_V4(q) DM_V4(r)
+    virtual bool GetChildAs(unsigned id, unsigned iid, void **out);
+};
+
+struct cRZAutoRefCountWin {
+    cIGZWinChild *p;
+    __forceinline cRZAutoRefCountWin() : p(0) {}
+    __forceinline ~cRZAutoRefCountWin() { if (p) p->Release(); }
+    void **AsPPVoid();
+};
+
+struct cIGZMessageServer {
+    DM_V20(a)
+    virtual void Post(unsigned id, int a, int b);
+};
+extern cIGZMessageServer *g_00B43CB0;
+
+struct cMapViewBase {
+    virtual void b0(); virtual void b1(); virtual void b2();
+    virtual void SetDisplayMode(int mode);
+    int m4;
+};
+
+struct cGZWinGen {
+    virtual void w0(); virtual void w1(); virtual void w2();
+    virtual bool DoMessage(cIGZMessage2Standard *msg);
+    virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7();
+    virtual void w8(); virtual void w9(); virtual void w10();
+    virtual cIGZWinChild *GetParentWin();
+    DM_V20(c) DM_V20(d) DM_V4(e) DM_V4(f) DM_V4(g) DM_V4(h)
+    virtual void w68(); virtual void w69();
+    virtual void Refresh();
+
+    char pad_0x4[0x48 - 0x4];
+    void *win;
+    char pad_0x4c[0x13c - 0x4c];
+    int curMode;
+    char pad_0x140[0x998 - 0x140];
+    int desirabilityMode;
+    int trafficMode;
+    int viewMode;
+    char volumeView;
+};
+
+bool FilterUICommandMessage(cIGZMessage2Standard *msg);
+
+struct cSC4WinMapView : cMapViewBase, cGZWinGen {
+    void OnViewModeButtonSelected(int id, int mode);
+    void OnDesirabilityModeButtonSelected(int id, int mode);
+    void OnTrafficModeButtonSelected(int id, int mode);
+    bool ShowDesirableWindow();
+    bool ShowTrafficWindow();
+    bool ShowLargeWindow();
+    bool ShowSmallWindow();
+    char DisplayLegend(int mode);
+    void ResetDataView();
+    bool UpdateHighlights();
+    void Update();
+    virtual bool DoMessage(cIGZMessage2Standard *msg);
+};
+
+#define DM_EXCL(first, count, sel) SC4DoButtonExclusion_0079E540_0079E540((Win_007A0F30_0079E540 *)win, first, count, sel)
+
+#pragma code_seg(".text$007A56E0")
+bool cSC4WinMapView::DoMessage(cIGZMessage2Standard *msg)
+{
+    if (msg->type == 3)
+    {
+        if (!FilterUICommandMessage(msg))
+            return true;
+        if (msg->id == 0x287259f6)
+        {
+            switch (msg->cmd)
+            {
+            case 0x5001: case 0x5101: OnViewModeButtonSelected(0x5001, 0); break;
+            case 0x5002: case 0x5102: OnViewModeButtonSelected(0x5002, 5); break;
+            case 0x5003: case 0x5103: OnViewModeButtonSelected(0x5003, 3); break;
+            case 0x5004: case 0x5104: OnViewModeButtonSelected(0x5004, 0x1b); break;
+            case 0x5005: case 0x5105:
+                DM_EXCL(0x5001, 0x11, 0x5005);
+                ShowDesirableWindow();
+                SetDisplayMode(desirabilityMode);
+                DisplayLegend(desirabilityMode);
+                viewMode = desirabilityMode;
+                break;
+            case 0x5006: case 0x5106: OnViewModeButtonSelected(0x5006, 0xa); break;
+            case 0x5007: case 0x5107: OnViewModeButtonSelected(0x5007, 7); break;
+            case 0x5008: case 0x5108:
+            {
+                DM_EXCL(0x5001, 0x11, 0x5008);
+                ShowTrafficWindow();
+                cRZAutoRefCountWin child;
+                if (GetParentWin()->GetChildAs(0x8001, 0x8810, child.AsPPVoid()) && child.p->IsVisible())
+                {
+                    SetDisplayMode(9);
+                    DisplayLegend(9);
+                    viewMode = 9;
+                }
+                else
+                {
+                    SetDisplayMode(trafficMode);
+                    DisplayLegend(trafficMode);
+                    viewMode = trafficMode;
+                }
+                break;
+            }
+            case 0x5009: case 0x5109: OnViewModeButtonSelected(0x5009, 0x20); break;
+            case 0x500a: case 0x510a: OnViewModeButtonSelected(0x500a, 2); break;
+            case 0x500b: case 0x510b: OnViewModeButtonSelected(0x500b, 1); break;
+            case 0x500c: case 0x510c: OnViewModeButtonSelected(0x500c, 0x1e); break;
+            case 0x500d: case 0x510d: OnViewModeButtonSelected(0x500d, 0x1c); break;
+            case 0x500e: case 0x510e: OnViewModeButtonSelected(0x500e, 8); break;
+            case 0x500f: case 0x510f: OnViewModeButtonSelected(0x500f, 0x18); break;
+            case 0x5010: case 0x5110: OnViewModeButtonSelected(0x5010, 0x19); break;
+            case 0x5011: case 0x5111: OnViewModeButtonSelected(0x5011, 0x1a); break;
+            case 0x6001: case 0x6101: OnDesirabilityModeButtonSelected(0x6001, 0x28); break;
+            case 0x6002: case 0x6102: OnDesirabilityModeButtonSelected(0x6002, 0x29); break;
+            case 0x6003: case 0x6103: OnDesirabilityModeButtonSelected(0x6003, 0x2a); break;
+            case 0x6004: case 0x6104: OnDesirabilityModeButtonSelected(0x6004, 0x32); break;
+            case 0x6005: case 0x6105: OnDesirabilityModeButtonSelected(0x6005, 0x33); break;
+            case 0x6006: case 0x6106: OnDesirabilityModeButtonSelected(0x6006, 0x34); break;
+            case 0x6007: case 0x6107: OnDesirabilityModeButtonSelected(0x6007, 0x35); break;
+            case 0x6008: case 0x6108: OnDesirabilityModeButtonSelected(0x6008, 0x36); break;
+            case 0x6009: case 0x6109: OnDesirabilityModeButtonSelected(0x6009, 0x3c); break;
+            case 0x600a: case 0x610a: OnDesirabilityModeButtonSelected(0x600a, 0x3d); break;
+            case 0x600b: case 0x610b: OnDesirabilityModeButtonSelected(0x600b, 0x3e); break;
+            case 0x600c: case 0x610c: OnDesirabilityModeButtonSelected(0x600c, 0x3f); break;
+            case 0x8001:
+                DM_EXCL(0x8001, 2, 0x8001);
+                SetControls_0079E5A0((IW878_0079E5A0 *)win, 0x8003, 10, 0);
+                SetDisplayMode(9);
+                DisplayLegend(9);
+                break;
+            case 0x8002:
+                DM_EXCL(0x8001, 2, 0x8002);
+                SetControls_0079E5A0((IW878_0079E5A0 *)win, 0x8003, 10, 1);
+                SetDisplayMode(trafficMode);
+                DisplayLegend(trafficMode);
+                break;
+            case 0x8003: OnTrafficModeButtonSelected(0x8003, 0x4c); break;
+            case 0x8004: OnTrafficModeButtonSelected(0x8004, 0x4d); break;
+            case 0x8005: OnTrafficModeButtonSelected(0x8005, 0x4e); break;
+            case 0x8006: OnTrafficModeButtonSelected(0x8006, 0x4f); break;
+            case 0x8007: OnTrafficModeButtonSelected(0x8007, 0x50); break;
+            case 0x8008: OnTrafficModeButtonSelected(0x8008, 0x51); break;
+            case 0x8009: OnTrafficModeButtonSelected(0x8009, 0x52); break;
+            case 0x800a: OnTrafficModeButtonSelected(0x800a, 0x53); break;
+            case 0x800b: OnTrafficModeButtonSelected(0x800b, 0x54); break;
+            case 0x800c: OnTrafficModeButtonSelected(0x800c, 0x55); break;
+            case 0x8100:
+                DM_EXCL(0x8100, 2, 0x8100);
+                volumeView = 0;
+                ResetDataView();
+                break;
+            case 0x8101:
+                DM_EXCL(0x8100, 2, 0x8101);
+                volumeView = 1;
+                ResetDataView();
+                break;
+            case 0x8a2871d5:
+                g_00B43CB0->Post(0x6a935cf1, 0, 0);
+                break;
+            case 0xca2871f0: case 0xca2871f1:
+                UpdateHighlights();
+                Update();
+                ShowLargeWindow();
+                return true;
+            case 0xea2871d9: case 0xea2871e9:
+                Refresh();
+                break;
+            case 0x4a32ca92: case 0xea8b80a6:
+            {
+                cRZAutoRefCountWin child;
+                if (GetParentWin()->GetChildAs(0x5005, 0x8810, child.AsPPVoid()) && child.p->IsVisible())
+                {
+                    ShowDesirableWindow();
+                    SetDisplayMode(desirabilityMode);
+                    DisplayLegend(desirabilityMode);
+                    break;
+                }
+                int mode = curMode;
+                if (mode == 0x4c)
+                {
+                    ShowTrafficWindow();
+                    SetDisplayMode(trafficMode);
+                    DisplayLegend(trafficMode);
+                    break;
+                }
+                if (mode == 9)
+                {
+                    ShowTrafficWindow();
+                    SetDisplayMode(9);
+                    DisplayLegend(9);
+                    break;
+                }
+                ShowLargeWindow();
+                SetDisplayMode(viewMode);
+                DisplayLegend(viewMode);
+                break;
+            }
+            case 0x0a32cac3: case 0xa32cacd4: case 0xea8b80a7: case 0xea8b80a8:
+                ShowSmallWindow();
+                break;
+            }
+        }
+    }
+    return cGZWinGen::DoMessage(msg);
+}
+#pragma code_seg()
