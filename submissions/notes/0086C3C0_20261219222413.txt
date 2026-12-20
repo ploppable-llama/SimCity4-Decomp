@@ -1,0 +1,1 @@
+0086C3C0	noratheexplora	batch118: 'for (i = first, v = &base[i]; ...)' (still hoists first<<7) and int t in the bubble sort: 0.419, no gain. Remainder is the known Miles vc6 global-array strength reduction (orig indexes list[n]/list[k] as [r*2+abs], ours walks pointers); skip unless a new lever for that.

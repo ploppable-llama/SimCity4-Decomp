@@ -1,0 +1,1 @@
+0058F720	noratheexplora	batch118: NaN reload per field not reproduced: V3::Set(const float&,..) / Set(const float&), const float& nan local, float* p[0..2] walk, char*-cast this pointer: all 0.080; placement-new V3 with forceinline ctor in the do-while 0.178; V3 forceinline ctor + empty Tr712 ctor 0.248 (loop deleted). Frame order ok@0xc not tried further.

@@ -1,0 +1,1 @@
+00867200	noratheexplora	batch118: __forceinline AddLink(node, port, int *target) helper for the link append (target/value/nLinks++): 0.048, identical code. The early (node,p) pushes before dst look like VC6 hoisting the common pushes of both if-arms; would need the else arm to start with the call (but orig stores target before the call). Not found.
