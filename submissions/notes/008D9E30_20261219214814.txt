@@ -1,0 +1,1 @@
+008D9E30	noratheexplora	Skipped (batch 118 W): register-argument file-static fill worker; its caller 008DA370 is rough (0.598) and none of the Fill8/16/32 siblings (8D9990/8D9BE0/8DA100, 0.43-0.53) match yet, so it cannot be submitted alone. Work the caller and the Fill8 sibling first, then clone the shape.

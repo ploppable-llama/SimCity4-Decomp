@@ -1,0 +1,1 @@
+00A3D140	noratheexplora	batch118 U: icl ebp/edi save-slot order: n declared first, int n = 0 at decl (0.314), abs via if (0.062), if(v<0) v+=.. (0.083), renaming n/a/v (4 sets, icl not name-sensitive here), putbits with i declared first (same), while loop (0.050). No change to the swapped [esp+4]/[esp+8] saves.

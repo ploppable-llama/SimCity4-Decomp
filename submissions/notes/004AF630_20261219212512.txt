@@ -1,0 +1,1 @@
+004AF630	noratheexplora	b118 agentT: mixed return/goto per block (GetH return, v.y return, Terrain return), float h temp for GetH, ITer* t local for Terrain: all 0.030, eax/edx vptr parity in both tail blocks unchanged.

@@ -1,0 +1,1 @@
+005F73A0	noratheexplora	b118 agentT: 0.121->0.031: sibling 005F7F40 cast form (Send(d ? (XB5*)((char*)this-4) : 0)) + Sub8 via (char*)this-8 fixed ebx/ebp shrink-wrap and vcall hoist; bindings[i] per-iteration pointer fixed loop prologue order. Left: calls to 5F5EF0/5F5FB0 reuse d (edi) instead of add esi,-0xc; tried raw vs static_cast for d/calls, scoped d block: all CSE'd.

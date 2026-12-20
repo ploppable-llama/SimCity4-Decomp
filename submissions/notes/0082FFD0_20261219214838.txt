@@ -1,0 +1,1 @@
+0082FFD0	noratheexplora	Skipped (batch 118 W): the earlier note stands; every float->int conversion is the inline-asm fld/fistp helper sequence and the function is not on work/gx/asmok.txt, so it cannot be matched in plain C++.

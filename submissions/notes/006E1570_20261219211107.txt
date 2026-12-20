@@ -1,0 +1,1 @@
+006E1570	noratheexplora	b118 agentT: no-a_5 form with id/f/m declared at top, if/else msg alloc, Msg* m at top: all 0.018 (p68->ebx); a_5 variants (cached begin, begin+end locals, OList& alias, end local for both compare): 0.011-0.015, end still cached in eax. Residue unchanged.

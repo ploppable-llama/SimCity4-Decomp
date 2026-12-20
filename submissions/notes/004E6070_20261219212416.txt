@@ -1,0 +1,1 @@
+004E6070	noratheexplora	b118 agentT: literal-constant clamps (Max(ix,0)/Max(iz,0) stored back, Min(.,2) inline in ix+iz*3 / iz*3+ix, named gx/gz, const lo/hi locals): 0.100-0.312; best 0.085 (named zx/zz/tx/tz form) kept. edx/ecx choice for the Max(ix) value unchanged.

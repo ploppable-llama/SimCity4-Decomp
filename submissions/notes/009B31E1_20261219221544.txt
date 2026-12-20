@@ -1,0 +1,1 @@
+009B31E1	noratheexplora	Skipped (batch 118): register-argument file static (eax, ecx, edx plus stack arg) whose only caller 009B5B16 is still rough (0.440); it only compiles to this convention next to its caller, so match the caller first.

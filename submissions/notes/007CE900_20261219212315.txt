@@ -1,0 +1,1 @@
+007CE900	noratheexplora	b118 agentT: wrapping if (==) {loops; return true} return false (0.064), const vector& alias for v34 (0.118), i declared after early-out, bool match local, real std::vector<Item>/std::vector<float> members at 0x28/0x34 (all 0.027): first size temp still ecx (orig eax).

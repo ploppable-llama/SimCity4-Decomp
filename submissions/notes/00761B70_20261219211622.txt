@@ -1,0 +1,1 @@
+00761B70	noratheexplora	batch118 U: early 'if (!g_en873) return;' instead of the wrapping if: same 0.051 (pushes still after the je); with if(c_167) for the final free 0.063. Left: early pushes + spilled y.

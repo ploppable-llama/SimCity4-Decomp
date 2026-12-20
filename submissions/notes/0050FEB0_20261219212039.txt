@@ -1,0 +1,1 @@
+0050FEB0	noratheexplora	batch118 U: early 'return false' + per-arm 'return true' (tail dup) = 0.292 (pushes sink further, esi/edi swap); single tail 'return true' after an early return = 0.097 same. Pushes before the version test remain unsolved.
