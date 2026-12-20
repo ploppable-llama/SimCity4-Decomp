@@ -1,0 +1,1 @@
+00A407F0	noratheexplora	b117-P: 0.474->0.025: odd-part z3 computed before z4 and stores in order out[40], out[8], out[56], out[24] (fixes eax/edx pointer swap too). Left: one fld st(0)/fadd st(2) vs fld st(1)/fadd st(1) at the z11/z13 pair; operand swaps of z11/z13/z4/z2 sums and placing z11/z13 earlier do not move it.

@@ -1,0 +1,1 @@
+0086FF80	noratheexplora	b117-P: early 'if (n == 0) return total;' gets the esi/edi pushes after the test (shrink-wrap like orig) but duplicates the epilogue; clamping n itself + memcpy(dst,src,n*4) or do-while/for copies: 0.47-0.59 (worse). Draft 0.210 stays.

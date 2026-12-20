@@ -1,0 +1,1 @@
+004F5E30	noratheexplora	b117-P: forceinline RAII lock guard (ctor Lock, dtor Unlock, early return false) and a list& local before push_back: both still 0.012, layer reload stays after the id/a/b stores.

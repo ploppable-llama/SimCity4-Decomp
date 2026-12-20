@@ -1,0 +1,1 @@
+0086AB60	noratheexplora	b117: hoisting i=0 or a pointer local above the null test 0.33-0.49; result-local single return 0.122; draft 0.073 stays. Left: push esi before the null test (shrink-wrap), not reached by spelling.

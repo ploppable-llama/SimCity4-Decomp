@@ -1,0 +1,1 @@
+008A0CB3	noratheexplora	b117: register-arg static (font in eax, key in ecx; calls register-arg statics 0089FAA5 via esi and 0089F6B3 via ecx): only matchable in one file with its callers and those callees (0089FAA5 rough 0.465); skipped for budget

@@ -1,0 +1,1 @@
+004F6050	noratheexplora	b117-P: plain int m48 with *=, /= (also as inline Recalc), count as sub-object with Inc(), m48 as Set/Get struct, int* pm=&m48: all drop the dead m48 stores (219 B, 0.33) or reorder (0.12). The W_prmw draft (0.012) stays best.

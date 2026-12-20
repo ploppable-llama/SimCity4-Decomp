@@ -1,0 +1,1 @@
+0086AFE0	noratheexplora	b117 O: min update as {DAT=d; m=d}, {m=d; DAT=d}, DAT=m=d, (m > d) test: 0.016-0.049, the store still uses ecx (d) instead of edi (m) after mov edi,ecx.

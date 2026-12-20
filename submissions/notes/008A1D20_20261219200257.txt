@@ -1,0 +1,1 @@
+008A1D20	noratheexplora	b117: 8 more o1 variants all keep the a/b eax-ecx swap (0.433): return-expr order (sum*s), lo temp, inline casts, a>>=16 reuse, copies of both params in all decl orders, int b copy tested as (short)b. Direct short b param gives the ebp frame (0.452). Left: pure register swap a=ecx/b=eax

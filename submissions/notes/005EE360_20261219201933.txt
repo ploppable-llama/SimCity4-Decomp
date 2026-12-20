@@ -1,0 +1,1 @@
+005EE360	noratheexplora	b117 O: chained a=b=DAT (ref and by-value operator=), Pair(C v){a=b=v}/{b=v;a=b}, body temp t copied to f84 then f80, p80=Pair(DAT) temp, f84(f80) init order: 0.143-0.299, none keeps the dead [esp+8] store; xor eax placement after the base ctor call also differs. Draft 0.132 stays.

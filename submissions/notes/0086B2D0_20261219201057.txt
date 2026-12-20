@@ -1,0 +1,1 @@
+0086B2D0	noratheexplora	b117 (game /O2 do-while draft): l.x = arg before/after c--, p->cnt = --c, i hoisted to function top with i = 0 right after the cnt store: 0.093-0.120. cl sinks xor edi,edi and the l.x store next to their use; orig keeps them before movsx. Left as is.

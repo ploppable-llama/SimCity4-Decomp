@@ -1,0 +1,1 @@
+0086C390	noratheexplora	b117: exact Miles vc6 line (/Og /Oi /Ot /Oy /Ob1 /Gs /GF) strength-reduces the index to a pointer walk with edi (rel 0.415); original is cl7.1 indexed form, remaining loop-align nop unsolved

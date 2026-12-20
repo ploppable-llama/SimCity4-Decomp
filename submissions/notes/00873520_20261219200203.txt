@@ -1,0 +1,1 @@
+00873520	noratheexplora	b117: flag sweep with clean source: vc6 /O2 and /Ox /G5 0.238 (strength-reduces tab[i] to edi pointer, needs ebx), vc6 /Og../Os 0.556, icl 0.672; vc6 spellings (local d, while, unsigned i, continue/break) all still SR. Same Miles mixed idiom as 00869880; unsolved

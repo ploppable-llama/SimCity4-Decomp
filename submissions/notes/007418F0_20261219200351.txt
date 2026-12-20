@@ -1,0 +1,1 @@
+007418F0	noratheexplora	b117: forceinline SetTri(bool) member on the bitfield, !f order (worse 0.182), upd copied to a local, early return before the view call: all stay 0.091 (test bl/pops scheduling)

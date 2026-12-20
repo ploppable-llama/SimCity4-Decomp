@@ -1,0 +1,1 @@
+007565F0	noratheexplora	b117: inner pointer walk *d++=*s++ (0.681), countdown outer i=4..1 (0.389 same), reversed inner index, do-while outer with ++s/++d after, do-while inner, fully written 8 stores per row (0.961): IV bias src+0x1c/dst+4 not reproduced

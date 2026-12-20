@@ -1,0 +1,1 @@
+0086E5D0	noratheexplora	b117: vc6 /O2 same 0.130, /O2 0.733, o1 0.526; s->cnt = s->cnt - amt with n local, e = base + count++, direct-index stores + return &a[count++], ++count: all 0.130 or 0.733. Left: amt load after s->cnt and inc dword ptr [count] (ours reloads count after the e->amt store).

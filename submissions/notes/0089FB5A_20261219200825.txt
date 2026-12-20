@@ -1,0 +1,1 @@
+0089FB5A	noratheexplora	b117: plain for loop over g_encTable[i].name (no do-while scaffold) with e = g_encTable + i, const EncEntry& e, e = base; e += i: all 0.031 (same add-vs-lea); p-walk + direct field reads 0.143; byte-offset e 0.062; break-then-test 0.639. lea eax,[eax+tbl] not reached.
