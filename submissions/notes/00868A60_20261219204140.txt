@@ -1,0 +1,1 @@
+00868A60	noratheexplora	helper R b117: flipped if(i==0) arm order (jne matches) + unsigned* callee params: 0.363 (no gain, h/size still ebp/ebx swapped); MemBlock *cur=&blocks[i] before the if: 0.571. Original does NOT fold blocks[0] in the i==0 arm ([eax+edi*8]) - the source shape of that arm is the open question; size-first decl no change

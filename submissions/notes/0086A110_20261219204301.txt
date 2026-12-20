@@ -1,0 +1,1 @@
+0086A110	noratheexplora	b117 agentQ: moved all locals and the early returns into an __inline/__forceinline helper (locals scope ends before the final call): vc6 /Og still emits call;add;ret instead of add esp;jmp (0.021), cl7.1 0.305. Tail call with escaped locals still unsolved.

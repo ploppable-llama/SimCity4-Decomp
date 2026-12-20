@@ -1,0 +1,1 @@
+007FD950	noratheexplora	helper R b117: shared inv local + separate float scalars for s/t (three spellings) 0.53-0.58, worse than 0.214; float slot/schedule residue stays

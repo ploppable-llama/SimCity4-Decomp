@@ -1,0 +1,1 @@
+00745800	noratheexplora	b117 agentQ: else-branch loop as while(lo<=hi), i<hi+1, lo via if/else or ternary: 0.141-0.366; reg rotation and missing loop-top alignment padding unchanged.

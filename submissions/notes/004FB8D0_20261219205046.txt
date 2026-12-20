@@ -1,0 +1,1 @@
+004FB8D0	noratheexplora	b117 agentQ: on the block-scoped e/f variant (exact size, this ebx/msg edi/a ebp): map pointer/ref local, list pointer local, self=this copy, a declared at top, msg copy after find: all keep the rotation (0.181-0.200); on the 0.156 base the map pointer local is no change.

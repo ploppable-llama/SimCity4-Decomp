@@ -1,0 +1,1 @@
+00870070	noratheexplora	helper R b117: clean rewrite (state struct, memcpy x2, n>0 copy as memcpy gives the bare rep movsd) 0.693->0.013. Left: orig hoists the shared 'push ebp' (5th arg of both MssCrossfade calls) above the jle; tried memcpy inside the call args (comma / return value), copy loop, out pointer, branch order swaps: no hoist

@@ -1,0 +1,1 @@
+0075AA60	noratheexplora	helper R b117: const E* callee param (true type from integrated 00758B10), hoisted end(), key copy local, pointer p with reversed compares, iterator init: all 0.124-0.132. Left: register permutation (orig hi in edx, list head edi, key reloaded into esi per iteration, &p in edx)

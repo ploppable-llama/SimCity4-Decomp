@@ -1,0 +1,1 @@
+0073C9A0	noratheexplora	b117 agentQ: kind struct variants: ctor temp/ctor local/copy ctor, short pair, byte quad, assign before Get or first, decl order (after rect, last), forceinline wrapper building the struct: all keep the extra kind frame slot (0x58) or fold to push 0x12 (0.41). Left: struct slot is allocated though kind lives in edi; fild temp should reuse tex slot.

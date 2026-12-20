@@ -1,0 +1,1 @@
+00A0FFB0	noratheexplora	b117 agentQ: tail order (loop fail tail first): while(i<9) b[i++], fill()==0, forceinline fill helper, empty-then if(length<9), header-only goto fail / loop-only goto fail / two labels: all 0.000-0.167, none swaps the tails. Unsolved.

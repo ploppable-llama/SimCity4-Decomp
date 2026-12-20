@@ -1,0 +1,1 @@
+0075D050	noratheexplora	helper R b117: clean (no volatile) rewrite 0.393: 'bool lit = A || B; if (lit)' gives the original then-first layout (jbe else) where a direct if(A||B) gives 0.49. Left: start in ecx vs eax, k kept in edx (orig reloads k from its slot), k-2<0 folded to cmp k,2 (orig add -2/jns); ternary/decl order/k+-2 no change
