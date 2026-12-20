@@ -1,0 +1,1 @@
+00495B00	noratheexplora	b118: f2 declared before cBtnGuard (0.145 worse), f2 in its own nested scope (0.135, same). Tail placement and f1/f2 slot order unchanged; skip unless a new lever for cl's tail-merge block placement appears.
