@@ -1,0 +1,1 @@
+00A20380	noratheexplora	b117 S: renamed locals (name-hash), nested ifs, src[3]/d[3] arrays, void* locals: all rel .060 unchanged; only u/v slots [esp+0x10]/[0x14] swapped (ICL slot order), skip
