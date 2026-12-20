@@ -58,6 +58,9 @@ warning and the command still runs. Do not change `.gitmodules` in a pull reques
 - Add files under `submissions/` only (the CLI creates them).
 - Many submissions per pull request are welcome.
 - In the description: what you matched, and anything that slowed you down.
+  Keep it concise: a short summary and one table or list of the functions
+  (address, bytes, result), the cost figures, and the blockers. Leave out long
+  per-function write-ups, pasted tool output and lists of every attempt.
 - Matches are rechecked when they are integrated; a submission that stops
   matching (for example because a shared header changed) is sent back.
 

@@ -1,3 +1,5 @@
+"/alternatename:?ArgsToRange_005A2CF0@@YA?AUFloatRange_005A2CF0@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PAV?$vector@KV?$allocator@K@_STL@@@3@@Z=_sub_005965B0"
+"/alternatename:?Arr286_41d490@@YGXPAXIIP6AX0@Z@Z=?F_0041D490@@YGXPADHHP6IX0@Z@Z"
 "/alternatename:?AsAdvice@cSC4CitySituationAdvice@@UAEPAVcISC4Advice@@XZ=?Slot003@cWinG_005FD7E0@@QAEIXZ"
 "/alternatename:?AsBool@cRZVariant@@UAEAA_NXZ=?FUN_0060fb50@@YIHH@Z"
 "/alternatename:?AsBool@cRZVariant@@UBE_NXZ=?HasLocation@cSC4AdviceSubject@@UAE_NXZ"
@@ -902,4 +904,3 @@
 "/alternatename:?Begin004b0390@G207H_006CD010@@QAEPAUG207Nd_006CD010@@PAUG207It_006CD010@@@Z=?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ"
 "/alternatename:?Begin@G175_Map_00526960@@QAEXPAUG175_It_00526960@@@Z=?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ"
 "/alternatename:?Begin@HSet_0047F750@@QAEXPAUIter_0047F750@@@Z=?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ"
-"/alternatename:?Begin@HT50_0050D870@@QAEXPAUIt50_0050D870@@@Z=?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ"

@@ -259,7 +259,7 @@
 "/alternatename:??$__copy_backward@PAUS274_0064E200@@PAU1@H@_STL@@YAPAUS274_0064E200@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G269_CopyB_0064D2D0@@YAPAUG269E_0064D2D0@@PAU1@00@Z"
 "/alternatename:??$__copy_backward@PAUS274_007D5D60@@PAU1@H@_STL@@YAPAUS274_007D5D60@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?Fn_007D3C10@@YAPAUT007D3C10_007D3C10@@PAU1@00@Z"
 "/alternatename:??$__copy_backward@PAUS40_00589100@@PAU1@H@_STL@@YAPAUS40_00589100@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?FUN_00588680@@YAPAUE5@@PAU1@00@Z"
-"/alternatename:??$__copy_backward@PAUS48_0076D150@@PAU1@H@_STL@@YAPAUS48_0076D150@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=_sub_0076CCC0"
+"/alternatename:??$__copy_backward@PAUS48_0076D150@@PAU1@H@_STL@@YAPAUS48_0076D150@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy_backward@PAUS@@PAU1@H@_STL@@YAPAUS@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:??$__copy_backward@PAUT1319e@@PAU1@H@_STL@@YAPAUT1319e@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?FUN_0058ba40@@YAPADPAD00@Z"
 "/alternatename:??$__copy_backward@PAUT@@PAU1@H@_STL@@YAPAUT@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?FUN_004708b0_004708B0@@YAPADHHPAD@Z"
 "/alternatename:??$__copy_backward@PAUW1316E_0058A170@@PAU1@H@_STL@@YAPAUW1316E_0058A170@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?F00588700@@YAPAUE00588700_00588700@@PAU1@00@Z"
@@ -388,4 +388,3 @@
 "/alternatename:??$__distance@U?$_Rb_tree_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@0@0ABUinput_iterator_tag@0@@Z=?RbDistance@@YAHABUsRbIter@@0@Z"
 "/alternatename:??$__find@PAHH@_STL@@YAPAHPAH0ABHABUrandom_access_iterator_tag@0@@Z=?F004696C0@@YAPAHPAH0PBH@Z"
 "/alternatename:??$__find@PAII@_STL@@YAPAIPAI0ABIABUrandom_access_iterator_tag@0@@Z=?F004696C0@@YAPAHPAH0PBH@Z"
-"/alternatename:??$__find@PAKK@_STL@@YAPAKPAK0ABKABUrandom_access_iterator_tag@0@@Z=?F004696C0@@YAPAHPAH0PBH@Z"

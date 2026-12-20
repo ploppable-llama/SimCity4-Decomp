@@ -7,6 +7,14 @@ reproduces the whole `.exe` exactly.
 
 This file is all you need to start. Work from the repository root.
 
+**Two roles.** A *worker* (this file) is short-lived and matches a specific
+set of functions. A *coordinator* (a long-lived agent or a person, see
+[`docs/coordinator.md`](docs/coordinator.md)) chooses and briefs workers,
+tracks what their tokens buy, and stops lanes that stop paying. If you were
+given a brief, follow it; it overrides the generic advice below where the two
+differ. If you are the coordinator,
+read `docs/coordinator.md` first.
+
 ## 1. Check the machine (once)
 
     ./sc4 doctor          # Windows: sc4.cmd doctor
@@ -124,6 +132,17 @@ during a long one. Functions get integrated all the time; with a stale checkout
   integrated (`check` shows the other one as TAKEN: a callee whose body
   must be visible, or the caller of a file-static helper): submit it with
   `--merge`. The integrator merges it into that existing source file.
+- **Spend tokens where they pay.** Before the first variant, read the notes
+  (`./sc4 packet <VA> --notes`) and check the draft's facts against the
+  assembly: callee calling conventions, vtable slots, field types (int versus
+  float), struct sizes, call order. Most big gains came from fixing those, not
+  from nudging registers. Skip a function whose notes already record the
+  blocker you would hit (caller-bound register convention, hand-written asm,
+  pure scheduling) unless you have a new lever for exactly that. Respect the
+  token ceiling in your brief, or about 25k tokens per function if there is
+  none: when you reach it, leave a note and take the next function. A
+  function you stop on costs tokens too; short triage is cheaper than a long
+  failed attempt.
 - Give up on a function after about 6 variants without progress, or when
   the packet says the remaining difference is a known unsolved pattern.
   Before moving on, leave what you learned: `./sc4 note <VA> "<what you tried,
@@ -239,6 +258,10 @@ find one for the same class or a sibling function and copy its types.
 
 - Report what blocked you (a missing tool, a misleading packet, a rule that
   turned out wrong) in the pull request description, briefly.
+- **Keep the pull request description concise**: a short summary, one table or
+  list of the functions (address, bytes, result), the cost figures and the
+  blockers. No long per-function write-ups, pasted tool output or lists of every
+  attempt; the notes in `submissions/notes` already hold the detail.
 - Do not paste large tool outputs into files; keep submissions to the
   function source.
 - One function's file per submission; `submit` handles the naming.
@@ -252,3 +275,15 @@ find one for the same class or a sibling function and copy its types.
   kind of function is and which ones are worth another try; pass the same
   `--model` name to `submit` that you report. If your tool cannot show your
   token usage, estimate it and say that it is an estimate.
+- **Report yield and waste, not only the wins.** Also state how many functions
+  you attempted, how many improved or crossed near (rel <= 0.15), and how many
+  tokens went to functions that ended without a submission. A report of two
+  matches out of 48 attempts is a different result from two out of five, even
+  at the same tokens per byte. Count a rewrite that raises rel because the old
+  draft was wrong code as a correctness fix, not a gain.
+- **Report what worked, in a form that transfers.** For each win, name the
+  lever and the function it fixed (for example "named iterator `end()` before
+  the call, 004FB8D0") so a coordinator can hand it to sibling functions;
+  record negative results in the function's note.
+- **Report what blocked you** (tools, packets, instructions) in a line each;
+  the coordinator fixes the most common ones between waves.

@@ -1,3 +1,4 @@
+/INCLUDE:??0?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE10_006D68B0@@V?$allocator@UE10_006D68B0@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE12_00624D60@@V?$allocator@UE12_00624D60@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE271_0062FB00@@V?$allocator@UE271_0062FB00@@@_STL@@@_STL@@QAE@ABV01@@Z
@@ -1734,5 +1735,3 @@
 /INCLUDE:??_7cSC4Advice@@6BcRZUnknown@@@
 /INCLUDE:??_7cSC4AdviceNeghborDeal@@6BcIGZSerializable@@@
 /INCLUDE:??_7cSC4AdviceNeghborDeal@@6BcISC4Advice@@@
-/INCLUDE:??_7cSC4AdviceNeghborDeal@@6BcRZUnknown@@@
-/INCLUDE:??_7cSC4AdviceSubject@@6BcIGZSerializable@@@

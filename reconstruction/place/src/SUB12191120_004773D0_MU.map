@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4LandfillOccupant/SUB12191120_004773D0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@41000000 .rdata$00A8CCFC
+L __real@41000000
+S __real@41800000 .rdata$00A8CD04
+L __real@41800000

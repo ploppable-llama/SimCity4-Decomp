@@ -1,3 +1,4 @@
+"/alternatename:?push_back_ni@?$Vec990_007E4050@UFE990_007E4050@@@@QAEXABUFE990_007E4050@@@Z=?push_back@G73V_004467A0@@QAEXPBUG73E_004467A0@@@Z"
 "/alternatename:?push_front@?$list@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@Z=?push_front@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z"
 "/alternatename:?push_front@?$list@V?$cRefB@VcISndHandler@@@@V?$allocator@V?$cRefB@VcISndHandler@@@@@_STL@@@_STL@@QAEXABV?$cRefB@VcISndHandler@@@@@Z=?push_front@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z"
 "/alternatename:?q0@C_005C0550@@UAEXXZ=?FUN_005be7f0_005BE7F0@@YIEPAHHH0@Z"
@@ -836,5 +837,3 @@
 "/alternatename:?vslot265@GridI733_005F9F10@@UAEXXZ=?DoMessage@cGZWinGrid@@UAE_NAAUcGZMessage@@@Z"
 "/alternatename:?vslot266@GridI733_005F9F10@@UAEXXZ=?m009AF121@?$gthkD4@$0A@@@W3AEXXZ"
 "/alternatename:?vslot267@GridI733_005F9F10@@UAEXXZ=?m009ABED4@?$gthkD4@$0A@@@W3AEXXZ"
-"/alternatename:?vslot268@GridI733_005F9F10@@UAEXXZ=?ToChar@cRZString@@UBEPBDXZ"
-"/alternatename:?vslot269@GridI733_005F9F10@@UAEXXZ=?SetWindowManager@cGZWin@@UAE_NPAVcIGZWinMgr@@@Z"
