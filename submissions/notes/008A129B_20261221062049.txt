@@ -1,0 +1,1 @@
+008A129B	noratheexplora	batch120: register-convention static (font in edi) whose callee 0089FAA5 (eax/esi + 2 cdecl args) and caller 008A1834 (draft 0.551, also calls reg-conv 008A145A/008A0F8F) are all unmatched t1.c statics; needs the whole cluster in one file. Skipped without a variant.

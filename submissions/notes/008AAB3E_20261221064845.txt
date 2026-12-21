@@ -1,0 +1,1 @@
+008AAB3E	noratheexplora	batch120: triaged, not attempted (2.3 KB scan converter, draft 2073 B = 9% short, rel 0.769). Needs a full rewrite of the gray/mono/dropout paths from the asm; no integrated sibling found to copy.

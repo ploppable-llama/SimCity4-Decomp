@@ -1,0 +1,1 @@
+009922D0	noratheexplora	batch120: triaged, not attempted (2.3 KB). The draft is wrong code: it never makes the call through +0x88 of the object at this+0x24 (0x00992777, in the untiled draw path) and its draw-call arguments are placeholders (per its own header). Needs a full rewrite on real classes (cGZDrawContextRenderToSimGL::Draw).

@@ -1,0 +1,1 @@
+008E0FE0	noratheexplora	batch120: skip. Callee 008DFE70 is integrated as naked inline asm (SGLMMXRaster.cpp) and this caller relies on it preserving ecx (ecx loaded once for three calls), which cl never assumes: hand-written asm caller or not expressible in C++.

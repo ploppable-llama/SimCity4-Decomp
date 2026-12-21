@@ -1,0 +1,1 @@
+00910E18	noratheexplora	batch120: triaged only. Draft logic and block shape agree with the asm (shape 0.057); the 0.405 is register allocation across the whole 1.3 KB function (original keeps source in edx and the constant 0x10 in esi, frame 0xc vs 8 with one more local). Not attempted: whole-function regalloc puzzle.

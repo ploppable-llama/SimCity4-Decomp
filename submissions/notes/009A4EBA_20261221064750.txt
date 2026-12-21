@@ -1,0 +1,1 @@
+009A4EBA	noratheexplora	batch120 triage (no rewrite, budget): 2241 B cGZWinFileBrowser::UpdateFileList (slot 96); draft is volatile with dead code after a return. Start a rewrite from the integrated GZWinFileBrowser.cpp / GZWinFileBrowserCtor.cpp declarations (neighbours 009A44A8, 009A577B).

@@ -1,0 +1,1 @@
+00892C50	noratheexplora	batch120 triage: body uses the cpuid instruction (inline __asm in the original; cl 13.10 has no __cpuid intrinsic) and is not on work/gx/asmok.txt, so it cannot be written in ordinary C++ under the hard rules. Skipped; needs an owner decision (asmok entry) before anyone retries.

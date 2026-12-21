@@ -1,0 +1,1 @@
+008D0FD0	noratheexplora	batch120 triage: hand-written asm, not cl output: pushes ebp/edi/esi/ebx (MASM 'uses' order, no frame), loads all four args up front, ecx=4 dec/jne loop, and the second index pre-scaled as (bits & 0xC) with [ebp+ebx]. Skipped per the hand-written-asm rule.

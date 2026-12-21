@@ -1,0 +1,1 @@
+009B6AE5	noratheexplora	batch120: bug fix only (0.522 -> 0.451): the 3-D loop's second side line is (this+0xD8)->vfn_0xAC(canvas, ...) not canvas->vfn_0xAC(...). Draft is still 125 B short and full of vcall<> scaffolding; a real-class rewrite (cGZPieGraph on cGZGraph, calc interface at +0x22C, std::vector<float> slice values) is the next step, not attempted (2.3 KB).
