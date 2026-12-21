@@ -1,0 +1,1 @@
+00928FDD	noratheexplora	Tried temp-expression arg, unblocked temp with explicit dtor, block-scoped temp (rel 0.111 stays): residue is original keeping this+0x14 in esi (add esi,0x14; mov ecx,esi) with esi live to the epilogue, ours uses lea ecx,[esi+0x14] and pops esi early. No truthful spelling found; pointer local would be invented. Written from the binary only.

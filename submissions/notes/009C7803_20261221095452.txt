@@ -1,0 +1,1 @@
+009C7803	noratheexplora	Tried draw-pointer local (0.106), image-pointer local (0.082), != NULL + static_cast (0.029, same): objectA vptr still loaded early into edx vs original late into eax. Written from the binary only.

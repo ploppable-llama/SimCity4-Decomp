@@ -1,0 +1,1 @@
+009C64B7	noratheexplora	0x27 case RZCharLength args: tried caret+text.data(), -caret+size(), &text[0]+caret, begin()+caret with end()-begin()-caret, end()-(begin()+caret): best stays 0.007 (end loaded before begin, end-caret-begin reassociation). Left as noted before. Written from the binary only.

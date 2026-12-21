@@ -1,0 +1,1 @@
+009192A9	noratheexplora	Bug fix submitted (rel 0.075): dest now advanced by the clamped count after memcpy (draft used data + readBytesBuffered). Left: original reloads readBytesBuffered for the count after the bound test (no CSE), and cmp before mov edi in the loop; operand order of the bound sum and count spellings made no change. Written from the binary only.

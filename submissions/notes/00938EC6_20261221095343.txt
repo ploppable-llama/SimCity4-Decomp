@@ -1,0 +1,1 @@
+00938EC6	noratheexplora	Tried single-exit condition chain, fully nested ifs, last-scan-inverted if: all rel 0.108 (worse than 0.016). Residue stays the cRZString dtor vptr-store scheduling (original: cmp buf,0; mov vptr; je in both exits). Written from the binary only.
