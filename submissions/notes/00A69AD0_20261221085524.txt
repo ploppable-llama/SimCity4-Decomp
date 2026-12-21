@@ -1,0 +1,1 @@
+00A69AD0	noratheexplora	0.186 rewrite, code identical except h in esi/y in edi (original h edi, y esi; push order follows). Tried all 3! orders of level/error/point and bit at top: no effect on the swap.
