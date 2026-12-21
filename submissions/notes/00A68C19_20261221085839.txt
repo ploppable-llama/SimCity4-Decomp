@@ -1,1 +1,0 @@
-00A68C19	noratheexplora	0.078. Left: first (pow43) loop: original's induction walks xr with is = xr + (is - xr) and re-reads is[i] from memory for the sign test; ours walks is and loads is[i] once. Tried if/else chain (0.123), nested ternaries (0.080), g*(sign ternary) (0.078), explicit out/in walkers (0.40-0.44). Slots fixed by cbWidth declared before cbBegin.

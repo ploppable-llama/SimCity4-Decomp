@@ -1,1 +1,0 @@
-00A667FE	noratheexplora	0.245 rewrite. Left: first block of bit-field extracts: ours uses eax + caches constant 1 in bl (and al,bl); original pushes ebx first and alternates ebx/edx with and reg,1. Tried: (unsigned char) casts, int locals (0.54), bitfield struct view of header (same), wrapping if (0.30), locals declared at top (same).
