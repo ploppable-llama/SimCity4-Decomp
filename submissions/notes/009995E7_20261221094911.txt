@@ -1,0 +1,1 @@
+009995E7	noratheexplora	b122-c: drawMode 0/1 image-vtable load order: tried forceinline GetArea() accessor, cast &area arg, single 3-arg GetTile for both arms (0.174): no change; looks like pure scheduling of the vptr load vs the lea (ours uses edx for &area). Written from the binary only.

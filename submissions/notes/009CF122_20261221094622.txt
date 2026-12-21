@@ -1,0 +1,1 @@
+009CF122	noratheexplora	b122-c: tried ternary args, ternary into separate local, if/else into new local, scoped block, forceinline by-value max, struct size local, reversed compares: none moves w into the dead image param slot [ebp+8] (best stays 0.029, the scoped block/struct ties). Written from the binary only.

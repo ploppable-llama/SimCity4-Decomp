@@ -1,0 +1,1 @@
+009BCBC5	noratheexplora	b122-c: real cRZAutoRefCount members vScroll/hScroll (+0x1D4/+0x1D8) and textX/textY: same rel 0.082 (submitted as cleaner, both VAs in one file). Ternary sbw: 0.129 (size right, zero-init lost); early return 0: 0.180. Left: original keeps lea eax,&member and reads [eax] twice with cmp [eax],ebx against the sbw zero. Written from the binary only.

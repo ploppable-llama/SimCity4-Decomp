@@ -1,0 +1,1 @@
+0098B2A0	noratheexplora	b122-c: reproduced e3-b's shape-0 state (rel 0.043: p2 declared after first QI, Create flag bool). Then tried direct RZGetFramework()->QueryInterface (same), fw local before p2 decl (0.120), named void** pp (same). Left: eax/edx swap in the AsPPVoid release + fw QI (register allocation only). Written from the binary only.
