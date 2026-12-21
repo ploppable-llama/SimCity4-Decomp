@@ -1,0 +1,1 @@
+0097844B	noratheexplora	b120: clean replacement of the volatile best draft (volatile nxt copy removed, e temp folded; (uint8_t)v1 & 0xf0 for the byte read of the clamped green): rel 0.614. Still the whole-function strength-reduction/spill difference noted by f1-e (orig keeps cur/nxt differences, src+2 and row count in frame slots); not pursued further.

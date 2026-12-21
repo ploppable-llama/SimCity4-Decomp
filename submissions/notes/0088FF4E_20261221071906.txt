@@ -1,0 +1,1 @@
+0088FF4E	noratheexplora	b120 skip: the second sample loop reads the TSC through inline cpuid; rdtsc (0x890135, 0x890141) into a local LARGE_INTEGER via a pointer held in esi: hand-written __asm in the original, and the function is not on work/gx/asmok.txt, so it cannot be matched in plain C++.

@@ -1,0 +1,1 @@
+008E0100	noratheexplora	b120 triage: 1232 B game /O2 software-raster flush with MMX (ends in emms: _mm_empty() would be the C form) and __allmul; draft is approximate (guessed record layout, cell-clear loop and raster calls not checked against the asm). Needs a full rewrite from the asm; skipped for cost in favour of smaller functions.

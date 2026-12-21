@@ -1,0 +1,1 @@
+008EA4E0	noratheexplora	skip: callees 008EA400/008EA470 are /GL-style file statics (c in ecx, two 1-byte struct args on the stack, caller cleans 0x20); our static picks eax for c and reorders the math, so callees stay ~0.69 and the table loop is pure regalloc/scheduling (o1 0.828, no flags 0.939)

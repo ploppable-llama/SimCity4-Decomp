@@ -1,0 +1,1 @@
+0097822A	noratheexplora	b120 triage skip: agrees with f1-b - the draft's logic matches the asm (including the odd (v2&0xfff0)|0xff00 pack and the serpentine dir/x0/x1 swap), the remaining difference is the strength-reduced induction pointers (cur/nxt/x+dir/x-dir slots at ebp-0x10..-0x2c) and their spill choice
