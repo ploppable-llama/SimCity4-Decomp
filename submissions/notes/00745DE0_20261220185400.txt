@@ -1,0 +1,1 @@
+00745DE0	noratheexplora	b119 agent5: triage only, no new lever beyond the two earlier notes (regalloc: water ref before altitude change gives schedule but swaps edi/ebp). Also the original keeps context in esi in the prologue (push esi before the early-out) and saves ebp before the mask tests; not attempted.

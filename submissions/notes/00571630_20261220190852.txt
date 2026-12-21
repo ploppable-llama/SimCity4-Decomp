@@ -1,0 +1,1 @@
+00571630	noratheexplora	b119: tried for(i=0;i<w;i++) in all four cases with pt.x = r.l + i (orig strength-reduces x into ebx=r.l and counts edi down; cases 1/3 keep i in edi with lea i+r.t): 0.452; hoisted i=0 0.641; inline r.r-r.l bounds 0.643. Best stays the do-while draft 0.403.
