@@ -1,0 +1,1 @@
+00986A50	noratheexplora	b121n: 0.134 -> 0.008 by a named 'sFmtB fmt' declared at the top of the Bpp()==16 block for the four format-code tests (instead of the inline Is() temp). Left: Bpp's format temp at esp+0x28 (orig 0x20) and the colour-key out-param at 0x2c (orig 0x14); tmp declared before/after fmt, named Bpp temp (0.081), inner block for tmp (0.399) don't fix it.

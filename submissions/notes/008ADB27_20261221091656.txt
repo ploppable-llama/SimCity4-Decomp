@@ -1,0 +1,1 @@
+008ADB27	noratheexplora	b121n: residue is in the cd (project) block only: orig loads z0 into ecx at the join after od (mov ecx,[ebp-4] before the Round_None compare) and uses [ebx+ecx] (SIB order) in the Round_None arm; ours reloads z0 per arm. Regalloc/SIB residue, not attempted further.

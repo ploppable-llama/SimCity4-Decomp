@@ -1,0 +1,1 @@
+009E7540	noratheexplora	b121n: residue is shrink-wrap: orig pushes ebx/ebp/esi/edi up front, ours pushes esi then the other three after the first digit test, plus the matching epilogue pop orders. A wrapping if instead of the early return false gives the same code (0.118).

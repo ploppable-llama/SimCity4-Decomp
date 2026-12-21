@@ -1,0 +1,1 @@
+00988270	noratheexplora	b121n: 0.098 -> 0.010 with a named 'sFmtB fmt' declared at the top of the Bpp()==16 block for the Is(4/6/5) tests (same lever as 00986A50; the earlier 'explicit fmt local' try must have used another scope). Left: Bpp temp at esp+0x20 (orig 0x18) and colour-key tmp at 0x24 (orig 0x14).

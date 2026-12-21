@@ -1,0 +1,1 @@
+009D9F56	noratheexplora	b121n: residue eax/edx swap (orig: str->start in eax, font vptr in edx for the second Fit) + pop edi placement. Dropping the 'b' local: same 0.057; Fit result inline in erase: 0.087.

@@ -1,0 +1,1 @@
+00532660	noratheexplora	b121-l: best draft (0.231) gets the and esp,-8 frame from __declspec(align(8)) on cx (a hack) and leaves the s6 out-pointer uninitialised (asm zeroes [F+0x10] before s6); zeroing it gives 0.273. No double local visible in the asm (unsigned->float via fild+fadd 2^32), so the honest source of the aligned frame is unknown

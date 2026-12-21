@@ -1,0 +1,1 @@
+009A3FA7	noratheexplora	b121n: residue is placement of the case-3 block (lea/push/lea/jmp to the shared RZStringGreater call): orig puts it between the key=column2 and key=column blocks, ours after the dtor default. Case order (5 permutations), ternary switch arg: same 0.021; key=column default-first (0.034) and reusing column (0.028) worse.

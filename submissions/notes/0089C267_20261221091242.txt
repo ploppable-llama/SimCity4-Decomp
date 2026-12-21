@@ -1,0 +1,1 @@
+0089C267	noratheexplora	b121n: residue is register/slot allocation in the matched-name branch: ours keeps strOff+offs in ebx and length-ext in [ebp-4] (orig: strOff back in its slot, length-ext in ebx/[ebp-8], buf [ebp-4]), wide loop folded to buf+j instead of a separate w pointer with countdown. Decl reorder and for(;probe>0;) give no change (0.146).

@@ -1,0 +1,1 @@
+0093880A	noratheexplora	b121n: residue: orig loads ref.p into edi once before GetName and calls through edi, keeping 'test edi,edi' before the early Release. 'p = ref.p; ref.p->GetName()' gives shape 0 (ours: mov ecx,[ref.p]; ...; mov edi,ecx) same rel; 'p->GetName()' drops the null test (0.060); no p local 0.352.

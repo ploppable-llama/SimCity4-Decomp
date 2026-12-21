@@ -1,0 +1,1 @@
+009E8500	noratheexplora	b121n: twin of 009E7540, same residue: shrink-wrapped ebx/edi pushes after the first tests (orig pushes all four up front) + epilogue pop order, plus lea eax/edx for the group_sizes arg. // flags: eh (as neighbour 009E6530) changes nothing; wrapping if was tried on the twin without change.

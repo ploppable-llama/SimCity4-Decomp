@@ -1,0 +1,1 @@
+009913B0	noratheexplora	b121n: residue: ours loads tmp.b into eax then mov edi,eax after the vptr load (orig loads it straight into edi). Tried tmp.b used directly (0.146), inline freeing dtor on the temp (0.146), count local / p=tmp.b in the arg / tmp.e-tmp.b (0.107 unchanged).

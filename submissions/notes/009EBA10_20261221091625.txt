@@ -1,0 +1,1 @@
+009EBA10	noratheexplora	b121n: two residues x8 each: (1) orig keeps 'xor dl,dl; test dl,dl; je' in the inlined clear() exception test, ours drops the test (flags from xor); (2) the vbase virtual dtor call loads edx,[ecx+&cin] before 'add ecx,&cin' (ours adds first). Tried forceinline bool CheckExceptionMask(), destroying through BasicIos<C>*, // flags: eh: all unchanged 0.071.

@@ -1,0 +1,1 @@
+009185C4	noratheexplora	b121n: residue: orig 'xor ebx,ebx; mov bl,[esi]' for letter (ours movzx) and a separate 'jmp; xor eax,eax' fail return at the end. char letter (0.147), unsigned char letter (0.156), direct return 0 / return RZJoinPath (0.133-0.217) are all worse than the tuned int-letter goto draft.

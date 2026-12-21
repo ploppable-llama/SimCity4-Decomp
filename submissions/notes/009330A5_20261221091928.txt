@@ -1,0 +1,1 @@
+009330A5	noratheexplora	b121n: only residue: 'xor eax,ecx; mov ecx,[hashtbl]; lea edx,[ecx+eax*4]' vs ours 'xor ecx,eax; mov eax,..; lea edx,[eax+ecx*4]'. HASH macro, both xor/or operand orders, split hash ^= : all identical 0.009 (regalloc).

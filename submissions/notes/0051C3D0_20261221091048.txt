@@ -1,0 +1,1 @@
+0051C3D0	noratheexplora	b121-l: tried nested if(r){if(chance<1)}, while loop, goto out of loop, forceinline HasId returning bool (0.380), r in the loop condition (0.354): none stop cl threading r=true into the chance test or move the ebx/esi/edi pushes into the search block (original shrink-wraps them there)
