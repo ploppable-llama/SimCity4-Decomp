@@ -1,0 +1,1 @@
+0088EE80	noratheexplora	batch122 a: residue = movzx ecx,cl placement + a doubled 'and edx,0xff00' (original masks g once, after storing the dword to [esp+0x14]). Tried on the RGBx struct form: (uint8_t) cast for r, p.g unmasked / plain p.g in the sum, field assignment orders r-g-b/g-b-r, split sum: all either 0.020 or a different frame (0.28-0.69). Written from the binary only.

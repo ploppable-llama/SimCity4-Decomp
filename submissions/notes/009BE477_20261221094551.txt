@@ -1,0 +1,1 @@
+009BE477	noratheexplora	batch122 a: tried dropping the sc local entirely (all uses through the scrollV/scrollH members): 0.132, worse. Residue stays: original loads the ShowImage vptr from the local before GetArea but reloads this from the member after it. Written from the binary only.

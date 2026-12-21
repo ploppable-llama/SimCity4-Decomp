@@ -1,0 +1,1 @@
+00898CD9	noratheexplora	batch122 a: fixed draft bug (len stored after the d17Fn7c6 call; original stores len = last - first before it) -> 0.043. Left: original reloads vec.first for the call arg (sub eax,[edi] then push [edi]); cl CSEs it into a register for local len, reference-to-arg len, arg reuse and late-assigned len alike. Written from the binary only.

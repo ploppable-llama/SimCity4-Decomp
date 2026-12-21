@@ -1,0 +1,1 @@
+009C54A2	noratheexplora	batch122 a: final-rect variants (plain newRight/newBottom locals + 4-arg ctor or field stores 0.036, l/t copies + ctor 0.036, Set()/ctor with sums 0.091, w+=left/h+=top 0.324) do not beat the draft's 0.027; residue remains the top load scheduled before add edi/lea ebx. Written from the binary only.
