@@ -1,0 +1,1 @@
+0041B3A0	noratheexplora	batch123 b: one generic forceinline StrEq(k,s) {n=strlen(s); size()==n && memcmp} for low/medium (same 0.118, or 0.125 with the 3rd compare as a direct call to 0x418A40); second read per branch 0.386; v first + StrEq on (*it).first 0.522. Left: eax/edx/ecx rotation from the lua reload after the 5FCCE0 call on. Written from the binary only.

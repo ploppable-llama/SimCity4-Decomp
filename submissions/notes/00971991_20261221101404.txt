@@ -1,0 +1,1 @@
+00971991	noratheexplora	Confirmed e5-b: tMapIterator with user copy ctor gives the orig Erase arg push and push order (rel 0.150) but a pure ebx/edi swap (this vs node) remains; node declared first, at function top, cached header local: no change. Best stays 0.076 (plain iterator). Written from the binary only.

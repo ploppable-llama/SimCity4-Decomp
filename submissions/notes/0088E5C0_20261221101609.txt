@@ -1,0 +1,1 @@
+0088E5C0	noratheexplora	rel 0.101 unchanged: all 6 assignment orders x (plain sum, accumulate t += with 2 sum orders, p.b = v & 0xf8 with (p.b << 8) & 0xf800 in the sum): bgr best at 0.101. Masks stay doubled; left is which channel gets eax (orig g=eax, b=edx, r=ecx). Written from the binary only.

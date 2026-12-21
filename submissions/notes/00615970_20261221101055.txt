@@ -1,0 +1,1 @@
+00615970	noratheexplora	batch123 b: second tag as RAI615() temp directly or via inline/forceinline copy wrapper: 287 B, 0.085 (cl gives it its own 1-byte frame slot, frame grows to 8); wrapper with by-value tag param 0.117-0.132. Named t in the else arm stays best (0.008). Written from the binary only.

@@ -1,0 +1,1 @@
+009DE460	noratheexplora	Not retried: header-instantiated STLport do_get(void*&); only residue is the [esp+0] disp8 encoding of the returned iterator copy, controlled by library code this batch may not write; twin 009DF600 not attempted. Written from the binary only.

@@ -1,0 +1,1 @@
+007E8F30	noratheexplora	batch123 b: inline Rect::Set(l,t,r,b) with right/top locals 0.360, Rect::SetWH(l,t,w,h) 0.153, y1 = h + top before y0 = top 0.030 (341 B). Left: add ebx,eax (h's register takes y1). Written from the binary only.

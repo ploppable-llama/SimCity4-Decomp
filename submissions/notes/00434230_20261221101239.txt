@@ -1,0 +1,1 @@
+00434230	noratheexplora	batch123 b: reusing the outer idx as the inner counter (idx = m2c at the inner loop top; m2c = ++idx or idx++; m2c = idx) same 0.025; loop test on idx 0.143. Left: inc ebx; mov eax,ebx vs lea eax,[ebx+1]. Written from the binary only.

@@ -1,0 +1,1 @@
+00948719	noratheexplora	rel 0.032 unchanged: uint32 r with int casts, int casts of the masked bytes, 255 for 0xFF: no change. Residue is register allocation (orig spills r to the slot later reused by the i*64 induction temp and CSEs 0xFF into ebx; ours keeps r in ebx). Written from the binary only.

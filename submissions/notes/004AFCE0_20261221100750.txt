@@ -1,0 +1,1 @@
+004AFCE0	noratheexplora	batch123 b: prologue schedule (ebp=this after the zero stores) unchanged by: memset of the 5 ints (0.254), 5 explicit stores, inline Info::Reset() before/after the r[4] decl (all 0.033). Left: scheduling only. Written from the binary only.

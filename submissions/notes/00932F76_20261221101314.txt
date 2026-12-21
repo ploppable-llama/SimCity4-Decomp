@@ -1,0 +1,1 @@
+00932F76	noratheexplora	rel 0.075 unchanged: unnamed temp cF99Empty(); copy-init temp; method on temp cF99Tables().Build() (worse 0.171). Orig puts the table-builder this at [ebp+0xb] (inside the live s param slot), no frame; unsolved. Written from the binary only.

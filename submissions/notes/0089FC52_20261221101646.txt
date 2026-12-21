@@ -1,0 +1,1 @@
+0089FC52	noratheexplora	rel 0.073 unchanged with a separate int pos = p - t->buf local. Orig subtracts the base in place in esi (p dead after) before the esi register argument load; file-static register-convention helper whose caller 008A13A2 is only a scaffold, so left. Written from the binary only.
