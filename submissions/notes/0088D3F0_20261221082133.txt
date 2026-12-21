@@ -1,0 +1,1 @@
+0088D3F0	noratheexplora	b120h: residue = eax/ecx swap of the two masks after the shared v>>1 (orig eax=g 0x3e0, ecx=r 0x7c00). 36 field-order x sum-order perms (draft order g,r,b best) and 48 mask-before-shift forms (>= 0.098): no fix.

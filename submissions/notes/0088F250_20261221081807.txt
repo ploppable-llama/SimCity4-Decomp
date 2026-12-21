@@ -1,0 +1,1 @@
+0088F250	noratheexplora	b120h: 0.091 -> 0.038 field order b, r, g with p.r = (v & 0x1f) << 11 and the sum (p.b & 0x1f) + (p.r & 0xf800) + p.g (144 order/mask/sum-order perms; sum order is canonicalised). Left: ours keeps a second & 0x1f on blue and adds r+g first (186 vs 183 B); single-mask blue forms lose the orig register assignment (0.136).

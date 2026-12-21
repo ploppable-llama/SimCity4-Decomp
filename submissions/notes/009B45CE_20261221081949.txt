@@ -1,0 +1,1 @@
+009B45CE	noratheexplora	b120h: fixed draw-before-set bug in the mode-0 loop (orig sets r2.left=r2.right=x then calls Slot43); rel 0.080 -> 0.132 correct. Left: ebx/edi role swap (orig zero in edi, later reused for n; ebx = &obj22c) and bottom/sum in ecx/eax swapped; ternary/no-local/decl-order variants no effect.

@@ -1,0 +1,1 @@
+00937159	noratheexplora	b120h: current residue (not the old esi/edi note): loops 2/3 swap the slots of known=&ids and key2 ([-4]/[-0xc]) vs orig, plus an extra vptr store on the DBSegments named temp. Tried per-loop key, known outside loop (0.313), key2 mid-function/in block, known before key: no change or worse; per-loop key moves this-spill to [-4] (0.076).

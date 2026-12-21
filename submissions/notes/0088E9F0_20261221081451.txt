@@ -1,0 +1,1 @@
+0088E9F0	noratheexplora	b120h: 0.110 -> 0.096 standalone ARGBx form, field order b,g,a,r with p.b = v & 0xf0 and ((p.b << 4) & 0xf00) in the sum (60 order/form permutations). Left: cl folds the doubled alpha mask (& 0xf000 twice) and adds alpha early; orig keeps and 0xf0/shl/and 0xf00 for blue. p.a = v >> 28 forms change size (211 B).
