@@ -1,0 +1,1 @@
+007AE510	noratheexplora	b121j: fixes-bug submitted (0.471): Maker::Create is slot 3 (+0xc) and Clr(&job->x2c) comes before Create, not after Init. The fix rotates ebx/esi/edi (this job in ebx in the original). Still blocked by the register-convention statics 007AD400 (esi=list) and 007AA6A0 (eax=image).

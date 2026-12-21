@@ -1,0 +1,1 @@
+00A646F0	noratheexplora	0.243: if (vp->IsEmpty()) identity else {viewport; matrix}. Left: original re-reads vp->left from memory for matrix[12] (fild [esi], frame 0x44); ours keeps left from the width sub in a stack temp (frame 0x48). Tried Width()/Height() inline, float* m alias, matrix at top: no change. Without vp local 0.493.

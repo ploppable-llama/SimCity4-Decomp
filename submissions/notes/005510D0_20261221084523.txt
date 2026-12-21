@@ -1,0 +1,1 @@
+005510D0	noratheexplora	b121j: fixes-bug submitted (local float copy of +0x200, rel 0.453 with a true 12-byte Vec3; 0.421 if the old _pad_prm[3] junk is kept). Original frame 0x44: sums dot/length in z,y,x order (writing them z,y,x alone gives 0.469), computes right = X*c - Z*s fully before up = X*s + Z*c, then right*sign + up*0. x87 temp layout left.

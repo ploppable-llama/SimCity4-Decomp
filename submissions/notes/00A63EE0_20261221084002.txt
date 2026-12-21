@@ -1,0 +1,1 @@
+00A63EE0	noratheexplora	icl (Intel) stdcall. Rewrite 0.336: size = rate / bits with int bits = 16 (also passed as 3rd call arg) reproduces imul 0x80000001 magic div. Original keeps big flag in memory (reloads al 4x, 480 B) and mode/has8 in [esp+c]/[esp+10]; structured if(!big) form gets 480 B but rel 0.48; decl order permutations no effect.

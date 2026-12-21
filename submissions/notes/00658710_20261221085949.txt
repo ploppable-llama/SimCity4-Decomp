@@ -1,0 +1,1 @@
+00658710	noratheexplora	batch121-k: hash lookup as while(n && n->key!=key) 0.441, for/test-null forms 0.374 (orig keeps a separate test edx after the found exit, cl threads ours). Regalloc residue (e as &cell.z in ebx); skip.

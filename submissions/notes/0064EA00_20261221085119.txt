@@ -1,0 +1,1 @@
+0064EA00	noratheexplora	b121j: triage only. Best draft is wrong code besides volatile: loop counter i never initialised, the 4x12-byte loop tests a copy that never changes (infinite), and 006574A0 (static ReadPts(stream, vec*), file SUB12041511_006574A0_MU.cpp) is called with no args. A correct rewrite must be --merge'd into that file. Not attempted (size).

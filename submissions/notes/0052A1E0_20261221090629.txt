@@ -1,0 +1,1 @@
+0052A1E0	noratheexplora	m (b121): found path uses the loop's o (AddRef o; r=o) instead of re-reading n->val: 0.233->0.164. Left: it.ht spilled to the param slot and count in edi (orig keeps ht in edi, reloads this from stack, count in ecx). ++it variants (old-pointer, n=nx after, inline bucket_count in loop test, real while+break) all worse (0.21-0.39).

@@ -1,0 +1,1 @@
+00A6C808	noratheexplora	Skipped: calls 00A6B918 (dct64, 3773 B rough) with arguments in ecx, edx and eax, a register-convention callee that must be in the same file; do it together with 00A6B918.

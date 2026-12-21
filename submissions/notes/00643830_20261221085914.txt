@@ -1,0 +1,1 @@
+00643830	noratheexplora	batch121-k: aggregate initializer G35G_V3 q[4] = {{a->x,a->y+1.5f,a->z},{b->x,b->y+1.5f,b->z},{a->x,a->y-3.0f,a->z},{b->x,b->y,b->z}}; q[3].y -= 3 gives 0.170 (submitted). Left: orig loads a->y twice up front (fxch scheduling) and CSEs a->x/a->z for q[2]; q[3]=*b in the aggregate 0.377, struct copies 0.473, q[0].x refs 0.308.

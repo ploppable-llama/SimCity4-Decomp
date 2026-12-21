@@ -1,0 +1,1 @@
+0057F820	noratheexplora	m (b121): real MI class rewrite (SetState overriding the +4 interface, primary StartDeformation/EndDeformation slots) gives the same 0.202; case 7 as !a||!b first, if/else+break, both-return else, bool local ternary: no change (ternary 0.25). Left: orig hoists mov ecx,esi above the test and places SetState(8) first; edx vs eax in case 8 vcall.

@@ -1,0 +1,1 @@
+005A9E10	noratheexplora	b121j: rewrite on sibling 005AA3A0 (SUB12161046) declarations: 0.184. Lever: Pos* p = pos.s before the first Transform keeps pos.s in ebp. Left: original runs a counted loop (count = pos.f - p computed once, dec edi); an explicit size local gives the counted loop but swaps esi/edi (this/i) -> 0.30.

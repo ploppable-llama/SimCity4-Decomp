@@ -1,0 +1,1 @@
+00533090	noratheexplora	batch121-k: V3 with inline ctor/operator*/operator+/operator*= : d *= one/len; V3 r = d*maxd + pos gives 0.376 (submitted). Left: z not kept in st0 through the clamp (orig never spills z), init stores after first push, d.z fstp+fld. z-ternary forms 0.376-0.384; split t then +pos 0.512.

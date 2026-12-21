@@ -1,0 +1,1 @@
+00506DC0	noratheexplora	batch121-k: fixes-bug submitted (u.y computed before *out = u), rel 0.386; r in hi slot same. Left: orig stores out->z then reloads it for the length (ours keeps z in st0), ny/nz spilled to dead param slots a/lo, frame 0xc vs 0x18.

@@ -1,0 +1,1 @@
+007C1FD0	noratheexplora	m (b121): source branch order is ignored: view-first (which!=0&&which!=1), bool local, switch default-first/case-first all give the same layout (draw compute path falls into the clamp; orig: view compute path does) 0.497-0.509.

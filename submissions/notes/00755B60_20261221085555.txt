@@ -1,0 +1,1 @@
+00755B60	noratheexplora	batch121-k: flat E18*[a*3+n] table, Rows struct {r[3]}, ternary off + separate [a][2] stores: all 0.512 (a stays in ecx, orig ebx). Regalloc only; skip.

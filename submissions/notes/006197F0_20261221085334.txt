@@ -1,0 +1,1 @@
+006197F0	noratheexplora	b121j: four more operand orders of the dx<=dz branch ((b-a)*dz first, +a last, dz*(b-a), branch-2 swap) all compile identically (0.179); cl normalizes the sum, so the kept copy of hb (fld st(0) + extra fstp) is not an operand-order effect.

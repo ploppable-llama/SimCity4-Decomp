@@ -1,0 +1,1 @@
+004E92A0	noratheexplora	b121j: correct version submitted as fixes-bug (0.323): field-by-field pos/dir copies (V3 struct assignment gives 0.43, operator= 0.329), four clamps then four masks, prev=cur then cur fields. Left: original keeps 0 in ebp (zero-register CSE, unsolved) and puts the RP4 temp at esp+0x14 / clamp temps one slot higher.
