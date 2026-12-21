@@ -1,0 +1,1 @@
+0098F0A0	noratheexplora	Residue: original pops edi/esi before the final cmp (shared epilogue then two rets); ours duplicates the pops per return. Tried if(n==hdr) return 0 first, if(n!=hdr) return value, reversed ternary, result local, while loop, i declared outside: none better than 0.067.

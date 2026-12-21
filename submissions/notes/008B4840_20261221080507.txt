@@ -1,0 +1,1 @@
+008B4840	noratheexplora	b120h: residue = orig shares the mem-service holder slot with tmp list (frame 8 vs 0xc) and keeps tmp.head in esi from the loop compare across f148->v155() into the free; ~L20 as clear()+FreeNode2(head) (0.271) or holder inline in dtor (0.290) both worse than h=head first. Left: slot sharing/regalloc of the inlined list dtor.

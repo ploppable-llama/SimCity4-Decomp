@@ -1,0 +1,1 @@
+008EDF70	noratheexplora	Fixed store order (cur.x2 = 0 before Flush, as the asm): size now equal, rel 0.141. Left: WriteOut loop has p/i in ecx/eax instead of eax/ecx (pure regalloc); u32 index and &out[-4] spellings no better. Sibling JmpRel32 008EDEE0 may have the same late x2 store.

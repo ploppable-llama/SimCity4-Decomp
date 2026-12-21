@@ -1,0 +1,1 @@
+00947220	noratheexplora	Also tried scoping the random/start part and the area part in separate blocks (orig shares slots startX/firstColumn at ebp-8, startY/firstRow at ebp-4, r with ys at ebp-0x14): no change, 0.060. Same unsolved r-on-stack / 0xff-in-ebx (sar+and vs movzx bh) pattern as 00948719.

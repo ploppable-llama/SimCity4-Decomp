@@ -1,0 +1,1 @@
+0090B732	noratheexplora	On GimexCodec.cpp declarations: holder+file local (d), block-scoped holder (e), named new temp (f), early return (g) all stay 0.135; using ref.p directly is worse (0.296). Residue: original builds the cGimexFileRef in the dead 'name' param slot [ebp+8] (no push ecx frame); ours gets a frame slot. Known dead-param-slot pattern.

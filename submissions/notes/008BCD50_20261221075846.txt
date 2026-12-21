@@ -1,0 +1,1 @@
+008BCD50	noratheexplora	Residue: nextId for Attach loaded into ebx before host.p (ours eax/edx order), and id=nextId++ compared from memory [esp+0x10] in the original (ours compares a register copy). Tried: direct nextId arg (0.065), id=nextId; nextId=id+1 (0.153), field order of t (0.072). Draft 0.057 stays best.

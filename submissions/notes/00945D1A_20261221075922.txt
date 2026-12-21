@@ -1,0 +1,1 @@
+00945D1A	noratheexplora	Residue is one register choice: the saved vtable (ebx) is copied to eax in the original, edx in ours, for the voice->Fade call (+0x50) whose result feeds voice->Apply (+0x58). Not tried a rewrite on SndCellPlayer.cpp (it declares voice as cRZAutoRefCount and slot 0x50 as GetState(), which conflicts with the 3-arg call here).

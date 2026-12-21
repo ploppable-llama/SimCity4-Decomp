@@ -1,0 +1,1 @@
+009E1510	noratheexplora	Residue is only address CSE of buf: original recomputes lea for the FormatTime arg, for first (esi, hoisted before the call) and for end-buf; ours CSEs into esi. Single-expression call and &buf[0] spellings stay 0.071.

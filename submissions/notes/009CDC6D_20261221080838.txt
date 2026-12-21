@@ -1,0 +1,1 @@
+009CDC6D	noratheexplora	b120h: only residue: orig loads the vptr for the virtual Shutdown via [ecx] (this still in ecx), ours via [esi]. Tried win local, this->AsIGZWin(), static_cast<cIGZWin*>(this) (0.130, worse). Left: register choice of inlined AsIGZWin return.

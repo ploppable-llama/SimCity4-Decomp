@@ -1,0 +1,1 @@
+008038D0	noratheexplora	b120h: triage only: diffs are scattered regalloc over 500 lines (param reloads, cmp/test loop counters, constants in edi/esi), matching the earlier note; no localized region to fix. The 'virtual-call slots differ' packet warning is spurious (orig has many vtable calls).

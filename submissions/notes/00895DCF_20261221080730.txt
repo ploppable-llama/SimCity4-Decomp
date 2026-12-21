@@ -1,0 +1,1 @@
+00895DCF	noratheexplora	b120h: only residue is d+len formed by lea ecx,[esi+edi] instead of orig add edi,esi; tried len+d, &d[len], end local before Index(), int len, no ref local (0.256): none moves it. Left: lea-vs-add regalloc.

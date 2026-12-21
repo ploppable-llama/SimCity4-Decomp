@@ -1,0 +1,1 @@
+008FD998	noratheexplora	b120h: 0.268 -> 0.023 rewrite on 008FD76C twin decls (real hash_map, long life/now locals, inline sCacheBuf ctor). Left: orig drops entry.name ~cRZString vptr store at end (pair.first keeps it); out-of-line sCacheEntry ctor did not help; flag movzx scheduled 1 insn earlier in orig only when a1c=flag stored first (not taken).
