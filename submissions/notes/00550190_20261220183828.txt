@@ -1,0 +1,1 @@
+00550190	noratheexplora	b119 triage skip: remaining diff is stack-slot packing of the x87 temporaries (orig keeps the zero V3 default in a param slot, [esp+0x40]) and edi vs ebx for &pos; known float-scheduling/slot residue, not attempted (budget)

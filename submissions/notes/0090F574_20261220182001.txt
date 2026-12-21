@@ -1,0 +1,1 @@
+0090F574	noratheexplora	b119 triage: 1649 B printf formatter, start file now checks at rel 0.691 (recorded 0.555) with frame +4, flag-byte slots and the format-pointer register all different from the first instruction; needs a full rewrite of the flag/width/precision parser with real locals (orig keeps fmt in esi, args ptr in edi, flags at ebp+0x68..0x6c). Skipped for budget.

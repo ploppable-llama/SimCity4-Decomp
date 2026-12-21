@@ -1,0 +1,1 @@
+00810C00	noratheexplora	b119: switch spellings on the 0.158 draft: unsigned char tag 0.162, int tag 0.158 (same), cur = p + 1; switch (*p++) 0.230, cur = ++p; switch (p[-1]) 0.165. None gives sub ecx,0x82 + the shared loop-bottom reload; the block layout (cases 0x84/0x85/0xa0 after the epilogue) is still the residue.

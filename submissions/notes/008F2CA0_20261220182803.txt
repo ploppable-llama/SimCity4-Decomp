@@ -1,0 +1,1 @@
+008F2CA0	noratheexplora	b119 triage skip: callees 008F2AC0/2B40/2B90/2C10 are integrated as naked __asm in SWRastScan.cpp and read the caller's frame ([esp+0x2c]..), so this 1525 B caller must reproduce an exact stack layout plus 64-bit alldiv/allmul math; not attempted (budget)
