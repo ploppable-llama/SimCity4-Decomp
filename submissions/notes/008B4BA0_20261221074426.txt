@@ -1,0 +1,1 @@
+008B4BA0	noratheexplora	b120 triage skip: the list head copy at [esp+0x14] (stored together with vars.head at construction, reloaded for the loop end test and for the final RZSTLFree after clear 0x8B1770) is the remaining blocker already recorded (named head local tried, 0.50). A real STLport list would need clear() bound to 0x8B1770 (integrated as L23::clear), not attempted.

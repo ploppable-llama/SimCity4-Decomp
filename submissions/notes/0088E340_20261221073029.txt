@@ -1,0 +1,1 @@
+0088E340	noratheexplora	b120: 0.164 -> 0.110: blue as p.b = v & 0xf8 with ((p.b << 7) & 0x7c00) in the sum (not (v & 0xf8) << 7 in the struct) keeps the doubled masks and fixes the row-stride slots; 120 assignment/accumulate orders of the new spec all stay 0.110. Left: blue gets eax (orig: green in eax, blue in esi, summed last).

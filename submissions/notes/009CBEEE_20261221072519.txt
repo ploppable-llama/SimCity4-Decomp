@@ -1,0 +1,1 @@
+009CBEEE	noratheexplora	b120 agent f: 3 more variants (x at y-loop scope, x at function scope, nested if/else with push_back per arm 0.574) no change; residue still whole-function esi/edi swap (h/y) + x slot ebp-0x14 vs ebp-8 (orig x shares the pointCount CSE temp slot). Skip.

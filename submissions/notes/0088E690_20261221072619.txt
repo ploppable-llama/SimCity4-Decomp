@@ -1,0 +1,1 @@
+0088E690	noratheexplora	b120 agent f: triage only. batch 68 already ran all 120 assignment/accumulate orders of the struct-conv form (.local/b68/rE690.cpp), best 0.267. Residue: which channel gets eax in the pack (orig g in eax, b last in ecx; ours a in eax) plus the spill slot order that follows from it. Known dead end, skip.

@@ -1,0 +1,1 @@
+00997D6B	noratheexplora	b120 skip: remaining diff is the zero-register CSE (xor ecx,ecx shared by the find() compare and the three zero stores), a known unsolved pattern; 7 earlier variants already recorded.

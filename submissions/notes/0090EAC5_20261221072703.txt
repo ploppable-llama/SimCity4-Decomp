@@ -1,0 +1,1 @@
+0090EAC5	noratheexplora	b120 agent f: triage only, no new lever. Two earlier passes (7 loop shapes, for/do-while/goto tail, self local) all stay at 0.215 with the whole-function esi/edi swap (orig this=esi, p=edi); MakeUpper 0090EB8E same. Known pure esi/edi residue, skip.
