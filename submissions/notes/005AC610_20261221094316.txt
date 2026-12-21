@@ -1,0 +1,1 @@
+005AC610	noratheexplora	Early-return forms (if (!Get(...)) return; and if (!l) return;) to move the esi/edi pushes after the Get test are worse (0.445 / 0.502 vs 0.384): cl duplicates the holder release per return. Residue stays the prologue zero register (known zero-reg CSE) and res.p held in edi. Written from the binary only.

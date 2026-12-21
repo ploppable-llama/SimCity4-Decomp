@@ -1,0 +1,1 @@
+007A2C70	noratheexplora	Tried v.b[i] indexing without a row local (0.502) and BV &row = v.b[i] reference (0.411); both worse than the cached rows + i form (0.232). Left: orig derives the src row offset from the single row IV (&row->e + (-4 - v.b)) and reloads row->b via [esp+0x14]-4 in the inner loop. Written from the binary only.
