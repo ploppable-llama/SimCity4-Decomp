@@ -43,8 +43,9 @@ struct T1Cache   // TODO(layout): field roles guessed (same object as New_T1Cach
 
 long FixMul16(long a, long b);   // 0x008A1C52
 void T1AddZones(void *c, long scale, long *vals, int n, long x, Zone *z, int *outN);   // 0x008A35EA
-// (really a file-static of the hinting source that takes t in eax; it compiles that way
-// only next to its 8.5 KB body, which is not matched yet)
+// codegen-only: file-static taking t in eax -> plain cdecl extern, because cl only emits
+// that register convention next to the callee's 8.5 KB body (rough, rel 0.99) and no
+// extern declaration can express it; costs the push/add around the final call
 void T1HintDriver(T1Cache *t);   // 0x008A489C
 
 

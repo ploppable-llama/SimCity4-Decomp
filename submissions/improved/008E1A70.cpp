@@ -183,6 +183,8 @@ long cWinDrv77::WndProc(void *wnd, u32 msg, u32 wParam, long lParam)
 		}
 		return 0;
 	case 0x100:  // WM_KEYDOWN
+		// the binary sends this case straight to the shared prevProc tail (same as
+		// default); the source form is a guess: a break-only case is dropped by cl
 		return prevProc(wnd, msg, wParam, lParam);
 	case 0x113:  // WM_TIMER
 		if (wParam == 0x39a6)
