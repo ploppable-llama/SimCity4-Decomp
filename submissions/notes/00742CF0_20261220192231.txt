@@ -1,0 +1,1 @@
+00742CF0	noratheexplora	Tried a forceinline Lerp(const F8V&, const F8V&, float) on four F8V locals (0.545; interleaved a after n00/n10: 0.425), and interleaved plain operators with b/d temps (0.425): none beat the c_ copy draft (0.403). Left: the original's separate ascending slots for n00..n11 and x/y of the c0 normals kept on the FPU.

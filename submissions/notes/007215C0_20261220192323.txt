@@ -1,0 +1,1 @@
+007215C0	noratheexplora	Tried: assigned (not initialised) equal_range pair after the net local (0.448), p declared before the loop (0.444), p != 0 test + speed decl before Start (0.444). Zero still in ebx and net spilled (orig zero in ebp, net in ebx). Dead-code WARNING is a false positive (return inside if).

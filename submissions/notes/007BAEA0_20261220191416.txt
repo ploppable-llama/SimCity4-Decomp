@@ -1,0 +1,1 @@
+007BAEA0	noratheexplora	agent7 b119: still blocked only on 007BA9D0's fail-block layout (combined file matches 7BAEA0); 3 more layout variants on 7BA9D0 gave no change, see its note.

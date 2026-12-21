@@ -1,0 +1,1 @@
+00603300	noratheexplora	agent7 b119: if(flag && DAT_00b43cdc){cv=global; old=global->s11()...} 0.005 same; cv declared before if(flag && cv) 0.016; reload-in-block with cv after old 0.008; GetCv() for s11 and last s10 0.071. test ecx/mov edi order remains.

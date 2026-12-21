@@ -1,0 +1,1 @@
+0082A010	noratheexplora	rel 0.493->0.418: loop body as one expression with masks inline + case 7/8/9/default as chained b=g=r=a=N (case 8/9 fall to default). Left: original keeps r,g in stack slots [0x10]/[0x14] and b in edi (switch bound 5 reused), ours keeps them in regs; mask computation order/regs differ. Tried int locals, case store order, pointer loop: worse.

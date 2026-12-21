@@ -1,0 +1,1 @@
+00677510	noratheexplora	agent7 b119: true callee return type float (integrated PRM_0067BBA0_M.cpp: float __cdecl) instead of double: still 0.017, same ecx/eax/edx choice at the three call sites.

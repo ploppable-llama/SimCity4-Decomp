@@ -1,0 +1,1 @@
+006E9980	noratheexplora	agent7 b119: mgr AddRef/Release (vtable +4/+8) as a scoped holder struct (ctor AddRef, dtor Release, Get via operator->): direct args 0.191, named x/y locals 0.020, lot->occ assigned directly 0.191. x/vptr eax/edx swap unchanged.
