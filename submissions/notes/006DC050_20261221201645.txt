@@ -1,0 +1,1 @@
+006DC050	noratheexplora	b124 n: real std::list<Producer> iterator loop (declared at top 0.010, in the for 0.026), badCount before mgr 0.021: the fmul/fstp scale scheduling around the list head load is unchanged. Written from the binary only.

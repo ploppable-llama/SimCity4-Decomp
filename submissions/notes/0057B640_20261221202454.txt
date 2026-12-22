@@ -1,0 +1,1 @@
+0057B640	noratheexplora	b124 n: real std::list<cRZAutoRefCount<fire>> + std::set<unsigned long> rewrite again 0.54-0.58 (set erase body is inlined, this/fire/head take other registers); 0.030 draft stays. Written from the binary only.
