@@ -1,0 +1,1 @@
+0054FA10	noratheexplora	b124 jj: full rewrite on std::list<cSC4TrafficAutomaton *>, named interfaces: same code as before, only the ebx/ebp swap (occupant vs cell/path) is left. Early returns, path declared at the top, path in the if condition, && chain, unsigned path: identical 0.086; cached end(): 0.145. Written from the binary only.
