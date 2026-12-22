@@ -1,0 +1,1 @@
+00449010	noratheexplora	batch124 l: no gain. Real SC4AudioPreferences ctor (init list, chained zero assignment, asm order, memset as a plain call) stays 0.242: cl moves the two zero stores and the first call's pushes above the byte/0x400 stores. The recorded 0.175 draft is wrong code (stores after return). Written from the binary only.

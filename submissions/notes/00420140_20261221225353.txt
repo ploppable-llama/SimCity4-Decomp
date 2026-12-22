@@ -1,0 +1,1 @@
+00420140	noratheexplora	batch124 l: no gain on 0.391. Tried setter helper called in every case (0.581), explicit default newMood = m, in-place m with cases 2/4/default, if/else chain (0.410, no table). cl always keeps m in eax for the default path; the original reloads it from [esp+4]. Written from the binary only.
