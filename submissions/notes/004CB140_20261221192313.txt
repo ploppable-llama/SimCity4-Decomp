@@ -1,0 +1,1 @@
+004CB140	noratheexplora	b124: full rewrite on real types (std::list<cRZAutoRefCount<T>, service alloc 0xb20d58>, RAII, no gotos): cl calls the list ctor instead of inlining it (as noted before), rel 0.54; best stays the hand-list draft at 0.006. Written from the binary only.

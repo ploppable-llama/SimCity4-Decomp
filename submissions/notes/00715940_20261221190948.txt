@@ -1,0 +1,1 @@
+00715940	noratheexplora	b124: 14 more forms of the two shift counts (uchar/char/ushort/&0xff/&7 casts, layer*4 vs layer<<2 per side, two statements, inline SetMask member with uchar or char layer): best stays 0.005, others 0.04-0.2. Left: extra xor ecx,ecx before mov cl,bl / shl cl,2. Written from the binary only.
