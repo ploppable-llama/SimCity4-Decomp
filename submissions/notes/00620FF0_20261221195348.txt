@@ -1,0 +1,1 @@
+00620FF0	noratheexplora	b124f: no gain (0.829 against the recorded 0.658). EdgeFlag(edge) returning unsigned char or bool, SetEdge(edge, direction, flag) inline, byte flag with <<= and |=: all five compile to the same code, with the shift result in ebx and dl = 1 cached. The original works in al and pushes edi late. Written from the binary only.

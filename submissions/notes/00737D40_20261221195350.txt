@@ -1,0 +1,1 @@
+00737D40	noratheexplora	b124f: no gain (0.582 against the recorded 0.552). std::vector<cOverlay> element, rect local from an accessor returning by value, by-value rect parameter, assignment and 4-int ctor all give the same code: the stores are not sunk into the branch and this stays in ecx. Written from the binary only.
