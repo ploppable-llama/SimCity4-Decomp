@@ -6,11 +6,11 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
-// cIGZString / cRZString copied from ep1/include (cIGZString made novtable: the original stores only the cRZString vptr)
+// cIGZString / cRZString copied from ep1/include
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 
-class __declspec(novtable) cIGZString : public cIGZUnknown
+class cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -120,12 +120,6 @@ class cSC4App
 public:
 	bool AddDynamicLibraryByPath(const cIGZString &path, bool ignoreSettings);
 };
-// codegen-only: explicit specialisations declared without a body, because the original calls these instantiations out of line.
-namespace std
-{
-template <> string operator+ <char, char_traits<char>, allocator<char> >(const string &left, const string &right);   // 0x408AE0
-template <> bool operator== <char, char_traits<char>, allocator<char> >(const string &left, const char *right);      // 0x418A40
-}
 #pragma code_seg(".text$0044EAF0")
 bool cSC4App::AddDynamicLibraryByPath(const cIGZString &path, bool ignoreSettings)
 {

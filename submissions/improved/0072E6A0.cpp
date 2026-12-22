@@ -36,8 +36,7 @@ struct cSC4CellRegionBool
 };
 struct CellRectIterator
 {
-	// codegen-only: __forceinline; plain inline leaves this constructor out of line, the original inlines it
-	__forceinline CellRectIterator(const CellRect &rect)
+	inline CellRectIterator(const CellRect &rect)
 		: bounds(rect.left, rect.top, rect.right, rect.bottom)
 	{
 		if (bounds.right < bounds.left) bounds.right = bounds.left;

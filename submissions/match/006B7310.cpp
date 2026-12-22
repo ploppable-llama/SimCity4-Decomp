@@ -6,7 +6,7 @@
 struct IntVector : std::vector<int> {
   void resize(unsigned count, const int &value);   // 0049FC70
 };
-struct __declspec(novtable) PrimaryInterface { virtual void vfn_0x00(); };
+struct PrimaryInterface { virtual void vfn_0x00(); };
 struct Interface_0x04 { Interface_0x04() {} virtual void vfn_0x04_0x00(); };
 struct Interface_0x08 { Interface_0x08() {} virtual void vfn_0x08_0x00(); };
 // TODO(layout): the class is not named; member element types are guesses, offsets and sizes are not.

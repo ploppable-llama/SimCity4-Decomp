@@ -44,22 +44,6 @@ public:
 };
 
 
-// codegen-only: the range constructor copies with a byte loop in the original
-// (0x408420 and its inlined copies); the shared STLport header calls memmove.
-// Written after 0x408420's code, not byte-verified here.
-namespace std
-{
-	template <> template <>
-	inline void basic_string<char, char_traits<char>, allocator<char> >::_M_range_initialize(char *first, char *last, const forward_iterator_tag &)
-	{
-		ptrdiff_t length = last - first;
-		_M_allocate_block(length + 1);
-		_M_finish = __copy(first, last, _M_start, random_access_iterator_tag(), (ptrdiff_t *)0);
-		_M_terminate_string();
-	}
-}
-
-
 // The shared cRZString.h class with the default and std::string constructors
 // inline, as this function expands them.
 // codegen-only: the string copy constructor, kept out of line like the

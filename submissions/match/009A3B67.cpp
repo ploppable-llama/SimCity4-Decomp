@@ -7,9 +7,8 @@
 // out each overload group in reverse).
 #include "gzcom.h"
 
-// codegen-only: a copy of cIGZString.h with novtable added, because the original constructors store only
-// the cRZString vtable (no interface vtable store before it).
-class __declspec(novtable) cIGZString : public cIGZUnknown
+// copy of cIGZString.h
+class cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;

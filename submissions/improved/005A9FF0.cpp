@@ -1,17 +1,16 @@
 #include <vector>
 #include <math.h>
 #pragma intrinsic(sqrt)
-// codegen-only: __forceinline on the vector operators and Distance; the original has them all inline
 struct cS3DVector3
 {
 	float x, y, z;
 	cS3DVector3() {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	__forceinline cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	__forceinline cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	__forceinline cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
+	inline cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
+	inline cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
+	inline cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
 };
-__forceinline float Distance(const cS3DVector3 &p, const cS3DVector3 &q)
+inline float Distance(const cS3DVector3 &p, const cS3DVector3 &q)
 {
 	float dx = p.x - q.x;
 	float dy = p.y - q.y;
@@ -23,8 +22,8 @@ struct cS3DVector2
 	float x, y;
 	cS3DVector2() {}
 	cS3DVector2(float x_, float y_) : x(x_), y(y_) {}
-	__forceinline cS3DVector2 operator+(const cS3DVector2 &o) const { return cS3DVector2(x + o.x, y + o.y); }
-	__forceinline cS3DVector2 operator*(float s) const { return cS3DVector2(x * s, y * s); }
+	inline cS3DVector2 operator+(const cS3DVector2 &o) const { return cS3DVector2(x + o.x, y + o.y); }
+	inline cS3DVector2 operator*(float s) const { return cS3DVector2(x * s, y * s); }
 };
 struct Triangle { int corner[3]; };
 struct cTriangleSplitter

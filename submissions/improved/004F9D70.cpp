@@ -21,7 +21,7 @@ struct AR {
 struct Mgr;
 struct MgrRef {
     Mgr *p;
-    __forceinline MgrRef& operator=(Mgr* o);
+    inline MgrRef& operator=(Mgr* o);
 };
 struct Snd {
     int ref; unsigned key; unsigned id; AR a0c; AR a10; MgrRef mgr; int a18;
@@ -92,7 +92,7 @@ struct Curve { float Get(float v); };
 struct Pool {
     int x; struct H { char p[8]; void *free; int used; } *h;
     void *TakeBlock();
-    __forceinline void* Alloc() {
+    inline void* Alloc() {
         void* p = h->free;
         if (!p) p = TakeBlock();
         h->free = *(void**)p;
@@ -163,7 +163,7 @@ struct Mgr {
     }
     bool Start(unsigned key, unsigned id, unsigned char flags);
 };
-__forceinline MgrRef& MgrRef::operator=(Mgr* o)
+inline MgrRef& MgrRef::operator=(Mgr* o)
 {
     Mgr* old = p;
     if (o != old) {

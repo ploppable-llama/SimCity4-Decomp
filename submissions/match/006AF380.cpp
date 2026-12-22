@@ -38,7 +38,7 @@ struct cSC4SimGridUint8 {
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual tCellMap *GetCells();                       // +0x60
 };
-__forceinline int ClampToByte(float value)
+inline int ClampToByte(float value)
 {
 	float biased = value + 12582912.0f;                     // rounds; the integer is left in the low mantissa bits
 	int result = *reinterpret_cast<int *>(&biased) - 0x4b400000;

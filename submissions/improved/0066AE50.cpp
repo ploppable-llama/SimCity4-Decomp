@@ -7,10 +7,10 @@
 
 #ifdef SC4_MODEL_RZSTRING_NV
 // (game-code lineage: the interface's base has no vtable store either)
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
+class cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
+class cIGZString : public cIGZUnknownNV
 #else
-class __declspec(novtable) cIGZString : public cIGZUnknown
+class cIGZString : public cIGZUnknown
 #endif
 {
 public:

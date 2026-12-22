@@ -79,7 +79,7 @@ struct cSC4PollutionSimulator
 	float recyclingEffect;
 	void CalculateRecyclingCenterEffect();
 };
-__forceinline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
+inline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
 
 #pragma code_seg(".text$006E6DA0")
 void cSC4PollutionSimulator::CalculateRecyclingCenterEffect()

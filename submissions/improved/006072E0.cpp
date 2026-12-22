@@ -36,13 +36,7 @@ struct Vec2
 	Vec2(const Vec2 &o) : x(o.x), z(o.z) {}
 };
 
-namespace std
-{
-	// codegen-only: the element loop of vector<Vec3>::erase stays a call, as in the original (0x00506280)
-	Vec3 *__copy(Vec3 *first, Vec3 *last, Vec3 *result, const random_access_iterator_tag &, ptrdiff_t *);
-}
-
-__forceinline float Dot(const Vec3 &a, const Vec3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline float Dot(const Vec3 &a, const Vec3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 struct cRZTime
 {

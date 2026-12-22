@@ -6,11 +6,11 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
-// cIGZString / cRZString copied from ep1/include (cIGZString made novtable: the original stores only the cRZString vptr)
+// cIGZString / cRZString copied from ep1/include
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 
-class __declspec(novtable) cIGZString : public cIGZUnknown
+class cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;

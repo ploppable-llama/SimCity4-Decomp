@@ -280,8 +280,7 @@ bool cSC4WinLotConfigurationEditor::DoSelectBuildingFamiliesUI(IdVector &chosen,
 {
 	bool result = false;
 	cGZPersistResourceKey key(0, 0x96a006b0, 0xe9263d4f);
-	void *parent = gMainWindow;
-	cIGZWin *window = CreateWindowFromScript(key, parent, 0x89264bf9);
+	cIGZWin *window = CreateWindowFromScript(key, gMainWindow, 0x89264bf9);
 	if (window)
 	{
 		cIGZWinGrid *grid;
@@ -361,3 +360,4 @@ bool cSC4WinLotConfigurationEditor::DoSelectBuildingFamiliesUI(IdVector &chosen,
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// improves: 004827D0

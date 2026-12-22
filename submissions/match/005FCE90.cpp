@@ -6,11 +6,11 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
-// cIGZString / cRZString copied from ep1/include (cIGZString made novtable: the original stores only the cRZString vptr)
+// cIGZString / cRZString copied from ep1/include
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 
-class __declspec(novtable) cIGZString : public cIGZUnknown
+class cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -127,12 +127,6 @@ struct IScriptStack
 	virtual bool IsNil(int index);                              // +0x128
 };
 typedef std::vector<cRZString> StringVector;
-// codegen-only: explicit specialisations declared without a body, because the original calls these instantiations out of line.
-namespace std
-{
-template <> cRZString *vector<cRZString>::erase(cRZString *first, cRZString *last);   // 0x4863F0
-template <> void vector<cRZString>::resize(size_type count);                          // 0x5C87A0
-}
 #pragma code_seg(".text$005FCE90")
 bool ReadTableAsArray(IScriptStack *stack, StringVector &values, int tableIndex)
 {

@@ -70,15 +70,7 @@ struct sFlamePoint
 class FlameVector : public std::vector<cSC4Flame *>
 {
 public:
-	// codegen-only: the body of 0x49FC70 is visible (from its integrated source) and noinline, because the
-	// original calls it but knows that the fill value does not escape (it shares a slot with a later local).
-	__declspec(noinline) void resize(size_t count, cSC4Flame *const &value = 0)
-	{
-		if (count < size())
-			erase(begin() + count, end());
-		else
-			insert(end(), count - size(), value);
-	}
+	void resize(size_t count, cSC4Flame *const &value = 0);   // 0x49FC70
 };
 struct cISC4Simulator { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual int GetSimMode(); };                       // +0x58
 struct cISC4Occupant { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual uint32_t GetType(); };                      // +0x1c

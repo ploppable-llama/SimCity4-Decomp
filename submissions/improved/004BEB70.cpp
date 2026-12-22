@@ -22,7 +22,7 @@ struct cISC4City { V16 V16 V4 V4 virtual cISC4OccupantManager *GetOccupantManage
 struct cISTETerrain { V4 V1 V1 virtual float GetCellSize(); virtual int GetCellCountX(); virtual int GetCellCountZ(); };                  // +0x1c, +0x20
 struct cISC4DemolitionManager { V4 V1 V1 virtual bool Demolish(int commit, cCellRect *cells, int arg3, int flags, int arg5, int arg6, int cost, int arg8, int arg9, int arg10, int arg11); };   // +0x18
 struct cRZCellMapBase { virtual void Clear(); int fields[4]; ~cRZCellMapBase(); };                               // dtor 00441A60
-struct cRZCellMapBool : cRZCellMapBase { cRZCellMapBool(int width, int height, const bool &fill); virtual void Clear(); __forceinline ~cRZCellMapBool() {} };   // 004422A0
+struct cRZCellMapBool : cRZCellMapBase { cRZCellMapBool(int width, int height, const bool &fill); virtual void Clear(); inline ~cRZCellMapBool() {} };   // 004422A0
 struct cLotConfigurationMap { V4 V4 virtual cISC4LotConfiguration *GetLotConfiguration(int lotID); };             // +0x20
 extern cISC4City *g_b43cec;
 extern cISTETerrain *g_b43cf4;

@@ -92,7 +92,7 @@ public:
     cRZAutoRefCount() : mObj(0) {}
     ~cRZAutoRefCount() { if (mObj) mObj->Release(); }
     cRZAutoRefCount &operator=(const cRZAutoRefCount &other);
-    __forceinline void **AsPPVoid()
+    inline void **AsPPVoid()
     {
         if (mObj) { T *old = mObj; mObj = 0; old->Release(); }
         return (void **)&mObj;

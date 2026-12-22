@@ -25,15 +25,14 @@ struct Vec3
 	Vec3(const Vec3 &o) : x(o.x), y(o.y), z(o.z) {}
 	Vec3 &operator=(const Vec3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-// codegen-only: __forceinline on the vector helpers, because with plain inline cl leaves calls that the original does not have
-__forceinline Vec3 operator-(const Vec3 &a) { return Vec3(-a.x, -a.y, -a.z); }
-__forceinline Vec3 operator*(const Vec3 &a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
-__forceinline float Dot(const Vec3 &a, const Vec3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-__forceinline Vec3 Cross(const Vec3 &a, const Vec3 &b)
+inline Vec3 operator-(const Vec3 &a) { return Vec3(-a.x, -a.y, -a.z); }
+inline Vec3 operator*(const Vec3 &a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
+inline float Dot(const Vec3 &a, const Vec3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline Vec3 Cross(const Vec3 &a, const Vec3 &b)
 {
 	return Vec3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-__forceinline Vec3 Normalized(const Vec3 &a)
+inline Vec3 Normalized(const Vec3 &a)
 {
 	float scale = kOne / (float)sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
 	return Vec3(a.x * scale, a.y * scale, a.z * scale);

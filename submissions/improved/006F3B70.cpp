@@ -101,8 +101,7 @@ void cSC4PropDeveloper::HandleInsertOccupant(cISC4Occupant *occupant)
 		if (occupant->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&switchedProp)))
 		{
 			switchedProps.push_back(switchedProp);
-			bool on = switchedOn != 0;
-			int state = on;
+			int state = switchedOn != 0;
 			if (switchedProp->GetState() != state)
 			{
 				if (state == 1)
@@ -211,3 +210,4 @@ void cSC4PropDeveloper::HandleInsertOccupant(cISC4Occupant *occupant)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// improves: 006F3B70
