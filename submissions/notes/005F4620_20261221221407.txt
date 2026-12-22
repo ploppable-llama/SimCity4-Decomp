@@ -1,0 +1,1 @@
+005F4620	noratheexplora	MATCH by --merge into the callee's integrated file (GM1717_005F4480_MU.cpp): with the body of 005F4480 visible cl knows the vector does not escape and keeps _M_finish in edi across push_back. The callee takes a real std::vector and returns bool. Loop header 'for (int i = 0, count = ...)' gives the zeroing before GetCount. Written from the binary only.
