@@ -1,0 +1,1 @@
+00923AE5	noratheexplora	batch124 agent o: critical section as a real class member at 0x28 instead of a byte buffer, and the body of PostChange2 (0x9226C9) visible: both still 0.009, inc [esi+0x14] before the vtable load. Written from the binary only.

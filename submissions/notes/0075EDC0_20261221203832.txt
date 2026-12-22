@@ -1,0 +1,1 @@
+0075EDC0	noratheexplora	batch124 agent o: real std::map<int,Info(ctor)> with visible bodies; Info(d,0) assigned through a reference taken after operator[], through a named local, and default-ctor local then p = d: all give xor edi,edi before the call (0.018); field stores keep mov [eax+4],0 (0.013). Written from the binary only.

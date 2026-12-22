@@ -1,0 +1,1 @@
+007D6320	noratheexplora	batch124 agent o: the two words {flags, mask} at 0x88 and 0xcc as real 21/4/7 bitfield members (constants before or after the count field), and mcc = const early then |= at the end: all give the same code, 0.022; only the and/shl/or scheduling of the second word left. Written from the binary only.
