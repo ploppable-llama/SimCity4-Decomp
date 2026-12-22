@@ -1,0 +1,1 @@
+00917BCB	noratheexplora	b124: copy part and scan loop as forceinline helpers (length/max by value and by const ref), separate walking local p, for(char c=*q;c;c=*++q) and while((c=*q)): 0.299-0.459, none better; left: path copy in ebx with lastSep in the dead path arg slot, c memory-homed and loaded at the loop test. Written from the binary only.

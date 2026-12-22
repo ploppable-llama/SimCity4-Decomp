@@ -1,0 +1,1 @@
+009BCE3D	noratheexplora	b124: height difference through a forceinline helper with a named height (0.340), as a local before SetArea (0.291), and with balanced constants (H-1-h+1, (H+1)-(h+1), ...: all fold, 0.209) do not give left-first evaluation; pointer/!=0 spellings of the a/b tests change nothing (orig keeps a second test eax,eax for a). Written from the binary only.

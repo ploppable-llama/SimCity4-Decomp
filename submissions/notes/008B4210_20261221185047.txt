@@ -1,0 +1,1 @@
+008B4210	noratheexplora	b124: FindInfo as a forceinline member and list members Begin/End/PushBack(Insert reads position->prev before the stores) fix the insert order: 0.242 -> 0.227. Left: only shrink-wrapping (orig pushes ebx/edi at entry, ours after the info test); conditional-expression find 0.358, single bool result 0.477. Written from the binary only.
