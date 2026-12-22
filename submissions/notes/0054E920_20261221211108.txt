@@ -1,0 +1,1 @@
+0054E920	noratheexplora	Batch 124q: also tried a decoded lane struct with ctor (0.272), bitfield view of key (0.136), inline TypeOf/SubOf accessors (0.391), early return on null network and on short path (0.136 each). The ebp/edi swap of network pointer vs type remains. Written from the binary only.
