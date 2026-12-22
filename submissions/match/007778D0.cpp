@@ -1,0 +1,291 @@
+#include <vector>
+#define GZ_UNKNOWN_NOVTABLE
+#include <string.h>
+#include <string>
+#include "gzcom.h"
+// cIGZString / cRZString copied from ep1/include (cIGZString made novtable: the original stores only the cRZString vptr)
+// cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
+// out each overload group in reverse).
+
+class __declspec(novtable) cIGZString : public cIGZUnknown
+{
+public:
+	virtual void FromChar(const char *otherStr) = 0;
+	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
+	virtual const char *ToChar() const = 0;
+	virtual const char *Data() const = 0;
+	virtual uint32_t Strlen() const = 0;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
+	virtual cIGZString &operator=(const cIGZString &other) = 0;
+	virtual void Copy(const cIGZString &src) = 0;
+	virtual void Resize(uint32_t newLength) = 0;
+	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Append(const cIGZString &src) = 0;
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
+	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual void Sprintf(const char *format, ...) = 0;
+};
+// cRZString: the framework's cIGZString implementation over an STLport string.
+// Layout (from the inline constructors in game code): cIGZString vptr
+// (vtable 0x00A80810), the string at +4, the reference count at +0x10.
+
+class cRZString : public cIGZString, public std::string
+{
+public:
+	cRZString();   // 0x578390
+	// (with its default arguments, also the copy constructor)
+	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
+		: std::string(src, position, count), refCount(0) {}   // inline (ix1, 26 Nov): out-of-line COMDAT copy at 0x408BE0
+	// (inline, with an inline operator=: the original's temporaries built
+	// from const char * drop the destructor's vptr store, which only an
+	// inline body lets cl do; the game-code copies at 0x408480 and
+	// 0x4D7ED0 are out-of-line copies of these)
+	cRZString(const char *src) : std::string(src), refCount(0) {}
+	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
+	cRZString(const std::string &src);   // 0x00408B90
+	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
+	cRZString(const char *src, uint32_t length);
+	cRZString(const cIGZString &src) : std::string(src.Data(), src.Strlen()), refCount(0) {}
+	virtual __forceinline ~cRZString() {}   // codegen-only: __forceinline, the original inlines it here
+
+	void MakeLower();
+
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+
+	virtual void FromChar(const char *otherStr);
+	virtual void FromChar(const char *otherStr, uint32_t length);
+	virtual const char *ToChar() const;
+	virtual const char *Data() const;
+	virtual uint32_t Strlen() const;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual cIGZString &operator=(const cIGZString &other);
+	virtual void Copy(const cIGZString &src);
+	virtual void Resize(uint32_t newLength);
+	virtual cIGZString &Append(const char *src, uint32_t srcLen);
+	virtual cIGZString &Append(const cIGZString &src);
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Erase(uint32_t position, uint32_t length);
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual void Sprintf(const char *format, ...);
+
+protected:
+	uint32_t refCount;
+};
+// A pixel format passed by value.
+struct tSurfaceFormat { int type, flags; tSurfaceFormat(int t, int f) : type(t), flags(f) {} tSurfaceFormat(const tSurfaceFormat &o) : type(o.type), flags(o.flags) {} };
+class cIGZFont
+{
+public:
+	virtual void vfn_0x00();
+	virtual unsigned AddRef();   // +0x4
+	virtual unsigned Release();   // +0x8
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
+	virtual int GetHeight();   // +0x8C
+};
+class cIGZFontSystem
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual cIGZFont *GetFont(unsigned id);   // +0x14
+};
+class cIGZBuffer
+{
+public:
+	virtual void vfn_0x00();
+	virtual unsigned AddRef();   // +0x4
+	virtual unsigned Release();   // +0x8
+	virtual bool Init(int width, int height, tSurfaceFormat format);   // +0xC
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74();
+	virtual int GetColor(int red, int green, int blue);   // +0x78
+};
+class cIGZGraphicSystem
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
+	virtual bool CreateBuffer(cIGZBuffer **buffer);   // +0xC
+};
+class cIGZMessageServer
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void AddNotification(void *target, unsigned message);   // +0x14
+};
+class cIGZTexture
+{
+public:
+	virtual void vfn_0x00();
+	virtual unsigned AddRef();   // +0x4
+	virtual unsigned Release();   // +0x8
+};
+cIGZFontSystem *GetFontSystem();            // 0x913C72
+extern cIGZMessageServer *gMessageServer;   // 0xB43CCC
+extern cIGZGraphicSystem *gGraphicSystem;   // 0xB43C9C
+template <class T> class cRZAutoRefCount
+{
+public:
+	T *object;
+	cRZAutoRefCount &operator=(T *other)
+	{
+		T *old = object;
+		if (other != old)
+		{
+			if (other)
+				other->AddRef();
+			object = other;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	T **AsPtr()
+	{
+		T *old = object;
+		if (old)
+		{
+			object = 0;
+			old->Release();
+		}
+		return &object;
+	}
+	T *operator->() const { return object; }
+	operator T *() const { return object; }
+};
+class cTextureRef { public: cIGZTexture *object; void Set(cIGZTexture *other); };   // 0x5447B0
+class cTextureResource
+{
+public:
+	cTextureResource(unsigned type, unsigned group, unsigned instance, bool a, int b);   // 0x602B70
+	~cTextureResource();                                                                 // 0x602BE0
+	void *vftable;
+	cIGZTexture *object;
+	char pad_0x08[0x28];
+};
+class cRandom { public: cRandom(int seed); char pad_0x00[0x18]; };   // 0x913A5C
+class cRZTimer { public: void Restart(); void SetElapsedTime(float milliseconds); char pad_0x00[0x18]; };   // 0x8905C4, 0x890501
+bool LoadStringResource(cRZString *out, unsigned group, unsigned instance, int flags);    // 0x603040
+void ShuffleStrings(cRZString *first, cRZString *last, cRandom *random);                  // 0x777700
+// Declared without a body: the original calls this instantiation out of line.
+namespace std { template <> void vector<cRZString>::push_back(const cRZString &value); }  // 0x4522F0
+class cTextTicker
+{
+public:
+	void Init();
+	void Shutdown();                            // 0x777760
+	int Width() const { return right - left; }
+	int Height() const { return bottom - top; }
+	char pad_0x00[0xc];
+	cRZAutoRefCount<cIGZBuffer> buffer;         // +0x0C
+	char pad_0x10[8];
+	cRZAutoRefCount<cIGZFont> titleFont;        // +0x18
+	cRZAutoRefCount<cIGZFont> textFont;         // +0x1C
+	std::vector<cRZString> messages;            // +0x20
+	char pad_0x2c[0x68 - 0x2c];
+	int colors[4];                              // +0x68
+	int left, top, right, bottom;               // +0x78
+	char pad_0x88[4];
+	int margin;                                 // +0x8C
+	char pad_0x90[4];
+	int lineHeight;                             // +0x94
+	cTextureRef texture;                        // +0x98
+	char pad_0x9c[4];
+	cRZTimer timer;                             // +0xA0
+	bool initialized;                           // +0xB8
+	bool alternateColors;                       // +0xB9
+};
+#pragma code_seg(".text$007778D0")
+void cTextTicker::Init()
+{
+	if (initialized)
+		return;
+	initialized = true;
+	gMessageServer->AddNotification(this, 0x26d31ec0);
+	titleFont = GetFontSystem()->GetFont(0xa9c7973);
+	textFont = GetFontSystem()->GetFont(0x4a9c7970);
+	if (titleFont && textFont)
+	{
+		lineHeight = titleFont->GetHeight() * 2 + textFont->GetHeight() + margin + 0xf;
+		cIGZGraphicSystem *graphicSystem = gGraphicSystem;
+		if (!graphicSystem->CreateBuffer(buffer.AsPtr()))
+		{
+			Shutdown();
+			return;
+		}
+		if (!buffer->Init(Width(), Height(), tSurfaceFormat(1, 0)))
+		{
+			Shutdown();
+			return;
+		}
+		if (alternateColors)
+		{
+			colors[0] = buffer->GetColor(0xff, 0, 0);
+			colors[3] = buffer->GetColor(0xff, 0xff, 0xff);
+		}
+		else
+		{
+			colors[0] = buffer->GetColor(0xff, 0xff, 0xff);
+			colors[1] = buffer->GetColor(0x8a, 0x96, 0xbe);
+			colors[2] = buffer->GetColor(0x76, 0x81, 0xa3);
+			colors[3] = buffer->GetColor(0xbb, 0xcc, 0xcc);
+		}
+		{
+			cTextureResource resource(0x856ddbac, 0x6a1eed2c, 0x4a2805ff, true, 0);
+			if (!resource.object)
+			{
+				Shutdown();
+				return;
+			}
+			texture.Set(resource.object);
+		}
+		cRZString message;
+		unsigned instance = 0xa6deb35;
+		while (LoadStringResource(&message, 0x4a5cb171, instance, 0))
+		{
+			messages.push_back(message);
+			++instance;
+		}
+		cRandom random(-1);
+		ShuffleStrings(messages.begin(), messages.end(), &random);
+		timer.Restart();
+		timer.SetElapsedTime(1000.0f);
+	}
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
