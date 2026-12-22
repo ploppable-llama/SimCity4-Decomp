@@ -202,7 +202,7 @@ public:
 	bool SerialWrite(cIGZPersistResource &resource, cIGZPersistDBSerialRecord &record);
 };
 static const char kBinaryExemplarTag[8] = { 'E', 'Q', 'Z', 'B', '1', '#', '#', '#' };   // 0xAAF390, no terminator
-void TrimTrailingZeros(char *text);                             // 0x0067C2B0
+void TrimTrailingZeros(char *text);                             // 0x0067C2B0 (also takes the length, in eax)
 
 #pragma code_seg(".text$0067C590")
 static __declspec(noinline) bool WriteKeyText(cIGZPersistDBSerialRecord &record, const cRZString &name, const sResourceKey &key)
