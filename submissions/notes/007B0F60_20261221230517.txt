@@ -1,0 +1,1 @@
+007B0F60	noratheexplora	Members and the posted message as cRZAutoRefCount (assignment = 0), early return, loop-scope indices: all still 0.338, shape 0, only this esi/edi swapped. Do not retry without a new register lever. Written from the binary only.

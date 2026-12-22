@@ -1,0 +1,1 @@
+0061C800	noratheexplora	Real std::vector<NetworkPart> with PartVertex vertices[3] {pos, colour, uv}: unrolled statements, vertex references, colour setter all 0.483; for loops 0.52/0.62, member-wise operator= 0.493. The original re-reads indices[k] between the position and the uv copy (no CSE); no form found that blocks that CSE. Written from the binary only.

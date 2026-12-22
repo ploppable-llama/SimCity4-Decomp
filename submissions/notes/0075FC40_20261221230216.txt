@@ -1,0 +1,1 @@
+0075FC40	noratheexplora	With the correct 2.0f: weights as forceinline Weights(t,&..)/Slopes(t,&..) 0.344, eight by-value inline functions 0.357, Vec2 pos/dir 0.462, float w[4],d[4] 0.489, local struct 0.359. Still the slot puzzle (w3@0x10 w2@0x14 w1@0x18, 0x1c unused, d0@0x20 d1@0x24, d2 in t's slot). Written from the binary only.
