@@ -1,0 +1,1 @@
+009C9A90	noratheexplora	b124: 12 more shapes (rect 4-arg ctor, rect fields, offset in place, early return, bar window local, compound x -= w / w += x): 0.366 at best; only the this(esi)/x(edi) swap is left. Written from the binary only.
