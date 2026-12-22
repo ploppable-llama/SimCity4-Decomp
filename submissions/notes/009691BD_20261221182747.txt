@@ -1,0 +1,1 @@
+009691BD	noratheexplora	b124: removing the r_11 local, folding the two bools into one-expression forms and a copied 'after' iterator all make it worse (0.326 -> 0.40): cl then shares more insert call sites than the original. Left as noted before: this/value register roles and the shared InsertU tail. Written from the binary only.

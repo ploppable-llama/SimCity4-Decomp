@@ -1,0 +1,1 @@
+009AB8FE	noratheexplora	b124: typed cell pointer passed straight to Lookup, nested null test, direct format->font expressions, declaration orders (13 variants): 0.300 to 0.471, none better than the draft; the typed or nested forms make cl keep a zero in ebx, which the original does not. Left as before: map edi / slot esi and the font register. Written from the binary only.
