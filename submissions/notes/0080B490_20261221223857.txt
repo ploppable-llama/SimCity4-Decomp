@@ -1,0 +1,1 @@
+0080B490	noratheexplora	Tried 5 more forms (inline EdgeX/Y/Z(p, q) helpers in both factor orders, x/y/z accumulators over the three edges, Vec3 difference and sum locals, plain a-b, b-c, c-a order): 0.475 to 0.893, none beats 0.246. Left: factor order in 3 of the 9 products. Written from the binary only.

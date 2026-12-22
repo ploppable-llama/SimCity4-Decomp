@@ -1,0 +1,1 @@
+007FE250	noratheexplora	Ported the 007FFD60 rewrite (Normalized(const Vec3&) temporaries, cS3DTransform at +0x38, SetColumn): gives the same slots and the same 0.122, not better. Left: first normalize stores z with fstp and squares x first, scale * z operand order, int-copy schedule. Written from the binary only.
