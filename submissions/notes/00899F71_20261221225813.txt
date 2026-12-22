@@ -1,0 +1,1 @@
+00899F71	noratheexplora	b124: bug fix submitted (0.119): plain locals text/count passed to Convert land in the dead parameter slots by themselves. Left: a separate entry test before the pointer copy (ours jumps to the loop test) and a dead lea ecx,[ebx-2] before the 00912588 call; end - 1 locals, clamps and if + do-while do not reproduce them. Written from the binary only.

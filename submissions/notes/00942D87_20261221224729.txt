@@ -1,0 +1,1 @@
+00942D87	noratheexplora	b124: 0.133 -> 0.105: the body of 00942D50 (same object file) visible above the caller puts the bool temp in the dead name slot. Left: the empty string and the cRZString(name) temp are in each other's slots; real operator==, inline ctors, reversed operands, inline helper, else form: no change or worse. Written from the binary only.

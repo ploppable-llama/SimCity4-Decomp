@@ -1,0 +1,1 @@
+00913F1A	noratheexplora	b124: 9 more loop forms (startIndex itself as index, int index, count in the for header, walking pointer, clamped copy, early return, chars read into locals): 0.112 at best. Left as before: count in edi and the index in [ebp-4], ours the reverse. Written from the binary only.

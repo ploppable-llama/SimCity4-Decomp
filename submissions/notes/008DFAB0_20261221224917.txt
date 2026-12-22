@@ -1,0 +1,1 @@
+008DFAB0	noratheexplora	b124: 0.763 -> 0.663 with one statement per channel, c and v shifted in place after the first two, and byte casts of c >> 8 and v >> 8 for the last. Left: cl factors the two last shifts ((p3 | p2) << 8) and builds bytes 2 and 3 before byte 0 and 1 are merged; other mask/shift spellings do not stop it. Written from the binary only.
