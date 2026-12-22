@@ -1,0 +1,1 @@
+00470EC0	noratheexplora	Submitted 0.014 on real Vec3 types (Cross on operator- temporaries). Left: cl loads normal.x before the byte store at 0047100D, the original after it. Reading normal through two small inline helpers taking a const reference gives a byte match, but nothing in the binary proves such helpers. Written from the binary only.
