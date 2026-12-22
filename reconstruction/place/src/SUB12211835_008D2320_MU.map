@@ -1,0 +1,8 @@
+# COMDATs of src/game/_unsorted/SUB12211835_008D2320_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3aab5601 .rdata$00ACC14C
+S __real@41020000 .rdata$00ACC150
+R __real@4f800000
+R __real@3e000000
+R __real@3d800000
+R __real@40800000
+N __real@3d800000 __real@3d800000$00A8E174

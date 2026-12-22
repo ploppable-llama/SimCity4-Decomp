@@ -1,0 +1,21 @@
+# COMDATs of src/o1/cHTMLTextSegment/SUB12211835_00908B04_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z
+R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+R ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z

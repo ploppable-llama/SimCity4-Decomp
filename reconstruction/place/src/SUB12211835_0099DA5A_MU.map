@@ -1,0 +1,14 @@
+# COMDATs of src/o1/cGZWin/SUB12211835_0099DA5A_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIPAVcIGZVariant@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@@Z
+R ?clear@?$_Rb_tree@IU?$pair@$$CBIPAVcIGZVariant@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@@_STL@@QAEXXZ
+R ??0?$_List_base@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@1@@Z
+R ??0?$_Rb_tree_base@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@1@@Z
+R ??1?$_Rb_tree@IU?$pair@$$CBIPAVcIGZVariant@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@@_STL@@QAE@XZ
+R ??0?$_Rb_tree@IU?$pair@$$CBIPAVcIGZVariant@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@@_STL@@QAE@ABU?$less@I@1@ABV?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@1@@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@_STL@@QAEXXZ
+R ??0?$map@IPAVcIGZVariant@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@3@@_STL@@QAE@XZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@_STL@@QAE@XZ
+R ??_7cGZWin@@6B@
+R ??_GcGZWin@@UAEPAXI@Z

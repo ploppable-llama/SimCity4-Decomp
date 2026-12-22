@@ -52,6 +52,15 @@ Decide when to stop in advance, and stop.
   mostly on functions the notes already ruled out.
 - **New lanes**: try them as a pilot (one worker, a hypothesis, a stated bar). A
   failed pilot is a result, not a reason to run a second.
+- **Residue-only near misses go to the permuter, not to a model.** If the
+  remaining difference is only register assignment or instruction order, a
+  model reading assembly and trying variants is the wrong tool: one batch spent
+  13 attempts and about a third of its tokens on exactly that with no result.
+  Keep such functions out of worker pools, run them through the permuter
+  (`work/prm/pat_prm.py`, `work/prm/run.py`, zero model tokens) in a batch
+  between waves, and send a worker only if the permuter saturates and the
+  notes show a structural lever. Tell workers to label these give-ups
+  `register/order residue`, and count that label in the waste share.
 - **Cheap work first**: clones of near functions, drafts with a typed bug
   (wrong calling convention, vtable slot, field type, call order), textbook
   algorithms, siblings of something that just matched. A triage pass of a few
@@ -102,8 +111,9 @@ One screen, containing:
 7. Report format: per function VA, size, rel before/after, tokens; total (exact or
    estimate); waste; new rules; blockers.
 
-Use a cheaper model for mechanical work and the strongest for matching; test a
-model change on a pilot with a stated bar first.
+Use no model at all where a tool does the job (the permuter for register and
+order residue), a cheaper model for mechanical work, and the strongest model
+for matching; test a model change on a pilot with a stated bar first.
 
 ## 6. The loop
 

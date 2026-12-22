@@ -1,0 +1,4 @@
+# COMDATs of src/game/cGZDrawContextRenderToHardware/SUB12211835_00A64A80_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__copy@PAUcRTHBatch_00A64A80@@PAU1@H@_STL@@YAPAUcRTHBatch_00A64A80@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?erase@?$vector@UcRTHTile_00A64A80@@V?$allocator@UcRTHTile_00A64A80@@@_STL@@@_STL@@QAEPAUcRTHTile_00A64A80@@PAU3@0@Z
+R __real@3f800000

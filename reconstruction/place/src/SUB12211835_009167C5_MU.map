@@ -1,0 +1,16 @@
+# COMDATs of src/o1/cRZVariant/SUB12211835_009167C5_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_02MDDDDAID@0x?$AA@ .rdata$00AA1C60
+S ??_C@_01PFHFFBPC@t?$AA@ .rdata$00AC6F54
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@@Z
+R ??1?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@XZ
+R ??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@XZ
+R __real@0000000000000000
+R ??_C@_05LAPONLG@false?$AA@
+R ??_C@_04LOAJBDKD@true?$AA@
+R ??_C@_01INIBCBCB@f?$AA@

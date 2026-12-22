@@ -143,6 +143,18 @@ during a long one. Functions get integrated all the time; with a stale checkout
   none: when you reach it, leave a note and take the next function. A
   function you stop on costs tokens too; short triage is cheaper than a long
   failed attempt.
+- **Register and instruction-order residue is not for a model to grind.** When
+  the remaining difference is only which register holds a value, or the order
+  of instructions (same instructions, different interleave or register
+  names), stop hand-editing after at most 3 variants. Run the permuter on the
+  file instead: `python work/prm/pat_prm.py <file.cpp> <VA> --time 60`
+  (statement-level moves, batch compiles, no model tokens; moves and when to
+  use them are in `work/prm/PATTERNS.md`), or `python tools/wk.py perm base.cpp
+  out.txt` / `tools/var.py run` for orders of marked statements. Submit what it
+  finds if rel dropped, otherwise leave a note that says `register/order
+  residue` and the permuter settings you tried, and move on. Thirteen
+  attempts spent on this kind of residue in one batch cost about a third of
+  its tokens and produced nothing.
 - Give up on a function after about 6 variants without progress, or when
   the packet says the remaining difference is a known unsolved pattern.
   Before moving on, leave what you learned: `./sc4 note <VA> "<what you tried,
