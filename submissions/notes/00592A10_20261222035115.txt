@@ -1,0 +1,1 @@
+00592A10	noratheexplora	Rewritten on real types (rel 0.006): each count test has its own SurfacePointTo3D call and each arm its own cS3DTransform (cl merges heads and tails). Left: 'mov edi,[prop]' versus ecx-then-edi before SetPropName, and [ebx+ecx] operand order at the SetEffectRect call; accessor forms and 60 s permuter did not change them. Written from the binary only.
