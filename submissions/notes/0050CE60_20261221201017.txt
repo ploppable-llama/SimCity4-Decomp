@@ -1,0 +1,1 @@
+0050CE60	noratheexplora	Correct version on a real std::set (rel 0.139, all of it one ebx/ebp swap: manager vs. set header). Tried early returns, the iterator declared before the loop, *it at each use, and the body of 0x51C4A0 (parent-chain depth, result unused) visible: no gain. Written from the binary only.
