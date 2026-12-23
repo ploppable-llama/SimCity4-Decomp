@@ -1,0 +1,1 @@
+00665130	noratheexplora	batch126 eg: on real types (rect with Contains/Width/Height, float & outputs), early returns or one positive if around the body, v < margin || v > 1 - margin, all 0.018; plain else-if chain with two exits (s > 1, s >= 1) 0.176. Left: place of pop edi in two return blocks (register/order residue). Written from the binary only.

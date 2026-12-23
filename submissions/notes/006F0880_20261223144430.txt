@@ -1,0 +1,1 @@
+006F0880	noratheexplora	Clean rewrite on real types at the same rel (0.002). Left: one operand order, [eax+ebx] at 0x6F0A44. Declaring field +0x64 as SC4Percentage and setting it with a SetPercent(float) member gives the original bytes (local copy checked as MATCH), but nothing else in the binary shows that type, so the plain float is filed. Written from the binary only.

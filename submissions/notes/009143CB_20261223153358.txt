@@ -1,0 +1,1 @@
+009143CB	noratheexplora	b126 el: read against the asm, not compiled: draft is on real types, only the [edx+ecx] operand order of term[c] at 0x914483 is left. Written from the binary only.

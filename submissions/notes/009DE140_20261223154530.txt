@@ -1,0 +1,1 @@
+009DE140	noratheexplora	batch126 fg: skipped, library code: instance of STLport's _M_do_get_integer (num_get), like its clones 009DDBF0 009DE4F0 009DE7B0 009DEA70 009DED40 009DF2E0 009DF690 009DF950 009DFC10. All ten have the same single difference (stack slot of the tag temporary's lea). Not compiled.

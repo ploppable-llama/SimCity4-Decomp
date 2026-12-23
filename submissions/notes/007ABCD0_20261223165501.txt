@@ -1,0 +1,1 @@
+007ABCD0	noratheexplora	batch126 ff: clean form on cIGZBuffer/cRZRect/std::min; nested ifs, early return, and two lock objects constructed before the first Lock (destructors unlock): all exactly 0.019 with the same single difference. Left: push ebp + load of the second buffer before the first Lock (R28), the same residue as 007A1120/007A1020. Written from the binary only.

@@ -1,0 +1,1 @@
+005AFAA0	noratheexplora	b126 ee: the real STLport __copy_backward from template class std::vector<element of four float pairs with memberwise operator=> gives exactly the recorded 0.016, so it is not the loop form; the store order in the remainder loop is left. Pure scheduling. Written from the binary only.

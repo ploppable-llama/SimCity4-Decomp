@@ -1,0 +1,1 @@
+006274B0	noratheexplora	Real std::vector members for segments (12 B), tiles (8 B) and spans: same 0.017; only the late push ebx/push ebp order is left. Written from the binary only.

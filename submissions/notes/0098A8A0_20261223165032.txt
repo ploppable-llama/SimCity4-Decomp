@@ -1,0 +1,1 @@
+0098A8A0	noratheexplora	batch126 ff: 3 more forms (Hue function returning uint8_t, reference out-parameters, separate b/r/g statements): 0.024/0.024/0.049. Left: two byte stores one instruction later in the original. Written from the binary only.

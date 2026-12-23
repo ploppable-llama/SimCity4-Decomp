@@ -1,0 +1,1 @@
+00535180	noratheexplora	Clean rewrite on real types (cS3DTransform::ToLocal, Clamp(value, low, high) by value, Approach(current, target, limit) for the three controls): 0.127, the limit copy is still propagated, no store of the limit before the second and third clamp, and the control slots move. Recorded 0.018 stays best. x87 residue, 2 variants. Written from the binary only.

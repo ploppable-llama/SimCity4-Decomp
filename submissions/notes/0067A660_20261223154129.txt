@@ -1,0 +1,1 @@
+0067A660	noratheexplora	batch126 fa: rewrite with references, const vectors, a varargs-constructor cParseError local and the noreturn throw helper of integrated 00679120: rel 0.078 unchanged. Left: only the registers of the last compare (size in eax, minimum in ecx) and the two lea after it. Written from the binary only.
