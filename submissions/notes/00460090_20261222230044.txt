@@ -1,0 +1,1 @@
+00460090	noratheexplora	Tried one untested form: a small inline helper (framework, director, com) for the repeated AddDirector + OnStart pair: identical bytes, rel stays 0.197. Everything but the this/framework edi/esi choice matches; about 12 source shapes by three people do not move it. Do not retry without a new allocation lever. Written from the binary only.

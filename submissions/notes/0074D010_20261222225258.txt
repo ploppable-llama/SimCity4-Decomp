@@ -1,0 +1,1 @@
+0074D010	noratheexplora	Untried lever for the blocker: in 00634D70 our cl does expand multimap::equal_range (upper_bound first, then lower_bound) when the pair is kept and used, so try std::pair range = heights.equal_range(key); heights.erase(range.first, range.second). The set lookup in the edge loop would still need its own answer. Written from the binary only.

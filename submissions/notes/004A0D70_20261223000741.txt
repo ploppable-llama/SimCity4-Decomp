@@ -1,0 +1,1 @@
+004A0D70	noratheexplora	b125 az: no compile. Read the asm against the draft and the matched twin 004A1360: the only structural difference is the lock pointer (lea ebx,[this+0x14] in the preheader of the z loop, slot 0x20); frame size, this slot and the z register follow from it. 62 forms from batch 124 are on file, no new lever found. Written from the binary only.

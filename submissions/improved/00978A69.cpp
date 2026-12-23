@@ -1,0 +1,196 @@
+// flags: o1
+// cBmpConv::LoadTga: reads a true-colour TGA (raw or RLE) from a stream and blits it into the surface (names inferred).
+#include <vector>
+#include "gzcom.h"
+
+// pixel format id and bits per pixel
+struct cColorType
+{
+	uint32_t id;
+	uint32_t bitsPerPixel;
+	cColorType(const cColorType &other) : id(other.id), bitsPerPixel(other.bitsPerPixel) {}
+};
+
+struct cDstSurf
+{
+	virtual bool QueryInterface(uint32_t, void **);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual bool Init(uint32_t w, uint32_t h, uint32_t fmt, uint32_t flag);   // +0xC
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual bool Lock(uint32_t flags);     // +0x18
+	virtual bool Unlock(uint32_t flags);   // +0x1C
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual cColorType GetColorType();      // +0x3C
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+	virtual void vfn_0x80(); virtual void vfn_0x84();
+	virtual uint8_t *GetData();   // +0x88
+	virtual int GetPitch();       // +0x8C
+};
+
+struct cStreamR
+{
+	virtual bool QueryInterface(uint32_t, void **);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual bool ReadBytes(void *p, uint32_t n);   // +0x6C
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
+	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
+	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
+	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
+	virtual uint32_t Size();   // +0xD0
+	virtual void vfn_0xd4();
+	virtual uint32_t Tell();   // +0xD8
+	virtual bool SetMode(uint32_t mode);   // +0xDC
+	virtual bool Skip(uint32_t n);         // +0xE0
+};
+
+struct sTgaHdr
+{
+	uint8_t idLen, cmType, imgType, pad_0x3;
+	uint16_t cmFirst, cmLen;
+	uint8_t cmBits, pad_0x9;
+	uint16_t xOrg, yOrg;
+	uint16_t width, height;   // +0xE, +0x10
+	uint8_t bpp, desc;        // +0x12, +0x13
+};
+bool ReadTgaHeader(sTgaHdr *h, cStreamR *s);   // 0x009778F8
+
+// bits per pixel and channel masks of a pixel layout
+struct cPixelMasks
+{
+	uint32_t bitsPerPixel;
+	uint32_t alphaMask;
+	uint32_t redMask;
+	uint32_t greenMask;
+	uint32_t blueMask;
+	cPixelMasks(uint32_t bits, uint32_t alpha, uint32_t red, uint32_t green, uint32_t blue)
+		: bitsPerPixel(bits), alphaMask(alpha), redMask(red), greenMask(green), blueMask(blue) {}
+	cPixelMasks(const cColorType &type);   // 0x009312C0
+};
+
+// converts rows of pixels from one layout to another (0x1008 bytes of tables)
+class cPixelConverter
+{
+public:
+	cPixelConverter(const cPixelMasks &dst, const cPixelMasks &src);   // 0x00931FD0
+	void Run(uint8_t *dstBits, int dstPitch, uint8_t *srcBits, int srcStride, uint32_t w, uint32_t h);   // 0x009317F0
+private:
+	char tables[0x1008];
+};
+
+class cBmpConv
+{
+public:
+	char pad_0x0[0x1c];
+	cDstSurf *surf;   // +0x1C
+	char pad_0x20[4];
+	uint32_t fmt;     // +0x24
+	uint32_t flag;    // +0x28
+	bool Argb32To4444Dither(uint32_t w, uint32_t h, const uint8_t *src, int srcStride);   // 0x0097844B
+	bool LoadTga(cStreamR *s, uint32_t unused);
+};
+
+#pragma code_seg(".text$00978A69")
+bool cBmpConv::LoadTga(cStreamR *s, uint32_t unused)
+{
+	sTgaHdr h;
+	if (!s->SetMode(0))
+		return false;
+	if (!ReadTgaHeader(&h, s))
+		return false;
+	if (!s->Skip(h.cmLen * ((h.cmBits + 7) >> 3) + h.idLen))
+		return false;
+	bool rle = (h.imgType >> 3) & 1;
+	int type = h.imgType & ~8;
+	if (type < 1 || type > 3)
+		return false;
+	if (type != 2)
+		return false;
+	uint32_t bytesPP = (h.bpp + 7) >> 3;
+	uint32_t size = h.width * h.height * bytesPP;
+	std::vector<uint8_t> pixels(size);
+	if (!rle)
+	{
+		if (!s->ReadBytes(&pixels[0], size))
+			return false;
+	}
+	else
+	{
+		std::vector<uint8_t> packed(s->Size() - s->Tell());
+		if (!s->ReadBytes(&packed[0], packed.size()))
+			return false;
+		uint8_t *src = &packed[0];
+		uint8_t *dst = &pixels[0];
+		int remaining = size;
+		while (remaining > 0)
+		{
+			uint8_t count = *src++;
+			for (uint32_t i = bytesPP; i; i--)
+				*dst++ = *src++;
+			uint8_t *from = src;
+			if (count & 0x80)
+			{
+				from = dst - bytesPP;
+				count &= 0x7f;
+			}
+			else
+				src += count * bytesPP;
+			uint32_t n = count * bytesPP;
+			remaining -= bytesPP + n;
+			for (; n; n--)
+				*dst++ = *from++;
+		}
+	}
+	if (!surf->Init(h.width, h.height, fmt, flag))
+		return false;
+	if (!surf->Lock(0x8080))
+		return false;
+	uint8_t bpp = h.bpp;
+	uint8_t alphaBits = h.desc & 0xf;
+	uint8_t *dstBits = surf->GetData();
+	int pitch = surf->GetPitch();
+	uint8_t *srcBits = &pixels[0];
+	int stride = h.width * bytesPP;
+	if (!(h.desc & 0x20))
+	{
+		srcBits = &pixels[0] + (h.height - 1) * stride;
+		stride = -stride;
+	}
+	switch (bpp)
+	{
+	case 32:
+		if (fmt == 1 && surf->GetColorType().id == 7)
+			Argb32To4444Dither(h.width, h.height, srcBits, stride);
+		else
+			cPixelConverter(surf->GetColorType(), cPixelMasks(32, ~(0xffffffff >> alphaBits), 0xff0000, 0xff00, 0xff))
+				.Run(dstBits, pitch, srcBits, stride, h.width, h.height);
+		break;
+	case 24:
+		cPixelConverter(surf->GetColorType(), cPixelMasks(24, 0, 0xff0000, 0xff00, 0xff))
+			.Run(dstBits, pitch, srcBits, stride, h.width, h.height);
+		break;
+	case 16:
+		cPixelConverter(surf->GetColorType(), cPixelMasks(16, alphaBits ? 0x8000 : 0, 0x7c00, 0x3e0, 0x1f))
+			.Run(dstBits, pitch, srcBits, stride, h.width, h.height);
+		break;
+	}
+	surf->Unlock(0x8080);
+	return true;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 00978A69
