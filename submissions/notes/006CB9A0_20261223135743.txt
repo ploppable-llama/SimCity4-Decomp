@@ -1,0 +1,1 @@
+006CB9A0	noratheexplora	The permuter found one form that gives the original bytes: last row and last column computed in two locals (row first) before the rect constructor (.local copy checked as MATCH). Its only evidence is the place of the two zero stores, so the filed version keeps the constructor arguments. Written from the binary only.

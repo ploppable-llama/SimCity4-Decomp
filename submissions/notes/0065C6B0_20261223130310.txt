@@ -1,0 +1,1 @@
+0065C6B0	noratheexplora	Filed with the texture corners set in place (0.014). A member function SetFullTexture() gives 0.008, but only the vtable load after the stores speaks for it. Written from the binary only.

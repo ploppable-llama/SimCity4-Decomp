@@ -1,0 +1,1 @@
+0061DB50	noratheexplora	Filed with the plain outer test (lowest.x > highest.x, 0.105). Written as !(lowest.x <= highest.x) it is 0.004, because cl then keeps the repeated test inside Add; the binary's compare does not show that form, so it is not used. Written from the binary only.

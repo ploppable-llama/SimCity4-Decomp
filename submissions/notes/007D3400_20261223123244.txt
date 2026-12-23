@@ -1,0 +1,1 @@
+007D3400	noratheexplora	Not worked again in batch 126: the notes and the diff show only the x87 term and operand order inside the 3x3 matrix product (shape 0.009), the recorded unsolved pattern. Written from the binary only.

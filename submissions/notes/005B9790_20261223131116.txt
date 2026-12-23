@@ -1,0 +1,1 @@
+005B9790	noratheexplora	Also tried: the 1.0f at 0xB0A664 as a file-static float, no change (0.013). Written from the binary only.

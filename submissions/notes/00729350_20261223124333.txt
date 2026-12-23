@@ -1,0 +1,1 @@
+00729350	noratheexplora	Clean version filed at 0.004. It matches when the wind direction is written through a reference (cVector2 &wind = mMonthEndWind.direction; wind.x = ..; wind.y = ..). That reference was found by trial and nothing else in the binary shows it, so the match is held. Written from the binary only.

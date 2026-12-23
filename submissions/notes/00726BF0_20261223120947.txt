@@ -1,0 +1,1 @@
+00726BF0	noratheexplora	Filed with 2.0f in both smoothing sums (0.367). A double 2.0 there gives 0.325 and the binary's load order, but it was only found by trial, so it is not used. Written from the binary only.

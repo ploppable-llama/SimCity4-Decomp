@@ -1,0 +1,1 @@
+0049D5A0	noratheexplora	Filed the recorded draft with only the conversion fixed (0.214); floor(v + 0.5) stands for the binary's fld/fistp. A clean rewrite with a virtual cell map destructor gives 0.397. Written from the binary only.
