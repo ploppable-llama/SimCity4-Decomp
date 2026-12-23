@@ -1,0 +1,1 @@
+007A1120	noratheexplora	batch126 ff: nested std::vector by const reference, reference out-vectors, std::pair<int, int> as temp / named / make_pair: all exactly 0.023 (own point struct instead of pair 0.52-0.61, insert(end()) expands). Left: push ebp + load of the position vector before the outer jle. Written from the binary only.

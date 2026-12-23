@@ -1,0 +1,1 @@
+008D2CFD	noratheexplora	Clean rewrite (real vector, early returns, positive conditions, else-if chain on the kind) keeps the same two residues: edi pushed late instead of in the prologue, and the 'push 0' tail landing in the kind 0 branch instead of the first branch. Written from the binary only.

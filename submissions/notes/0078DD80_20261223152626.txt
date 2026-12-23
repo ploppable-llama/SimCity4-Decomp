@@ -1,0 +1,1 @@
+0078DD80	noratheexplora	Third compile: cRZAutoRefCount::operator= defined out of class above the caller gives the same code as in class (0.275 with the old pointer taken inside the test; the header form is 0.086). Written from the binary only.

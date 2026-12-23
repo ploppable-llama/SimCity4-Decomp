@@ -1,0 +1,1 @@
+008D2CFD	noratheexplora	Second form: one combined early-out test, rand()%100 through an inline function, timer at its true offset: 0.052, same edi push and tail landing residue, and the kind 2 tail is no longer merged. The recorded draft (0.022) stays the best. Written from the binary only.

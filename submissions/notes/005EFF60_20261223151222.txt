@@ -1,0 +1,1 @@
+005EFF60	noratheexplora	b126 ee: rewrite on the real class (std::vector<float>, cRZString with inline default constructor, SetSize on the occupant base) is 0.267 only because of the size copy (frame 12 bytes larger); see the note of 005EF5D0 for the 45 fragment forms. The flag test at +0x2f is a byte member, a dword mask is not narrowed. Written from the binary only.

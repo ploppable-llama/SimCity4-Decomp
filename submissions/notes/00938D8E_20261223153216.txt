@@ -1,0 +1,1 @@
+00938D8E	noratheexplora	b126 el: tried while (*p != TRAX && p < buf + size) p++ (same code as the goto form, cleaner), integer sums (uint32_t)buf + size in both loops, and an inline range test: all keep the two jump targets (loop 1 back-edge and loop 4 entry skip the recomputed buf + size). Written from the binary only.

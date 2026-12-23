@@ -1,0 +1,1 @@
+005D6FF0	noratheexplora	b126 ee: rewrite with cS3DVector3 (operator-, Cross, Dot) is 0.039 (507 B): the second product of q.y keeps its operand order as in the draft, and Dot(direction, q) starts with x instead of z in every spelling (x+y+z, z+y+x, q.Dot(direction)). x87 operand order only. Written from the binary only.

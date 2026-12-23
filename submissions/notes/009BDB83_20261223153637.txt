@@ -1,0 +1,1 @@
+009BDB83	noratheexplora	batch126 en: clean rewrite (const char *p = &text[start], for loops, real vector) keeps 0.008, only lea [edi+ebx] vs [ebx+edi] for p+i in the last loop. Also no change: i declared at function top; fragment forms while(&&), do/while, for(;;), &p[i], i = i + n, start+length-(start+i), named p+first. SIB operand order residue. Written from the binary only.

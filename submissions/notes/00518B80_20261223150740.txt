@@ -1,0 +1,1 @@
+00518B80	noratheexplora	Reviewed only, no compile: the draft is already on real list and hash_map, the wrap word load above fstp has had five rounds of attempts. Untried idea: the seconds stored through an inline operator[] or accessor on the time class, as in 00535820, so that cl does not forward the value. Written from the binary only.

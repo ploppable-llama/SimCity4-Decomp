@@ -1,0 +1,1 @@
+00606500	noratheexplora	Clean rewrite with a real cS3DVector3 (copy ctor, operator=, operator-, sqrtf): copy plus operator*=(1/length) 0.196, operator*(1/length) 0.162; both also move the second position to another frame slot. The recorded draft (scalar products, 0.003) stays best; left there: the fxch before the last fmul. Written from the binary only.

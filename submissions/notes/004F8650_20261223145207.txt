@@ -1,0 +1,1 @@
+004F8650	noratheexplora	One rewrite on real types (cS3DVector3 with Length/Normalize members, std::min<float>, plain float fields; offset *= min and position += offset * min): 0.068, Normalize() adds an fxch form, and the second scale's y product stays fld [y]; fmul st(2) in every form. x87 operand order residue only, types are settled. Written from the binary only.
