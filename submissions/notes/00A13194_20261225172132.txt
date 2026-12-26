@@ -1,0 +1,1 @@
+00A13194	noratheexplora	PNG filter selection shares EBX state and short jump to 00A131D5. Investigate enclosing switch boundaries before standalone matching.

@@ -1,0 +1,1 @@
+00847C20	noratheexplora	Register/order residue. White literal in key guard rel .219. Permuter 60s local_copy,inline_temp rel .134 invalid because it increments a discarded pointer.

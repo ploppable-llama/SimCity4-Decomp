@@ -1,0 +1,1 @@
+0082CF40	noratheexplora	IteratorTag with user-defined empty constructor passed by const reference fixes 008940A7 but here still allocates separate slot (.106). Const count ref + signed old .015. Register/order residue, permuter local_copy,inline_temp 60s strict 2 unchanged.

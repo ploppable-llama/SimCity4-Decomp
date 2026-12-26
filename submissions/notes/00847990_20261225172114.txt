@@ -1,0 +1,1 @@
+00847990	noratheexplora	Register/order residue. Green first rel 0.129. Permuter 60s strict 9 invalid, swapped pitch/base and truncated packed color. Keep m unsigned 32-bit.

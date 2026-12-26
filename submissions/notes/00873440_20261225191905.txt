@@ -1,0 +1,1 @@
+00873440	noratheexplora	Count guard with goto to shared return and do-while still emits duplicate epilogue (.039). VC6 /Os .604. Keep entry test for nonpositive count.
