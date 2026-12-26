@@ -121,15 +121,15 @@ public:
 	virtual ~cSCLua();
 	virtual unsigned V01();   // slot 1
 	virtual unsigned V02();   // slot 2
-	virtual cLuaHost * GetHost();   // slot 3
+	virtual cLuaHost * GetLua();   // slot 3
 	virtual void V04();   // slot 4
 	virtual void V05();   // slot 5
-	virtual void SetAux(int v);   // slot 6
-	virtual bool Attach(cLuaHost *host, lua_State *state, int t);   // slot 7
-	virtual bool Detach();   // slot 8
-	virtual void Yield(int n);   // slot 9
+	virtual void SetUserContext(int v);   // slot 6
+	virtual bool OnCreate(cLuaHost *host, lua_State *state, int t);   // slot 7
+	virtual bool OnDestroy();   // slot 8
+	virtual void Pause(int n);   // slot 9
 	virtual int V10();   // slot 10
-	virtual bool IsAttached();   // slot 11
+	virtual bool IsValid();   // slot 11
 	virtual bool V12();   // slot 12
 	virtual int V13();   // slot 13
 	virtual int GetTop();   // slot 14
@@ -139,8 +139,8 @@ public:
 	virtual void Insert(int idx);   // slot 18
 	virtual void Pop(int n);   // slot 19
 	virtual void Replace(int idx);   // slot 20
-	virtual void XMove(lua_State *to, int n);   // slot 21
-	virtual bool CheckStack(int n);   // slot 22
+	virtual void Move(lua_State *to, int n);   // slot 21
+	virtual bool GrowStack(int n);   // slot 22
 	virtual int Type(int idx);   // slot 23
 	virtual const char * TypeName(int tp);   // slot 24
 	virtual bool IsNumber(int idx);   // slot 25
@@ -173,19 +173,19 @@ public:
 	virtual void PushCClosure(lua_CFunction fn, int n);   // slot 52
 	virtual void PushBoolean(bool b);   // slot 53
 	virtual void PushLightUserData(void *p);   // slot 54
-	virtual void * NewUserData(size_t sz);   // slot 55
-	virtual void NewTable();   // slot 56
+	virtual void * PushNewUserData(size_t sz);   // slot 55
+	virtual void PushNewTable();   // slot 56
 	virtual void GetTable(int idx);   // slot 57
 	virtual void RawGet(int idx);   // slot 58
 	virtual void RawGetI(int idx, int n);   // slot 59
-	virtual void GetFenv(int idx);   // slot 60
+	virtual void GetFunctionEnvironment(int idx);   // slot 60
 	virtual int GetMetatable(int idx);   // slot 61
-	virtual void PushRegistry();   // slot 62
-	virtual void PushGlobals();   // slot 63
+	virtual void GetRegistryTable();   // slot 62
+	virtual void GetGlobalTable();   // slot 63
 	virtual void SetTable(int idx);   // slot 64
 	virtual void RawSet(int idx);   // slot 65
 	virtual void RawSetI(int idx, int n);   // slot 66
-	virtual void SetFenv(int idx);   // slot 67
+	virtual void SetFunctionEnvironment(int idx);   // slot 67
 	virtual void SetMetatable(int idx);   // slot 68
 	virtual void Call(int nargs, int nresults);   // slot 69
 	virtual int CallProtected(int nargs, int nresults, int errfunc, bool reset);   // slot 70
@@ -200,7 +200,7 @@ public:
 	virtual int Next(int idx);   // slot 79
 	virtual void Concat(int n);   // slot 80
 	virtual void Register(lua_CFunction fn, const char *name);   // slot 81
-	virtual int UpvalueIndex(int n);   // slot 82
+	virtual int GetUpValueIndex(int n);   // slot 82
 	virtual int Ref();   // slot 83
 	virtual void GetRef(int ref);   // slot 84
 	virtual void Unref(int ref);   // slot 85
