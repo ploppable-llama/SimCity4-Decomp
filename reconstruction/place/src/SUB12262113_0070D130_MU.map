@@ -1,0 +1,19 @@
+# COMDATs of src/game/cSC4TractDeveloper/SUB12262113_0070D130_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_create_node@?$list@HV?$allocator@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
+R ?_M_erase@?$_Rb_tree@PAVcISC4Lot_0070D130@@PAV1@U?$_Identity@PAVcISC4Lot_0070D130@@@_STL@@U?$less@PAVcISC4Lot_0070D130@@@3@V?$allocator@PAVcISC4Lot_0070D130@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcISC4Lot_0070D130@@@2@@Z
+R ?_M_erase@?$_Rb_tree@PAVcISC4LotConfiguration_0070D130@@PAV1@U?$_Identity@PAVcISC4LotConfiguration_0070D130@@@_STL@@U?$less@PAVcISC4LotConfiguration_0070D130@@@3@V?$allocator@PAVcISC4LotConfiguration_0070D130@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcISC4LotConfiguration_0070D130@@@2@@Z
+R ?_M_erase@?$_Rb_tree@PAVcISC4Lot_0070D130@@U?$pair@QAVcISC4Lot_0070D130@@H@_STL@@U?$_Select1st@U?$pair@QAVcISC4Lot_0070D130@@H@_STL@@@3@U?$less@PAVcISC4Lot_0070D130@@@3@V?$allocator@U?$pair@QAVcISC4Lot_0070D130@@H@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVcISC4Lot_0070D130@@H@_STL@@@2@@Z
+R ??$__unguarded_insertion_sort_aux@PAPAUcCandidateLot_0070D130@@PAU1@P6A_NPBU1@0@Z@_STL@@YAXPAPAUcCandidateLot_0070D130@@00P6A_NPBU1@1@Z@Z
+R ?insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z
+R ?push_back@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXABH@Z
+R ?erase@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEPAKPAK0@Z
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?_M_fill_insert@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXPAKIABK@Z
+R ??$__insertion_sort@PAPAUcCandidateLot_0070D130@@P6A_NPBU1@0@Z@_STL@@YAXPAPAUcCandidateLot_0070D130@@0P6A_NPBU1@1@Z@Z
+R ??$__introsort_loop@PAPAUcCandidateLot_0070D130@@PAU1@HP6A_NPBU1@0@Z@_STL@@YAXPAPAUcCandidateLot_0070D130@@00HP6A_NPBU1@1@Z@Z
+R ?resize@cOutcomeCounts_0070D130@@QAEXIABV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z

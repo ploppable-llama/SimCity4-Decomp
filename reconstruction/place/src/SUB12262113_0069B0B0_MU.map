@@ -1,0 +1,24 @@
+# COMDATs of src/game/cSC4BuildingDevelopmentSimulator/SUB12262113_0069B0B0_MU.cpp placed at their original addresses (tools/check.py)
+S ?rate@?1??Develop@cSC4BuildingDevelopmentSimulator_0069B0B0@@QAEXXZ@4UcSliceRate_0069B0B0@@A .bss$00B48608
+S ?$S1@?1??Develop@cSC4BuildingDevelopmentSimulator_0069B0B0@@QAEXXZ@4IA .bss$00B48610
+R ?Start@cTickTimer_0069B0B0@@QAEXH@Z
+R ?Expired@cTickTimer_0069B0B0@@QAE_NXZ
+R ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QAEPAU?$_List_node@I@2@IPBX@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??$__find_if@PAUcDevelopSite_0069B0B0@@P6A_NABU1@@Z@_STL@@YAPAUcDevelopSite_0069B0B0@@PAU1@0P6A_NABU1@@ZABUrandom_access_iterator_tag@0@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@I@_STL@@U12@V?$allocator@U?$_List_node@I@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@I@_STL@@@1@PAU?$_List_node@I@1@@Z
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@U?$pair@HH@_STL@@U12@U?$_Identity@U?$pair@HH@_STL@@@2@U?$less@U?$pair@HH@_STL@@@2@V?$allocator@U?$pair@HH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@HH@_STL@@@2@@Z
+R ?clear@?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
+R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+R ??0?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@ABV?$allocator@I@1@@Z
+R ??1?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@XZ
+R ??1?$list@IV?$allocator@I@_STL@@@_STL@@QAE@XZ
+R ?erase@?$_Rb_tree@IU?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@@2@0@Z
+R ?insert_unique@?$_Rb_tree@U?$pair@HH@_STL@@U12@U?$_Identity@U?$pair@HH@_STL@@@2@U?$less@U?$pair@HH@_STL@@@2@V?$allocator@U?$pair@HH@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@HH@_STL@@U?$_Nonconst_traits@U?$pair@HH@_STL@@@2@@_STL@@_N@2@ABU?$pair@HH@2@@Z
+R ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJJ@_STL@@U?$_Select1st@U?$pair@$$CBJJ@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJJ@_STL@@@2@@2@U32@ABU?$pair@$$CBJJ@2@@Z
+R ??0?$_Rb_tree@IU?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@@_STL@@QAE@ABV01@@Z
+R ??A?$map@JJU?$less@J@_STL@@V?$allocator@U?$pair@$$CBJJ@_STL@@@2@@_STL@@QAEAAJABJ@Z
+R ??A?$map@IV?$set@U?$pair@HH@_STL@@U?$less@U?$pair@HH@_STL@@@2@V?$allocator@U?$pair@HH@_STL@@@2@@_STL@@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$set@U?$pair@HH@_STL@@U?$less@U?$pair@HH@_STL@@@2@V?$allocator@U?$pair@HH@_STL@@@2@@_STL@@@_STL@@@2@@_STL@@QAEAAV?$set@U?$pair@HH@_STL@@U?$less@U?$pair@HH@_STL@@@2@V?$allocator@U?$pair@HH@_STL@@@2@@1@ABI@Z

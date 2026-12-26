@@ -208,4 +208,67 @@ bool cSC4WinSnapshotAlbum_007BA9D0::ShowGraphic(const cRZString* name, bool refr
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter
+#pragma code_seg(".text$007BAEA0")
+int cSC4WinSnapshotAlbum_007BA9D0::update_list_of_album_directories_007BA9D0(bool* changed, bool flag)
+{
+    cRZDirectory_007BA9D0 dir(cRZString(), false, false, false);
+    std::list<cRZString> dirs;
+    std::vector<cRZString> oldAlbums(mAlbums);
+    cRZString selected;
+    int index;
+    *changed = false;
+    mAlbums.clear();
+    if (mpList)
+        mpList->Clear();
+    dir.ChangeDirectory_007BA9D0(mAlbumRoot, false);
+    dir.GetSubdirectories_007BA9D0(dirs, 4);
+    if (!dirs.empty()) {
+        dirs.sort(AlbumNameLess_007BA9D0());
+        for (std::list<cRZString>::iterator it = dirs.begin(); it != dirs.end(); ++it) {
+            cRZString& d = *it;
+            cRZString name;
+            if (d.size() != 0) {
+                char c = d[d.size() - 1];
+                if (c != '\\' && c != '/')
+                    d.push_back('\\');
+                if (convert_album_directory_name_to_album_name_007BA9D0(&d, &name) && HasEntries_007BA9D0(&d, flag)) {
+                    mAlbums.push_back(d);
+                    if (std::find(oldAlbums.begin(), oldAlbums.end(), d) == oldAlbums.end())
+                        *changed = true;
+                    if (d == mCurrentAlbum)
+                        selected = name;
+                    if (mpList)
+                        mpList->AddItem(&name, -2, 0);
+                }
+            }
+        }
+    }
+    if (mAlbums.size() != oldAlbums.size())
+        *changed = true;
+    if (mpList && selected.size() != 0) {
+        mpList->FindItem(&index, &selected);
+        mpList->SetSelection_007BA9D0(index, 0);
+        mpList->EnsureVisible_007BA9D0(index);
+    } else {
+        mCurrentAlbum.clear();
+        if (mAlbums.empty()) {
+            FUN_007b72d0_007BA9D0(1);
+        } else {
+            mCurrentAlbum = mAlbums.front();
+            FUN_007b7230_007BA9D0(0, mImages.size());
+            {
+                cRZString none;
+                ShowGraphic(&none, true);
+            }
+        }
+        if (mpList) {
+            mpList->SetSelection_007BA9D0(0, 0);
+            mpList->EnsureVisible_007BA9D0(0);
+        }
+    }
+    return mAlbums.size();
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSC4WinSnapshotAlbum/SUB12220048_007BA9D0_MU.cpp
+// merge-vas: 007BAEA0

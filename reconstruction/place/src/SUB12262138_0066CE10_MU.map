@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSCGeneralResponseCurveEntryView/SUB12262138_0066CE10_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3ee4f8b588e368f1 .rdata$00AADEA0
+L __real@3ee4f8b588e368f1
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ?erase@?$vector@UcCurvePoint_0066CE10@@V?$allocator@UcCurvePoint_0066CE10@@@_STL@@@_STL@@QAEPAUcCurvePoint_0066CE10@@PAU3@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?_M_insert_overflow@?$vector@UcCurvePoint_0066CE10@@V?$allocator@UcCurvePoint_0066CE10@@@_STL@@@_STL@@IAEXPAUcCurvePoint_0066CE10@@ABU3@ABU__false_type@2@I_N@Z
+R ?push_back@?$vector@UcCurvePoint_0066CE10@@V?$allocator@UcCurvePoint_0066CE10@@@_STL@@@_STL@@QAEXABUcCurvePoint_0066CE10@@@Z
+R ?insert@?$vector@UcCurvePoint_0066CE10@@V?$allocator@UcCurvePoint_0066CE10@@@_STL@@@_STL@@QAEPAUcCurvePoint_0066CE10@@PAU3@ABU3@@Z

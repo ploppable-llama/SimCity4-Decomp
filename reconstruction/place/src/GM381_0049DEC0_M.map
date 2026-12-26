@@ -1,1 +1,5 @@
 # COMDATs of src/game/_unsorted/GM381_0049DEC0_M.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z
+R ?clear@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$list@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@QAEXABQAVcISC4Occupant@@@Z

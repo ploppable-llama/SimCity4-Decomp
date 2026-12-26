@@ -1,0 +1,61 @@
+# COMDATs of src/game/cSC4WinLotConfigurationEditor/SUB12262113_00480D10_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_09CCNNLDNI@High?5Tech?$AA@ .rdata$00A8DE58
+S ??_C@_0O@GCPAHNEA@Manufacturing?$AA@ .rdata$00A8DE64
+S ??_C@_0L@HFFAKEO@Processing?$AA@ .rdata$00A8DE74
+S ??_C@_0M@NEDBIBGG@Agriculture?$AA@ .rdata$00A8DE80
+S ??_C@_07COHILFBB@Tourism?$AA@ .rdata$00A8DE8C
+S ??_C@_06MDKBJKJ@Office?$AA@ .rdata$00A8DE94
+S ??_C@_08JLBBHJMM@Services?$AA@ .rdata$00A8DE9C
+S ??_C@_09MAMEEFII@Residence?$AA@ .rdata$00A8DEA8
+S ??_C@_0M@CBBPHAHF@High?5Wealth?$AA@ .rdata$00A8DEB4
+S ??_C@_0O@BKBJKDNJ@Medium?5Wealth?$AA@ .rdata$00A8DEC0
+S ??_C@_0L@JAEHCIDJ@Low?5Wealth?$AA@ .rdata$00A8DED0
+S ??_C@_0BB@IMENBIGF@Plopped?5Building?$AA@ .rdata$00A8DEDC
+S ??_C@_09OHPKJCBA@?5Landfill?$AA@ .rdata$00A8DEF0
+S ??_C@_09MGGCAGPF@Spaceport?$AA@ .rdata$00A8DEFC
+S ??_C@_07NNODGMFI@Seaport?$AA@ .rdata$00A8DF08
+S ??_C@_07KBJPEAEP@Airport?$AA@ .rdata$00A8DF10
+S ??_C@_08LMCCGEHK@Military?$AA@ .rdata$00A8DF18
+S ??_C@_0BB@INCAOINL@Heavy?5Industrial?$AA@ .rdata$00A8DF24
+S ??_C@_0BB@JBPFMBLM@Light?5Industrial?$AA@ .rdata$00A8DF38
+S ??_C@_0BE@FDKHGJMB@Resource?5Industrial?$AA@ .rdata$00A8DF4C
+S ??_C@_0BI@MAMFNOHM@High?5Density?5Commercial?$AA@ .rdata$00A8DF60
+S ??_C@_0BK@IKPOIHBH@Medium?5Density?5Commercial?$AA@ .rdata$00A8DF78
+S ??_C@_0BH@MCANAKAO@Low?5Density?5Commercial?$AA@ .rdata$00A8DF94
+S ??_C@_0BJ@GPDJMKN@High?5Density?5Residential?$AA@ .rdata$00A8DFAC
+S ??_C@_0BL@NMNJBPCE@Medium?5Density?5Residential?$AA@ .rdata$00A8DFC8
+S ??_C@_0BI@LIPKEEGJ@Low?5Density?5Residential?$AA@ .rdata$00A8DFE4
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ?_M_bump_up@_Bit_iterator_base@_STL@@QAEXXZ
+R ??0cIGZUnknown@@QAE@XZ
+R ??Y?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAEAAU01@H@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??H?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QBE?AU01@H@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??$fill@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@_N@_STL@@YAXU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@0AB_N@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ??A?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU_Bit_reference@1@I@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
+R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
+R ??4cRZString@@QAEAAV0@ABV0@@Z
+R ??_C@_02DPKJAMEF@?$CFd?$AA@

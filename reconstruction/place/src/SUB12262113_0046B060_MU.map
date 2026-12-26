@@ -1,0 +1,8 @@
+# COMDATs of src/game/_unsorted/SUB12262113_0046B060_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f800000 .data$00B07F68
+L __real@3f800000
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??1?$_List_base@PAVcISC4Occupant_0046B060@@V?$ListAlloc_0046B060@PAVcISC4Occupant_0046B060@@@@@_STL@@QAE@XZ
+R ?_M_insert_overflow@?$vector@PAVcISC4PylonOccupant_0046B060@@V?$allocator@PAVcISC4PylonOccupant_0046B060@@@_STL@@@_STL@@IAEXPAPAVcISC4PylonOccupant_0046B060@@ABQAV3@ABU__true_type@2@I_N@Z
+R __real@00000000
+R __real@4f800000

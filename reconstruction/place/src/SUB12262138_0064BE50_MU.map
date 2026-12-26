@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4PowerPoleOccupant/SUB12262138_0064BE50_MU.cpp placed at their original addresses (tools/check.py)
+R ?SetEndPoints@cLineIterator_0064BE50@@QAEXMMMM@Z
+R ?_M_insert_overflow@?$vector@U?$SC4Point_0064BE50@I@@V?$allocator@U?$SC4Point_0064BE50@I@@@_STL@@@_STL@@IAEXPAU?$SC4Point_0064BE50@I@@ABU3@ABU__false_type@2@I_N@Z
+R __real@4f800000

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4PollutionSimulator/SUB12262113_006E3820_MU.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R __real@3f000000
+R __real@4f800000
+R __real@00000000
+N __real@4b400000 __real@4b400000$00AB2554

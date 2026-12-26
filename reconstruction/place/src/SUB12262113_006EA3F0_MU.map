@@ -1,0 +1,7 @@
+# COMDATs of src/game/cPortTypeConfig/SUB12262113_006EA3F0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_insert_overflow@?$vector@MV?$allocator@M@_STL@@@_STL@@IAEXPAMABMABU__true_type@2@I_N@Z
+R ?_M_fill_insert@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXPAMIABM@Z
+R ?resize@cPortTableRow_006EA3F0@@QAEXIABM@Z
+R __real@3c23d70a

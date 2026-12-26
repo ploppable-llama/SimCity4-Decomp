@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZWinMgrBase/SUB12262138_009DC2D1_MU.cpp placed at their original addresses (tools/check.py)
+S _sPostedMessageCount .bss$00BAC13C
+L _sPostedMessageCount
+R ?pop_front@?$list@UcMsgTargetInfoW_009DC2D1@@V?$allocator@UcMsgTargetInfoW_009DC2D1@@@_STL@@@_STL@@QAEXXZ
+R ?begin@?$hashtable@PAVcIGZWin@@PAV1@UcWinPtrHash_009DC2D1@@U?$_Identity@PAVcIGZWin@@@_STL@@U?$equal_to@PAVcIGZWin@@@4@V?$allocator@PAVcIGZWin@@@4@@_STL@@QBE?AU?$_Ht_iterator@PAVcIGZWin@@U?$_Const_traits@PAVcIGZWin@@@_STL@@PAV1@UcWinPtrHash_009DC2D1@@U?$_Identity@PAVcIGZWin@@@3@U?$equal_to@PAVcIGZWin@@@3@V?$allocator@PAVcIGZWin@@@3@@2@XZ
+R ??E?$_Ht_iterator@PAVcIGZWin@@U?$_Const_traits@PAVcIGZWin@@@_STL@@PAV1@UcWinPtrHash_009DC2D1@@U?$_Identity@PAVcIGZWin@@@3@U?$equal_to@PAVcIGZWin@@@3@V?$allocator@PAVcIGZWin@@@3@@_STL@@QAEAAU01@XZ

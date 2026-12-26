@@ -1,0 +1,37 @@
+# COMDATs of src/game/cSC4TrafficSimulator/SUB12262113_0071E7E0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BF@EAHGAKEP@cSC4TrafficSimulator?$AA@ .rdata$00A89770
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cSC4SimGridBase_0071E7E0@@6B@
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??_7cIGZString@@6B@
+R ??_7?$cSC4SimGrid_0071E7E0@E$0EJLJOGAC@@@6BcSC4SimGridBase_0071E7E0@@@
+R ??_7?$cSC4SimGrid_0071E7E0@E$0EJLJOGAC@@@6BcISC4SimGrid_0071E7E0@@@
+R ??_7?$cSC4SimGrid_0071E7E0@M$0EJLJOGAK@@@6BcSC4SimGridBase_0071E7E0@@@
+R ??_7?$cSC4SimGrid_0071E7E0@M$0EJLJOGAK@@@6BcISC4SimGrid_0071E7E0@@@
+R ??_7?$cSC4SimGrid_0071E7E0@I$0EJLJOGAG@@@6BcSC4SimGridBase_0071E7E0@@@
+R ??_7?$cSC4SimGrid_0071E7E0@I$0EJLJOGAG@@@6BcISC4SimGrid_0071E7E0@@@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_STLP_alloc_proxy@PAEEV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@PAE@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$_Vector_base@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ?erase@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEPAEPAE0@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??0?$vector@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ?_M_fill_assign@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEXIABE@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ?_M_fill_insert@?$vector@PAUtCellConnection_0071E7E0@@V?$allocator@PAUtCellConnection_0071E7E0@@@_STL@@@_STL@@QAEXPAPAUtCellConnection_0071E7E0@@IABQAU3@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ?_M_fill_assign@?$vector@UtEdgeTraffic_0071E7E0@@V?$allocator@UtEdgeTraffic_0071E7E0@@@_STL@@@_STL@@QAEXIABUtEdgeTraffic_0071E7E0@@@Z
+R ?resize@?$cGameVector_0071E7E0@PAVcISC4SimGrid_0071E7E0@@@@QAEXIABQAVcISC4SimGrid_0071E7E0@@@Z
+R ?erase@?$vector@V?$cGameVector_0071E7E0@PAUtCellConnection_0071E7E0@@@@V?$allocator@V?$cGameVector_0071E7E0@PAUtCellConnection_0071E7E0@@@@@_STL@@@_STL@@QAEPAV?$cGameVector_0071E7E0@PAUtCellConnection_0071E7E0@@@@PAV3@0@Z
+R ?_M_fill_insert@?$vector@V?$cGameVector_0071E7E0@PAUtCellConnection_0071E7E0@@@@V?$allocator@V?$cGameVector_0071E7E0@PAUtCellConnection_0071E7E0@@@@@_STL@@@_STL@@QAEXPAV?$cGameVector_0071E7E0@PAUtCellConnection_0071E7E0@@@@IABV3@@Z
+R ?resize@?$cGameVector_0071E7E0@V?$vector@EV?$allocator@E@_STL@@@_STL@@@@QAEXIABV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z

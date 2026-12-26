@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSCResKeyTableEntryView/SUB12262138_00684C90_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_03IGPLEMHN@?$CIL?$CJ?$AA@ .rdata$00AAFB90
+R ??0cIGZUnknown@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??1cRZString@@UAE@XZ

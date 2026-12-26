@@ -1,0 +1,21 @@
+# COMDATs of src/o1/cGZWinHTML/SUB12262138_008FBC38_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cIGZWinHTML@@6B@ .rdata$00ACCFB8
+S ??_7cGZWinHTML@@6BcIGZMessageTarget2@@@ .rdata$00ACD040
+S ??_7cGZWinHTML@@6BcIGZWinHTML@@@ .rdata$00ACD050
+S ??_7cGZWinHTML@@6BcGZWin@@@ .rdata$00ACD0D8
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cIGZMessageTarget2@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?QueryInterface@cGZWinHTML@@WNI@AE_NIPAPAX@Z
+R ?AddRef@cGZWinHTML@@WNI@AEIXZ
+R ?Release@cGZWinHTML@@WNI@AEIXZ
+R ?QueryInterface@cGZWinHTML@@WNM@AE_NIPAPAX@Z
+R ?AddRef@cGZWinHTML@@WNM@AEIXZ
+R ?Release@cGZWinHTML@@WNM@AEIXZ
+R ??_GcGZWinHTML@@UAEPAXI@Z
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D

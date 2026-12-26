@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4City/SUB12262138_0045CB10_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0?$_STLP_alloc_proxy@PAEEV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@PAE@Z
+R ??0?$_Vector_base@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ??0?$vector@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ?erase@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEPAEPAE0@Z
+R ?_M_insert_overflow@?$vector@EV?$allocator@E@_STL@@@_STL@@IAEXPAEABEABU__true_type@2@I_N@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?_M_fill_insert@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEXPAEIABE@Z
+R ?resize@cByteVector_0045CB10@@QAEXI@Z

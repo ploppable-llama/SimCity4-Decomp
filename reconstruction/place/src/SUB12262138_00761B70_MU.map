@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSTEWaterRipple/SUB12262138_00761B70_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_initialize_map@?$_Deque_base@JV?$allocator@J@_STL@@@_STL@@IAEXI@Z
+R ?clear@?$deque@JV?$allocator@J@_STL@@@_STL@@QAEXXZ

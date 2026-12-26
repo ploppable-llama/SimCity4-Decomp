@@ -1,0 +1,27 @@
+# COMDATs of src/game/cSC4LotRetainingWallModel/SUB12262138_005E17C0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4LotRetainingWallModel_005E17C0@@6B@ .rdata$00AA2E84
+S ??_7cSC4LotRetainingWallModel_005E17C0@@6BcIS3DModelInstance_005E17C0@@@ .rdata$00AA2EA8
+S ??_7cSC4LotRetainingWallModel_005E17C0@@6BcS3DModelInstanceBasic_005E17C0@@@ .rdata$00AA2EF4
+S ??_7cSC4LotRetainingWallModel_005E17C0@@6B@ .rdata$00AA2EF8
+S ??_8cSC4LotRetainingWallModel_005E17C0@@7B@ .rdata$00AA2F08
+R ??_7cIS3DModelInstance_005E17C0@@6B@
+R ?vfn_0x00_005E17C0@cSC4LotRetainingWallModel_005E17C0@@W3AEXXZ
+R ?QueryInterface@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHHH@Z
+R ?AddRef@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHXZ
+R ?Release@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHXZ
+R ?GetOwner_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHXZ
+R ?SetOwner_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?GetCustomData_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHXZ
+R ?SetCustomData_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?GetBounds_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHXZ
+R ?vfn_0x20_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?GetTransform_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?SetTransform_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?vfn_0x2c_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?vfn_0x30_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHHH@Z
+R ?GetProperties_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHXZ
+R ?SetProperties_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?GetDrawAttributes_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?SetDrawAttributes_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?vfn_0x44_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
+R ?GetResModel_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHXZ

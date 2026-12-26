@@ -1,0 +1,2 @@
+dec/gc1_0065F2C0_m.cpp:!GM400_0065E6A0_M.cpp
+dec/gc1_00934A6E_m.cpp:!F146_loglist.cpp

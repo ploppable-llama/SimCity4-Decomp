@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4UndergroundConnectionOccupant/SUB12262113_00654F00_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4UndergroundConnectionOccupant_00654F00@@6BcS3DModelInstanceBase_00654F00@@@ .rdata$00AAA748
+S ??_7cSC4UndergroundConnectionOccupant_00654F00@@6BcS3DModelInstanceBasic_00654F00@@@ .rdata$00AAA794
+S ??_7cSC4UndergroundConnectionOccupant_00654F00@@6B@ .rdata$00AAA798
+S ??_7cSC4UndergroundConnectionOccupant_00654F00@@6BcPropertyBase1_00654F00@@@ .rdata$00AAA7A8
+S ??_7cSC4UndergroundConnectionOccupant_00654F00@@6BcPropertyBase0_00654F00@@@ .rdata$00AAA7C0
+S ??_7cSC4UndergroundConnectionOccupant_00654F00@@6BcOccupantInterface1_00654F00@@@ .rdata$00AAA824
+S ??_7cSC4UndergroundConnectionOccupant_00654F00@@6BcOccupantInterface0_00654F00@@@ .rdata$00AAA840
+S ??_8cSC4UndergroundConnectionOccupant_00654F00@@7B@ .rdata$00AAA8F4
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cS3DModelInstanceBase_00654F00@@6B@
+R ??_7cISecondInterface_00654F00@@6B@
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??$__copy@PAUsConnectionVertex_00654F00@@PAU1@H@_STL@@YAPAUsConnectionVertex_00654F00@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?d0_00654F00@cSC4UndergroundConnectionOccupant_00654F00@@$4PPPPPPPM@A@AEXXZ

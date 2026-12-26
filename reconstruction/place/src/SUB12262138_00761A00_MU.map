@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSTEWaterRipple/SUB12262138_00761A00_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_insert_overflow@?$vector@UcS3DVector2_00761A00@@V?$allocator@UcS3DVector2_00761A00@@@_STL@@@_STL@@IAEXPAUcS3DVector2_00761A00@@ABU3@ABU__false_type@2@I_N@Z
+R ?clear@?$_List_base@UtRipple_00761A00@@V?$allocator@UtRipple_00761A00@@@_STL@@@_STL@@QAEXXZ
+R ??0tShoreObject_00761A00@@QAE@ABU0@@Z
+R ?_M_insert_overflow@?$vector@UtShoreObject_00761A00@@V?$allocator@UtShoreObject_00761A00@@@_STL@@@_STL@@IAEXPAUtShoreObject_00761A00@@ABU3@ABU__false_type@2@I_N@Z
+R __real@41800000
+N __real@41800000 __real@41800000$00AB45D0

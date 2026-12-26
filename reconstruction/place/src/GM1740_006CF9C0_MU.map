@@ -1,1 +1,8 @@
 # COMDATs of src/game/cSC4NeighborDeal/GM1740_006CF9C0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@38e06530 .rdata$00AB1F7C
+R ?clear@?$_List_base@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@@_STL@@@_STL@@V?$allocator@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ
+R ?erase@?$list@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@V?$ListAlloc_006D0E50@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@@_STL@@@2@U32@@Z
+R ?push_back@?$list@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@@_STL@@@_STL@@V?$allocator@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@@_STL@@@_STL@@@2@@_STL@@QAEXABU?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal_006D0E50@@@@@_STL@@@2@@Z
+R __real@4f800000
+R __real@3f800000
+R __real@41400000

@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/SUB12262138_004DA880_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__find@U?$_List_iterator@UK4DA_004DA880@@U?$_Const_traits@UK4DA_004DA880@@@_STL@@@_STL@@UK4DA_004DA880@@@_STL@@YA?AU?$_List_iterator@UK4DA_004DA880@@U?$_Const_traits@UK4DA_004DA880@@@_STL@@@0@U10@0ABUK4DA_004DA880@@ABUinput_iterator_tag@0@@Z
+R ??$find@U?$_List_iterator@UK4DA_004DA880@@U?$_Const_traits@UK4DA_004DA880@@@_STL@@@_STL@@UK4DA_004DA880@@@_STL@@YA?AU?$_List_iterator@UK4DA_004DA880@@U?$_Const_traits@UK4DA_004DA880@@@_STL@@@0@U10@0ABUK4DA_004DA880@@@Z

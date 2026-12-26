@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4CrimeSimulator/SUB12262113_006A0E50_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4CrimePropFilter_006A0E50@@6BcISC4OccupantTypeFilter_006A0E50@@@ .rdata$00AB0D00
+S ??_7cSC4CrimePropFilter_006A0E50@@6BcISC4OccupantFilter_006A0E50@@@ .rdata$00AB0D18
+R ?QueryInterface@cSC4OccupantFilter_006A0E50@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4OccupantFilter_006A0E50@@W3AEIXZ
+R ?Release@cSC4OccupantFilter_006A0E50@@W3AEIXZ
+R ?clear@?$_List_base@PAUcISC4Occupant_006A0E50@@V?$ListAlloc_006A0E50@PAUcISC4Occupant_006A0E50@@@@@_STL@@QAEXXZ

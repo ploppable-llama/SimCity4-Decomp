@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4TransitSwitch/SUB12262138_006C91F0_MU.cpp placed at their original addresses (tools/check.py)
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
+R ?clear@?$_List_base@PAVcISC4Occupant_006C91F0@@V?$cGZAllocator_006C91F0@PAVcISC4Occupant_006C91F0@@@@@_STL@@QAEXXZ
+R __real@3dcccccd

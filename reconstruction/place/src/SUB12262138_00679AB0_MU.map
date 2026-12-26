@@ -1,0 +1,20 @@
+# COMDATs of src/game/nSCRes/SUB12262138_00679AB0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cCommandParser_00679AB0_00679AB0@@6BcParserInterface_00679AB0@@@ .rdata$00AAEACC
+S ??_7cCommandParser_00679AB0_00679AB0@@6BcParserUnknown_00679AB0@@@ .rdata$00AAEB00
+S ??_7cCommandParser_00679AB0_00679AB0@@6B0@@ .rdata$00AAEB0C
+R ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJUMacroRecord_00679AB0_00679AB0@@@_STL@@U?$_Select1st@U?$pair@$$CBJUMacroRecord_00679AB0_00679AB0@@@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUMacroRecord_00679AB0_00679AB0@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJUMacroRecord_00679AB0_00679AB0@@@_STL@@@2@@Z
+R ?clear@?$hashtable@U?$pair@QBDH@_STL@@PBDUNameHash_00679AB0_00679AB0@@U?$_Select1st@U?$pair@QBDH@_STL@@@2@UNameEqual_00679AB0_00679AB0@@V?$allocator@U?$pair@QBDH@_STL@@@2@@_STL@@QAEXXZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?QueryInterface@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AE_NIPAPAX@Z
+R ?AddRef@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEIXZ
+R ?Release@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEIXZ
+R ?vfn_0x00_00679AB0@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEXXZ
+R ?Clear@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x08_00679AB0@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x0c_00679AB0@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x10_00679AB0@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x14_00679AB0@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x18_00679AB0@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEXXZ
+R ??_GcCommandParser_00679AB0_00679AB0@@UAEPAXI@Z

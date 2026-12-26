@@ -8,6 +8,10 @@ struct sRect
 {
 	int left, top, right, bottom;
 };
+struct cRZPoint
+{
+	int x, y;
+};
 
 class cTextFont;
 class cListener
@@ -18,7 +22,7 @@ public:
 	virtual uint32_t Release();
 	virtual void v3(cTextFont *f);
 	virtual void v4(cTextFont *f);
-	virtual void v5(cTextFont *f, uint32_t x, uint32_t kind);
+	virtual bool v5(cTextFont *f, uint32_t x, uint32_t kind);                             // begins drawing on a surface
 	virtual void v6(cTextFont *f, uint32_t x, uint32_t kind);
 };
 
@@ -76,6 +80,10 @@ public:
 	virtual void s46();
 	virtual void s47();
 	virtual uint32_t Width(const char *text, uint32_t n);                                // slot 48 (+0xC0)
+	virtual void s49();
+	virtual void s50();
+	virtual bool DrawTextLine(uint32_t surface, int x, int y, const uint16_t *text, uint32_t length,
+	                          uint32_t color, uint32_t shadow, const sRect *clip, cRZPoint *position);   // slot 51 (+0xCC)
 
 	uint32_t FitText(const char *text, uint32_t length, uint32_t maxWidth, uint32_t *outWidth);
 	uint32_t CountChars(const char *text, uint32_t length, uint32_t unused);
@@ -85,8 +93,12 @@ public:
 	void SetListener(cListener *p);
 	bool Push(uint32_t x);
 	bool Pop(uint32_t x);
+	void Convert(const void *text, uint32_t length, const uint16_t **outText, uint32_t *outLength, int bufferIndex, bool clear);   // 0x00899BCA
+	bool DrawTextParagraph(uint32_t surface, const sRect &rect, const uint16_t *text, uint32_t length, int align,
+	                       uint32_t color, uint32_t shadow, const sRect *clip, cRZPoint *position);
 
-	char pad_0x4[0x4c - 4];
+	bool open;      // +0x04
+	char pad_0x5[0x4c - 5];
 	int m4c;        // +0x4C
 	char pad_0x50[0x7c - 0x50];
 	int encoding;   // +0x7C
@@ -258,4 +270,91 @@ bool cTextFont::Pop(uint32_t x)
 	m80--;
 	return true;
 }
+
+#pragma code_seg(".text$0089A35B")
+bool cTextFont::DrawTextParagraph(uint32_t surface, const sRect &rect, const uint16_t *text, uint32_t length, int align,
+                                  uint32_t color, uint32_t shadow, const sRect *clip, cRZPoint *position)
+{
+	bool ok = open;
+	if (ok && length)
+	{
+		uint32_t count;
+		Convert(text, length, &text, &count, 0, false);
+		int savedEncoding = encoding;
+		encoding = 0x10;                                    // the converted text is UTF-16
+		bool begun = false;
+		if (surface && m80 == 0)
+		{
+			if (!m8c->v5(this, surface, RZFontKind(m4c)))
+			{
+				encoding = savedEncoding;
+				return false;
+			}
+			m80++;
+			begun = true;
+		}
+		int x = rect.left;
+		int y = rect.top;
+		int lineHeight = LineHeight();
+		cRZPoint *linePosition = 0;
+		cRZPoint start;
+		int width = rect.right - rect.left;
+		const uint16_t *end = text + count;
+		if (width > 0)
+		{
+			if (position && position->x != rect.left)
+				x = position->x;
+			while (y < rect.bottom && text < end)
+			{
+				int lineLength = v41((const char *)text, count, width, 0, 2);
+				switch (align)
+				{
+				case 0:
+					x = rect.left;
+					break;
+				case 1:
+					x = width / 2 - (int)Width((const char *)text, lineLength) / 2 + rect.left;
+					break;
+				case 2:
+					x = rect.right - Width((const char *)text, lineLength);
+					break;
+				}
+				if (position)
+				{
+					start.x = x;
+					start.y = y;
+					linePosition = &start;
+				}
+				if (surface)
+				{
+					int visible = lineLength;               // without the line break
+					while (visible > 0)
+					{
+						int last = text[visible - 1];       // (compared as a full register in the binary)
+						if (last != '\n' && last != '\r')
+							break;
+						visible--;
+					}
+					if (visible)
+						DrawTextLine(surface, x, y, text, visible, color, shadow, clip, linePosition);
+				}
+				count -= lineLength;
+				text += lineLength;
+				y += lineHeight;
+			}
+			if (position)
+				*position = start;
+		}
+		if (begun)
+		{
+			m8c->v6(this, surface, RZFontKind(m4c));
+			m80--;
+		}
+		encoding = savedEncoding;
+	}
+	return ok;
+}
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/o1/cGZFont/TextFont2.cpp
+// merge-vas: 0089A35B

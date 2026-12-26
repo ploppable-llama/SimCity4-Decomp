@@ -1,0 +1,9 @@
+# COMDATs of src/game/std/SUB12262113_0071C250_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_erase@?$_Rb_tree@GGU?$_Identity@G@_STL@@U?$less@G@2@V?$allocator@G@2@@_STL@@AAEXPAU?$_Rb_tree_node@G@2@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?insert_unique@?$_Rb_tree@GGU?$_Identity@G@_STL@@U?$less@G@2@V?$allocator@G@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@GU?$_Nonconst_traits@G@_STL@@@_STL@@_N@2@ABG@Z
+R ??0FerryRouteInfo_0071C250@@QAE@ABU0@@Z
+R ?clear@?$_List_base@UFerryRouteInfo_0071C250@@V?$allocator@UFerryRouteInfo_0071C250@@@_STL@@@_STL@@QAEXXZ

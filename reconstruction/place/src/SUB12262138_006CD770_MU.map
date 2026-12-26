@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4LotDeveloper/SUB12262138_006CD770_MU.cpp placed at their original addresses (tools/check.py)
+S ?rate@?M@??DoDailySimulation@cSC4LotDeveloper_006CD770@@QAE_NXZ@4UcSliceRate_006CD770@@A .bss$00B49B08
+S ?$S1@?M@??DoDailySimulation@cSC4LotDeveloper_006CD770@@QAE_NXZ@4IA .bss$00B49B10
+R ?Start@cTickTimer_006CD770@@QAEXH@Z
+R ?Expired@cTickTimer_006CD770@@QAE_NXZ
+R ??1cTimeSlice_006CD770@@QAE@XZ

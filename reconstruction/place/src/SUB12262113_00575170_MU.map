@@ -1,0 +1,23 @@
+# COMDATs of src/game/cSC4WatercraftManager/SUB12262113_00575170_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??4cOccupantRef_00575170@@QAEAAV0@PAVcISC4Occupant_00575170@@@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__copy_ptrs@PBDPAD@_STL@@YAPADPBD0PADABU__true_type@0@@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ??$__copy_aux@PBDPAD@_STL@@YAPADPBD0PADABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ?insert_unique_noresize@?$hashtable@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@VcOccupantRef_00575170@@UcOccupantRefHash_00575170@@U?$_Select1st@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@@2@U?$equal_to@VcOccupantRef_00575170@@@2@V?$allocator@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@@2@VcOccupantRef_00575170@@UcOccupantRefHash_00575170@@U?$_Select1st@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@@2@U?$equal_to@VcOccupantRef_00575170@@@2@V?$allocator@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBVcOccupantRef_00575170@@V1@@2@@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?find@?$hash_map@VcOccupantRef_00575170@@UcWatercraftInfo_00575170@@UcOccupantRefHash_00575170@@U?$equal_to@VcOccupantRef_00575170@@@_STL@@V?$allocator@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@5@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@2@VcOccupantRef_00575170@@UcOccupantRefHash_00575170@@U?$_Select1st@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@2@U?$equal_to@VcOccupantRef_00575170@@@2@V?$allocator@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@2@@2@ABVcOccupantRef_00575170@@@Z
+R ?resize@?$hashtable@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@VcOccupantRef_00575170@@UcOccupantRefHash_00575170@@U?$_Select1st@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@@2@U?$equal_to@VcOccupantRef_00575170@@@2@V?$allocator@U?$pair@$$CBVcOccupantRef_00575170@@V1@@_STL@@@2@@_STL@@QAEXI@Z
+R ??1cWatercraftInfo_00575170@@QAE@XZ
+R ?clear@?$vector@UcPathEntry_00575170@@V?$allocator@UcPathEntry_00575170@@@_STL@@@_STL@@QAEXXZ
+R ??0?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@QAE@ABVcOccupantRef_00575170@@ABUcWatercraftInfo_00575170@@@Z
+R ?insert@?$hash_map@VcOccupantRef_00575170@@UcWatercraftInfo_00575170@@UcOccupantRefHash_00575170@@U?$equal_to@VcOccupantRef_00575170@@@_STL@@V?$allocator@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@5@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@2@VcOccupantRef_00575170@@UcOccupantRefHash_00575170@@U?$_Select1st@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@2@U?$equal_to@VcOccupantRef_00575170@@@2@V?$allocator@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@2@@Z

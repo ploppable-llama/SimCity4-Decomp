@@ -1,1 +1,6 @@
 # COMDATs of src/game/_unsorted/GM400_0065E6A0_M.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_erase@?$_Rb_tree@JJU?$_Identity@J@_STL@@UVertexLess_0065F2C0@@V?$allocator@J@2@@_STL@@AAEXPAU?$_Rb_tree_node@J@2@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?insert_unique@?$_Rb_tree@JJU?$_Identity@J@_STL@@UVertexLess_0065F2C0@@V?$allocator@J@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@_STL@@@_STL@@_N@2@ABJ@Z

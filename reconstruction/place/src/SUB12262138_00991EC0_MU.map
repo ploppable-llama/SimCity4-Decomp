@@ -1,0 +1,4 @@
+# COMDATs of src/game/_unsorted/SUB12262138_00991EC0_MU.cpp placed at their original addresses (tools/check.py)
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZDrawState_00991EC0@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZDrawable2D_00991EC0@@@@QAEPAPAXXZ

@@ -1,0 +1,35 @@
+# COMDATs of src/game/cShakeCommand/SUB12262138_005A05F0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0M@LCNMHEBA@noEpicenter?$AA@ .rdata$00AA0534
+S ??_C@_0M@KODGEFHD@noEpicentre?$AA@ .rdata$00AA0540
+S ??_C@_0BN@JJJJCICM@unknown?5shake?5definition?3?5?$CFs?$AA@ .rdata$00AA054C
+S __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4 .rdata$00B024B0
+S __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28 .rdata$00B024CC
+S __CTA2?AVcParseError@nSCRes@@ .rdata$00B024E8
+S __TI2?AVcParseError@nSCRes@@ .rdata$00B024F4
+S ??_R0?AVcIGZExceptionBase@@@8 .data$00B0A528
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z
+R ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z
+R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z
+R ?push_back@?$vector@UComponentEntry@@V?$allocator@UComponentEntry@@@_STL@@@_STL@@QAEXABUComponentEntry@@@Z
+R ??_R0?AVcParseError@nSCRes@@@8
+R ??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@
+R ??_C@_00CNPNBAHC@?$AA@
+N ??1cParseError@nSCRes@@QAE@XZ ??1cParseError@nSCRes@@QAE@XZ$D

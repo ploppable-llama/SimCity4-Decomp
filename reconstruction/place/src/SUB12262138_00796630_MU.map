@@ -1,0 +1,27 @@
+# COMDATs of src/game/cSC4WinAnimationRecorder/SUB12262138_00796630_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_05HNMEJDNB@Name?3?$AA@ .rdata$00AAF798
+S ??_C@_03PEGNKCLE@jpg?$AA@ .rdata$00AB63AC
+S ??_C@_03NNHBJLDF@png?$AA@ .rdata$00AB63B0
+S ??_C@_03CAKEDOOO@bmp?$AA@ .rdata$00AB63B4
+S ??_C@_04PLLNOFCI@Snap?$AA@ .rdata$00AB63B8
+S ??_C@_05LGELBCGM@Close?$AA@ .rdata$00AB63C0
+S ??_C@_09FDIIJNPL@Time?5?$CIs?$CJ?3?$AA@ .rdata$00AB63D0
+S ??_C@_0L@JBJENIOB@Rate?5?$CIms?$CJ?3?$AA@ .rdata$00AB63DC
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ??_C@_05FHMJPCKA@Start?$AA@
+R ??_C@_07JHOBOOBI@Output?3?$AA@
+R ??_C@_08LJIJAMIA@Arial?5MT?$AA@

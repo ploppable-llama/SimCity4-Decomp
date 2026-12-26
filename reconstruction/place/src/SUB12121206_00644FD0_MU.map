@@ -1,2 +1,4 @@
 # COMDATs of src/game/cSC4NetworkToolUI/SUB12121206_00644FD0_MU.cpp placed at their original addresses (tools/check.py)
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
 R __real@3f800000
+R ?_M_insert_overflow@?$vector@UsGridCell_00645F50@@V?$allocator@UsGridCell_00645F50@@@_STL@@@_STL@@IAEXPAUsGridCell_00645F50@@ABU3@ABU__false_type@2@I_N@Z

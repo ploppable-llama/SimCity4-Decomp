@@ -1,0 +1,8 @@
+# COMDATs of src/game/_unsorted/SUB12262138_004E4490_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKG@_STL@@U?$_Select1st@U?$pair@$$CBKG@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKG@_STL@@@2@@Z
+R ?_M_copy@?$_Rb_tree@KU?$pair@$$CBKG@_STL@@U?$_Select1st@U?$pair@$$CBKG@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBKG@_STL@@@2@PAU32@0@Z
+R ??0?$_Rb_tree@KU?$pair@$$CBKG@_STL@@U?$_Select1st@U?$pair@$$CBKG@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@QAE@ABV01@@Z
+R ??$__destroy_aux@PAV?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@@_STL@@YAXPAV?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@0@0ABU__false_type@0@@Z
+R ??1cBuildingProfile_004E4490@@QAE@XZ
+R ??4?$vector@V?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@V?$allocator@V?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z
+R ??4cBuildingProfile_004E4490@@QAEAAU0@ABU0@@Z

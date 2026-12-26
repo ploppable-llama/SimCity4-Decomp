@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4Region/SUB12262113_004A5640_MU.cpp placed at their original addresses (tools/check.py)
+R ??Y?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAEAAU01@H@Z
+R ??$__copy@PAUcCityLocation_004A5640@@PAU1@H@_STL@@YAPAUcCityLocation_004A5640@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??H?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QBE?AU01@H@Z
+R ??A?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU_Bit_reference@1@I@Z
+R ?_M_initialize@?$vector@_NV?$allocator@_N@_STL@@@_STL@@IAEXI@Z
+R ?_M_insert_overflow@?$vector@UcCityLocation_004A5640@@V?$allocator@UcCityLocation_004A5640@@@_STL@@@_STL@@IAEXPAUcCityLocation_004A5640@@ABU3@ABU__false_type@2@I_N@Z

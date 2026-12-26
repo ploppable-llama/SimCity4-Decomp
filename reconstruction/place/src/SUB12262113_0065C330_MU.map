@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4UndergroundOccupant/SUB12262113_0065C330_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4MeshNetworkOccupant_0065C330@@6BcS3DModelInstanceBase_0065C330@@@ .rdata$00AAABD0
+S ??_7cSC4MeshNetworkOccupant_0065C330@@6BcS3DModelInstanceBasic_0065C330@@@ .rdata$00AAAC1C
+S ??_7cSC4MeshNetworkOccupant_0065C330@@6BcPropertyBase1_0065C330@@@ .rdata$00AAAC20
+S ??_7cSC4MeshNetworkOccupant_0065C330@@6BcPropertyBase0_0065C330@@@ .rdata$00AAAC38
+S ??_7cSC4MeshNetworkOccupant_0065C330@@6BcOccupantInterface1_0065C330@@@ .rdata$00AAAC9C
+S ??_7cSC4MeshNetworkOccupant_0065C330@@6BcOccupantInterface0_0065C330@@@ .rdata$00AAACB8
+S ??_7cSC4MeshNetworkOccupant_0065C330@@6B@ .rdata$00AAAD40
+S ??_8cSC4MeshNetworkOccupant_0065C330@@7B@ .rdata$00AAAEE8
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cS3DModelInstanceBase_0065C330@@6B@
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??$__copy@PAUsConnectionVertex_0065C330@@PAU1@H@_STL@@YAPAUsConnectionVertex_0065C330@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?d0_0065C330@cSC4MeshNetworkOccupant_0065C330@@$4PPPPPPPM@A@AEXXZ

@@ -36,6 +36,16 @@ struct RZS_004F7850 : IS_004F7850, std::string
 };
 void *G20NewArray(unsigned n);
 void G84L_DelArr_005E5620(void *p);
+// sound of a layer, 0x18 bytes
+struct tLayerSound_004F5E30
+{
+    int field_0x0, field_0x4, field_0x8;
+    int soundID;             // +0x0c
+    bool field_0x10;
+    float volume;            // +0x14
+    tLayerSound_004F5E30() : field_0x0(1), field_0x4(0x7fffffff), field_0x8(0), soundID(0), field_0x10(false), volume(50.0f) {}
+    void *operator new(size_t n) { return G20NewArray(n); }
+};
 struct G127_Layer_004F58B0
 {
     RZS_004F7850 s0;
@@ -44,7 +54,7 @@ struct G127_Layer_004F58B0
     std::list<Ent_004F7850 *> ents;
     int count;
     int pad24;
-    std::list<Ent_004F7850 *> l28;
+    std::list<tLayerSound_004F5E30 *> l28;
     float r;
     int n30;
     G127_Layer_004F58B0();
@@ -71,6 +81,7 @@ struct G127_ASM_004F58B0 {
     G127_Node_004F58B0 *head;
     bool FindLayer(int id, G127_Layer_004F58B0 **out);
     bool Run(G127_Layer_004F58B0 *g, int, int, int *, int, int);
+    bool RegisterLayerSound(int layerID, int soundID, bool a3, int a4, int a5, int a6);
     bool MatchLayers(int firstID, int secondID, int a3, int a4, int *out, int a6, int a7);
 };
 #pragma code_seg(".text$004F58B0")
@@ -152,6 +163,36 @@ bool G127_ASM_004F58B0::MatchLayers(int firstID, int secondID, int a3, int a4, i
     return result;
 }
 #pragma code_seg()
+// cSC4AudioScapeManager::RegisterLayerSound
+#pragma code_seg(".text$004F5E30")
+bool G127_ASM_004F58B0::RegisterLayerSound(int layerID, int soundID, bool a3, int a4, int a5, int a6)
+{
+    lk.Lock();
+    G127_Layer_004F58B0 *layer;
+    if (!FindLayer(layerID, &layer))
+    {
+        lk.Unlock();
+        return false;
+    }
+    for (std::list<tLayerSound_004F5E30 *>::iterator it = layer->l28.begin(); it != layer->l28.end(); ++it)
+    {
+        if ((*it)->soundID == soundID)
+        {
+            lk.Unlock();
+            return false;
+        }
+    }
+    tLayerSound_004F5E30 *sound = new tLayerSound_004F5E30;
+    sound->field_0x10 = a3;
+    sound->field_0x8 = a4;
+    sound->soundID = soundID;
+    sound->field_0x0 = a5;
+    sound->field_0x4 = a6;
+    layer->l28.push_back(sound);
+    lk.Unlock();
+    return true;
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4AudioScapeManager/GM127_004F58B0_M.cpp
-// merge-vas: 004F7850
+// merge-vas: 004F5E30

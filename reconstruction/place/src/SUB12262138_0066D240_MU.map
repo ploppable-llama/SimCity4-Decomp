@@ -1,0 +1,25 @@
+# COMDATs of src/game/cSCGeneralResponseCurveEntryView/SUB12262138_0066D240_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_06PFDLEJLJ@Output?$AA@ .rdata$00AAE18C
+S ??_C@_05DCDOHKAB@Input?$AA@ .rdata$00AAE194
+S ??_C@_07JHOBOOBI@Output?3?$AA@ .rdata$00AAE19C
+S ??_C@_06FCJMNAJF@Input?3?$AA@ .rdata$00AAE1A4
+S ??_C@_04MDFHGMOB@Next?$AA@ .rdata$00AAE1AC
+S ??_C@_08CAGLMDLD@Previous?$AA@ .rdata$00AAE1B4
+S ??_C@_0L@KEPOFJDA@Add?1Update?$AA@ .rdata$00AAE1C0
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ?resize@?$vector@UcCurvePoint_0066D240@@V?$allocator@UcCurvePoint_0066D240@@@_STL@@@_STL@@QAEXI@Z
+R ??_C@_06JBKGCNBB@Delete?$AA@

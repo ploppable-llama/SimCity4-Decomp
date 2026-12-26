@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4WinMapView/SUB12262113_007A04F0_MU.cpp placed at their original addresses (tools/check.py)
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

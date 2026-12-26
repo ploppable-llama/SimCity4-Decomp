@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4RigidBodySimulator2D/SUB12262138_005BB6A0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__find@PAKK@_STL@@YAPAKPAK0ABKABUrandom_access_iterator_tag@0@@Z
+R ?erase@?$hashtable@U?$pair@$$CBIUcCell_005BB6A0@cCollisionGrid_005BB6A0@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUcCell_005BB6A0@cCollisionGrid_005BB6A0@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUcCell_005BB6A0@cCollisionGrid_005BB6A0@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBIUcCell_005BB6A0@cCollisionGrid_005BB6A0@@@_STL@@U?$_Const_traits@U?$pair@$$CBIUcCell_005BB6A0@cCollisionGrid_005BB6A0@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUcCell_005BB6A0@cCollisionGrid_005BB6A0@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUcCell_005BB6A0@cCollisionGrid_005BB6A0@@@_STL@@@2@@2@@Z

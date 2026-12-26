@@ -1,0 +1,15 @@
+# COMDATs of src/game/_unsorted/SUB12262138_0081F4A0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0L@MMLEAIFC@RasHangUpA?$AA@ .rdata$00AC02B4
+S ??_C@_0BF@MOJLIADF@RasGetConnectStatusA?$AA@ .rdata$00AC02C0
+S ??_C@_08KPENGJBC@RasDialA?$AA@ .rdata$00AC02D8
+S ??_C@_0BH@FLACFMGB@RasGetEntryDialParamsA?$AA@ .rdata$00AC02E4
+S ??_C@_0BG@DGMKEFH@RasGetProjectionInfoA?$AA@ .rdata$00AC02FC
+S ??_C@_0BA@NDHNKLJE@RasEnumEntriesA?$AA@ .rdata$00AC0314
+S ??_C@_0BE@FJICKFJL@RasEnumConnectionsA?$AA@ .rdata$00AC0324
+S ??_C@_0N@GNDPINJL@rasapi32?4dll?$AA@ .rdata$00AC0338
+R ??_7cNet_0081F4A0@@6BcRZUnknown@@@
+R ??_7cNet_0081F4A0@@6BcIGZSystemService@@@
+R ?QueryInterface@cNet_0081F4A0@@W3AE_NIPAPAX@Z
+R ?AddRef@cNet_0081F4A0@@W3AEIXZ
+R ?Release@cNet_0081F4A0@@W3AEIXZ
+R ??_EcNet_0081F4A0@@W3AEPAXI@Z

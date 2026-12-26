@@ -1,1 +1,5 @@
 # COMDATs of src/game/std/PRM_007CBCE0_M.cpp placed at their original addresses (tools/check.py)
+S __real@43fa0000 .rdata$00ABAC98
+S __real@3fdeb851eb851eb8 .rdata$00ABAD38
+R ?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z
+R __real@3fe0000000000000

@@ -1,0 +1,20 @@
+# COMDATs of src/game/cSC4MySimWinProc/SUB12262138_0076F160_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4MySimWinProc_0076F160@@6BcRZUnknown@@@ .rdata$00AB50EC
+S ??_7cSC4MySimWinProc_0076F160@@6BcIGZMessageTarget2_0076F160@@@ .rdata$00AB5104
+S ??_7cSC4MySimWinProc_0076F160@@6BcIGZWinProc_0076F160@@@ .rdata$00AB5114
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??_7cIGZWinProc_0076F160@@6B@
+R ?DoWinProcMessage_0076F160@cIGZWinProc_0076F160@@UAE_NPAVcIGZWin@@PAX@Z
+R ?DoWinMsg_0076F160@cIGZWinProc_0076F160@@UAE_NPAVcIGZWin@@IIII@Z
+R ??_7cIGZMessageTarget2_0076F160@@6B@
+R ?QueryInterface@cSC4MySimWinProc_0076F160@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4MySimWinProc_0076F160@@W3AEIXZ
+R ?Release@cSC4MySimWinProc_0076F160@@W3AEIXZ
+R ?QueryInterface@cSC4MySimWinProc_0076F160@@W7AE_NIPAPAX@Z
+R ?AddRef@cSC4MySimWinProc_0076F160@@W7AEIXZ
+R ?Release@cSC4MySimWinProc_0076F160@@W7AEIXZ
+R ??_EcSC4MySimWinProc_0076F160@@W7AEPAXI@Z

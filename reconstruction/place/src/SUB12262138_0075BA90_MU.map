@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSTETerrainView3D/SUB12262138_0075BA90_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??Y?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAEAAU01@H@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??H?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QBE?AU01@H@Z
+R ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@AAEXPAU?$_Rb_tree_node@K@2@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??A?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU_Bit_reference@1@I@Z
+R ?_M_find@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@ABEPAU?$_Rb_tree_node@K@2@ABK@Z
+R ?insert_unique@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@_STL@@@_STL@@_N@2@ABK@Z
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ?DrawTerrainSurfaceRowsWithVertBufExtension_0075BA90@cSTETerrainView3D_0075BA90@@AAEXPAVSC4DrawContext_0075BA90@@PAVcSTEVertBufExtn_0075BA90@@ABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z
+R ?DrawTerrainSurfaceRows_0075BA90@cSTETerrainView3D_0075BA90@@AAEXPAVSC4DrawContext_0075BA90@@ABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z

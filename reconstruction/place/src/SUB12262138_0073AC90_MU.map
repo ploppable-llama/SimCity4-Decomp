@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSTEOverlayManager/SUB12262138_0073AC90_MU.cpp placed at their original addresses (tools/check.py)
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ??$__copy@PAUtOverlay_0073AC90@@PAU1@H@_STL@@YAPAUtOverlay_0073AC90@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUtOverlayDecal_0073AC90@@PAU1@H@_STL@@YAPAUtOverlayDecal_0073AC90@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__destroy_aux@PAUtOverlay_0073AC90@@@_STL@@YAXPAUtOverlay_0073AC90@@0ABU__false_type@0@@Z

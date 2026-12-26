@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4PathFinder/SUB12262113_006D7070_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0?$vector@PBUcPathNode_006D7070@@V?$allocator@PBUcPathNode_006D7070@@@_STL@@@_STL@@QAE@IABQBUcPathNode_006D7070@@ABV?$allocator@PBUcPathNode_006D7070@@@1@@Z
+R ?erase@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEPAEPAE0@Z
+R ??$_M_range_insert@PBE@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEXPAEPBE1ABUforward_iterator_tag@1@@Z
+R ?_M_insert_overflow@?$vector@EV?$allocator@E@_STL@@@_STL@@IAEXPAEABEABU__true_type@2@I_N@Z

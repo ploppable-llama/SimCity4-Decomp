@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4PowerSimulator/SUB12262113_006EFB70_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@QAE@PAVcISC4Lot_006EFB70@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NeighborDeal_006EFB70@@@@QAEPAPAXXZ
+R ?erase@?$vector@PAVcISC4Occupant_006EFB70@@V?$allocator@PAVcISC4Occupant_006EFB70@@@_STL@@@_STL@@QAEPAPAVcISC4Occupant_006EFB70@@PAPAV3@@Z
+R ?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@Z
+R ??0?$list@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@1@@Z
+R ??1?$list@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@_STL@@@_STL@@QAE@XZ

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4View3DWin/SUB12262138_007E8F30_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3e2e147b .rdata$00ABCB58
+S __real@3e088889 .rdata$00ABCB5C
+R __real@44bb8000
+R __real@0000000000000000
+R __real@408f400000000000

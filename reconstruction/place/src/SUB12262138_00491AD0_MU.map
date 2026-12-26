@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4ModelMaker/SUB12262138_00491AD0_MU.cpp placed at their original addresses (tools/check.py)
+R ??_7cIGZSerializable_00491AD0@@6B@
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??_7cSC4ModelMaker_00491AD0@@6BcIGZSerializable_00491AD0@@@
+R ??_7cSC4ModelMaker_00491AD0@@6BcIGZMessageTarget_00491AD0@@@
+R ??_GcSC4ModelMaker_00491AD0@@UAEPAXI@Z
+R ?QueryInterface@cSC4ModelMaker_00491AD0@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4ModelMaker_00491AD0@@W3AEIXZ
+R ?Release@cSC4ModelMaker_00491AD0@@W3AEIXZ

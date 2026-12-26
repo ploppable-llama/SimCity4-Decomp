@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSC4WinLotConfigurationEditor/SUB12262138_0047FC50_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cGZPersistResourceKeyFilterByTypeAndGroup_0047FC50@@6B@ .rdata$00A8D440
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??$__push_heap@PAIHIU?$less@I@_STL@@@_STL@@YAXPAIHHIU?$less@I@0@@Z
+R ??$__adjust_heap@PAIHIU?$less@I@_STL@@@_STL@@YAXPAIHHIU?$less@I@0@@Z
+R ??_GcGZPersistResourceKeyFilterByTypeAndGroup_0047FC50@@UAEPAXI@Z
+R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
+R ??$_M_allocate_and_copy@PBI@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEPAIIPBI0@Z
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ??4?$vector@IV?$allocator@I@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ??$sort@PAI@_STL@@YAXPAI0@Z

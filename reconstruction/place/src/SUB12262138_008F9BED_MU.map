@@ -1,0 +1,23 @@
+# COMDATs of src/o1/cGZWWWSystem/SUB12262138_008F9BED_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cIGZWWWSystem_008F9BED@@6B@ .rdata$00ACCCC0
+S ??_7cGZWWWSystem_008F9BED@@6BcRZUnknown@@@ .rdata$00ACCDF8
+S ??_7cGZWWWSystem_008F9BED@@6BcIGZSystemService@@@ .rdata$00ACCE10
+S ??_7cGZWWWSystem_008F9BED@@6BcIGZWWWSystem_008F9BED@@@ .rdata$00ACCE48
+S ??_7cGZWWWSystem_008F9BED@@6BcIGZMessageTarget2_008F9BED@@@ .rdata$00ACCEC8
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cIGZMessageTarget2_008F9BED@@6B@
+R ??0?$_List_base@UcWWWJob_008F9BED@@V?$allocator@UcWWWJob_008F9BED@@@_STL@@@_STL@@QAE@ABV?$allocator@UcWWWJob_008F9BED@@@1@@Z
+R ??0?$_List_base@PAVcDocumentSource_008F9BED@@V?$allocator@PAVcDocumentSource_008F9BED@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcDocumentSource_008F9BED@@@1@@Z
+R ?QueryInterface@cGZWWWSystem_008F9BED@@W3AE_NIPAPAX@Z
+R ?AddRef@cGZWWWSystem_008F9BED@@W3AEIXZ
+R ?Release@cGZWWWSystem_008F9BED@@W3AEIXZ
+R ?QueryInterface@cGZWWWSystem_008F9BED@@W7AE_NIPAPAX@Z
+R ?AddRef@cGZWWWSystem_008F9BED@@W7AEIXZ
+R ?Release@cGZWWWSystem_008F9BED@@W7AEIXZ
+R ?Init@cGZWWWSystem_008F9BED@@W3AE_NXZ
+R ?Shutdown@cGZWWWSystem_008F9BED@@W3AE_NXZ
+R ?QueryInterface@cGZWWWSystem_008F9BED@@WM@AE_NIPAPAX@Z
+R ?AddRef@cGZWWWSystem_008F9BED@@WM@AEIXZ
+R ?Release@cGZWWWSystem_008F9BED@@WM@AEIXZ
+R ??_EcGZWWWSystem_008F9BED@@WM@AEPAXI@Z
