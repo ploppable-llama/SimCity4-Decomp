@@ -1,0 +1,1 @@
+00889620	noratheexplora	Explicit scalar snapshots of each pair or triple of tail members gave .561 and .526 respectively. Register/order residue in loads and stores. Keep existing .175.

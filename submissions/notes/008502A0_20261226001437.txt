@@ -1,0 +1,1 @@
+008502A0	noratheexplora	Register/order residue in ARGB4444 unpack. var.py all 24 channel assignment orders plus 24 layout/accumulator variants, best .118 strict 18. Original extracts red before alpha, masked twice.

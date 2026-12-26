@@ -1,0 +1,1 @@
+0088A240	noratheexplora	Integrated G19UV layout, direct pointer differences and Resize(need, &zero) with a named ushort fill produced .462 with or without cached begin. Keep the existing by-reference fix.

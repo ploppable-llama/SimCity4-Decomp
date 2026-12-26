@@ -1,0 +1,1 @@
+00838A60	noratheexplora	Unsigned short pack returns .021. Accumulate into green then blue, red and alpha masked by 0xffff8000 yields .161. Keep .007 despite extra movsx.

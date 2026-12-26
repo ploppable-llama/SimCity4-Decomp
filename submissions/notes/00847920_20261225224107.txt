@@ -1,0 +1,1 @@
+00847920	noratheexplora	Typed destination byte pointer and named rowOffset *= y both .103. Register/order residue in pitch multiply and base load. pat_prm local_copy,inline_temp 60s strict 9 unchanged.

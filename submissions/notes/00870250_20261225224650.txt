@@ -1,0 +1,1 @@
+00870250	noratheexplora	Named available count and shared unsigned byte length under VC6 /O2 gave .595 shape .071. Register/order residue in memcpy setup.

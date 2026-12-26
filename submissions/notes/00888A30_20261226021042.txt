@@ -1,0 +1,1 @@
+00888A30	noratheexplora	LARGE_INTEGER for the two driver version fields moves the frame from 0x48c to 0x490. Still 8 bytes short of 0x498, strict 6 rel .010.
