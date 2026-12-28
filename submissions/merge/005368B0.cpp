@@ -284,8 +284,5 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005368B0
-// needs-merge-with: src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
-// submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
 // merge-vas: 005368B0

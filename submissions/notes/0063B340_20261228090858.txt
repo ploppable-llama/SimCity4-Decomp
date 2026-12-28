@@ -1,0 +1,1 @@
+0063B340	noratheexplora	b131: exact (1,185 B), held: field +0x18 of the placed intersection as float. Only the bytes support the type (int, unsigned, long, pointer, enum: 18 rows; bool or short: over 300); no known function reads the field, 0x0062C0F0 copies it as one dword. Depends on question 4 of issue 101. Written from the binary only.
