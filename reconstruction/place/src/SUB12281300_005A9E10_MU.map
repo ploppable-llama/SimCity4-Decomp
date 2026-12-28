@@ -1,0 +1,4 @@
+# COMDATs of src/game/_unsorted/SUB12281300_005A9E10_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__copy@PAUtTriangle_005A9E10@@PAU1@H@_STL@@YAPAUtTriangle_005A9E10@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??0?$vector@UcS3DVector3_005A9E10@@V?$allocator@UcS3DVector3_005A9E10@@@_STL@@@_STL@@QAE@I@Z
+R ??0?$vector@UcS3DVector2_005A9E10@@V?$allocator@UcS3DVector2_005A9E10@@@_STL@@@_STL@@QAE@I@Z

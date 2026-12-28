@@ -795,7 +795,7 @@ def run(prep=False, accept=False, full=False, keep=12):
     os.makedirs(OUT, exist_ok=True)
     timing = []
     if prep:
-        # (as tools/build.sh: build.bat pastes vc6/icl first lines into commands, refuse bad ones first)
+        # (as tools/build.sh: build.bat pastes vc6/vc70/icl first lines into commands, refuse bad ones first)
         r = subprocess.run([sys.executable, os.path.join(TOOLS, 'flagcheck.py'), '--tree',
                             os.path.join(D, 'reconstruction', 'src'), os.path.join(EP1B, 'src')], capture_output=True)
         if r.returncode:

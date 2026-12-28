@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4NetworkOccupant/SUB12281300_0061BB60_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f800000 .data$00B0B378
+L __real@3f800000

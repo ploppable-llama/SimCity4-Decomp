@@ -11,8 +11,8 @@ Decompiled sources are grouped by flag set and by class:
     src/<set>/<Class>/<basename>.cpp
 
 <set> picks the compiler flags (build.bat): game (/O2, flags.rsp), o1 (framework /O1), eh (/O2 /EHsc),
-o1eh (/O1 /EHsc), od (/Od), icl (Intel C++ 6.0), vc6 (Visual C++ 6.0). <Class> only groups files for
-people; the build uses basenames (objects, place/src/<stem>.map, the link order of obj\\src\\*.obj), so
+o1eh (/O1 /EHsc), od (/Od), icl (Intel C++ 6.0), vc6 (Visual C++ 6.0), vc70 (Visual C++ .NET 2002).
+<Class> only groups files for people; the build uses basenames (objects, place/src/<stem>.map, the link order of obj\\src\\*.obj), so
 every basename must stay unique across all of src/ (case-insensitively, and by stem: X.c and X.cpp
 would both make X.obj). Files with no usable class are in <set>/_unsorted/, STL helpers in <set>/std/.
 
@@ -46,7 +46,7 @@ FNDB = os.path.join(WORK, 'fndb.tsv')
 WINMAC = os.path.join(WORK, 'gx', 'winmac.tsv')
 
 # flag set -> folder under src/ (relative to RECON); build.bat compiles each with its own flags
-SETS = ('game', 'o1', 'eh', 'o1eh', 'od', 'icl', 'vc6')
+SETS = ('game', 'o1', 'eh', 'o1eh', 'od', 'icl', 'vc6', 'vc70')
 SET_DIRS = {s: 'src/' + s for s in SETS}
 # sets whose placed objects bind names with a separate game-code copy to that copy (place/gamecopies.txt,
 # build.bat's -rename): the /O2 game code
@@ -146,6 +146,8 @@ def set_for_flags(flags_line):
         return 'icl'
     if 'vc6' in flags:
         return 'vc6'
+    if 'vc70' in flags:
+        return 'vc70'
     if 'od' in flags:
         return 'od'
     return {(True, True): 'o1eh', (True, False): 'o1', (False, True): 'eh',

@@ -18,8 +18,8 @@ there (`tools/dec.sh`, `reconstruction/src/...`).
   - `src/<set>/<Class>/<file>.cpp`: sources grouped by flag set and class.
     `<set>` picks the compiler flags: `game` (/O2 game code), `o1` (framework
     /O1), `eh` and `o1eh` (with /EHsc), `od` (/Od), `icl` (Intel C++ 6.0),
-    `vc6` (Visual C++ 6.0). `<Class>` only groups files for people: the class
-    most of a file's functions belong to (`tools/layout.py`); `_unsorted/`
+    `vc6` (Visual C++ 6.0), `vc70` (Visual C++ .NET 2002). `<Class>` only groups
+    files for people: the class most of a file's functions belong to (`tools/layout.py`); `_unsorted/`
     when there is none, `std/` for STL helpers. The build goes by basename
     (objects, `place/src/<name>.map`, link order), so basenames are unique
     across all of `src/`. `tools/layout.py` is the one place that knows this
@@ -51,11 +51,12 @@ there (`tools/dec.sh`, `reconstruction/src/...`).
   the owner's standing rules) and `external_sources.md` (the community
   material outside git).
 - `buildenv/`: Dockerfile and scripts for the build image (VS .NET 2003 C++
-  plus Intel C++ 6.0) and the three toolchain zips, which come from the
+  plus Intel C++ 6.0) and the four toolchain zips, which come from the
   prerequisites git submodule (`prereq/`, cloned automatically by `./sc4`):
   `vs2003_vc71.zip` and `icl60_ia32.zip` (copied into `buildenv/` and unpacked
-  into the image) and `vc6.zip` (Visual C++ 6 for the Miles code; `./sc4 setup`
-  unpacks it into `buildroot/ThirdParty/VC6`).
+  into the image), `vc6.zip` (Visual C++ 6 for the Miles code) and
+  `vs2002_vc70.zip` (Visual C++ .NET 2002 for part of the sound code). `./sc4 setup`
+  unpacks the last two into `buildroot/ThirdParty/VC6` and `VC70`; they are not in the image.
 - `venv/`: the project's Python environment (not tracked), built by
   `tools/bootstrap.ps1` with a pinned uv (`.local/uv/`) and a Python uv
   downloads into `.local/python/`; no system Python is used. The launchers run
@@ -142,13 +143,26 @@ and stays fixed. The transcript readers (`tools/txstats.py`,
 `work/gx/txcost.py`) find Claude Code's subagent transcripts for this repo
 under `~/.claude/projects/`; set `SC4_SUBAGENTS` to override.
 
+## Updating an existing clone
+
+When a toolchain zip was added (Visual C++ .NET 2002, 28 Dec 2026), a clone made before gets it with:
+
+    git pull
+    git submodule update --init --recursive   # ./sc4 also does this at every start
+    ./sc4 setup                               # unpacks what is missing; the Docker image stays as it is
+
+`./sc4 doctor` then shows `buildroot/ThirdParty/VC70` as ok.
+
 ## Check one decompiled file
 
     ./sc4 check dec/q_004AB3F0.cpp        # compile in the container, grade each function
     sh tools/dec.sh dec/q_004AB3F0.cpp    # the raw checker it wraps
 
 The first line of a dec file picks the flags: `// flags: o1` (framework /O1),
-`eh` (add /EHsc), `icl` (Intel C++ 6.0), `vc6`.
+`eh` (add /EHsc), `icl` (Intel C++ 6.0), `vc6` (Visual C++ 6.0), `vc70` (Visual C++
+.NET 2002). A bare `// flags: vc70` gives `/O2 /G5`, what the sound code needs, spelled
+out without `/Gy`; a literal `/O2` puts functions in COMDATs, which the linker drops when
+nothing calls them.
 
 ## Integrating and committing (integrator)
 

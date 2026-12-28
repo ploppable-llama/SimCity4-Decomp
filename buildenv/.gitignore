@@ -1,5 +1,5 @@
-# The prepared toolchain zips (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip) come from the
-# prerequisites submodule; ./sc4 setup copies two of them here as the docker build context.
+# The prepared toolchain zips (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip,
+# vs2002_vc70.zip) come from the prerequisites submodule; ./sc4 setup copies two of them here as the docker build context.
 # Anything else zipped here (original installer media and the like) is not tracked either.
 *.zip
 licenses/*.lic

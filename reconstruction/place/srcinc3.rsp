@@ -1,3 +1,8 @@
+/INCLUDE:??_C@_08GCEHDLGL@LoadCity?$AA@
+/INCLUDE:??_C@_08GCJNLIKG@Position?$AA@
+/INCLUDE:??_C@_08GDAMKODC@?$CFd?0?$CFd?0?$CFd?$AA@
+/INCLUDE:??_C@_08GDGDOJEF@caretpos?$AA@
+/INCLUDE:??_C@_08GDGHHCIO@sizeable?$AA@
 /INCLUDE:??_C@_08GEINLNIE@?$CFs?$CFs?$CFd?$CFs?$AA@
 /INCLUDE:??_C@_08GFOIIAK@SChinese?$AA@
 /INCLUDE:??_C@_08GGHBHPFN@buffered?$AA@
@@ -111,6 +116,7 @@
 /INCLUDE:??_C@_08MOIKBFEC@parallax?$AA@
 /INCLUDE:??_C@_08MOKDPMFA@lifetime?$AA@
 /INCLUDE:??_C@_08MPKBBFMO@Setembro?$AA@
+/INCLUDE:??_C@_08MPMEIOLD@WebPages?$AA@
 /INCLUDE:??_C@_08NAACAAGB@lakeOnly?$AA@
 /INCLUDE:??_C@_08NAHINBGH@UKEnglsh?$AA@
 /INCLUDE:??_C@_08NAILGIJA@Febbraio?$AA@
@@ -175,6 +181,7 @@
 /INCLUDE:??_C@_09BIIKKGHG@tutorials?$AA@
 /INCLUDE:??_C@_09BIOKOPHC@imagerect?$AA@
 /INCLUDE:??_C@_09BJKFAJML@max_count?$AA@
+/INCLUDE:??_C@_09BKELMCOA@FamilyGFX?$AA@
 /INCLUDE:??_C@_09BMACMDAA@?m?$IG?$KA?l?$JK?$JE?l?$JN?$LM?$AA@
 /INCLUDE:??_C@_09BMJOJHBM@?l?$IL?$KN?l?$JN?$LE?l?$JL?$JE?$AA@
 /INCLUDE:??_C@_09BMKAKJNF@IGZWinBMP?$AA@
@@ -217,6 +224,7 @@
 /INCLUDE:??_C@_09EBKEDBPG@Bulgarian?$AA@
 /INCLUDE:??_C@_09EEKGDCPH@?$DMunknown?$DO?$AA@
 /INCLUDE:??_C@_09EEMDDJBA@septembre?$AA@
+/INCLUDE:??_C@_09EIBJOKEH@Web?5Pages?$AA@
 /INCLUDE:??_C@_09EKEEDJPJ@too?5steep?$AA@
 /INCLUDE:??_C@_09EKOMHDDO@waterOnly?$AA@
 /INCLUDE:??_C@_09ELHEHMEM@_children?$AA@
@@ -294,6 +302,7 @@
 /INCLUDE:??_C@_09JJCOGPDJ@GZWinGrid?$AA@
 /INCLUDE:??_C@_09JKLHFAGP@trip_idle?$AA@
 /INCLUDE:??_C@_09JLIADKPD@sizeScale?$AA@
+/INCLUDE:??_C@_09JMOLPDEB@heliblade?$AA@
 /INCLUDE:??_C@_09JOKEHMLM@PowerLine?$AA@
 /INCLUDE:??_C@_09KACPEDIO@STOR?5?$CFs?$AN?6?$AA@
 /INCLUDE:??_C@_09KDGFPKMD@DDRAW?4DLL?$AA@
@@ -508,6 +517,7 @@
 /INCLUDE:??_C@_0BA@MFKGAJCM@IGZWinScrollbar?$AA@
 /INCLUDE:??_C@_0BA@MJGLFHML@g_num_buildings?$AA@
 /INCLUDE:??_C@_0BA@MKIIHLPM@ga_mayor_rating?$AA@
+/INCLUDE:??_C@_0BA@MNCPCCIN@mhelibladestill?$AA@
 /INCLUDE:??_C@_0BA@NAALPGKC@MSWHEEL_ROLLMSG?$AA@
 /INCLUDE:??_C@_0BA@NCBDADEG@QueryWorkingSet?$AA@
 /INCLUDE:??_C@_0BA@NDHNKLJE@RasEnumEntriesA?$AA@
@@ -630,6 +640,7 @@
 /INCLUDE:??_C@_0BB@JMNIBOOB@g_current_im_cap?$AA@
 /INCLUDE:??_C@_0BB@JNCIADOI@colorfonthilited?$AA@
 /INCLUDE:??_C@_0BB@JODCIAJA@l_flammability_h?$AA@
+/INCLUDE:??_C@_0BB@JPFNGHAD@sims_family_name?$AA@
 /INCLUDE:??_C@_0BB@JPMFGPNJ@empty?5expression?$AA@
 /INCLUDE:??_C@_0BB@KAOAIDAF@SymGetModuleBase?$AA@
 /INCLUDE:??_C@_0BB@KBOJLOGE@ga_library_grade?$AA@
@@ -666,6 +677,7 @@
 /INCLUDE:??_C@_0BB@NCBIFLPO@SMLmushroomcloud?$AA@
 /INCLUDE:??_C@_0BB@NEOGNILM@CustomResolution?$AA@
 /INCLUDE:??_C@_0BB@NIILLPFC@?$CI?$CFu?0?$CFd?0?$CFd?0?$CFd?0?$CFd?$CJ?$AA@
+/INCLUDE:??_C@_0BB@NIPDNJOP@copter_spotlight?$AA@
 /INCLUDE:??_C@_0BB@NJAMGHA@g_water_imported?$AA@
 /INCLUDE:??_C@_0BB@NLAGPALJ@g_fire_funding_p?$AA@
 /INCLUDE:??_C@_0BB@NPPPAKCL@g_water_exported?$AA@
@@ -701,6 +713,7 @@
 /INCLUDE:??_C@_0BC@CBOOLFDM@ApplyTerrainBrush?$AA@
 /INCLUDE:??_C@_0BC@CCNLLMDD@g_tax_rate_cs_med?$AA@
 /INCLUDE:??_C@_0BC@CELFKFHO@SocketWindowClass?$AA@
+/INCLUDE:??_C@_0BC@CENOAGIH@FamilyDescription?$AA@
 /INCLUDE:??_C@_0BC@CGAEDNBG@l_air_pollution_h?$AA@
 /INCLUDE:??_C@_0BC@CHAJAHKA@numeric?5thread?5ID?$AA@
 /INCLUDE:??_C@_0BC@CIFHOEOG@glUnlockArraysEXT?$AA@
@@ -770,6 +783,7 @@
 /INCLUDE:??_C@_0BC@KPKNCBIA@Render?5Properties?$AA@
 /INCLUDE:??_C@_0BC@LJAIEJJF@Sound?3?5?$CFu?0?53D?3?5?$CFu?$AA@
 /INCLUDE:??_C@_0BC@MGDMLNJP@Exception?5Reports?$AA@
+/INCLUDE:??_C@_0BC@MIKHBGIB@fx_00_searchlight?$AA@
 /INCLUDE:??_C@_0BC@MNIKNFKD@MiniDumpWriteDump?$AA@
 /INCLUDE:??_C@_0BC@MPBIENGO@columngridenabled?$AA@
 /INCLUDE:??_C@_0BC@MPNENLAD@kUseVertexBuffers?$AA@
@@ -840,6 +854,7 @@
 /INCLUDE:??_C@_0BD@FHABELOA@winflag_mousetrans?$AA@
 /INCLUDE:??_C@_0BD@FHLOOKFM@FerryQueueDistance?$AA@
 /INCLUDE:??_C@_0BD@FIEJBLME@EnumProcessModules?$AA@
+/INCLUDE:??_C@_0BD@FKCEEEAL@heli_closetoground?$AA@
 /INCLUDE:??_C@_0BD@FLDPOAME@Recursive?5sound?5id?$AA@
 /INCLUDE:??_C@_0BD@FMACDGPG@coverage_cells_max?$AA@
 /INCLUDE:??_C@_0BD@FNJJGMFI@g_power_pole_count?$AA@
@@ -1285,6 +1300,7 @@
 /INCLUDE:??_C@_0BH@CHCBODB@l_water_building_age_h?$AA@
 /INCLUDE:??_C@_0BH@EFDDFOBP@GDriverWindow?9?9DirectX?$AA@
 /INCLUDE:??_C@_0BH@EJIACAMA@g_disasters_riot_ended?$AA@
+/INCLUDE:??_C@_0BH@EOIHABLH@sims_family_nummembers?$AA@
 /INCLUDE:??_C@_0BH@EPLHAPOA@too?5many?5syntax?5levels?$AA@
 /INCLUDE:??_C@_0BH@FLACFMGB@RasGetEntryDialParamsA?$AA@
 /INCLUDE:??_C@_0BH@GACLJBGE@unlock_reward_building?$AA@
@@ -1430,6 +1446,7 @@
 /INCLUDE:??_C@_0BJ@HHBOPAPF@Delete?5Lot?5Texture?5?$CIDel?$CJ?$AA@
 /INCLUDE:??_C@_0BJ@HIEDLMOL@PlopMode_Health_Existing?$AA@
 /INCLUDE:??_C@_0BJ@HONCONAA@NONCONTINUABLE_EXCEPTION?$AA@
+/INCLUDE:??_C@_0BJ@IKEJDPD@sims_familymember?$CFd_name?$AA@
 /INCLUDE:??_C@_0BJ@INCNOIBA@g_watered_building_count?$AA@
 /INCLUDE:??_C@_0BJ@INJKENHP@rooticonexpandedselected?$AA@
 /INCLUDE:??_C@_0BJ@JDLJOKBA@PlopMode_Police_Existing?$AA@
@@ -1445,6 +1462,7 @@
 /INCLUDE:??_C@_0BJ@LFOOCJEN@g_monorail_station_count?$AA@
 /INCLUDE:??_C@_0BJ@LIELKFBI@CrashRunAgroundRollTotal?$AA@
 /INCLUDE:??_C@_0BJ@LMMBGAJA@g_water_burst_pipe_count?$AA@
+/INCLUDE:??_C@_0BJ@MENNKINH@sims_familymember?$CFd_guid?$AA@
 /INCLUDE:??_C@_0BJ@MIMEBMLC@Set?5network?5type?5to?5?$CC?$CFs?$CC?$AA@
 /INCLUDE:??_C@_0BJ@MIOBCDKH@Lot?5configuration?5saved?4?$AA@
 /INCLUDE:??_C@_0BJ@MNMHMAKK@g_disasters_fire_started?$AA@
@@ -1532,6 +1550,7 @@
 /INCLUDE:??_C@_0BL@LCDHPINA@cSC4CivicBuildingSimulator?$AA@
 /INCLUDE:??_C@_0BL@LOAOOFCJ@g_groundhighway_tile_count?$AA@
 /INCLUDE:??_C@_0BL@LOKILEBO@g_elevated_rail_tile_count?$AA@
+/INCLUDE:??_C@_0BL@LPAPOFDD@sims_familymember?$CFd_zodiac?$AA@
 /INCLUDE:??_C@_0BL@MGIPMAL@Age?5Degradation?3?5?$CF02?42f?$CF?$CF?6?$AA@
 /INCLUDE:??_C@_0BL@MNFLIKL@?$HM?5?5?5Population?3?5?5?5?5?5?5?5?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0BL@NAADDHIH@?5?5?50x?$CF08x?5?$CF10u?5?$CF?918?418s?5?$CFs?$AA@
@@ -1543,6 +1562,7 @@
 /INCLUDE:??_C@_0BL@OHDGHCGN@TRACK?5ERROR?3?5kTrackCmdWait?$AA@
 /INCLUDE:??_C@_0BL@OOINJAKJ@Uncertain?0?5try?5again?5later?$AA@
 /INCLUDE:??_C@_0BL@PEFPCGDJ@GL_ARB_texture_compression?$AA@
+/INCLUDE:??_C@_0BL@PEJHHAOL@sims_familymember?$CFd_gender?$AA@
 /INCLUDE:??_C@_0BM@BCEEJMPE@g_water_production_capacity?$AA@
 /INCLUDE:??_C@_0BM@BLPHKEOD@g_train_freight_depot_count?$AA@
 /INCLUDE:??_C@_0BM@CPLFAMLK@kBackingStoreMaxZoomTerrain?$AA@
@@ -1784,17 +1804,3 @@
 /INCLUDE:??_C@_0CE@JEDCHBPD@TRACK?5ERROR?3?5kTrackCmdNand?5lDest@
 /INCLUDE:??_C@_0CE@KAJPOCJC@TRACK?5ERROR?3?5kTrackCmdLess?5lDest@
 /INCLUDE:??_C@_0CE@KIFEDFPL@Could?5not?5initialize?5graphics?5ca@
-/INCLUDE:??_C@_0CE@KKLDJCIN@?$HM?5?5?5?$CL?5land?5value?5effect?5?$CIdisable@
-/INCLUDE:??_C@_0CE@KLCDNDHK@Unable?5to?5open?5the?5lot?5for?5editi@
-/INCLUDE:??_C@_0CE@LCCDKIEJ@TRACK?5ERROR?3?5kTrackCmdKillTrack?5@
-/INCLUDE:??_C@_0CE@LLOHPMKK@?$HM?5?5?5?$CL?5hospital?5effect?0?5f?$CI?$CF?41f?$CJ?3?5@
-/INCLUDE:??_C@_0CE@MCLJENA@g_disasters_fire_cause_flammabil@
-/INCLUDE:??_C@_0CE@MHIIHFLM@TRACK?5ERROR?3?5kTrackCmdPlayTrack?5@
-/INCLUDE:??_C@_0CE@NEBHCOEF@Could?5not?5get?5global?5property?5ca@
-/INCLUDE:??_C@_0CE@NIHFNMLC@TRACK?5ERROR?3?5kTrackCmdRand?5lDest@
-/INCLUDE:??_C@_0CE@NNFPNFBM@DefaultSndDataSourcePlayer3DClas@
-/INCLUDE:??_C@_0CF@BGBMLNPK@?$HM?5?5?5?$CL?5trip?5length?5effect?0?5f?$CI?$CFd?$CJ?3@
-/INCLUDE:??_C@_0CF@DDKALOGA@Water?5treatment?5capacity?5used?3?5?$CF@
-/INCLUDE:??_C@_0CF@EDIOKGO@?6?6Reason?3?5The?5footprint?5has?5chan@
-/INCLUDE:??_C@_0CF@EHMJOBKK@TRACK?5ERROR?3?5kTrackCmdKillTrack?5@
-/INCLUDE:??_C@_0CF@ENGKAPIL@Found?5enddef?5without?5matching?5de@

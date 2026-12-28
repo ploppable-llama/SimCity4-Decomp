@@ -1,0 +1,16 @@
+# COMDATs of src/game/cWinDrv77/SUB12281345_008DCD80_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R __real@c0000000
+R __real@3f800000
+R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z
+R ?erase@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEPAKPAK0@Z
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?_M_fill_insert@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXPAKIABK@Z
+R ?erase@?$vector@V?$RZVector_008DCD80@K@@V?$allocator@V?$RZVector_008DCD80@K@@@_STL@@@_STL@@QAEPAV?$RZVector_008DCD80@K@@PAV3@0@Z
+R ?_M_fill_insert@?$vector@V?$RZVector_008DCD80@K@@V?$allocator@V?$RZVector_008DCD80@K@@@_STL@@@_STL@@QAEXPAV?$RZVector_008DCD80@K@@IABV3@@Z
+R __real@3ff0000000000000

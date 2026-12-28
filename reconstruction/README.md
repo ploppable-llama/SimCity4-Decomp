@@ -12,7 +12,7 @@ entry point 0x009F15DC restored, checksum 0).
 | Game code not yet decompiled | `scaffold\text\*.c`: one `__declspec(naked)` function of `_emit` bytes per function, in section `.text$<VA>` |
 | Decompiled game code | `src\game\<Class>\*.cpp` (compiled with `flags.rsp`, `/O2`), each function in `#pragma code_seg(".text$<VA>")` |
 | Decompiled framework code | `src\o1\<Class>\*.cpp` (compiled with `flags_o1.rsp`, `/O1`) |
-| Other decompiled code | `src\eh`, `src\o1eh` (`/EHsc`), `src\od` (`flags_od.rsp`, `/Od`), `src\icl` (Intel C++ 6.0), `src\vc6` (Visual C++ 6.0, `C:\SimCity4\ThirdParty\VC6`); each grouped in `<Class>` folders like the two above |
+| Other decompiled code | `src\eh`, `src\o1eh` (`/EHsc`), `src\od` (`flags_od.rsp`, `/Od`), `src\icl` (Intel C++ 6.0), `src\vc6` (Visual C++ 6.0, `C:\SimCity4\ThirdParty\VC6`), `src\vc70` (Visual C++ .NET 2002, `C:\SimCity4\ThirdParty\VC70`); each grouped in `<Class>` folders like the two above |
 | Lua 5.0 | the original Lua 5.0 C sources (`C:\SimCity4\ThirdParty\lua-5.0`), `/O2 /MT` |
 | Static CRT | Microsoft's VS2003 RTM `LIBCMT.lib`, as in the original link |
 | STLport 4.6.0 | its static release library, built with the stock `vc7.mak` (`C:\SimCity4\ThirdParty\STLport-4.6.0`, from Scion) |

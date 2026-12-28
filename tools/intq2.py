@@ -13,7 +13,7 @@ reveals (tools/libfalse.py). The project always ends in an IDENTICAL state.
 
 A new source goes to src/<set>/<Class>/<name> (tools/layout.py, dest_for): the first line
 picks the flag set, "// flags: o1" -> src/o1/, "// flags: eh" -> src/eh/, "// flags: o1 eh"
--> src/o1eh/, "// flags: od" -> src/od/ (built with flags_od.rsp: /Od), icl, vc6, and no
+-> src/o1eh/, "// flags: od" -> src/od/ (built with flags_od.rsp: /Od), icl, vc6, vc70, and no
 flags line -> src/game/; <Class> is the class most of its matched functions belong to
 (layout's heuristic over their VAs; _unsorted when none). <name> is a basename and must be
 unique across all of src/; a source that already exists keeps its folder.
@@ -107,7 +107,7 @@ def log(line):
 
 
 def folder(src):
-    """Flag set of a dec file (its first line): game, o1, eh, o1eh, od, icl or vc6 (tools/layout.py)."""
+    """Flag set of a dec file (its first line): game, o1, eh, o1eh, od, icl, vc6 or vc70 (tools/layout.py)."""
     return layout.set_for_file(src)
 
 

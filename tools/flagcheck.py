@@ -3,11 +3,12 @@
     python tools/flagcheck.py <file> [...]            before compiling one file (tools/dec.sh)
     python tools/flagcheck.py --tree <src dir> [...]   before a build (tools/build.sh)
 
-For "vc6" and "icl" sources, text from the first line is pasted into a cmd.exe command: by
+For "vc6", "vc70" and "icl" sources, text from the first line is pasted into a cmd.exe command: by
 tools/dec.sh into the compile batch file, and by reconstruction/build.bat (everything after the
 compiler name). Sources come from outside contributors, so such a line must be exactly
-"// flags: vc6|icl [options from the list below]". Lines that select neither compiler never reach
-a command and may carry any comment. File names also reach batch files. Exit 1 on a refusal.
+"// flags: vc6|vc70|icl [options from the list below]". Lines that select none of these never reach
+a command and may carry any comment, but no other compiler name ("vc700", "vc71"): that would silently
+compile with cl 13.10. File names also reach batch files. Exit 1 on a refusal.
 """
 import os
 import re
@@ -15,14 +16,15 @@ import sys
 
 # code-generation options only: nothing that takes a path, a macro or a file name
 OPTION = (r'/(?:O[12dgistxy]|Ob[0-2]|Oy-|G[567FsyfdrzX]|GR-?|M[TDL]d?|Zl|Zp(?:1|2|4|8|16)|EHsc|J|W[0-4])')
-STRICT = re.compile(r'// flags:[ \t]+(?:vc6|icl)(?:[ \t]+%s)*[ \t]*\r?\Z' % OPTION)
+STRICT = re.compile(r'// flags:[ \t]+(?:vc6|vc70|icl)(?:[ \t]+%s)*[ \t]*\r?\Z' % OPTION)
 FLAGS = re.compile(r'\s*//\s*flags:(.*)', re.S)
+STRICT_SETS = ('vc6', 'vc70', 'icl')     # folders under src/ whose files must have such a line
 NAME = re.compile(r'[A-Za-z0-9_][A-Za-z0-9_.\-]*\Z')
 
 
 def selects_other_compiler(line):
     m = FLAGS.match(line)
-    return bool(m) and bool(re.search(r'(?<![A-Za-z0-9_])(?:vc6|icl)(?![A-Za-z0-9_])', m.group(1), re.I))
+    return bool(m) and bool(re.search(r'(?<![A-Za-z0-9_])(?:vc[0-9][A-Za-z0-9_]*|icl)(?![A-Za-z0-9_])', m.group(1), re.I))
 
 
 def problem(path, must_be_strict=False):
@@ -36,7 +38,7 @@ def problem(path, must_be_strict=False):
     nonempty = next((l for l in lines if l.strip()), '')
     if must_be_strict or selects_other_compiler(first) or selects_other_compiler(nonempty):
         if not STRICT.match(first):
-            return ('a vc6/icl source must start with "// flags: vc6|icl" followed only by compiler options '
+            return ('a vc6/vc70/icl source must start with "// flags: vc6|vc70|icl" followed only by compiler options '
                     'from tools/flagcheck.py; got %r' % (first if first.strip() else nonempty)[:100])
     return None
 
@@ -47,7 +49,7 @@ def tree_problems(root):
         for f in files:
             if f.lower().endswith(('.c', '.cpp')):
                 p = os.path.join(d, f)
-                why = problem(p, must_be_strict=parts[0] in ('vc6', 'icl'))
+                why = problem(p, must_be_strict=parts[0] in STRICT_SETS)
                 if why:
                     yield p, why
 
@@ -61,7 +63,7 @@ def tree_problems_parallel(roots, jobs=16):
             parts = os.path.relpath(d, root).replace(os.sep, '/').lower().split('/')
             for f in files:
                 if f.lower().endswith(('.c', '.cpp')):
-                    todo.append((os.path.join(d, f), parts[0] in ('vc6', 'icl')))
+                    todo.append((os.path.join(d, f), parts[0] in STRICT_SETS))
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(jobs) as ex:
         whys = list(ex.map(lambda a: problem(*a), todo))

@@ -1,10 +1,10 @@
-# Parallel compile helper for build.bat (11 Dec). cl 13.10 has no /MP and Intel/VC6 sources were
+# Parallel compile helper for build.bat (11 Dec). cl 13.10 has no /MP and Intel/VC6/VC 7.0 sources were
 # compiled one by one, so new sources compiled on one core. build.bat writes a plan file and this
 # runs it on a pool of worker processes:
 #   R <rspfile> <command>   the rsp lists source files (one per line); they are split into chunk
 #                           files <rspfile>.<k> (round robin) and each chunk runs as <command> @<chunk>.
 #                           Every chunk gets the same command, so the same flags as the serial build.
-#   C <command>             one job as it is (build.bat uses it for its per-file icl/vc6 compiles).
+#   C <command>             one job as it is (build.bat uses it for its per-file icl/vc6/vc70 compiles).
 # Commands run through cmd /c in the current folder with the caller's environment. Objects are
 # named by source basename, and basenames are unique across src (tools/layout.py), so chunks never
 # write the same object. After all jobs end, the output of each is printed (failed ones last, so a

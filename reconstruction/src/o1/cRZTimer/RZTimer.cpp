@@ -1,7 +1,8 @@
 // flags: o1
 // cRZTimer (Mac symbols name it): mode (Units) at +0, start at +8, accumulated
-// at +0x10 (64-bit). Mode 0 = rdtsc, otherwise QueryPerformanceCounter.
+// at +0x10 (64-bit). Mode 0 = time stamp counter (cpuid; rdtsc), otherwise QueryPerformanceCounter.
 #include <windows.h>
+#include "sc4_rdtsc.h"
 #include "gzcom.h"
 
 extern unsigned __int64 gTimerOverhead;   // 0x00B54358
@@ -14,6 +15,7 @@ public:
 	cRZTimer(int m) { mode = m; start = 0; elapsed = 0; }
 	uint32_t GetElapsedTime();
 	void GetElapsedTime(unsigned __int64 *out);
+	void GetElapsedTime(float *out);
 	void SetElapsedTime(unsigned __int64 v);
 	void SetElapsedTime(float v);
 	void Restart();
@@ -30,11 +32,9 @@ public:
 	void Start();
 };
 
-// original: inline asm directly in each method body
 #define NOW(dst) \
-	{ unsigned __int64 *p; \
-	if (mode == 0) { p = &dst; __asm mov esi, p __asm cpuid __asm rdtsc __asm mov [esi], eax __asm mov [esi + 4], edx } \
-	else { p = &dst; QueryPerformanceCounter((LARGE_INTEGER *)p); } }
+	{ if (mode == 0) QueryTimeStampCounter((__int64 *)&dst); \
+	else QueryPerformanceCounter((LARGE_INTEGER *)&dst); }
 
 #define ACCUM \
 	unsigned __int64 e = elapsed; \
@@ -84,6 +84,25 @@ void cRZTimer::GetElapsedTime(unsigned __int64 *out)
 	case 6: *out = (uint32_t)((float)(__int64)e * gUnitsA6); return;
 	}
 	*out = 0;
+}
+
+#pragma code_seg(".text$00890377")
+void cRZTimer::GetElapsedTime(float *out)
+{
+	ACCUM
+	switch (mode)
+	{
+	case 0:
+	case 1:
+		*out = (float)(__int64)e;
+		return;
+	case 2: *out = (float)((float)(__int64)e * gUnitsA2); return;
+	case 3: *out = (float)((float)(__int64)e * gUnitsA3); return;
+	case 4: *out = (float)((float)(__int64)e * gUnitsA4); return;
+	case 5: *out = (float)((float)(__int64)e * gUnitsA5); return;
+	case 6: *out = (float)((float)(__int64)e * gUnitsA6); return;
+	default: *out = 0.0f; return;
+	}
 }
 
 #pragma code_seg(".text$0089045A")

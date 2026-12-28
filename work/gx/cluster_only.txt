@@ -17,3 +17,9 @@
 008A0F8F
 # file-static helper of 008A9DD3 and 008AA8F0 (not matching): dec/sub12280903_008A9A8B_nm.cpp matches it only with a caller in the same file
 008A9A8B
+# file-static helper of 008AAB3E (not matching): dec/sub12281300_008A9BD4_nm.cpp matches it only with that caller in the same file
+008A9BD4
+# scan converter, dec/sub12281300_008AA8F0_nm.cpp: 008AA1DF (file-static, caller 008AA716), 008AA716 (file-static, caller 008AA8F0) and 008AA8F0 (extern "C", called by 0089E2DA) match only in one file with the file-static callees 008AA5DF and 008A9DD3 (not matching)
+008AA1DF
+008AA716
+008AA8F0

@@ -1,3 +1,17 @@
+/INCLUDE:??_C@_0CE@KKLDJCIN@?$HM?5?5?5?$CL?5land?5value?5effect?5?$CIdisable@
+/INCLUDE:??_C@_0CE@KLCDNDHK@Unable?5to?5open?5the?5lot?5for?5editi@
+/INCLUDE:??_C@_0CE@LCCDKIEJ@TRACK?5ERROR?3?5kTrackCmdKillTrack?5@
+/INCLUDE:??_C@_0CE@LLOHPMKK@?$HM?5?5?5?$CL?5hospital?5effect?0?5f?$CI?$CF?41f?$CJ?3?5@
+/INCLUDE:??_C@_0CE@MCLJENA@g_disasters_fire_cause_flammabil@
+/INCLUDE:??_C@_0CE@MHIIHFLM@TRACK?5ERROR?3?5kTrackCmdPlayTrack?5@
+/INCLUDE:??_C@_0CE@NEBHCOEF@Could?5not?5get?5global?5property?5ca@
+/INCLUDE:??_C@_0CE@NIHFNMLC@TRACK?5ERROR?3?5kTrackCmdRand?5lDest@
+/INCLUDE:??_C@_0CE@NNFPNFBM@DefaultSndDataSourcePlayer3DClas@
+/INCLUDE:??_C@_0CF@BGBMLNPK@?$HM?5?5?5?$CL?5trip?5length?5effect?0?5f?$CI?$CFd?$CJ?3@
+/INCLUDE:??_C@_0CF@DDKALOGA@Water?5treatment?5capacity?5used?3?5?$CF@
+/INCLUDE:??_C@_0CF@EDIOKGO@?6?6Reason?3?5The?5footprint?5has?5chan@
+/INCLUDE:??_C@_0CF@EHMJOBKK@TRACK?5ERROR?3?5kTrackCmdKillTrack?5@
+/INCLUDE:??_C@_0CF@ENGKAPIL@Found?5enddef?5without?5matching?5de@
 /INCLUDE:??_C@_0CF@GJCHEOKH@TRACK?5ERROR?3?5kTrackCmdGetVar?5lMa@
 /INCLUDE:??_C@_0CF@JGMNEPJ@Attempt?5to?5choose?5from?5empty?5hit@
 /INCLUDE:??_C@_0CF@JNBFAJFF@Attempt?5to?5play?5note?5with?5no?5cha@
@@ -361,6 +375,7 @@
 /INCLUDE:??_C@_0L@INLABKOM@noAutoStop?$AA@
 /INCLUDE:??_C@_0L@IOKKFEJO@Nederlands?$AA@
 /INCLUDE:??_C@_0L@IPDDCPDO@vscrollbar?$AA@
+/INCLUDE:??_C@_0L@IPKGPBOE@mheliblade?$AA@
 /INCLUDE:??_C@_0L@JAEHCIDJ@Low?5Wealth?$AA@
 /INCLUDE:??_C@_0L@JAEINIOG@?$CF8?48x?$CF8?48x?$AA@
 /INCLUDE:??_C@_0L@JBJENIOB@Rate?5?$CIms?$CJ?3?$AA@
@@ -385,6 +400,7 @@
 /INCLUDE:??_C@_0L@LCOLLELF@trip_crime?$AA@
 /INCLUDE:??_C@_0L@LEFBCOAF@historical?$AA@
 /INCLUDE:??_C@_0L@LFGNENJB@task_count?$AA@
+/INCLUDE:??_C@_0L@LGDGCPPI@FamilyInfo?$AA@
 /INCLUDE:??_C@_0L@LGEMBFCJ@fdrpdnmenu?$AA@
 /INCLUDE:??_C@_0L@LIJJNJKF@$?9_?4?$CL?$CB?$CK?$CI?$CJ?0?$AA@
 /INCLUDE:??_C@_0L@LJIEBICJ@tractorRel?$AA@
@@ -603,6 +619,7 @@
 /INCLUDE:??_C@_0M@NDFCDNLN@GZWinCustom?$AA@
 /INCLUDE:??_C@_0M@NDFICDPL@sourceScale?$AA@
 /INCLUDE:??_C@_0M@NEDBIBGG@Agriculture?$AA@
+/INCLUDE:??_C@_0M@NGINHIAO@fx_00_rotor?$AA@
 /INCLUDE:??_C@_0M@NIIDHDHA@MoveFileExW?$AA@
 /INCLUDE:??_C@_0M@NJDBDPPA@trend_slope?$AA@
 /INCLUDE:??_C@_0M@NJIBNNNG@GetAppState?$AA@
@@ -624,6 +641,7 @@
 /INCLUDE:??_C@_0M@OINIJJGD@Philippines?$AA@
 /INCLUDE:??_C@_0M@OMLIPLMM@cSTETerrain?$AA@
 /INCLUDE:??_C@_0M@OONBKAIL@heightRange?$AA@
+/INCLUDE:??_C@_0M@PAGLBOPO@advice_type?$AA@
 /INCLUDE:??_C@_0M@PCHGGIKH@g_r1_demand?$AA@
 /INCLUDE:??_C@_0M@PDBFEMDO@is_tutorial?$AA@
 /INCLUDE:??_C@_0M@PGBJDOEH@g_num_parks?$AA@
@@ -696,6 +714,7 @@
 /INCLUDE:??_C@_0N@FKPEKGLC@GetMayorName?$AA@
 /INCLUDE:??_C@_0N@GAHPFDMN@Pa?B?$JPdziernik?$AA@
 /INCLUDE:??_C@_0N@GAPJHJFM@trip_on_foot?$AA@
+/INCLUDE:??_C@_0N@GDDCKGNG@?$CFs?$CFsUserData?$AA@
 /INCLUDE:??_C@_0N@GDOJNLL@Quarta?9feira?$AA@
 /INCLUDE:??_C@_0N@GEGILKHK@IGZWinSlider?$AA@
 /INCLUDE:??_C@_0N@GFBOKLFL@createRubble?$AA@
@@ -872,6 +891,7 @@
 /INCLUDE:??_C@_0O@HEEPFCGL@drivelistsize?$AA@
 /INCLUDE:??_C@_0O@HFJHIBPH@kDrawLotWalls?$AA@
 /INCLUDE:??_C@_0O@HGPFHAOE@?5?$CIavoid?5lots?$CJ?$AA@
+/INCLUDE:??_C@_0O@HHMFFDKB@family?$CFd_face?$AA@
 /INCLUDE:??_C@_0O@HNFDNMJI@expire_advice?$AA@
 /INCLUDE:??_C@_0O@HNHJLOFL@failure_image?$AA@
 /INCLUDE:??_C@_0O@IBKBIBMI@colorLTinside?$AA@
@@ -905,6 +925,7 @@
 /INCLUDE:??_C@_0O@KKHALGLL@water_effects?$AA@
 /INCLUDE:??_C@_0O@KNCLKIH@GZWinTreeView?$AA@
 /INCLUDE:??_C@_0O@KNKBKCKB@kPreferOpaque?$AA@
+/INCLUDE:??_C@_0O@LBOMCMJ@fx_00_helipad?$AA@
 /INCLUDE:??_C@_0O@LDKKDIGH@drivenamefont?$AA@
 /INCLUDE:??_C@_0O@LIDFOEPH@SymSetOptions?$AA@
 /INCLUDE:??_C@_0O@LJAMGPJM@window_budget?$AA@
@@ -1054,6 +1075,7 @@
 /INCLUDE:??_C@_0P@LKAJHIOO@Error?3?5No?5name?$AA@
 /INCLUDE:??_C@_0P@LNGKEALD@advice_subject?$AA@
 /INCLUDE:??_C@_0P@MDDPBDAH@?5?5?5?5?5?5RZChar?$CK?5?$AA@
+/INCLUDE:??_C@_0P@MGEMKFOB@helibladestill?$AA@
 /INCLUDE:??_C@_0P@MHDOINMC@?5?5?5?5?5?5Float32?5?$AA@
 /INCLUDE:??_C@_0P@MKFEAIPB@Czech?5Republic?$AA@
 /INCLUDE:??_C@_0P@MLJAPJIG@TurnsPerSecond?$AA@
@@ -1062,6 +1084,7 @@
 /INCLUDE:??_C@_0P@MOAKNOMN@event_feedback?$AA@
 /INCLUDE:??_C@_0P@NAFDHHNL@?5?$CIavoid?5roads?$CJ?$AA@
 /INCLUDE:??_C@_0P@NFBHIKCH@target_buttons?$AA@
+/INCLUDE:??_C@_0P@NHMACNNO@?$CFs?$CFsUserData?$CFd?$AA@
 /INCLUDE:??_C@_0P@NIIKEAEE@success_effect?$AA@
 /INCLUDE:??_C@_0P@NKENKIP@coverage_cells?$AA@
 /INCLUDE:??_C@_0P@NKPPCNBC@?$DMeof?$DO?5expected?$AA@
@@ -1898,19 +1921,3 @@
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku1@@U1@U?$_Identity@Uf151Ku1@@@_STL@@U?$less@Uf151Ku1@@@3@V?$allocator@Uf151Ku1@@@3@@_STL@@U?$_Identity@Uf151Ku1@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku1@@U?$_Nonconst_traits@Uf151Ku1@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku1@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku2@@U1@U?$_Identity@Uf151Ku2@@@_STL@@U?$less@Uf151Ku2@@@3@V?$allocator@Uf151Ku2@@@3@@_STL@@U?$_Identity@Uf151Ku2@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku2@@U?$_Nonconst_traits@Uf151Ku2@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku2@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku3@@U1@U?$_Identity@Uf151Ku3@@@_STL@@U?$less@Uf151Ku3@@@3@V?$allocator@Uf151Ku3@@@3@@_STL@@U?$_Identity@Uf151Ku3@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku3@@U?$_Nonconst_traits@Uf151Ku3@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku3@@@Z
-/INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku4@@U1@U?$_Identity@Uf151Ku4@@@_STL@@U?$less@Uf151Ku4@@@3@V?$allocator@Uf151Ku4@@@3@@_STL@@U?$_Identity@Uf151Ku4@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku4@@U?$_Nonconst_traits@Uf151Ku4@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku4@@@Z
-/INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku5@@U1@U?$_Identity@Uf151Ku5@@@_STL@@U?$less@Uf151Ku5@@@3@V?$allocator@Uf151Ku5@@@3@@_STL@@U?$_Identity@Uf151Ku5@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku5@@U?$_Nonconst_traits@Uf151Ku5@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku5@@@Z
-/INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Kw0@@U1@U?$_Identity@Uf151Kw0@@@_STL@@U?$less@Uf151Kw0@@@3@V?$allocator@Uf151Kw0@@@3@@_STL@@U?$_Identity@Uf151Kw0@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Kw0@@U?$_Nonconst_traits@Uf151Kw0@@@_STL@@@_STL@@_N@_STL@@ABUf151Kw0@@@Z
-/INCLUDE:?IsOpen@cDDraw@@UAEHXZ
-/INCLUDE:?LuaSetText@@YAHPAUlua_State@@@Z
-/INCLUDE:?Merge@Self6@@QAEXPAURect6@@@Z
-/INCLUDE:?MessageSend@cSC4MessageServer_00473320@@UAE_NABUcGZMessage@@@Z
-/INCLUDE:?NormalizeWeights@@YGXPAUObj@@@Z
-/INCLUDE:?OnTick@cGZMessageServer2@@W3AE_NI@Z
-/INCLUDE:?OnTick@cGZMessageServer@@WBM@AE_NI@Z
-/INCLUDE:?Open@cAudio@@QAE_NPAUcIGZUnknown@@@Z
-/INCLUDE:?OrBitRect@@YAXPAIPBIHPBUcBitRect@@@Z
-/INCLUDE:?Overlaps@cSC4CellTracker@@QAE_NPAUcISC4Occupant@@@Z
-/INCLUDE:?PutWFloat_009E61A0@@YA?AUWOStreambufIter_009E6230@@U1@AAUIosBase_009E6230@@G_J@Z
-/INCLUDE:?PutWFloat_009E6530@@YA?AUWOStreambufIter_009E6230@@U1@AAUIosBase_009E6230@@G_J@Z
-/INCLUDE:?QueryInterface@cABA06EF4Impl@@W3AE_NIPAPAX@Z

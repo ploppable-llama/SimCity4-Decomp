@@ -54,7 +54,8 @@ class cRZString : public cIGZString, public std::string
 public:
 	cRZString() : refCount(0) {}
 	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
+	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
+		: std::string(src, position, count), refCount(0) {}
 	cRZString(const char *src) : std::string(src), refCount(0) {}
 	cRZString(const char *src, uint32_t length);
 	cRZString(const cIGZString &src);
@@ -64,6 +65,7 @@ public:
 	virtual ~cRZString() {}
 
 	void MakeLower();
+	cRZString Left(uint32_t count) const;   // 0x0090F45F
 	cIGZString &CopyAssign(const cIGZString &other);   // 0x0090E230 (non-virtual alias of operator=)
 
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
@@ -186,6 +188,8 @@ class cTextRef : public cTextRefBase
 public:
 	cTextRef() {}
 	cTextRef(const char *s);     // 0x00417A30
+	void Assign(const char *s);  // 0x00417A00
+	bool Load(bool convert, char encoding);   // 0x00603300
 	virtual cIGZString &operator=(const cIGZString &other) { return CopyAssign(other); }
 };
 
@@ -412,13 +416,102 @@ public:
 };
 extern cISC4Simulator *gSimulator;   // 0x00B43D5C
 
+class cISCLua : public cIGZUnknown
+{
+public:
+	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
+	virtual int32_t GetTop() = 0;                   // +0x18
+	virtual void SetTop(int32_t index) = 0;         // +0x1C
+	virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
+	virtual void Pop(int32_t count) = 0;            // +0x2C
+	virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0; virtual void S15() = 0;
+	virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
+	virtual void S20() = 0; virtual void S21() = 0;
+	virtual int32_t ToSint32(int32_t index) = 0;    // +0x58
+	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
+	virtual void S27() = 0; virtual void S28() = 0; virtual void S29() = 0; virtual void S30() = 0;
+	virtual void PushNumber(double value) = 0;      // +0x7C
+	virtual void S32() = 0;
+	virtual void PushString(const char *s) = 0;     // +0x84
+	virtual void S34() = 0; virtual void S35() = 0; virtual void S36() = 0;
+	virtual void GetGlobal(const char *name) = 0;   // +0x94
+	virtual void GetTable(int32_t index) = 0;       // +0x98
+	virtual void S39() = 0; virtual void S40() = 0; virtual void S41() = 0; virtual void S42() = 0;
+	virtual void S43() = 0; virtual void S44() = 0; virtual void S45() = 0; virtual void S46() = 0;
+	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0; virtual void S50() = 0;
+	virtual void S51() = 0; virtual void S52() = 0; virtual void S53() = 0; virtual void S54() = 0;
+	virtual void S55() = 0; virtual void S56() = 0; virtual void S57() = 0; virtual void S58() = 0;
+	virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0; virtual void S62() = 0;
+	virtual void S63() = 0;
+	virtual int32_t GetN(int32_t index) = 0;        // +0x100
+	virtual void S65() = 0; virtual void S66() = 0; virtual void S67() = 0; virtual void S68() = 0;
+	virtual void S69() = 0; virtual void S70() = 0; virtual void S71() = 0;
+	virtual bool IsTable(int32_t index) = 0;        // +0x120
+};
+
+// reads the fields of one row of a Lua table (row 0: of the table itself)
+class cTablePropertyReader
+{
+public:
+	cTablePropertyReader(cISCLua *lua, const char *tableName, int32_t row)   // 0x004084E0
+		: mTop(lua->GetTop()), mRow(row), mLua(lua), mValid(false)
+	{
+		lua->GetGlobal(tableName);
+		int32_t count = lua->GetN(-1);
+		mValid = mRow <= count && mRow >= 0;
+		if (mValid && row)
+		{
+			lua->PushNumber((double)row);
+			lua->GetTable(-2);
+			mValid = lua->IsTable(-1);
+		}
+	}
+	~cTablePropertyReader()                                                 // 0x004085A0
+	{
+		if (mValid)
+			mLua->SetTop(mTop);
+	}
+	int32_t GetInt(const char *key)                                          // 0x004079A0
+	{
+		if (mValid)
+		{
+			mLua->PushString(key);
+			mLua->GetTable(-2);
+			int32_t value = mLua->ToSint32(-1);
+			mLua->Pop(1);
+			return value;
+		}
+		return 0;
+	}
+	cRZString *GetString(const char *key);                                   // 0x004079F0
+
+	int32_t mTop;
+	int32_t mRow;
+	cISCLua *mLua;
+	bool mValid;
+	cRZString mString;
+};
+
+bool RZStringFromEncoding(const cIGZString *src, int encoding, cIGZString *dest);   // 0x00911466
+static const char *gAdviceTable = "advices";   // 0x00B07C90
+static const char *gAdvisorTable = "advisors";   // 0x00B07C94
+
+// where an advice comes from: its row in the advice table and its class
+struct sAdviceRow
+{
+	int32_t row, classID;
+	sAdviceRow() : row(0), classID(0) {}
+	sAdviceRow(int32_t r, int32_t id) : row(r), classID(id) {}
+};
+
 class cAdvSysI : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
+	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual cISCLua *GetLua() = 0;
 	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0;
+	virtual void S15() = 0;
+	virtual void SubscribeToEvent(int32_t evt, cISC4Advisor *advisor) = 0;       // +0x40
 	virtual void UnsubscribeFromEvent(int32_t evt, cISC4Advisor *advisor) = 0;   // +0x44
 };
 extern cAdvSysI *gAdvisorSys;   // 0x00B207C0
@@ -470,6 +563,7 @@ public:
 	void PostAdvisorMessage(uint32_t a, uint32_t b);   // 0x0040D910 (inferred name)
 	void OnAdviceActivation(sAdviceEntry *entry);     // 0x0040DF20 (Mac: on_advice_activation)
 	void OnAdviceDeactivation(sAdviceEntry *entry);   // 0x0040DF90 (Mac: on_advice_deactivation)
+	bool LoadHeads();                        // 0x0040FA10
 	void SimulateDayBase();                  // 0x0040F460 (non-virtual alias of simulate_day, for calls)
 
 protected:
@@ -846,6 +940,160 @@ cISC4Advisor *CreateAdvisor()
 }
 
 
+#pragma code_seg(".text$00410100")
+// reads the advisor's row and its advices from the Lua tables: advices that are gone are removed, new ones created
+bool cSC4Advisor::Init(int32_t id)
+{
+	cAdvSysI *system = gAdvisorSys;
+	cISCLua *lua = system->GetLua();
+	m14 = id;
+	{
+		cTablePropertyReader reader(lua, gAdvisorTable, id);
+		if (reader.mValid)
+		{
+			int32_t advisorID = reader.GetInt("id");
+			if (mID != 0 && mID != advisorID)
+				return false;
+			mID = advisorID;
+
+			cRZString caption(*reader.GetString("caption"));
+			mName.Assign(caption.ToChar());
+			if (!mName.Load(true, 0))
+			{
+				RZStringFromEncoding(&caption, 1252, &caption);
+				mName.Copy(caption);
+			}
+			int32_t separator = mName.Find("|", 0, true);
+			if (separator != -1)
+				mName.Copy(mName.Left(separator));
+
+			cRZString name(*reader.GetString("name"));
+			if (!name.empty())
+			{
+				mPersonalName.Assign(name.ToChar());
+				if (!mPersonalName.Load(true, 0))
+				{
+					RZStringFromEncoding(&name, 1252, &name);
+					mPersonalName.Copy(name);
+				}
+			}
+			m68 = reader.GetInt("advice_type");
+			SendNotification(true, static_cast<cRZUnknown *>(this), 0x8A09FA68, 0);
+		}
+		else
+			return false;
+	}
+
+	std::map<uint32_t, sAdviceRow> rows;
+	{
+		cTablePropertyReader table(lua, gAdviceTable, 0);
+		if (!table.mValid)
+			return false;
+	}
+	lua->GetGlobal(gAdviceTable);
+	int32_t count = lua->GetN(-1);
+	lua->Pop(1);
+	for (int32_t row = 1; row <= count; ++row)
+	{
+		cTablePropertyReader reader(lua, gAdviceTable, row);
+		if (reader.mValid && reader.GetInt("type") == m68)
+		{
+			int32_t guid = reader.GetInt("guid");
+			int32_t classID = reader.GetInt("class_id");
+			if (guid && classID)
+				rows[guid] = sAdviceRow(row, classID);
+		}
+	}
+
+	while (!mPending.empty())
+	{
+		mPending.begin()->first->SetFlags(2, false);
+		mPending.erase(mPending.begin());
+	}
+	SendNotification(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
+
+	std::vector<sAdviceEntry *> removed;
+	std::vector<sAdviceEntry>::iterator it = mAdvices.begin();
+	std::vector<sAdviceEntry>::iterator end = mAdvices.end();
+	while (it != end)
+	{
+		cISC4Advice *advice = it->advice;
+		std::map<uint32_t, sAdviceRow>::iterator found = rows.find(advice->GetGUID());
+		if (found == rows.end())
+		{
+			removed.push_back(it);
+		}
+		else
+		{
+			int32_t row = found->second.row;
+			if (!advice->Init(row))
+			{
+				advice->SetFlags(0x800, false);
+				removed.push_back(it);
+			}
+			else if (advice->CheckFlags(0x800))
+			{
+				removed.push_back(it);
+			}
+			if (!advice->CheckFlags(0x800))
+				rows.erase(found);
+		}
+		++it;
+	}
+	while (!removed.empty())
+	{
+		sAdviceEntry *entry = removed.back();
+		cISC4Advice *advice = entry->advice;
+		RetireAdvice(advice);
+		advice->Shutdown();
+		mAdvices.erase(entry);
+		removed.pop_back();
+	}
+
+	std::map<uint32_t, sAdviceRow>::iterator added = rows.begin();
+	std::map<uint32_t, sAdviceRow>::iterator lastAdded = rows.end();
+	while (added != lastAdded)
+	{
+		int32_t row = added->second.row;
+		int32_t classID = added->second.classID;
+		cAdvRef<cISC4Advice> advice;
+		if (GZCOM()->GetClassObject(classID, 0x8A09F5F5, advice.AsPPVoid()) && advice->Init(row))
+		{
+			sAdviceEntry entry;
+			advice->SetAdvisorID(GetID());
+			entry.advice = advice;
+			entry.f4 = mDay;
+			entry.f8 = 0;
+			entry.fc = m58 - 1;
+			mAdvices.push_back(entry);
+		}
+		++added;
+	}
+
+	m6c.clear();
+	int32_t adviceCount = mAdvices.size();
+	for (int32_t i = 0; i < adviceCount; ++i)
+	{
+		cISC4Advice *advice = mAdvices[i].advice;
+		if (advice->CheckFlags(0x40))
+		{
+			int32_t event = advice->GetEventID();
+			m6c.insert(std::pair<const int32_t, int32_t>(event, i));
+			system->SubscribeToEvent(event, static_cast<cISC4Advisor *>(this));
+		}
+	}
+	LoadHeads();
+	if (!mB4)
+	{
+		gMessageServer->AddNotification(static_cast<cIGZMessageTarget *>(this), 0xEA917750);
+		gMessageServer->AddNotification(static_cast<cIGZMessageTarget *>(this), 0x8A917759);
+		gMessageServer->AddNotification(static_cast<cIGZMessageTarget *>(this), 0x4A91DD6E);
+		gMessageServer->AddNotification(static_cast<cIGZMessageTarget *>(this), 0x4A92ECEF);
+		mB4 = true;
+	}
+	return true;
+}
+
 // (stand-in for the cISC4Advisor sub-object, to call cSC4Advisor's secondary-vtable
 // functions with the adjusted this pointer, as the original's qualified calls do)
 struct sAdvisorIface
@@ -1111,3 +1359,6 @@ bool cSC4AdvisorCitySituations_00413730::RetireAdvice(cISC4Advice *advice)
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4Advisor/SC4Advisor.cpp
 // merge-vas: 0040F460 00410F30 0040ED30
+// submitted: alfrothull; model claude-opus-5-6
+// merge-into: src/game/cSC4Advisor/SC4Advisor.cpp
+// merge-vas: 00410100

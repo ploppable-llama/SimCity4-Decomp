@@ -1,5 +1,24 @@
 # COMDATs of src/game/cSC4Helicopter/GM1709_00534D80_MU.cpp placed at their original addresses (tools/check.py)
+S __real@c45e8000 .rdata$00A98FA0
+S __real@445e8000 .rdata$00A98FA4
+S __real@45610000 .rdata$00A98FA8
+S __real@c1600000 .rdata$00A98FAC
+S __real@3bcccccd .rdata$00A98FB4
+S __real@43200000 .rdata$00A98FB8
 R ??0cS3DVector3@@QAE@XZ
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R __real@3ae4c388
+R __real@3f000000
+R __real@3f800000
+R __real@00000000
 R __real@40555555
+R __real@3b83126f
+R __real@42480000
+R __real@3c23d70a
+R __real@3c1374bc
+R __real@3ccccccd
+R __real@3e800000
+R __real@41c00000
+R __real@c1800000
+R __real@3a91a2b4
+N __real@42480000 __real@42480000$00A98F8C

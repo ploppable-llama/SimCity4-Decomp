@@ -11,7 +11,7 @@ D=$(cd "$(dirname "$0")/.." && pwd)
 R=$D/buildroot   # the build tree: the only folder mounted in the container
 src=$1; shift
 base=$(basename "$src"); stem=${base%.*}
-# the file name and, for vc6/icl, its first line end up in a cmd.exe command: validate them first
+# the file name and, for vc6/vc70/icl, its first line end up in a cmd.exe command: validate them first
 "$D/venv/Scripts/python.exe" "$D/tools/flagcheck.py" "$src" || exit 1
 rsp=flags.rsp; head -1 "$src" | grep -q "^// flags: o1" && rsp=flags_o1.rsp
 # "// flags: od": built without optimization (/Od, flags_od.rsp) - not the same
@@ -42,6 +42,18 @@ if head -1 "$src" | grep -qE "^// flags:.*[[:space:]]vc6([[:space:]]|$)"; then
   tmpl=dec_template_vc6.bat
   extra=$(head -1 "$src" | sed 's/^\/\/ flags://' | tr ' ' '\n' | grep '^/' | tr '\n' ' ')
   [ -n "$extra" ] || extra="/Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl"
+fi
+# "// flags: vc70 [options]" (28 Dec): Visual C++ .NET 2002 (cl 13.00.9466, buildroot/ThirdParty/VC70)
+# plus the options (default /O2 /G5 /MT /Zl without /Gy, as build.bat's :vc70src), for sound code
+# neither VC6 nor cl 13.10 reproduces
+if head -1 "$src" | grep -qE "^// flags:.*[[:space:]]vc70([[:space:]]|$)"; then
+  if [ ! -f "$R/ThirdParty/VC70/Vc7/bin/cl.exe" ]; then
+    echo "error: buildroot/ThirdParty/VC70 (Visual C++ .NET 2002) is missing: run ./sc4 setup"
+    exit 1
+  fi
+  tmpl=dec_template_vc70.bat
+  extra=$(head -1 "$src" | sed 's/^\/\/ flags://' | tr ' ' '\n' | grep '^/' | tr '\n' ' ')
+  [ -n "$extra" ] || extra="/G5 /Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl"
 fi
 # dec_template*.bat run verbatim in the container: C:\SimCity4 is buildroot/.
 job="job_dec_$$.bat"

@@ -413,6 +413,17 @@
 008DE2E0 SSE probe: __try { pminsw mm0,mm0 } (CPU feature test; no C/C++ form executes exactly that) - SC4_SUPPORTS_SSE
 0086FC70 3DNow! (pi2fd): cl 13.10 has no 3DNow! intrinsics - SC4_SUPPORTS_3DNOW
 0086FD20 3DNow! (pfmul/pfadd): cl 13.10 has no 3DNow! intrinsics - SC4_SUPPORTS_3DNOW
+# cpuid/rdtsc entries (owner, 28 Dec 2026): cl 13.10 has no __rdtsc or __cpuid intrinsic; asm only for these two
+# instructions and the moves of their operands and results:
+0068BF50 limit timer: start (rdtsc) - SC4_SUPPORTS_RDTSC
+0068BF80 limit timer: expired (rdtsc) - SC4_SUPPORTS_RDTSC
+0070E2B0 limit timer: milliseconds left (rdtsc) - SC4_SUPPORTS_RDTSC
+0088FDC0 clock frequencies (cpuid; rdtsc) - SC4_SUPPORTS_RDTSC
+0088FF4E clock calibration tables (cpuid; rdtsc) - SC4_SUPPORTS_RDTSC
+00890377 cRZTimer::GetElapsedTime(float *) (cpuid; rdtsc) - SC4_SUPPORTS_RDTSC
+00892C50 CPU features (cpuid) - SC4_SUPPORTS_RDTSC
+00892DB0 CPU family/model (cpuid) - SC4_SUPPORTS_RDTSC
+00893060 CPU speed (rdtsc) - SC4_SUPPORTS_RDTSC
 # rejected: 00660E80 and 00770740 (pcmpgtd/emms are jump-table data mis-disassembled), 008E0100 (emms only:
 # _mm_empty()), 007A2F60 007F1C10 0086FB50 (SSE xmm code: xmmintrin.h intrinsics exist in cl 13.10),
 # 00407000 (pmaddwd filter: not yet looked at closely enough; add when a worker shows intrinsics cannot match it),

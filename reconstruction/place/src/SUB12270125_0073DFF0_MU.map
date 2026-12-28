@@ -1,5 +1,8 @@
 # COMDATs of src/game/std/SUB12270125_0073DFF0_MU.cpp placed at their original addresses (tools/check.py)
 R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
-R ?_M_erase@?$_Rb_tree@JJU?$_Identity@J@_STL@@UcVertexIndexLess_0073DFF0_0073DFF0@@V?$allocator@J@2@@_STL@@AAEXPAU?$_Rb_tree_node@J@2@@Z
+R ?_M_erase@?$_Rb_tree@JJU?$_Identity@J@_STL@@UcVertexIndexLess_0073E350@@V?$allocator@J@2@@_STL@@AAEXPAU?$_Rb_tree_node@J@2@@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
-R ?insert_unique@?$_Rb_tree@JJU?$_Identity@J@_STL@@UcVertexIndexLess_0073DFF0_0073DFF0@@V?$allocator@J@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@_STL@@@_STL@@_N@2@ABJ@Z
+R ??1?$_List_base@JV?$allocator@J@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$list@JV?$allocator@J@_STL@@@_STL@@QAEXABJ@Z
+R ?insert_unique@?$_Rb_tree@JJU?$_Identity@J@_STL@@UcVertexIndexLess_0073E350@@V?$allocator@J@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@_STL@@@_STL@@_N@2@ABJ@Z
+R __real@00000000

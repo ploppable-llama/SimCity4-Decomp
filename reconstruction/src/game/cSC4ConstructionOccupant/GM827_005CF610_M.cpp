@@ -23,7 +23,21 @@ class cRZRandom
 {
 public:
 	int RandomInt32Uniform(int low, int high);   // 0x009136CA
+	unsigned int RandomUint32Uniform(unsigned int n);   // 0x009136B1
 };
+struct cGameOptions
+{
+	char pad_0x000[0x134];
+	int automataDetail;                          // +0x134
+};
+struct cGameApp
+{
+	char pad_0x00[0x18];
+	cGameOptions *options;                       // +0x18
+};
+extern cGameApp *gApp;                           // 0x00B43CC4
+extern const unsigned int gSmallAutomata[3];     // 0x00AA1E68
+extern const unsigned int gLargeAutomata[2];     // 0x00AA1E74
 extern std::vector<tConstructionProp> gProps;    // 0x00B22FA0
 extern int gPropCount;                           // 0x00B22F5C
 extern int gRoofPropCount;                       // 0x00B22F58
@@ -120,9 +134,11 @@ class cSC4ConstructionOccupant
 {
 public:
 	void PlaceProps(cS3DBox3 *areas);
+	void PlaceAutomata(cS3DBox3 *areas, cS3DBox3 *mainArea);
 	void AddRoofProps(const cS3DBox3 &box);
 	bool PlaceRoofProp(const cS3DBox3 &box, int type, int *propId, int flags);   // 0x005CCF20 again, here with an id as its result
 	bool PlaceProp(cS3DBox3 *area, int type, cISC4PropOccupant **prop, bool visible);   // 0x005CCF20
+	void CreateAutomata(cS3DBox3 *area, unsigned char kind, unsigned int instance);   // 0x005CE580
 
 private:
 	uint8_t pad_0x000[0x128];
@@ -170,6 +186,38 @@ void cSC4ConstructionOccupant::PlaceProps(cS3DBox3 *areas)
 	}
 }
 #pragma code_seg()
+#pragma code_seg(".text$005CFA60")
+void cSC4ConstructionOccupant::PlaceAutomata(cS3DBox3 *areas, cS3DBox3 *mainArea)
+{
+	if (gApp->options->automataDetail < 3)
+		return;
+	unsigned int count = gRandom.RandomInt32Uniform(2, 4);
+	bool placed = true;
+	for (unsigned int i = 0; i < count && placed; i++)
+	{
+		cRandomSequence areaOrder(8);
+		placed = false;
+		int area;
+		while (areaOrder.Next(area))
+		{
+			cS3DBox3 *box = &areas[area];
+			if (box->max.x - box->min.x > 2.0f && box->max.z - box->min.z > 2.0f)
+			{
+				placed = true;
+				CreateAutomata(&areas[area], 0, gSmallAutomata[gRandom.RandomUint32Uniform(3)]);
+				break;
+			}
+		}
+	}
+	unsigned int largeCount = gRandom.RandomUint32Uniform(2) + 1;
+	for (unsigned int j = 0; j < largeCount; j++)
+	{
+		if (!(mainArea->max.x - mainArea->min.x > 2.0f && mainArea->max.z - mainArea->min.z > 2.0f))
+			break;
+		CreateAutomata(mainArea, 1, gLargeAutomata[gRandom.RandomUint32Uniform(2)]);
+	}
+}
+#pragma code_seg()
 #pragma code_seg(".text$005CFC40")
 // Puts up to three random roof props on the box, more on a larger roof.
 void cSC4ConstructionOccupant::AddRoofProps(const cS3DBox3 &box)
@@ -207,5 +255,7 @@ void cSC4ConstructionOccupant::AddRoofProps(const cS3DBox3 &box)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ConstructionOccupant/GM827_005CF610_M.cpp
 // merge-vas: 005CF790
+// submitted: alfrothull; model claude-opus-5-6
+// merge-into: src/game/cSC4ConstructionOccupant/GM827_005CF610_M.cpp
+// merge-vas: 005CFA60

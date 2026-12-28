@@ -2,8 +2,8 @@
 
 Files sharing compile flags go through one cl call (one docker exec per batch, not per file),
 and check.py runs in long-lived processes that load the reference image and the reconstruction tables
-once. A file that needs the Intel compiler or Visual C++ 6 (`// flags: ... icl` / `vc6`, which tools/dec.sh
-routes to their own toolchains), or anything that goes wrong, falls back to the
+once. A file that needs the Intel compiler, Visual C++ 6 or Visual C++ .NET 2002 (`// flags: ... icl` / `vc6` /
+`vc70`, which tools/dec.sh routes to their own toolchains), or anything that goes wrong, falls back to the
 one-file path, var.py status.
 
     python tools/scanb.py <outdir> <file> [...]   (used directly for validation)
@@ -19,10 +19,10 @@ BATCH = 40
 
 def flags_of(path):
     """(rsp, extra) as tools/dec.sh chooses them, or None for a file dec.sh sends to another compiler
-    (icl: Intel C++ 6.0, vc6: Visual C++ 6.0): those go to the one-file fallback."""
+    (icl: Intel C++ 6.0, vc6: Visual C++ 6.0, vc70: Visual C++ .NET 2002): those go to the one-file fallback."""
     with open(path, encoding='latin-1', errors='replace') as f:
         first = f.readline()
-    if re.match(r'// flags:.*\s(icl|vc6)(\s|$)', first):
+    if re.match(r'// flags:.*\s(icl|vc6|vc70)(\s|$)', first):
         return None
     rsp = 'flags.rsp'
     if first.startswith('// flags: o1'):

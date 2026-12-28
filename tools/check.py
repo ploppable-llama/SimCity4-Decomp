@@ -52,7 +52,7 @@ def disasm(code, va, masked):
 
 def read_gamecopies(ep1, src):
     """(27 Nov) names with a separate /O2 game-code copy (place/gamecopies.txt): a game-code
-    source (src/game, src/eh; not o1, o1eh, od, icl, vc6) that needs the game VA is fine, because
+    source (src/game, src/eh; not o1, o1eh, od, icl, vc6, vc70) that needs the game VA is fine, because
     build.bat renames its references to <name>$gc, bound to that VA (place/gamecopies_syms.txt)."""
     st = layout.set_of(src) if src else None
     if st and st not in layout.GAMECODE_SETS:

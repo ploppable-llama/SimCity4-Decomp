@@ -14,6 +14,9 @@ S ??_GcTextRef@@UAEPAXI@Z .text$00440F00
 S ?AddRef@cSC4Advisor@@WBA@AEIXZ .text$0057DB80
 S ?Release@cSC4Advisor@@WBA@AEIXZ .text$0057DB90
 S ?clear@?$_List_base@U?$pair@HV?$cAdvRef@VcIGZUnknown@@@@@_STL@@V?$allocator@U?$pair@HV?$cAdvRef@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAEXXZ .text$00584210
+S ??_C@_07NDKBGILG@advices?$AA@ .rdata$00A806D0
+S ??_C@_04ILJKNBN@guid?$AA@ .rdata$00A80A54
+S ??_C@_08CIFMIADF@advisors?$AA@ .rdata$00A81108
 S ??_7cISC4Advisor@@6B@ .rdata$00A81120
 S ??_7cSC4Advisor@@6BcIGZMessageTarget@@@ .rdata$00A81184
 S ??_7cSC4Advisor@@6BcIGZSerializable@@@ .rdata$00A81194
@@ -25,6 +28,7 @@ S ??_7cSC4AdvisorBase@@6BcIGZSerializable@@@ .rdata$00A81260
 S ??_7cSC4AdvisorBase@@6BcISC4Advisor@@@ .rdata$00A81278
 S ??_7cSC4AdvisorBase@@6BcRZUnknown@@@ .rdata$00A812CC
 S ??_7cTextRef@@6B@ .rdata$00A812F8
+S ??_C@_0M@PAGLBOPO@advice_type?$AA@ .rdata$00A81374
 S ??_C@_04GFMHIJHP@?$DN?$CI0?$CJ?$AA@ .rdata$00A81398
 S ??_C@_05OOOBMNMO@?7?$CFs?6?6?$AA@ .rdata$00A813A0
 S ??_C@_0BA@JBCAPHFA@?7?7?7?$CKMessage?$CK?$DN?$DN?6?$AA@ .rdata$00A813A8
@@ -33,29 +37,37 @@ S ??_C@_04PHJALBM@?7?$CFs?6?$AA@ .rdata$00A813C8
 S ??_C@_0BA@JNPNJKE@?7?7?7?$CKTrigger?$CK?$DN?$DN?6?$AA@ .rdata$00A813D0
 S ??_C@_0CI@MBMDELIH@?9?9?5Advice?5?$CF08x?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@ .rdata$00A813E0
 S ??_C@_0CM@ENPDMHAK@?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@ .rdata$00A81408
+S _gAdvisorTable .data$00B07C90
+L _gAdvisorTable
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ?GetInt@cTablePropertyReader@@QAEHPBD@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
 R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
-R ??_C@_0N@GOPDCEEB@basic_string?$AA@
 R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
 R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??_7cIGZSerializable@@6B@
 R ??_7cIGZMessageTarget@@6B@
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIUsAdviceRow@@@_STL@@U?$_Select1st@U?$pair@$$CBIUsAdviceRow@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUsAdviceRow@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIUsAdviceRow@@@_STL@@@2@@Z
 R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
 R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
 R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
-R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$__copy@PAUsAdviceEntry@@PAU1@H@_STL@@YAPAUsAdviceEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ?clear@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAEXXZ
 R ??0?$_Rb_tree_base@U?$pair@$$CBHH@_STL@@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$pair@$$CBHH@_STL@@@1@@Z
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHH@_STL@@@2@ABU?$pair@$$CBHH@2@@Z
 R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
 R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
@@ -63,17 +75,26 @@ R ??1?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$l
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
 R ??0?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHH@_STL@@@1@@Z
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ?_M_insert@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBHH@2@0@Z
+R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
 R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
 R ??0cRZString@@QAE@XZ
 R ??_7cRZString@@6B@
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
+R ??0cTablePropertyReader@@QAE@PAVcISCLua@@PBDH@Z
+R ??1cTablePropertyReader@@QAE@XZ
+R ??1?$map@IUsAdviceRow@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIUsAdviceRow@@@_STL@@@3@@_STL@@QAE@XZ
+R ?_M_insert_overflow@?$vector@PAUsAdviceEntry@@V?$allocator@PAUsAdviceEntry@@@_STL@@@_STL@@IAEXPAPAUsAdviceEntry@@ABQAU3@ABU__true_type@2@I_N@Z
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
 R ?reserve@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXI@Z
 R ??4?$_Rb_tree@V?$cAdvRef@VcISC4Advice@@@@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@@_STL@@QAEAAV01@ABV01@@Z
 R ??0cRZString@@QAE@PBD@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z
+R ?insert@?$multimap@HHU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABU?$pair@$$CBHH@2@@Z
 R ??A?$map@V?$cAdvRef@VcISC4Advice@@@@HUcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@_STL@@@_STL@@QAEAAHABV?$cAdvRef@VcISC4Advice@@@@@Z
 R ??0?$_Rb_tree@V?$cAdvRef@VcISC4Advice@@@@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@@_STL@@QAE@ABV01@@Z
+R ??0cRZString@@QAE@ABV0@II@Z
 R __real@3f800000
 R ?AddRef@cSC4Advisor@@UAEIXZ
 R ?Release@cSC4Advisor@@UAEIXZ
@@ -82,6 +103,15 @@ R ?Release@cSC4Advisor@@W7AEIXZ
 R ?AddRef@cSC4Advisor@@WM@AEIXZ
 R ?Release@cSC4Advisor@@WM@AEIXZ
 R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD@Z
+R ??A?$map@IUsAdviceRow@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIUsAdviceRow@@@_STL@@@3@@_STL@@QAEAAUsAdviceRow@@ABI@Z
+R ?_M_insert_overflow@?$vector@UsAdviceEntry@@V?$allocator@UsAdviceEntry@@@_STL@@@_STL@@IAEXPAUsAdviceEntry@@ABU3@ABU__false_type@2@I_N@Z
+R ??_C@_08DAKAAABN@class_id?$AA@
+R ??_C@_04GPMDFGEJ@type?$AA@
+R ??_C@_04MEMAJGDJ@name?$AA@
+R ??_C@_01DNKMNLPK@?$HM?$AA@
+R ??_C@_07BANDPJOM@caption?$AA@
+R ??_C@_02EGCJHIOB@id?$AA@
 N ?Append@cRZString@@UAEAAVcIGZString@@ABV2@@Z ?Append@cRZString@@UAEAAVcIGZString@@ABV2@@Z$F
 N ?QueryInterface@cRZUnknown@@UAE_NIPAPAX@Z ?QueryInterface@cRZUnknown@@UAE_NIPAPAX@Z$F
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
 N ??_7cIGZMessageTarget@@6B@ ??_7cIGZMessageTarget@@6B@$00A81174

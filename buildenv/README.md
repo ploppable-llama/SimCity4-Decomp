@@ -22,8 +22,10 @@ A Windows Server Core container with:
 | `icl_installer.zip`, `VS2003.zip`     | Original installer media, only needed by `prepare_zips.ps1`   |
 
 The prepared zips live in the prerequisites submodule (`prereq/`; `./sc4` clones it, and `./sc4 setup`
-copies the two image zips into this folder before `docker build`), together with `vc6.zip` (Visual C++ 6, unpacked
-into `buildroot/ThirdParty/VC6` by `./sc4 setup`; not part of the image).
+copies the two image zips into this folder before `docker build`), together with `vc6.zip` (Visual C++ 6) and
+`vs2002_vc70.zip` (Visual C++ .NET 2002, `cl` 13.00.9466). Those two are not part of the image: `./sc4 setup`
+unpacks them into `buildroot/ThirdParty/VC6` and `buildroot/ThirdParty/VC70`, which the container sees through
+the `buildroot/` mount, so adding one needs no image rebuild.
 `prepare_zips.ps1` and the original installer media are not in this folder.
 
 The project uses the image as `icl-vs2003:latest`; `tools/cbox.sh`

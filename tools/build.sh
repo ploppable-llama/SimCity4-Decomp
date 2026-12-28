@@ -6,7 +6,7 @@ R=$D/buildroot   # the build tree: the only folder mounted in the container
 bat='C:\SimCity4\SC4000Projects\Ep1\build.bat'
 exe="$R/SC4000Projects/Ep1/out/ReleaseSRT/SimCity 4.exe"
 rm -f "$exe"     # (a failed build left the last good exe here, and it compared IDENTICAL)
-# build.bat pastes vc6/icl first lines into commands: refuse bad ones before anything runs
+# build.bat pastes vc6/vc70/icl first lines into commands: refuse bad ones before anything runs
 # (built.exe goes first, so a refusal cannot leave the previous one to compare as identical)
 if ! "$D/venv/Scripts/python.exe" "$D/tools/flagcheck.py" --tree "$D/reconstruction/src" "$R/SC4000Projects/Ep1/src"; then
   rm -f "$D/work/built.exe"

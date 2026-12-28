@@ -11,5 +11,6 @@ R ?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_
 R ?_M_fill_insert@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXPAHIABH@Z
 R ?resize@?$cGameVector@H@@QAEXIABH@Z
 R __real@00000000
+R __real@40000000
 R __real@44800000
 R __real@4070000000000000

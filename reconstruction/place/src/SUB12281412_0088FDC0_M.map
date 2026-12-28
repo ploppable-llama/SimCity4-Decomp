@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cClockCalibrator/SUB12281412_0088FDC0_M.cpp placed at their original addresses (tools/check.py)
+S __real@3fd51eb851eb851f .rdata$00AC50A8
+S __real@3ff051eb851eb852 .rdata$00AC50B0
+S __real@3fef5c28f5c28f5c .rdata$00AC50B8
+S __real@4e6e6b28 .rdata$00AC50C0
+R __real@49742400
+R __real@447a0000
+R __real@3c888889
+R __real@3f800000
+N __real@447a0000 __real@447a0000$00A8FAF0

@@ -822,35 +822,71 @@ def strip_comments(text):
     return re.sub(r'//[^\n]*|/\*.*?\*/|("(?:\\.|[^"\\])*")', lambda m: m.group(1) or ' ', text, flags=re.S)
 
 
-ASM_GUARDS = ('SC4_SUPPORTS_MMX', 'SC4_SUPPORTS_SSE', 'SC4_SUPPORTS_3DNOW')     # defined by flags*.rsp
+RDTSC_GUARD = 'SC4_SUPPORTS_RDTSC'             # cpuid/rdtsc only (owner, 28 Dec 2026)
+ASM_GUARDS = ('SC4_SUPPORTS_MMX', 'SC4_SUPPORTS_SSE', 'SC4_SUPPORTS_3DNOW', RDTSC_GUARD)     # defined by flags*.rsp
 ASM_OK = os.path.join(WORK, 'gx', 'asmok.txt')
 
 
-def asm_ok_vas():
-    """VAs the owner allows inline asm for (work/gx/asmok.txt, policy of 11 Dec 2026)."""
+def asm_ok_vas(rdtsc=None):
+    """VAs the owner allows inline asm for (work/gx/asmok.txt, policy of 11 Dec 2026). rdtsc=True: only those
+    whose line names SC4_SUPPORTS_RDTSC; False: only the others; None: all."""
     if not os.path.exists(ASM_OK):
         return set()
     return {l.split()[0].upper() for l in open(ASM_OK, encoding='utf-8', errors='replace')
-            if l.strip() and not l.lstrip().startswith('#')}
+            if l.strip() and not l.lstrip().startswith('#') and rdtsc in (None, RDTSC_GUARD in l)}
+
+
+def rdtsc_asm_problem(text):
+    """Why the inline asm in `text` (one joined guard branch) is refused under SC4_SUPPORTS_RDTSC, or None. Only
+    cpuid, rdtsc and plain moves of a register, a constant or one memory operand; every block needs cpuid or rdtsc."""
+    operand = r'(?:(?:(?:byte|word|dword)\s+ptr\s+)?(?:\w+|(?:\w+\s*)?\[\s*\w+(?:\s*\+\s*\w+)?\s*\]))'
+    pos = 0
+    while True:
+        m = re.compile(r'\b__?asm\b\s*').search(text, pos)
+        if not m:
+            return None
+        if text[m.end():m.end() + 1] == '{':
+            end = text.find('}', m.end())
+            if end < 0:
+                return 'unclosed __asm block'
+            block, pos = text[m.end() + 1:end], end + 1
+        else:       # statements without braces: this one and those that follow it on the line
+            end = re.compile(r'[\n{}]|$').search(text, m.end()).start()
+            block, pos = text[m.end():end], end
+        words = []
+        for ins in re.split(r'\n|\b__?asm\b', block):
+            ins = ins.split(';')[0].strip()
+            if not ins:
+                continue
+            words.append(ins.split()[0].lower())
+            if not re.fullmatch(r'cpuid|rdtsc|mov\s+%s\s*,\s*%s' % (operand, operand), ins, re.I):
+                return 'only cpuid, rdtsc and mov are allowed under #ifdef %s, not "%s"' % (RDTSC_GUARD, ins[:60])
+        if not {'cpuid', 'rdtsc'} & set(words):
+            return 'an __asm block without cpuid or rdtsc under #ifdef %s' % RDTSC_GUARD
 
 
 def asm_policy(code, vas):
     """(why refused or None, uses asm) for comment-stripped source `code` submitted for `vas`.
-    __asm is allowed only in the first branch of `#ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW>` (or
+    __asm is allowed only in the first branch of `#ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW|RDTSC>` (or
     `#if defined(...)`) that has an `#else` branch, never under any such #else, and only when
-    every VA is on work/gx/asmok.txt; including sc4_mmx.h (shared asm kernels) counts as asm."""
+    every VA is on work/gx/asmok.txt; including sc4_mmx.h or sc4_rdtsc.h (shared asm kernels) counts as asm.
+    Under SC4_SUPPORTS_RDTSC: only cpuid, rdtsc and mov, and only for VAs whose asmok.txt line names that macro."""
     lines = re.sub(r'\\\r?\n', ' ', code).split('\n')      # join continued #define lines
-    stack = []      # [guard?, part ('if'/'else'), has asm in the if part]
+    stack = []      # [guard?, part ('if'/'else'), has asm in the if part, RDTSC guard?, its lines]
     uses = False
+    kinds = set()   # RDTSC guard (True) or another one (False)
     for line in lines:
         s = line.strip()
+        for f in stack:
+            if f[3] and f[1] == 'if':
+                f[4].append(line)
         m = re.match(r'#\s*(\w+)\s*(.*)', s)
         d = m.group(1) if m else ''
         if d in ('if', 'ifdef', 'ifndef'):
             arg = m.group(2).strip()
             df = re.fullmatch(r'defined\s*(?:\(\s*(\w+)\s*\)|\s(\w+))', arg) if d == 'if' else None
             g = (d == 'ifdef' and arg in ASM_GUARDS) or bool(df and (df.group(1) or df.group(2)) in ASM_GUARDS)
-            stack.append([g, 'if', False])
+            stack.append([g, 'if', False, g and RDTSC_GUARD in arg, []])
             continue
         if d == 'elif':
             if stack and stack[-1][0]:
@@ -862,26 +898,38 @@ def asm_policy(code, vas):
             continue
         if d == 'endif':
             if stack:
-                g, part, had = stack.pop()
+                g, part, had, rd, body = stack.pop()
                 if g and had and part != 'else':
                     return '__asm under #ifdef SC4_SUPPORTS_* needs an #else branch with portable C/C++', True
+                why = rdtsc_asm_problem('\n'.join(body)) if rd and had else None
+                if why:
+                    return why, True
             continue
         if re.search(r'#\s*include\s*[<"]sc4_mmx\.h[>"]', s):
             uses = True
-        if not re.search(r'\b__asm\b', s):
+            kinds.add(False)
+        if re.search(r'#\s*include\s*[<"]sc4_rdtsc\.h[>"]', s):
+            uses = True
+            kinds.add(True)
+        if not re.search(r'\b__?asm\b', s):
             continue
         uses = True
         if any(f[0] and f[1] == 'else' for f in stack):
             return '__asm in the #else (portable) branch of a SC4_SUPPORTS_* guard', True
         guards = [f for f in stack if f[0] and f[1] == 'if']
         if not guards:
-            return '__asm outside #ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW> ... #else ... #endif', True
+            return '__asm outside #ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW|RDTSC> ... #else ... #endif', True
+        if len({f[3] for f in guards}) > 1:
+            return '__asm under two different SC4_SUPPORTS_* guards', True
         guards[-1][2] = True
+        kinds.add(guards[-1][3])
     if uses:
-        ok = asm_ok_vas()
-        off = [v for v in vas if v not in ok]
-        if off:
-            return 'inline asm (or sc4_mmx.h) is allowed only for VAs on work/gx/asmok.txt, not %s' % ' '.join(off), True
+        for rd in sorted(kinds):
+            ok = asm_ok_vas(rd)
+            off = [v for v in vas if v not in ok]
+            if off:
+                return 'inline asm (or %s) is allowed only for VAs on work/gx/asmok.txt%s, not %s' % (
+                    'sc4_rdtsc.h' if rd else 'sc4_mmx.h', ' with %s' % RDTSC_GUARD if rd else '', ' '.join(off)), True
     return None, uses
 
 
@@ -967,6 +1015,10 @@ def cmd_asm(a):
 LINE = re.compile(r'(MATCH|DIFF|TAKEN|SHORT|WRONG|DUPLICATE|UNPLACED|EXTRA)\s+([0-9A-F]{8})\s+(\d+)\s+diffs\s+(\d+)\s+(\S+)')
 
 
+def vc70_ready():
+    return os.path.isfile(os.path.join(ROOT, 'buildroot', 'ThirdParty', 'VC70', 'Vc7', 'bin', 'cl.exe'))
+
+
 def grade(path):
     """Compile `path` in the container and grade each function: list of dicts."""
     import fndb as F
@@ -975,6 +1027,9 @@ def grade(path):
     why = flagcheck.problem(path) if os.path.exists(path) else None
     if why:     # tools/dec.sh refuses it too; say why instead of "no output from the checker"
         return [], ['error: refused %s: %s' % (path, why)], ''
+    import layout
+    if os.path.exists(path) and layout.set_for_file(path) == 'vc70' and not vc70_ready():
+        return [], ['error: buildroot/ThirdParty/VC70 (Visual C++ .NET 2002) is missing: run ./sc4 setup'], ''
     p = run([PY, os.path.join(TOOLS, 'var.py'), 'status', path])
     text = p.stdout + p.stderr
     res = []
@@ -1525,6 +1580,9 @@ def checks():
         'WARNING (not blocking): ' + '; '.join(zp)[:300] + ' -> git submodule update --init --recursive', required=False)
     add('buildroot/ThirdParty/VC6 (Visual C++ 6 for the Miles code)',
         os.path.exists(os.path.join(ROOT, 'buildroot', 'ThirdParty', 'VC6')), './sc4 setup unpacks vc6.zip')
+    add('buildroot/ThirdParty/VC70 (Visual C++ .NET 2002 for part of the sound code)',
+        vc70_ready(),
+        './sc4 setup unpacks vs2002_vc70.zip')
     for p, what in [('buildroot/ThirdParty/stlport453', 'STLport 4.5.3 objects'),
                     ('buildroot/ThirdParty/STLport-4.6.0/lib/stlport_vc7_static.lib', 'STLport 4.6.0 static library')]:
         add('%s (%s)' % (p, what), os.path.exists(os.path.join(ROOT, p)),
@@ -1702,7 +1760,7 @@ ZIP_DIRS = ['prereq/buildenv']
 
 
 def toolchain_zip(name):
-    """Path of a prepared toolchain zip (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip) or None."""
+    """Path of a prepared toolchain zip (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip, vs2002_vc70.zip) or None."""
     for d in ZIP_DIRS:
         p = os.path.join(ROOT, d, name)
         if os.path.isfile(p):
@@ -1799,18 +1857,61 @@ TOOLCHAIN = [
     ('icl60_ia32.zip', 'Intel C++ 6.0, in the prerequisites submodule'),
     ('vs2003_vc71.zip', 'VS .NET 2003 C++, in the prerequisites submodule'),
     ('vc6.zip', 'Visual C++ 6, in the prerequisites submodule'),
+    ('vs2002_vc70.zip', 'Visual C++ .NET 2002, in the prerequisites submodule'),
 ]
 
 
-def unpack_vc6():
-    dst = os.path.join(ROOT, 'buildroot', 'ThirdParty')
-    z = toolchain_zip('vc6.zip')
-    if os.path.isdir(os.path.join(dst, 'VC6')) or not z:
-        return
+# compilers the container runs from the mounted buildroot/ThirdParty (not part of the image)
+MOUNTED_COMPILERS = [('vc6.zip', 'VC6'), ('vs2002_vc70.zip', 'VC70')]
+
+
+def unpack_compiler(name, folder):
+    """Unpack prereq/buildenv/<name> as buildroot/ThirdParty/<folder>, without the zip's single top
+    folder. It is extracted under a temporary name and renamed when complete, so an interrupted run
+    is not taken for a finished one. Returns True when the folder is there."""
+    third = os.path.join(ROOT, 'buildroot', 'ThirdParty')
+    dst = os.path.join(third, folder)
+    if os.path.isdir(dst):
+        return True
+    z = toolchain_zip(name)
+    if not z:
+        print('%s/%s is missing, so buildroot/ThirdParty/%s was not unpacked: run '
+              'git submodule update --init --recursive, then ./sc4 setup' % (ZIP_DIRS[0], name, folder))
+        return False
+    import time
     import zipfile
-    print('unpacking %s into buildroot/ThirdParty/VC6 ...' % os.path.relpath(z, ROOT).replace(os.sep, '/'))
-    with zipfile.ZipFile(z) as f:
-        f.extractall(dst)
+    print('unpacking %s into buildroot/ThirdParty/%s ...' % (os.path.relpath(z, ROOT).replace(os.sep, '/'), folder))
+    tmp = dst + '.unpacking'
+    try:
+        if os.path.isdir(tmp):
+            shutil.rmtree(tmp)
+        with zipfile.ZipFile(z) as f:
+            infos = f.infolist()
+            tops = {i.filename.split('/', 1)[0] for i in infos}
+            if len(tops) != 1:
+                raise ValueError('expected one top folder, found %s' % sorted(tops)[:5])
+            for i in infos:
+                i.filename = i.filename.split('/', 1)[1] if '/' in i.filename else ''
+                if i.filename:
+                    f.extract(i, tmp)
+        for attempt in range(5):
+            try:
+                os.rename(tmp, dst)
+                break
+            except PermissionError:     # (a virus scanner can still hold a new file open)
+                if attempt == 4:
+                    raise
+                time.sleep(2)
+    except (OSError, ValueError, zipfile.BadZipFile) as e:
+        shutil.rmtree(tmp, ignore_errors=True)
+        print('unpacking %s failed: %s' % (name, e))
+        return False
+    return True
+
+
+def unpack_compilers():
+    for name, folder in MOUNTED_COMPILERS:
+        unpack_compiler(name, folder)
 
 
 # ----------------------------------------------------------------- docker
@@ -1897,7 +1998,7 @@ def cmd_setup(a):
     derive_from_game(a)
     offer_docker()
     warn_zips()
-    unpack_vc6()
+    unpack_compilers()
     c = {x['check'].split(' (')[0]: x['ok'] for x in checks()}
     if c.get('docker') and not c.get('build image icl-vs2003:latest') and \
             toolchain_zip('vs2003_vc71.zip') and toolchain_zip('icl60_ia32.zip'):

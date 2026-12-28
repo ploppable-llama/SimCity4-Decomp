@@ -242,10 +242,11 @@ def write_place_todo():
 
 
 # (11 Dec) compile lists for build.bat: each set's sources go to its todo file, with the
-# extensions build.bat's `for /r` loops took (game, icl, vc6: .cpp and .c; the others .cpp only)
+# extensions build.bat's `for /r` loops took (game, icl, vc6, vc70: .cpp and .c; the others .cpp only)
 COMPILE_TODO = {'game': ('o2.rsp', ('.cpp', '.c')), 'o1': ('o1.rsp', ('.cpp',)), 'eh': ('eh.rsp', ('.cpp',)),
                 'o1eh': ('o1eh.rsp', ('.cpp',)), 'od': ('od.rsp', ('.cpp',)),
-                'icl': ('icl.lst', ('.c', '.cpp')), 'vc6': ('vc6.lst', ('.c', '.cpp'))}
+                'icl': ('icl.lst', ('.c', '.cpp')), 'vc6': ('vc6.lst', ('.c', '.cpp')),
+                'vc70': ('vc70.lst', ('.c', '.cpp'))}
 
 
 def write_compile_todo():

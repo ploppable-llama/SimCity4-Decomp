@@ -1,4 +1,3 @@
-//@@block 007A2380
 #include <vector>
 #include <numeric>
 #include <algorithm>
@@ -140,9 +139,11 @@ struct cSC4WinMapView_007A2380
 	bool quantize;                                    // +0x94d
 	char pad_0x94e[2];
 	int quantizeMode;                                 // +0x950
-	char pad_0x954[0x960 - 0x954];
+	char pad_0x954[0x958 - 0x954];
+	unsigned __int64 unsignedValueScale;              // +0x958, 16.16 fixed point
 	__int64 valueScale;                               // +0x960, 16.16 fixed point
 	void DisplayGrid(cUint8Grid_007A2380 *grid, cISC4MapView_007A2380 *view, float cellSizeX, float cellSizeZ);
+	void DisplayGrid(std::vector<std::vector<unsigned short> > *grid, cISC4MapView_007A2380 *view, float cellSizeX, float cellSizeZ);
 	void DisplayGrid(std::vector<std::vector<short> > *grid, cISC4MapView_007A2380 *view, float cellSizeX, float cellSizeZ);
 };
 
@@ -369,8 +370,30 @@ void cSC4WinMapView_007A2380::DisplayGrid(cUint8Grid_007A2380 *grid, cISC4MapVie
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
 
+// Scales a grid of unsigned values to bytes and draws it.
+#pragma code_seg(".text$007A2AE0")
+void cSC4WinMapView_007A2380::DisplayGrid(std::vector<std::vector<unsigned short> > *grid, cISC4MapView_007A2380 *view, float cellSizeX, float cellSizeZ)
+{
+	int rowCount = grid->size();
+	int columnCount = (*grid)[0].size();
+	cUint8Grid_007A2380 scaled;
+	scaled.resize(rowCount);
+	for (int x = 0; x < rowCount; ++x)
+	{
+		tGridRow_007A2380 &row = scaled[x];
+		row.resize(columnCount);
+		for (int z = 0; z < columnCount; ++z)
+		{
+			unsigned int value = (unsigned int)(((*grid)[x][z] * unsignedValueScale) >> 16);
+			if (value > 0xff)
+				value = 0xff;
+			row[z] = value;
+		}
+	}
+	DisplayGrid(&scaled, view, cellSizeX, cellSizeZ);
+}
+#pragma code_seg()
 // Scales a grid of signed values to bytes around 128 and draws it.
 #pragma code_seg(".text$007A2C70")
 void cSC4WinMapView_007A2380::DisplayGrid(std::vector<std::vector<short> > *grid, cISC4MapView_007A2380 *view, float cellSizeX, float cellSizeZ)
@@ -395,5 +418,7 @@ void cSC4WinMapView_007A2380::DisplayGrid(std::vector<std::vector<short> > *grid
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/SUB12220154_007A2380_MU.cpp
 // merge-vas: 007A2C70
+// submitted: alfrothull; model claude-opus-5-6
+// merge-into: src/game/_unsorted/SUB12220154_007A2380_MU.cpp
+// merge-vas: 007A2AE0
