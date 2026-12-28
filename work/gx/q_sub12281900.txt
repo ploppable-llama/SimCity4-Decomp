@@ -1,0 +1,6 @@
+dec/sub12281900_R_DX7Misc8DA_m.cpp:!DX7Misc8DA.cpp
+dec/sub12281900_R_D3_rast_m.cpp:!D3_rast.cpp
+dec/sub12281900_R_SCLua_m.cpp:!SCLua.cpp
+dec/sub12281900_R_HtmlWindow3_m.cpp:!HtmlWindow3.cpp
+dec/sub12281900_R_GDriverDDThunks_m.cpp:!GDriverDDThunks.cpp
+dec/sub12281900_R_PRM_0098AA90_4MU_m.cpp:!PRM_0098AA90_4MU.cpp

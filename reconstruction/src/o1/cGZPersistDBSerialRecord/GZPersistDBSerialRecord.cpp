@@ -8,6 +8,7 @@
 // Scion and only declared here.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "sc4_asm.h"
 
 class cIGZString : public cIGZUnknown
 {
@@ -42,30 +43,6 @@ public:
 	virtual bool Write(cIGZOStream &stream) = 0;
 	virtual bool Read(cIGZIStream &stream) = 0;
 };
-
-// byte order helpers (bswap through a stack temporary, as in the original)
-inline uint32_t RZSwap32(uint32_t x)
-{
-	__asm
-	{
-		mov eax, x
-		bswap eax
-		mov x, eax
-	}
-	return x;
-}
-
-inline uint16_t RZSwap16(uint16_t value)
-{
-	uint32_t x = value;
-	__asm
-	{
-		mov eax, x
-		bswap eax
-		mov x, eax
-	}
-	return (uint16_t)(x >> 16);
-}
 
 uint64_t __stdcall RZSwap64(uint64_t value);
 

@@ -1,8 +1,10 @@
 // Colour space conversion on bytes, RGB to HSV (names inferred).
+#include "sc4_asm.h"
+
 typedef unsigned char u8;
 
 #pragma code_seg(".text$00989EF0")
-void __cdecl RgbToHsv(u8 r, u8 g, u8 b, u8 *h, u8 *s, u8 *v)
+void __cdecl RgbToHsvImpl(u8 r, u8 g, u8 b, u8 *h, u8 *s, u8 *v)
 {
 	u8 maximum = r;
 	if (g > maximum)
@@ -35,9 +37,7 @@ void __cdecl RgbToHsv(u8 r, u8 g, u8 b, u8 *h, u8 *s, u8 *v)
 	hue *= 60.0f;
 	if (hue < 0.0f)
 		hue += 360.0f;
-	// the original rounds to the nearest with a bare fld/fistp, as FistB does in the integrated ColorHsvRgb.cpp; the plain conversion truncates
-	*h = (u8)(hue * 0.7083333f);
+	*h = (u8)RoundToInt(hue * 0.7083333f);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00989EF0

@@ -822,71 +822,58 @@ def strip_comments(text):
     return re.sub(r'//[^\n]*|/\*.*?\*/|("(?:\\.|[^"\\])*")', lambda m: m.group(1) or ' ', text, flags=re.S)
 
 
-RDTSC_GUARD = 'SC4_SUPPORTS_RDTSC'             # cpuid/rdtsc only (owner, 28 Dec 2026)
-ASM_GUARDS = ('SC4_SUPPORTS_MMX', 'SC4_SUPPORTS_SSE', 'SC4_SUPPORTS_3DNOW', RDTSC_GUARD)     # defined by flags*.rsp
+DIRECT_GUARDS = ('SC4_SUPPORTS_MMX', 'SC4_SUPPORTS_SSE', 'SC4_SUPPORTS_3DNOW')   # a source may write guarded __asm itself
+ASM_GUARDS = DIRECT_GUARDS + ('SC4_SUPPORTS_X86', 'SC4_SUPPORTS_RDTSC')    # all defined by flags*.rsp; the last two: sc4_asm.h only
 ASM_OK = os.path.join(WORK, 'gx', 'asmok.txt')
+ASM_HEADER = os.path.join(ROOT, 'reconstruction', 'include', 'sc4_asm.h')
 
 
-def asm_ok_vas(rdtsc=None):
-    """VAs the owner allows inline asm for (work/gx/asmok.txt, policy of 11 Dec 2026). rdtsc=True: only those
-    whose line names SC4_SUPPORTS_RDTSC; False: only the others; None: all."""
-    if not os.path.exists(ASM_OK):
-        return set()
-    return {l.split()[0].upper() for l in open(ASM_OK, encoding='utf-8', errors='replace')
-            if l.strip() and not l.lstrip().startswith('#') and rdtsc in (None, RDTSC_GUARD in l)}
+def asm_ok():
+    """{VA: helpers} of work/gx/asmok.txt, the functions the owner allows inline asm for. helpers: the set of
+    sc4_asm.h helpers the line names ("<VA> sc4_asm.h: Helper, Helper (instructions)"), or None for a line without
+    them (MMX kernels and guarded __asm in the source)."""
+    ok = {}
+    if os.path.exists(ASM_OK):
+        for l in open(ASM_OK, encoding='utf-8', errors='replace'):
+            if l.strip() and not l.lstrip().startswith('#'):
+                m = re.match(r'\s*\S+\s+sc4_asm\.h:([^(]*)', l)
+                ok[l.split()[0].upper()] = set(re.findall(r'\w+', m.group(1))) if m else None
+    return ok
 
 
-def rdtsc_asm_problem(text):
-    """Why the inline asm in `text` (one joined guard branch) is refused under SC4_SUPPORTS_RDTSC, or None. Only
-    cpuid, rdtsc and plain moves of a register, a constant or one memory operand; every block needs cpuid or rdtsc."""
-    operand = r'(?:(?:(?:byte|word|dword)\s+ptr\s+)?(?:\w+|(?:\w+\s*)?\[\s*\w+(?:\s*\+\s*\w+)?\s*\]))'
-    pos = 0
-    while True:
-        m = re.compile(r'\b__?asm\b\s*').search(text, pos)
-        if not m:
-            return None
-        if text[m.end():m.end() + 1] == '{':
-            end = text.find('}', m.end())
-            if end < 0:
-                return 'unclosed __asm block'
-            block, pos = text[m.end() + 1:end], end + 1
-        else:       # statements without braces: this one and those that follow it on the line
-            end = re.compile(r'[\n{}]|$').search(text, m.end()).start()
-            block, pos = text[m.end():end], end
-        words = []
-        for ins in re.split(r'\n|\b__?asm\b', block):
-            ins = ins.split(';')[0].strip()
-            if not ins:
-                continue
-            words.append(ins.split()[0].lower())
-            if not re.fullmatch(r'cpuid|rdtsc|mov\s+%s\s*,\s*%s' % (operand, operand), ins, re.I):
-                return 'only cpuid, rdtsc and mov are allowed under #ifdef %s, not "%s"' % (RDTSC_GUARD, ins[:60])
-        if not {'cpuid', 'rdtsc'} & set(words):
-            return 'an __asm block without cpuid or rdtsc under #ifdef %s' % RDTSC_GUARD
+def asm_ok_vas():
+    return set(asm_ok())
+
+
+def asm_helpers():
+    """Names of the functions and macros reconstruction/include/sc4_asm.h defines."""
+    text = strip_comments(open(ASM_HEADER, encoding='utf-8', errors='replace').read())
+    return {f or m for f, m in re.findall(r'^(?:__force)?inline\s[^(\n]*?(\w+)\(|^#define\s+(\w+)\(', text, re.M)}
 
 
 def asm_policy(code, vas):
-    """(why refused or None, uses asm) for comment-stripped source `code` submitted for `vas`.
-    __asm is allowed only in the first branch of `#ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW|RDTSC>` (or
-    `#if defined(...)`) that has an `#else` branch, never under any such #else, and only when
-    every VA is on work/gx/asmok.txt; including sc4_mmx.h or sc4_rdtsc.h (shared asm kernels) counts as asm.
-    Under SC4_SUPPORTS_RDTSC: only cpuid, rdtsc and mov, and only for VAs whose asmok.txt line names that macro."""
+    """(why refused or None, uses asm) for comment-stripped source `code` submitted for `vas`. Two forms are allowed:
+    - the helpers of reconstruction/include/sc4_asm.h: each one used must be named in the work/gx/asmok.txt line of a
+      submitted VA, and every VA needs a line naming one that is used;
+    - for the other VAs of asmok.txt: sc4_mmx.h (alone or through sc4_asm.h), or __asm in the first branch of
+      `#ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW>` (or `#if defined(...)`) that has an `#else` branch, never under any #else.
+    _emit is never allowed."""
     lines = re.sub(r'\\\r?\n', ' ', code).split('\n')      # join continued #define lines
-    stack = []      # [guard?, part ('if'/'else'), has asm in the if part, RDTSC guard?, its lines]
-    uses = False
-    kinds = set()   # RDTSC guard (True) or another one (False)
+    if re.search(r'\b_?_emit\b', code):
+        return '_emit is never allowed', True
+    stack = []      # [guard?, part ('if'/'else'), has asm in the if part]
+    header = bool(re.search(r'\bsc4_asm\b', code))
+    used = {h for h in asm_helpers() if re.search(r'\b%s\b' % h, code)} if header else set()
+    direct = bool(re.search(r'\bsc4_mmx\b', code) or header and re.search(r'\b(MulColor|SC4_EMMS)\b', code))
     for line in lines:
         s = line.strip()
-        for f in stack:
-            if f[3] and f[1] == 'if':
-                f[4].append(line)
         m = re.match(r'#\s*(\w+)\s*(.*)', s)
         d = m.group(1) if m else ''
         if d in ('if', 'ifdef', 'ifndef'):
             arg = m.group(2).strip()
             df = re.fullmatch(r'defined\s*(?:\(\s*(\w+)\s*\)|\s(\w+))', arg) if d == 'if' else None
-            g = (d == 'ifdef' and arg in ASM_GUARDS) or bool(df and (df.group(1) or df.group(2)) in ASM_GUARDS)
-            stack.append([g, 'if', False, g and RDTSC_GUARD in arg, []])
+            g = (d == 'ifdef' and arg in DIRECT_GUARDS) or bool(df and (df.group(1) or df.group(2)) in DIRECT_GUARDS)
+            stack.append([g, 'if', False])
             continue
         if d == 'elif':
             if stack and stack[-1][0]:
@@ -898,39 +885,35 @@ def asm_policy(code, vas):
             continue
         if d == 'endif':
             if stack:
-                g, part, had, rd, body = stack.pop()
+                g, part, had = stack.pop()
                 if g and had and part != 'else':
                     return '__asm under #ifdef SC4_SUPPORTS_* needs an #else branch with portable C/C++', True
-                why = rdtsc_asm_problem('\n'.join(body)) if rd and had else None
-                if why:
-                    return why, True
             continue
-        if re.search(r'#\s*include\s*[<"]sc4_mmx\.h[>"]', s):
-            uses = True
-            kinds.add(False)
-        if re.search(r'#\s*include\s*[<"]sc4_rdtsc\.h[>"]', s):
-            uses = True
-            kinds.add(True)
         if not re.search(r'\b__?asm\b', s):
             continue
-        uses = True
+        direct = True
         if any(f[0] and f[1] == 'else' for f in stack):
             return '__asm in the #else (portable) branch of a SC4_SUPPORTS_* guard', True
         guards = [f for f in stack if f[0] and f[1] == 'if']
         if not guards:
-            return '__asm outside #ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW|RDTSC> ... #else ... #endif', True
-        if len({f[3] for f in guards}) > 1:
-            return '__asm under two different SC4_SUPPORTS_* guards', True
+            return '__asm outside #ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW> ... #else ... #endif (other asm: only the helpers ' \
+                   'of sc4_asm.h)', True
         guards[-1][2] = True
-        kinds.add(guards[-1][3])
-    if uses:
-        for rd in sorted(kinds):
-            ok = asm_ok_vas(rd)
-            off = [v for v in vas if v not in ok]
-            if off:
-                return 'inline asm (or %s) is allowed only for VAs on work/gx/asmok.txt%s, not %s' % (
-                    'sc4_rdtsc.h' if rd else 'sc4_mmx.h', ' with %s' % RDTSC_GUARD if rd else '', ' '.join(off)), True
-    return None, uses
+    ok = asm_ok()
+    if direct:
+        off = [v for v in vas if ok.get(v, 0) is not None]
+        if off:
+            return 'inline asm (or sc4_mmx.h) is allowed only for VAs on work/gx/asmok.txt, without a sc4_asm.h entry ' \
+                   'there, not %s' % ' '.join(off), True
+    elif header:
+        off = [v for v in vas if not (ok.get(v) or set()) & used]
+        if off:
+            return 'sc4_asm.h is allowed only for VAs whose work/gx/asmok.txt line names a helper the file uses, not %s' % (
+                ' '.join(off)), True
+    extra = used - set().union(*[ok.get(v) or set() for v in vas])
+    if extra:
+        return 'no work/gx/asmok.txt line of the submitted VAs names %s' % ', '.join(sorted(extra)), True
+    return None, direct or header
 
 
 def portable_problem(src):
@@ -1242,6 +1225,10 @@ def submit_replace(src, vas, opts, as_json):
     if re.search(BANNED_RE, strip_comments(body)):
         out({'error': 'forbidden construct'}, as_json, 'Not accepted: the replacement itself uses volatile/__asm/_emit.')
         return FAILED
+    why = asm_policy(strip_comments(body), vas)[0]
+    if why:
+        out({'error': 'forbidden construct', 'detail': why}, as_json, 'Not accepted: %s (AGENTS.md, hard rules).' % why)
+        return FAILED
     held = sorted({l[:8].upper() for l in open(os.path.join(ROOT, 'reconstruction', 'decompiled.txt'),
                                                  encoding='utf-8', errors='replace')
                    if re.search(r'\s%s\s*$' % re.escape(owner), l) and re.match(r'[0-9A-Fa-f]{8}\s', l)})
@@ -1401,7 +1388,7 @@ def _cmd_submit(a):
     why, uses_asm = asm_policy(code, vas)
     if why:
         out({'error': 'forbidden construct', 'found': ['__asm'], 'detail': why,
-             'next': 'remove it, or see work/gx/asmok.txt and reconstruction/include/sc4_mmx.h (AGENTS.md hard rules)'},
+             'next': 'remove it, or see work/gx/asmok.txt and reconstruction/include/sc4_asm.h (AGENTS.md hard rules)'},
             as_json, 'Not accepted: %s (AGENTS.md, hard rules).' % why)
         return FAILED
     if uses_asm:

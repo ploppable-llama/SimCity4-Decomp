@@ -2,6 +2,8 @@
 // Per-pixel alpha blend helpers for 16-bit and 32-bit surfaces (inferred names).
 // The 16-bit ones look every colour channel up in a 32 x 32 x 32 byte table
 // (source channel, destination channel, alpha).
+#include "sc4_asm.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
@@ -155,6 +157,70 @@ bool Blend16Mask(cSurfB *src, cSurfB *dst, cSurfB *mask, const sRectB *srcRect, 
 	mask->Unlock(0x8040);
 	dst->Unlock(0x8040);
 	src->Unlock(0x8040);
+	return true;
+}
+
+// 16-bit surface blend with one constant alpha, with or without a colour key (names inferred).
+#pragma code_seg(".text$00986E80")
+bool Blend16Const(cSurfB *source, cSurfB *dest, float alpha, const sRectB *sourceRect, const sRectB *destRect)
+{
+	if (!source->Lock(0x8040))
+		return false;
+	if (!dest->Lock(0x8040))
+	{
+		source->Unlock(0x8040);
+		return false;
+	}
+	if (dest->Bpp() == 16)
+	{
+		int width = sourceRect->r - sourceRect->l;
+		int sourcePitch = source->GetPitch() >> 1;
+		int destPitch = dest->GetPitch() >> 1;
+		int sourceAdvance = sourcePitch - width;
+		int destAdvance = destPitch - width;
+		int level = RoundToInt(alpha * 32.0f);
+		uint16_t *s = (uint16_t *)source->GetBits() + sourceRect->t * sourcePitch + sourceRect->l;
+		uint16_t *d = (uint16_t *)dest->GetBits() + destRect->t * destPitch + destRect->l;
+		uint16_t *rowEnd = s + width;
+		uint16_t *end = s + (sourceRect->b - sourceRect->t) * sourcePitch;
+		if (source->HasColorKey())
+		{
+			uint32_t colorKey;
+			source->GetColorKey(&colorKey);
+			uint32_t key = colorKey;
+			if (dest->Is(4) || dest->Is(6))
+			{
+				for (; s < end; s += sourceAdvance, d += destAdvance, rowEnd += sourcePitch)
+					for (; s < rowEnd; s++, d++)
+						if (*s != (uint16_t)key)
+							*d = (uint16_t)Blend555(*s, *d, level);
+			}
+			else if (dest->Is(5))
+			{
+				for (; s < end; s += sourceAdvance, d += destAdvance, rowEnd += sourcePitch)
+					for (; s < rowEnd; s++, d++)
+						if (*s != (uint16_t)key)
+							*d = (uint16_t)Blend565(*s, *d, level);
+			}
+		}
+		else
+		{
+			if (dest->Is(4) || dest->Is(6))
+			{
+				for (; s < end; s += sourceAdvance, d += destAdvance, rowEnd += sourcePitch)
+					for (; s < rowEnd; s++, d++)
+						*d = (uint16_t)Blend555(*s, *d, level);
+			}
+			else if (dest->Is(5))
+			{
+				for (; s < end; s += sourceAdvance, d += destAdvance, rowEnd += sourcePitch)
+					for (; s < rowEnd; s++, d++)
+						*d = (uint16_t)Blend565(*s, *d, level);
+			}
+		}
+	}
+	dest->Unlock(0x8040);
+	source->Unlock(0x8040);
 	return true;
 }
 

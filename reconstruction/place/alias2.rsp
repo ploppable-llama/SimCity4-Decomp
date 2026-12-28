@@ -209,6 +209,7 @@
 "/alternatename:??$sort@PAH@_STL@@YAXPAH0@Z=?G142Sort_0047EB60@@YAXPAI0@Z"
 "/alternatename:??$sort@PAI@_STL@@YAXPAI0@Z=?G142Sort_0047EB60@@YAXPAI0@Z"
 "/alternatename:??$sort@PAPAUOb_0048B1A0_0048B1A0@@@_STL@@YAXPAPAUOb_0048B1A0_0048B1A0@@0@Z=?G1257Sort_0048ACF0@@YAXPAI0@Z"
+"/alternatename:??$sort@PAUcCpuSample_00893060@@UcCpuSampleLess_00893060@@@_STL@@YAXPAUcCpuSample_00893060@@0UcCpuSampleLess_00893060@@@Z=??$sort@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z"
 "/alternatename:??$sort@PAUsCityTile_007B13C0@@UcCityTileOrder_007B13C0@@@_STL@@YAXPAUsCityTile_007B13C0@@0UcCityTileOrder_007B13C0@@@Z=?FUN_007aed00@@YAXHHI@Z"
 "/alternatename:??$sort_heap@PAKUFloatMapLess@@@_STL@@YAXPAK0UFloatMapLess@@@Z=??$sort_heap@PAHUCmp6A@@@_STL@@YAXPAH0UCmp6A@@@Z"
 "/alternatename:??$sort_heap@PAVcRZString@@U?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@0U?$less@VcRZString@@@0@@Z=?FUN_00663a60_00663A60@@YAXPAUE663A60_00663A60@@0P6A_NABU1@1@Z@Z"
@@ -420,4 +421,3 @@
 "/alternatename:??0?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@QAE@PAVcIGZPersistSerializableReferent@@@Z=??0?$cRZAutoRefCount@VcIGZPersistResourceKeyFilter@@@@QAE@PAVcIGZPersistResourceKeyFilter@@@Z"
 "/alternatename:??0?$cRZAutoRefCount@VcIGZPersistSerializableReferent_00983A4F@@@@QAE@PAVcIGZPersistSerializableReferent_00983A4F@@@Z=??0?$cRZAutoRefCount@VcIGZPersistResourceKeyFilter@@@@QAE@PAVcIGZPersistResourceKeyFilter@@@Z"
 "/alternatename:??0?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@QAE@ABV0@@Z=??0?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@ABV0@@Z"
-"/alternatename:??0?$cRZAutoRefCount@VcIGZSound_007F4690_007F4690@@@@QAE@PAVcIGZSound_007F4690_007F4690@@@Z=??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@PAVcIGZMessageTarget2@@@Z"

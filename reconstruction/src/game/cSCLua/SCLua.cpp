@@ -181,21 +181,11 @@ cSCLua::~cSCLua()
 
 #pragma code_seg(".text$00880F30")
 void __cdecl SCLuaFree(void *p);   // 0x005E5620 (operator delete)
-__declspec(naked) void *cSCLua::Destroy(uint32_t flags)
+void *cSCLua::Destroy(uint32_t flags)
 {
-	__asm {
-		push esi
-		mov esi, ecx
-		call cSCLua::~cSCLua
-		test byte ptr [esp + 8], 1
-		je skip
-		push esi
-		call SCLuaFree
-		add esp, 4
-	skip:
-		mov eax, esi
-		pop esi
-		ret 4
-	}
+	this->cSCLua::~cSCLua();
+	if (flags & 1)
+		SCLuaFree(this);
+	return this;
 }
 #pragma code_seg()

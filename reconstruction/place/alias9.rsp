@@ -341,7 +341,6 @@
 "/alternatename:?AddRef@cEffectBase94_0058FA60@@UAEXXZ=?m0058D840@?$gthkD94@$0A@@@WJE@AEXXZ"
 "/alternatename:?AddRef@cExtMap@@UAEIXZ=?AddRef@cGZDate@@UAEIXZ"
 "/alternatename:?AddRef@cFocusWatcher_005DCAD0@@UAEIXZ=?AddRef@cThing_005F47F0@@QAEIXZ"
-"/alternatename:?AddRef@cGDriver@nSGLDX7@@UAEIXZ=?LuaThunk00881E60@@YAXXZ"
 "/alternatename:?AddRef@cGZAlphaBlt@@UAEIXZ=?F005C1F80@gthkS2@@QAEXXZ"
 "/alternatename:?AddRef@cGZAlphaBlt@@W3AEIXZ=?AddRef@cGfxDriverBase@@W3AEIXZ"
 "/alternatename:?AddRef@cGZApp@@UAEIXZ=?AddRef@cGZMessageServer@@UAEIXZ"
@@ -971,3 +970,4 @@
 "/alternatename:?Alloc_00A74CA0@@YAPAXI@Z=?RZSTLAlloc@@YAPAXI@Z"
 "/alternatename:?Alloc_00A75030@@YAPAXI@Z=?RZSTLAlloc@@YAPAXI@Z"
 "/alternatename:?Alloc_00A75110@@YAPAXI@Z=?RZSTLAlloc@@YAPAXI@Z"
+"/alternatename:?Alloc_00A78470@@YAPAXI@Z=?RZSTLAlloc@@YAPAXI@Z"

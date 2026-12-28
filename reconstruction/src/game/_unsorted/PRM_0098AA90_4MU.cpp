@@ -3,19 +3,6 @@
 typedef unsigned unsigned char u8_0098AA90;
 #define INV255 0.00392156862745098
 
-// float to int by fistp (a small inline asm helper, as the original appears to use)
-inline int FistB_0098AA90(float x)
-{
-	int r;
-	__asm
-	{
-		fld x
-		fistp r
-	}
-	return r;
-}
-
-
 int __cdecl Hue2RGB98A9A0_0098AA90(float n1, float n2, float hue);
 #pragma code_seg(".text$0098AA90")
 void __cdecl HlsToRgb98AA90_0098AA90(float h, float l, float s, u8_0098AA90 *r, u8_0098AA90 *g, u8_0098AA90 *b)

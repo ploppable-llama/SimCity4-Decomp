@@ -198,6 +198,7 @@ protected:
 
 
 #include <algorithm>
+#include "sc4_asm.h"
 
 // NFXM file (inferred): a cRZFile with an XOR-obfuscated body: a 4-byte "NFXM" tag,
 // a big-endian size and a key byte, then the data. Used as the read callback source
@@ -214,12 +215,11 @@ struct cNFXMFile
 	uint8_t key;           // +0x88
 };
 
-#define SWAP32(x) { t = (x); __asm { mov eax, t } __asm { bswap eax } __asm { mov t, eax } (x) = t; }
+#define SWAP32(x) (x) = RZSwap32(x)
 
 #pragma code_seg(".text$00896D2F")
 cNFXMFile::cNFXMFile(const cIGZString *path) : file(*path)
 {
-	uint32_t t;
 	cIGZFile *f = &file;
 	headerSize = 0;
 	dataSize = 0;

@@ -1,7 +1,7 @@
 // cSC4LimitTimer
 // A time limit on the processor's time stamp counter: Start() sets the deadline, IsExpired() tests it.
 #include <windows.h>
-#include "sc4_rdtsc.h"
+#include "sc4_asm.h"
 
 extern float gTicksPerMillisecond;       // 0x00B0A83C
 extern float gMillisecondsPerTick;       // 0x00B0A840

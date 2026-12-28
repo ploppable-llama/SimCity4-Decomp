@@ -2,34 +2,35 @@
 #include <math.h>
 #include <map>
 #include <hash_set>
+#include "sc4_asm.h"
 
 typedef unsigned int uint32_t;
 
-class cResponseCurve
+class cResponseCurve_0074B0D0
 {
 public:
 	float GetOutputValue(float input);   // 0x005F4250
 };
-extern cResponseCurve gReconcileCurve;   // 0x00B4BD64
+extern cResponseCurve_0074B0D0 gReconcileCurve_0074B0D0;   // 0x00B4BD64
 
-struct tVertex
+struct tVertex_0074B0D0
 {
 	float height;
 	char pad_0x04[0x24 - 4];
 };
 
-struct tCellRect
+struct tCellRect_0074B0D0
 {
 	int left, top, right, bottom;
 };
 
-typedef std::map<uint32_t, float> tHeightMap;
-typedef std::hash_set<int> tIndexSet;
+typedef std::map<uint32_t, float> tHeightMap_0074B0D0;
+typedef std::hash_set<int> tIndexSet_0074B0D0;
 
-class cSTETerrain
+class cSTETerrain_0074B0D0
 {
 public:
-	void ComputeCellsAndVertsAffectedByReconcilliation(const tHeightMap &heights, tIndexSet &cells, tIndexSet &vertices);
+	void ComputeCellsAndVertsAffectedByReconcilliation(const tHeightMap_0074B0D0 &heights, tIndexSet_0074B0D0 &cells, tIndexSet_0074B0D0 &vertices);
 
 private:
 	char pad_0x00[0x28];
@@ -39,22 +40,21 @@ private:
 	uint32_t mLastCellZ;        // +0x34
 	uint32_t mVertexCountX;     // +0x38
 	char pad_0x3c[0x6c - 0x3c];
-	tVertex *mVertices;         // +0x6c
+	tVertex_0074B0D0 *mVertices;         // +0x6c
 };
 
 #pragma code_seg(".text$0074B0D0")
-void cSTETerrain::ComputeCellsAndVertsAffectedByReconcilliation(const tHeightMap &heights, tIndexSet &cells, tIndexSet &vertices)
+void cSTETerrain_0074B0D0::ComputeCellsAndVertsAffectedByReconcilliation(const tHeightMap_0074B0D0 &heights, tIndexSet_0074B0D0 &cells, tIndexSet_0074B0D0 &vertices)
 {
-	tHeightMap::const_iterator end = heights.end();
-	for (tHeightMap::const_iterator it = heights.begin(); it != end; ++it)
+	tHeightMap_0074B0D0::const_iterator end = heights.end();
+	for (tHeightMap_0074B0D0::const_iterator it = heights.begin(); it != end; ++it)
 	{
 		uint32_t index = it->first;
 		uint32_t x = index % mVertexCountX;
 		uint32_t z = index / mVertexCountX;
-		// the original rounds to the nearest with a bare fld/fistp, as FistB does in the integrated ColorHsvRgb.cpp; the plain conversion truncates
-		int radius = (int)(gReconcileCurve.GetOutputValue(fabsf(it->second - mVertices[index].height)));
+		int radius = RoundToInt(gReconcileCurve_0074B0D0.GetOutputValue(fabsf(it->second - mVertices[index].height)));
 
-		tCellRect vertexRect;
+		tCellRect_0074B0D0 vertexRect;
 		vertexRect.left = x - radius;
 		if (vertexRect.left < 0)
 			vertexRect.left = 0;
@@ -68,7 +68,7 @@ void cSTETerrain::ComputeCellsAndVertsAffectedByReconcilliation(const tHeightMap
 		if (vertexRect.bottom > mCellCountZ)
 			vertexRect.bottom = mCellCountZ;
 
-		tCellRect cellRect = vertexRect;
+		tCellRect_0074B0D0 cellRect = vertexRect;
 		if (cellRect.left > 0)
 			cellRect.left--;
 		if (cellRect.right > mLastCellX)
@@ -94,5 +94,3 @@ void cSTETerrain::ComputeCellsAndVertsAffectedByReconcilliation(const tHeightMap
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0074B0D0
-// cleaner: rewrite on real types (std::map, std::hash_set<int>, named members and rectangles) in place of generated tree, set and rectangle classes; all that differs is the rounding call

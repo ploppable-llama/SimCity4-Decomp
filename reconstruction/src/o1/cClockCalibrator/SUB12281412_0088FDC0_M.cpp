@@ -1,7 +1,7 @@
 // flags: o1
 // Tick rates of the performance counter and of the processor's time stamp counter, and the tables built from them.
 #include <windows.h>
-#include "sc4_rdtsc.h"
+#include "sc4_asm.h"
 
 inline void QueryCounter(__int64 *ticks) { QueryPerformanceCounter((LARGE_INTEGER *)ticks); }
 

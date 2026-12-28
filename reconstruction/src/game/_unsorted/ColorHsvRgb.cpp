@@ -1,20 +1,8 @@
 #include <math.h>
+#include "sc4_asm.h"
 // Colour space conversions (inferred names): HSV/HSL <-> RGB, byte and float variants.
 typedef unsigned char u8;
 #define INV255 0.00392156862745098
-
-// float to int by fistp (a small inline asm helper, as the original appears to use)
-inline int FistB(float x)
-{
-	int r;
-	__asm
-	{
-		fld x
-		fistp r
-	}
-	return r;
-}
-
 
 #pragma code_seg(".text$0098A1F0")
 void __cdecl HsvToRgb98A1F0(u8 h, u8 s, u8 v, u8 *r, u8 *g, u8 *b)
@@ -54,9 +42,9 @@ void __cdecl HsvToRgb98A1F0(u8 h, u8 s, u8 v, u8 *r, u8 *g, u8 *b)
 		rr = vf; gg = p; bb = q;
 		break;
 	}
-	*r = (u8)FistB(rr * 255);
-	*g = (u8)FistB(gg * 255);
-	*b = (u8)FistB(bb * 255);
+	*r = (u8)RoundToInt(rr * 255);
+	*g = (u8)RoundToInt(gg * 255);
+	*b = (u8)RoundToInt(bb * 255);
 }
 
 #pragma code_seg(".text$0098A3D0")
@@ -64,9 +52,9 @@ void __cdecl HsvToRgb98A3D0(float h, float s, float v, u8 *r, u8 *g, u8 *b)
 {
 	if (s == 0)
 	{
-		*r = (u8)FistB(v * 255);
-		*g = (u8)FistB(v * 255);
-		*b = (u8)FistB(v * 255);
+		*r = (u8)RoundToInt(v * 255);
+		*g = (u8)RoundToInt(v * 255);
+		*b = (u8)RoundToInt(v * 255);
 		return;
 	}
 	if (h == 360.0f)
@@ -99,9 +87,9 @@ void __cdecl HsvToRgb98A3D0(float h, float s, float v, u8 *r, u8 *g, u8 *b)
 		rr = v; gg = p; bb = q;
 		break;
 	}
-	*r = (u8)FistB(rr * 255);
-	*g = (u8)FistB(gg * 255);
-	*b = (u8)FistB(bb * 255);
+	*r = (u8)RoundToInt(rr * 255);
+	*g = (u8)RoundToInt(gg * 255);
+	*b = (u8)RoundToInt(bb * 255);
 }
 
 #pragma code_seg()

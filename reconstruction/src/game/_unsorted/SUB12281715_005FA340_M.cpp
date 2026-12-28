@@ -3,6 +3,7 @@
 #include <string>
 #include <stdio.h>
 #include "gzcom.h"
+#include "sc4_asm.h"
 
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
@@ -88,8 +89,6 @@ protected:
 
 // 0x0090FFB1
 void *RZMemset(void *dst, int value, uint32_t count);
-// The original has the single instruction ud2 here (inline assembly); this call takes its place.
-void RaiseIllegalInstruction();
 
 // Raises the named processor exception on purpose, to test the crash handler.
 // (named after the script command CreateException, 0x0BC24F90, that calls it; the other function names are inferred)
@@ -125,4 +124,3 @@ void CreateException(const cRZString &exceptionName)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005FA340

@@ -18,7 +18,7 @@ __declspec(naked) void ThunkAddRef20() { __asm { sub ecx, 0x20 } __asm { jmp DDA
 #pragma code_seg(".text$0098B100")
 __declspec(naked) void ThunkRelease20() { __asm { sub ecx, 0x20 } __asm { jmp DDReleaseImpl } }
 #pragma code_seg(".text$0098ADC0")
-__declspec(naked) void DDAddRefImpl2() { __asm { jmp AddRefTarget } }
+void DDAddRefImpl2() { AddRefTarget(); }
 #pragma code_seg(".text$0098ADD0")
-__declspec(naked) void DDReleaseImpl2() { __asm { jmp ReleaseTarget } }
+void DDReleaseImpl2() { ReleaseTarget(); }
 #pragma code_seg()

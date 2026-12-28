@@ -3,35 +3,26 @@
 // (unoptimized code: compiled without /O; the stack slots follow the names of the locals).
 #include <windows.h>
 #include <algorithm>
+#include "sc4_asm.h"
 
 #pragma optimize("sg", off)
 
-#ifdef SC4_SUPPORTS_RDTSC
-#define READ_TIME_STAMP_COUNTER(ticks) __asm { \
-	__asm rdtsc \
-	__asm mov dword ptr [ticks], eax \
-	__asm mov dword ptr [ticks + 4], edx }
-#else
-// portable: the performance counter stands for the time stamp counter (it counts in another unit than processor cycles)
-#define READ_TIME_STAMP_COUNTER(ticks) QueryPerformanceCounter((LARGE_INTEGER *)&ticks)
-#endif
-
-struct cCpuSample
+struct cCpuSample_00893060
 {
 	unsigned cycles;
 	unsigned elapsed;
 	unsigned mhzRaw;
 	unsigned mhz;
 };
-struct cCpuSampleLess
+struct cCpuSampleLess_00893060
 {
-	bool operator()(const cCpuSample &a, const cCpuSample &b) const { return a.mhz < b.mhz; }
+	bool operator()(const cCpuSample_00893060 &a, const cCpuSample_00893060 &b) const { return a.mhz < b.mhz; }
 };
 
 #pragma code_seg(".text$00893060")
-cCpuSample RZMeasureCpuSpeedRdtsc()
+cCpuSample_00893060 RZMeasureCpuSpeedRdtsc_00893060()
 {
-	cCpuSample samples[3] = { 0 };
+	cCpuSample_00893060 samples[3] = { 0 };
 	__int64 counterFrequency;
 	if (QueryPerformanceFrequency((LARGE_INTEGER *)&counterFrequency))
 	{
@@ -53,14 +44,10 @@ cCpuSample RZMeasureCpuSpeedRdtsc()
 			QueryPerformanceCounter((LARGE_INTEGER *)&beforeStart);
 			QueryPerformanceCounter((LARGE_INTEGER *)&startCount);
 			deadline += startCount;
-			READ_TIME_STAMP_COUNTER(clocks);
+			SC4_START_CLOCKS(clocks);
 			while (QueryPerformanceCounter((LARGE_INTEGER *)&last) && last - deadline < 0)
 				;
-			{
-				__int64 endClocks;
-				READ_TIME_STAMP_COUNTER(endClocks);
-				clocks = endClocks - clocks;
-			}
+			SC4_STOP_CLOCKS(clocks);
 			SetThreadPriority(GetCurrentThread(), priority);
 			total = last - startCount;
 			delay = (startCount - beforeStart) >> 1;
@@ -76,7 +63,7 @@ cCpuSample RZMeasureCpuSpeedRdtsc()
 				samples[i].mhzRaw = samples[i].mhz = (unsigned)rate;
 			}
 		}
-		std::sort(samples, samples + 3, cCpuSampleLess());
+		std::sort(samples, samples + 3, cCpuSampleLess_00893060());
 	}
 	return samples[1];
 }

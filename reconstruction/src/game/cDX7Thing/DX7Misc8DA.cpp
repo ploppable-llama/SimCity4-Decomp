@@ -1,5 +1,6 @@
 // Small functions of the Direct3D 7 driver area (nSGLDX7 / cDX7Obj, names inferred): a class id
 // getter, a factory, a deleting destructor, two MMX state helpers and two forwarding stubs.
+#include <xmmintrin.h>
 typedef unsigned int uint32_t;
 
 class cIGZUnknown
@@ -46,24 +47,16 @@ cDX7Thing *cDX7Thing::DeletingDestructor(uint32_t flags)
 }
 
 #pragma code_seg(".text$008DDFF0")
-__declspec(naked) void EmptyMMX8DDFF0()
+void EmptyMMX8DDFF0()
 {
-	__asm
-	{
-		emms
-		ret
-	}
+	_mm_empty();
 }
 
 #pragma code_seg(".text$008DE000")
-__declspec(naked) void EmptyMMX8DE000()
+void EmptyMMX8DE000()
 {
-	__asm
-	{
-		emms
-		sfence
-		ret
-	}
+	_mm_empty();
+	_mm_sfence();
 }
 
 extern void (__cdecl *gForward8DE380)();   // 0x00B16104

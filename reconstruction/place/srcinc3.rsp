@@ -1,3 +1,7 @@
+/INCLUDE:??_C@_08FNFBNONP@gettable?$AA@
+/INCLUDE:??_C@_08FODBPBCG@standard?$AA@
+/INCLUDE:??_C@_08FPAIPOKO@rootfont?$AA@
+/INCLUDE:??_C@_08GCDPOFMD@TChinese?$AA@
 /INCLUDE:??_C@_08GCEHDLGL@LoadCity?$AA@
 /INCLUDE:??_C@_08GCJNLIKG@Position?$AA@
 /INCLUDE:??_C@_08GDAMKODC@?$CFd?0?$CFd?0?$CFd?$AA@
@@ -554,6 +558,7 @@
 /INCLUDE:??_C@_0BB@BNCGIPPP@DirectDrawCreate?$AA@
 /INCLUDE:??_C@_0BB@BNMJJELM@?$CGnbsp?$DL?$DMBR?$DO?$CGnbsp?$DL?$AA@
 /INCLUDE:??_C@_0BB@CBIBCCEJ@winflag_sizeable?$AA@
+/INCLUDE:??_C@_0BB@CEPKBHNG@access?5violation?$AA@
 /INCLUDE:??_C@_0BB@CFEKDBCP@aircraftindicate?$AA@
 /INCLUDE:??_C@_0BB@CHLOFLMH@Sint8?3?$CFd?3?$HL0x?$CF02x?$AA@
 /INCLUDE:??_C@_0BB@CJLJHGME@use_lot_boundary?$AA@
@@ -691,6 +696,7 @@
 /INCLUDE:??_C@_0BB@OGKIDFLE@BuildingFamilies?$AA@
 /INCLUDE:??_C@_0BB@OHCBBEEF@?$HM?5?5?5Sim?5date?5?$CFs?6?$AA@
 /INCLUDE:??_C@_0BB@OLAPJMLB@g_power_consumed?$AA@
+/INCLUDE:??_C@_0BB@OMEBCKB@division?5by?5zero?$AA@
 /INCLUDE:??_C@_0BB@PADICILI@kParticleDamping?$AA@
 /INCLUDE:??_C@_0BB@PBFKFDGN@g_income_monthly?$AA@
 /INCLUDE:??_C@_0BB@PCHFOCFE@?3?5?$DMunknown?5code?$DO?$AA@
@@ -1023,6 +1029,7 @@
 /INCLUDE:??_C@_0BE@MOEGDAHP@TurnAngleThreshhold?$AA@
 /INCLUDE:??_C@_0BE@NAOPFDOM@g_co3_active_demand?$AA@
 /INCLUDE:??_C@_0BE@NBCBBAEI@kRenderFloraShadows?$AA@
+/INCLUDE:??_C@_0BE@NBCBCANC@illegal?5instruction?$AA@
 /INCLUDE:??_C@_0BE@NCGOJMHO@GuardrailPercentage?$AA@
 /INCLUDE:??_C@_0BE@NDOMKLCB@Illegal?5Instruction?$AA@
 /INCLUDE:??_C@_0BE@NEDDOGCH@last_local_disaster?$AA@
@@ -1799,8 +1806,3 @@
 /INCLUDE:??_C@_0CE@DCJNLOCC@DefaultSndDataSourcePlayer2DClas@
 /INCLUDE:??_C@_0CE@DJNOHIIG@fileextensionbackgroundcolorhili@
 /INCLUDE:??_C@_0CE@DPPGHPIA@fileextensionforegroundcolorhili@
-/INCLUDE:??_C@_0CE@HMOGFGIH@Too?5many?5network?5checks?5in?5one?5r@
-/INCLUDE:??_C@_0CE@JABFKPDI@CrashSpeedAnimateCollisionThresh@
-/INCLUDE:??_C@_0CE@JEDCHBPD@TRACK?5ERROR?3?5kTrackCmdNand?5lDest@
-/INCLUDE:??_C@_0CE@KAJPOCJC@TRACK?5ERROR?3?5kTrackCmdLess?5lDest@
-/INCLUDE:??_C@_0CE@KIFEDFPL@Could?5not?5initialize?5graphics?5ca@

@@ -1,0 +1,38 @@
+# COMDATs of src/game/_unsorted/SUB12281715_005FA340_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_02BNFKEMBG@st?$AA@ .rdata$00AA6498
+S ??_C@_0M@OLFKEHAD@stack?5trash?$AA@ .rdata$00AA649C
+S ??_C@_02LEGMIHIM@so?$AA@ .rdata$00AA64A8
+S ??_C@_02JKLANEGN@dz?$AA@ .rdata$00AA64BC
+S ??_C@_0BB@OMEBCKB@division?5by?5zero?$AA@ .rdata$00AA64C0
+S ??_C@_02PDIHAGKM@ii?$AA@ .rdata$00AA64D4
+S ??_C@_0BE@NBCBCANC@illegal?5instruction?$AA@ .rdata$00AA64D8
+S ??_C@_02DAMOFJIK@av?$AA@ .rdata$00AA64EC
+S ??_C@_0BB@CEPKBHNG@access?5violation?$AA@ .rdata$00AA64F0
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@ABV0@II@Z
+R ??_C@_00CNPNBAHC@?$AA@
+R ??_C@_0P@EODJGPIM@stack?5overflow?$AA@

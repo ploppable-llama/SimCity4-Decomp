@@ -51,14 +51,14 @@ _ASMOK = None
 
 
 def asm_ok_vas():
-    """VAs on work/gx/asmok.txt (inline asm allowed under #ifdef SC4_SUPPORTS_*, owner policy 11 Dec 2026)."""
+    """{VA: its line} of work/gx/asmok.txt (inline asm allowed under #ifdef SC4_SUPPORTS_*, owner policy 11 Dec 2026)."""
     global _ASMOK
     if _ASMOK is None:
-        _ASMOK = set()
+        _ASMOK = {}
         try:
             for l in open(os.path.join(D, 'work', 'gx', 'asmok.txt'), encoding='utf-8', errors='replace'):
                 if l.strip() and not l.startswith('#'):
-                    _ASMOK.add(l.split()[0].upper().zfill(8))
+                    _ASMOK[l.split()[0].upper().zfill(8)] = l.strip()
         except OSError:
             pass
     return _ASMOK
@@ -501,11 +501,13 @@ def one(row, outdir):
     if notes:
         parts.append('notes: ' + notes[:400] + (' ...' if len(notes) > 400 else ''))
     if va in asm_ok_vas():
-        parts.append('asm policy: %s is on work/gx/asmok.txt: inline asm is allowed only as `#ifdef SC4_SUPPORTS_MMX` '
-                     '(or _SSE/_3DNOW; _RDTSC for the cpuid/rdtsc entries, only those two instructions and mov) exact '
-                     '__asm `#else` portable C/C++ with the same logic `#endif`, or through '
-                     'reconstruction/include/sc4_mmx.h (MulColor, SC4_EMMS) or sc4_rdtsc.h (ReadTimeStampCounter, '
-                     'QueryTimeStampCounter); see AGENTS.md hard rules.' % va)
+        line = asm_ok_vas()[va]
+        parts.append('asm policy: %s is on work/gx/asmok.txt (%s). ' % (va, line[8:].strip() or 'MulColor kernel') + (
+            'Write no __asm: include reconstruction/include/sc4_asm.h and call the helpers named there, nothing else of '
+            'it; the rest is ordinary C++.' if 'sc4_asm.h' in line else
+            'Inline asm is allowed only through reconstruction/include/sc4_mmx.h (MulColor, SC4_EMMS), or as `#ifdef '
+            'SC4_SUPPORTS_MMX` (or _SSE/_3DNOW) exact __asm `#else` portable C/C++ with the same logic `#endif`.') +
+            ' See AGENTS.md hard rules.')
     tried = [t.strip() for t in (row.get('tried') or '').split(' | ') if t.strip()]
     pend = pending_notes(va)
     if tried or pend:

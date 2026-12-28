@@ -47,6 +47,7 @@ public:
 	bool Shutdown();               // 0x008FA329
 	virtual void s0();
 };
+struct cHWCallbackTarget : Fill<0x170 / 4> { virtual void vfn_0x170() = 0; };
 unsigned GetClassID8FA317();   // 0x008FA317
 void Thunk8FA31D(void *p);     // 0x008FA31D
 cIfUnkD8 *CreateClass8FBDBD();   // 0x008FBDBD
@@ -59,14 +60,9 @@ unsigned GetClassID8FA317()
 }
 
 #pragma code_seg(".text$008FA31D")
-__declspec(naked) void Thunk8FA31D(void *p)
+void Thunk8FA31D(void *p)
 {
-	__asm
-	{
-		mov ecx, dword ptr [esp + 4]
-		mov eax, dword ptr [ecx]
-		jmp dword ptr [eax + 0x170]
-	}
+	static_cast<cHWCallbackTarget *>(p)->vfn_0x170();
 }
 
 #pragma code_seg(".text$008FBBB9")

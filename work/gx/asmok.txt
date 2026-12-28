@@ -1,7 +1,8 @@
 # work/gx/asmok.txt - functions the owner allows to carry inline asm (policy 11 Dec 2026, docs/STATE.md).
-# Only inside #ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW> ... #else <portable C/C++> #endif, or through the
-# shared kernels of reconstruction/include/sc4_mmx.h (MulColor, SC4_EMMS). ./sc4 submit enforces it.
-# One VA per line; text after the VA is a comment. Built by .local/mmx/mkasmok.py (mmx-b, 11 Dec).
+# Only inside #ifdef SC4_SUPPORTS_<MMX|SSE|3DNOW> ... #else <portable C/C++> #endif, through the
+# shared kernels of reconstruction/include/sc4_mmx.h (MulColor, SC4_EMMS), or, for a line with "sc4_asm.h: <helpers>",
+# only through those helpers of reconstruction/include/sc4_asm.h. ./sc4 submit enforces it.
+# One VA per line; other text after the VA is a comment. Built by .local/mmx/mkasmok.py (mmx-b, 11 Dec).
 # 406 span loops with exactly one MulColor kernel (pmullw/paddw 0xAC1B80/psrlw 8/packuswb) and emms:
 00831680
 008317A0
@@ -411,19 +412,26 @@
 00864A90
 # special entries of work/gx/mmx.txt, looked at one by one:
 008DE2E0 SSE probe: __try { pminsw mm0,mm0 } (CPU feature test; no C/C++ form executes exactly that) - SC4_SUPPORTS_SSE
-0086FC70 3DNow! (pi2fd): cl 13.10 has no 3DNow! intrinsics - SC4_SUPPORTS_3DNOW
-0086FD20 3DNow! (pfmul/pfadd): cl 13.10 has no 3DNow! intrinsics - SC4_SUPPORTS_3DNOW
-# cpuid/rdtsc entries (owner, 28 Dec 2026): cl 13.10 has no __rdtsc or __cpuid intrinsic; asm only for these two
-# instructions and the moves of their operands and results:
-0068BF50 limit timer: start (rdtsc) - SC4_SUPPORTS_RDTSC
-0068BF80 limit timer: expired (rdtsc) - SC4_SUPPORTS_RDTSC
-0070E2B0 limit timer: milliseconds left (rdtsc) - SC4_SUPPORTS_RDTSC
-0088FDC0 clock frequencies (cpuid; rdtsc) - SC4_SUPPORTS_RDTSC
-0088FF4E clock calibration tables (cpuid; rdtsc) - SC4_SUPPORTS_RDTSC
-00890377 cRZTimer::GetElapsedTime(float *) (cpuid; rdtsc) - SC4_SUPPORTS_RDTSC
-00892C50 CPU features (cpuid) - SC4_SUPPORTS_RDTSC
-00892DB0 CPU family/model (cpuid) - SC4_SUPPORTS_RDTSC
-00893060 CPU speed (rdtsc) - SC4_SUPPORTS_RDTSC
+0086FC70 3DNow! (pi2fd): the mm3dnow.h intrinsics of cl 13.10 were not tried on it (the control flow looks hand-written) - SC4_SUPPORTS_3DNOW
+0086FD20 3DNow! (pfmul/pfadd): the same - SC4_SUPPORTS_3DNOW
+# through the helpers of sc4_asm.h only (owner, 28 Dec 2026); in brackets the instructions, besides moves:
+0068BF50 sc4_asm.h: ReadTimeStampCounter (rdtsc) limit timer: start
+0068BF80 sc4_asm.h: ReadTimeStampCounter (rdtsc) limit timer: expired
+0070E2B0 sc4_asm.h: ReadTimeStampCounter (rdtsc) limit timer: milliseconds left
+0088FDC0 sc4_asm.h: QueryTimeStampCounter (cpuid, rdtsc) clock frequencies
+0088FF4E sc4_asm.h: QueryTimeStampCounter (cpuid, rdtsc) clock calibration tables
+00890377 sc4_asm.h: QueryTimeStampCounter (cpuid, rdtsc) cRZTimer::GetElapsedTime(float *)
+00893060 sc4_asm.h: SC4_START_CLOCKS, SC4_STOP_CLOCKS (rdtsc, sub, sbb) CPU speed
+00892C50 sc4_asm.h: SC4_CPUID_VENDOR, SC4_CPUID_FEATURES (cpuid, xor, inc, cmp, jl) CPU features
+00892DB0 sc4_asm.h: SC4_CPUID_VENDOR, SC4_CPUID_SIGNATURE (cpuid, xor, inc, cmp, jl, and, shr) CPU family/model
+00893280 sc4_asm.h: RunBitScans (bsf, dec, jne) CPU speed without a time stamp counter
+005FA340 sc4_asm.h: RaiseIllegalInstruction (ud2) CreateException
+0074D730 sc4_asm.h: RoundToInt (fld, fistp) cSTETerrain::ApplyBrushComponents
+0074B0D0 sc4_asm.h: RoundToInt (fld, fistp) cSTETerrain::ComputeCellsAndVertsAffectedByReconcilliation
+007479B0 sc4_asm.h: RoundToInt (fld, fistp) cSTETerrain::ApplyWaterErosionBrush
+00986760 sc4_asm.h: RoundToInt (fld, fistp) blended rectangle
+00986E80 sc4_asm.h: RoundToInt (fld, fistp) 16-bit blend with constant alpha
+00989EF0 sc4_asm.h: RoundToInt (fld, fistp) RGB to HSV
 # rejected: 00660E80 and 00770740 (pcmpgtd/emms are jump-table data mis-disassembled), 008E0100 (emms only:
 # _mm_empty()), 007A2F60 007F1C10 0086FB50 (SSE xmm code: xmmintrin.h intrinsics exist in cl 13.10),
 # 00407000 (pmaddwd filter: not yet looked at closely enough; add when a worker shows intrinsics cannot match it),

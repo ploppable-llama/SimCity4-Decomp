@@ -29,7 +29,7 @@ int RastDispatch(const void *a, const uint8_t *b, uint8_t c, int d)
 	case 7:
 		return RastR8E8610(a, b, c, d);
 	default:
-		__asm int 3
+		__debugbreak();
 		return -1;
 	}
 }

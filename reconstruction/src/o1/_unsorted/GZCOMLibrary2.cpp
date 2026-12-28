@@ -5,26 +5,23 @@
 // them.)
 //
 // The original has one SEH scope table per wrapper. The build can place
-// only one anonymous compiler-made scope table per object file, so the three
-// wrappers are written out in assembly (the code the compiler makes for
-// __try / __except (EXCEPTION_EXECUTE_HANDLER)), split into body, filter and
-// handler chunks, with named scope tables.
+// only one anonymous compiler-made scope table per object file, so only
+// LoadLibraryA is written with __try here; the other two wrappers are written
+// out in assembly (the code the compiler makes for the same __try / __except),
+// split into body, filter and handler chunks, with named scope tables. In a
+// file of their own they compile from __try as well.
 #include "cGZCOMLibrary.h"
 
 extern "C" void _SEH_prolog(void);
 extern "C" void _SEH_epilog(void);
 
 extern bool GZCOMLoadLibrary(HINSTANCE *handle, const char *path);
-extern bool GZCOMLoadLibraryFilter();
-extern bool GZCOMLoadLibraryHandler();
 extern bool GZCOMLoadLibraryW(HINSTANCE *handle, const wchar_t *path);
 extern bool GZCOMLoadLibraryWFilter();
 extern bool GZCOMLoadLibraryWHandler();
 extern bool GZCOMGetProcAddress(FARPROC *proc, const HINSTANCE *handle, const char *name);
 extern bool GZCOMGetProcAddressFilter();
 extern bool GZCOMGetProcAddressHandler();
-#pragma const_seg(".rdata$00AC32A8")
-extern __declspec(selectany) const unsigned kLoadLibraryScope[3] = { (unsigned)-1, (unsigned)GZCOMLoadLibraryFilter, (unsigned)GZCOMLoadLibraryHandler };
 #pragma const_seg(".rdata$00AC32B8")
 extern __declspec(selectany) const unsigned kLoadLibraryWScope[3] = { (unsigned)-1, (unsigned)GZCOMLoadLibraryWFilter, (unsigned)GZCOMLoadLibraryWHandler };
 #pragma const_seg(".rdata$00AC32D8")
@@ -32,32 +29,16 @@ extern __declspec(selectany) const unsigned kGetProcAddressScope[3] = { (unsigne
 #pragma const_seg()
 
 #pragma code_seg(".text$0087B23D")
-__declspec(naked) bool GZCOMLoadLibrary(HINSTANCE *handle, const char *path)
+bool GZCOMLoadLibrary(HINSTANCE *handle, const char *path)
 {
-	__asm
+	__try
 	{
-		push 8
-		push offset kLoadLibraryScope
-		call _SEH_prolog
-		and dword ptr [ebp - 4], 0
-		push dword ptr [ebp + 0xc]
-		call dword ptr [LoadLibraryA]
-		mov ecx, dword ptr [ebp + 8]
-		mov dword ptr [ecx], eax
-		or dword ptr [ebp - 4], -1
-		mov al, 1
-		jmp done
-		// filter (GZCOMLoadLibraryFilter)
-		xor eax, eax
-		inc eax
-		ret
-		// handler (GZCOMLoadLibraryHandler)
-		mov esp, dword ptr [ebp - 0x18]
-		or dword ptr [ebp - 4], -1
-		xor al, al
-	done:
-		call _SEH_epilog
-		ret
+		*handle = LoadLibraryA(path);
+		return true;
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		return false;
 	}
 }
 

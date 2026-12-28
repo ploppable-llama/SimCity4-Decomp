@@ -1,3 +1,8 @@
+/INCLUDE:??_C@_0CE@HMOGFGIH@Too?5many?5network?5checks?5in?5one?5r@
+/INCLUDE:??_C@_0CE@JABFKPDI@CrashSpeedAnimateCollisionThresh@
+/INCLUDE:??_C@_0CE@JEDCHBPD@TRACK?5ERROR?3?5kTrackCmdNand?5lDest@
+/INCLUDE:??_C@_0CE@KAJPOCJC@TRACK?5ERROR?3?5kTrackCmdLess?5lDest@
+/INCLUDE:??_C@_0CE@KIFEDFPL@Could?5not?5initialize?5graphics?5ca@
 /INCLUDE:??_C@_0CE@KKLDJCIN@?$HM?5?5?5?$CL?5land?5value?5effect?5?$CIdisable@
 /INCLUDE:??_C@_0CE@KLCDNDHK@Unable?5to?5open?5the?5lot?5for?5editi@
 /INCLUDE:??_C@_0CE@LCCDKIEJ@TRACK?5ERROR?3?5kTrackCmdKillTrack?5@
@@ -639,6 +644,7 @@
 /INCLUDE:??_C@_0M@OHICFNCK@trend_count?$AA@
 /INCLUDE:??_C@_0M@OIHFAJFA@rightcenter?$AA@
 /INCLUDE:??_C@_0M@OINIJJGD@Philippines?$AA@
+/INCLUDE:??_C@_0M@OLFKEHAD@stack?5trash?$AA@
 /INCLUDE:??_C@_0M@OMLIPLMM@cSTETerrain?$AA@
 /INCLUDE:??_C@_0M@OONBKAIL@heightRange?$AA@
 /INCLUDE:??_C@_0M@PAGLBOPO@advice_type?$AA@
@@ -660,6 +666,7 @@
 /INCLUDE:??_C@_0MC@GAFDCGCD@?$DMHTML?$DO?$DMHEAD?$DO?$DM?1HEAD?$DO?$DMBODY?5TEXT?$DN?$CC?$CD@
 /INCLUDE:??_C@_0N@BAADMEP@TakeOffSpeed?$AA@
 /INCLUDE:??_C@_0N@BBBHEOCE@gettagmethod?$AA@
+/INCLUDE:??_C@_0N@BDDFKIGD@GenuineIntel?$AA@
 /INCLUDE:??_C@_0N@BFKIPAKO@FLT_OVERFLOW?$AA@
 /INCLUDE:??_C@_0N@BHAECFNO@kViewOffsetX?$AA@
 /INCLUDE:??_C@_0N@BHEEHKE@ignore_roads?$AA@
@@ -1920,4 +1927,3 @@
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku0@@U1@U?$_Identity@Uf151Ku0@@@_STL@@U?$less@Uf151Ku0@@@3@V?$allocator@Uf151Ku0@@@3@@_STL@@U?$_Identity@Uf151Ku0@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku0@@U?$_Nonconst_traits@Uf151Ku0@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku0@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku1@@U1@U?$_Identity@Uf151Ku1@@@_STL@@U?$less@Uf151Ku1@@@3@V?$allocator@Uf151Ku1@@@3@@_STL@@U?$_Identity@Uf151Ku1@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku1@@U?$_Nonconst_traits@Uf151Ku1@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku1@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku2@@U1@U?$_Identity@Uf151Ku2@@@_STL@@U?$less@Uf151Ku2@@@3@V?$allocator@Uf151Ku2@@@3@@_STL@@U?$_Identity@Uf151Ku2@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku2@@U?$_Nonconst_traits@Uf151Ku2@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku2@@@Z
-/INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku3@@U1@U?$_Identity@Uf151Ku3@@@_STL@@U?$less@Uf151Ku3@@@3@V?$allocator@Uf151Ku3@@@3@@_STL@@U?$_Identity@Uf151Ku3@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku3@@U?$_Nonconst_traits@Uf151Ku3@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku3@@@Z

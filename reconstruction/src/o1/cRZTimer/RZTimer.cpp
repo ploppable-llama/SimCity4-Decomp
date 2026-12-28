@@ -2,7 +2,7 @@
 // cRZTimer (Mac symbols name it): mode (Units) at +0, start at +8, accumulated
 // at +0x10 (64-bit). Mode 0 = time stamp counter (cpuid; rdtsc), otherwise QueryPerformanceCounter.
 #include <windows.h>
-#include "sc4_rdtsc.h"
+#include "sc4_asm.h"
 #include "gzcom.h"
 
 extern unsigned __int64 gTimerOverhead;   // 0x00B54358
