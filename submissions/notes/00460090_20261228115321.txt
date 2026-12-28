@@ -1,0 +1,1 @@
+00460090	noratheexplora	b132: 12 forms of the framework block that would give it loop weight or a separate scope (do/while(0) around the block or per director, while + break, for once, for over the pointer, switch, goto; AddCls in do/while(0), under if (this)): all identical bytes, this stays in esi. Written from the binary only.
