@@ -1,0 +1,1 @@
+004BEB70	noratheexplora	b131, token-free sweeps (about 1,000 texts of equal meaning, each field type int/float, signed/unsigned, bool/char): 22 to 6 rows only with a default constructor that sets nothing; the listing stores the global (0x004BEBE0), so it is wrong. Written from the binary only.

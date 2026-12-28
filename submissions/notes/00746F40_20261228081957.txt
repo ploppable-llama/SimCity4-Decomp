@@ -1,0 +1,1 @@
+00746F40	noratheexplora	b131, token-free sweeps (about 1,000 texts of equal meaning, each field type int/float, signed/unsigned, bool/char): 18 rows stay; the only better texts read a variable before it is set. Written from the binary only.

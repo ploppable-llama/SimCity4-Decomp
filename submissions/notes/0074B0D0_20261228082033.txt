@@ -1,0 +1,1 @@
+0074B0D0	noratheexplora	b131, token-free sweeps (about 1,000 texts of equal meaning, each field type int/float, signed/unsigned, bool/char): 14 rows only with a copy of the curve object, which the listing does not make (mov ecx, 0xb4bd64); the fistp helper stays the blocker. Written from the binary only.

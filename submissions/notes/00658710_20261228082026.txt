@@ -1,0 +1,1 @@
+00658710	noratheexplora	b131, token-free sweeps (about 1,000 texts of equal meaning, each field type int/float, signed/unsigned, bool/char): exact with a uint32_t vertex local before GetNetworkVertexHt, but the same local breaks the matched siblings 0x006588D0 and 0x00629CF0; held. Written from the binary only.

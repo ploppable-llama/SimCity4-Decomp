@@ -1,0 +1,1 @@
+00491230	noratheexplora	b131, token-free sweeps (about 1,000 texts of equal meaning, each field type int/float, signed/unsigned, bool/char): 54 to 37 rows when the HasProperty(0xe83a081d) result is a char or unsigned char local instead of bool; 0x004913DE stores al, both fit, no matched sibling uses char, not filed. Written from the binary only.

@@ -1,0 +1,1 @@
+004BD4B0	noratheexplora	b131, token-free sweeps (about 1,000 texts of equal meaning, each field type int/float, signed/unsigned, bool/char): exact with if (!obj || (f2c != 0)), which is the wrong condition: the listing goes on when obj is set and f2c is 0. No equal form found. Written from the binary only.
