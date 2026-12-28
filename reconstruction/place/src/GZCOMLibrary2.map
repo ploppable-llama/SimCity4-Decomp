@@ -1,4 +1,2 @@
 # COMDATs of src/o1/_unsorted/GZCOMLibrary2.cpp placed at their original addresses (tools/check.py)
 S .rdata~1 .rdata$00AC32A8
-S ?kLoadLibraryWScope@@3QBIB .rdata$00AC32B8
-S ?kGetProcAddressScope@@3QBIB .rdata$00AC32D8

@@ -1,0 +1,1 @@
+0086FAD0	anonymous	Inline assembly in a C function, cannot come from C++: same skeleton as 0086FBF0 (sub ecx,1 / je / jmp, unused local, leave) with a hand-ordered fld/fmul/fxch block of 4.

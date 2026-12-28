@@ -82,7 +82,8 @@ Format: id, status, what, where, next step. Update in place; move done items to 
   "library already supplies it" shortcut for them (backup .local/backup_ck/). tools/intq2.py: register /
   register_many record the source's decompiled.txt text rows before filtering them, and register fails with
   `LOSS re-registration places N function(s) fewer ...` when the re-registration places fewer
-  (INTQ_ALLOW_LOSS=1 accepts). Filtering the source's bindings out of symbols.txt was not done: symbols.txt rows
+  (INTQ_ALLOW_LOSS=1 accepts; since 28 Dec a move to other files of the same run passes, see the end of
+  this item). Filtering the source's bindings out of symbols.txt was not done: symbols.txt rows
   carry no source tag. Tests: .local/tests/test_rereg_keeps.py (compiles a copy of an integrated source,
   re-registers it against private copies of the binding files with old and new check.py; SC4Advisor.cpp: old
   loses the 8, new keeps all 47) and 32 other sources (20 random + 12 with >= 8 functions): MATCH/PLACE lines
@@ -124,6 +125,16 @@ Format: id, status, what, where, next step. Update in place; move done items to 
   (compare fndb status before the run) when reporting the gain. Also checked: no superseded.tsv row drops a
   MATCH (006C3B10 is still `match`), no VA left the integrated set between HEAD and 12 Dec 21:05 except (a).
   Wave v3 (13 Dec): +2,065 B = 811 + 753 + 501 exactly (2,103,906 -> 2,105,971), no losses.
+  28 Dec: moves. The guard refused every re-registration that gives functions to other sources. In serial mode
+  (INTQ_MODE=serial) queue the shrinking source (`x.cpp:!Old.cpp`) and all files that take its functions in one
+  run; no declaration, any order. intq2.plan_moves re-checks the other files with check.py's new `--free <VAs>`
+  (the addresses given up count as unplaced) and groups the old source with those that then match or place them.
+  A function without a taker or with two, or a file that does not check, refuses the whole group before the tree
+  is touched (`SKIP ... MOVE refused`, naming the VAs). The group is registered together (batches and the
+  bisection never cut it), then moves_error reads decompiled.txt: every function given up must be placed exactly
+  once, by another source of the group, or the snapshot is restored; so does a failed registration or build. A
+  loss with no taker in the run is refused as before. Fast mode does not move: LOSS / TAKEN as before.
+  First use: the asm thunks of SCLuaThunksAsm.cpp and GDriverDDThunks.cpp, GZCOMLibrary2.cpp (81 functions).
 - I-18 (12 Dec, fixed; watch) Intel C++ switch jump tables: icl emits a switch's table into the object's plain,
   symbol-less, non-COMDAT `.data1` section (32-byte aligned, zero padded; the original has them packed the same
   way, e.g. 00A25EA0's table at 0xBBDD40, 0x60 bytes incl. padding). tools/check.py refused every non-COMDAT

@@ -1,0 +1,8 @@
+dec/sub12282030_R_SCLuaThunksAsm_m.cpp:!SCLuaThunksAsm.cpp
+dec/sub12282030_R_GDriverDDThunks_m.cpp:!GDriverDDThunks.cpp
+dec/sub12282030_R_GZCOMLibrary2_m.cpp:!GZCOMLibrary2.cpp
+dec/sub12282030_R_SCLua_m.cpp:!SCLua.cpp
+dec/sub12282030_R_GfxDriverDD_m.cpp:!GfxDriverDD.cpp
+dec/sub12282030_R_DX7DevState2_m.cpp:!DX7DevState2.cpp
+dec/sub12282030_R_GZCOMLoadLibraryW_m.cpp:GZCOMLoadLibraryW.cpp
+dec/sub12282030_R_GZCOMGetProcAddress_m.cpp:GZCOMGetProcAddress.cpp

@@ -27,6 +27,9 @@ is not IDENTICAL fails the batch like a failed build (restore, bisect), and only
 is followed by the MSVC build, which stays the authority. A single file the pre-check fails is
 confirmed with the MSVC build (INTQ_PRECHECK_CONFIRM=0: not). INTQ_PRECHECK=shadow runs both on
 every build, uses the MSVC verdict and logs whether they agree. Default: off (work/lld/README.md).
+Moving functions between sources (28 Dec, serial mode only): queue the source that gives them up
+("dec/x.cpp:!Old.cpp") together with the files that take them; detected from what each file matches,
+integrated or restored as one group. See plan_moves.
 A single file whose build failed is recorded in work/intq_bad.tsv (stem, sha1 of the source,
 reason); later runs skip a file with a recorded sha1 (INTQ_RETRY_BAD=1 tries it again).
 
@@ -381,6 +384,8 @@ class Item:
             self.full = layout.dest_for(self.flags, self.name, None)[len('src/'):]
         self.map = os.path.splitext(os.path.basename(self.name))[0] + '.map'
         self.summary = ''
+        self.out = ''         # dec.sh's last output (plan_moves)
+        self.group = None     # the items of the move this one belongs to (plan_moves)
         self.retried = False
 
     def set_class(self, out):
@@ -459,7 +464,12 @@ def precheck(it):
     # (basenames are unique across src/, whatever the folder: layout.find_source)
     if it.old and not it.replace and open(os.path.join(EP1, 'src', it.old), 'rb').read() != open(it.src, 'rb').read():
         return 'src/%s already exists with other content (pick another name)' % it.old
-    out = sh('dec.sh', it.src, '--src', 'src/' + (it.old or it.full))
+    return judge(it, sh('dec.sh', it.src, '--src', 'src/' + (it.old or it.full)))
+
+
+def judge(it, out, gone=()):
+    """None if dec.sh's output `out` lets the item be registered, else why not (gone: see extra_functions)"""
+    it.out = out
     open(it.logpath(), 'w').write(out)
     summary = [l for l in out.splitlines() if l.startswith('== ')]
     bad = [l for l in out.splitlines() if re.match(r'(DIFF|SHORT|UNPLACED|TAKEN)\b', l)]
@@ -469,20 +479,21 @@ def precheck(it):
     if bad:
         return bad[0][:150]
     it.set_class(out)
-    err = extra_functions(it, out)
+    err = extra_functions(it, out, gone)
     if err and err.startswith(('CODESEG', 'MISALIGNED', 'UNPLACEDDATA')):
         record_bad_once(it, err)
     return err
 
 
-def extra_functions(it, out):
+def extra_functions(it, out, gone=()):
     """dec.sh compiles with /Gy, the project build without: there, a function
     that is neither matched nor placed (e.g. a static helper's out-of-line copy)
     is emitted into whatever .text$ section is current and shifts everything
     after it. Without /Gy only external inline functions stay COMDATs (dropped
     when unused); static functions, inline or not, are emitted as plain code.
     So a static function symbol that is neither matched nor placed is the
-    sign; non-inline external functions are no-duplicates COMDATs under /Gy."""
+    sign; non-inline external functions are no-duplicates COMDATs under /Gy.
+    gone: (source, name) pairs that source stops defining in this run (plan_moves)."""
     sys.path.insert(0, os.path.join(D, 'tools'))
     import coff
     known = set()
@@ -527,7 +538,8 @@ def extra_functions(it, out):
     others = {}
     for line in open(os.path.join(EP1, 'symbols_src.txt')):
         w = line.split()
-        if len(w) >= 5 and w[3] == '#' and w[4] not in ('src/' + it.full, 'src/' + (it.old or it.full)):
+        if len(w) >= 5 and w[3] == '#' and w[4] not in ('src/' + it.full, 'src/' + (it.old or it.full)) \
+                and (w[4], w[2]) not in gone:
             others[w[2]] = w[4]
     for s in obj.sections:
         if s.name.startswith('.text') and s.comdat_sel == 1 and s.label() in others:
@@ -575,26 +587,134 @@ def _text_vas(rels):
     return out
 
 
+def _found(out, words):
+    """the addresses of dec.sh's output lines that start with one of the words"""
+    return set(re.findall(r'^(?:%s)\s+([0-9A-F]{8})\b' % words, out, re.M))
+
+
+def plan_moves(items, errs):
+    """(28 Dec, I-21) Moves: functions a `!` replacement no longer supplies and other files of this run do.
+    Checked by result: a file takes a function if it matches or places it once the old source's rows for
+    the functions it gives up are ignored (check.py --free; only then is it not TAKEN). The old source and
+    the files that take its functions form a group (Item.group), registered, built and restored as one
+    (process); every function must have exactly one taker, else the whole group is refused before the
+    tree is touched. A loss nobody takes is left to lost_placements. Returns the items' errors, updated."""
+    if os.environ.get('INTQ_ALLOW_LOSS') == '1':
+        return errs
+    rows = {}           # src/ path -> [(VA, kind)]
+    for line in open(os.path.join(EP1, 'decompiled.txt')):
+        w = line.split()
+        if len(w) > 4 and w[3] == '#':
+            rows.setdefault(w[-1], []).append((w[0].upper(), w[2]))
+    owner, free, gone = {}, set(), set()     # lost function -> its item; every address given up; names
+    for it in items:
+        it.lost = set()
+        if not (it.replace and it.old and it.summary):
+            continue
+        src = 'src/' + it.old
+        left = [(va, kind) for va, kind in rows.get(src, []) if va not in _found(it.out, 'MATCH|PLACE')]
+        it.lost = {va for va, kind in left if kind == 'text'}
+        if it.lost:
+            owner.update((va, it) for va in it.lost)
+            free.update(va for va, _ in left)
+            have = set(re.findall(r'^(?:MATCH|PLACE)\s+[0-9A-F]{8}\s+\d+\s+(?:\w+\s+)?(\S+)', it.out, re.M))
+            for line in open(os.path.join(EP1, 'symbols_src.txt')):
+                w = line.split()
+                if len(w) >= 5 and w[4] == src and w[2] not in have:
+                    gone.add((src, w[2]))
+    if not owner:
+        return errs
+    takers, groups, verdict = {}, [], {}
+    for it in items:
+        if not it.summary or all(owner[va] is it for va in owner):
+            continue
+        out = run([PY, os.path.join(D, 'tools', 'check.py'), os.path.join(D, 'work', it.stem + '.obj'),
+                   '--hints', it.src, '--src', 'src/' + (it.old or it.full), '--free', ','.join(sorted(free))])
+        mine = sorted(va for va in _found(out, 'MATCH|PLACE|DIFF|SHORT|UNPLACED') if owner.get(va, it) is not it)
+        if not mine:
+            continue
+        verdict[it] = judge(it, out, gone)
+        group = [it]
+        for va in mine:
+            takers.setdefault(va, []).append(it)
+            group.append(owner[va])
+        for g in [g for g in groups if any(x in g for x in group)]:
+            groups.remove(g)
+            group += g
+        groups.append([x for x in items if x in group])      # (queue order)
+    errs = dict(zip(items, errs))
+    for g in groups:
+        why = ['%s: %s' % (it.stem, verdict.get(it, errs[it])) for it in g if verdict.get(it, errs[it])]
+        lost = sorted(va for it in g for va in it.lost)
+        none = [va for va in lost if va not in takers]
+        if none:
+            why.append('no file of this run supplies %s' % ' '.join(none))
+        why += ['%s is supplied by %s' % (va, ' and '.join(it.stem for it in takers[va]))
+                for va in lost if len(takers.get(va, [])) > 1]
+        for it in g:
+            errs[it] = 'MOVE refused (%s): %s' % (', '.join(x.stem for x in g), '; '.join(why)) if why else None
+            it.group = None if why else g
+        if not why:
+            log('MOVE  %d function(s) between %s: %s' % (len(lost), ', '.join(it.stem for it in g), ' '.join(lost)))
+    return [errs[it] for it in items]
+
+
+def units(items):
+    """the items as lists that must stay together: each move group one, every other item its own"""
+    out = []
+    for it in items:
+        if not it.group:
+            out.append([it])
+        elif it.group not in out:
+            out.append(it.group)
+    return out
+
+
+def moves_error(group):
+    """After a move group is registered: every function one of its sources no longer places must be placed
+    exactly once, by another source of the group. None, or which are not."""
+    where = {}
+    for line in open(os.path.join(EP1, 'decompiled.txt')):
+        w = line.split()
+        if len(w) > 4 and w[2] == 'text':
+            where.setdefault(w[0].upper(), []).append(w[-1])
+    srcs = ['src/' + it.full for it in group]
+    bad = ['%s (placed by %s)' % (va, ' and '.join(where.get(va, [])) or 'nothing')
+           for it in group for va in sorted(it.prev_text) if 'src/' + it.full not in where.get(va, [])
+           if len(where.get(va, [])) != 1 or where[va][0] not in srcs]
+    return 'MOVE not complete after registration: ' + ' '.join(bad) if bad else None
+
+
 def lost_placements(it):
     """(13 Dec, I-21) a re-registration (merge, `!` replacement) that places fewer functions than
     the source placed before: an error naming them, unless INTQ_ALLOW_LOSS=1. (A loss leaves the
-    build identical, the scaffold supplies the bytes, so nothing else would notice it.)"""
+    build identical, the scaffold supplies the bytes, so nothing else would notice it.) A move
+    group is checked as a whole instead, by moves_error."""
+    if it.group:
+        return None
     prev = getattr(it, 'prev_text', None)
     if not prev or os.environ.get('INTQ_ALLOW_LOSS') == '1':
         return None
     lost = sorted(prev - _text_vas([it.full]))
     if lost:
         return ('LOSS re-registration places %d function(s) fewer than src/%s did: %s '
-                '(work/gx/open_issues.md I-21; INTQ_ALLOW_LOSS=1 accepts)' % (
+                '(work/gx/open_issues.md I-21: to move them, queue the files that take them in the same '
+                'INTQ_MODE=serial run; INTQ_ALLOW_LOSS=1 accepts)' % (
                     len(lost), it.old or it.full, ' '.join(lost[:8])))
     return None
 
 
-def register(it):
+def release(it):
+    """Drop what the item's source places now; its functions stay known in it.prev_text (I-21)."""
     it.prev_text = _text_vas(sorted(set([it.full, it.old or it.full])))
     for rel in sorted(set([it.full, it.old or it.full])):
         filter_lines(os.path.join(EP1, 'decompiled.txt'), '  src/' + rel)
         filter_lines(os.path.join(EP1, 'symbols_src.txt'), '  # src/' + rel)
+
+
+def register(it):
+    if not it.group:     # (process releases a move group's sources before it registers the first)
+        release(it)
     out = run([PY, os.path.join(D, 'tools', 'check.py'), os.path.join(D, 'work', it.stem + '.obj'),
                '--bind', os.path.join(EP1, 'symbols.txt'), '--ranges', os.path.join(EP1, 'decompiled.txt'),
                '--defs', os.path.join(EP1, 'symbols_src.txt'), '--src', 'src/' + it.full,
@@ -1074,6 +1194,13 @@ def process(batch):
     mark_dirty()
     live = []
     bad = False
+    # a move: every source of the group gives up its functions (and its map, which check.py reads for
+    # the other files) before the first is registered, so their order in the queue does not matter
+    for it in batch:
+        if it.group:
+            release(it)
+            if os.path.exists(os.path.join(EP1, 'place', 'src', it.map)):
+                os.remove(os.path.join(EP1, 'place', 'src', it.map))
     for it in batch:
         err = register(it)
         if err:
@@ -1081,6 +1208,12 @@ def process(batch):
             bad = True
         else:
             live.append(it)
+    for g in [u for u in units(batch) if u[0].group]:
+        err = moves_error(g) if all(it in live for it in g) else 'another file of its move group failed'
+        if err:
+            log('FAIL  move group %s, restored: %s' % (', '.join(it.stem for it in g), err))
+            live = [it for it in live if it not in g]
+            bad = True
     if not live:
         clean_restore()
         return
@@ -1109,10 +1242,14 @@ def process(batch):
                if re.search(r'BINDING CONFLICT|error|DIFFERENT|NO EXE|overlaps|audit: NEW', l)][:5]
         log('FAIL  batch of %d, restored (--no-split): %s' % (len(live), ' '.join(why)[:600]))
         return
-    if len(live) > 1:
-        half = len(live) // 2
-        process(live[:half])
-        process(live[half:])
+    us = units(live)
+    if len(us) > 1:
+        half = len(us) // 2
+        process(sum(us[:half], []))
+        process(sum(us[half:], []))
+        return
+    if len(live) > 1:       # (one move group; not in intq_bad.tsv: the build does not say which file)
+        log('FAIL  move group %s, restored: %s' % (', '.join(it.stem for it in live), ' '.join(why_of(out))[:300]))
         return
     it = live[0]
     if not it.retried:
@@ -2001,14 +2138,22 @@ def main():
         log('done')
         return
     ready = []
-    for it in items:
-        err = precheck(it)
+    # (a run with a `!` replacement may move functions between its files: the verdicts wait for plan_moves)
+    pairs = ((it, precheck(it)) for it in items)
+    if any(it.replace for it in items):
+        errs = [err for _, err in pairs]
+        pairs = zip(items, plan_moves(items, errs))
+    for it, err in pairs:
         if err:
             log('SKIP  %s: %s' % (it.stem, err))
         else:
             ready.append(it)
-    for i in range(0, len(ready), size):
-        process(ready[i:i + size])
+    batch = []
+    for u in units(ready) + [None]:
+        if batch and (u is None or len(batch) + len(u) > size):
+            process(batch)
+            batch = []
+        batch = batch + (u or [])
     # (--no-final keeps the last failed build's exe in work/built.exe for
     # inspection; the local project is restored either way, and the next run's
     # sync brings buildroot/ back in step)

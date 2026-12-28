@@ -1,3 +1,4 @@
+"/alternatename:??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ=??1?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAE@XZ"
 "/alternatename:??1?$cRZAutoRefCount@VcISC4Simulator_007E9FA0_007E9FA0@@@@QAE@XZ=??1?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAE@XZ"
 "/alternatename:??1?$cRZSysServPtr@UcIGZPersistResourceManager_00492CC0@@$0FGLJAGO@$0GFGLIOPM@@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
 "/alternatename:??1?$cRZSysServPtr@UcIGZTextureFactory_00492CC0@@$0BKMAOBBK@$0PKMAOCBJ@@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
@@ -881,6 +882,7 @@
 "/alternatename:??1cGZDate_007BF670@@QAE@XZ=??1cGZDate@@UAE@XZ"
 "/alternatename:??1cGZDate_007EA6E0@@QAE@XZ=??1cGZDate@@UAE@XZ"
 "/alternatename:??1cGZDate_E4B0_005EE4B0@@QAE@XZ=??1cGZDate@@UAE@XZ"
+"/alternatename:??1cGZLua5Main@@UAE@XZ=?Dtor8B9240@LuaMainRaw@@QAEXXZ"
 "/alternatename:??1cGZPersistDBSerialRecordBase@@UAE@XZ=??1cGZPersistDBSerialRecord@@UAE@XZ"
 "/alternatename:??1cGZPersistResource@@UAE@XZ=??1cSCPropertyHolder@@QAE@XZ"
 "/alternatename:??1cGZPersistResourceF@@UAE@XZ=??1cGZPersistResourceImpl@@UAE@XZ"
@@ -1147,5 +1149,3 @@
 "/alternatename:??1cSaveRecord_006B2760@@QAE@XZ=?FUN_005d9d50@@YIXPAI@Z"
 "/alternatename:??1cSegElem@@QAE@XZ=??1cSegCtor@@QAE@XZ"
 "/alternatename:??1cService000005A4Ptr_0076B110@@QAE@XZ=??1G120_004177F0@@QAE@XZ"
-"/alternatename:??1cService23CECBA0Ptr@@QAE@XZ=?F_00430310@G119_S_00411870_00430310@@QAEXXZ"
-"/alternatename:??1cServicePtrC416025C_007AB130@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"

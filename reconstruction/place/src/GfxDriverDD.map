@@ -8,6 +8,12 @@ S ?QueryInterface@cGfxDriverDD@@W3AE_NIPAPAX@Z .text$0098B070
 S ?AddRef@cGfxDriverDD@@W3AEIXZ .text$0098B080
 S ?Release@cGfxDriverDD@@W3AEIXZ .text$0098B090
 S ??_EcGfxDriverDD@@W3AEPAXI@Z .text$0098B0A0
+S ?QueryInterface@cGfxDriverDD@@WBM@AE_NIPAPAX@Z .text$0098B0B0
+S ?AddRef@cGfxDriverDD@@WBM@AEIXZ .text$0098B0C0
+S ?Release@cGfxDriverDD@@WBM@AEIXZ .text$0098B0D0
+S ?QueryInterface@cGfxDriverDD@@WCA@AE_NIPAPAX@Z .text$0098B0E0
+S ?AddRef@cGfxDriverDD@@WCA@AEIXZ .text$0098B0F0
+S ?Release@cGfxDriverDD@@WCA@AEIXZ .text$0098B100
 S ?QueryInterface@cGfxDriverDD@@WCE@AE_NIPAPAX@Z .text$0098B110
 S ?AddRef@cGfxDriverDD@@WCE@AEIXZ .text$0098B120
 S ?Release@cGfxDriverDD@@WCE@AEIXZ .text$0098B130
@@ -65,6 +71,9 @@ S ??_7cGfxDriverBase@@6BcIGfxB@@@ .rdata$00ADAFF0
 S ??_7cGfxDriverBase@@6BcIGfxA@@@ .rdata$00ADB050
 S ??_7cGfxDriverBase@@6BcRZUnknown@@@ .rdata$00ADB164
 S ??_7cGfxDriverBase@@6BcIGZSystemService@@@ .rdata$00ADB17C
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 R ??0cIGZUnknown@@QAE@XZ
@@ -72,16 +81,15 @@ R ??_7cIGZUnknown@@6B@
 R ??_7cIGfxC@@6B@
 R ??_7cIGfxE@@6B@
 R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??1?$allocator@D@_STL@@QAE@XZ
 R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
 R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
 R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIPAVcGfxModeList@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVcGfxModeList@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVcGfxModeList@@@_STL@@@2@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBIPAVcGfxModeList@@@_STL@@@2@@Z
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
-R ?QueryInterface@cGfxDriverDD@@WBM@AE_NIPAPAX@Z
-R ?AddRef@cGfxDriverDD@@WBM@AEIXZ
-R ?Release@cGfxDriverDD@@WBM@AEIXZ
-R ?QueryInterface@cGfxDriverDD@@WCA@AE_NIPAPAX@Z
-R ?AddRef@cGfxDriverDD@@WCA@AEIXZ
-R ?Release@cGfxDriverDD@@WCA@AEIXZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDIABV?$allocator@D@1@@Z

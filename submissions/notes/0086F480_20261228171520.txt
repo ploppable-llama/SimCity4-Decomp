@@ -1,0 +1,1 @@
+0086F480	alfrothull	vc70: rel 0.281 -> 0.050. Left is instruction order plus cmp eax,esi (ours test eax,eax) and lea ecx,[ecx+ecx*2] / lea edi,[ecx*2+table], where ours uses edi for both. The same two-lea difference is all that is left in 0086F140 and part of 0086F620. No option of cl 13.00 changes it.

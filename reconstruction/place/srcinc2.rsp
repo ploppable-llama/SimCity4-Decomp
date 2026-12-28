@@ -13,6 +13,7 @@
 /INCLUDE:??_7cIGZWinText@@6B@
 /INCLUDE:??_7cIGZWinTextEditY@@6B@
 /INCLUDE:??_7cIGZWinY@@6B@
+/INCLUDE:??_7cIGameDataListener@@6B@
 /INCLUDE:??_7cIGfxA@@6B@
 /INCLUDE:??_7cIGfxB@@6B@
 /INCLUDE:??_7cIGfxD@@6B@
@@ -42,6 +43,7 @@
 /INCLUDE:??_7cISC4RenderProperties_007E3650@@6B@
 /INCLUDE:??_7cISC4SignpostOccupant_005F5510@@6B@
 /INCLUDE:??_7cISC4TiledScrollingCanvasSource_007B4090@@6B@
+/INCLUDE:??_7cISCLua@@6B@
 /INCLUDE:??_7cISndEnvironment@@6B@
 /INCLUDE:??_7cISndListener@@6B@
 /INCLUDE:??_7cISndMixer@@6B@
@@ -289,6 +291,11 @@
 /INCLUDE:??_7cSC4LotRetainingWallModel_005E17C0@@6B@
 /INCLUDE:??_7cSC4LotRetainingWallModel_005E17C0@@6BcIS3DModelInstance_005E17C0@@@
 /INCLUDE:??_7cSC4LotRetainingWallModel_005E17C0@@6BcS3DModelInstanceBasic_005E17C0@@@
+/INCLUDE:??_7cSC4LuaHost@@6BcIGameDataListener@@@
+/INCLUDE:??_7cSC4LuaHost@@6BcISCLua@@@
+/INCLUDE:??_7cSC4LuaHost@@6BcLuaAux@@@
+/INCLUDE:??_7cSC4LuaHost@@6BcRZUnknown@@@
+/INCLUDE:??_7cSC4LuaHost@@6BcSCLua@@@
 /INCLUDE:??_7cSC4MeshNetworkOccupant_0065C330@@6B@
 /INCLUDE:??_7cSC4MeshNetworkOccupant_0065C330@@6BcOccupantInterface0_0065C330@@@
 /INCLUDE:??_7cSC4MeshNetworkOccupant_0065C330@@6BcOccupantInterface1_0065C330@@@
@@ -2310,10 +2317,3 @@
 /INCLUDE:??_C@_08FHNEKIKJ@?5http?3?1?1?$AA@
 /INCLUDE:??_C@_08FIJNFNAN@?$DMFamily?$DO?$AA@
 /INCLUDE:??_C@_08FJHKGEJA@tankshot?$AA@
-/INCLUDE:??_C@_08FJPNLBPD@MSpanish?$AA@
-/INCLUDE:??_C@_08FKIMDENB@pagesize?$AA@
-/INCLUDE:??_C@_08FKJNFOEJ@Albanian?$AA@
-/INCLUDE:??_C@_08FLACOACJ@D?icembre?$AA@
-/INCLUDE:??_C@_08FLKDJLKA@Holy?5See?$AA@
-/INCLUDE:??_C@_08FLKLPNNA@trailers?$AA@
-/INCLUDE:??_C@_08FMIIHGPO@PitchMax?$AA@

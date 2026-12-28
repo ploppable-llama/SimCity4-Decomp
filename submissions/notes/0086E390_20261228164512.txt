@@ -1,0 +1,1 @@
+0086E390	alfrothull	The 0.091 draft is wrong code (adds an uninitialised local); correct code gives 0.182 with both vc6 and vc70. Left: orig loads [q+0x20] into ecx, which held q, ours into edx. Field and return types (int, unsigned, long, pointer), casts, __int64, struct copy, reference, += and reused parameter do not change it.

@@ -2,12 +2,14 @@
 S ?V3@cDevState@nSGLDX7@@UAEII@Z .text$00505AA0
 S ??$__copy@PAUsTexEntry@nSGLDX7@@PAU12@H@_STL@@YAPAUsTexEntry@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00889960
 K ??$__copy@PAUsTexEntry@nSGLDX7@@PAU12@H@_STL@@YAPAUsTexEntry@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+S ??_EcDevState@nSGLDX7@@W3AEPAXI@Z .text$00889DD0
 S ??_GcDevState@nSGLDX7@@UAEPAXI@Z .text$0088A140
-K ??_GcDevState@nSGLDX7@@UAEPAXI@Z
 S ??_7cIDevState@nSGLDX7@@6B@ .rdata$00AC4EBC
 S ??_7cDevState@nSGLDX7@@6BcRZRefCount@@@ .rdata$00AC4EFC
 S ??_7cDevState@nSGLDX7@@6BcIDevState@1@@ .rdata$00AC4F10
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??1?$allocator@G@_STL@@QAE@XZ
 R ??$__uninitialized_copy@PBUsTexEntry@nSGLDX7@@PAU12@@_STL@@YAPAUsTexEntry@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z
 R ??$__copy_ptrs@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
@@ -19,6 +21,5 @@ R ?_M_clear@?$vector@UsTexEntry@nSGLDX7@@V?$allocator@UsTexEntry@nSGLDX7@@@_STL@
 R ?_M_insert_overflow@?$vector@UsTexEntry@nSGLDX7@@V?$allocator@UsTexEntry@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsTexEntry@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
 R ?AddRef@cDevState@nSGLDX7@@UAEIXZ
 R ?Release@cDevState@nSGLDX7@@UAEIXZ
-R ??_EcDevState@nSGLDX7@@W3AEPAXI@Z
 R ?Release@cDevState@nSGLDX7@@W3AEIXZ
 R ?AddRef@cDevState@nSGLDX7@@W3AEIXZ

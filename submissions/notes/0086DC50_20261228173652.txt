@@ -1,0 +1,1 @@
+0086DC50	alfrothull	vc70, 0.043 (submitted; the vc6 draft had 0.049). Lever found by the permuter: the flag tests written as 0 != (mode & 2), 0 != (0x80 & mode) and 0x40 & mode. Every other change it made could be undone.

@@ -1,0 +1,1 @@
+0086F620	alfrothull	vc70 0.020, shape 0: DAT_00b53c20++ before the initialisers fixes the prologue. Left: line index*9 goes to edx in orig, esi in ours; the reload order of stage and inner counter after the while loop. A separate inner counter fixes the reload order but takes another stack slot (0.073); orig keeps the counter in the parameter slot.

@@ -1,0 +1,1 @@
+00871350	anonymous	vc70, rel 0.363 -> 0.010: loops written '4 > i' keep the original indexing, two 20-byte memsets clear the filter margins. Left: the original pushes ebp before the two stores that start the subframe loop, vc70 after them; loop forms, declaration places and an inlined loop do not move it.

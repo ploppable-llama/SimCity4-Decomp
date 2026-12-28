@@ -1,0 +1,1 @@
+00866E70	alfrothull	vc70: 0.005 with the 0x1c test inside the else. Original: inputs_seen = 1 / jmp / inputs_seen = 0, and both paths reach the 0x1c test. Every plain if/else, ternary, switch or two-store form becomes sete (0.016); inputs_seen++ in the first branch (wrong code) leaves only that instruction different, so only the sete conversion has to be prevented.

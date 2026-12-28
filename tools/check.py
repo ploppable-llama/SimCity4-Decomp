@@ -156,12 +156,15 @@ def main():
     other_data = []      # (start, size) of every data range other objects place (several per start)
     alias_renames = []   # (name, per-address alias) for references to another file's copy
     ep1 =os.path.join(HERE, '..', 'reconstruction')
+    # --free <VA,VA,...>: addresses the source that places them now gives up in the same integration
+    # (intq2.plan_moves): other sources' rows and map lines there are ignored
+    free = set(opts.get('--free', '').upper().split(','))
     for path, own in ((os.path.join(ep1, 'place', 'libs', 'ranges.txt'), None),
                       (os.path.join(ep1, 'decompiled.txt'), opts.get('--src'))):
         if os.path.exists(path):
             for line in open(path):
                 tok = line.split()
-                if len(tok) > 2 and not (own and line.rstrip().endswith('  ' + own)):
+                if len(tok) > 2 and not (own and (line.rstrip().endswith('  ' + own) or tok[0].upper() in free)):
                     if tok[2] == 'text':
                         occupied.add(int(tok[0], 16))
                     elif tok[2] in ('rdata', 'data'):
@@ -205,6 +208,8 @@ def main():
                     w = line.split()
                     m = len(w) >= 3 and w[0] == 'S' and '~' not in w[1] and w[1] not in local and \
                         re.search(r'\$([0-9A-Fa-f]{8})$', w[2])
+                    if m and m.group(1).upper() in free:
+                        continue
                     if m:
                         known_at.setdefault(w[1], int(m.group(1), 16))
                         bound_only.discard(w[1])   # (another source places it: old rule)
@@ -602,7 +607,7 @@ def main():
             if opts.get('--src') and line.rstrip().endswith('  ' + opts['--src']):
                 continue
             m = re.match(r'([0-9A-F]{8}) +[0-9A-F]+ +text +# (\S+)', line) or re.match(r'([0-9A-F]{8}) +(\S+)$', line.strip())
-            if m and not ('src/' in line and m.group(2) in local_elsewhere):
+            if m and not ('src/' in line and (m.group(2) in local_elsewhere or m.group(1).upper() in free)):
                 defs_at.setdefault(m.group(2), int(m.group(1), 16))
     # and names already bound to an address (an absolute symbol per name, so a
     # second address can't be honoured either)

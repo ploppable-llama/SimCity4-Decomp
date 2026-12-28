@@ -307,7 +307,10 @@ bisect the batch down to single files; a lone failure gets one
 `tools/libfalse.py` retry (excluding false library placements). Every 10th
 successful build and the end of a run add a full-placement build that must
 also be IDENTICAL (`INTQ_FULLCHECK=N` changes the period, 0 turns it off;
-`work/intq_fullcheck.log`). The project always ends IDENTICAL; confirm with
+`work/intq_fullcheck.log`). A `!` replacement that places fewer functions than
+before fails (`LOSS`), unless other files of the same serial run take them:
+queue them together, they are integrated or restored as one group
+(`work/gx/open_issues.md` I-21). The project always ends IDENTICAL; confirm with
 `cmp work/built.exe work/reference.exe`.
 
 **Only ONE intq2 may run at a time**, enforced by `work/.intq2.lock` (pid

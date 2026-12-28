@@ -1,0 +1,1 @@
+00868A60	alfrothull	vc70, 0.077 (submitted). Lever found by the permuter: assign the last avail in each branch, not once after them, and compute the address before the room left. Left: the size is computed with add in place (orig lea ebx,[eax+15]) and blocks[i] is folded in the i == 0 arm.

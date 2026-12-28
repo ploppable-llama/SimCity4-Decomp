@@ -1,0 +1,1 @@
+0086DC00	alfrothull	vc70 (cl 13.00 /O2 /G5) gives 0.038: only the tail-call argument store comes after pop edi/pop esi (orig stores to [esp+0xc] before them). Same with nested ifs, int/void/pointer/struct/varargs callee, inline helper, /G6 /G7 /Ox /Ob2 /GX. Reusing the parameter for t->f4, a by-value struct parameter or a named temporary loses the tail call (0.170).

@@ -1,0 +1,1 @@
+008688B0	anonymous	Hand-written assembly, cannot come from C++: saves eax/ebx/edx around a void body, pushes a zero qword for fld/fst stores, and has an unreachable dword loop at 00868909 with its own epilogue.

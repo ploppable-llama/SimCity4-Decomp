@@ -1,0 +1,1 @@
+00868560	alfrothull	vc70: 0.027, only the voice total differs. Original loads hardwareVoices into dl, widens it with xor ax,ax / mov al,dl, adds the voices still held in cl, then subtracts in dl. A byte local for hardwareVoices gives shape 0.009 but widens the voices first (0.038); casts and operand order (144 combinations) change nothing, short or int locals are worse.

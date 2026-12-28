@@ -1,7 +1,96 @@
 # COMDATs of src/game/cSCLua/SCLua.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cSC4LuaHost@@W7AE_NIPAPAX@Z .text$00880A60
+S ?QueryInterface@cSC4LuaHost@@WBM@AE_NIPAPAX@Z .text$00880A70
+S ?AddRef@cSC4LuaHost@@WBM@AEIXZ .text$00880A80
+S ?Release@cSC4LuaHost@@WBM@AEIXZ .text$00880A90
+S ?QueryInterface@cSC4LuaHost@@WEA@AE_NIPAPAX@Z .text$00880AA0
+S ?AddRef@cSC4LuaHost@@WEA@AEIXZ .text$00880AB0
+S ?Release@cSC4LuaHost@@WEA@AEIXZ .text$00880AC0
+S ?GetTop@cSC4LuaHost@@WDI@AEHXZ .text$00880AD0
+S ?SetTop@cSC4LuaHost@@WDI@AEXH@Z .text$00880AE0
+S ?PushValue@cSC4LuaHost@@WDI@AEXH@Z .text$00880AF0
+S ?Remove@cSC4LuaHost@@WDI@AEXH@Z .text$00880B00
+S ?Insert@cSC4LuaHost@@WDI@AEXH@Z .text$00880B10
+S ?Pop@cSC4LuaHost@@WDI@AEXH@Z .text$00880B20
+S ?Type@cSC4LuaHost@@WDI@AEHH@Z .text$00880B30
+S ?TypeName@cSC4LuaHost@@WDI@AEPBDH@Z .text$00880B40
+S ?IsNumber@cSC4LuaHost@@WDI@AE_NH@Z .text$00880B50
+S ?IsString@cSC4LuaHost@@WDI@AE_NH@Z .text$00880B60
+S ?IsCFunction@cSC4LuaHost@@WDI@AE_NH@Z .text$00880B70
+S ?V88@cSC4LuaHost@@WDI@AEHH@Z .text$00880B80
+S ?IsBoolean@cSC4LuaHost@@WDI@AE_NH@Z .text$00880B90
+S ?Equal@cSC4LuaHost@@WDI@AE_NHH@Z .text$00880BA0
+S ?LessThan@cSC4LuaHost@@WDI@AE_NHH@Z .text$00880BB0
+S ?ToSint32@cSC4LuaHost@@WDI@AEHH@Z .text$00880BC0
+S ?ToNumber@cSC4LuaHost@@WDI@AENH@Z .text$00880BD0
+S ?ToString@cSC4LuaHost@@WDI@AEPBDH@Z .text$00880BE0
+S ?Strlen@cSC4LuaHost@@WDI@AEIH@Z .text$00880BF0
+S ?ToCFunction@cSC4LuaHost@@WDI@AEP6AHPAUlua_State@@@ZH@Z .text$00880C00
+S ?ToUserData@cSC4LuaHost@@WDI@AEPAXH@Z .text$00880C10
+S ?V96@cSC4LuaHost@@WDI@AEHH@Z .text$00880C20
+S ?ToBoolean@cSC4LuaHost@@WDI@AE_NH@Z .text$00880C30
+S ?PushNil@cSC4LuaHost@@WDI@AEXXZ .text$00880C40
+S ?PushNumber@cSC4LuaHost@@WDI@AEXN@Z .text$00880C50
+S ?PushLString@cSC4LuaHost@@WDI@AEXPBDI@Z .text$00880C60
+S ?PushString@cSC4LuaHost@@WDI@AEXPBD@Z .text$00880C70
+S ?PushCClosure@cSC4LuaHost@@WDI@AEXP6AHPAUlua_State@@@ZH@Z .text$00880C80
+S ?V95@cSC4LuaHost@@WDI@AEXHH@Z .text$00880C90
+S ?PushBoolean@cSC4LuaHost@@WDI@AEX_N@Z .text$00880CA0
+S ?GetGlobal@cSC4LuaHost@@WDI@AEXPBD@Z .text$00880CB0
+S ?GetTable@cSC4LuaHost@@WDI@AEXH@Z .text$00880CC0
+S ?RawGet@cSC4LuaHost@@WDI@AEXH@Z .text$00880CD0
+S ?RawGetI@cSC4LuaHost@@WDI@AEXHH@Z .text$00880CE0
+S ?V89@cSC4LuaHost@@WDI@AEXHPBD@Z .text$00880CF0
+S ?GetRef@cSC4LuaHost@@WDI@AEXH@Z .text$00880D00
+S ?SetGlobal@cSC4LuaHost@@WDI@AEXPBD@Z .text$00880D10
+S ?SetTable@cSC4LuaHost@@WDI@AEXH@Z .text$00880D20
+S ?RawSet@cSC4LuaHost@@WDI@AEXH@Z .text$00880D30
+S ?RawSetI@cSC4LuaHost@@WDI@AEXHH@Z .text$00880D40
+S ?V90@cSC4LuaHost@@WDI@AEXHPBD@Z .text$00880D50
+S ?DoFile@cSC4LuaHost@@WDI@AEHPBD@Z .text$00880D60
+S ?DoString@cSC4LuaHost@@WDI@AEHPBD@Z .text$00880D70
+S ?DoBuffer@cSC4LuaHost@@WDI@AEHPBDI0@Z .text$00880D80
+S ?GetGCCount@cSC4LuaHost@@WCE@AEHXZ .text$00880D90
+S ?GetGCThreshold@cSC4LuaHost@@WCE@AEHXZ .text$00880DA0
+S ?SetGCThreshold@cSC4LuaHost@@WCE@AEXH@Z .text$00880DB0
+S ?V91@cSC4LuaHost@@WDI@AEHXZ .text$00880DC0
+S ?V93@cSC4LuaHost@@WDI@AEHHH@Z .text$00880DD0
+S ?V92@cSC4LuaHost@@WDI@AEXH@Z .text$00880DE0
+S ?Unref@cSC4LuaHost@@WDI@AEXH@Z .text$00880DF0
+S ?Next@cSC4LuaHost@@WDI@AEHH@Z .text$00880E00
+S ?Error@cSC4LuaHost@@WDI@AEXPBD@Z .text$00880E10
+S ?Concat@cSC4LuaHost@@WDI@AEXH@Z .text$00880E20
+S ?Register@cSC4LuaHost@@WDI@AEXP6AHPAUlua_State@@@ZPBD@Z .text$00880E30
+S ?V94@cSC4LuaHost@@WDI@AEHH@Z .text$00880E40
+S ?IsFunction@cSC4LuaHost@@WDI@AE_NH@Z .text$00880E50
+S ?IsTable@cSC4LuaHost@@WDI@AE_NH@Z .text$00880E60
+S ?IsUserData@cSC4LuaHost@@WDI@AE_NH@Z .text$00880E70
+S ?IsNil@cSC4LuaHost@@WDI@AE_NH@Z .text$00880E80
+S ?QueryInterface@cSC4LuaHost@@WEE@AE_NIPAPAX@Z .text$00880E90
+S ?AddRef@cSC4LuaHost@@WEE@AEIXZ .text$00880EA0
+S ?Release@cSC4LuaHost@@WEE@AEIXZ .text$00880EB0
+S ?Open@cSC4LuaHost@@WCE@AE_NH@Z .text$00880EC0
+S ?Close@cSC4LuaHost@@WCE@AE_NXZ .text$00880ED0
+S ??_GcSC4LuaHost@@UAEPAXI@Z .text$00880F30
+S ??_7cISCLua@@6B@ .rdata$00AC3FE8
+S ??_7cIGameDataListener@@6B@ .rdata$00AC4120
+S ??_7cSC4LuaHost@@6BcIGameDataListener@@@ .rdata$00AC4138
+S ??_7cSC4LuaHost@@6BcISCLua@@@ .rdata$00AC4148
+S ??_7cSC4LuaHost@@6BcLuaAux@@@ .rdata$00AC4280
+S ??_7cSC4LuaHost@@6BcSCLua@@@ .rdata$00AC42C0
+S ??_7cSC4LuaHost@@6BcRZUnknown@@@ .rdata$00AC4444
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
 R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
 R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
 R ??0?$_List_base@PAVcIGZUnknown@@V?$allocator@PAVcIGZUnknown@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZUnknown@@@1@@Z
 R ??1?$_List_base@PAVcIGZUnknown@@V?$allocator@PAVcIGZUnknown@@@_STL@@@_STL@@QAE@XZ
+R ?AddRef@cSC4LuaHost@@W7AEIXZ
+R ?Release@cSC4LuaHost@@W7AEIXZ
+R ?ToUint32@cSC4LuaHost@@WDI@AEHH@Z
+N ?NewUserData@cSCLua@@UAEPAXI@Z ?NewUserData@cSCLua@@UAEPAXI@Z$D
+N ?NewTable@cSCLua@@UAEXXZ ?NewTable@cSCLua@@UAEXXZ$D
+N ?PushGlobals@cSCLua@@UAEXXZ ?PushGlobals@cSCLua@@UAEXXZ$D
+N ?Call@cSCLua@@UAEXHH@Z ?Call@cSCLua@@UAEXHH@Z$D

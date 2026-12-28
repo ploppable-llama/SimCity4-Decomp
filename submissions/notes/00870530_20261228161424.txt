@@ -1,0 +1,1 @@
+00870530	alfrothull	vc70 0.023: float branch (test ah,5/jp) now right. Left: orig loads the filter pointer into eax once between test ah,5 and jp; ours loads it in both arms, or into ecx before the test when it is a local read before the if (0.062). Early return, a pointer set in both arms, comma condition, C instead of C++ do not help.

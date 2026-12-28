@@ -1,0 +1,1 @@
+0086F9E0	alfrothull	Not tried in C++: hand-written assembly wrapper around cpuid that saves every register. Same case as 0086F9B0.

@@ -1,0 +1,1 @@
+0086E280	alfrothull	vc70 (0.171) gives the original rate select (mov eax,[ebx+0x104] / xor esi,esi / cmp eax,edi) that vc6 cannot produce, so the compiler is probably vc70. Left there: orig pushes ebx and edi at entry, vc70 delays them past the early returns. Named result, declarations at the top and goto exits do not change it.

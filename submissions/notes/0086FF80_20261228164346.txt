@@ -1,0 +1,1 @@
+0086FF80	alfrothull	vc70 0.137: orig pushes edi together with esi before the loop and keeps total in the dead conv argument slot; ours delays edi and takes a new stack slot (push ecx). Wrapping in if (n != 0), no early return and early return after shift give 0.164 or worse. vc6 stays at 0.037.

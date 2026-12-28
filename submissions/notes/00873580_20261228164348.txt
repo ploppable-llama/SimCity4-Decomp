@@ -1,0 +1,1 @@
+00873580	alfrothull	vc70 0.090. Left: orig loads lead once before the started test and reuses it for the first loop pass, ours reloads it; the frac and whole stack slots are swapped. 8 loop forms, slot types, names, scopes and initialisation order do not change either. vc6 stays at 0.038.

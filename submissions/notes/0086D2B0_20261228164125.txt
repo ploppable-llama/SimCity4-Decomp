@@ -1,0 +1,1 @@
+0086D2B0	alfrothull	vc70 with 'params = { 0 }' (not { 0, 0, 0 }) gives rel 0.019: the only difference is that the original loads [driver+0x14] once before the jp and ours loads it in both arms. Writing the condition negated (!(x < 1.0f)) makes vc70 hoist the load but puts the removal block first; a local read before the compare changes the registers (0.40).
