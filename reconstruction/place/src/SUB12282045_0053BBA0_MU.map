@@ -1,0 +1,30 @@
+# COMDATs of src/game/cSC4Helicopter/SUB12282045_0053BBA0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@42400000 .rdata$00A990AC
+L __real@42400000
+S __real@40800000 .data$00B09FD0
+L __real@40800000
+S __real@42000000 .data$00B09FD4
+L __real@42000000
+S __real@43000000 .data$00B09FD8
+L __real@43000000
+S __real@43400000 .data$00B09FDC
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R __real@38d1b717
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ??$__find@U?$_List_iterator@UcS3DVector3_0053BBA0@@U?$_Nonconst_traits@UcS3DVector3_0053BBA0@@@_STL@@@_STL@@UcS3DVector3_0053BBA0@@@_STL@@YA?AU?$_List_iterator@UcS3DVector3_0053BBA0@@U?$_Nonconst_traits@UcS3DVector3_0053BBA0@@@_STL@@@0@U10@0ABUcS3DVector3_0053BBA0@@ABUinput_iterator_tag@0@@Z
+R ??$find@U?$_List_iterator@UcS3DVector3_0053BBA0@@U?$_Nonconst_traits@UcS3DVector3_0053BBA0@@@_STL@@@_STL@@UcS3DVector3_0053BBA0@@@_STL@@YA?AU?$_List_iterator@UcS3DVector3_0053BBA0@@U?$_Nonconst_traits@UcS3DVector3_0053BBA0@@@_STL@@@0@U10@0ABUcS3DVector3_0053BBA0@@@Z
+R ?GetNext@cRandomCellIterator_0053BBA0@@QAE_NPAH0@Z
+R ?remove@?$list@UcS3DVector3_0053BBA0@@V?$allocator@UcS3DVector3_0053BBA0@@@_STL@@@_STL@@QAEXABUcS3DVector3_0053BBA0@@@Z
+R ?push_back@?$list@UcS3DVector3_0053BBA0@@V?$allocator@UcS3DVector3_0053BBA0@@@_STL@@@_STL@@QAEXABUcS3DVector3_0053BBA0@@@Z
+R __real@41c00000
+R __real@40000000
+R __real@41000000
+R __real@41a00000
+R __real@3f800000
+R __real@40555555
+R __real@00000000
+R __real@447a0000
+N __real@38d1b717 __real@38d1b717$00A98E94
+N __real@41a00000 __real@41a00000$00A98F94
+N __real@447a0000 __real@447a0000$00A8FAF0

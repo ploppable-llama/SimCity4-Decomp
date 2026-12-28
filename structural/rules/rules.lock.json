@@ -1,0 +1,190 @@
+{
+ "alloc-by-address": {
+  "version": 1,
+  "hash": "f10b830cf59a"
+ },
+ "alloc-literal-size": {
+  "version": 1,
+  "hash": "14bf0eb4416f"
+ },
+ "call-through-cast": {
+  "version": 1,
+  "hash": "6d3be1b8603a"
+ },
+ "data-float-bits": {
+  "version": 1,
+  "hash": "1c6ed3e48a3d"
+ },
+ "data-image-address": {
+  "version": 1,
+  "hash": "b8f7e9ee62a1"
+ },
+ "decl-untrue": {
+  "version": 2,
+  "hash": "db440776fd68"
+ },
+ "decl-unused": {
+  "version": 1,
+  "hash": "a81f852d8f52"
+ },
+ "flow-goto": {
+  "version": 1,
+  "hash": "ab8276053a5e"
+ },
+ "flow-unstructured": {
+  "version": 2,
+  "hash": "b08375785d2a"
+ },
+ "fn-fastcall-member": {
+  "version": 1,
+  "hash": "fabedf95f592"
+ },
+ "gen-function-by-hand": {
+  "version": 1,
+  "hash": "6c1b0cdfd4e9"
+ },
+ "hard-asm": {
+  "version": 1,
+  "hash": "31a4fb852829"
+ },
+ "hard-volatile": {
+  "version": 1,
+  "hash": "b6425245ea69"
+ },
+ "header-shape-macro": {
+  "version": 1,
+  "hash": "40bf752ef916"
+ },
+ "inline-not-extracted": {
+  "version": 2,
+  "hash": "df55551b056a"
+ },
+ "lib-container-by-hand": {
+  "version": 2,
+  "hash": "405a0169be99"
+ },
+ "lib-open-private": {
+  "version": 1,
+  "hash": "d38811ee46fe"
+ },
+ "local-reused": {
+  "version": 2,
+  "hash": "60904c1e6b74"
+ },
+ "mem-offset-cast": {
+  "version": 1,
+  "hash": "f58209949c75"
+ },
+ "mem-offset-index": {
+  "version": 1,
+  "hash": "c2a6b5b073d4"
+ },
+ "mem-offset-macro": {
+  "version": 1,
+  "hash": "2796c839476b"
+ },
+ "mem-scalar-pun": {
+  "version": 1,
+  "hash": "dafcec2bd0a0"
+ },
+ "name-generated": {
+  "version": 1,
+  "hash": "e29864f5b839"
+ },
+ "note-tool-marker": {
+  "version": 1,
+  "hash": "7c8d82874316"
+ },
+ "obj-by-hand": {
+  "version": 2,
+  "hash": "5ed3b366035d"
+ },
+ "obj-deleting-dtor": {
+  "version": 1,
+  "hash": "cda7c5179702"
+ },
+ "obj-static-guard": {
+  "version": 1,
+  "hash": "cefb0cc32b22"
+ },
+ "obj-this-adjust": {
+  "version": 1,
+  "hash": "19896d3fd86b"
+ },
+ "obj-vtable-store": {
+  "version": 1,
+  "hash": "478128aabb2a"
+ },
+ "opt-written-out": {
+  "version": 2,
+  "hash": "e60c54c41bf2"
+ },
+ "pad-false-offset": {
+  "version": 1,
+  "hash": "475ba78b9389"
+ },
+ "port-open-language": {
+  "version": 2,
+  "hash": "45ff9930917a"
+ },
+ "port-win32-include": {
+  "version": 1,
+  "hash": "adc5489200ad"
+ },
+ "ptr-as-int": {
+  "version": 1,
+  "hash": "47151623c7ae"
+ },
+ "raii-release": {
+  "version": 2,
+  "hash": "af12e95a861b"
+ },
+ "steer-bare-block": {
+  "version": 1,
+  "hash": "2c0821f5df2b"
+ },
+ "steer-code": {
+  "version": 2,
+  "hash": "983ce90a79b9"
+ },
+ "steer-self-assign": {
+  "version": 1,
+  "hash": "9507f13fcc5f"
+ },
+ "steer-wrapper": {
+  "version": 1,
+  "hash": "7bd25fb61f8e"
+ },
+ "type-false-layout": {
+  "version": 1,
+  "hash": "cdca8aeb053f"
+ },
+ "type-magic-number": {
+  "version": 2,
+  "hash": "06bde40e7c28"
+ },
+ "type-one-function": {
+  "version": 1,
+  "hash": "8881a10e0e40"
+ },
+ "type-private-copy": {
+  "version": 1,
+  "hash": "37d909d608e7"
+ },
+ "type-wrong-basic": {
+  "version": 2,
+  "hash": "ed28f978a2eb"
+ },
+ "ub-accidental": {
+  "version": 2,
+  "hash": "2f6440249fb7"
+ },
+ "virt-by-offset": {
+  "version": 1,
+  "hash": "77a4d5702388"
+ },
+ "virt-filler": {
+  "version": 1,
+  "hash": "39114e73d6f2"
+ }
+}

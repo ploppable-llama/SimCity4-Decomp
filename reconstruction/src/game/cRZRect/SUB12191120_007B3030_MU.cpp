@@ -297,7 +297,94 @@ public:
 extern cISC4App *DAT_00b43c94;
 
 void BlitArea(cIGZBuffer *target, cIGZBuffer *source, const cRZRect &from, const cRZRect &to, int x, int y, int);   // 0x008D8BC0
-void SmoothEdges(cIGZBuffer *image, const cSpanList &spans);     // 0x007B3670
+// One channel of a color drawn over another: inverseAlpha belongs to the color on top.
+__forceinline void BlendChannel(uint32_t &channel, uint32_t inverseAlpha, uint32_t top)
+{
+	channel = ((channel * inverseAlpha + 0x80) >> 8) + top;
+}
+// Draws every pixel of a composed tile image over the pixel below it and the one to its right, and lists where each
+// row changes between clear, half transparent and opaque (y << 16 | x).
+#pragma code_seg(".text$007B3670")
+static __declspec(noinline) void SmoothEdges(cIGZBuffer *image, cSpanList &spans)
+{
+	cRZRect area = image->GetArea();
+	int width = area.Width();
+	int height = area.Height();
+	if (width <= 0 || height <= 0)
+		return;
+	spans.clear();
+	if (!image->Lock(0x8040))
+		return;
+	std::vector<uint32_t> emptyRow(width);
+	std::fill(emptyRow.begin(), emptyRow.end(), 0);
+	for (int y = 0; y < height; y++)
+	{
+		uint32_t *row = reinterpret_cast<uint32_t *>(image->GetPixels() + image->GetPitch() * y);
+		uint32_t *below;
+		if (y >= height - 1)
+			below = &emptyRow[0];
+		else
+			below = reinterpret_cast<uint32_t *>(image->GetPixels() + image->GetPitch() * (y + 1));
+		int state = 0;   // 0 clear, 1 half transparent, 2 opaque
+		int x;
+		for (x = 0; x < width; x++)
+		{
+			uint32_t pixel = row[x];
+			uint32_t alpha = pixel >> 24;
+			if (pixel < 0xff000000)
+			{
+				uint32_t under = below[x];
+				uint32_t right = x >= width - 1 ? 0 : row[x + 1];
+				uint32_t a = right >> 24;
+				uint32_t r = (right >> 16) & 0xff;
+				uint32_t g = (right >> 8) & 0xff;
+				uint32_t b = right & 0xff;
+				uint32_t inverseAlpha = ~under >> 24;
+				BlendChannel(a, inverseAlpha, under >> 24);
+				BlendChannel(r, inverseAlpha, (under >> 16) & 0xff);
+				BlendChannel(g, inverseAlpha, (under >> 8) & 0xff);
+				BlendChannel(b, inverseAlpha, under & 0xff);
+				inverseAlpha = ~pixel >> 24;
+				BlendChannel(a, inverseAlpha, pixel >> 24);
+				BlendChannel(r, inverseAlpha, (pixel >> 16) & 0xff);
+				BlendChannel(g, inverseAlpha, (pixel >> 8) & 0xff);
+				BlendChannel(b, inverseAlpha, pixel & 0xff);
+				if (a > 0xff)
+					a = 0xff;
+				if (r > 0xff)
+					r = 0xff;
+				if (g > 0xff)
+					g = 0xff;
+				if (b > 0xff)
+					b = 0xff;
+				row[x] = (((((a << 8) + r) << 8) + g) << 8) + b;
+				alpha = a;
+			}
+			if (alpha != 0)
+			{
+				int newState = 1;
+				if (alpha >= 0xff)
+					newState = 2;
+				if (state != newState)
+				{
+					if (state != 0)
+						spans.push_back((y << 16) + x);
+					spans.push_back((y << 16) + x);
+					state = newState;
+				}
+			}
+			else if (state != 0)
+			{
+				state = 0;
+				spans.push_back((y << 16) + x);
+			}
+		}
+		if (state != 0)
+			spans.push_back((y << 16) + x);
+	}
+	image->Unlock(0x8040);
+}
+#pragma code_seg()
 // Copies source to target, then blends color over the runs in spans. Each run is two words
 // (y << 16 | first x, last x) followed by one coverage byte word per pixel.
 #pragma code_seg(".text$007B3300")
@@ -761,5 +848,6 @@ void cSC4WinRegionView::RedrawTile(cRegionTile *tile)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: alfrothull; model claude-opus-5-6
 // merge-into: src/game/cRZRect/SUB12191120_007B3030_MU.cpp
-// merge-vas: 007B4150 007B3300 007B2A30 007B2DD0
+// merge-vas: 007B3670

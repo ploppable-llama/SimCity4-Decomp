@@ -1,1 +1,0 @@
-00866910	alfrothull	vc70 gives the inline shld for <<24 (vc6 calls _allshl), but pushes the saved registers after the first test and duplicates the clamp store (0.159). vc6 has all of that right and only the shift and the _allmul argument load order wrong (0.097). No option of either compiler gives both.

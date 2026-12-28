@@ -1,3 +1,6 @@
+/INCLUDE:??_C@_0CD@OLEIIFIH@mysim_distance_to_closest_buildi@
+/INCLUDE:??_C@_0CD@PEINIKPD@?7Advisor?5?3?5?$CFs?6?7Advice?5title?5?3?5?$CFs@
+/INCLUDE:??_C@_0CD@PNKDCEAG@CrashClimableTerrainAngleThresho@
 /INCLUDE:??_C@_0CE@CMCPLFAH@00000000_something?5with?5a?5long?5n@
 /INCLUDE:??_C@_0CE@DCJNLOCC@DefaultSndDataSourcePlayer2DClas@
 /INCLUDE:??_C@_0CE@DJNOHIIG@fileextensionbackgroundcolorhili@
@@ -919,6 +922,7 @@
 /INCLUDE:??_C@_0O@IOONBLJJ@lot?5not?5ready?$AA@
 /INCLUDE:??_C@_0O@IPMPHBDA@SetGZLogLevel?$AA@
 /INCLUDE:??_C@_0O@JHDOPPAD@Expecting?5?8?3?8?$AA@
+/INCLUDE:??_C@_0O@JMJFHHEA@skywritingred?$AA@
 /INCLUDE:??_C@_0O@JOOHCFAK@Cache?9Control?$AA@
 /INCLUDE:??_C@_0O@JPJILJKG@?5?$CIstop?5light?$CJ?$AA@
 /INCLUDE:??_C@_0O@JPOCIAGH@linepagecount?$AA@
@@ -1048,6 +1052,7 @@
 /INCLUDE:??_C@_0P@GJPFIGAB@copytagmethods?$AA@
 /INCLUDE:??_C@_0P@GLJKLGNI@population_pct?$AA@
 /INCLUDE:??_C@_0P@GMEGMBOG@ignore_terrain?$AA@
+/INCLUDE:??_C@_0P@GOMGFKEK@skywritingblue?$AA@
 /INCLUDE:??_C@_0P@GPIPOIM@?9?9?9?9?9?9?9?9?9?9?9?9?9?6?$AA@
 /INCLUDE:??_C@_0P@HAIEEME@AccelPerSecond?$AA@
 /INCLUDE:??_C@_0P@HCDOMLCO@ET?3?5Post?9solve?$AA@
@@ -1946,4 +1951,3 @@
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki0@@U1@U?$_Identity@Uf151Ki0@@@_STL@@U?$less@Uf151Ki0@@@3@V?$allocator@Uf151Ki0@@@3@@_STL@@U?$_Identity@Uf151Ki0@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki0@@U?$_Nonconst_traits@Uf151Ki0@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki0@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki1@@U1@U?$_Identity@Uf151Ki1@@@_STL@@U?$less@Uf151Ki1@@@3@V?$allocator@Uf151Ki1@@@3@@_STL@@U?$_Identity@Uf151Ki1@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki1@@U?$_Nonconst_traits@Uf151Ki1@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki1@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki2@@U1@U?$_Identity@Uf151Ki2@@@_STL@@U?$less@Uf151Ki2@@@3@V?$allocator@Uf151Ki2@@@3@@_STL@@U?$_Identity@Uf151Ki2@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki2@@U?$_Nonconst_traits@Uf151Ki2@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki2@@@Z
-/INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki3@@U1@U?$_Identity@Uf151Ki3@@@_STL@@U?$less@Uf151Ki3@@@3@V?$allocator@Uf151Ki3@@@3@@_STL@@U?$_Identity@Uf151Ki3@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki3@@U?$_Nonconst_traits@Uf151Ki3@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki3@@@Z

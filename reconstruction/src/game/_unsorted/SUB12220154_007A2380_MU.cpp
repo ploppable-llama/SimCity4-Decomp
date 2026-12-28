@@ -63,7 +63,7 @@ struct cISC4City_007A2380
 	virtual int CellCountX();                      // +0x174
 	virtual int CellCountZ();                      // +0x178
 };
-struct tCell_007A2380 { int x, z; tCell_007A2380(int cellX, int cellZ) : x(cellX), z(cellZ) {} };
+typedef std::pair<int, int> tCell_007A2380;   // x, z
 struct cMarkedCells_007A2380
 {
 	char pad_0x00[0x10];
@@ -182,9 +182,8 @@ void FillPixels_007A2380(char *target, unsigned long color, int count);   // 0x9
 
 // codegen-only: noinline bodies of the next three callees are visible, as in the
 // original's source file, so that cl sees that the grids do not escape (their
-// row pointers then stay in registers up to the destructor). They follow the
-// callees' code (drafts of 0x79FEF0, 0x79ED90 and 0x7A1020) but are not
-// byte-verified here.
+// row pointers then stay in registers up to the destructor). 0x7A1020 is exact here;
+// the bodies of 0x79FEF0 and 0x79ED90 follow the callees' code but are not byte-verified here.
 inline __declspec(noinline) void QuantizeGrid_007A2380(cUint8Grid_007A2380 *target, cUint8Grid_007A2380 *source, int base, int kindMask)   // 0x79FEF0
 {
 	cISC4City_007A2380 *terrain = gCity_007A2380;
@@ -302,7 +301,9 @@ inline __declspec(noinline) void DrawGrid_007A2380(cUint8Grid_007A2380 *grid, in
 	}
 }
 
-inline __declspec(noinline) void FindMarkedCells_007A2380(cUint8Grid_007A2380 *grid, int rowCount, int columnCount, unsigned long *colors, unsigned char threshold,
+#pragma code_seg(".text$007A1020")
+// codegen-only: static; with external linkage the code differs from the binary.
+static __declspec(noinline) void FindMarkedCells_007A2380(cUint8Grid_007A2380 *grid, int rowCount, int columnCount, unsigned long *colors, unsigned char threshold,
 	std::vector<tCell_007A2380> *cells, std::vector<unsigned long> *cellColors)   // 0x7A1020
 {
 	for (int x = 0; x < rowCount; ++x)
@@ -323,6 +324,7 @@ inline __declspec(noinline) void FindMarkedCells_007A2380(cUint8Grid_007A2380 *g
 		}
 	}
 }
+#pragma code_seg()
 
 #pragma code_seg(".text$007A2380")
 void cSC4WinMapView_007A2380::DisplayGrid(cUint8Grid_007A2380 *grid, cISC4MapView_007A2380 *view, float cellSizeX, float cellSizeZ)
@@ -418,7 +420,6 @@ void cSC4WinMapView_007A2380::DisplayGrid(std::vector<std::vector<short> > *grid
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// merge-vas: 007A2C70
 // submitted: alfrothull; model claude-opus-5-6
 // merge-into: src/game/_unsorted/SUB12220154_007A2380_MU.cpp
-// merge-vas: 007A2AE0
+// merge-vas: 007A1020

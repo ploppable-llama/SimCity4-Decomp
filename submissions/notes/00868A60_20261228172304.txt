@@ -1,1 +1,0 @@
-00868A60	alfrothull	vc70 now 0.291 (submitted): a local 'blocks' pointer inside the search loop and inside the shift loop, with the shift copying offset and size field by field, gives the blocks access and the shift loop. Left: registers (lea ebx,[eax+15] vs add ebx,15; eax/ecx/edx rotation), and blocks[i] in the i == 0 arm is folded to [eax] in ours.

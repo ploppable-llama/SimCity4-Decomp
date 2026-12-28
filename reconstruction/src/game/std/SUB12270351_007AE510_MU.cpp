@@ -29,7 +29,10 @@ public:
 	virtual void Unlock(unsigned int flags);               // +0x1c
 	SLOT4_007AD400(2)
 	virtual const cRZRect *GetRect();                      // +0x30
-	SLOT_007AD400(34) SLOT_007AD400(38) SLOT_007AD400(3c) SLOT4_007AD400(4) SLOT4_007AD400(5) SLOT4_007AD400(6) SLOT4_007AD400(7) SLOT_007AD400(80) SLOT_007AD400(84)
+	SLOT_007AD400(34) SLOT_007AD400(38) SLOT_007AD400(3c) SLOT4_007AD400(4) SLOT_007AD400(50)
+	virtual unsigned int GetPixel(int x, int y);           // +0x54
+	virtual void SetPixel(int x, int y, unsigned int color);   // +0x58
+	SLOT_007AD400(5c) SLOT4_007AD400(6) SLOT4_007AD400(7) SLOT_007AD400(80) SLOT_007AD400(84)
 	virtual void *GetBits();                               // +0x88
 	virtual int GetStride();                               // +0x8c
 };
@@ -58,7 +61,31 @@ struct cSpriteImage_007AD400
 	int mCenterY;                         // +0x6c
 };
 bool ShiftImage_007AD400(cIGZBuffer *source, cIGZBuffer **result, double shiftX, double shiftY);   // 0x7AE3D0
-void MoveMaskToAlpha_007AD400(cIGZBuffer *color, cIGZBuffer *mask);                                // 0x7ABCD0
+
+#pragma code_seg(".text$007ABCD0")
+// Moves the low byte of each mask pixel to the alpha byte of the color pixel at the same place.
+// codegen-only: static; with external linkage the code differs from the binary.
+static __declspec(noinline) void MoveMaskToAlpha_007AD400(cIGZBuffer *color, cIGZBuffer *mask)
+{
+	if (color->Lock(0x8080))
+	{
+		if (mask->Lock(0x800))
+		{
+			const cRZRect *first = mask->GetRect();   // both rectangles come from the mask
+			const cRZRect *second = mask->GetRect();
+			int width = std::min(first->Width(), second->Width());
+			int height = std::min(first->Height(), second->Height());
+			for (int y = 0; y < height; y++)
+			{
+				for (int x = 0; x < width; x++)
+					color->SetPixel(x, y, (color->GetPixel(x, y) & 0xffffff) + (mask->GetPixel(x, y) << 24));
+			}
+			mask->Unlock(0x800);
+		}
+		color->Unlock(0x8080);
+	}
+}
+#pragma code_seg()
 
 #pragma code_seg(".text$007AD400")
 // Lists where the channel at the given bit position is set: (row << 16) + column at the start and at the end of each
@@ -204,3 +231,6 @@ void cSpriteImageBuilder_007AD400::Build(cSpriteImage_007AD400 *sprite)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: alfrothull; model claude-opus-5-6
+// merge-into: src/game/std/SUB12270351_007AE510_MU.cpp
+// merge-vas: 007ABCD0

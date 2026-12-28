@@ -1,1 +1,0 @@
-00867800	alfrothull	vc70 now 0.042 (was 0.124): bank = source (parameter copy) at the very top and a second pointer current = bank after the initialised check give all stack slots. Left: only the push of ebp/esi/edi before the first early return; 14 forms (result variable, goto, do/while(0), inline body, if-wrapped) do not move it.

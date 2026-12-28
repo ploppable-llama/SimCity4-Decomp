@@ -587,6 +587,8 @@ static int place(int argc, char **argv)
 			char shortname[9];
 			if (sym[k].StorageClass != IMAGE_SYM_CLASS_EXTERNAL && sym[k].StorageClass != IMAGE_SYM_CLASS_STATIC)
 				continue;
+			if (sym[k].N.Name.Short == 0 && sym[k].N.Name.Long >= old_len)
+				continue;       /* renamed already */
 			if (sym[k].N.Name.Short == 0)
 				n = (const char *)g_obj + strtab + sym[k].N.Name.Long;
 			else {

@@ -1,1 +1,0 @@
-0086FC70	alfrothull	Not tried: 3DNow! kernel, on work/gx/asmok.txt, so it needs the SC4_SUPPORTS_3DNOW guard with a portable version. The surrounding library is vc70 code.

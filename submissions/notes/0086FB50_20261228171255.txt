@@ -1,1 +1,0 @@
-0086FB50	anonymous	Inline assembly in a C function, not intrinsics: __m128 code from cl 13.00 aligns the frame, this one has a plain ebp frame with an unused local, jumps from both alignment tests into the scalar loop and uses the sub ecx,1 / je / jmp skeleton of 0086FAD0.

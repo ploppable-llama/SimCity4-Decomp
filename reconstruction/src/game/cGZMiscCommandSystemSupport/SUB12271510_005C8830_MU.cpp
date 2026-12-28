@@ -441,7 +441,6 @@ bool WriteRegistry_005C8830(cRZString *key, cRZString *value);                  
 bool ReadRegistry_005C8830(cRZString *key, cRZString *value);                      // 0x005FAB10
 void FormatString_005C8830(cRZString *text, const char *format, ...);              // 0x0090F574
 bool SC4CreateGZLog_005C8830(cRZString *path, cRZString *categories, bool append, bool shared);   // 0x005C6E80
-void JoinArguments_005C8830(cGameVector_005C8830<cRZString> *values, cRZString *text);       // 0x005C4C80
 bool FileExists(cRZString *path);                                         // 0x00919E96
 void PostMessage2_005C8830(uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3, uint32_t data4, cIGZUnknown *object);   // 0x005F98C0
 void SendMessage2_005C8830(uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3, uint32_t data4, cIGZUnknown *object);   // 0x005F98F0
@@ -469,6 +468,37 @@ public:
 	char pad_0x2c[4];
 	cRZRandom_005C8830 mRandom;                                   // +0x30
 };
+
+#pragma code_seg(".text$005C4C80")
+// Joins the arguments of a command with blanks; one that holds a blank or a tab and is not quoted
+// yet is put in quotes.
+// codegen-only: static; with external linkage the code differs from the binary.
+static __declspec(noinline) void JoinArguments_005C8830(cGameVector_005C8830<cRZString> *values, cRZString *text)
+{
+	uint32_t count = values->size();
+	for (uint32_t i = 0; i < count; ++i)
+	{
+		cRZString &value = (*values)[i];
+		if (value.size() != 0)
+		{
+			if (i > 0)
+				text->Append(" ", 1);
+			uint32_t firstQuote = value.Find("\"", 0, true);
+			uint32_t lastQuote = value.RFind("\"", (uint32_t)-1, true);
+			bool quoted = firstQuote == 0 && lastQuote == value.size() - 1;
+			bool spaced = value.Find(" ", 0, true) != (uint32_t)-1 || value.Find("\t", 0, true) != (uint32_t)-1;
+			if (quoted || !spaced)
+				text->Append(value);
+			else
+			{
+				text->Append("\"", 1);
+				text->Append(value);
+				text->Append("\"", 1);
+			}
+		}
+	}
+}
+#pragma code_seg()
 
 #pragma code_seg(".text$005C8830")
 // Appends the parameters from ID "first" on to values as strings. (register argument: values in esi)
@@ -1018,7 +1048,7 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2_005C8830 *mess
 	return true;
 }
 #pragma code_seg()
-
-
-
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: alfrothull; model claude-opus-5-6
+// merge-into: src/game/cGZMiscCommandSystemSupport/SUB12271510_005C8830_MU.cpp
+// merge-vas: 005C4C80

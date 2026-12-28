@@ -1,0 +1,108 @@
+{"kind":"batch","v":1,"by":"lint-sonnet-low","on":"2026-12-28","rules":{"type-false-layout":1,"type-one-function":1,"type-wrong-basic":2}}
+{"kind":"review","s":"type:CRect","h":{"body":"93e3531fa905","use":"93e3531fa905","names":"d41699aa8d97"},"n":21}
+{"kind":"review","s":"type:cGDCombiner","h":{"body":"8ef6c26a59bd","use":"8ef6c26a59bd","names":"7cc98d10726a"},"n":43}
+{"kind":"review","s":"type:cGDriver","h":{"body":"429842ade981","use":"429842ade981","names":"b5faf46418b3"},"n":1674,"unsure":["type-wrong-basic"]}
+{"kind":"review","s":"type:cIGZGBufferRegionExtension","h":{"body":"46ceb1ea22fc","use":"46ceb1ea22fc","names":"95f11ae56049"},"n":113}
+{"kind":"review","s":"type:cIGZGDriver","h":{"body":"df72355c2917","use":"df72355c2917","names":"c53a7d7a1274"},"n":1267,"unsure":["type-wrong-basic"]}
+{"kind":"review","s":"type:cIGZGDriverWindowHook","h":{"body":"7eaad1f39741","use":"7eaad1f39741","names":"ace2a5079868"},"n":52}
+{"kind":"review","s":"type:cIGZGLightingExtension","h":{"body":"5274648031c5","use":"5274648031c5","names":"49eaf28bbb74"},"n":158}
+{"kind":"review","s":"type:cIGZGSnapshotExtension","h":{"body":"3017da5571cb","use":"3017da5571cb","names":"7bb0ec74eb73"},"n":29}
+{"kind":"review","s":"type:eGDBlend","h":{"body":"0372eff03cc1","use":"0372eff03cc1","names":"a9de9bf0f8d2"},"n":4}
+{"kind":"review","s":"type:sGDMode","h":{"body":"1e9ca4b1ee99","use":"1e9ca4b1ee99","names":"7548588efc2c"},"n":76,"unsure":["type-false-layout"]}
+{"kind":"review","s":"type:sMatrix4","h":{"body":"655cd7d7721d","use":"655cd7d7721d","names":"fd05985d34a2"},"n":10}
+{"kind":"review","s":"type:sTexStage","h":{"body":"cbe10f336c44","use":"cbe10f336c44","names":"a21c42ffc68f"},"n":18}
+{"kind":"review","s":"type:cBasePadding","h":{"body":"44872b9bcfe3","use":"44872b9bcfe3","names":"497aba275b39"},"n":10,"unsure":["type-false-layout"]}
+{"kind":"review","s":"type:cIGZCOM","h":{"body":"46f2ad9f950e","use":"46f2ad9f950e","names":"a184c3236f4f"},"n":24}
+{"kind":"review","s":"type:cIGZFramework","h":{"body":"1ba9c318fe87","use":"1ba9c318fe87","names":"ad56228fe960"},"n":87}
+{"kind":"review","s":"type:cIGZSystemService","h":{"body":"65d2649b0292","use":"65d2649b0292","names":"25140d4bd0dc"},"n":6}
+{"kind":"review","s":"type:cGZCOMLibrary","h":{"body":"35e3144d51f1","use":"35e3144d51f1","names":"76ef7b6b7926"},"n":124}
+{"kind":"review","s":"type:cIGZCOMDirector","h":{"body":"789b5ea33cea","use":"789b5ea33cea","names":"79229b2e3e9f"},"n":65}
+{"kind":"review","s":"type:cIGZCOMLibrary","h":{"body":"e39b49711d21","use":"e39b49711d21","names":"a50811ecf680"},"n":46}
+{"kind":"review","s":"type:cIGZString","h":{"body":"7f49217bf651","use":"7f49217bf651","names":"607aea08055c"},"n":391}
+{"kind":"review","s":"type:cRZAutoRefCount","h":{"body":"4297fafe237b","use":"4297fafe237b","names":"25a199d71602"},"n":172}
+{"kind":"review","s":"type:cIGZCOMDllDirector","h":{"body":"1e9640ec4a5e","use":"1e9640ec4a5e","names":"8e614e807539"},"n":143}
+{"kind":"review","s":"type:cIGZFrameworkHooks","h":{"body":"76d654ca9d7b","use":"76d654ca9d7b","names":"8dcded92e002"},"n":70}
+{"kind":"review","s":"type:cRZCOMDllDirector","h":{"body":"ecf7a1034265","use":"ecf7a1034265","names":"d92a1cf692b4"},"n":322}
+{"kind":"review","s":"type:cRZRefCount","h":{"body":"d88f2306626e","use":"d88f2306626e","names":"82d683d7366d"},"n":41}
+{"kind":"review","s":"type:cRZString","h":{"body":"8f10d98aeb34","use":"8f10d98aeb34","names":"2d2f8d023710"},"n":529}
+{"kind":"review","s":"type:cRZUnknown","h":{"body":"b2469509c2e4","use":"b2469509c2e4","names":"43f0bc72e0fc"},"n":57}
+{"kind":"review","s":"type:cGZMessage","h":{"body":"29eaa4e2f4ca","use":"29eaa4e2f4ca","names":"eb538ba36158"},"n":27}
+{"kind":"review","s":"type:cRZColor32","h":{"body":"60398ed26f39","use":"60398ed26f39","names":"2705165b019f"},"n":45}
+{"kind":"review","s":"type:cRZPoint","h":{"body":"a4fb05f39723","use":"a4fb05f39723","names":"3975d5129a46"},"n":9}
+{"kind":"review","s":"type:cRZRect","h":{"body":"01c0af5c6f79","use":"01c0af5c6f79","names":"5fa44b221881"},"n":240}
+{"kind":"finding","id":"F11145421e3","s":"type:cRZRect","rule":"type-wrong-basic","quote":"char Contains(int32_t x, int32_t y) const;","at":[137,11],"sure":"medium","note":"Yes/no tests declared char instead of bool."}
+{"kind":"review","s":"type:cGZPersistResourceKey","h":{"body":"2391ffc1ed51","use":"2391ffc1ed51","names":"a068bda28e1d"},"n":13}
+{"kind":"review","s":"type:cGZPixelFormat","h":{"body":"790670aa74e4","use":"790670aa74e4","names":"d2d8fb35a95b"},"n":24}
+{"kind":"review","s":"type:cGZWin","h":{"body":"23a73732f2a5","use":"23a73732f2a5","names":"5f945a41ddce"},"n":1824}
+{"kind":"finding","id":"Feb7a11e82d","s":"type:cGZWin","rule":"type-false-layout","quote":"uint8_t unknown72[2];","at":[1758,6],"sure":"low","note":"Compiler alignment written out as unknown members."}
+{"kind":"review","s":"type:cGZWinChildList","h":{"body":"1277120acc89","use":"1277120acc89","names":"d0669e026e2a"},"n":28}
+{"kind":"review","s":"type:cIGZBuffer","h":{"body":"d425820f8f3e","use":"d425820f8f3e","names":"4b363e83eae3"},"n":260}
+{"kind":"review","s":"type:cIGZBufferPixels","h":{"body":"c2e4a919b3c2","use":"c2e4a919b3c2","names":"0e2e0a9eb06e"},"n":23}
+{"kind":"review","s":"type:cIGZCursor","h":{"body":"988f9d55a772","use":"988f9d55a772","names":"acb1f902d90c"},"n":32}
+{"kind":"review","s":"type:cIGZCursorManager","h":{"body":"1060e45a17fa","use":"1060e45a17fa","names":"b8b0038f3fae"},"n":65}
+{"kind":"review","s":"type:cIGZDrawService","h":{"body":"ce54c101d822","use":"ce54c101d822","names":"174de317ad09"},"n":263}
+{"kind":"review","s":"type:cIGZGraphicSystem","h":{"body":"1d036a6c7e62","use":"1d036a6c7e62","names":"3e415bd79b5e"},"n":314}
+{"kind":"review","s":"type:cIGZWin","h":{"body":"a293a45c4c19","use":"a293a45c4c19","names":"815219f566a4"},"n":1747}
+{"kind":"review","s":"type:cIGZWinDraw","h":{"body":"e9cfeb3bf54d","use":"e9cfeb3bf54d","names":"1788830a935e"},"n":413}
+{"kind":"review","s":"type:cIGZWinKeyAccelerator","h":{"body":"f4c2b323d64b","use":"f4c2b323d64b","names":"9b8e4ec7b6f1"},"n":106}
+{"kind":"review","s":"type:cIGZWinMessageFilter","h":{"body":"ca24853d698e","use":"ca24853d698e","names":"5344b1be07f2"},"n":21}
+{"kind":"review","s":"type:cIGZWinMgr","h":{"body":"568704304d13","use":"568704304d13","names":"717594431760"},"n":379}
+{"kind":"review","s":"type:cIGZWinSurface","h":{"body":"826e66a50222","use":"826e66a50222","names":"d31de050858c"},"n":241}
+{"kind":"review","s":"type:cIGZWinSurfaceFactory","h":{"body":"5be5f0086443","use":"5be5f0086443","names":"a5c30f61021e"},"n":43}
+{"kind":"review","s":"type:cIGZWinSurfaceFade","h":{"body":"e4ee8540b729","use":"e4ee8540b729","names":"13192178ca99"},"n":25}
+{"kind":"review","s":"type:cAddArgF2","h":{"body":"0605c7a45a94","use":"0605c7a45a94","names":"c34cb665ac7c"},"n":12}
+{"kind":"review","s":"type:cGZWinF2","h":{"body":"404bbfb48094","use":"404bbfb48094","names":"92bacc11eca1"},"n":1083}
+{"kind":"finding","id":"F3caa80fe25","s":"type:cGZWinF2","rule":"type-false-layout","quote":"uint8_t pad122[2];","at":[993,6],"sure":"medium","note":"Padding members not named unknown_0xNN, including alignment padding."}
+{"kind":"review","s":"type:cIGZObjF2","h":{"body":"1ded58c9e5b3","use":"1ded58c9e5b3","names":"49cfdbd0c682"},"n":386}
+{"kind":"review","s":"type:cIGZPoolServiceF","h":{"body":"f897ee56ef7c","use":"f897ee56ef7c","names":"240ae2debce5"},"n":28}
+{"kind":"finding","id":"F643328f89b","s":"type:cIGZPoolServiceF","rule":"type-one-function","quote":"class cIGZPoolServiceF : public cIGZUnknown","at":[0,4],"sure":"medium","note":"One user, not marked as a guess."}
+{"kind":"review","s":"type:cIGZScrollF2","h":{"body":"6d2e5f79470b","use":"6d2e5f79470b","names":"8b1ae2d42d8c"},"n":32}
+{"kind":"finding","id":"Fdec79fc857","s":"type:cIGZScrollF2","rule":"type-one-function","quote":"class cIGZScrollF2 : public cIGZUnknown","at":[0,4],"sure":"medium","note":"One user, not marked as a guess."}
+{"kind":"review","s":"type:cIGZSizedF2","h":{"body":"1ff1cad9b0c3","use":"1ff1cad9b0c3","names":"6caf481b3208"},"n":70}
+{"kind":"review","s":"type:cIGZWinF2","h":{"body":"50c27376f94a","use":"50c27376f94a","names":"1589254031f9"},"n":722}
+{"kind":"review","s":"type:cIGZWinScrollbarX","h":{"body":"f456495f595f","use":"f456495f595f","names":"b74db2a4c760"},"n":199}
+{"kind":"review","s":"type:cItemF2","h":{"body":"1061e3f25ad1","use":"1061e3f25ad1","names":"d38ad9c96a01"},"n":98}
+{"kind":"review","s":"type:cItemInfoF2","h":{"body":"f72cef6dc379","use":"f72cef6dc379","names":"de4b54eba90f"},"n":54}
+{"kind":"review","s":"type:cLIText","h":{"body":"006c075081ef","use":"006c075081ef","names":"8752e62d7626"},"n":16}
+{"kind":"review","s":"type:cPoolAllocF","h":{"body":"7da82fc6cea7","use":"7da82fc6cea7","names":"7404158e0c60"},"n":211}
+{"kind":"review","s":"type:cPoolPtrF","h":{"body":"d6827aec226e","use":"d6827aec226e","names":"8af2bffb646c"},"n":17,"unsure":["type-one-function"]}
+{"kind":"review","s":"type:cRecF2","h":{"body":"528bee7bea9e","use":"528bee7bea9e","names":"ca10bd64d169"},"n":11}
+{"kind":"review","s":"type:cAutoRefI","h":{"body":"a75c4891aa98","use":"a75c4891aa98","names":"945295426711"},"n":60}
+{"kind":"review","s":"type:cAutoRefV","h":{"body":"60557f783f63","use":"60557f783f63","names":"dddfe24f3db5"},"n":44}
+{"kind":"review","s":"type:cGZWinItems","h":{"body":"1d29400d9da6","use":"1d29400d9da6","names":"4fa1942abf4f"},"n":771}
+{"kind":"review","s":"type:cIGZIcon","h":{"body":"46c04f03907c","use":"46c04f03907c","names":"3c28c23c0663"},"n":15}
+{"kind":"review","s":"type:cIGZItemsI","h":{"body":"16a6e5c85d56","use":"16a6e5c85d56","names":"a9794716115f"},"n":550}
+{"kind":"review","s":"type:cIGZService22C2EB1F","h":{"body":"bc1df4bcf7e9","use":"bc1df4bcf7e9","names":"56cd96296b43"},"n":52}
+{"kind":"review","s":"type:cItemI","h":{"body":"2e04f24bc729","use":"2e04f24bc729","names":"d91d5169b6bb"},"n":61}
+{"kind":"review","s":"type:cGZWinListBox","h":{"body":"e8923b2494ce","use":"e8923b2494ce","names":"9876eaa77bff"},"n":1027}
+{"kind":"finding","id":"Fbbcb9ae09d","s":"type:cGZWinListBox","rule":"type-false-layout","quote":"uint8_t pad14C[0x10];","at":[1002,6],"sure":"high","note":"Gaps written as padNNN members, not unknown_0xNN."}
+{"kind":"review","s":"type:cIGZAsWinObj","h":{"body":"0fa8d781642e","use":"0fa8d781642e","names":"70f6fe36efd1"},"n":13}
+{"kind":"review","s":"type:cIGZLBFilter","h":{"body":"7721dd082f31","use":"7721dd082f31","names":"d6f6f6bef728"},"n":61}
+{"kind":"finding","id":"F32883a9737","s":"type:cIGZLBFilter","rule":"type-one-function","quote":"class cIGZLBFilter : public cIGZUnknown","at":[0,4],"sure":"medium","note":"One user, not marked as a guess."}
+{"kind":"review","s":"type:cIGZLBMeasureA","h":{"body":"287fc806d6db","use":"287fc806d6db","names":"9dc07720ede1"},"n":54}
+{"kind":"finding","id":"F4f7194ac88","s":"type:cIGZLBMeasureA","rule":"type-one-function","quote":"class cIGZLBMeasureA : public cIGZUnknown","at":[0,4],"sure":"medium","note":"One user, not marked as a guess."}
+{"kind":"review","s":"type:cIGZLBMeasureB","h":{"body":"2d8c483661e9","use":"2d8c483661e9","names":"b10b22292099"},"n":204}
+{"kind":"finding","id":"F9bdc797e94","s":"type:cIGZLBMeasureB","rule":"type-one-function","quote":"class cIGZLBMeasureB : public cIGZUnknown","at":[0,4],"sure":"medium","note":"One user, not marked as a guess."}
+{"kind":"review","s":"type:cIGZLBSB","h":{"body":"ca4741cfef4a","use":"ca4741cfef4a","names":"cf8c70ddbb04"},"n":120}
+{"kind":"review","s":"type:cIGZLineFont","h":{"body":"34ba0fa6f0e4","use":"34ba0fa6f0e4","names":"2eb66470860d"},"n":464}
+{"kind":"review","s":"type:cIGZLineInputService","h":{"body":"24afeef751c4","use":"24afeef751c4","names":"cc088b5e462f"},"n":191}
+{"kind":"review","s":"type:cIGZSliderImage","h":{"body":"922b674741be","use":"922b674741be","names":"4686a5b593f2"},"n":68}
+{"kind":"review","s":"type:cIGZWinListBox","h":{"body":"ff8df53c27ad","use":"ff8df53c27ad","names":"907719588dd6"},"n":670}
+{"kind":"review","s":"type:cIGZWinNotify","h":{"body":"68f04ba0e421","use":"68f04ba0e421","names":"0f471c80e08b"},"n":57}
+{"kind":"finding","id":"F0ea39083b3","s":"type:cIGZWinNotify","rule":"type-one-function","quote":"class cIGZWinNotify : public cIGZUnknown","at":[0,4],"sure":"medium","note":"One user, no comment marking it as a guess."}
+{"kind":"review","s":"type:cLBItem","h":{"body":"b0e7e6948568","use":"b0e7e6948568","names":"4dc8fc30333e"},"n":54}
+{"kind":"review","s":"type:cLBMember","h":{"body":"23a3b9ad6517","use":"23a3b9ad6517","names":"b670b594c5b2"},"n":19}
+{"kind":"review","s":"type:cLBNode","h":{"body":"57ae502e6667","use":"57ae502e6667","names":"c77c2a2d1559"},"n":15}
+{"kind":"review","s":"type:cSpinTimer","h":{"body":"3770881be4d1","use":"3770881be4d1","names":"b41cbd1012ea"},"n":21}
+{"kind":"finding","id":"F6402f85160","s":"type:cSpinTimer","rule":"type-false-layout","quote":"uint8_t data[0x18];","at":[3,6],"sure":"medium","note":"Unknown bytes not named as an unknown_0xNN gap."}
+{"kind":"review","s":"type:cIGZCriticalSection","h":{"body":"04cbd3d6149d","use":"04cbd3d6149d","names":"a2f7eeddca97"},"n":52}
+{"kind":"review","s":"type:cRZCriticalSection","h":{"body":"a56b4a5bc463","use":"a56b4a5bc463","names":"393005b01c09"},"n":65}
+{"kind":"review","s":"type:cRZCriticalSectionHolder","h":{"body":"c7a8607911a8","use":"c7a8607911a8","names":"4ad0ce3ca4e9"},"n":28}
+{"kind":"review","s":"type:cIGZFile","h":{"body":"f00b7571a173","use":"f00b7571a173","names":"492b03f1b27e"},"n":345}
+{"kind":"review","s":"type:cRZFile","h":{"body":"b67ce42354a5","use":"b67ce42354a5","names":"d311c4aa2aa5"},"n":477}
+{"kind":"review","s":"type:tRZFileBuffer","h":{"body":"88ce50b094f9","use":"88ce50b094f9","names":"e2c0c000393f"},"n":18}
+{"kind":"review","s":"type:cIGZUnknownNV","h":{"body":"1ad148268a04","use":"1ad148268a04","names":"333e071ac37e"},"n":35}
+{"kind":"review","s":"type:cRZSysServPtrGame","h":{"body":"9735d7bfd5d5","use":"9735d7bfd5d5","names":"b73187e29d3e"},"n":28}
+{"kind":"review","s":"type:cIGZVariant","h":{"body":"8b420721dedf","use":"8b420721dedf","names":"7d7d3066c310"},"n":228}
+{"kind":"review","s":"type:cRZVariant","h":{"body":"6fad741b8072","use":"6fad741b8072","names":"dcbea7cd37e2"},"n":211}
+{"kind":"finding","id":"Fc550688059","s":"type:cRZVariant","rule":"type-false-layout","quote":"uint8_t data[0x14 - 4];","at":[202,8],"sure":"medium","note":"Unknown bytes not named as unknown_0x04 gap."}

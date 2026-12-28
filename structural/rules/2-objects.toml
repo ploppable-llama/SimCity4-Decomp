@@ -1,0 +1,190 @@
+# Classes and the object model (requirements 11-20, 25, 35).
+
+[[rule]]
+id = "obj-this-adjust"
+version = 1
+title = "this adjusted by hand"
+requirement = { 11 = "Inheritance is declared" }
+subjects = ["fn"]
+check = "script"
+detector = "this-adjust"
+precision = "19/20"
+level = "S1"
+gate = true
+fix = "Declare the base classes; the compiler converts."
+
+[[rule]]
+id = "virt-by-offset"
+version = 1
+title = "Virtual call by slot number or raw vtable read"
+requirement = { 12 = "Virtual calls are virtual calls" }
+subjects = ["fn"]
+check = "script"
+detector = "vcall-offset"
+precision = "high for the VCn form"
+level = "S1"
+gate = true
+fix = "Declare the class with its virtual functions and call by name."
+
+[[rule]]
+id = "virt-filler"
+version = 1
+title = "Slots made by a filler struct or counting macro"
+requirement = { 12 = "Virtual calls are virtual calls" }
+subjects = ["file"]
+check = "script"
+detector = "filler-struct"
+precision = "~100%"
+level = "S2"
+gate = true
+fix = "Declare unknown slots once, in the shared class."
+
+[[rule]]
+id = "obj-vtable-store"
+version = 1
+title = "Vtable pointer stored by hand"
+requirement = { 13 = "The compiler writes what the compiler wrote", 35 = "No image address as a number" }
+subjects = ["fn"]
+check = "script"
+detector = "vtable-store"
+precision = "19/20"
+level = "S1"
+gate = true
+fix = "Make it the constructor or destructor of a class with virtual functions."
+
+[[rule]]
+id = "obj-deleting-dtor"
+version = 1
+title = "Deleting destructor written by hand"
+requirement = { 13 = "The compiler writes what the compiler wrote" }
+subjects = ["fn"]
+check = "script"
+detector = "deleting-dtor"
+precision = "20/20"
+level = "S1"
+gate = true
+fix = "Declare a virtual destructor."
+
+[[rule]]
+id = "obj-static-guard"
+version = 1
+title = "Guard or atexit call of a static object written by hand"
+requirement = { 14 = "Static objects are declared as objects" }
+subjects = ["fn"]
+check = "script"
+detector = "static-guard"
+precision = "20/20"
+level = "S1"
+gate = true
+fix = "static T object;"
+
+[[rule]]
+id = "alloc-by-address"
+version = 1
+title = "Allocator called by its address name"
+requirement = { 15 = "Construction and destruction are the language's" }
+subjects = ["fn"]
+check = "script"
+detector = "alloc-address"
+precision = "20/20"
+level = "S1"
+gate = true
+fix = "new and delete, or the container whose allocator this is."
+
+[[rule]]
+id = "alloc-literal-size"
+version = 1
+title = "Allocation with a literal size"
+requirement = { 5 = "Enumerations and flags", 15 = "Construction and destruction are the language's" }
+subjects = ["fn"]
+check = "script"
+detector = "literal-size"
+precision = "20/20"
+feeds = "obj-by-hand"
+fix = "new T."
+
+[[rule]]
+id = "fn-fastcall-member"
+version = 1
+title = "__fastcall with a dummy argument in place of a member function"
+requirement = { 25 = "No calling-convention tricks", 18 = "Member, static member or free function" }
+subjects = ["fn"]
+check = "script"
+detector = "fastcall-member"
+precision = "20/20"
+level = "S1"
+gate = true
+fix = "Make it a member function."
+
+[[rule]]
+id = "call-through-cast"
+version = 1
+title = "Method called through a cast to another class"
+requirement = { 12 = "Virtual calls are virtual calls" }
+subjects = ["fn"]
+check = "script"
+detector = "cast-call"
+precision = "18/20"
+feeds = "obj-by-hand"
+fix = "Give the object its class."
+
+[[rule]]
+id = "lib-open-private"
+version = 1
+title = "Library internals opened by redefining private"
+requirement = { 20 = "Library internals stay closed" }
+subjects = ["file"]
+check = "script"
+detector = "private-public"
+precision = "~100%"
+level = "S2"
+gate = true
+fix = "Use the public interface."
+
+[[rule]]
+id = "obj-by-hand"
+version = 2
+title = "Object construction, destruction or inheritance spelled out"
+requirement = { 11 = "Inheritance is declared", 13 = "The compiler writes what the compiler wrote", 15 = "Construction and destruction are the language's" }
+subjects = ["fn"]
+check = "agent"
+facet = "use"
+level = "S1"
+ask = "Does the function do by hand what a constructor, destructor, base class or new-expression does?"
+report = "Allocate, test for null, then call an Init or Ctor method; calls to Dtor or Ctor methods, or to a deleting destructor with its flag; a vtable pointer stored by hand, here or in a helper class shown with it; members of a base destroyed one by one; a cast to a second class that views the same object; a free or static function that takes the object as first argument and uses it like this; an exception thrown through a runtime helper."
+skip = "Placement of an object in raw memory inside a container or allocator. Interfaces obtained by QueryInterface. Raw member offsets and what the script already lists."
+example = "T *p = (T *)Alloc(0x20); if (p) p->Ctor();"
+good = "T *p = new T;"
+fix = "Constructor with initialiser list, destructor, base class, new or delete."
+
+[[rule]]
+id = "raii-release"
+version = 2
+title = "The same release on several exits"
+requirement = { 16 = "Ownership by object lifetime (RAII)" }
+subjects = ["fn"]
+check = "agent"
+facet = "use"
+level = "S1"
+ask = "Is one local resource released by hand at two or more exits, or held only for a use in between?"
+report = "Release, free, unlock or string cleanup of the same local before each return; an AddRef and Release pair around a use."
+skip = "A single release at a single exit, or of a member followed by member = 0: both can be original. A close call whose result is checked. A local already held by a smart pointer. A resource handed to the caller or stored."
+example = "if (!a) { s->Release(); return false; } ... s->Release(); return true;"
+good = "cRZAutoRefCount<T> s;"
+fix = "A smart pointer, lock guard or string object."
+
+[[rule]]
+id = "gen-function-by-hand"
+version = 1
+title = "A function that only the compiler writes"
+requirement = { 13 = "The compiler writes what the compiler wrote", 14 = "Static objects are declared as objects" }
+subjects = ["fn"]
+check = "agent"
+facet = "use"
+level = "S1"
+ask = "Is the whole function something the compiler generates from a declaration?"
+report = "A this-adjusting thunk; a memberwise copy constructor or assignment; an array constructor or destructor iterator; the dynamic initialiser of a global, or its atexit destructor."
+skip = "Functions that also do other work. A constructor or destructor of a class (obj-by-hand)."
+example = "void Init_00a71cd0() { gStep = kPi / 4.0f; }"
+good = "float gStep = kPi / 4.0f;"
+fix = "Delete it and write the declaration that generates it."

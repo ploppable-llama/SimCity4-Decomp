@@ -60,6 +60,7 @@ struct cPoint
 	cPoint(int newX, int newZ) : x(newX), z(newZ) {}
 	int x, z;
 };
+struct cCellPosition { uint32_t x, z; };                          // unsigned: 0x00632580 compares them with jb
 struct cSegment { uint32_t first, last; int field_0x08; };       // the cells of one row
 class cISC4Occupant;
 typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > tOccupantList;
@@ -153,6 +154,7 @@ public:
 	virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0();
 	virtual bool AllowBridges();                         // +0x0f4
 	void IdentifyBridges(int &rowCount, int networkType);
+	bool AddBridge(int firstRow, int lastRow, float height, int networkType);
 
 private:
 	bool IsStraightRow(int row, int networkType);           // 0x0062EB80
@@ -169,7 +171,7 @@ private:
 	cISC4OccupantManager *mOccupantManager;                 // +0x048
 	char pad_0x04c[8];
 	std::vector<cSegment> mSegments;                        // +0x054
-	std::vector<cPoint> mCells;                             // +0x060
+	std::vector<cCellPosition> mCells;                      // +0x060
 	char pad_0x06c[0x74 - 0x6c];
 	int mLastUsableRow;                                     // +0x074
 	int mRowCount;                                          // +0x078
@@ -186,7 +188,8 @@ private:
 	std::vector<int> mOtherPieces;                          // +0x348
 	char pad_0x354[4];
 	tBridgeTypes *mBridgeTypes;                             // +0x358
-	char pad_0x35c[8];
+	int mNetworkType;                                       // +0x35c
+	int field_0x360;
 	uint32_t mBlockingNetworks;                             // +0x364
 };
 
@@ -200,6 +203,50 @@ static float GetLowestCorner(cISTETerrain *terrain, int x, int z)
 }
 #pragma code_seg()
 
+// Extends the rows firstRow..lastRow on both sides until they are at least length rows long.
+// The body has to be visible for 0x00632580 (0x0062ECD0; same logic, close, but not byte-exact here).
+inline bool cSC4NetworkTool::ExtendRows(int length, int &firstRow, int &lastRow, int networkType)
+{
+	int count = lastRow - firstRow + 1;
+	if (count >= length)
+		return true;
+	bool extendFirst = firstRow > 1;
+	bool extendLast = true;
+	int missing = length - count;
+	while (missing > 0)
+	{
+		if (!extendFirst && !extendLast)
+			break;
+		if (extendFirst)
+		{
+			if (--firstRow <= 1 || mSegments[firstRow].field_0x08 || mSegments[firstRow - 1].field_0x08 || !IsStraightRow(firstRow, networkType))
+			{
+				extendFirst = false;
+				++firstRow;
+			}
+			if (extendFirst)
+				--missing;
+		}
+		if (missing > 0 && extendLast)
+		{
+			if (++lastRow >= mRowCount)
+			{
+				--lastRow;
+				extendLast = false;
+			}
+			else if (mSegments[lastRow].field_0x08 || !IsStraightRow(lastRow, networkType))
+			{
+				--lastRow;
+				extendLast = false;
+			}
+			else
+				--missing;
+		}
+	}
+	if (missing > 0)
+		return false;
+	return lastRow < mLastUsableRow && lastRow - firstRow + 1 >= length;
+}
 
 #pragma code_seg(".text$0062F760")
 int cSC4NetworkTool::PickPiece(int &first, int &last, bool useSetA, float slope, int step)
@@ -383,7 +430,7 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 		for (uint32_t cell = mSegments[row].first; cell <= mSegments[row].last; ++cell)
 		{
 			// both are read once and kept in registers across the first call
-			const cPoint &position = mCells[cell];
+			const cCellPosition &position = mCells[cell];
 			int x = position.x;
 			int z = position.z;
 			if (mTerrain->CellHasWater(x, z))
@@ -396,13 +443,6 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 	return true;
 }
 #pragma code_seg()
-
-#pragma code_seg()
-
-#pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4NetworkTool/SUB12220616_0062F760_MU.cpp
-// merge-vas: 0062FDB0 0062FED0 0062E630
 
 #pragma code_seg(".text$00630570")
 bool cSC4NetworkTool::FindBridge(int row, int &firstRow, int &lastRow, int &piece, float &height, int networkType)
@@ -448,3 +488,55 @@ bool cSC4NetworkTool::FindBridge(int row, int &firstRow, int &lastRow, int &piec
 	return false;
 }
 #pragma code_seg()
+
+#pragma code_seg(".text$00632580")
+// Adds a bridge over the rows firstRow..lastRow when a bridge type fits and nothing stands in its way.
+bool cSC4NetworkTool::AddBridge(int firstRow, int lastRow, float height, int networkType)
+{
+	int first = firstRow;
+	int last = lastRow;
+	int type = PickPiece(first, last, false, 0.0f, networkType);
+	if (type < 0)
+		return false;
+	const tBridgeType &typeInfo = mBridgeTypes->types[type];
+	const cCellPosition &start = mCells[mSegments[first].first];
+	const cCellPosition &end = mCells[mSegments[last].last];
+	cPoint low, high;
+	low.x = std::min(start.x, end.x) - 1;
+	low.z = std::min(start.z, end.z) - 1;
+	high.x = std::max(start.x, end.x) + 1;
+	high.z = std::max(start.z, end.z) + 1;
+	tOccupantList occupants;
+	if (mOccupantManager->GetOccupants(occupants, low, high, 0, -1))
+	{
+		bool found = !occupants.empty();
+		mOccupantManager->ReleaseOccupants(occupants);
+		if (found)
+		{
+			mCandidates.clear();
+			return false;
+		}
+	}
+	for (int row = first; row <= last; ++row)
+		mSegments[row].field_0x08 = 1;
+	mBridges.push_back(tBridgeRequest());
+	tBridgeRequest *bridge = &mBridges.back();
+	bridge->networkType = mNetworkType;
+	bridge->firstRow = first;
+	bridge->lastRow = last;
+	bridge->bridgeType = type;
+	bridge->roadHeight = height;
+	bridge->height = height;
+	bridge->field_0x18 = true;
+	std::map<int, tPattern>::const_iterator pattern = typeInfo.patterns.find(last - first + 1);
+	if (pattern != typeInfo.patterns.end())
+		AppendTiles(bridge, &pattern->second);
+	else
+		LayOutBridge(bridge);
+	return true;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// submitted: alfrothull; model claude-opus-5-6
+// merge-into: src/game/cSC4NetworkTool/SUB12220616_0062F760_MU.cpp
+// merge-vas: 00632580

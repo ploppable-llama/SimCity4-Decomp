@@ -1,1 +1,0 @@
-00867EE0	alfrothull	vc70 now 0.015 (was 0.207): 'int b = length;' (copy of the third parameter) as the first statement puts the spilled pointer difference in the parameter's slot, all stack offsets match. Left: only the separate copy of 'return -9' for a missing sound (ours jumps to the later one); 18 spellings of both exits (else, goto, result variable, inline helper) all merge.

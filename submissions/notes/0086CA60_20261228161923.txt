@@ -1,1 +1,0 @@
-0086CA60	alfrothull	vc70 gives 0.012 (3 lines) and fixes the add ecx,ecx that vc6 cannot produce, so the compiler is vc70. Left: the original pushes ebx before the n <= 0 return, ours after it. About 25 forms of the early returns (single exit, goto, nested, inline helper, left or buffer read first) keep the late push or are worse.

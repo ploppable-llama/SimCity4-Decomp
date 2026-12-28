@@ -1,1 +1,0 @@
-00870930	alfrothull	vc70 0.127, shape 0.004: almost only stack slots. Orig keeps end in the patch argument slot and the voice index in the note slot (frame 0x20); ours puts handle in the patch slot and needs 0x24. All 24 declaration orders of handle/first/end/iter, 24 sets of local names and 7 scope or return forms give identical code. vc6 stays at 0.039.

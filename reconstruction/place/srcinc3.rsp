@@ -430,6 +430,7 @@
 /INCLUDE:??_C@_0BA@CNAGGKCL@WaitForMessage2?$AA@
 /INCLUDE:??_C@_0BA@COHDPGCP@g_num_libraries?$AA@
 /INCLUDE:??_C@_0BA@CPFCGCFN@backgroundcolor?$AA@
+/INCLUDE:??_C@_0BA@CPFNOFLO@skywritingwhite?$AA@
 /INCLUDE:??_C@_0BA@CPJKOLND@SetCellAltitude?$AA@
 /INCLUDE:??_C@_0BA@DONAMHEK@GetPathFileName?$AA@
 /INCLUDE:??_C@_0BA@DPJEKANK@iconcolumnwidth?$AA@
@@ -510,6 +511,7 @@
 /INCLUDE:??_C@_0BA@KICANKLL@pursuit_mission?$AA@
 /INCLUDE:??_C@_0BA@KKMBHNMC@RelativeDensity?$AA@
 /INCLUDE:??_C@_0BA@LBNNHHN@tool_plop_flora?$AA@
+/INCLUDE:??_C@_0BA@LCBNMHDC@skywritinggreen?$AA@
 /INCLUDE:??_C@_0BA@LCKELIIH@kRenderSnapshot?$AA@
 /INCLUDE:??_C@_0BA@LFKELOLB@unknown?5failure?$AA@
 /INCLUDE:??_C@_0BA@LFKHBNMJ@target_sequence?$AA@
@@ -691,6 +693,7 @@
 /INCLUDE:??_C@_0BB@NIILLPFC@?$CI?$CFu?0?$CFd?0?$CFd?0?$CFd?0?$CFd?$CJ?$AA@
 /INCLUDE:??_C@_0BB@NIPDNJOP@copter_spotlight?$AA@
 /INCLUDE:??_C@_0BB@NJAMGHA@g_water_imported?$AA@
+/INCLUDE:??_C@_0BB@NJBAHJAM@skywritingpurple?$AA@
 /INCLUDE:??_C@_0BB@NLAGPALJ@g_fire_funding_p?$AA@
 /INCLUDE:??_C@_0BB@NPPPAKCL@g_water_exported?$AA@
 /INCLUDE:??_C@_0BB@OAMAPACE@g_power_imported?$AA@
@@ -705,6 +708,7 @@
 /INCLUDE:??_C@_0BB@OLAPJMLB@g_power_consumed?$AA@
 /INCLUDE:??_C@_0BB@OMEBCKB@division?5by?5zero?$AA@
 /INCLUDE:??_C@_0BB@PADICILI@kParticleDamping?$AA@
+/INCLUDE:??_C@_0BB@PAPDDBAK@skywritingyellow?$AA@
 /INCLUDE:??_C@_0BB@PBFKFDGN@g_income_monthly?$AA@
 /INCLUDE:??_C@_0BB@PCHFOCFE@?3?5?$DMunknown?5code?$DO?$AA@
 /INCLUDE:??_C@_0BB@PFMBEIOC@g_seaport_volume?$AA@
@@ -1806,6 +1810,3 @@
 /INCLUDE:??_C@_0CD@MPJNOFOG@TRACK?5ERROR?3?5kTrackCmdNand?5lSrcR@
 /INCLUDE:??_C@_0CD@NFALEGIB@TRACK?5ERROR?3?5kTrackCmdNor?5lDestR@
 /INCLUDE:??_C@_0CD@NGNCOLJB@?6?6Reason?3?5The?5family?5is?5now?5empt@
-/INCLUDE:??_C@_0CD@OLEIIFIH@mysim_distance_to_closest_buildi@
-/INCLUDE:??_C@_0CD@PEINIKPD@?7Advisor?5?3?5?$CFs?6?7Advice?5title?5?3?5?$CFs@
-/INCLUDE:??_C@_0CD@PNKDCEAG@CrashClimableTerrainAngleThresho@

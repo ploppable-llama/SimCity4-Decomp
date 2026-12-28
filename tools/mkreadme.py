@@ -9,7 +9,9 @@ Inputs (relative to D, the folder that holds tools/):
     work/fndb.tsv        one row per function: size, status, region, name
     work/burn/daily.tsv  integrated game bytes per day (trend chart, date stamp)
     work/gx/winmac.tsv   Windows VA -> Mac class::method (per-class table)
-Outputs: OUT, plus docs/img/progress_regions.svg, progress_trend.svg and progress_map.svg (map of .text).
+    work/struct_history.tsv   structural issues per day (tools/struct_history.py; optional)
+Outputs: OUT, plus docs/img/progress_regions.svg, progress_trend.svg, progress_map.svg (map of .text),
+structure_issues.svg and structure_changes.svg.
 
 Definitions match work/gx/gstat.py: "integrated" = status covered + match
 (match means an exact dec file exists that has not been merged yet), and
@@ -28,6 +30,7 @@ TPL = os.path.join(D, 'docs', 'README.tpl.md')
 IMG = os.path.join(D, 'docs', 'img')
 FNDB = os.path.join(D, 'work', 'fndb.tsv')
 DAILY = os.path.join(D, 'work', 'burn', 'daily.tsv')
+STRUCT = os.path.join(D, 'work', 'struct_history.tsv')
 WINMAC = os.path.join(D, 'work', 'gx', 'winmac.tsv')
 
 # status key, label, colour (mid-tones that read on GitHub's light and dark themes)
@@ -274,6 +277,118 @@ def chart_trend(pts, total):
     return svg(W, H, body, 'Integrated game code bytes over time')
 
 
+# ---- structural issues -----------------------------------------------------
+
+COUNTED, ESTIMATED = '#3b8eea', '#e07b39'
+CHANGES = [('added_new', 'Added with new functions', '#3b8eea'), ('added_existing', 'Added in existing functions', '#d9508a'),
+           ('resolved', 'Resolved', '#2f9e44')]
+
+
+def load_struct():
+    """Rows of work/struct_history.tsv with numbers and dates; [] when there are none."""
+    if not os.path.exists(STRUCT): return []
+    rows = []
+    for r in tsv(STRUCT):
+        x = {k: int(v) if v.isdigit() and k not in ('commit', 'rules', 'ids') else v for k, v in r.items()}
+        x['date'] = datetime.date.fromisoformat(r['date']); rows.append(x)
+    if len({r['rules'] for r in rows}) > 1: raise ValueError('rows made with different rules')
+    return rows
+
+
+def thousands(v): return '%gK' % (v / 1000) if v else '0'
+
+
+def frame(W, H, L, R, T, B, d0, d1, lo, hi, step, ylab):
+    """Axes of a chart over time. Returns (svg parts, x of a date, y of a value)."""
+    span = max((d1 - d0).days, 1)
+    px = lambda d: L + (W - L - R) * (d - d0).days / span
+    py = lambda v: T + (H - T - B) * (hi - v) / (hi - lo)
+    body, v = [], lo
+    while v <= hi:
+        body.append("<line x1='%d' x2='%d' y1='%.1f' y2='%.1f' stroke='%s' stroke-opacity='%s' stroke-width='1'/>"
+                    % (L, W - R, py(v), py(v), GRID, '0.3' if v else '0.8'))
+        body.append("<text x='%d' y='%.1f' fill='%s' text-anchor='end' font-size='11'>%s</text>" % (L - 8, py(v) + 4, TEXT, thousands(abs(v))))
+        v += step
+    ticks = [d0 + datetime.timedelta(days=i) for i in range((d1 - d0).days + 1)]
+    ticks = [d for d in ticks if (d.weekday() == 0 if span <= 70 else d.day == 1)]
+    every = math.ceil(len(ticks) / 14) or 1
+    for d in ticks[::every]:
+        body.append("<line x1='%.1f' x2='%.1f' y1='%d' y2='%d' stroke='%s' stroke-width='1'/>" % (px(d), px(d), H - B, H - B + 5, GRID))
+        body.append("<text x='%.1f' y='%d' fill='%s' text-anchor='middle' font-size='11'>%s</text>" % (px(d), H - B + 19, TEXT, d.strftime('%b ') + str(d.day)))
+    body.append("<text x='14' y='%d' fill='%s' font-size='11' transform='rotate(-90 14 %d)' text-anchor='middle'>%s</text>"
+                % ((T + H - B) // 2, TEXT, (T + H - B) // 2, ylab))
+    return body, px, py
+
+
+def chart_issues(rows):
+    """Issues counted by scripts as an area; on days with a survey the estimated total as a point with its range."""
+    W, H, L, R, T, B = 820, 330, 70, 40, 44, 34
+    sv = [r for r in rows if r['reader_issues'] != '']
+    top = max([r['issues'] for r in rows] + [r['issues'] + r['reader_high'] for r in sv]) * 1.05
+    step = nice_step(top); top = step * math.ceil(top / step)
+    d0, d1 = rows[0]['date'], max(rows[-1]['date'], rows[0]['date'] + datetime.timedelta(days=1))
+    body, px, py = frame(W, H, L, R, T, B, d0, d1, 0, top, step, 'issues')
+    head, _ = legend(L, 10, [('Counted by scripts', COUNTED)] + ([('Counted plus estimated reader issues, 95% range', ESTIMATED)] if sv else []), W - L - R)
+    line = ' '.join('%.1f,%.1f' % (px(r['date']), py(r['issues'])) for r in rows)
+    body += head
+    body.append("<polygon points='%.1f,%.1f %s %.1f,%.1f' fill='%s' fill-opacity='0.2'/>" % (px(d0), py(0), line, px(rows[-1]['date']), py(0), COUNTED))
+    body.append("<polyline points='%s' fill='none' stroke='%s' stroke-width='2' stroke-linejoin='round'/>" % (line, COUNTED))
+    for r in rows:
+        body.append("<circle cx='%.1f' cy='%.1f' r='7' fill='%s' fill-opacity='0'><title>%s: %s issues in %s functions</title></circle>"
+                    % (px(r['date']), py(r['issues']), COUNTED, r['date'], '{:,}'.format(r['issues']), '{:,}'.format(r['functions'])))
+    e = rows[-1]
+    body.append("<circle cx='%.1f' cy='%.1f' r='4' fill='%s'/>" % (px(e['date']), py(e['issues']), COUNTED))
+    body.append("<text x='%.1f' y='%.1f' fill='%s' text-anchor='end' font-weight='600'>%s counted</text>"
+                % (px(e['date']) - 10, max(py(r['issues']) for r in rows if px(e['date']) - px(r['date']) < 140) + 20, TEXT, '{:,}'.format(e['issues'])))
+    for r in sv:
+        x, lo, mid, hi = px(r['date']), *(py(r['issues'] + r[k]) for k in ('reader_low', 'reader_issues', 'reader_high'))
+        body.append("<path d='M%.1f %.1f V%.1f M%.1f %.1f h12 M%.1f %.1f h12' stroke='%s' stroke-width='2' fill='none'/>" % (x, lo, hi, x - 6, lo, x - 6, hi, ESTIMATED))
+        body.append("<path d='M%.1f %.1f l6 6 l-6 6 l-6 -6 Z' fill='%s'><title>%s: about %s, of which %s estimated (%s-%s)</title></path>" % (
+            (x, mid - 6, ESTIMATED, r['date']) + tuple('{:,}'.format(round(v, -3)) for v in (
+                r['issues'] + r['reader_issues'], r['reader_issues'], r['reader_low'], r['reader_high']))))
+        if r is sv[-1]:
+            body.append("<text x='%.1f' y='%.1f' fill='%s' text-anchor='end' font-weight='600'>about %s in all (estimate)</text>"
+                        % (x - 14, mid + 4, TEXT, '{:,}'.format(round(r['issues'] + r['reader_issues'], -3))))
+    return svg(W, H, body, 'Structural issues over time')
+
+
+def chart_changes(rows):
+    """Issues added (up) and resolved (down) per row of the table; per week once the table spans more than 70 days."""
+    W, H, L, R, T, B = 820, 270, 70, 40, 44, 34
+    week = (rows[-1]['date'] - rows[0]['date']).days > 70
+    per = {}
+    for r in rows[1:]:
+        d = r['date'] - datetime.timedelta(days=r['date'].weekday() if week else 0)
+        c = per.setdefault(d, collections.Counter())
+        for k, _, _ in CHANGES: c[k] += r[k]
+    up = max(c['added_new'] + c['added_existing'] for c in per.values()); down = max(c['resolved'] for c in per.values())
+    step = nice_step((up + down) or 1); hi = step * math.ceil(up * 1.1 / step); lo = -step * math.ceil(down * 1.1 / step)
+    d0, d1 = min(rows[0]['date'], *per), rows[-1]['date']
+    body, px, py = frame(W, H, L, R, T, B, d0, d1, lo, hi, step, 'per %s' % ('week' if week else 'day with commits'))
+    head, _ = legend(L, 10, [(l, c) for _, l, c in CHANGES], W - L - R)
+    body += head
+    bw = min(20, max(3, (W - L - R) / max((d1 - d0).days, 1) * (7 if week else 1) - 4))
+    most = max(per, key=lambda d: (per[d]['added_new'] + per[d]['added_existing'], d))
+    for d, c in sorted(per.items()):
+        base = 0
+        for k, l, col in CHANGES:
+            v = c[k]
+            if not v: continue
+            a, b = (0, -v) if k == 'resolved' else (base, base + v)
+            y0, y1 = sorted((py(a), py(b)))
+            if k == 'added_existing' and base and y1 - y0 > 4: y1 -= 2                  # a gap between the two parts of one bar
+            body.append("<rect x='%.1f' y='%.1f' width='%.1f' height='%.1f' fill='%s'><title>%s: %s %s</title></rect>"
+                        % (px(d) - bw / 2, y0, bw, max(y1 - y0, 0.5), col, d, '{:,}'.format(v), l.lower()))
+            if k != 'resolved': base += v
+        if c['resolved'] and c['resolved'] == down:
+            body.append("<text x='%.1f' y='%.1f' fill='%s' font-size='11' font-weight='600'>-%s</text>"
+                        % (px(d) + bw / 2 + 4, py(-down) - 2, TEXT, '{:,}'.format(down)))
+        if d == most:
+            body.append("<text x='%.1f' y='%.1f' fill='%s' text-anchor='middle' font-size='11' font-weight='600'>+%s</text>"
+                        % (px(d), py(base) - 6, TEXT, '{:,}'.format(base)))
+    return svg(W, H, body, 'Structural issues added and resolved')
+
+
 # ---- markdown sections ---------------------------------------------------
 
 def table(head, rows, right_from=1):
@@ -372,6 +487,52 @@ def sec_classes(fns, cls, N=25):
             + table(['Class', 'Functions', 'KB', 'Integrated', 'Remaining KB', 'Near KB', 'Draft KB', 'Rough or not started KB'], rows))
 
 
+def about(v): return '{:,}'.format(round(v, -3))
+
+
+def sec_stages(reg, struct):
+    g = reg['game']; a = collections.Counter()
+    for c in reg.values(): a.update(c)
+    if struct:
+        e = struct[-1]
+        how = 'scripts find no issue in the own code of %s of functions (%s of bytes), and in %s when their types count too' % (
+            pct(e['ok1_functions'], e['functions']), pct(e['ok1_bytes'], e['bytes']), pct(e['ok2_functions'], e['functions']))
+    else:
+        how = 'not measured'
+    return ('"Decompiled" can mean three things; [docs/decompilation-levels.md](docs/decompilation-levels.md) (a draft) defines them.\n\n'
+            + table(['Stage', 'What it means', 'Progress', 'State'], [
+                ['**Matching**', 'the source compiles to the original bytes',
+                 '%s of game code, %s of the executable (bytes)' % (pct(integ(g), sum(g.values())), pct(integ(a), sum(a.values()))), 'being finished'],
+                ['**Structural**', 'it is built like a C++ program: shared types, real classes, no tricks for the compiler', how,
+                 'rules, tools and a first survey exist; systematic repair has not started'],
+                ['**Semantic**', 'names and comments say what things mean', 'not measured', 'not started']], right_from=4))
+
+
+def sec_structure(struct, img):
+    """Structural issues over time, from work/struct_history.tsv; '' while there is no table."""
+    if not struct: return ''
+    e, first = struct[-1], struct[0]
+    rate = lambda r: '{:,.0f}'.format(1000 * r['issues'] / r['functions'])
+    new, old, gone = (sum(r[k] for r in struct[1:]) for k in ('added_new', 'added_existing', 'resolved'))
+    sv = [r for r in struct if r['reader_issues'] != ''][-1:]
+    o = ['### Structural issues', '![Structural issues over time](%s/structure_issues.svg)' % img,
+         'An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).',
+         '- **Counted by scripts: {:,}** in {:,} functions (third-party code left out), {} per 1,000 functions; on {} it was {}. '
+         'The total grows because newly matched functions bring their issues with them.'.format(
+             e['issues'], e['functions'], rate(e), first['date'], rate(first))]
+    if sv:
+        s = sv[0]
+        o[-1] += ('\n- **Seen only by a reader: about %s** (95%% range %s to %s). This is an estimate from a random 10%% of the functions, read by a language '
+                  'model on %s and corrected by an audit. It overlaps a little with the scripts\' count.' % (
+                      about(s['reader_issues']), about(s['reader_low']), about(s['reader_high']), s['date']))
+    o[-1] += ('\n- **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; '
+              'the script counts of all dates are then computed again.')
+    o += ['![Structural issues added and resolved](%s/structure_changes.svg)' % img,
+          'Since {}: {:,} issues came with new functions, {:,} appeared in existing ones and {:,} were resolved (net changes from one day with commits to the next, '
+          '`work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).'.format(first['date'], new, old, gone)]
+    return '\n\n'.join(o)
+
+
 # ---- main ----------------------------------------------------------------
 
 def main():
@@ -386,9 +547,22 @@ def main():
     for fn, text in (('progress_regions.svg', chart_regions(reg)), ('progress_trend.svg', chart_trend(pts, total)),
                      ('progress_map.svg', chart_map(fns, cls))):
         with open(os.path.join(IMG, fn), 'w', encoding='utf-8', newline='\n') as f: f.write(text)
+    struct = []
+    try:                                  # an extra: trouble here must not stop the rest
+        struct = load_struct()
+        if len(struct) > 1:
+            charts = (('structure_issues.svg', chart_issues(struct)), ('structure_changes.svg', chart_changes(struct)))
+            for fn, text in charts:
+                with open(os.path.join(IMG, fn), 'w', encoding='utf-8', newline='\n') as f: f.write(text)
+        else:
+            struct = []
+    except (ValueError, KeyError, TypeError, OSError, IndexError) as e:
+        struct = []
+        print('WARNING: structural figures left out, work/struct_history.tsv is not usable: %s' % e)
     img = os.path.relpath(IMG, os.path.dirname(out)).replace(os.sep, '/')
     parts = {'summary': sec_summary(reg, regn), 'regions': sec_regions(reg, regn, img), 'trend': sec_trend(pts, total, img),
              'todo': sec_todo(fns), 'sizes': sec_sizes(fns), 'classes': sec_classes(fns, cls), 'map': sec_map(img),
+             'stages': sec_stages(reg, struct), 'structure': sec_structure(struct, img),
              'updated': '<sub>Last updated %s (newest date in the progress data).</sub>' % pts[-1][0].isoformat()}
     with open(TPL, encoding='utf-8') as f: md = f.read()
     for k, v in parts.items(): md = md.replace('<!-- progress:%s -->' % k, v)

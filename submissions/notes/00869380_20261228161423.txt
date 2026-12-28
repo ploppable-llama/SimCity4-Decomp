@@ -1,1 +1,0 @@
-00869380	alfrothull	vc70 gives the same 0.033 as cl 7.1: only lea edx,[eax+ecx]/add eax,edx (orig) vs add ecx,eax/add eax,ecx. g44 += sum + carry (returning g44) produces the lea but swaps eax/ecx in the whole carry chain (0.617). Step variables, a state array, inline AddCarry, one variable per word, C instead of C++ and /G6 do not help.

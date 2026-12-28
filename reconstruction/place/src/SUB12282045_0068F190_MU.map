@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4AuraSimulator/SUB12282045_0068F190_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB079C
+L __real@4b400000
+S ?tuning@?CC@??DoIdle@cSC4AuraSimulator_0068F190@@QAEXI@Z@4UcTimeSliceTuning_0068F190@@A .bss$00B47B60
+S ?$S1@?CC@??DoIdle@cSC4AuraSimulator_0068F190@@QAEXI@Z@4IA .bss$00B47B68
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R __real@3f800000
+R __real@3f000000
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??E?$_Rb_tree_iterator@U?$pair@$$CBHPAV?$cISC4SimGrid_0068F190@F@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAV?$cISC4SimGrid_0068F190@F@@@_STL@@@2@@_STL@@QAEAAU01@XZ
+R ?find@?$_Rb_tree@HU?$pair@$$CBHPAV?$cISC4SimGrid_0068F190@F@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAV?$cISC4SimGrid_0068F190@F@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAV?$cISC4SimGrid_0068F190@F@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHPAV?$cISC4SimGrid_0068F190@F@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAV?$cISC4SimGrid_0068F190@F@@@_STL@@@2@@2@ABH@Z
+R ??4?$vector@V?$vector@FV?$allocator@F@_STL@@@_STL@@V?$allocator@V?$vector@FV?$allocator@F@_STL@@@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z

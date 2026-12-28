@@ -1,0 +1,12 @@
+# COMDATs of src/vc70/_unsorted/SUB12282035_00873910_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f0a3d71 .rdata$00AC2794
+S __real@3eeb851f .rdata$00AC2798
+R __real@bf800000
+R __real@00000000
+R __real@3f800000
+R __real@3f490fdb
+R __real@40000000
+R __real@3f000000
+R __real@40490fdb
+R __real@3f4ccccd
+N __real@40490fdb __real@40490fdb$00AA2A1C

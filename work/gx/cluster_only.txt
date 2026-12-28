@@ -23,3 +23,21 @@
 008AA1DF
 008AA716
 008AA8F0
+# 008698D0 (sound library): dec/sub12282035_008698D0_nm.cpp has the same code bytes, but cl 13.00.9466 calls __ftol2 where the original calls __ftol (009F17B4); not integrable with the flags allowed today
+008698D0
+# Type 1 font parser, dec/sub12282100_0089FAF7_nm.cpp: match only beside 0089FAA5 (not matching) in the same file
+0089FAF7
+0089FBB5
+0089FC52
+008A0C86
+008A0D30
+008A0D5D
+008A0F13
+008A129B
+008A1834
+# Type 1 hinting, dec/sub12282100_008A69F9_nm.cpp: match only beside 008A489C, 008A3774, 008A3E03 and 008A3B53 (not matching) in the same file
+008A69F9
+008A3A5B
+008A3F3A
+# file-static helper of 00819800 (not matching; its other helper 00818ED0 is in the same position but still recorded as match): dec/sub12282100_00818F00_nm.cpp matches it only with that caller in the same file
+00818F00

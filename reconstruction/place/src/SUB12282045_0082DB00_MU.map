@@ -1,0 +1,12 @@
+# COMDATs of src/game/cGZDrawContext/SUB12282045_0082DB00_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?erase@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEPAMPAM0@Z
+R ?_M_insert_overflow@?$vector@MV?$allocator@M@_STL@@@_STL@@IAEXPAMABMABU__true_type@2@I_N@Z
+R ?push_back@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXABM@Z
+R __real@00000000
+R __real@3f800000
+R __real@401921f9f01b866e
+R __real@3ff0000000000000
+R __real@3f000000

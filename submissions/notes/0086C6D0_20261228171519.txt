@@ -1,1 +1,0 @@
-0086C6D0	alfrothull	Supersedes the previous note: MATCH with vc70. Levers: a local copy of the voice array pointer that is read again after the loop, the first two reads through voices[index] and the stores through a voice pointer.

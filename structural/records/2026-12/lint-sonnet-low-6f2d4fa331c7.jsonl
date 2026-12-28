@@ -1,0 +1,343 @@
+{"kind":"batch","v":1,"by":"lint-sonnet-low","on":"2026-12-28","rules":{"decl-untrue":2,"flow-unstructured":2,"inline-not-extracted":2,"lib-container-by-hand":2,"local-reused":2,"obj-by-hand":2,"opt-written-out":2,"port-open-language":2,"raii-release":2,"steer-code":2,"type-magic-number":2,"type-wrong-basic":2,"ub-accidental":2}}
+{"kind":"review","s":"fn:007D30B0","h":{"body":"02728f375412","use":"738529635a3d","names":"f5209c1993b0"},"n":21}
+{"kind":"review","s":"fn:00602210","h":{"body":"49f8ee8497ff","use":"549ef6ea99c6","names":"683d049717b4"},"n":20}
+{"kind":"review","s":"fn:00602270","h":{"body":"49f8ee8497ff","use":"ecf948cd9310","names":"1aecad7cbcfa"},"n":20}
+{"kind":"review","s":"fn:00602180","h":{"body":"92125317c9df","use":"ec47a3cab969","names":"9b41ef84f80a"},"n":12}
+{"kind":"review","s":"fn:00991980","h":{"body":"3fb8194b32ec","use":"c4a363d0324c","names":"369da0b6ba40"},"n":16}
+{"kind":"review","s":"fn:0082C4E0","h":{"body":"cffe8b579163","use":"2bd4aa7adb23","names":"79d35ef6e56d"},"n":23}
+{"kind":"review","s":"fn:00467B80","h":{"body":"ed78e245a67b","use":"1aeeb65f3dfc","names":"199a87768b23"},"n":21}
+{"kind":"review","s":"fn:0048A1B0","h":{"body":"8ff6b49d8ab8","use":"f84cd06d9243","names":"7c430c23993d"},"n":17}
+{"kind":"review","s":"fn:007A9770","h":{"body":"6abe60d6cd56","use":"80184ad25f2a","names":"068415c09614"},"n":23}
+{"kind":"review","s":"fn:006167A0","h":{"body":"11f93e44cae6","use":"a171de5e8485","names":"61d64ffbf607"},"n":18}
+{"kind":"review","s":"fn:0049DB80","h":{"body":"2d7eae3921c9","use":"71e92576d015","names":"28f7421085db"},"n":22}
+{"kind":"review","s":"fn:00493700","h":{"body":"5d38533a687d","use":"db13a0854f02","names":"b164a1557dc7"},"n":24}
+{"kind":"review","s":"fn:005207A0","h":{"body":"8ff6b49d8ab8","use":"60c231f53e4e","names":"8d801c441724"},"n":17}
+{"kind":"review","s":"fn:00683BF0","h":{"body":"859edc285907","use":"48e5a6e9af38","names":"0d5d822b8576"},"n":19}
+{"kind":"finding","id":"F0cc389e261","s":"fn:00683BF0","rule":"lib-container-by-hand","quote":"if(fin!=eos){ if(fin)*fin= x; ++fin; }","at":[41,20],"sure":"medium","note":"vector push_back imitated by hand"}
+{"kind":"review","s":"fn:0082FD90","h":{"body":"e95afceab455","use":"08962b7318eb","names":"e056dce16822"},"n":17}
+{"kind":"review","s":"fn:0062C990","h":{"body":"70383a635346","use":"3984a87beb1c","names":"4fe76437bf42"},"n":13}
+{"kind":"review","s":"fn:00426A20","h":{"body":"bf4db7de0549","use":"ace230f3ab65","names":"0ad0ec463d44"},"n":24}
+{"kind":"review","s":"fn:00619180","h":{"body":"d8fef2af1647","use":"7b57b67c9032","names":"1c51aec23ffa"},"n":18}
+{"kind":"review","s":"fn:00816D90","h":{"body":"ee7be3f26495","use":"3c0a4c0c042c","names":"138ab3d943f0"},"n":21}
+{"kind":"finding","id":"Fe6297eaf3d","s":"fn:00816D90","rule":"obj-by-hand","quote":"if (this) V3(1);","at":[11,9],"sure":"medium","note":"looks like delete this through deleting destructor"}
+{"kind":"review","s":"fn:00826490","h":{"body":"cf1059b21f6b","use":"64fc4201d11b","names":"659131dfa08d"},"n":21}
+{"kind":"review","s":"fn:00581F10","h":{"body":"83f93d7871f6","use":"b7173c9afea4","names":"5b07fa663849"},"n":17}
+{"kind":"finding","id":"Fd2aa9f098f","s":"fn:00581F10","rule":"type-wrong-basic","quote":"char flag;","at":[22,3],"sure":"medium","note":"flag used only as condition"}
+{"kind":"review","s":"fn:007E3C00","h":{"body":"9b41300b5092","use":"315e99008471","names":"318278a63fc2"},"n":22}
+{"kind":"review","s":"fn:0054D210","h":{"body":"90bac06c1377","use":"fee740110064","names":"c4859eccdf43"},"n":18}
+{"kind":"finding","id":"Fabad6732e3","s":"fn:0054D210","rule":"type-wrong-basic","quote":"int __stdcall G40Is(int id)","at":[0,7],"sure":"medium","note":"result is only true or false"}
+{"kind":"review","s":"fn:00619680","h":{"body":"10d4ae0ea062","use":"e696b1bb3571","names":"98180bd7d510"},"n":24}
+{"kind":"finding","id":"Fb8dd1d6b55","s":"fn:00619680","rule":"inline-not-extracted","quote":"if (o) { o->Rel(); o = 0; }","at":[7,16],"sure":"medium","note":"release-and-clear written out"}
+{"kind":"review","s":"fn:004ABB60","h":{"body":"afc81001105a","use":"4d8a2103de63","names":"b6a4e1221204"},"n":18}
+{"kind":"review","s":"fn:004A9EE0","h":{"body":"33f0400c1614","use":"7e743c353797","names":"5a54fc458e75"},"n":21}
+{"kind":"review","s":"fn:004A9FA0","h":{"body":"d3f159605c81","use":"7a7364f023ec","names":"d3d8a8a07bd9"},"n":20}
+{"kind":"review","s":"fn:004C3730","h":{"body":"572d15afdcb1","use":"84168550a5b4","names":"7c603512d816"},"n":18}
+{"kind":"review","s":"fn:006B8BA0","h":{"body":"63ff8a3bd991","use":"1458fc216a3e","names":"3819bdcdb0ed"},"n":20}
+{"kind":"review","s":"fn:00829E10","h":{"body":"0a3c395803b7","use":"fd8134df5bf7","names":"f5a3764b6dc9"},"n":21}
+{"kind":"review","s":"fn:0082FE70","h":{"body":"3ad3e24e9695","use":"2dffbed784cc","names":"21afdc4d4bcc"},"n":21}
+{"kind":"finding","id":"Fbbc0a2f59d","s":"fn:0082FE70","rule":"type-wrong-basic","quote":"char f;","at":[30,3],"sure":"low","note":"flag set to 1 declared char"}
+{"kind":"review","s":"fn:0045E110","h":{"body":"0d53da369d0d","use":"2522a9f4bbc1","names":"da557bcce453"},"n":20}
+{"kind":"finding","id":"F7056651fbb","s":"fn:0045E110","rule":"steer-code","quote":"if (!flag)","at":[7,5],"sure":"low","note":"test before storing true changes nothing"}
+{"kind":"review","s":"fn:00580B60","h":{"body":"1c55c6075a3d","use":"3fea638b4b98","names":"d88b62ed458b"},"n":16}
+{"kind":"review","s":"fn:00619890","h":{"body":"183187737f0d","use":"a535bb05a63e","names":"8b00fdae9dbb"},"n":17}
+{"kind":"finding","id":"F2de5435593","s":"fn:00619890","rule":"type-wrong-basic","quote":"uint32_t cThing::GetBit29()","at":[0,6],"sure":"medium","note":"single bit result is a bool"}
+{"kind":"review","s":"fn:006199C0","h":{"body":"0939b142d323","use":"50039ee67d4b","names":"47e7f14a3f5a"},"n":18}
+{"kind":"finding","id":"F9a572c6409","s":"fn:006199C0","rule":"type-wrong-basic","quote":"uint32_t cThing::Get() const","at":[0,7],"sure":"medium","note":"single bit result is a bool"}
+{"kind":"review","s":"fn:00652AD0","h":{"body":"722a76d06392","use":"5625ebc2e606","names":"0c2a7ac7d7f8"},"n":15}
+{"kind":"review","s":"fn:00A7F820","h":{"body":"0c0316bd3ebb","use":"d5d5a6035c63","names":"0abdcae4af7a"},"n":14}
+{"kind":"finding","id":"Fc533421a4d","s":"fn:00A7F820","rule":"obj-by-hand","quote":"g.~T();","at":[6,7],"sure":"medium","note":"global destructor called by hand"}
+{"kind":"review","s":"fn:00A7F840","h":{"body":"e5fce3a93c9a","use":"6febaf51f715","names":"51a920813fe2"},"n":20}
+{"kind":"review","s":"fn:0057C050","h":{"body":"979999602dfd","use":"4e66829c3d72","names":"2e5a686af0ca"},"n":18}
+{"kind":"review","s":"fn:005EBC50","h":{"body":"93b61b89112a","use":"12611a87ff1b","names":"abcc161f11a8"},"n":17}
+{"kind":"finding","id":"F305445856b","s":"fn:005EBC50","rule":"type-wrong-basic","quote":"uint32_t cThing::GetBit1()","at":[0,6],"sure":"medium","note":"single bit result is a bool"}
+{"kind":"review","s":"fn:0062C910","h":{"body":"796d777590d3","use":"a2d21f54c1e1","names":"f6cab7bf33a1"},"n":14}
+{"kind":"review","s":"fn:0068B250","h":{"body":"8bc458923d29","use":"33d1b0af7240","names":"55dec92167d9"},"n":16}
+{"kind":"review","s":"fn:0081F960","h":{"body":"eb10b770efbe","use":"c3a4d6256048","names":"5910460a48f0"},"n":13}
+{"kind":"review","s":"fn:004A7660","h":{"body":"eecca3c6906e","use":"3d7089f9e41f","names":"e667a542cc02"},"n":24}
+{"kind":"finding","id":"F701d9668a9","s":"fn:004A7660","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"integer holds an object pointer"}
+{"kind":"review","s":"fn:0080EB80","h":{"body":"366b1c3ee12b","use":"205ef1ee257e","names":"f3baa2ec7c40"},"n":9}
+{"kind":"review","s":"fn:00829910","h":{"body":"9e9a91a62efb","use":"42d42530240e","names":"39f9038bff78"},"n":9}
+{"kind":"review","s":"fn:008724E0","h":{"body":"ab7ad14e7082","use":"57b00234c5bf","names":"fb6cbc77b72b"},"n":22}
+{"kind":"review","s":"fn:0079B750","h":{"body":"79a5514cc014","use":"2dcaaa70b425","names":"f41cf3245602"},"n":20}
+{"kind":"finding","id":"Fc33bbbe75a","s":"fn:0079B750","rule":"obj-by-hand","quote":"vt = &PTR_FUN_00ab6fe4_1303_0079B750;","at":[7,5],"sure":"high","note":"vtable pointer stored by hand"}
+{"kind":"review","s":"fn:008E3140","h":{"body":"e7d2f2ebe385","use":"9f374a6049af","names":"eeb55adc1679"},"n":13}
+{"kind":"review","s":"fn:005AAD00","h":{"body":"7b53ee7f39e1","use":"df4bf66d15ef","names":"5293f06b7ee2"},"n":19}
+{"kind":"finding","id":"F5608bd2166","s":"fn:005AAD00","rule":"lib-container-by-hand","quote":"void V64::resize(unsigned n)","at":[0,8],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:00A71CD0","h":{"body":"5c78361d8d71","use":"f98ba2e5801e","names":"75571bda4e43"},"n":14}
+{"kind":"review","s":"fn:00579AE0","h":{"body":"7966f7bf246d","use":"6ae5def2adcb","names":"22a7353bce9f"},"n":11}
+{"kind":"review","s":"fn:008E0080","h":{"body":"f9561fdca007","use":"98d39b7f95a4","names":"d83307f7f5b3"},"n":18}
+{"kind":"review","s":"fn:00808620","h":{"body":"76217409052c","use":"3709d571ebcb","names":"462042bdf728"},"n":13}
+{"kind":"finding","id":"F6d272f8a20","s":"fn:00808620","rule":"type-wrong-basic","quote":"return (int)dd;","at":[6,6],"sure":"medium","note":"pointer returned as int"}
+{"kind":"review","s":"fn:00648F00","h":{"body":"445c872746d5","use":"fe0623df9dd1","names":"0aa00a9bfe64"},"n":10}
+{"kind":"review","s":"fn:008F4060","h":{"body":"57a0703836f4","use":"146fee883418","names":"9b2b292edad4"},"n":17}
+{"kind":"finding","id":"F7174acea40","s":"fn:008F4060","rule":"type-wrong-basic","quote":"return hdc && hdcMem ? 1 : 0;","at":[7,9],"sure":"medium","note":"int result is only true or false"}
+{"kind":"review","s":"fn:008F4180","h":{"body":"aeb6779005ea","use":"c01540fefe9b","names":"6ee21a2e5c09"},"n":10}
+{"kind":"review","s":"fn:008DBD60","h":{"body":"9bda018ac964","use":"6284a61d5c64","names":"dcc9ea0a9618"},"n":22}
+{"kind":"review","s":"fn:008DA980","h":{"body":"b3c9e9c5222a","use":"191700e2088b","names":"da0b2ef1c1ce"},"n":16}
+{"kind":"review","s":"fn:0088C4D0","h":{"body":"0106de13eafe","use":"36fe7549d3f8","names":"d628a97333b3"},"n":15}
+{"kind":"review","s":"fn:00886E10","h":{"body":"f9afae33bc24","use":"29f3708a76fe","names":"d98963c8704c"},"n":15}
+{"kind":"review","s":"fn:0087E1D0","h":{"body":"5871a4fddc6c","use":"cf760b7c799e","names":"8743c3f58add"},"n":19}
+{"kind":"review","s":"fn:0087CE40","h":{"body":"e2c7036d4e10","use":"858b81606d7c","names":"563f4901ea35"},"n":17}
+{"kind":"review","s":"fn:0087D230","h":{"body":"08ef7c29ae46","use":"c9916baf4819","names":"da36eb5a54a4"},"n":23}
+{"kind":"review","s":"fn:00989E30","h":{"body":"e95afceab455","use":"ef157c7ad919","names":"f609c26c8d0f"},"n":17}
+{"kind":"review","s":"fn:0098AD60","h":{"body":"63c5ba166dbd","use":"50bba2bdeaef","names":"1a07762d904e"},"n":11}
+{"kind":"review","s":"fn:0098ACE0","h":{"body":"880d70d0bbe2","use":"42372f8134a0","names":"ffe0335e4eb8"},"n":17}
+{"kind":"review","s":"fn:008B7830","h":{"body":"a30568dfef93","use":"e5dfe38d36e0","names":"e0ebe5972189"},"n":22}
+{"kind":"review","s":"fn:008B7F90","h":{"body":"45e544809476","use":"3a8695ac4f9b","names":"7d2a2618bb0b"},"n":23}
+{"kind":"review","s":"fn:008AE9A0","h":{"body":"9244f2b463fd","use":"931b9d9848c3","names":"837e07eb7ca2"},"n":11}
+{"kind":"review","s":"fn:00505BE0","h":{"body":"37f6bc041a03","use":"c7e2886edfdd","names":"b6c8d60c13c5"},"n":14}
+{"kind":"review","s":"fn:0098B590","h":{"body":"61cd6fc78c6a","use":"86408ba47084","names":"a738a5a53b41"},"n":12,"unsure":["steer-code"]}
+{"kind":"review","s":"fn:00473AE0","h":{"body":"66313f573ccc","use":"fb2848bb828e","names":"5acedd51f507"},"n":20}
+{"kind":"finding","id":"Ffc47a43681","s":"fn:00473AE0","rule":"type-wrong-basic","quote":"int __stdcall gm12Chk","at":[0,3],"sure":"high","note":"result is only 0 or 1"}
+{"kind":"review","s":"fn:0088B3D0","h":{"body":"bca5bbc5732c","use":"ad1df10576b6","names":"f1a72ce3e08d"},"n":17}
+{"kind":"review","s":"fn:0088B3F0","h":{"body":"2159bf579bb9","use":"4728beb011bd","names":"7cdf0a373e68"},"n":13}
+{"kind":"review","s":"fn:004E2AA0","h":{"body":"3f99a78e9ca4","use":"87c4595739cc","names":"35d9362cec75"},"n":12}
+{"kind":"review","s":"fn:00801890","h":{"body":"2b90179461ea","use":"6c85fc7b11ef","names":"d38caf11d4a7"},"n":22}
+{"kind":"finding","id":"F36b2f5a4dc","s":"fn:00801890","rule":"type-wrong-basic","quote":"FUN_00801890(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:005EA120","h":{"body":"a096b970d977","use":"f330b4c42dc0","names":"f29f6a7f4b60"},"n":9}
+{"kind":"review","s":"fn:007C22D0","h":{"body":"20dcedc3b035","use":"e15d64b94fca","names":"71862192a6b8"},"n":14}
+{"kind":"review","s":"fn:006E0130","h":{"body":"b2e09574a576","use":"83e767f01040","names":"2374c91bb848"},"n":21}
+{"kind":"finding","id":"Fb77ce96fbf","s":"fn:006E0130","rule":"type-wrong-basic","quote":"FUN_006e0130(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:006E0120","h":{"body":"52c9dc9e2b1d","use":"e05472cd495a","names":"92d8df7b1c1e"},"n":21}
+{"kind":"finding","id":"F98cba4aaaa","s":"fn:006E0120","rule":"type-wrong-basic","quote":"FUN_006e0120(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:00407AD0","h":{"body":"07749ad7dd73","use":"8e33e28945b0","names":"ca456d6faf11"},"n":15}
+{"kind":"review","s":"fn:0040D130","h":{"body":"d9ab5e7437d1","use":"b72cefc499c1","names":"bc698328161c"},"n":24}
+{"kind":"review","s":"fn:0040CE10","h":{"body":"da23f274ed48","use":"5827e1cb6294","names":"1f0ac971238e"},"n":18}
+{"kind":"review","s":"fn:004136A0","h":{"body":"9470ef49769b","use":"d996f7320e80","names":"a4db7c4a261b"},"n":15}
+{"kind":"review","s":"fn:007CD6A0","h":{"body":"0964726e12da","use":"fcc67785d9cf","names":"42042447444d"},"n":19}
+{"kind":"review","s":"fn:0068AFD0","h":{"body":"b89b2345236b","use":"1dbe1f6eb142","names":"39103302596f"},"n":9}
+{"kind":"review","s":"fn:00447F30","h":{"body":"76e77383246f","use":"ca886e2465ae","names":"25103627a7fb"},"n":13}
+{"kind":"review","s":"fn:004494F0","h":{"body":"68f23a1e120e","use":"7bcb69be1f5b","names":"3a9cbc4b66d8"},"n":19}
+{"kind":"review","s":"fn:0044B520","h":{"body":"7775db31b7e1","use":"5aca2af20544","names":"077b75afbc20"},"n":17}
+{"kind":"review","s":"fn:00449DE0","h":{"body":"ff50370a467f","use":"ffe38ed8de7a","names":"b34a5e575cd0"},"n":22}
+{"kind":"review","s":"fn:00514780","h":{"body":"d70b995896ad","use":"1f46bd33f330","names":"1c92efa6cd2a"},"n":15}
+{"kind":"review","s":"fn:00514C20","h":{"body":"cc197acee0ad","use":"dab7abcaaecd","names":"05fbbd7dec23"},"n":12}
+{"kind":"review","s":"fn:007E5820","h":{"body":"ff78b4b12e0f","use":"30ea7b5e4a33","names":"9f1ece657c0e"},"n":18}
+{"kind":"review","s":"fn:004FBBF0","h":{"body":"da44e3d78a36","use":"e1e9dadcd2eb","names":"35b18f9ffd13"},"n":24}
+{"kind":"finding","id":"F1d8cc9ac70","s":"fn:004FBBF0","rule":"type-wrong-basic","quote":"FUN_004fbbf0(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:00691030","h":{"body":"37947a391811","use":"dce95b427f5a","names":"b34274c13f0b"},"n":24}
+{"kind":"review","s":"fn:00695910","h":{"body":"a2fa00ee19d6","use":"2beb3d54976c","names":"d045f3f2dcb1"},"n":18}
+{"kind":"review","s":"fn:0079BC10","h":{"body":"fc288091bd62","use":"5b81462767c6","names":"c0593a73e3d4"},"n":22}
+{"kind":"review","s":"fn:00504FE0","h":{"body":"a6e6b181bdcb","use":"e78edb7dde28","names":"081a0ea3c376"},"n":14}
+{"kind":"review","s":"fn:005D2070","h":{"body":"d6f2147d0097","use":"c83a81ef36d0","names":"0c599612419d"},"n":21}
+{"kind":"finding","id":"Fae617dfdb2","s":"fn:005D2070","rule":"type-wrong-basic","quote":"FUN_005d2070(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:0060CE80","h":{"body":"fb94fe9033eb","use":"b79d275d747d","names":"15dd719af40a"},"n":21}
+{"kind":"finding","id":"F31a64f0636","s":"fn:0060CE80","rule":"type-wrong-basic","quote":"FUN_0060ce80(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:00623B90","h":{"body":"f1ba72c53d41","use":"5e813fd8fde1","names":"945516708f50"},"n":24}
+{"kind":"finding","id":"F3c2ba882a8","s":"fn:00623B90","rule":"type-wrong-basic","quote":"FUN_00623b90(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:00698CE0","h":{"body":"8eaef15673ca","use":"b63102cdd7b7","names":"74075064124e"},"n":21}
+{"kind":"finding","id":"F8491698c86","s":"fn:00698CE0","rule":"type-wrong-basic","quote":"FUN_00698ce0(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:006DC680","h":{"body":"bb73c93a5627","use":"dc9f3ad6c4c7","names":"5f4610897152"},"n":21}
+{"kind":"finding","id":"Facf3c968ad","s":"fn:006DC680","rule":"type-wrong-basic","quote":"FUN_006dc680(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:006DC6B0","h":{"body":"2d5fa90f97f2","use":"916f7ed1bbd9","names":"36dbed6f5444"},"n":21}
+{"kind":"finding","id":"Fafc336528e","s":"fn:006DC6B0","rule":"type-wrong-basic","quote":"FUN_006dc6b0(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:0045A380","h":{"body":"baf09aaf47d2","use":"257aae13cc11","names":"9ca32a7b9cd5"},"n":17}
+{"kind":"review","s":"fn:004596B0","h":{"body":"e9cdc35b23b6","use":"7b7d09fcecd7","names":"c6a19f6205ce"},"n":19}
+{"kind":"review","s":"fn:0079B580","h":{"body":"8b9d89d58fd8","use":"cd8430fe1acd","names":"03d2d56cef72"},"n":21}
+{"kind":"finding","id":"F49ffd32a6e","s":"fn:0079B580","rule":"type-wrong-basic","quote":"FUN_0079b580(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:00424750","h":{"body":"c0e4cd5066c0","use":"4775ce68a13b","names":"95bdaa022eaf"},"n":15}
+{"kind":"review","s":"fn:004236B0","h":{"body":"91b31f414029","use":"341dc70c4de1","names":"4e467457aac7"},"n":19}
+{"kind":"finding","id":"F857cf129b5","s":"fn:004236B0","rule":"steer-code","quote":"? true : false","at":[13,4],"sure":"low","note":"redundant conditional on a flag"}
+{"kind":"review","s":"fn:005BE2E0","h":{"body":"d77a44c6e78e","use":"b944f37c0ef7","names":"59dd0e677292"},"n":16}
+{"kind":"review","s":"fn:0069EA40","h":{"body":"b01aba37550c","use":"c2e2a6a1623d","names":"368ca2b7aa6c"},"n":9}
+{"kind":"review","s":"fn:0069F250","h":{"body":"a1e77633afc1","use":"7a125feeb5cb","names":"d0aa6314796c"},"n":9}
+{"kind":"review","s":"fn:006F7DC0","h":{"body":"6719318c40f7","use":"a1de3f9512dd","names":"b3ea3de11175"},"n":11}
+{"kind":"review","s":"fn:00698D60","h":{"body":"15a0a132894e","use":"8715ed849c51","names":"8bf131161621"},"n":19}
+{"kind":"review","s":"fn:004662A0","h":{"body":"6422abb0acd8","use":"349fd36bd9ac","names":"fda32807f45c"},"n":12}
+{"kind":"review","s":"fn:006AFBD0","h":{"body":"dec0dc884bed","use":"b13a82f81add","names":"8c95c295138d"},"n":9}
+{"kind":"review","s":"fn:006B3790","h":{"body":"cb3779ae1019","use":"b18a2860c011","names":"4b1f13a686f5"},"n":9}
+{"kind":"review","s":"fn:006B75D0","h":{"body":"d1e9e48dadc9","use":"c923bc93dbeb","names":"1fb4d38d5f52"},"n":23}
+{"kind":"finding","id":"F45795d6519","s":"fn:006B75D0","rule":"type-wrong-basic","quote":"FUN_006b75d0(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:007C9FC0","h":{"body":"76814623c763","use":"8c3d786f6864","names":"645ec4c1394a"},"n":21}
+{"kind":"finding","id":"F194240de9a","s":"fn:007C9FC0","rule":"type-wrong-basic","quote":"FUN_007c9fc0(int arg1)","at":[2,5],"sure":"high","note":"int holds a pointer"}
+{"kind":"review","s":"fn:008264B0","h":{"body":"6cd2be37a31b","use":"2c37064a5e26","names":"ef86d3250b40"},"n":21}
+{"kind":"finding","id":"F7046c7a4be","s":"fn:008264B0","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"int holds an object pointer"}
+{"kind":"review","s":"fn:006BF200","h":{"body":"bf7fc2a158fd","use":"e0842f59ba3a","names":"de454a76988d"},"n":23}
+{"kind":"review","s":"fn:006C20E0","h":{"body":"0a76c5e65ded","use":"ce86967eec09","names":"31ea05c95873"},"n":13}
+{"kind":"review","s":"fn:00477E10","h":{"body":"d02cc52edfaf","use":"60853a79c5f9","names":"f1e5562e2a95"},"n":12}
+{"kind":"review","s":"fn:00527510","h":{"body":"1f10dae638bc","use":"95dbab6794bb","names":"f9ede17c10a2"},"n":22}
+{"kind":"review","s":"fn:00532240","h":{"body":"5a5ea27bbebd","use":"781f718f2285","names":"1321c53c6a13"},"n":9}
+{"kind":"review","s":"fn:005792A0","h":{"body":"71e95727b1f6","use":"3529b886e28f","names":"de487f2f1047"},"n":9}
+{"kind":"review","s":"fn:0051A300","h":{"body":"a84ae5931863","use":"324c8e6d29cf","names":"3812be24c6ec"},"n":9}
+{"kind":"review","s":"fn:00556E50","h":{"body":"70edcedd63df","use":"a61485e8910f","names":"d22ac1be8c46"},"n":9}
+{"kind":"review","s":"fn:00477870","h":{"body":"afae28967891","use":"eb66fda59de3","names":"9890a31a9488"},"n":24}
+{"kind":"review","s":"fn:004778B0","h":{"body":"5572679a71ca","use":"66dd0a477d00","names":"18ad5ea9f333"},"n":16}
+{"kind":"review","s":"fn:00479900","h":{"body":"591655fe7a1b","use":"635c5ea1b58a","names":"b42977d7edb0"},"n":24}
+{"kind":"review","s":"fn:0043FD00","h":{"body":"8f92644f0424","use":"dd680d5cf3bc","names":"fc3d6a715db8"},"n":22}
+{"kind":"review","s":"fn:0053CC10","h":{"body":"11e866fdaee5","use":"536dbc634728","names":"1ebe85c10243"},"n":24}
+{"kind":"review","s":"fn:004ABC20","h":{"body":"4269a77e23c5","use":"a37049e378ab","names":"997b714d4f63"},"n":22}
+{"kind":"review","s":"fn:00504F90","h":{"body":"cebfb0e40d32","use":"691dbb2945ec","names":"297771ee9a51"},"n":16}
+{"kind":"review","s":"fn:008804F0","h":{"body":"eb2bad92c09e","use":"6defc5a96cac","names":"27f67d709e68"},"n":15}
+{"kind":"review","s":"fn:00880530","h":{"body":"0e8bb3aeaaf2","use":"8905f691f661","names":"5fe91dcc3d4c"},"n":23}
+{"kind":"review","s":"fn:0043D5F0","h":{"body":"781e8e23c129","use":"c27354bf4850","names":"a07193776af8"},"n":21}
+{"kind":"review","s":"fn:006CE180","h":{"body":"afc81001105a","use":"e34b0ce344aa","names":"ccd74807ff4d"},"n":18}
+{"kind":"review","s":"fn:00619520","h":{"body":"78e121961d3c","use":"069a5c9e6182","names":"2ac7b5d2235e"},"n":19}
+{"kind":"review","s":"fn:00647AE0","h":{"body":"967a343872f1","use":"262b797e55dd","names":"c17d3c08826d"},"n":22}
+{"kind":"finding","id":"Fd57f242a8c","s":"fn:00647AE0","rule":"inline-not-extracted","quote":"CC(5, FUN_006479b0) CC(0, FUN_006479b0)","at":[9,12],"sure":"medium","note":"macro repeats an inlined cleanup body instead of a helper"}
+{"kind":"finding","id":"Fe617e31b55","s":"fn:00647AE0","rule":"type-wrong-basic","quote":"(void*)c[1]","at":[54,8],"sure":"high","note":"unsigned holds a pointer"}
+{"kind":"review","s":"fn:005E9770","h":{"body":"16a051d1044c","use":"c255d125b139","names":"6a331871a544"},"n":9}
+{"kind":"review","s":"fn:0080BC30","h":{"body":"a24e4c551239","use":"f9d57d3f3cd9","names":"6c84f4bb9c50"},"n":21}
+{"kind":"finding","id":"F863bbdb2b0","s":"fn:0080BC30","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"int holds an object pointer"}
+{"kind":"review","s":"fn:0080C6A0","h":{"body":"8f8f7b856923","use":"dd184f91a4bb","names":"8c19579c1551"},"n":9}
+{"kind":"review","s":"fn:0080BC10","h":{"body":"f131db76f488","use":"e1b7555e7ca7","names":"618830a7c098"},"n":14,"unsure":["type-wrong-basic"]}
+{"kind":"review","s":"fn:0080C650","h":{"body":"e171ffd9653d","use":"20438ef03dc4","names":"0c3b4466c050"},"n":9}
+{"kind":"review","s":"fn:006DF8B0","h":{"body":"49ac3729f89d","use":"5ff09b5c4c42","names":"2cc5bd4ce1ab"},"n":23}
+{"kind":"finding","id":"F94756c9512","s":"fn:006DF8B0","rule":"decl-untrue","quote":"((uint (__fastcall*)())FUN_006df820)()","at":[5,14],"sure":"high","note":"declared with three parameters, called with none"}
+{"kind":"review","s":"fn:006E4F10","h":{"body":"e28388ba459f","use":"ba052edcf312","names":"4dd803da02ad"},"n":11}
+{"kind":"review","s":"fn:006E4F60","h":{"body":"8e197e182c2e","use":"30d4dd248cdd","names":"6ec2896ff83d"},"n":14}
+{"kind":"review","s":"fn:006E5030","h":{"body":"a141c7e3da5d","use":"8332c3e52289","names":"19b4b870d434"},"n":9}
+{"kind":"review","s":"fn:006E5040","h":{"body":"e184f69ce63a","use":"d68382cf0e34","names":"b7fbc761518b"},"n":21}
+{"kind":"finding","id":"F8fef3a9b53","s":"fn:006E5040","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"int holds an object pointer"}
+{"kind":"review","s":"fn:0064DD60","h":{"body":"04aaf4f33e19","use":"8c9bcacda3e5","names":"bf097e7e02a6"},"n":9}
+{"kind":"review","s":"fn:00649230","h":{"body":"5755ef6cf843","use":"12c92f01c604","names":"88bca99862ea"},"n":23}
+{"kind":"finding","id":"F91858f52e2","s":"fn:00649230","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"int holds an object pointer"}
+{"kind":"review","s":"fn:0064DFC0","h":{"body":"5080acb2e0c4","use":"685e73d3ed3e","names":"1fdf6fdb244d"},"n":14}
+{"kind":"finding","id":"F972a5ba43b","s":"fn:0064DFC0","rule":"obj-by-hand","quote":"field_0xbc.AsPPVoid();","at":[7,6],"sure":"medium","note":"member released by hand; its destructor should do it"}
+{"kind":"review","s":"fn:006EB130","h":{"body":"bf37fde8a193","use":"bdce1a2e0e98","names":"e34a01a49968"},"n":16}
+{"kind":"review","s":"fn:006F0E20","h":{"body":"2de36d0b8b72","use":"ab5dc5a25101","names":"75f9a45e51bd"},"n":9}
+{"kind":"review","s":"fn:005EF950","h":{"body":"b1da07618c71","use":"ee28a8c28af9","names":"7242042d93ed"},"n":9}
+{"kind":"review","s":"fn:006FE840","h":{"body":"f34a3ce402b5","use":"b1e8f9002cfb","names":"655bc34d0a38"},"n":20}
+{"kind":"finding","id":"Fd0453d0439","s":"fn:006FE840","rule":"obj-by-hand","quote":"vt0 = vt;","at":[7,4],"sure":"high","note":"vtable pointers stored by hand"}
+{"kind":"review","s":"fn:00703D80","h":{"body":"09dc475e8d75","use":"3cdb7e6ed3d1","names":"c57a26ea3531"},"n":21}
+{"kind":"review","s":"fn:0070C850","h":{"body":"1e368bf129d7","use":"7485bcd28ce6","names":"a9094f4e5c20"},"n":23}
+{"kind":"finding","id":"Fe172721f59","s":"fn:0070C850","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"int holds an object pointer"}
+{"kind":"review","s":"fn:0054D820","h":{"body":"0a76c5e65ded","use":"ca8ba67aaa76","names":"fc6dc60a5375"},"n":13}
+{"kind":"review","s":"fn:00555A30","h":{"body":"6b9a2d9f1ab8","use":"c740c7d34e89","names":"827370ff64a1"},"n":19}
+{"kind":"review","s":"fn:00793F80","h":{"body":"9c9340fbde73","use":"db45829409ef","names":"ca7f9833cbd5"},"n":15,"unsure":["type-wrong-basic"]}
+{"kind":"review","s":"fn:0082B740","h":{"body":"20dcedc3b035","use":"3564ce6a5932","names":"e4fc252489ce"},"n":14}
+{"kind":"review","s":"fn:00762500","h":{"body":"ac99ac97b9f4","use":"56040f94bb92","names":"c25b0c24091e"},"n":24}
+{"kind":"finding","id":"Ff55c106812","s":"fn:00762500","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"int holds an object pointer"}
+{"kind":"review","s":"fn:00880A50","h":{"body":"60cc0df79f92","use":"524387e4f2d1","names":"20f497ab7703"},"n":12}
+{"kind":"review","s":"fn:00601340","h":{"body":"202634b1d9fd","use":"ceb5ba597108","names":"421ca62f6615"},"n":16}
+{"kind":"review","s":"fn:00747FF0","h":{"body":"6d8fe2bbec46","use":"3eef300e9c52","names":"361fe2159f54"},"n":19}
+{"kind":"review","s":"fn:007523E0","h":{"body":"08e3ed540c0e","use":"94c5f8ef3e3f","names":"91b2b0bdeb79"},"n":9}
+{"kind":"review","s":"fn:00991950","h":{"body":"1e5bae132603","use":"1bc7c61dad51","names":"2615cf2e8f24"},"n":24}
+{"kind":"finding","id":"F5e145efd49","s":"fn:00991950","rule":"steer-code","quote":"volatile int b","at":[8,3],"sure":"medium","note":"volatile parameter only forces reloads"}
+{"kind":"review","s":"fn:007E3B70","h":{"body":"0cb691804e2b","use":"c51b258cf4df","names":"bdd160711171"},"n":24}
+{"kind":"finding","id":"Fa89a875529","s":"fn:007E3B70","rule":"obj-by-hand","quote":"vt= 0xabbee8;","at":[53,4],"sure":"high","note":"helper constructors store vtable pointers by hand"}
+{"kind":"review","s":"fn:007E9780","h":{"body":"1e4cb423bd4a","use":"d72dbe894602","names":"ee25d70baa09"},"n":23}
+{"kind":"review","s":"fn:005EA440","h":{"body":"ba3a99caccea","use":"7a8c7420a91d","names":"bf6f035c264e"},"n":24,"unsure":["lib-container-by-hand"]}
+{"kind":"review","s":"fn:0040C870","h":{"body":"5a36b5d4968a","use":"8337f7217452","names":"10aa19b4b303"},"n":18}
+{"kind":"review","s":"fn:00515200","h":{"body":"14ae41f27e35","use":"bfa85b654169","names":"0cc8ae38db9f"},"n":18}
+{"kind":"review","s":"fn:00937805","h":{"body":"acd03d352197","use":"d6d10f144aed","names":"9d63c08bac51"},"n":20}
+{"kind":"review","s":"fn:009378C1","h":{"body":"ed558c23851d","use":"d0a38d23b3b0","names":"a834da7c28a7"},"n":17}
+{"kind":"review","s":"fn:00891552","h":{"body":"9d3b36b306a6","use":"5f996da01d93","names":"54763ed870c4"},"n":19}
+{"kind":"review","s":"fn:00823F06","h":{"body":"a92030f3604b","use":"644d63e05d26","names":"54947f5bd36f"},"n":22}
+{"kind":"review","s":"fn:00A7935E","h":{"body":"3ef422d274a0","use":"2b25a2a2bc04","names":"d7e037a5d473"},"n":23}
+{"kind":"finding","id":"Ffa27c8037c","s":"fn:00A7935E","rule":"obj-by-hand","quote":"DAT_00b63378_00A7935E_00A7935E.Construct(\"AllowTextAsKey\")","at":[10,6],"sure":"high","note":"Static object's constructor and atexit teardown spelled out."}
+{"kind":"review","s":"fn:00896CC2","h":{"body":"3ca86caa11cc","use":"eaa969b8869f","names":"4f0d1199f347"},"n":24}
+{"kind":"review","s":"fn:008AB921","h":{"body":"69eb3a9ea439","use":"8d9418a4a314","names":"91d9bdcd2c7f"},"n":21}
+{"kind":"review","s":"fn:008AB4CE","h":{"body":"f3ee77b7d0b2","use":"96518cd1f8ab","names":"fd9d0e309469"},"n":16}
+{"kind":"review","s":"fn:0097B3CE","h":{"body":"61cd6fc78c6a","use":"a9a327b45f93","names":"82fafe35287c"},"n":12}
+{"kind":"review","s":"fn:009B2935","h":{"body":"2f203d23f9d6","use":"bcb75423fb73","names":"58ab60d3c624"},"n":16}
+{"kind":"review","s":"fn:00945A70","h":{"body":"5f7e4db782e9","use":"87f5cae5d939","names":"562474c51614"},"n":23}
+{"kind":"review","s":"fn:00945949","h":{"body":"8f983126ae89","use":"b63282821398","names":"64c386b0bc96"},"n":13}
+{"kind":"review","s":"fn:009296A5","h":{"body":"76c5024c32a9","use":"49b04d0b1687","names":"8793789e7de2"},"n":20}
+{"kind":"review","s":"fn:0097CE27","h":{"body":"229ae706bb60","use":"30b084e9e003","names":"65a7913ef57a"},"n":18}
+{"kind":"review","s":"fn:0096E363","h":{"body":"3a59aeb7ee5a","use":"583ff759d9f5","names":"523b340ce16b"},"n":23,"unsure":["obj-by-hand"]}
+{"kind":"review","s":"fn:0091295C","h":{"body":"6ebe576830f2","use":"227882f32a25","names":"4628ecd86c45"},"n":16}
+{"kind":"review","s":"fn:00912B49","h":{"body":"9b6293d684be","use":"ffbaf773f61f","names":"14aa45da5038"},"n":22}
+{"kind":"review","s":"fn:00913018","h":{"body":"ca0844bc1f32","use":"9ee4e0703a7b","names":"b68319211745"},"n":23}
+{"kind":"review","s":"fn:0089089A","h":{"body":"bb4c5e6516ab","use":"635f2e5add29","names":"c6b75663c2be"},"n":22,"unsure":["steer-code"]}
+{"kind":"review","s":"fn:008961F6","h":{"body":"c4a2291cd8fb","use":"423f01639cbe","names":"f8750aa68884"},"n":24}
+{"kind":"review","s":"fn:00897C5F","h":{"body":"2df61baee371","use":"5ce410448ad0","names":"0e6ae799c8ab"},"n":21}
+{"kind":"finding","id":"Fe0179dba4c","s":"fn:00897C5F","rule":"lib-container-by-hand","quote":"void h6Lst::Free1()","at":[0,6],"sure":"medium","note":"library-instance"}
+{"kind":"review","s":"fn:009B28C9","h":{"body":"9470ef49769b","use":"2af76468eeda","names":"d3c97fe946a9"},"n":15}
+{"kind":"review","s":"fn:009B1EB0","h":{"body":"a8eaef1d00ff","use":"30fa8569714f","names":"599976f73b1c"},"n":23}
+{"kind":"review","s":"fn:009B1F55","h":{"body":"fd7c79e14256","use":"ed7ceb5263d7","names":"50e21274ef84"},"n":14}
+{"kind":"review","s":"fn:009B21C0","h":{"body":"aeded0b1c58c","use":"7d2f933a1192","names":"36ac91face8b"},"n":22}
+{"kind":"review","s":"fn:009BA349","h":{"body":"85ee94b04b69","use":"dbc9af173314","names":"ccb8da1aa195"},"n":12}
+{"kind":"review","s":"fn:009B2C26","h":{"body":"2aa2e3055fc8","use":"108d36a1e805","names":"84786cb13188"},"n":24}
+{"kind":"review","s":"fn:0097806D","h":{"body":"c812f4566923","use":"b5486105c84f","names":"9882b5eadba3"},"n":12}
+{"kind":"review","s":"fn:0093877E","h":{"body":"ca8191dd4353","use":"ff9c606db2ac","names":"24dde20675ce"},"n":19}
+{"kind":"review","s":"fn:00983314","h":{"body":"61cd6fc78c6a","use":"46ed1de96c11","names":"5019bb734cb2"},"n":12}
+{"kind":"review","s":"fn:00983E4D","h":{"body":"f6b6f139e572","use":"cbf6600bcc98","names":"41add876a5b3"},"n":15}
+{"kind":"review","s":"fn:0097BFAC","h":{"body":"d0f48a1e2c74","use":"6272d5ccfb55","names":"4ab1c7268cbf"},"n":23}
+{"kind":"review","s":"fn:009745B0","h":{"body":"c4a2291cd8fb","use":"ff5ebf2123c4","names":"5da68ec440e9"},"n":24}
+{"kind":"review","s":"fn:00974CB7","h":{"body":"5104a19d0eba","use":"da58f9ef9d8e","names":"9fb51693fe40"},"n":19}
+{"kind":"review","s":"fn:0097EE20","h":{"body":"a554b3d0b332","use":"b8fe504906e1","names":"c483626ae3b9"},"n":20}
+{"kind":"review","s":"fn:0097EDB4","h":{"body":"83124375b03e","use":"5d4fa7184de5","names":"4f8f45b690b7"},"n":20}
+{"kind":"review","s":"fn:0096AC8C","h":{"body":"48e3d13d3334","use":"7bc003e5b7dc","names":"6ed1530692f0"},"n":12}
+{"kind":"review","s":"fn:0087525D","h":{"body":"e1972bbee3e4","use":"7f8c813cb83e","names":"25ce66105873"},"n":19}
+{"kind":"review","s":"fn:00875041","h":{"body":"4891e3dd6e97","use":"5d732c51d4fe","names":"cce85ecc4cb1"},"n":21}
+{"kind":"review","s":"fn:008F673E","h":{"body":"079b24fa48a2","use":"05ba108e8de6","names":"2bd7770ea164"},"n":23}
+{"kind":"review","s":"fn:0099B833","h":{"body":"2d0b65525742","use":"63faf5a6c0f1","names":"8869fb8323b0"},"n":19}
+{"kind":"review","s":"fn:0099BDE4","h":{"body":"4220e4ec83bd","use":"b8118674a67d","names":"4b30b4303700"},"n":16}
+{"kind":"review","s":"fn:0099BDA4","h":{"body":"1568f92cb74e","use":"4efa9e46615c","names":"9f13252a9e0c"},"n":21}
+{"kind":"review","s":"fn:0099BE79","h":{"body":"5d95a36445a5","use":"473f7e05ef30","names":"afddda344249"},"n":12}
+{"kind":"review","s":"fn:0099BC61","h":{"body":"4df7cfc3738a","use":"c09a81cdb9bc","names":"0f522d4e68d2"},"n":14}
+{"kind":"review","s":"fn:0099CA1E","h":{"body":"c0a35a002f9a","use":"779cf474745b","names":"4c7ff9657a56"},"n":18}
+{"kind":"review","s":"fn:0099BC31","h":{"body":"1445739870d7","use":"0d776336e2b2","names":"5806a0d52638"},"n":14}
+{"kind":"review","s":"fn:009B10BF","h":{"body":"a8d9eb4cc6ce","use":"6d710a486c7a","names":"9fed4caa2548"},"n":20}
+{"kind":"review","s":"fn:009B01CC","h":{"body":"1608d0cf3c64","use":"342d3a932f82","names":"3a9a4113aca3"},"n":20}
+{"kind":"review","s":"fn:009CE98B","h":{"body":"615bf4a68471","use":"f44e0c59c416","names":"085456a2fd29"},"n":24}
+{"kind":"review","s":"fn:009CC287","h":{"body":"b0edce5b0420","use":"53752e751522","names":"951ed7dcf2f8"},"n":15}
+{"kind":"review","s":"fn:009CFBBA","h":{"body":"63c5ba166dbd","use":"27e57ed25d58","names":"ed0df69cec80"},"n":11}
+{"kind":"review","s":"fn:009A03AA","h":{"body":"93af5c05dcea","use":"b8aee64ea4d4","names":"8d3e5af6d86a"},"n":21}
+{"kind":"review","s":"fn:0099FDAB","h":{"body":"615bf4a68471","use":"b96eccee1fbd","names":"0d2562a35dc8"},"n":24}
+{"kind":"review","s":"fn:009A5F99","h":{"body":"b5e9e8982979","use":"8624a337ac06","names":"1185464b5888"},"n":21}
+{"kind":"review","s":"fn:009A6333","h":{"body":"75f3c68a549c","use":"6cd54f1c656b","names":"23d97cbed9cb"},"n":12}
+{"kind":"review","s":"fn:008FA31D","h":{"body":"3dca5d31de0d","use":"a92262246bcb","names":"9493cdfa824a"},"n":22}
+{"kind":"finding","id":"Fda6df8ca9c","s":"fn:008FA31D","rule":"decl-untrue","quote":"void *p","at":[3,3],"sure":"medium","note":"Parameter is really cHWCallbackTarget, since a method is called."}
+{"kind":"review","s":"fn:008FA317","h":{"body":"76c5a480ff3a","use":"2ddb11e1ae5f","names":"a1873a285afc"},"n":9}
+{"kind":"review","s":"fn:009935B6","h":{"body":"2519ac8939a3","use":"8556fe723ff3","names":"d03efa9ff0be"},"n":19}
+{"kind":"review","s":"fn:00994EB9","h":{"body":"45990f5655b0","use":"738b5e0fbb9d","names":"a622cd635897"},"n":18}
+{"kind":"review","s":"fn:009D5814","h":{"body":"66e823737e11","use":"46e76899846a","names":"785b2eb8f088"},"n":8}
+{"kind":"review","s":"fn:009D415E","h":{"body":"fd7c79e14256","use":"0f551239e715","names":"f249f64325ba"},"n":14}
+{"kind":"review","s":"fn:009C5B35","h":{"body":"9ffed14891ac","use":"2d4dcd227cdd","names":"55e58b1dc4c0"},"n":24}
+{"kind":"review","s":"fn:009C5DC7","h":{"body":"ec9f5fff44d9","use":"dc182632f8a8","names":"bdc39c893457"},"n":19}
+{"kind":"review","s":"fn:009C5DFC","h":{"body":"458d22ee0e3e","use":"d1f3c249a5af","names":"ccb0e3a6c965"},"n":17}
+{"kind":"review","s":"fn:009C919E","h":{"body":"8702ebd4dc70","use":"82d606514581","names":"830a1fcf3549"},"n":17}
+{"kind":"review","s":"fn:009C88DE","h":{"body":"9069f23513b6","use":"456f47e83562","names":"b4a504993a10"},"n":11}
+{"kind":"review","s":"fn:009DB021","h":{"body":"b5e18430e6f1","use":"0fde8f228df0","names":"48478b4579f2"},"n":16}
+{"kind":"finding","id":"Fd19d2b801c","s":"fn:009DB021","rule":"decl-untrue","quote":"return (cIGZKeyboard *)keyboard;","at":[8,7],"sure":"medium","note":"Member declared as byte array but used as interface pointer"}
+{"kind":"review","s":"fn:009CDAAB","h":{"body":"60cc0df79f92","use":"3f9e027e5ae2","names":"74cd5cfacd70"},"n":12}
+{"kind":"review","s":"fn:009CDB2C","h":{"body":"fd7c79e14256","use":"bb4288c8bb45","names":"201113cca46e"},"n":14}
+{"kind":"review","s":"fn:009D960B","h":{"body":"c05079a247ef","use":"4ddd00f271c3","names":"a19f043514ca"},"n":15}
+{"kind":"review","s":"fn:009C3623","h":{"body":"662df22a51c4","use":"d2438e11f679","names":"571fa087daec"},"n":24}
+{"kind":"review","s":"fn:009C48D2","h":{"body":"606780149db8","use":"a3a4312a7eaa","names":"7fe279bca6f8"},"n":24}
+{"kind":"review","s":"fn:008FECF8","h":{"body":"990faf425892","use":"6876d6c41b8d","names":"654b6ce41363"},"n":12}
+{"kind":"review","s":"fn:008FE63A","h":{"body":"5237f5f8fe09","use":"376e213f2a09","names":"b6592ce83c16"},"n":12}
+{"kind":"review","s":"fn:009393BD","h":{"body":"85ee94b04b69","use":"4b9428b866a6","names":"1af585e31db1"},"n":12}
+{"kind":"review","s":"fn:009006D0","h":{"body":"e28388ba459f","use":"171d81903ba7","names":"ed45fd2639dc"},"n":11}
+{"kind":"review","s":"fn:009006BB","h":{"body":"87947a812bec","use":"bfe87a4c17ed","names":"e8b34fcacf49"},"n":13}
+{"kind":"review","s":"fn:00893D68","h":{"body":"3fa9da47f019","use":"c92d86487267","names":"f37590748605"},"n":17}
+{"kind":"review","s":"fn:00940508","h":{"body":"4369ba6f6701","use":"08b91e474922","names":"72cde85bb1d0"},"n":15}
+{"kind":"review","s":"fn:0092E3FC","h":{"body":"6cb40da8d0f8","use":"11c8b4e2ecd2","names":"6fca39b58c3f"},"n":23}
+{"kind":"review","s":"fn:0092D055","h":{"body":"2d1527b34bf8","use":"07dd9bf8b647","names":"53d391c4a3af"},"n":9}
+{"kind":"review","s":"fn:008F9DFD","h":{"body":"e99455b52a5a","use":"ce2137bb9749","names":"38fcd0f32736"},"n":23}
+{"kind":"review","s":"fn:00892792","h":{"body":"2c23fee69c79","use":"5ba8e2d946f2","names":"35935d55cd89"},"n":22}
+{"kind":"review","s":"fn:0093FA21","h":{"body":"49fa81f44b7d","use":"d3f80f16bb5d","names":"422856d3a2a0"},"n":15}
+{"kind":"review","s":"fn:0093F012","h":{"body":"c115c89d3bc5","use":"e6bd4a661d6c","names":"16ce2c3ace47"},"n":15}
+{"kind":"review","s":"fn:0093ED1E","h":{"body":"8931f6b9e331","use":"ef4cda4f2ec6","names":"0c29a3e6a358"},"n":14}
+{"kind":"review","s":"fn:0093F022","h":{"body":"d0f0259679b8","use":"e6625f6cd27a","names":"2be313b78ae0"},"n":23}
+{"kind":"review","s":"fn:009186E7","h":{"body":"083032db120c","use":"af7e41182dab","names":"d5ced2de8010"},"n":20}
+{"kind":"review","s":"fn:00923E28","h":{"body":"e8094d0ca34c","use":"0a69cedec70e","names":"97aec69bec01"},"n":21}
+{"kind":"review","s":"fn:00928FDD","h":{"body":"8a50dfe34309","use":"e6f1ba95ee5b","names":"5374ec296ca9"},"n":20}
+{"kind":"review","s":"fn:00920A69","h":{"body":"7a3e226551dd","use":"e0647b00f4c8","names":"78cb2acd77dc"},"n":18}
+{"kind":"finding","id":"Fab4a278c13","s":"fn:00920A69","rule":"type-wrong-basic","quote":"return ReleaseMutex(data->mutex) != FALSE;","at":[7,10],"sure":"low","note":"Result is only 0 or 1 but declared uint32_t"}
+{"kind":"review","s":"fn:0092B2FB","h":{"body":"5a2261f10417","use":"f45c374292f5","names":"f99520558a02"},"n":23}
+{"kind":"review","s":"fn:0092B276","h":{"body":"41dddee7dcce","use":"b4b4a3acd3e0","names":"cf4d3e747d58"},"n":22}
+{"kind":"review","s":"fn:0092B9BB","h":{"body":"ef4506dad2ff","use":"b84cf2a3c771","names":"bdce6387489b"},"n":15}
+{"kind":"review","s":"fn:00930630","h":{"body":"42afe18f345d","use":"d7f423e31c79","names":"2b59aa01994b"},"n":14}
+{"kind":"review","s":"fn:008D2ACB","h":{"body":"d67dbd73220b","use":"477e68e2b128","names":"a2246a33a190"},"n":15}
+{"kind":"review","s":"fn:008D3651","h":{"body":"54dabc02be41","use":"c5234677bb27","names":"e7c5c21f9aff"},"n":19}
+{"kind":"review","s":"fn:009D7E63","h":{"body":"f69084806abc","use":"05690fc3c880","names":"66765c2884e1"},"n":16}
+{"kind":"review","s":"fn:0093072D","h":{"body":"6fbcb14f0197","use":"8d8d0ef5fe2f","names":"243ad11ac5af"},"n":21}
+{"kind":"review","s":"fn:009205C9","h":{"body":"fc5e7be3e5c2","use":"dbdf5ad75479","names":"cf01b7421b1e"},"n":16}
+{"kind":"review","s":"fn:00920782","h":{"body":"2704b54c1ae4","use":"d09c3c10ee6f","names":"1cc2d34f4d68"},"n":17}
+{"kind":"review","s":"fn:00932E47","h":{"body":"f33fcd27d999","use":"9a2164e6a69e","names":"6ba2a7a4e925"},"n":16}
+{"kind":"review","s":"fn:0088FEF8","h":{"body":"e28388ba459f","use":"fe2664c84568","names":"9506b27d536a"},"n":11}
+{"kind":"review","s":"fn:0093899F","h":{"body":"2d3a0fae9c8b","use":"857a22052839","names":"93daea015c14"},"n":22}
+{"kind":"review","s":"fn:00967B1A","h":{"body":"62a48275d62f","use":"c207d9518204","names":"0483846eddc8"},"n":15}
+{"kind":"review","s":"fn:0093ADAA","h":{"body":"63241e4028b2","use":"45e45313f833","names":"3671e97e9f3a"},"n":20}
+{"kind":"review","s":"fn:0093E482","h":{"body":"b20ce7a8dcd8","use":"99c894161582","names":"8e2f31eeeced"},"n":13}
+{"kind":"review","s":"fn:0093A8B5","h":{"body":"a7856f8df927","use":"7349a3d6b316","names":"d94a56762419"},"n":16}
+{"kind":"review","s":"fn:0093AE78","h":{"body":"74eda967038a","use":"759112bf771f","names":"df9085766924"},"n":22}
+{"kind":"review","s":"fn:00878BF8","h":{"body":"ed7affd3f04a","use":"e112b791540b","names":"915af332d032"},"n":22}
+{"kind":"review","s":"fn:0090CE9E","h":{"body":"dc76ab46cafd","use":"e1213666ee77","names":"9714f59130f2"},"n":13}
+{"kind":"review","s":"fn:009CA9FA","h":{"body":"73cb37ea7990","use":"aae6aa5dc171","names":"26ffd267b3e0"},"n":13}
+{"kind":"review","s":"fn:0090D424","h":{"body":"2b956142aadb","use":"0ffd843414a8","names":"7e1a835282cc"},"n":23}
+{"kind":"finding","id":"Fbed00e20a2","s":"fn:0090D424","rule":"ub-accidental","quote":"f20(*(u32 *)&m1)","at":[11,10],"sure":"high","note":"Reads map as u32, before m1 is constructed"}
+{"kind":"review","s":"fn:0094A892","h":{"body":"9f1abefbd6e2","use":"0b530647ddac","names":"46c65d706987"},"n":13}
+{"kind":"review","s":"fn:0086D970","h":{"body":"6cdd916bd542","use":"9b645e43a70b","names":"fad4a9a135c8"},"n":24}

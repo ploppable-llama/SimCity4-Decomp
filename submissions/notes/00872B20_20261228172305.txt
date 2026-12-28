@@ -1,1 +1,0 @@
-00872B20	alfrothull	Second vc70 pass: copies of the parameters at the top, an inline setter or ratio helper, a local params copy and a small local array give 0.417 to 0.800, none better than 0.306.

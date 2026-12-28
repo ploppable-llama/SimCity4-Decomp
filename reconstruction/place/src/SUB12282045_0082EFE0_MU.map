@@ -1,0 +1,6 @@
+# COMDATs of src/game/_unsorted/SUB12282045_0082EFE0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?erase@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEPAMPAM0@Z
+R __real@3fb0000000000000
+R __real@40c00000
+R __real@40400000

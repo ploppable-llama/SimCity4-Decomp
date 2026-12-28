@@ -1,4 +1,3 @@
-//@@block 007A2740
 #include <vector>
 #include <numeric>
 #include <algorithm>
@@ -66,7 +65,7 @@ struct cISTETerrain_007A2740
 	virtual int GetCellCountX();                      // +0x174
 	virtual int GetCellCountZ();                      // +0x178
 };
-struct tCell_007A2740 { int x, z; tCell_007A2740(int cellX, int cellZ) : x(cellX), z(cellZ) {} };
+typedef std::pair<int, int> tCell_007A2740;   // x, z
 struct cMarkedCells_007A2740
 {
 	char pad_0x00[0x10];
@@ -115,9 +114,8 @@ void FillPixels_007A2740(char *target, unsigned long color, int count);   // 0x9
 
 // codegen-only: noinline bodies of the callees are visible, as in the original's
 // source file, so that cl sees that the grids do not escape (their row pointers
-// then stay in registers up to the destructor). They follow the callees' code
-// (0x79EB40, 0x79EFD0, and the drafts of 0x79FEF0, 0x7A00B0, 0x79ED90, 0x79F230,
-// 0x7A1020 and 0x7A1120) but are not byte-verified here.
+// then stay in registers up to the destructor). 0x7A1120 is exact here; the others (0x79EB40, 0x79EFD0,
+// 0x79FEF0, 0x7A00B0, 0x79ED90, 0x79F230 and 0x7A1020) follow the callees' code but are not byte-verified here.
 inline __declspec(noinline) void ResampleGrid_007A2740(cUint8Grid_007A2740 *target, cUint8Grid_007A2740 *source)   // 0x79EB40
 {
 	int sourceRows = source->size();
@@ -474,7 +472,9 @@ inline __declspec(noinline) void DrawGrid_007A2740(cSint8Grid_007A2740 *grid, in
 	}
 }
 
-inline __declspec(noinline) void FindMarkedCells_007A2740(cSint8Grid_007A2740 *grid, int rowCount, int columnCount, unsigned long *colors, unsigned char threshold,
+#pragma code_seg(".text$007A1120")
+// codegen-only: static; with external linkage the code differs from the binary.
+static __declspec(noinline) void FindMarkedCells_007A2740(cSint8Grid_007A2740 *grid, int rowCount, int columnCount, unsigned long *colors, unsigned char threshold,
 	std::vector<tCell_007A2740> *cells, std::vector<unsigned long> *cellColors)   // 0x7A1120
 {
 	for (int x = 0; x < rowCount; ++x)
@@ -495,6 +495,7 @@ inline __declspec(noinline) void FindMarkedCells_007A2740(cSint8Grid_007A2740 *g
 		}
 	}
 }
+#pragma code_seg()
 
 struct cSC4WinMapView_007A2740
 {
@@ -602,3 +603,6 @@ void cSC4WinMapView_007A2740::DisplayGrid(cSint8Grid_007A2740 *grid, cISC4MapVie
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: alfrothull; model claude-opus-5-6
+// merge-into: src/game/cSC4WinMapView/SUB12220154_007A2740_MU.cpp
+// merge-vas: 007A1120

@@ -19,6 +19,7 @@
     ./sc4 submit <file.cpp> <VA> [VA ...] [--author NAME] [--model MODEL] [--fixes-bug WHAT] [--merge]
                  [--replaces-volatile WHY] [--with-caller VA] [--dry-run]
                                         file a match (or an improved near miss) under submissions/
+    ./sc4 review <command>              structural review: next, record, status, list, progress, history (docs/structural-review.md)
     ./sc4 status                        headline progress numbers
     ./sc4 readme                        regenerate README.md and its charts
     ./sc4 integrate [--dry-run]         integrator only: merge submissions into the build
@@ -396,6 +397,19 @@ def cmd_claims(a):
     """Advisory work claims (tools/claims.py): status | list | busy | check VA.. | claim VA.. | done VA.. | abandon VA.. | prune [--dry-run]"""
     import claims
     return claims.main(list(a))
+
+
+def cmd_review(a):
+    """Structural review notes (tools/struct_notes.py): next | record | verdict | status | list | progress | check | rules
+    Issues over time (tools/struct_history.py): history [show | update | rebuild]; sample estimate (tools/lint_estimate.py): estimate"""
+    if a[:1] == ['history']:
+        import struct_history
+        return struct_history.main(list(a[1:]))
+    if a[:1] == ['estimate']:
+        import lint_estimate
+        return lint_estimate.main(list(a[1:]))
+    import struct_notes
+    return struct_notes.main(list(a))
 
 
 def cmd_note(a):
@@ -2022,16 +2036,33 @@ def cmd_status(a):
     return OK
 
 
+def struct_row(limit=150):
+    """Today's row of work/struct_history.tsv (tools/struct_history.py). Never fails: on any trouble, or after
+    `limit` seconds, it warns and the table, and with it the README's structural figures, stay as they were."""
+    log = os.path.join(LOCAL, 'struct_history.log')          # a file: a pipe could be held open by a child process
+    try:
+        with open(log, 'w', encoding='utf-8') as f:
+            r = subprocess.run([PY, os.path.join(TOOLS, 'struct_history.py'), 'update'], cwd=ROOT, stdin=subprocess.DEVNULL,
+                               stdout=f, stderr=subprocess.STDOUT, timeout=limit)
+        with open(log, encoding='utf-8', errors='replace') as f:
+            text = f.read().strip()
+        text = text.splitlines()[-1] if text else ''
+        print(text if r.returncode == 0 else 'WARNING: structural figures are the old ones: ' + text[-300:])
+    except (OSError, subprocess.SubprocessError) as e:
+        print('WARNING: structural figures are the old ones: %s' % str(e)[-300:])
+
+
 def cmd_readme(a):
     """One step for README.md and every progress graph: refresh the burndown data
     (work/burn/daily.tsv, the trend chart's source: integrated bytes by the day each
-    source file last changed) and then regenerate README.md plus
-    docs/img/progress_regions.svg and progress_trend.svg."""
+    source file last changed) and the structural issues of today (work/struct_history.tsv), then
+    regenerate README.md plus docs/img/progress_*.svg and structure_*.svg."""
     q = subprocess.run([PY, os.path.join(WORK, 'burn', 'mk.py')], cwd=ROOT, capture_output=True, text=True)
     if q.returncode != 0:
         print('burndown data not refreshed (work/burn/mk.py failed): ' + (q.stdout + q.stderr).strip()[-300:])
     else:
         print((q.stdout or '').strip().splitlines()[-1] if (q.stdout or '').strip() else '')
+    struct_row()
     p = run([PY, os.path.join(TOOLS, 'mkreadme.py')] + a)
     print((p.stdout + p.stderr).strip())
     return OK if p.returncode == 0 else FAILED
@@ -2179,7 +2210,7 @@ def cmd_release(a):
 
 cmd_submit.__doc__ = _cmd_submit.__doc__
 
-COMMANDS = {'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
+COMMANDS = {'review': cmd_review, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
             'note': cmd_note, 'release': cmd_release, 'status-of': cmd_status_of,
             'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
             'integrate': cmd_integrate}

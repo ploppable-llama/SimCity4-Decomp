@@ -1,1 +1,0 @@
-0086F9B0	alfrothull	Not tried in C++: hand-written assembly (pushfd/popfd CPUID test). Needs the SC4_SUPPORTS_ guard form or stays as it is.

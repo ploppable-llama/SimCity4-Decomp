@@ -1,1 +1,0 @@
-0086FBF0	anonymous	Inline assembly in a C function, cannot come from C++: pointers and count are read once into ecx/esi/edi, 'sub ecx,1 / je / jmp' loop, 8 fild with one fxch st(7), and an unused local (push ecx, leave).

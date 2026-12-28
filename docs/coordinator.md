@@ -123,3 +123,12 @@ for matching; test a model change on a pilot with a stated bar first.
    submissions are filed.
 4. Compare lanes: stop the spent ones, scale the best, pilot one new idea.
 5. Report to the human director: figures, cost, decisions, open questions.
+
+## 7. Pull requests and the structural stage
+
+- **Pull requests may not touch `structural/`, `tools/` or `docs/`** (nor `reconstruction/` and `work/`, as before): they add files under
+  `submissions/` only. Rules, review records and the tools that read them decide what counts as an issue, so only the maintainers change them. Ask for
+  the change to be taken out, or take the good parts over yourself after reading them.
+- Structural review is run by the maintainers for now ([`structural-review.md`](structural-review.md)). Do not brief outside workers for it.
+- `./sc4 readme`, and so every integration, adds the day's row to `work/struct_history.tsv`: commit it with the README. A warning that the
+  rules changed means that the table needs `python tools/struct_history.py rebuild`.

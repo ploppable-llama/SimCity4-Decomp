@@ -1,0 +1,241 @@
+# Functions, control flow and expressions (requirements 21-32), files and portability.
+
+[[rule]]
+id = "flow-goto"
+version = 1
+title = "goto"
+requirement = { 26 = "Structured control flow" }
+subjects = ["fn"]
+check = "script"
+detector = "goto"
+precision = "12/12"
+feeds = "flow-unstructured"
+fix = "See flow-unstructured."
+
+[[rule]]
+id = "steer-wrapper"
+version = 1
+title = "Generator locals and wrappers (c_44, W_prmw)"
+requirement = { 28 = "No code whose only purpose is to steer the compiler" }
+subjects = ["fn"]
+check = "script"
+detector = "generated-local"
+precision = "11/12"
+level = "S1"
+gate = true
+fix = "Find the type or inline function that gives the same code."
+
+[[rule]]
+id = "steer-self-assign"
+version = 1
+title = "Self-assignment or double negation"
+requirement = { 28 = "No code whose only purpose is to steer the compiler" }
+subjects = ["fn"]
+check = "script"
+detector = "self-assign"
+precision = "8/12 to 12/12"
+feeds = "steer-code"
+fix = "Remove it."
+
+[[rule]]
+id = "steer-bare-block"
+version = 1
+title = "Bare scope block"
+requirement = { 28 = "No code whose only purpose is to steer the compiler" }
+subjects = ["fn"]
+check = "script"
+detector = "bare-block"
+precision = "9/12"
+feeds = "steer-code"
+fix = "Often an inlined helper: extract it."
+
+[[rule]]
+id = "hard-volatile"
+version = 1
+title = "volatile"
+requirement = { 29 = "`volatile` only with evidence" }
+subjects = ["fn"]
+check = "script"
+detector = "volatile"
+precision = "20/20"
+level = "S1"
+gate = true
+fix = "Remove it, or have it accepted with the evidence."
+
+[[rule]]
+id = "hard-asm"
+version = 1
+title = "Inline assembly"
+requirement = { 30 = "No inline assembly" }
+subjects = ["fn"]
+check = "script"
+detector = "asm"
+precision = "12/12"
+level = "S1"
+gate = true
+fix = "C++, or the central header with a portable alternative."
+
+[[rule]]
+id = "name-generated"
+version = 1
+title = "Decompiler types or names (undefined4, iVar3, param_1)"
+requirement = { 31 = "Locals have one purpose, the narrowest scope and a real type" }
+subjects = ["fn"]
+check = "script"
+detector = "ghidra-name"
+precision = "~100%"
+level = "S1"
+gate = true
+fix = "Real types, and names for what the value holds."
+
+[[rule]]
+id = "note-tool-marker"
+version = 1
+title = "Tool markers and submission lines in comments"
+requirement = { 53 = "No working notes in the source" }
+subjects = ["file"]
+check = "script"
+detector = "tool-marker"
+precision = "100%"
+level = "S2"
+gate = true
+fix = "Delete them (mechanical)."
+
+[[rule]]
+id = "port-win32-include"
+version = 1
+title = "Windows or DirectX header included"
+requirement = { 54 = "Platform code is contained" }
+subjects = ["file"]
+check = "script"
+detector = "win32-include"
+precision = "not measured"
+fix = "Only in platform files. Counted, not a fault by itself until platform files are listed."
+
+[[rule]]
+id = "flow-unstructured"
+version = 2
+title = "Control flow a programmer would have written differently"
+requirement = { 26 = "Structured control flow" }
+subjects = ["fn"]
+check = "agent"
+facet = "body"
+level = "S1"
+ask = "Is a loop or switch disguised?"
+report = "An endless loop whose first or last statement is the exit test; a do-while behind an if that repeats its condition; goto that forms a loop, a break or an else; three or more exclusive tests of one integer or enum value against constants (a switch)."
+skip = "A do-while whose body must run once. A single cleanup exit by goto. String comparisons, independent tests. Nesting or a missing early return. A form you would merely like better."
+example = "if (n != h) { do { ... n = n->next; } while (n != h); }"
+good = "for (n = h->next; n != h; n = n->next) { ... }"
+fix = "for, while or switch."
+
+[[rule]]
+id = "opt-written-out"
+version = 2
+title = "An optimisation written out by hand"
+requirement = { 27 = "Optimisations are undone" }
+subjects = ["fn"]
+check = "agent"
+facet = "body"
+level = "S1"
+ask = "Does the source show the compiler's work instead of the programmer's?"
+report = "Unrolled copies of a loop body; multiply and shift in place of a division; a pointer or counter stepped beside an index that gives the same value; one tail shared by unrelated branches; a value loaded early and kept only to avoid reading it again."
+skip = "Pixel, sound and maths kernels that were tuned by hand. A cached end() or size(). Null-checked pointer adjustments and casts. A goto to a shared return (flow-unstructured)."
+example = "if (n >= 4) { do { a[0]=b[0]; a[1]=b[1]; a[2]=b[2]; a[3]=b[3]; ... } while (...); }"
+good = "for (i = 0; i < n; ++i) a[i] = b[i];"
+fix = "Write the plain operation and let the compiler optimise."
+
+[[rule]]
+id = "steer-code"
+version = 2
+title = "Code whose only purpose is to steer the compiler"
+requirement = { 28 = "No code whose only purpose is to steer the compiler" }
+subjects = ["fn"]
+check = "agent"
+facet = "body"
+level = "S1"
+ask = "Would removing or simplifying this change nothing a reader can see?"
+report = "A copy or alias of a variable or member that saves no call or computation; a test always true or always false, with no call in between that could change it; an unused local; a store overwritten before any read; a bare block whose removal causes no name clash; a comma expression or cast without effect; an empty tag object passed to force a stack slot; noinline or forceinline on a game function or a twin of a function that differs only in that."
+skip = "A cached result of a call or longer expression, or a local that names one. Casts that change the value. Empty portability macros. What a comment explains as needed for the match: report it with sure = low."
+example = "int c = x; if (c) use(x);"
+good = "if (x) use(x);"
+fix = "Simplify. If the match needs it, propose an exception: the cause is usually a type or an inline function."
+
+[[rule]]
+id = "local-reused"
+version = 2
+title = "A local that serves two purposes"
+requirement = { 31 = "Locals have one purpose, the narrowest scope and a real type" }
+subjects = ["fn"]
+check = "agent"
+facet = "body"
+level = "S1"
+ask = "Does one variable hold unrelated values in turn, as a register would?"
+report = "A variable assigned a second, unrelated value; a parameter overwritten to serve as a counter or temporary of another meaning."
+skip = "Accumulators, cursors and loop variables. A parameter clamped or advanced in its own meaning. A buffer or out-parameter refilled with the same kind of value. A local declared at the top of the function: only its use matters."
+example = "int n = a->Count(); ... n = b->Height();"
+good = "int count = ...; int height = ...;"
+fix = "One variable per value."
+
+[[rule]]
+id = "ub-accidental"
+version = 2
+title = "Accidental undefined behaviour"
+requirement = { 32 = "No accidental undefined behaviour" }
+subjects = ["fn"]
+check = "agent"
+facet = "use"
+level = "S1"
+ask = "Does the code read something uninitialised, break aliasing, return nothing or run past an array?"
+report = "A path on which a variable is read before it is set; a non-void function that can end without return; an object read through a pointer to an unrelated basic type; an index outside a declared array (often a missing member); a test that detects signed overflow after it happened (v + d < v)."
+skip = "Class-to-class casts (obj-by-hand). Raw member offsets (script). The known float-to-integer trick (add 12582912.0f, read as int). Allocator page masks. A bug of the original that a comment names. An empty tag object passed without a value."
+example = "int r; if (a) r = 1; return r;"
+good = "int r = 0; ..."
+fix = "Correct the declaration that causes it, or mark a real original bug."
+
+[[rule]]
+id = "inline-not-extracted"
+version = 2
+title = "An inlined helper left in place"
+requirement = { 21 = "Inlined functions are extracted" }
+subjects = ["fn"]
+check = "agent"
+facet = "body"
+level = "S2"
+ask = "Does the function repeat a group of statements, or hold one that is clearly the body of a small member function?"
+report = "Two or more consecutive statements that recur with only the object, a local or an operand changed, so that one helper would replace them; string assignment, or release-and-clear of a counted pointer, written out even once; a whole structure copied, compared or set member by member."
+skip = "A single statement or call. Groups whose steps differ."
+example = "r.left = 0; r.top = 0; r.right = w; r.bottom = h;   (twice)"
+good = "r.Set(0, 0, w, h);"
+fix = "Name the helper's class in the note; use group to link the same helper in other functions."
+
+[[rule]]
+id = "lib-container-by-hand"
+version = 2
+title = "A library container or algorithm imitated"
+requirement = { 23 = "Templates are templates" }
+subjects = ["fn"]
+check = "agent"
+facet = "use"
+level = "S2"
+ask = "Is this std::vector, list, map, set, string or an algorithm in disguise?"
+report = "Separate nodes with next and prev or left, right, parent walked, linked or freed by hand; three pointers used as begin, end and capacity; a pure find, copy or remove loop over raw nodes or pointers; a private copy of std::min, max or swap. A function that is itself library code (container, stream, locale): once, quote its signature, note \"library-instance\"."
+skip = "Intrusive lists and pointer-plus-count arrays of the game itself. A loop over real library iterators whose body does other work."
+example = "q->prev = p; p->next = q; Free(n);"
+good = "items.erase(it);"
+fix = "Use the container."
+
+[[rule]]
+id = "port-open-language"
+version = 2
+title = "Relies on what the language leaves open"
+requirement = { 60 = "No reliance on what the language leaves open", 59 = "File and network formats are independent of memory layout" }
+subjects = ["fn"]
+check = "agent"
+facet = "use"
+level = "P"
+ask = "Would another compiler, byte order or 64-bit target change the result?"
+report = "A structure read from or written to a file or network as raw memory; two side effects on one object in one expression; a char used as a signed or unsigned number where it matters; pointer size 4 used as a number (n * 4 for pointers, p + 4 to skip one)."
+skip = "A pointer kept in an int (type-wrong-basic only). Win32 or DirectX code. int assumed to have 32 bits."
+example = "stream->Read(&header, sizeof(header));"
+good = "header.count = stream->ReadUint32LE();"
+fix = "Explicit widths and byte order, or mark the structure as a file format."

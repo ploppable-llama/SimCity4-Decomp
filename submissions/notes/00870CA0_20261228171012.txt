@@ -1,1 +1,0 @@
-00870CA0	alfrothull	vc70 instead of the game compiler: rel 0.134 -> 0.102. Everything matches except the known leftover: the original pushes ebx, ebp and esi before the patch == 0 return, vc70 after it (and the pop order that follows from it). if/else, do-while(0) with break and result = -8 forms do not move the pushes.

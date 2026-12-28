@@ -1,17 +1,22 @@
+// @place 00A72620 _$E1
+// @place 00A7B390 _$E2
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
-// atexit destructor of a static array of six strings
-extern cRZString DAT_00b21b08_00A7B390[6];
-#pragma code_seg(".text$00A7B390")
-void __cdecl FUN_00a7b390_00A7B390()
+
+// texture names of the skywriting trails, one per colour; the compiler makes the
+// initialiser (00A72620) and the destructor loop registered with atexit (00A7B390)
+#pragma code_seg(".text$00A72620")
+static cRZString skywritingTextures[6] =
 {
-	cRZString *p = DAT_00b21b08_00A7B390 + 6;
-	int n = 6;
-	do
-	{
-		--p;
-		p->cRZString::~cRZString();
-	} while (--n);
-}
+	"skywritingwhite",
+	"skywritingyellow",
+	"skywritinggreen",
+	"skywritingblue",
+	"skywritingpurple",
+	"skywritingred"
+};
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.5
+// submitted: alfrothull; model claude-opus-5-6
+// merge-into: src/game/_unsorted/SUB12192322_00A7B390_MU.cpp
+// merge-vas: 00A72620

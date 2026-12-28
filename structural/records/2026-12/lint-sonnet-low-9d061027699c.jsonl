@@ -1,0 +1,724 @@
+{"kind":"batch","v":1,"by":"lint-sonnet-low","on":"2026-12-28","rules":{"decl-untrue":2,"flow-unstructured":2,"inline-not-extracted":2,"lib-container-by-hand":2,"local-reused":2,"obj-by-hand":2,"opt-written-out":2,"port-open-language":2,"raii-release":2,"steer-code":2,"type-magic-number":2,"type-wrong-basic":2,"ub-accidental":2}}
+{"kind":"review","s":"fn:0044BDB0","h":{"body":"02e08885dec4","use":"8dd2afb1612c","names":"76513387c894"},"n":278}
+{"kind":"finding","id":"F2d07e98f8a","s":"fn:0044BDB0","rule":"obj-by-hand","quote":"if (m) pf = ((PFC*)m)->FUN_0097212d(); else pf = 0;","at":[20,23],"sure":"high","note":"New-expression written as allocate, test, construct."}
+{"kind":"finding","id":"Fdfd5c2a57e","s":"fn:0044BDB0","rule":"inline-not-extracted","quote":"s.b = (char*)FUN_0090cf54(8); s.e = s.b; s.c = s.b + 8; *s.b = 0;","at":[102,38],"sure":"high","note":"String construction and cleanup written out."}
+{"kind":"finding","id":"Feb838df4c1","s":"fn:0044BDB0","rule":"type-magic-number","quote":"FUN_0090ffb1(m3a4->f4ac, 0, 0x40);","at":[64,11],"sure":"high","note":"Literal size of the declared array f4ac."}
+{"kind":"finding","id":"Feef690682a","s":"fn:0044BDB0","rule":"raii-release","quote":"pf->AddRef();","at":[43,6],"sure":"medium","note":"Manual AddRef and Release around the use."}
+{"kind":"finding","id":"F59634bfe8f","s":"fn:0044BDB0","rule":"port-open-language","quote":"r.w->Write(m3a4, 0x1734);","at":[219,11],"sure":"medium","note":"Structure written out as raw memory."}
+{"kind":"review","s":"fn:004499F0","h":{"body":"61c1a5e8a1bd","use":"ed79cc74895c","names":"43be9e134677"},"n":90}
+{"kind":"finding","id":"F0c7b1a073b","s":"fn:004499F0","rule":"type-wrong-basic","quote":"virtual int HasMessages();","at":[114,6],"sure":"low","note":"Result only used as a condition."}
+{"kind":"review","s":"fn:0044A1C0","h":{"body":"c98cee8a6788","use":"a42b3e166d7c","names":"c3cef43defad"},"n":264}
+{"kind":"finding","id":"Fdbbb7cb7c8","s":"fn:0044A1C0","rule":"raii-release","quote":"if (msg) msg->AddRef();","at":[230,10],"sure":"medium","note":"Manual AddRef and Release around the post."}
+{"kind":"review","s":"fn:00451C30","h":{"body":"5b81bee71bd1","use":"ab02e8112f90","names":"543bc0062211"},"n":390}
+{"kind":"finding","id":"F91e5bec6a6","s":"fn:00451C30","rule":"raii-release","quote":"q->AddRef();","at":[105,6],"sure":"medium","note":"Manual AddRef and Release around the post."}
+{"kind":"finding","id":"F09d20daf85","s":"fn:00451C30","rule":"flow-unstructured","quote":"if (sel == 0x2ab5c431)","at":[151,6],"sure":"high","note":"Three exclusive constant tests of sel form a switch."}
+{"kind":"finding","id":"Fb3a27cc41e","s":"fn:00451C30","rule":"decl-untrue","quote":"bool DoMessage(int* m)","at":[422,7],"sure":"medium","note":"Message object declared as int pointer, slots cast to objects."}
+{"kind":"finding","id":"F566ad09df9","s":"fn:00451C30","rule":"type-wrong-basic","quote":"int AddCodePlugins(AppStr&);","at":[439,7],"sure":"medium","note":"Result used only as a condition."}
+{"kind":"finding","id":"F8dc1724c4b","s":"fn:00451C30","rule":"steer-code","quote":"AppRef r(new AppMsg); q = r;","at":[335,11],"sure":"low","note":"Extra wrapper and block only to set q."}
+{"kind":"review","s":"fn:004543B0","h":{"body":"9b22bf7b11cb","use":"97f71b1b3bbb","names":"0ef6e5812a01"},"n":160}
+{"kind":"review","s":"fn:00454C10","h":{"body":"4b73b5f0f9c6","use":"737d71911709","names":"1cd77f226848"},"n":104}
+{"kind":"finding","id":"F3085a1c78e","s":"fn:00454C10","rule":"type-magic-number","quote":"cSLString question(0x6a231eaa, 0x2a56cda8, 1);","at":[31,10],"sure":"low","note":"Same group id written twice."}
+{"kind":"review","s":"fn:005811F0","h":{"body":"ba7f48fec733","use":"186fd0004d43","names":"3335cff100a4"},"n":86}
+{"kind":"finding","id":"F1eb58da060","s":"fn:005811F0","rule":"obj-by-hand","quote":"if (!(DAT_00b22bd8_005811F0_005811F0 & 1)) {","at":[13,10],"sure":"high","note":"Function-local static guard and atexit written by hand."}
+{"kind":"finding","id":"Fbdac28ec1f","s":"fn:005811F0","rule":"inline-not-extracted","quote":"out->Assign(DAT_00b22bc4_005811F0_005811F0.b, DAT_00b22bc4_005811F0_005811F0.e, &tag);","at":[65,16],"sure":"high","note":"Inlined string assignment with self-check."}
+{"kind":"finding","id":"Fd177af8792","s":"fn:005811F0","rule":"obj-by-hand","quote":"vt= &g_a80810;","at":[235,5],"sure":"high","note":"Helper class stores the vtable by hand."}
+{"kind":"review","s":"fn:004E1DA0","h":{"body":"d37f5ce030b1","use":"18cd66d6361a","names":"08da9d8a94a8"},"n":90}
+{"kind":"finding","id":"F358eae3e57","s":"fn:004E1DA0","rule":"obj-by-hand","quote":"G113B *b = r ? r->Ctor() : 0;","at":[19,14],"sure":"high","note":"Allocation and constructor call spelled out."}
+{"kind":"finding","id":"F2170d4c221","s":"fn:004E1DA0","rule":"raii-release","quote":"if (b) b->Release();","at":[54,10],"sure":"high","note":"Same reference released on both exits."}
+{"kind":"review","s":"fn:004E1E10","h":{"body":"bf74eea844d2","use":"e90f060e5af8","names":"ec1ffa552b94"},"n":148,"unsure":["lib-container-by-hand"]}
+{"kind":"finding","id":"F2119077b04","s":"fn:004E1E10","rule":"flow-unstructured","quote":"do {","at":[74,2],"sure":"high","note":"do-while behind an if repeating its condition."}
+{"kind":"finding","id":"Fe8d9d612ff","s":"fn:004E1E10","rule":"steer-code","quote":"(*(int* volatile*)&s->vb)[i] = 0;","at":[76,19],"sure":"low","note":"volatile cast only steers code generation."}
+{"kind":"finding","id":"F579e949676","s":"fn:004E1E10","rule":"obj-by-hand","quote":"(Sys15*)((char*)this - 4)","at":[31,13],"sure":"medium","note":"Second class viewing the same object."}
+{"kind":"review","s":"fn:005DAFF0","h":{"body":"6f73a6886564","use":"543f23584f44","names":"6c919f37e9c5"},"n":94}
+{"kind":"finding","id":"F65d2656191","s":"fn:005DAFF0","rule":"lib-container-by-hand","quote":"for (gm12LN *n = h->next; n != h; n = n->next) c++;","at":[27,23],"sure":"medium","note":"std::list nodes walked and counted by hand."}
+{"kind":"review","s":"fn:004E78E0","h":{"body":"baa73aaa7e63","use":"8655f72268da","names":"021b820391e1"},"n":162}
+{"kind":"finding","id":"F7e2de22679","s":"fn:004E78E0","rule":"inline-not-extracted","quote":"n = b.size(); v2.resize(n, false);","at":[81,17],"sure":"high","note":"Size, resize, loop group repeated three times."}
+{"kind":"review","s":"fn:004E7A60","h":{"body":"d0c4440423f3","use":"b5b8c7dc6a31","names":"06ae420cbed1"},"n":30}
+{"kind":"finding","id":"Fb8759a28ef","s":"fn:004E7A60","rule":"obj-by-hand","quote":"D4E76E0(); Free5E5620(this);","at":[17,9],"sure":"medium","note":"Destructor and delete spelled out."}
+{"kind":"review","s":"fn:004E7A90","h":{"body":"00f4f1efd318","use":"fbda2af73e39","names":"104f0f7697c0"},"n":1007}
+{"kind":"finding","id":"Fe11f2b73fc","s":"fn:004E7A90","rule":"type-wrong-basic","quote":"char Layer::ReadTuning","at":[0,4],"sure":"medium","note":"Result is only 0 or 1."}
+{"kind":"finding","id":"Fc69dfabe04","s":"fn:004E7A90","rule":"obj-by-hand","quote":"s.v = &vt_RZS;","at":[447,7],"sure":"high","note":"Vtable stored by hand to build a local."}
+{"kind":"finding","id":"F6338856823","s":"fn:004E7A90","rule":"lib-container-by-hand","quote":"s.b = m; s.e = m; s.c = m + 8;","at":[422,20],"sure":"high","note":"String begin, end, capacity managed by hand."}
+{"kind":"finding","id":"Fbd0f739562","s":"fn:004E7A90","rule":"inline-not-extracted","quote":"d->assign(t.b, t.e, &al);","at":[557,16],"sure":"high","note":"String assignment written out."}
+{"kind":"finding","id":"F629e6ac1df","s":"fn:004E7A90","rule":"inline-not-extracted","quote":"M(IVec, 0x208).clear(); PVec(prop, 0x2a3fbde1, &M(IVec, 0x208));","at":[622,26],"sure":"high","note":"Clear then read pair repeated four times."}
+{"kind":"finding","id":"F22f8dafb8b","s":"fn:004E7A90","rule":"raii-release","quote":"if (res) res->Release();","at":[489,10],"sure":"high","note":"res released by hand on both exits."}
+{"kind":"review","s":"fn:004E8C70","h":{"body":"a9b50b864cad","use":"9afbb279b8c2","names":"ae94fb53049b"},"n":66}
+{"kind":"review","s":"fn:004E8720","h":{"body":"a04d8f8e6dd3","use":"2e0034c82b93","names":"3aa678fa7c63"},"n":180}
+{"kind":"finding","id":"F291691929f","s":"fn:004E8720","rule":"type-wrong-basic","quote":"char flag","at":[9,2],"sure":"medium","note":"Used only as a condition."}
+{"kind":"finding","id":"F4440b062a7","s":"fn:004E8720","rule":"inline-not-extracted","quote":"pos.x = DAT_00b21974; pos.y = DAT_00b21974; pos.z = DAT_00b21974;","at":[98,18],"sure":"medium","note":"Whole vector set member by member."}
+{"kind":"review","s":"fn:004E9DA0","h":{"body":"31a3af1c235f","use":"4df595de775a","names":"02b828e1d65f"},"n":351,"unsure":["type-magic-number"]}
+{"kind":"finding","id":"Fdefc0df564","s":"fn:004E9DA0","rule":"inline-not-extracted","quote":"if (cSCPropertyHelp::GetPropertyValue(holder, 0xca19d7ca, sound)) AddOccupantSndInstance(occupant, sound, true);","at":[176,22],"sure":"high","note":"Get property then add or remove recurs repeatedly."}
+{"kind":"finding","id":"Fe7eefc0476","s":"fn:004E9DA0","rule":"flow-unstructured","quote":"if (state == 2 || state == 3) {","at":[199,11],"sure":"medium","note":"Exclusive tests of state should be a switch."}
+{"kind":"review","s":"fn:004EF5D0","h":{"body":"9ad711fe469c","use":"098b14efdd0e","names":"03109f5e6d81"},"n":149}
+{"kind":"review","s":"fn:0048C920","h":{"body":"946d05e9affc","use":"8f3ddf3a2a31","names":"8e31af0b0c5e"},"n":26}
+{"kind":"finding","id":"Faa14e398b9","s":"fn:0048C920","rule":"obj-by-hand","quote":"Del(1);","at":[17,5],"sure":"high","note":"Deleting destructor called with its flag."}
+{"kind":"review","s":"fn:004EE000","h":{"body":"58a4a72db8ea","use":"5b008808686f","names":"1007789bd0f3"},"n":682}
+{"kind":"finding","id":"F6eb391d65e","s":"fn:004EE000","rule":"type-wrong-basic","quote":"char BC::Shutdown()","at":[0,6],"sure":"medium","note":"Result is only 0 or 1."}
+{"kind":"finding","id":"F9bfd64b748","s":"fn:004EE000","rule":"raii-release","quote":"sp.FUN_00430310();","at":[68,6],"sure":"high","note":"Same local cleaned up before each return."}
+{"kind":"finding","id":"Fe5053d5aee","s":"fn:004EE000","rule":"raii-release","quote":"g->AddRef();","at":[587,6],"sure":"medium","note":"AddRef and Release pair around a use."}
+{"kind":"finding","id":"F9a205bd5b5","s":"fn:004EE000","rule":"obj-by-hand","quote":"sp2.FUN_004495c0();","at":[664,6],"sure":"medium","note":"Destructor of local called by hand."}
+{"kind":"finding","id":"F0dcebe993d","s":"fn:004EE000","rule":"obj-by-hand","quote":"(Full *)((char *)this - 0xc)","at":[89,13],"sure":"medium","note":"Cast to a second class viewing this object."}
+{"kind":"finding","id":"Fbe3d21b403","s":"fn:004EE000","rule":"inline-not-extracted","quote":"mc = 0; r->Release();","at":[120,10],"sure":"high","note":"Release-and-clear of counted pointer written out."}
+{"kind":"finding","id":"F9f1ea65dc8","s":"fn:004EE000","rule":"steer-code","quote":"IA * *ps_p = &sp.p;","at":[19,10],"sure":"medium","note":"Needless alias of a member."}
+{"kind":"review","s":"fn:004F18C0","h":{"body":"a83eae24b71d","use":"f8016c2a7eb4","names":"c8d6692d0272"},"n":113}
+{"kind":"finding","id":"Fe94d735a8a","s":"fn:004F18C0","rule":"opt-written-out","quote":"DAT_00b21a20[4] = b->f[4] * a->f[4] * s; DAT_00b21a20[3] = b->f[3] * a->f[3] * s;","at":[7,42],"sure":"medium","note":"Unrolled loop over five elements."}
+{"kind":"review","s":"fn:004F5120","h":{"body":"de81a7c1517f","use":"afae98848f1b","names":"08bbec9094d8"},"n":138}
+{"kind":"finding","id":"F646c8f21dd","s":"fn:004F5120","rule":"inline-not-extracted","quote":"mWin = 0; w->Release();","at":[79,10],"sure":"high","note":"Release-and-clear of counted pointer written out."}
+{"kind":"finding","id":"F817663c4cf","s":"fn:004F5120","rule":"inline-not-extracted","quote":"key.type = 0; key.group = 0x96a006b0; key.instance = 0xca53f06e;","at":[50,18],"sure":"medium","note":"Whole key set member by member."}
+{"kind":"review","s":"fn:004F26D0","h":{"body":"8946f6d0f1ed","use":"2970dcbe35f3","names":"0a722734549a"},"n":39}
+{"kind":"finding","id":"F89936a90ce","s":"fn:004F26D0","rule":"obj-by-hand","quote":"this->G1326RC_4F26D0::~G1326RC_4F26D0();","at":[21,9],"sure":"high","note":"Destructor and delete spelled out."}
+{"kind":"review","s":"fn:004F1F70","h":{"body":"cb94cbeb18d0","use":"7c6ba2cba2d2","names":"4a5434aa6179"},"n":37}
+{"kind":"review","s":"fn:004F2A70","h":{"body":"a5a1728e5fe0","use":"245fd07a7441","names":"bc47e9c1a67c"},"n":72}
+{"kind":"finding","id":"Fa72faaa36c","s":"fn:004F2A70","rule":"steer-code","quote":"if (e)","at":[37,4],"sure":"medium","note":"Address of array element is never null."}
+{"kind":"review","s":"fn:004F2910","h":{"body":"9ab0f9186821","use":"ca2aabb6d989","names":"c6616281e7d1"},"n":238}
+{"kind":"finding","id":"Fd77664e49d","s":"fn:004F2910","rule":"steer-code","quote":"if (info)","at":[28,4],"sure":"medium","note":"Address of array element is never null."}
+{"kind":"finding","id":"F3a0ef00296","s":"fn:004F2910","rule":"type-magic-number","quote":"playlist < 2","at":[13,3],"sure":"high","note":"Bound equals declared array length."}
+{"kind":"finding","id":"F86952aefa2","s":"fn:004F2910","rule":"opt-written-out","quote":"uint32_t firstOffset = 0x8a5e7b50 - property;","at":[93,7],"sure":"medium","note":"Stepped property plus offset duplicates the index i."}
+{"kind":"finding","id":"F53abb426d0","s":"fn:004F2910","rule":"ub-accidental","quote":"*(bool *)&values[2]","at":[206,10],"sure":"medium","note":"uint32 read through a bool pointer."}
+{"kind":"review","s":"fn:004F21B0","h":{"body":"826590df48d2","use":"a6ca7101c015","names":"ba5b09fba683"},"n":62}
+{"kind":"finding","id":"Fde310f0d39","s":"fn:004F21B0","rule":"steer-code","quote":"__declspec(noinline) void","at":[1,5],"sure":"low","note":"noinline on a game function."}
+{"kind":"review","s":"fn:004F6B30","h":{"body":"1765da92cb5b","use":"4f2ad8ff9fb7","names":"c1d102fee4a1"},"n":335}
+{"kind":"finding","id":"Fa4f657585b","s":"fn:004F6B30","rule":"obj-by-hand","quote":"p->~AsInst(); g_asPool_b098a8.Free(p);","at":[295,14],"sure":"high","note":"Delete expression spelled out."}
+{"kind":"finding","id":"F2ede07a1ea","s":"fn:004F6B30","rule":"steer-code","quote":"p = *ii;","at":[283,5],"sure":"medium","note":"Second copy of the pointer already in 'in'."}
+{"kind":"finding","id":"Fe2f6f94573","s":"fn:004F6B30","rule":"steer-code","quote":"if (in)","at":[157,4],"sure":"medium","note":"Always true after in->Remove was called."}
+{"kind":"review","s":"fn:004F51E0","h":{"body":"978c34b8a30b","use":"bb071eb79f47","names":"f24d67eb98e9"},"n":35}
+{"kind":"review","s":"fn:004F5520","h":{"body":"a2bd4cf55783","use":"983b80c6a2d1","names":"bc7f8b0d2097"},"n":51}
+{"kind":"review","s":"fn:005E5BD0","h":{"body":"04cf8cfa409d","use":"0eff863a9f01","names":"1c6b6110276c"},"n":90}
+{"kind":"review","s":"fn:005E5B30","h":{"body":"9c36d5a95057","use":"d88049931378","names":"a3aeafbd84b3"},"n":90}
+{"kind":"review","s":"fn:004FA590","h":{"body":"ba8a325aa097","use":"ba12d043a76e","names":"59d43b86d01e"},"n":132}
+{"kind":"review","s":"fn:004F7D90","h":{"body":"565043250d8a","use":"248aad1f5025","names":"a8bfd47f0389"},"n":124}
+{"kind":"finding","id":"F36c6423bbf","s":"fn:004F7D90","rule":"steer-code","quote":"bool r_148 = false;","at":[24,5],"sure":"low","note":"result local only steers return code"}
+{"kind":"finding","id":"Fe6fff7bd7c","s":"fn:004F7D90","rule":"raii-release","quote":"o->Release();","at":[86,6],"sure":"high","note":"o released on both exits by hand"}
+{"kind":"review","s":"fn:004F8EA0","h":{"body":"557ecff77c75","use":"8262eef538cd","names":"8e713d622640"},"n":56}
+{"kind":"finding","id":"Fd0d100c166","s":"fn:004F8EA0","rule":"steer-code","quote":"G133V * a_3 = &mn;","at":[39,7],"sure":"high","note":"pointer alias of mn saves nothing"}
+{"kind":"review","s":"fn:004FA260","h":{"body":"e6688c1c2384","use":"2f5529789c59","names":"fd37b52307af"},"n":133}
+{"kind":"finding","id":"F93fbf2f0cb","s":"fn:004FA260","rule":"inline-not-extracted","quote":"s->x = x; s->y = y; s->z = z;","at":[73,18],"sure":"low","note":"position set member by member"}
+{"kind":"review","s":"fn:0068C950","h":{"body":"e0db85b30b4c","use":"1f5ae359c1b5","names":"25eccf167715"},"n":514}
+{"kind":"finding","id":"Fc4d8e85d8a","s":"fn:0068C950","rule":"steer-code","quote":"Row6B* c_293 = src->rows;","at":[292,8],"sure":"high","note":"alias of src->rows saves nothing"}
+{"kind":"finding","id":"F77ba4199db","s":"fn:0068C950","rule":"steer-code","quote":"sum >>= s; sum >>= s;","at":[320,10],"sure":"low","note":"shift split in two"}
+{"kind":"review","s":"fn:0068CE00","h":{"body":"cfe0ce68a6d5","use":"5ce4bcda2b8c","names":"140b40eaa9aa"},"n":381}
+{"kind":"finding","id":"F75990adead","s":"fn:0068CE00","rule":"type-wrong-basic","quote":"char CDemand::Fn(ILotC* lot)","at":[0,9],"sure":"medium","note":"plain char used as signed number"}
+{"kind":"finding","id":"Fb4dda1a45c","s":"fn:0068CE00","rule":"inline-not-extracted","quote":"if (avg > 127) r = 127; else if (avg < -127) r = -127; else r = (char)avg;","at":[219,31],"sure":"high","note":"clamp to byte range written twice"}
+{"kind":"review","s":"fn:0068C270","h":{"body":"64a526507d4b","use":"cebe68a052f4","names":"4917a7437103"},"n":494}
+{"kind":"finding","id":"F7bdb6f13a6","s":"fn:0068C270","rule":"steer-code","quote":"sum >>= shift; sum >>= shift;","at":[318,10],"sure":"low","note":"shift split in two"}
+{"kind":"review","s":"fn:005D9430","h":{"body":"d53ab1d183e7","use":"796c791a1465","names":"ec64289dc831"},"n":72,"unsure":["raii-release"]}
+{"kind":"review","s":"fn:00543DB0","h":{"body":"e49285ab82a0","use":"38c56584c9d8","names":"41b9e2c80c55"},"n":40}
+{"kind":"review","s":"fn:00514A00","h":{"body":"e676a7f2665c","use":"e684abdcaab6","names":"8d5b87cd2ad4"},"n":221}
+{"kind":"finding","id":"Fa25d7dbec8","s":"fn:00514A00","rule":"decl-untrue","quote":"RZGetCOMDllDirector();","at":[6,4],"sure":"low","note":"result discarded, then AddCls called without object"}
+{"kind":"review","s":"fn:006CE2C0","h":{"body":"389dbd5e4223","use":"665ad51d4bd7","names":"ffa7595beabd"},"n":28}
+{"kind":"review","s":"fn:00516EC0","h":{"body":"7a3f8b2f0f52","use":"cd0d522800d0","names":"92cbcac152a1"},"n":171}
+{"kind":"review","s":"fn:00515A40","h":{"body":"4eaaee15d1be","use":"36975aac1466","names":"6f9bb08a6609"},"n":56}
+{"kind":"review","s":"fn:00515D20","h":{"body":"b4e3f9162c4d","use":"bfa21bc9ea58","names":"78965a1c8c03"},"n":103}
+{"kind":"finding","id":"F384b77a2e1","s":"fn:00515D20","rule":"steer-code","quote":"int * c_180 = pi1;","at":[40,6],"sure":"high","note":"alias of pi1"}
+{"kind":"finding","id":"Fbcb60b943a","s":"fn:00515D20","rule":"decl-untrue","quote":"extern undefined DAT_00b43cec;","at":[139,4],"sure":"high","note":"byte global is always read as a pointer"}
+{"kind":"review","s":"fn:00518A40","h":{"body":"36513fe49fc1","use":"ea8871642cd0","names":"0c554e92cf46"},"n":74}
+{"kind":"review","s":"fn:0051C140","h":{"body":"a1f5c0ec7661","use":"d5135d7d2e5f","names":"fef4615244d4"},"n":262}
+{"kind":"finding","id":"F1bdcd8aa8f","s":"fn:0051C140","rule":"decl-untrue","quote":"((IPrefs *)m3)->Set(","at":[225,10],"sure":"medium","note":"global declared IMsgSvr but used as IPrefs"}
+{"kind":"finding","id":"F779280087e","s":"fn:0051C140","rule":"inline-not-extracted","quote":"f18 = ((IApp2 *)DAT_00b43cec_0051C140)->Get56(); f18->AddRef();","at":[25,20],"sure":"medium","note":"counted pointer assignment written by hand twice"}
+{"kind":"review","s":"fn:00518A20","h":{"body":"c1bef242d069","use":"0da517fe7cd7","names":"8d8f29ff6f8c"},"n":29}
+{"kind":"review","s":"fn:00470230","h":{"body":"f7e51729df12","use":"bcf0c3100e11","names":"babb0ab8711b"},"n":29}
+{"kind":"review","s":"fn:0051A530","h":{"body":"4e106a13f69a","use":"805a95ebaa04","names":"be7badcd2337"},"n":262,"unsure":["raii-release"]}
+{"kind":"finding","id":"Fea160a7bad","s":"fn:0051A530","rule":"inline-not-extracted","quote":"cRZMessage2Standard *message = new cRZMessage2Standard; message->AddRef();","at":[106,13],"sure":"low","note":"counted message pointer managed by hand"}
+{"kind":"review","s":"fn:0050CB80","h":{"body":"bb67e2e47efa","use":"b1ecc92efa8e","names":"45ec76ecd8b1"},"n":202}
+{"kind":"finding","id":"Fa6ce2aefb3","s":"fn:0050CB80","rule":"lib-container-by-hand","quote":"for (AmNode *n = m->list->next; n != m->list; n = n->next)","at":[77,24],"sure":"medium","note":"std::list walked as raw nodes"}
+{"kind":"finding","id":"F2d44d489d4","s":"fn:0050CB80","rule":"obj-by-hand","quote":"(cSC4AutomataManager*)((char*)this - 8)","at":[14,13],"sure":"high","note":"base-to-derived adjustment done by hand"}
+{"kind":"finding","id":"F53c3a01311","s":"fn:0050CB80","rule":"type-wrong-basic","quote":"char AmSub8::Write(void *s)","at":[0,9],"sure":"medium","note":"only returns 1, a bool"}
+{"kind":"review","s":"fn:00506D50","h":{"body":"f567da2f6096","use":"3156c30f498e","names":"1e1032fe7aae"},"n":77}
+{"kind":"finding","id":"F7bf8d07a53","s":"fn:00506D50","rule":"raii-release","quote":"if (p) p->Release();","at":[62,10],"sure":"low","note":"interface pointer held only for one use"}
+{"kind":"review","s":"fn:004FD2A0","h":{"body":"716f04411238","use":"7a0c3648f44d","names":"047b045551a2"},"n":30}
+{"kind":"review","s":"fn:00505580","h":{"body":"1bb3be431030","use":"34d381b293eb","names":"f3e0e4cbd1f8"},"n":114}
+{"kind":"finding","id":"Fd5487e294d","s":"fn:00505580","rule":"inline-not-extracted","quote":"*arg2 = *(undefined4 *)(arg1 + 0x16c); arg2[1] = *(undefined4 *)(arg1 + 0x170); arg2[2] = *(undefined4 *)(arg1 + 0x174);","at":[19,46],"sure":"high","note":"three-word structure copied member by member, twice"}
+{"kind":"review","s":"fn:0050C990","h":{"body":"3be0201dd30e","use":"d966247d1c10","names":"2ff7d1a2e1e1"},"n":272}
+{"kind":"review","s":"fn:00562CE0","h":{"body":"bb1a567f1a56","use":"41fb6b4bf107","names":"4d51ec49bd77"},"n":113}
+{"kind":"finding","id":"F47cb63a7af","s":"fn:00562CE0","rule":"inline-not-extracted","quote":"G140I_Aux *x = r58->v148(); if (x) x->v4c(0); r58->Release(); r58 = 0;","at":[22,31],"sure":"high","note":"same teardown repeated for r50"}
+{"kind":"review","s":"fn:00523B10","h":{"body":"eed167acd823","use":"66e25de11fa2","names":"f447b21229df"},"n":265}
+{"kind":"finding","id":"Feb866da1e1","s":"fn:00523B10","rule":"obj-by-hand","quote":"tm.Dtor();","at":[255,6],"sure":"high","note":"destructor called by hand"}
+{"kind":"finding","id":"F98b34d1e94","s":"fn:00523B10","rule":"inline-not-extracted","quote":"char* m = FUN_0090cf54(8); s.b = m; s.e = m; s.c = m + 8; *m = 0;","at":[119,34],"sure":"high","note":"string construction written out"}
+{"kind":"review","s":"fn:0051DAA0","h":{"body":"b8ad3dd13e72","use":"4f6517ea2aea","names":"01f76a3437b7"},"n":249}
+{"kind":"finding","id":"F8a9175b4ab","s":"fn:0051DAA0","rule":"type-wrong-basic","quote":"char Sys::F()","at":[0,6],"sure":"medium","note":"Result is only ever 1."}
+{"kind":"finding","id":"F7cde3ea4eb","s":"fn:0051DAA0","rule":"steer-code","quote":"char junk;","at":[7,3],"sure":"high","note":"Unused local."}
+{"kind":"finding","id":"F3755126bd8","s":"fn:0051DAA0","rule":"steer-code","quote":"if (l && v)","at":[88,6],"sure":"high","note":"Addresses of members, always true; l and v are aliases."}
+{"kind":"finding","id":"Fdb2527a0a7","s":"fn:0051DAA0","rule":"lib-container-by-hand","quote":"d->val.s28(0); FUN_0090cf63_0051DAA0(d);","at":[198,14],"sure":"high","note":"List nodes walked, freed and relinked by hand."}
+{"kind":"finding","id":"F29c760df87","s":"fn:0051DAA0","rule":"flow-unstructured","quote":"if (p != *l)","at":[112,7],"sure":"high","note":"do-while behind an if repeating its condition."}
+{"kind":"review","s":"fn:00521350","h":{"body":"75d12c114489","use":"8da8daf5c85f","names":"def2abee50d2"},"n":205}
+{"kind":"finding","id":"Fa67ea108d5","s":"fn:00521350","rule":"lib-container-by-hand","quote":"void G176_V::Ovf(G176_E *pos, const G176_E &x, int tag, unsigned fill, bool atend)","at":[0,23],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:0051C4C0","h":{"body":"b27b5a56f9dd","use":"a1680142540b","names":"a7e8ded01bd8"},"n":153}
+{"kind":"finding","id":"F19bcc2757d","s":"fn:0051C4C0","rule":"inline-not-extracted","quote":"G231X *t = p; p = 0; t->Release();","at":[26,16],"sure":"high","note":"Release-and-clear of counted pointer written out."}
+{"kind":"finding","id":"F594d9955d1","s":"fn:0051C4C0","rule":"inline-not-extracted","quote":"p->S31(1.0); p->S45(DAT_00b09a50);","at":[81,14],"sure":"medium","note":"Pair of calls repeats with another operand."}
+{"kind":"review","s":"fn:00521C70","h":{"body":"2cd25eedafd3","use":"44a132ab5785","names":"5e33e1a1368a"},"n":842}
+{"kind":"finding","id":"F0efc26bc6e","s":"fn:00521C70","rule":"type-wrong-basic","quote":"unsigned char Sys::ImportGroups()","at":[0,7],"sure":"medium","note":"Result is only ever 1."}
+{"kind":"finding","id":"F5273522c27","s":"fn:00521C70","rule":"steer-code","quote":"G* c_665 = g;","at":[95,6],"sure":"high","note":"Chains of pointless aliases of g and lua."}
+{"kind":"finding","id":"F10d932b263","s":"fn:00521C70","rule":"steer-code","quote":"!(!(GetField(c_599, \"playerdrive\", child.idx)))","at":[636,16],"sure":"high","note":"Double negation has no effect."}
+{"kind":"finding","id":"F2b1d4a1ffe","s":"fn:00521C70","rule":"steer-code","quote":"int *ps_x;","at":[39,4],"sure":"high","note":"Unused local."}
+{"kind":"finding","id":"Fd2095076a2","s":"fn:00521C70","rule":"inline-not-extracted","quote":"Del5(pm_g->air); pm_g->air = 0;","at":[402,13],"sure":"high","note":"Delete-and-clear recurs for pd."}
+{"kind":"finding","id":"Fe915c32caf","s":"fn:00521C70","rule":"inline-not-extracted","quote":"pair.b = 0; pair.e = 0; pair.c = 0;","at":[119,18],"sure":"high","note":"String construction and assignment written out."}
+{"kind":"finding","id":"Fff33a75a6a","s":"fn:00521C70","rule":"lib-container-by-hand","quote":"v.b = 0; v.e = 0; v.c = 0;","at":[284,18],"sure":"high","note":"Vector imitated with three pointers and manual free."}
+{"kind":"review","s":"fn:0051F5C0","h":{"body":"6eda2b9822e2","use":"9f9e3179b753","names":"8d04ed5bafd3"},"n":441}
+{"kind":"finding","id":"F920c23c015","s":"fn:0051F5C0","rule":"steer-code","quote":"GroupMap::iterator found; found = groups.find(memberName);","at":[366,14],"sure":"low","note":"Comment says split declaration steers the compiler."}
+{"kind":"review","s":"fn:0050C330","h":{"body":"8b06bb76f6c9","use":"ea1e16f95d61","names":"49288ae32ac1"},"n":43}
+{"kind":"finding","id":"F11717bca07","s":"fn:0050C330","rule":"type-wrong-basic","quote":"unsigned char active;","at":[79,4],"sure":"high","note":"Holds a bool flag."}
+{"kind":"review","s":"fn:0050EF50","h":{"body":"8839cfb5fe6c","use":"7c6618bd6ced","names":"1978f54ffb78"},"n":207,"unsure":["steer-code"]}
+{"kind":"finding","id":"Fd8f4c1d30d","s":"fn:0050EF50","rule":"inline-not-extracted","quote":"n->a = a; n->b = b; n->c = c;","at":[129,18],"sure":"medium","note":"Node fields set one by one; belongs in a member."}
+{"kind":"review","s":"fn:0050E390","h":{"body":"0083c56c6953","use":"b1ca1987d227","names":"6b41d15bd03d"},"n":94,"unsure":["type-wrong-basic"]}
+{"kind":"finding","id":"Fc776e0a2b2","s":"fn:0050E390","rule":"obj-by-hand","quote":"void __fastcall FUN_0050e390(int *p, int _edx, unsigned a)","at":[0,14],"sure":"high","note":"Member function written as free function with int* this."}
+{"kind":"review","s":"fn:00509920","h":{"body":"d38dd7ebe46b","use":"084e1426b78c","names":"aa196d17ea17"},"n":77}
+{"kind":"finding","id":"Fc245798c84","s":"fn:00509920","rule":"steer-code","quote":"E181 ** c_4 = c_182;","at":[21,7],"sure":"high","note":"Pointless alias chain, volatile reads and unreachable local."}
+{"kind":"finding","id":"Fc0d36d739e","s":"fn:00509920","rule":"lib-container-by-hand","quote":"r = b8[-1]->b;","at":[46,10],"sure":"medium","note":"Vector empty test and back() by hand."}
+{"kind":"review","s":"fn:0050A0A0","h":{"body":"ae56faf28282","use":"2356030cc5ca","names":"d593ac3e98f5"},"n":38}
+{"kind":"review","s":"fn:00510360","h":{"body":"82a6f4ffdd17","use":"74779ef8bbc9","names":"aaab08e8431f"},"n":67}
+{"kind":"finding","id":"Fb884c4cb5c","s":"fn:00510360","rule":"type-wrong-basic","quote":"int Other(const G1713_V3*x);","at":[93,9],"sure":"medium","note":"Result is used as bool."}
+{"kind":"review","s":"fn:00507CD0","h":{"body":"ccfa770cd067","use":"48f17403ee00","names":"c6d168fefd39"},"n":116}
+{"kind":"review","s":"fn:00691880","h":{"body":"261930e2e9f9","use":"fbc2f63c5925","names":"5604af1d2d69"},"n":119}
+{"kind":"finding","id":"F85aaffa083","s":"fn:00691880","rule":"lib-container-by-hand","quote":"v.b = 0; v.e = 0; v.c = 0;","at":[19,18],"sure":"high","note":"Vector imitated, freed by hand on both exits."}
+{"kind":"review","s":"fn:0068FE80","h":{"body":"01e1a995425f","use":"7582a79b0f69","names":"e7c9c6036905"},"n":88}
+{"kind":"finding","id":"Fa549017d81","s":"fn:0068FE80","rule":"obj-by-hand","quote":"if (o) o = o->Init(); else o = 0;","at":[27,17],"sure":"high","note":"New-expression spelled out."}
+{"kind":"finding","id":"Fc5b9a3e89b","s":"fn:0068FE80","rule":"raii-release","quote":"o->AddRef();","at":[44,6],"sure":"medium","note":"AddRef and Release pair around a use."}
+{"kind":"review","s":"fn:00691100","h":{"body":"aa8d4887e21b","use":"b61665e5e82f","names":"46e139aade4c"},"n":174}
+{"kind":"finding","id":"Fa3b15bee4e","s":"fn:00691100","rule":"lib-container-by-hand","quote":"v.b = 0; v.e = 0; v.c = 0;","at":[21,18],"sure":"high","note":"Vector imitated, freed by hand on both exits."}
+{"kind":"finding","id":"F11fdbd733d","s":"fn:00691100","rule":"obj-by-hand","quote":"p ? p->Ctor(0xea54d286) : 0","at":[136,10],"sure":"high","note":"New-expression spelled out."}
+{"kind":"finding","id":"Fceaceb6305","s":"fn:00691100","rule":"ub-accidental","quote":"((unsigned*)v.b)[idx * 2] = lo;","at":[83,17],"sure":"medium","note":"long long elements written through unsigned pointer."}
+{"kind":"review","s":"fn:00692D50","h":{"body":"1505dc226c2f","use":"10a4b824eafd","names":"2116ca7e671a"},"n":156}
+{"kind":"finding","id":"F12670a3f65","s":"fn:00692D50","rule":"lib-container-by-hand","quote":"v.b = 0; v.e = 0; v.c = 0;","at":[19,18],"sure":"high","note":"Vector imitated with three pointers and manual free."}
+{"kind":"finding","id":"F42389a6c37","s":"fn:00692D50","rule":"obj-by-hand","quote":"t ? t->Init(0xea54d287) : 0","at":[112,10],"sure":"high","note":"New-expression spelled out."}
+{"kind":"review","s":"fn:00690420","h":{"body":"30164cded259","use":"a85791cff2f0","names":"f607375a4847"},"n":45}
+{"kind":"finding","id":"Fffa9999768","s":"fn:00690420","rule":"lib-container-by-hand","quote":"void F(S *f, unsigned n, const S &v)","at":[0,15],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:00694B00","h":{"body":"48d0f140adce","use":"0d84a00a86a2","names":"3da04f7587fd"},"n":716}
+{"kind":"finding","id":"Feaede3c4e9","s":"fn:00694B00","rule":"type-magic-number","quote":"r < 12","at":[142,3],"sure":"high","note":"Literal 12 for declared array lengths."}
+{"kind":"finding","id":"Fbc4fb7ee2c","s":"fn:00694B00","rule":"opt-written-out","quote":"p++; } while (--n);","at":[293,10],"sure":"medium","note":"Pointer stepped with countdown instead of indexed loop."}
+{"kind":"finding","id":"F9a328275ff","s":"fn:00694B00","rule":"inline-not-extracted","quote":"double* p = a6e8; int n = 12;","at":[305,11],"sure":"medium","note":"Same array-read loop appears twice."}
+{"kind":"review","s":"fn:006916F0","h":{"body":"e142f56d7bed","use":"4e9d6f819af0","names":"fd09b423984b"},"n":217}
+{"kind":"review","s":"fn:006937B0","h":{"body":"01e798179247","use":"01aa36c3f1fa","names":"f1dc18536f0e"},"n":232}
+{"kind":"review","s":"fn:00768670","h":{"body":"32a3fe85454c","use":"36273097fc2b","names":"9f60a104eb7b"},"n":164}
+{"kind":"finding","id":"Fe5a111450d","s":"fn:00768670","rule":"inline-not-extracted","quote":"d->Set(1, 1); d->Set(0x800, 0);","at":[55,18],"sure":"high","note":"Both branches repeat the same group with ids swapped."}
+{"kind":"finding","id":"F7a0d181e9f","s":"fn:00768670","rule":"type-magic-number","quote":"c->Get(0xaa3ac000)","at":[32,6],"sure":"medium","note":"Both window ids repeated as bare numbers."}
+{"kind":"finding","id":"Fa875f061c4","s":"fn:00768670","rule":"type-wrong-basic","quote":"char flag;","at":[180,3],"sure":"medium","note":"Flags declared char."}
+{"kind":"review","s":"fn:0069B5D0","h":{"body":"8973607c492e","use":"ec5f47315a06","names":"76b00d5cded2"},"n":85}
+{"kind":"finding","id":"Fa57c97d55b","s":"fn:0069B5D0","rule":"obj-by-hand","quote":"cur->v.G1278V::~G1278V();","at":[51,11],"sure":"high","note":"explicit destructor call and free instead of delete"}
+{"kind":"finding","id":"F30efa0a4e5","s":"fn:0069B5D0","rule":"lib-container-by-hand","quote":"G1278N *next = cur->next;","at":[43,8],"sure":"medium","note":"hash-table bucket chains walked and freed by hand"}
+{"kind":"review","s":"fn:00696710","h":{"body":"cee7564265ec","use":"3b207df01ac1","names":"1b2608d77900"},"n":153}
+{"kind":"finding","id":"F7074475181","s":"fn:00696710","rule":"lib-container-by-hand","quote":"P00696710 T00696710::insert_unique(const KT00696710 *v)","at":[0,10],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:00695920","h":{"body":"5f2abd9665dc","use":"ac4f1957cd96","names":"21b9003f1c40"},"n":58}
+{"kind":"review","s":"fn:00696B80","h":{"body":"a72362143f24","use":"24da2d130b6a","names":"cd07e344d11c"},"n":113}
+{"kind":"review","s":"fn:00458880","h":{"body":"b0625a2d1c44","use":"ee9a41e3e19a","names":"582ca96092e9"},"n":61}
+{"kind":"finding","id":"F47228012d1","s":"fn:00458880","rule":"type-magic-number","quote":"m.Find(0x899afbad)","at":[13,6],"sure":"high","note":"same id written twice"}
+{"kind":"review","s":"fn:007697F0","h":{"body":"848531cf0f3e","use":"f4970f8e6765","names":"c020b1abf7bc"},"n":70}
+{"kind":"review","s":"fn:007CC000","h":{"body":"c3d32689cff8","use":"af2312d0c49d","names":"159cd07d1f99"},"n":141}
+{"kind":"finding","id":"F52f3d76100","s":"fn:007CC000","rule":"obj-by-hand","quote":"if (mem) n = ((G212Msg*)mem)->Ctor(); else n = 0;","at":[62,23],"sure":"high","note":"new-expression spelled out"}
+{"kind":"finding","id":"F0b4010f072","s":"fn:007CC000","rule":"obj-by-hand","quote":"ref.Dtor();","at":[133,6],"sure":"high","note":"destructor called by hand"}
+{"kind":"review","s":"fn:007CD200","h":{"body":"263224f80063","use":"8d0f404c91a1","names":"f86a15a1c1ea"},"n":153}
+{"kind":"finding","id":"Fbf35771f0c","s":"fn:007CD200","rule":"inline-not-extracted","quote":"if (c) c->AddRef(); if (mC) mC->Release(); mC = c;","at":[17,24],"sure":"high","note":"counted pointer assignment written out"}
+{"kind":"finding","id":"F63d71de5eb","s":"fn:007CD200","rule":"raii-release","quote":"if (m) m->AddRef();","at":[104,10],"sure":"high","note":"AddRef and Release pair around use"}
+{"kind":"review","s":"fn:007CBA10","h":{"body":"12f2f1368529","use":"941cb7764ddc","names":"a1b82cf5ff42"},"n":136}
+{"kind":"finding","id":"F18eec5cc94","s":"fn:007CBA10","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"integer is cast to pointer to be used"}
+{"kind":"finding","id":"Fb88f9851b6","s":"fn:007CBA10","rule":"obj-by-hand","quote":"void __fastcall FUN_007cba10(int arg1, int _edx,","at":[0,10],"sure":"medium","note":"member function written as free fastcall"}
+{"kind":"finding","id":"F671f91432d","s":"fn:007CBA10","rule":"decl-untrue","quote":"undefined4 *arg2","at":[10,3],"sure":"medium","note":"only receives a three-field result"}
+{"kind":"review","s":"fn:007CBA90","h":{"body":"3d577d0807a3","use":"a94ccee9a0b9","names":"ee492633f8b9"},"n":78}
+{"kind":"finding","id":"F9b549cd73d","s":"fn:007CBA90","rule":"steer-code","quote":"__declspec(noinline)","at":[1,4],"sure":"medium","note":"noinline on a game function"}
+{"kind":"review","s":"fn:00581C50","h":{"body":"f1aa7fbad486","use":"8dccab0f8a40","names":"4f539ae017af"},"n":46}
+{"kind":"review","s":"fn:006BAEE0","h":{"body":"2ebce736403c","use":"0d35515a1526","names":"a6a311113e6f"},"n":298}
+{"kind":"review","s":"fn:005DFD40","h":{"body":"fc42794625bd","use":"d74178c5dbc1","names":"bc76507aa18f"},"n":48}
+{"kind":"review","s":"fn:005DF100","h":{"body":"f48cda26f13a","use":"6eba24f933ff","names":"1152a7228bd6"},"n":173}
+{"kind":"finding","id":"F1f4534efe3","s":"fn:005DF100","rule":"decl-untrue","quote":"extern char DAT_00b23090[]","at":[178,5],"sure":"high","note":"char arrays are cast to objects at every use"}
+{"kind":"review","s":"fn:0062BE40","h":{"body":"826d98eaa897","use":"8ad1bd5119cd","names":"f80782b727c7"},"n":90}
+{"kind":"finding","id":"F0a55695b8a","s":"fn:0062BE40","rule":"decl-untrue","quote":"int FUN_0090cf63(...);","at":[99,8],"sure":"high","note":"variadic prototype for a one-argument free"}
+{"kind":"finding","id":"F776f3e2777","s":"fn:0062BE40","rule":"lib-container-by-hand","quote":"for (i2 = *arg1; i2 != i1; i2 = i2 + 0x28)","at":[22,17],"sure":"high","note":"vector destructor written by hand"}
+{"kind":"finding","id":"F1212260823","s":"fn:0062BE40","rule":"type-wrong-basic","quote":"int i2;","at":[12,3],"sure":"high","note":"holds an element pointer"}
+{"kind":"finding","id":"F374219fd9b","s":"fn:0062BE40","rule":"obj-by-hand","quote":"void __fastcall FUN_0062be40(int *arg1)","at":[0,8],"sure":"medium","note":"destructor written as free function"}
+{"kind":"review","s":"fn:006DC710","h":{"body":"7cb24e7f3f90","use":"9a801044235b","names":"a00f7c4ec44d"},"n":75}
+{"kind":"finding","id":"F4efe9bda0a","s":"fn:006DC710","rule":"lib-container-by-hand","quote":"pu1 = (undefined4 *)*pu1","at":[54,8],"sure":"high","note":"list size counted by walking nodes"}
+{"kind":"finding","id":"F749a925c4e","s":"fn:006DC710","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"integer is cast to pointer to be used"}
+{"kind":"finding","id":"F13ea469719","s":"fn:006DC710","rule":"obj-by-hand","quote":"int __fastcall FUN_006dc710(int arg1)","at":[0,7],"sure":"medium","note":"member function written as free function"}
+{"kind":"review","s":"fn:004595D0","h":{"body":"c8c951981240","use":"24a01c66f25a","names":"71f2b7313390"},"n":33}
+{"kind":"review","s":"fn:0045BD20","h":{"body":"e70fe1a9c78b","use":"29778ab8ee6b","names":"6908820efad3"},"n":662}
+{"kind":"finding","id":"F2236ee2774","s":"fn:0045BD20","rule":"type-magic-number","quote":"ms->AddNotification(l, 0xcbac4b3f);","at":[45,9],"sure":"high","note":"message ids repeated in registration calls"}
+{"kind":"finding","id":"Fa835afbef8","s":"fn:0045BD20","rule":"obj-by-hand","quote":"((IDoc*)m158)->Info()","at":[271,11],"sure":"medium","note":"cast to second class viewing same object"}
+{"kind":"review","s":"fn:00423900","h":{"body":"a221b81c77b2","use":"6d3fb78ccd52","names":"cc3671242aa4"},"n":25}
+{"kind":"finding","id":"Fd472c9b91d","s":"fn:00423900","rule":"steer-code","quote":"? true : false","at":[19,4],"sure":"medium","note":"conditional without effect"}
+{"kind":"review","s":"fn:004231F0","h":{"body":"c956e9cc9fff","use":"7b54b1edb331","names":"a7e8400c8988"},"n":115}
+{"kind":"finding","id":"F090c802cf4","s":"fn:004231F0","rule":"lib-container-by-hand","quote":"for (uint32_t i = 0; i < n; ++i)","at":[76,14],"sure":"medium","note":"hand-written std::find over the vector"}
+{"kind":"review","s":"fn:00423020","h":{"body":"402ec816a679","use":"348e6c195ad0","names":"19a657dc948d"},"n":52}
+{"kind":"review","s":"fn:00423300","h":{"body":"c16f147d64be","use":"0b922edf3148","names":"23bba66df21a"},"n":29}
+{"kind":"review","s":"fn:004239D0","h":{"body":"0f10f312a05e","use":"173f67c65b79","names":"56be3f130ade"},"n":528,"unsure":["raii-release"]}
+{"kind":"finding","id":"Fd389fe5619","s":"fn:004239D0","rule":"inline-not-extracted","quote":"FUN_005fbe40_004239D0(L,&e0,-1);","at":[164,11],"sure":"high","note":"list-reading block repeated for another vector"}
+{"kind":"finding","id":"F139409fd7d","s":"fn:004239D0","rule":"lib-container-by-hand","quote":"while (it != f8.end())","at":[355,10],"sure":"medium","note":"remove-zero loop written by hand"}
+{"kind":"finding","id":"F7f12da7437","s":"fn:004239D0","rule":"type-wrong-basic","quote":"char b0 = 0;","at":[426,5],"sure":"medium","note":"flag used only as a condition"}
+{"kind":"finding","id":"F7ecf5cb978","s":"fn:004239D0","rule":"steer-code","quote":"cRZString str;","at":[37,3],"sure":"low","note":"unused local"}
+{"kind":"review","s":"fn:005245F0","h":{"body":"e10163e326c1","use":"9eb97ceaba86","names":"92f459742d86"},"n":79}
+{"kind":"review","s":"fn:00524D10","h":{"body":"927d36731db6","use":"c4c1386aa10e","names":"165825ceefe0"},"n":94}
+{"kind":"finding","id":"F22f500a576","s":"fn:00524D10","rule":"obj-by-hand","quote":"m ? ((G143M *)m)->Ctor() : 0","at":[27,15],"sure":"high","note":"new-expression spelled out"}
+{"kind":"finding","id":"F23d66b312d","s":"fn:00524D10","rule":"raii-release","quote":"o->AddRef();","at":[43,6],"sure":"high","note":"AddRef and Release pair around use"}
+{"kind":"review","s":"fn:005256E0","h":{"body":"cf0885584a3a","use":"74581209486a","names":"fd30d2a5490d"},"n":267}
+{"kind":"finding","id":"F126f1bd1eb","s":"fn:005256E0","rule":"inline-not-extracted","quote":"t.m[0] = 1.0f; t.m[3] = 0; t.m[6] = 0;","at":[63,27],"sure":"high","note":"Transform identity initialisation written out member by member"}
+{"kind":"finding","id":"F0950ec212a","s":"fn:005256E0","rule":"inline-not-extracted","quote":"out->x = t.p[0]; out->y = t.p[1]; out->z = t.p[2];","at":[197,33],"sure":"medium","note":"Vector copied member by member"}
+{"kind":"finding","id":"F9175128e54","s":"fn:005256E0","rule":"steer-code","quote":"Obj13* oo = o;","at":[36,6],"sure":"medium","note":"Alias of member, then both names used"}
+{"kind":"review","s":"fn:0052BF00","h":{"body":"422e8ae75797","use":"0c99c475c9c1","names":"85eb56597cad"},"n":134}
+{"kind":"finding","id":"Fa44b7e4098","s":"fn:0052BF00","rule":"raii-release","quote":"q->AddRef(); q->Set(0); q->Release();","at":[59,19],"sure":"high"}
+{"kind":"finding","id":"F8ae77a5594","s":"fn:0052BF00","rule":"steer-code","quote":"G195I *q = r;","at":[48,6],"sure":"low","note":"Alias of r"}
+{"kind":"review","s":"fn:0052C8F0","h":{"body":"158d67c958b1","use":"48f941b26958","names":"6dfddbbc9579"},"n":275}
+{"kind":"finding","id":"F75cd83408e","s":"fn:0052C8F0","rule":"steer-code","quote":"F24 *f = f24;","at":[170,6],"sure":"medium","note":"Alias of member used once"}
+{"kind":"finding","id":"Fdfaa358173","s":"fn:0052C8F0","rule":"type-magic-number","quote":"if (st == 3)","at":[228,6],"sure":"high","note":"State 3 compared twice as bare number"}
+{"kind":"finding","id":"F0fa1e1c062","s":"fn:0052C8F0","rule":"type-wrong-basic","quote":"virtual char s71(int);","at":[425,7],"sure":"medium","note":"Result used only as condition"}
+{"kind":"review","s":"fn:00524B70","h":{"body":"e95744f4472f","use":"27c365e677a8","names":"36171d48181e"},"n":67}
+{"kind":"finding","id":"F507ffe5744","s":"fn:00524B70","rule":"steer-code","quote":"int m = mode;","at":[28,5],"sure":"medium","note":"Copy of member used once"}
+{"kind":"review","s":"fn:0052E750","h":{"body":"4232be545e2d","use":"bc4918032f6b","names":"c69ddcca2547"},"n":283}
+{"kind":"finding","id":"F30689186d3","s":"fn:0052E750","rule":"inline-not-extracted","quote":"mObj = p; if (old) old->Release();","at":[55,14],"sure":"high","note":"Counted pointer assignment written out"}
+{"kind":"finding","id":"F7723a6c544","s":"fn:0052E750","rule":"type-wrong-basic","quote":"char r = 0;","at":[16,5],"sure":"medium","note":"Flag only 0 or 1"}
+{"kind":"finding","id":"Fff1d9c1f76","s":"fn:0052E750","rule":"type-magic-number","quote":"F524d10(0xebb67ef7, mObj, 0);","at":[268,9],"sure":"high","note":"Same message id written twice"}
+{"kind":"review","s":"fn:0052DC40","h":{"body":"b4a08fcf860f","use":"d4230a628dcf","names":"0370ef553368"},"n":470}
+{"kind":"finding","id":"F048b396dcd","s":"fn:0052DC40","rule":"steer-code","quote":"{ Notify* n = DAT_00b43ccc_0052DC40;","at":[62,7],"sure":"medium","note":"Bare block without purpose"}
+{"kind":"finding","id":"F6068a165e0","s":"fn:0052DC40","rule":"inline-not-extracted","quote":"faf8 = 0; x->Release();","at":[447,10],"sure":"high","note":"Release-and-clear of counted pointer written out"}
+{"kind":"finding","id":"F8fb3f7f7d0","s":"fn:0052DC40","rule":"flow-unstructured","quote":"if (*it) { do","at":[404,7],"sure":"high","note":"do-while behind if repeating its condition"}
+{"kind":"finding","id":"F4ed4896df7","s":"fn:0052DC40","rule":"obj-by-hand","quote":"(char*)this + 4","at":[37,7],"sure":"medium","note":"Base class pointer computed by hand"}
+{"kind":"finding","id":"Fa87b3f6c6b","s":"fn:0052DC40","rule":"type-wrong-basic","quote":"char inited;","at":[788,3],"sure":"medium","note":"Boolean flag declared char"}
+{"kind":"review","s":"fn:0069EF70","h":{"body":"94f1182421c9","use":"071dd3cf0b61","names":"74beaae0c0f3"},"n":40}
+{"kind":"finding","id":"F3228e19312","s":"fn:0069EF70","rule":"obj-by-hand","quote":"G29B *p = (G29B *)g29New(0x3c); if (p) { return (char *)p->Ctor();","at":[6,29],"sure":"high","note":"new-expression spelled out"}
+{"kind":"review","s":"fn:007CF4C0","h":{"body":"b0229a15b02e","use":"600a0c59bae8","names":"f1d59d70e077"},"n":57,"unsure":["obj-by-hand"]}
+{"kind":"review","s":"fn:005D0680","h":{"body":"df6557aff808","use":"be507b1bf50e","names":"dcaba30c9877"},"n":462}
+{"kind":"finding","id":"Fac4e68556b","s":"fn:005D0680","rule":"lib-container-by-hand","quote":"for (LNode *nd = M(LNode*,0x12c)->next; nd != M(LNode*,0x12c); nd = nd->next)","at":[168,32],"sure":"high","note":"std::list walked by hand"}
+{"kind":"finding","id":"F6ce83699a2","s":"fn:005D0680","rule":"type-magic-number","quote":"M(int,0x140) = 3;","at":[136,9],"sure":"high","note":"State member given several bare numbers"}
+{"kind":"finding","id":"Fb199d731e1","s":"fn:005D0680","rule":"steer-code","quote":"{ Svc29 *svc = g_b43d10;","at":[161,7],"sure":"medium","note":"Bare block and alias of global"}
+{"kind":"finding","id":"Ff644e19000","s":"fn:005D0680","rule":"obj-by-hand","quote":"(Sub8*)((char*)this + 8)","at":[406,13],"sure":"medium","note":"Base class view computed by hand"}
+{"kind":"finding","id":"F729f8d7811","s":"fn:005D0680","rule":"lib-container-by-hand","quote":"(unsigned)(M(Item**,0x134) - M(Item**,0x130))","at":[271,22],"sure":"medium","note":"Vector size computed from raw begin and end"}
+{"kind":"review","s":"fn:0076A060","h":{"body":"dff3a1371404","use":"5c6efd2e743d","names":"0e69891d9a5e"},"n":39}
+{"kind":"finding","id":"F4758879be9","s":"fn:0076A060","rule":"obj-by-hand","quote":"*(int*)this = (int)&VT;","at":[7,13],"sure":"high","note":"Vtable stored by hand"}
+{"kind":"finding","id":"Fe1cba7ef74","s":"fn:0076A060","rule":"type-wrong-basic","quote":"return (int)this;","at":[32,6],"sure":"medium","note":"Pointer returned as int"}
+{"kind":"review","s":"fn:0080BD70","h":{"body":"c8a06e9df50f","use":"6513c86dfad0","names":"918c9973f135"},"n":123}
+{"kind":"finding","id":"Fcf7ae5f79d","s":"fn:0080BD70","rule":"obj-by-hand","quote":"*(int*)r1 = (int)&VT;","at":[39,13],"sure":"high","note":"Allocation, constructor and vtables spelled out"}
+{"kind":"finding","id":"Fbb66c32587","s":"fn:0080BD70","rule":"type-wrong-basic","quote":"int r1 = F(0xA0);","at":[7,8],"sure":"high","note":"int holds an object pointer"}
+{"kind":"finding","id":"F5f3fc46080","s":"fn:0080BD70","rule":"steer-code","quote":"int r2 =","at":[20,3],"sure":"high","note":"Unused local"}
+{"kind":"review","s":"fn:00808AD0","h":{"body":"705aa68a5e12","use":"5dbc0db4c65f","names":"ae1cc9b82536"},"n":106}
+{"kind":"finding","id":"Fc798a7a810","s":"fn:00808AD0","rule":"obj-by-hand","quote":"*(int*)this = (int)&VT;","at":[14,13],"sure":"high","note":"Destructor with vtable stores and delete flag"}
+{"kind":"finding","id":"Fb5eb851460","s":"fn:00808AD0","rule":"steer-code","quote":"int r3 =","at":[55,3],"sure":"high","note":"Unused locals r2, r3, r4"}
+{"kind":"finding","id":"Fad74dac46f","s":"fn:00808AD0","rule":"type-wrong-basic","quote":"return (int)this;","at":[99,6],"sure":"medium","note":"Pointer returned as int"}
+{"kind":"review","s":"fn:006A1450","h":{"body":"82d3cc1972c3","use":"45f0dbb1f4cc","names":"398e800bb7f1"},"n":190}
+{"kind":"finding","id":"Fe1be644c71","s":"fn:006A1450","rule":"decl-untrue","quote":"uint FUN_0090cf63(...);","at":[216,8],"sure":"high","note":"Variadic prototype for fixed argument call"}
+{"kind":"finding","id":"F7d425fa204","s":"fn:006A1450","rule":"obj-by-hand","quote":"*pvt = &PTR_FUN_00a80810;","at":[68,6],"sure":"high","note":"Element destructor and delete spelled out"}
+{"kind":"finding","id":"F4175d370e9","s":"fn:006A1450","rule":"obj-by-hand","quote":"f.Ctor_682020(0x6534284a,0xea12f32c);","at":[12,9],"sure":"high","note":"Constructor and destructor called as methods"}
+{"kind":"finding","id":"Fdd94345364","s":"fn:006A1450","rule":"decl-untrue","quote":"extern undefined DAT_00b43ca8;","at":[272,4],"sure":"high","note":"Byte declaration used as object pointer"}
+{"kind":"review","s":"fn:0069F850","h":{"body":"e4d9c8a80197","use":"f0e865167fdb","names":"16b513a8ec50"},"n":261}
+{"kind":"finding","id":"Fdde84ddc24","s":"fn:0069F850","rule":"type-wrong-basic","quote":"char __stdcall GetLotBits","at":[0,3],"sure":"low","note":"Result only ever 1"}
+{"kind":"review","s":"fn:006A21C0","h":{"body":"54dc5c11e461","use":"e471f5df3ad5","names":"98cb7de5b494"},"n":269}
+{"kind":"finding","id":"F3edbcbed4e","s":"fn:006A21C0","rule":"obj-by-hand","quote":"(Crime845b *)((char *)this - 4)","at":[28,13],"sure":"high","note":"Cast to derived object by hand"}
+{"kind":"review","s":"fn:0069E5D0","h":{"body":"7d696057a0b4","use":"871dd797644d","names":"271a87a0b8f6"},"n":75}
+{"kind":"finding","id":"Ff4cdd1d458","s":"fn:0069E5D0","rule":"lib-container-by-hand","quote":"pu1 != *(undefined4 **)(arg1 + 0x44); pu1 = (undefined4 *)*pu1","at":[40,22],"sure":"high","note":"List size counted by hand"}
+{"kind":"finding","id":"F6141a38040","s":"fn:0069E5D0","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"Object pointer passed as int"}
+{"kind":"review","s":"fn:00583190","h":{"body":"86d52f88c144","use":"8be4b2273f9b","names":"86a0b4c835e1"},"n":104}
+{"kind":"finding","id":"F19028baa17","s":"fn:00583190","rule":"opt-written-out","quote":"f4[0] = 1.0f; f4[1] = 1.0f; f4[2] = 1.0f;","at":[42,21],"sure":"medium","note":"Array fill unrolled"}
+{"kind":"review","s":"fn:006A8710","h":{"body":"2e8d26df8038","use":"77713b3aba0f","names":"a869b689f1b6"},"n":34}
+{"kind":"finding","id":"F3934178297","s":"fn:006A8710","rule":"lib-container-by-hand","quote":"void __cdecl Fn(int *first, int *last, int *x, Cmp_8710 comp)","at":[0,19],"sure":"medium","note":"library-instance"}
+{"kind":"review","s":"fn:006A7AF0","h":{"body":"7128551928da","use":"d78803ad72e5","names":"e817819d7fa7"},"n":32}
+{"kind":"finding","id":"F8fbd4f95a9","s":"fn:006A7AF0","rule":"lib-container-by-hand","quote":"void __cdecl Heap_7AF0(int *first, int *last, Cmp_7AF0 comp)","at":[0,15],"sure":"medium","note":"library-instance"}
+{"kind":"review","s":"fn:006A7B60","h":{"body":"4ef25cf82263","use":"5296257d7e86","names":"c85ae92b26a6"},"n":45}
+{"kind":"finding","id":"Fd45a056faf","s":"fn:006A7B60","rule":"lib-container-by-hand","quote":"void __cdecl PopHeap_7B60(int *first, int *last, int *result, int value, Cmp_7B60 comp)","at":[0,22],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:006A23A0","h":{"body":"fe2da34c2523","use":"a4b31413b296","names":"fd5c9724a4c1"},"n":288,"unsure":["flow-unstructured"]}
+{"kind":"finding","id":"F5eca88aa5b","s":"fn:006A23A0","rule":"local-reused","quote":"group = (int)(v->Count());","at":[153,13],"sure":"high","note":"Parameter reused as element count"}
+{"kind":"finding","id":"F6b6ad610a0","s":"fn:006A23A0","rule":"ub-accidental","quote":"*(int*)&out->a = 0;","at":[30,12],"sure":"medium","note":"Float written through int pointer"}
+{"kind":"review","s":"fn:00466CD0","h":{"body":"ec79151d8c3b","use":"b5018e3f758e","names":"23c595f30e52"},"n":212}
+{"kind":"finding","id":"F318559c357","s":"fn:00466CD0","rule":"inline-not-extracted","quote":"id2[0] = 0x6534284a; id2[1] = 0xe7e2c2db; id2[2] = 0xe8da7677;","at":[127,21],"sure":"high","note":"Resource key set member by member, twice"}
+{"kind":"finding","id":"Fda095d0a15","s":"fn:00466CD0","rule":"type-magic-number","quote":"0xa52160f5, &p2","at":[156,4],"sure":"medium","note":"Same id numbers written twice"}
+{"kind":"review","s":"fn:006AB1E0","h":{"body":"7a93ec4050dd","use":"aae887f37d1a","names":"513878a5ae04"},"n":194}
+{"kind":"finding","id":"F0eb4f59435","s":"fn:006AB1E0","rule":"lib-container-by-hand","quote":"n != head; n = Next84(n)","at":[56,10],"sure":"high","note":"Tree iteration written by hand"}
+{"kind":"finding","id":"F2fa640bd14","s":"fn:006AB1E0","rule":"lib-container-by-hand","quote":"v.b = 0; v.e = 0; v.c = 0;","at":[71,18],"sure":"high","note":"Vector constructed and freed by hand"}
+{"kind":"review","s":"fn:00777EB0","h":{"body":"44292cc5854f","use":"0d9430adf6fe","names":"972d51b90611"},"n":84}
+{"kind":"finding","id":"F73ca15cbd0","s":"fn:00777EB0","rule":"raii-release","quote":"if (q) q->AddRef(); } if (q) q->Release();","at":[59,21],"sure":"medium","note":"Manual AddRef and Release on local"}
+{"kind":"finding","id":"F6574d0ba5a","s":"fn:00777EB0","rule":"type-wrong-basic","quote":"w->Get((int)x.p)","at":[14,11],"sure":"medium","note":"Pointer passed as int"}
+{"kind":"review","s":"fn:00576B80","h":{"body":"ecfe69f7695c","use":"c3c69dee83fa","names":"c1c59c9942b6"},"n":49}
+{"kind":"finding","id":"Fa10b00e658","s":"fn:00576B80","rule":"obj-by-hand","quote":"((G75*)((char*)this - 0xc))->Handle","at":[20,17],"sure":"medium","note":"base-to-derived adjustment spelled out by hand"}
+{"kind":"review","s":"fn:0057A720","h":{"body":"44ef4c94ece1","use":"da8325e44469","names":"0a1d0a55cbcf"},"n":183}
+{"kind":"finding","id":"Fda9c8c499e","s":"fn:0057A720","rule":"steer-code","quote":"*(G195Node * volatile*)&head","at":[16,9],"sure":"high","note":"volatile reload and alias only steer the compiler"}
+{"kind":"finding","id":"F30240d1d49","s":"fn:0057A720","rule":"lib-container-by-hand","quote":"pv->next = nx; nx->prev = pv;","at":[91,12],"sure":"high","note":"list node unlinked and freed by hand"}
+{"kind":"finding","id":"F6718ece610","s":"fn:0057A720","rule":"flow-unstructured","quote":"if (h0->next == h0)","at":[32,8],"sure":"medium","note":"guard plus do-while repeating the empty-list test"}
+{"kind":"finding","id":"F8863f2a192","s":"fn:0057A720","rule":"obj-by-hand","quote":"loc.F00411870();","at":[153,6],"sure":"medium","note":"holder destructor called by hand"}
+{"kind":"review","s":"fn:00579600","h":{"body":"8b2c2b6e3dda","use":"9cc93c01b147","names":"1660d2cedfd1"},"n":189}
+{"kind":"finding","id":"F8fd8fa82d1","s":"fn:00579600","rule":"type-wrong-basic","quote":"char G167X_579600::F","at":[0,4],"sure":"high","note":"result is only true, should be bool"}
+{"kind":"finding","id":"F35e4f04c9b","s":"fn:00579600","rule":"obj-by-hand","quote":"((G167Pri_579600 *)((char *)this - 8))->vfn_0x10()","at":[25,19],"sure":"medium","note":"this adjusted and viewed as second class"}
+{"kind":"review","s":"fn:00579C10","h":{"body":"d13d82cde4f4","use":"39c80aa89e3b","names":"374ad70a6a47"},"n":417}
+{"kind":"finding","id":"F8e66258884","s":"fn:00579C10","rule":"lib-container-by-hand","quote":"return(int*)((char*)FUN_009eeb70(out, first, n)+n);","at":[750,22],"sure":"high","note":"private vector with its own copy, clear and push_back"}
+{"kind":"finding","id":"F3709a334cd","s":"fn:00579C10","rule":"opt-written-out","quote":"sum += v->b[2]; v->b[2] = sum; sum += v->b[3];","at":[365,27],"sure":"high","note":"unrolled running-sum loop"}
+{"kind":"finding","id":"Ff785576ca4","s":"fn:00579C10","rule":"steer-code","quote":"int* c_77 = v->b; c_77[0] = sum;","at":[332,15],"sure":"high","note":"alias used to store back the value just read"}
+{"kind":"finding","id":"Fb1cfad5276","s":"fn:00579C10","rule":"inline-not-extracted","quote":"m58.clear(); m58.push_back(10);","at":[224,13],"sure":"medium","note":"clear plus five pushes repeated for two vectors"}
+{"kind":"finding","id":"F17d0432b4d","s":"fn:00579C10","rule":"raii-release","quote":"rm->AddRef();","at":[22,6],"sure":"high","note":"AddRef and Release pair around use"}
+{"kind":"finding","id":"F62e6a1e250","s":"fn:00579C10","rule":"type-wrong-basic","quote":"char Find(Key579*k","at":[549,6],"sure":"medium","note":"result used only as a condition"}
+{"kind":"review","s":"fn:0057A200","h":{"body":"dcc5c587ffb1","use":"2d8e959abd40","names":"be22bef6ba6a"},"n":110}
+{"kind":"review","s":"fn:0057C640","h":{"body":"e2bc718d2566","use":"8754700aaf9a","names":"a439d2a70a13"},"n":59}
+{"kind":"finding","id":"Fe16dee79f7","s":"fn:0057C640","rule":"lib-container-by-hand","quote":"for (G71_N *n = h->next; n != h; n = n->next)","at":[29,20],"sure":"medium","note":"circular list walked by hand"}
+{"kind":"review","s":"fn:0057EFA0","h":{"body":"94cf50239139","use":"913e3664ddd2","names":"1c718db89a88"},"n":44}
+{"kind":"finding","id":"F860c8212c7","s":"fn:0057EFA0","rule":"obj-by-hand","quote":"((G73P *)((char *)this - 0xc))->M()","at":[20,19],"sure":"medium","note":"this adjusted and viewed as second class"}
+{"kind":"review","s":"fn:0057FE50","h":{"body":"0ed7f86550e4","use":"8655e69bdf3c","names":"5c6aa61c624d"},"n":93}
+{"kind":"finding","id":"F0778d082f8","s":"fn:0057FE50","rule":"obj-by-hand","quote":"G112_Vol *v = ((G112_Vol *)m)->Ctor();","at":[25,16],"sure":"high","note":"allocate, test, Ctor instead of new"}
+{"kind":"finding","id":"F6a0e63829b","s":"fn:0057FE50","rule":"obj-by-hand","quote":"((G112_Pri *)((char *)this - 0x1c))->Add(v)","at":[52,20],"sure":"medium","note":"this adjusted and viewed as second class"}
+{"kind":"review","s":"fn:0057F7A0","h":{"body":"30c0ac0e152f","use":"704d980b5e10","names":"4177cbea5777"},"n":103}
+{"kind":"finding","id":"Fc8bce7fc64","s":"fn:0057F7A0","rule":"steer-code","quote":"int a = pt[0]; x = a;","at":[11,12],"sure":"medium","note":"temporary saves nothing; pt[0] is reread later"}
+{"kind":"finding","id":"F375ed4cb41","s":"fn:0057F7A0","rule":"obj-by-hand","quote":"(char*)this - 4","at":[80,7],"sure":"medium","note":"base pointer conversion spelled out by hand"}
+{"kind":"review","s":"fn:0057F740","h":{"body":"8d5d71cb817d","use":"ff6fa7de6785","names":"d52c322a132a"},"n":77}
+{"kind":"review","s":"fn:00578D80","h":{"body":"29e3b309a814","use":"6ad7022284f6","names":"e64e82f5528d"},"n":74}
+{"kind":"finding","id":"F6cb80686cb","s":"fn:00578D80","rule":"lib-container-by-hand","quote":"void clear(){ erase(beg, end); }","at":[127,13],"sure":"high","note":"private vector imitation"}
+{"kind":"finding","id":"Faa0d205675","s":"fn:00578D80","rule":"inline-not-extracted","quote":"f58 = 0; f5c = 0; f60 = 0;","at":[11,12],"sure":"medium","note":"three-field reset group repeats"}
+{"kind":"review","s":"fn:00577DE0","h":{"body":"9c609e37d044","use":"500b1aef419c","names":"775a66b1bb82"},"n":129}
+{"kind":"finding","id":"Fec042b5f97","s":"fn:00577DE0","rule":"lib-container-by-hand","quote":"FUN_00624070(pos + 1, en, pos, &t, 0);","at":[99,16],"sure":"high","note":"vector erase written out on raw pointers"}
+{"kind":"review","s":"fn:00577CA0","h":{"body":"40104dfcb30e","use":"045ec93742fa","names":"665d9cde2a56"},"n":69}
+{"kind":"review","s":"fn:00577810","h":{"body":"cf5e380c106b","use":"eb4b9e0201a1","names":"db9bf227830b"},"n":165}
+{"kind":"finding","id":"F378ca2b58c","s":"fn:00577810","rule":"steer-code","quote":"cS3DVector3 target(position);","at":[72,6],"sure":"low","note":"copy of position that saves nothing"}
+{"kind":"review","s":"fn:00578230","h":{"body":"42089d258767","use":"b3e4875a1d7d","names":"17c7615024d6"},"n":69}
+{"kind":"review","s":"fn:00577470","h":{"body":"e2212e999302","use":"ef6e01d888ce","names":"4c468536cd2f"},"n":76}
+{"kind":"review","s":"fn:0057F220","h":{"body":"37fa311556fd","use":"93935b2e3286","names":"45816c1ec5c7"},"n":71}
+{"kind":"finding","id":"F82a54036d3","s":"fn:0057F220","rule":"raii-release","quote":"if (o) o->AddRef();","at":[36,10],"sure":"high","note":"AddRef and Release pair around one call"}
+{"kind":"finding","id":"F61aad17d4c","s":"fn:0057F220","rule":"obj-by-hand","quote":"((G78P *)((char *)this - 8))->Get()","at":[16,19],"sure":"medium","note":"this adjusted and viewed as second class"}
+{"kind":"review","s":"fn:0046A820","h":{"body":"61f485abe312","use":"68a5ff60e18e","names":"fe8e41e7df67"},"n":180}
+{"kind":"finding","id":"F5eed440345","s":"fn:0046A820","rule":"type-wrong-basic","quote":"virtual char GetError();","at":[273,6],"sure":"low","note":"error flag tested as boolean"}
+{"kind":"finding","id":"F2d96c2a392","s":"fn:0046A820","rule":"steer-code","quote":"s.GetUint32(t); m34 = t;","at":[159,11],"sure":"low","note":"temporary where member could be read directly"}
+{"kind":"review","s":"fn:00469BE0","h":{"body":"86f71180de8e","use":"03a7ea8c39a1","names":"9eacebe991c0"},"n":151}
+{"kind":"finding","id":"Fd670f9929a","s":"fn:00469BE0","rule":"obj-by-hand","quote":"G163_O *o = m ? ((G163_M *)m)->Ctor() : 0;","at":[48,20],"sure":"high","note":"allocate, test, Ctor instead of new"}
+{"kind":"finding","id":"Fad76845b22","s":"fn:00469BE0","rule":"raii-release","quote":"if (o) o->AddRef();","at":[68,10],"sure":"high","note":"AddRef and Release pair around use"}
+{"kind":"finding","id":"F4548446e5f","s":"fn:00469BE0","rule":"type-wrong-basic","quote":"char flag;","at":[175,3],"sure":"high","note":"holds only a comparison result"}
+{"kind":"finding","id":"Fed6c71cc4c","s":"fn:00469BE0","rule":"type-magic-number","quote":"state == 5","at":[23,3],"sure":"high","note":"state number 5 written twice"}
+{"kind":"review","s":"fn:00469E10","h":{"body":"a11f7a3c2ee5","use":"9494283018ff","names":"e18ab0d632e2"},"n":47}
+{"kind":"finding","id":"Fc9e3cca1b2","s":"fn:00469E10","rule":"lib-container-by-hand","quote":"G22Pl *x = e[-1];","at":[14,10],"sure":"medium","note":"vector back and pop_back on raw pointers"}
+{"kind":"review","s":"fn:00585110","h":{"body":"1371baf3b24f","use":"af59c9000edb","names":"3d83b854a9d7"},"n":37}
+{"kind":"review","s":"fn:00583DA0","h":{"body":"343f1c2d0ed9","use":"318d07632941","names":"deec166a3ff7"},"n":215}
+{"kind":"finding","id":"F7f30ba3f39","s":"fn:00583DA0","rule":"flow-unstructured","quote":"if (it != e)","at":[56,6],"sure":"high","note":"guard plus do-while is a for loop"}
+{"kind":"finding","id":"F3a82550f1b","s":"fn:00583DA0","rule":"steer-code","quote":"{ Ent1* p = &*it;","at":[65,9],"sure":"medium","note":"bare block with no purpose"}
+{"kind":"finding","id":"F67698efbd6","s":"fn:00583DA0","rule":"inline-not-extracted","quote":"l.a = pa; l.na = x;","at":[156,12],"sure":"medium","note":"whole structure set member by member"}
+{"kind":"review","s":"fn:0058F4B0","h":{"body":"81738b25071d","use":"49253bb75caf","names":"5e9641811d19"},"n":97}
+{"kind":"finding","id":"F6a011e8796","s":"fn:0058F4B0","rule":"lib-container-by-hand","quote":"void F412n(P412n *a, P412n *b, P412n val, unsigned x)","at":[0,17],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:005921B0","h":{"body":"f74bee5b402d","use":"561f3f126714","names":"f60c55b79e2a"},"n":121}
+{"kind":"finding","id":"Fe16d290563","s":"fn:005921B0","rule":"type-wrong-basic","quote":"char busy;","at":[126,3],"sure":"medium","note":"flag used only as a condition"}
+{"kind":"review","s":"fn:00593E10","h":{"body":"c12c7496003e","use":"ce951e36f94d","names":"9145549f4def"},"n":418}
+{"kind":"finding","id":"F21d019185f","s":"fn:00593E10","rule":"inline-not-extracted","quote":"waterEffect->Stop(1); waterEffect.Clear();","at":[367,13],"sure":"high","note":"effect stop and start block repeated for two effects"}
+{"kind":"finding","id":"F56c1403e35","s":"fn:00593E10","rule":"lib-container-by-hand","quote":"cEffectLayer**first, **last, **end;","at":[882,13],"sure":"medium","note":"private vector of layers"}
+{"kind":"review","s":"fn:005A2810","h":{"body":"bce4783ada3f","use":"9c138d68f1b6","names":"a9ef2ad03727"},"n":290}
+{"kind":"finding","id":"F6fe6bb75ce","s":"fn:005A2810","rule":"lib-container-by-hand","quote":"if (f != pv->e)","at":[214,8],"sure":"high","note":"vector push_back written out"}
+{"kind":"finding","id":"F77b267e3f0","s":"fn:005A2810","rule":"inline-not-extracted","quote":"rec.str.FUN_00408a70(src->s, src->f, &dm);","at":[138,18],"sure":"high","note":"string assignment written out"}
+{"kind":"finding","id":"F343d832565","s":"fn:005A2810","rule":"obj-by-hand","quote":"FUN_009ef84f_005A2810(&err, &DAT_00b024f4_005A2810);","at":[88,9],"sure":"high","note":"exception thrown through runtime helper"}
+{"kind":"finding","id":"Fa07c13a9cf","s":"fn:005A2810","rule":"obj-by-hand","quote":"FUN_0090cf63_005A2810(rec.str.s);","at":[278,9],"sure":"medium","note":"string member destructor spelled out"}
+{"kind":"finding","id":"Fce9bc53964","s":"fn:005A2810","rule":"steer-code","quote":"Db818* c_36 = db;","at":[32,6],"sure":"medium","note":"needless alias of member"}
+{"kind":"review","s":"fn:0052FA60","h":{"body":"0c4b43863023","use":"b29cef210376","names":"e4850c85631b"},"n":70}
+{"kind":"review","s":"fn:0076A7E0","h":{"body":"294d2300774d","use":"3f67aafc31d1","names":"93be8cfe8260"},"n":58}
+{"kind":"finding","id":"Fc53e2bc4f3","s":"fn:0076A7E0","rule":"type-magic-number","quote":"0x2ab6c373, 3, f18 + 0x2ab6c373","at":[44,7],"sure":"medium","note":"same id written twice"}
+{"kind":"finding","id":"Fe4a26b0c5b","s":"fn:0076A7E0","rule":"steer-code","quote":"G92O *q = o;","at":[15,6],"sure":"low","note":"alias of member, then member used directly"}
+{"kind":"review","s":"fn:006210B0","h":{"body":"c9b0b6cbb292","use":"c329004fa54c","names":"a576bdefa1a1"},"n":77}
+{"kind":"finding","id":"F18cd8ade6a","s":"fn:006210B0","rule":"steer-code","quote":"b8 = 0;","at":[22,4],"sure":"medium","note":"overwritten by call result before any read"}
+{"kind":"review","s":"fn:00471170","h":{"body":"ed847002ce96","use":"b744f3c1bb08","names":"2134992ef42e"},"n":73}
+{"kind":"review","s":"fn:006AC710","h":{"body":"cb6eb9702a6d","use":"2611cd4b339c","names":"cfbc4710cb59"},"n":139}
+{"kind":"finding","id":"Fbe68c51eec","s":"fn:006AC710","rule":"local-reused","quote":"(unsigned*)&o","at":[45,6],"sure":"high","note":"object parameter reused to receive a count"}
+{"kind":"review","s":"fn:006ACFB0","h":{"body":"c34ac4b96baa","use":"f7f3f99bb8a0","names":"7b06e360ef07"},"n":139}
+{"kind":"finding","id":"F545ba49853","s":"fn:006ACFB0","rule":"local-reused","quote":"(unsigned*)&o","at":[45,6],"sure":"high","note":"object parameter reused to receive a count"}
+{"kind":"review","s":"fn:005E06D0","h":{"body":"797dc682ab07","use":"4c650ffb61f8","names":"d7dff2a1c96c"},"n":32}
+{"kind":"finding","id":"F5419962cdc","s":"fn:005E06D0","rule":"decl-untrue","quote":"void* G75::Fn(void* out, int x)","at":[0,13],"sure":"medium","note":"out parameter is really a by-value result"}
+{"kind":"review","s":"fn:006AD5E0","h":{"body":"ac4ffe7d26a4","use":"3601ae226d85","names":"9fb7dd347dcf"},"n":150}
+{"kind":"review","s":"fn:00683220","h":{"body":"997a215d11ae","use":"7a3f5188657d","names":"5aa0fd9c80df"},"n":57}
+{"kind":"finding","id":"F8f92e6c0c7","s":"fn:00683220","rule":"steer-code","quote":"if (this)","at":[39,4],"sure":"low","note":"test of this is always true"}
+{"kind":"review","s":"fn:00472AB0","h":{"body":"23eb511bdd1d","use":"eb9c040f8a64","names":"fe0400db1fb4"},"n":129}
+{"kind":"finding","id":"Face8a9b824","s":"fn:00472AB0","rule":"obj-by-hand","quote":"(Own_472AB0 *)((char *)this - 4)","at":[21,13],"sure":"high","note":"base class adjustment and cast by hand"}
+{"kind":"review","s":"fn:00472990","h":{"body":"277f05909f7c","use":"61ecd7ac4754","names":"c74a90589ad5"},"n":84}
+{"kind":"review","s":"fn:006B0FF0","h":{"body":"ed6708cf329b","use":"57551a594905","names":"f76bc5fc1960"},"n":57}
+{"kind":"finding","id":"Fe81a8821a3","s":"fn:006B0FF0","rule":"inline-not-extracted","quote":"DAT_00b49050.find(&it, &id);","at":[36,11],"sure":"medium","note":"contains test repeated for two containers"}
+{"kind":"review","s":"fn:006B0660","h":{"body":"e2b59f66ae2a","use":"c15f44c151db","names":"26507ec9af63"},"n":189}
+{"kind":"finding","id":"Ff89de9d5d1","s":"fn:006B0660","rule":"obj-by-hand","quote":"(V1 *)((char *)o + 8)","at":[112,13],"sure":"high","note":"object viewed through other classes at offsets"}
+{"kind":"finding","id":"F218c725fab","s":"fn:006B0660","rule":"type-wrong-basic","quote":"s9((int)&count)","at":[39,8],"sure":"high","note":"pointer passed as int"}
+{"kind":"finding","id":"F77bebd4110","s":"fn:006B0660","rule":"raii-release","quote":"o->s1();","at":[105,6],"sure":"medium","note":"AddRef and Release pair around use"}
+{"kind":"review","s":"fn:00697E30","h":{"body":"ec151769df42","use":"163b7d22d113","names":"e0b84bcc7efd"},"n":52}
+{"kind":"finding","id":"F32d23eb6ac","s":"fn:00697E30","rule":"lib-container-by-hand","quote":"for (; n && n->key != k; n = n->next) {}","at":[27,19],"sure":"high","note":"hash set lookup by hand"}
+{"kind":"review","s":"fn:006B2460","h":{"body":"6ef93a4dbdee","use":"8bb5e4f25a24","names":"684391c17342"},"n":104}
+{"kind":"review","s":"fn:006AFDA0","h":{"body":"63bc96a93cf5","use":"cbf2320fe644","names":"bd487e4d7758"},"n":260}
+{"kind":"finding","id":"Ff844b979f7","s":"fn:006AFDA0","rule":"inline-not-extracted","quote":"if (f28) { f28->Release(); f28 = 0; }","at":[62,16],"sure":"high","note":"release and clear repeated per pointer"}
+{"kind":"finding","id":"F1ce66824e4","s":"fn:006AFDA0","rule":"type-magic-number","quote":"s->Play(0x95bdc9c);","at":[54,7],"sure":"medium","note":"ids repeated as bare numbers"}
+{"kind":"review","s":"fn:006AFD10","h":{"body":"0689538f3b77","use":"f00a25d7e336","names":"5ac21b68b3de"},"n":101}
+{"kind":"finding","id":"Fb59cca9bde","s":"fn:006AFD10","rule":"raii-release","quote":"if (p) p->Release();","at":[70,10],"sure":"high","note":"same local released on two paths"}
+{"kind":"review","s":"fn:006B0FC0","h":{"body":"596ef05e77ee","use":"335efd29d6e4","names":"5748b17aa4cd"},"n":32}
+{"kind":"review","s":"fn:006B08C0","h":{"body":"434ccd10cb16","use":"10b267dd9b7f","names":"d432e8307d0f"},"n":45}
+{"kind":"finding","id":"F2cae7846b9","s":"fn:006B08C0","rule":"lib-container-by-hand","quote":"void FloraRb::clear()","at":[0,6],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:006AFFE0","h":{"body":"090c91a3e7ad","use":"3081067f01bb","names":"300b76f1bdfa"},"n":268}
+{"kind":"finding","id":"F5f9d86118e","s":"fn:006AFFE0","rule":"decl-untrue","quote":"uint FUN_005d9fa0(...);","at":[319,8],"sure":"high","note":"variadic prototype for fixed argument list"}
+{"kind":"finding","id":"F4a5b10cc6e","s":"fn:006AFFE0","rule":"decl-untrue","quote":"int *arg2","at":[10,3],"sure":"high","note":"stream object declared int pointer, methods called on it"}
+{"kind":"finding","id":"Fa8e4550e03","s":"fn:006AFFE0","rule":"ub-accidental","quote":"if (unaff_retaddr != 2)","at":[58,6],"sure":"medium","note":"read without ever being set"}
+{"kind":"finding","id":"F068cdf1eee","s":"fn:006AFFE0","rule":"steer-code","quote":"*(int * volatile*)&arg2","at":[32,9],"sure":"medium","note":"volatile reload and aliases of parameter"}
+{"kind":"finding","id":"Fe724071c75","s":"fn:006AFFE0","rule":"local-reused","quote":"VC1(pi1,7,&arg2)","at":[48,9],"sure":"medium","note":"stream parameter reused as read buffer"}
+{"kind":"review","s":"fn:005D5D70","h":{"body":"36e1a2c2060b","use":"3f1ffef0daa2","names":"6ca7b041ee0e"},"n":112,"unsure":["steer-code"]}
+{"kind":"review","s":"fn:005D5A90","h":{"body":"c3be22b1802c","use":"02fde3c3cc4b","names":"7640e1b25e81"},"n":241}
+{"kind":"finding","id":"Fe943aa9346","s":"fn:005D5A90","rule":"type-wrong-basic","quote":"char Fit(char force);","at":[246,7],"sure":"high","note":"flag and result are boolean"}
+{"kind":"review","s":"fn:005D62D0","h":{"body":"944d769e17a1","use":"41b351eb9b81","names":"6c1533e2037a"},"n":95}
+{"kind":"finding","id":"Fad70cb04df","s":"fn:005D62D0","rule":"type-wrong-basic","quote":"char Base(G143R*s);","at":[116,8],"sure":"medium","note":"boolean result declared char"}
+{"kind":"review","s":"fn:004748F0","h":{"body":"c1f1adf7eb22","use":"e35131a1e9f1","names":"1e1352e6e9c8"},"n":492}
+{"kind":"finding","id":"F687672bbc4","s":"fn:004748F0","rule":"obj-by-hand","quote":"arg1[0] = (undefined4)(&PTR_PTR_00a8cb38_004748F0);","at":[21,13],"sure":"high","note":"constructor with vtable pointers stored by hand"}
+{"kind":"finding","id":"F087cc98fc2","s":"fn:004748F0","rule":"obj-by-hand","quote":"m2 ? ((G973_Ent *)m2)->FUN_004744e0(","at":[438,12],"sure":"high","note":"new-expression spelled out as allocate, test, construct"}
+{"kind":"finding","id":"F32a8b3934b","s":"fn:004748F0","rule":"lib-container-by-hand","quote":"*(int *)(i3 + 4) = i3;","at":[315,13],"sure":"high","note":"list and tree heads built by hand"}
+{"kind":"finding","id":"F75fb2ab952","s":"fn:004748F0","rule":"decl-untrue","quote":"uint FUN_0090cf54_004748F0(...);","at":[546,8],"sure":"high","note":"variadic prototype for allocator with fixed argument"}
+{"kind":"finding","id":"Fab1d89cbde","s":"fn:004748F0","rule":"type-wrong-basic","quote":"i3 = FUN_0090cf54_004748F0(0xc);","at":[299,7],"sure":"high","note":"int holds a node pointer"}
+{"kind":"finding","id":"F540c1c4426","s":"fn:004748F0","rule":"steer-code","quote":"arg1[0xc] = 0;","at":[184,7],"sure":"low","note":"store overwritten before any read"}
+{"kind":"review","s":"fn:0076B110","h":{"body":"4cbb00bf86d7","use":"23abaef9e60c","names":"5161e7c351d5"},"n":499}
+{"kind":"finding","id":"F21935b3325","s":"fn:0076B110","rule":"inline-not-extracted","quote":"if (button->IsOn()) mPreferences->option_0xf08 = true;","at":[54,14],"sure":"high","note":"Same get-checkbox-and-store group repeated five times."}
+{"kind":"finding","id":"F83925e2509","s":"fn:0076B110","rule":"type-magic-number","quote":"0x8810, button.AsPPVoid()","at":[44,7],"sure":"medium","note":"Interface id repeated five times as a bare number."}
+{"kind":"finding","id":"Fda2d769ddb","s":"fn:0076B110","rule":"steer-code","quote":"cIGZMessageServer2 *server = DAT_00b43ccc_0076B110;","at":[253,6],"sure":"low","note":"Alias of a global only to order the load."}
+{"kind":"review","s":"fn:005D7F00","h":{"body":"25e3fe270b29","use":"f59a104904d6","names":"158e2233c92c"},"n":203}
+{"kind":"finding","id":"F2551924a55","s":"fn:005D7F00","rule":"type-wrong-basic","quote":"char CreateTextureFromText981k(","at":[207,3],"sure":"medium","note":"Result used only as a condition."}
+{"kind":"finding","id":"Fa9e3ef0f4d","s":"fn:005D7F00","rule":"type-wrong-basic","quote":"unsigned char flag;","at":[277,4],"sure":"medium","note":"Flag field only set to 1."}
+{"kind":"finding","id":"F1a60045ec6","s":"fn:005D7F00","rule":"steer-code","quote":"unsigned m = t->m24;","at":[119,7],"sure":"low","note":"Single-use copy of a member."}
+{"kind":"review","s":"fn:0076D080","h":{"body":"750723166ae0","use":"357bed89bc8e","names":"4dd35749b3a7"},"n":392}
+{"kind":"finding","id":"Fe0ce0f2909","s":"fn:0076D080","rule":"obj-by-hand","quote":"*arg1 = (undefined4)(&PTR_FUN_00ab4ff4_0076D080_0076D080);","at":[16,11],"sure":"high","note":"Destructor spelled out: vtables, deleting destructors, member teardown."}
+{"kind":"finding","id":"F30d4c91ff9","s":"fn:0076D080","rule":"lib-container-by-hand","quote":"*(int *)(*pi1 + 8) = *pi1;","at":[137,15],"sure":"high","note":"Tree container cleared and freed by hand."}
+{"kind":"finding","id":"F8a943c663c","s":"fn:0076D080","rule":"decl-untrue","quote":"uint FUN_0090cf63_0076D080_0076D080(...);","at":[464,8],"sure":"high","note":"Variadic prototype for a fixed argument list."}
+{"kind":"finding","id":"Fae33b36b94","s":"fn:0076D080","rule":"local-reused","quote":"pi1 = (int *)(arg1 + 0xe);","at":[92,12],"sure":"high","note":"pi1 first held a child object, then a container."}
+{"kind":"finding","id":"Fe11a3e754c","s":"fn:0076D080","rule":"type-wrong-basic","quote":"(int *)arg1[9]","at":[259,8],"sure":"high","note":"Integer slots hold object pointers."}
+{"kind":"review","s":"fn:006BA7B0","h":{"body":"e1a958e40dfc","use":"201df2f035bc","names":"bca7be482c0d"},"n":90}
+{"kind":"review","s":"fn:006B4710","h":{"body":"031481ef0c82","use":"37c355348cb6","names":"f4b2dec16315"},"n":496}
+{"kind":"finding","id":"F428ecd40b4","s":"fn:006B4710","rule":"opt-written-out","quote":"sum >>= shift; sum >>= shift;","at":[320,10],"sure":"low","note":"Shifts stand for division by the block area."}
+{"kind":"finding","id":"F8690432118","s":"fn:006B4710","rule":"inline-not-extracted","quote":"int endX = (x + 1) << shift;","at":[234,11],"sure":"low","note":"Cell range computation repeated in both scaling branches."}
+{"kind":"review","s":"fn:005340A0","h":{"body":"2db7c014966b","use":"1f33d083ae62","names":"e54eb02d802e"},"n":417}
+{"kind":"finding","id":"F03fff96854","s":"fn:005340A0","rule":"inline-not-extracted","quote":"v = t[0]; if (v == DAT_00a81054) v = out->f5C; out->f5C = v;","at":[75,25],"sure":"high","note":"Load-unless-sentinel group repeated thirteen times."}
+{"kind":"finding","id":"F02522b31bd","s":"fn:005340A0","rule":"decl-untrue","quote":"void*m0C;","at":[468,4],"sure":"high","note":"Always used as a G178_Q pointer."}
+{"kind":"review","s":"fn:00537130","h":{"body":"f4f8d57c2358","use":"d734875eb4a4","names":"6c676eb8e24a"},"n":122,"unsure":["steer-code"]}
+{"kind":"finding","id":"F7df073bbcc","s":"fn:00537130","rule":"lib-container-by-hand","quote":"*(d < 50.0f ? &d : &kMaxDrop)","at":[100,12],"sure":"medium","note":"Hand-written std::min."}
+{"kind":"finding","id":"Fb191d50500","s":"fn:00537130","rule":"type-magic-number","quote":"d < 50.0f","at":[102,3],"sure":"medium","note":"kMaxDrop names this value."}
+{"kind":"review","s":"fn:00536650","h":{"body":"abcbb7fae627","use":"609416c41758","names":"593f60c3e6ec"},"n":257}
+{"kind":"finding","id":"Ff6c79b2af9","s":"fn:00536650","rule":"steer-code","quote":"if (across == 0.0f) forces[1] = 0.0f;","at":[141,13],"sure":"medium","note":"Store is always overwritten before any read."}
+{"kind":"review","s":"fn:00476980","h":{"body":"c71002389660","use":"f5b9788195a7","names":"3ba258d02fc1"},"n":224}
+{"kind":"finding","id":"F0b382f79c1","s":"fn:00476980","rule":"lib-container-by-hand","quote":"void G60::Ins(G60_N **out, G60_N *x, G60_N *y, const G60_V *v, int w)","at":[0,26],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:004766F0","h":{"body":"f3790edd4136","use":"6f74f53322bf","names":"9ae2bf8c3f9c"},"n":201}
+{"kind":"finding","id":"F47a97a4d68","s":"fn:004766F0","rule":"obj-by-hand","quote":"r.vt = &VT;","at":[106,7],"sure":"high","note":"Object with string built and destroyed by hand."}
+{"kind":"finding","id":"F8a1d9465fc","s":"fn:004766F0","rule":"type-wrong-basic","quote":"char __fastcall F373(T373b *t)","at":[0,8],"sure":"medium","note":"Only ever returns 1."}
+{"kind":"review","s":"fn:00476520","h":{"body":"42e5aa7dc0f8","use":"3c495478d8f8","names":"95d22b5c9c8a"},"n":114}
+{"kind":"finding","id":"F7699af64c7","s":"fn:00476520","rule":"steer-code","quote":"{ cRZDate475 toDate(to);","at":[85,7],"sure":"low","note":"Bare block with no effect on names."}
+{"kind":"review","s":"fn:00778CD0","h":{"body":"ce9e49f4826c","use":"bbd7e77b543d","names":"05f72191dff5"},"n":93}
+{"kind":"finding","id":"F1b682a2be5","s":"fn:00778CD0","rule":"type-magic-number","quote":"End(0xf, dlg, 1)","at":[64,8],"sure":"medium","note":"Same id 0xf used twice."}
+{"kind":"review","s":"fn:006B9D70","h":{"body":"8c930eaf4657","use":"48c068359e44","names":"96d15aa02ff1"},"n":189}
+{"kind":"finding","id":"F2bbc7267aa","s":"fn:006B9D70","rule":"inline-not-extracted","quote":"if (!m1c) { m1c = DAT_00b43cec; m1c->AddRef(); }","at":[54,17],"sure":"high","note":"Same acquire-and-AddRef group repeated for each pointer."}
+{"kind":"finding","id":"F9310fe254b","s":"fn:006B9D70","rule":"obj-by-hand","quote":"vt= PTR_FUN_00a80810;","at":[343,4],"sure":"medium","note":"Helper string destructor stores a vtable by hand."}
+{"kind":"finding","id":"F4f36f0cd0f","s":"fn:006B9D70","rule":"steer-code","quote":"IReg* reg = DAT_00b43d5c;","at":[32,6],"sure":"low","note":"Single-use alias of a global."}
+{"kind":"review","s":"fn:006B8C70","h":{"body":"2ee25049e3ed","use":"55bfc343787f","names":"f443100eebac"},"n":165}
+{"kind":"finding","id":"F88fd1cc3e2","s":"fn:006B8C70","rule":"decl-untrue","quote":"int FUN_005fd4f0(...);","at":[179,8],"sure":"high","note":"Variadic prototypes for fixed argument lists."}
+{"kind":"finding","id":"F43b58c52c8","s":"fn:006B8C70","rule":"decl-untrue","quote":"extern undefined DAT_00b43ca8;","at":[170,4],"sure":"high","note":"Global is an object pointer; every use casts."}
+{"kind":"review","s":"fn:006BD390","h":{"body":"3af2fcdf9b57","use":"9e6a631dfcfa","names":"c1d705b35e00"},"n":279}
+{"kind":"finding","id":"F074d611d1d","s":"fn:006BD390","rule":"inline-not-extracted","quote":"O227* p = f44; f44 = 0; p->Rel();","at":[58,16],"sure":"high","note":"Release-and-clear written out."}
+{"kind":"finding","id":"F9b5f3e5487","s":"fn:006BD390","rule":"inline-not-extracted","quote":"e->d = false; Notify(e);","at":[233,11],"sure":"low","note":"Set-flag-and-notify pair repeated."}
+{"kind":"review","s":"fn:006BB180","h":{"body":"a0eb7b80e9ba","use":"956d94a583c0","names":"5d222b638952"},"n":68}
+{"kind":"review","s":"fn:007D65E0","h":{"body":"c8c448548c74","use":"87cdec517962","names":"237452ccd4ef"},"n":81}
+{"kind":"review","s":"fn:007DA490","h":{"body":"145ed40d91e0","use":"28f0873b1acd","names":"cc9d0ee00edd"},"n":172}
+{"kind":"finding","id":"Fb236c5bff4","s":"fn:007DA490","rule":"decl-untrue","quote":"((int *)p6)[1] = DAT_00b4e348;","at":[59,13],"sure":"medium","note":"Float data declared int and copied through int casts."}
+{"kind":"finding","id":"F91891d2679","s":"fn:007DA490","rule":"inline-not-extracted","quote":"p7[0] = DAT_00b4e34c; ((int *)p7)[1] = DAT_00b4e350;","at":[72,20],"sure":"medium","note":"Vectors copied member by member."}
+{"kind":"review","s":"fn:007D83C0","h":{"body":"967cb16c54de","use":"76f9235f0939","names":"e93965490fcc"},"n":181}
+{"kind":"finding","id":"F0956c221c3","s":"fn:007D83C0","rule":"port-open-language","quote":"unsigned char* cb = (unsigned char*)&c;","at":[132,13],"sure":"medium","note":"Colour channels depend on byte order."}
+{"kind":"finding","id":"F36a8a08701","s":"fn:007D83C0","rule":"type-wrong-basic","quote":"extern char DAT_00b0dc54_007D83C0;","at":[181,4],"sure":"medium","note":"Char used only as a flag."}
+{"kind":"review","s":"fn:007D6AB0","h":{"body":"841ab221535e","use":"a65f3c08f93e","names":"5e675aa807ef"},"n":45}
+{"kind":"review","s":"fn:007DDEE0","h":{"body":"e951d759e82f","use":"199f57875757","names":"84056ecf496c"},"n":40}
+{"kind":"finding","id":"Ffcf6e4b08e","s":"fn:007DDEE0","rule":"type-wrong-basic","quote":"*(int *)(arg1 + 0x18)","at":[21,10],"sure":"high","note":"Object pointer passed as int."}
+{"kind":"review","s":"fn:007D9820","h":{"body":"764356523206","use":"d34daa0bd223","names":"576fcd48d4dd"},"n":196}
+{"kind":"finding","id":"F1da6f5e0fe","s":"fn:007D9820","rule":"steer-code","quote":"float blendA = blend;","at":[130,5],"sure":"low","note":"Copies of a member that save nothing."}
+{"kind":"finding","id":"F9c34b1966d","s":"fn:007D9820","rule":"inline-not-extracted","quote":"float blendA = blend; out = (target - posA) * blendA + posA;","at":[130,17],"sure":"medium","note":"Same blend group done twice."}
+{"kind":"review","s":"fn:005D9320","h":{"body":"bbad7eec2c46","use":"4ff564cc01e0","names":"2e64ebbe4fc5"},"n":56}
+{"kind":"review","s":"fn:006C0370","h":{"body":"2dbe3cb46fa1","use":"f1d651b47831","names":"4771d693b8ca"},"n":90}
+{"kind":"finding","id":"F3dbeb36ae5","s":"fn:006C0370","rule":"lib-container-by-hand","quote":"for (G141N* p = head->next; p != head; p = p->next) ++n;","at":[22,23],"sure":"high","note":"std::list size and traversal by hand."}
+{"kind":"finding","id":"Fbb22c616f3","s":"fn:006C0370","rule":"type-wrong-basic","quote":"char G141BU::Write(G141S* s)","at":[0,9],"sure":"high","note":"Returns a boolean as char."}
+{"kind":"review","s":"fn:006BF490","h":{"body":"c789318f2cd4","use":"ac4968951de3","names":"a5b380372d63"},"n":321}
+{"kind":"finding","id":"F9f43d098fd","s":"fn:006BF490","rule":"type-wrong-basic","quote":"char __fastcall FUN_006bf490","at":[0,3],"sure":"medium","note":"result is always 1, a bool"}
+{"kind":"finding","id":"F9d1733bbec","s":"fn:006BF490","rule":"decl-untrue","quote":"int *arg1","at":[4,3],"sure":"high","note":"object with methods declared int*"}
+{"kind":"finding","id":"F600d718137","s":"fn:006BF490","rule":"steer-code","quote":"if (DAT_00b49110 == '\\0') { DAT_00b49110 = '\\x01';","at":[23,11],"sure":"low","note":"flag set; test has no visible effect beyond storing"}
+{"kind":"review","s":"fn:006C21A0","h":{"body":"800fba477bde","use":"9943c0eec5dd","names":"f219f7c96b98"},"n":26}
+{"kind":"finding","id":"F8c47f9df15","s":"fn:006C21A0","rule":"steer-code","quote":"uint8_t t = flags; t >>= 3; t &= 1;","at":[8,14],"sure":"low","note":"copy and stepwise shifting instead of one expression"}
+{"kind":"review","s":"fn:006C2450","h":{"body":"24de09771b29","use":"b755be33108f","names":"1dcdb87c31ce"},"n":213}
+{"kind":"review","s":"fn:006C3100","h":{"body":"7981cc233bd4","use":"84a33ad4ff83","names":"6e4deb2778cb"},"n":526}
+{"kind":"finding","id":"F68bf7108cc","s":"fn:006C3100","rule":"obj-by-hand","quote":"snapshot->AddRef();","at":[443,6],"sure":"low","note":"manual AddRef and Release pair around local use"}
+{"kind":"finding","id":"F53d2838763","s":"fn:006C3100","rule":"inline-not-extracted","quote":"unsigned long developerType = it->first; capacities[i][developerType] = 0;","at":[241,18],"sure":"high","note":"same zeroing loop appears twice"}
+{"kind":"review","s":"fn:006C0CF0","h":{"body":"ded1bb4fa6fa","use":"88ce1858a3bb","names":"905e17b52fb3"},"n":218}
+{"kind":"review","s":"fn:00477D50","h":{"body":"a6f833b06269","use":"51a35d0729bf","names":"185dc5c5c4d3"},"n":50}
+{"kind":"review","s":"fn:00479BE0","h":{"body":"5d4dda238ba9","use":"2fabe16e6528","names":"268da92b03ff"},"n":49}
+{"kind":"finding","id":"F47fe3dc9db","s":"fn:00479BE0","rule":"lib-container-by-hand","quote":"if (end != cap) { if (end) end->Ctor_4788d0(x); end++; return; }","at":[10,24],"sure":"high","note":"library-instance: vector push_back"}
+{"kind":"review","s":"fn:004777B0","h":{"body":"8549e408c078","use":"dee82520a949","names":"128d4fa4c91c"},"n":42}
+{"kind":"review","s":"fn:00449720","h":{"body":"04d1dc8a663b","use":"4baae495ed67","names":"ef0157d73acd"},"n":45}
+{"kind":"finding","id":"Ff36ab41dde","s":"fn:00449720","rule":"obj-by-hand","quote":"d26G * __fastcall d26H(d26G *p)","at":[0,9],"sure":"medium","note":"free function acting as constructor of p"}
+{"kind":"review","s":"fn:004ED100","h":{"body":"b212f2707702","use":"fc7f1bc62a4f","names":"73c89f34027b"},"n":45}
+{"kind":"finding","id":"Fecfcd99f83","s":"fn:004ED100","rule":"obj-by-hand","quote":"d26G * __fastcall d26H(d26G *p)","at":[0,9],"sure":"medium","note":"free function acting as constructor of p"}
+{"kind":"review","s":"fn:008804E0","h":{"body":"0ff74b1aee8e","use":"b09686eacf2c","names":"e68889099798"},"n":32}
+{"kind":"review","s":"fn:0048A4B0","h":{"body":"1dc44b3a9914","use":"8ed54f48c617","names":"5141bf4d47f8"},"n":125}
+{"kind":"finding","id":"F18b1e669c2","s":"fn:0048A4B0","rule":"decl-untrue","quote":"((uint (*)())FUN_004899f0)","at":[78,11],"sure":"high","note":"function cast to a different signature"}
+{"kind":"review","s":"fn:006C41A0","h":{"body":"40b8e85d898c","use":"a878879a80b4","names":"13c6cdcf34e2"},"n":191}
+{"kind":"finding","id":"Fa58dfd3fad","s":"fn:006C41A0","rule":"obj-by-hand","quote":"void* mem = New19(0x60); Occ19* p = mem ? ((Occ19C*)mem)->Ctor() : 0;","at":[119,29],"sure":"high","note":"new-expression spelled out"}
+{"kind":"review","s":"fn:006CD120","h":{"body":"e5c478e13bd7","use":"a70fece715f9","names":"26fa10fc9fb1"},"n":210}
+{"kind":"finding","id":"F8417af5d83","s":"fn:006CD120","rule":"steer-code","quote":"Occ_6CD120 *none = 0;","at":[68,6],"sure":"low","note":"bare block and temporary for fill value"}
+{"kind":"finding","id":"Fa4ca30785b","s":"fn:006CD120","rule":"type-wrong-basic","quote":"unsigned int flag;","at":[284,4],"sure":"low","note":"only receives a byte read"}
+{"kind":"review","s":"fn:006C8830","h":{"body":"475465af35cd","use":"117b3d3987c9","names":"f2af4faf48d9"},"n":170}
+{"kind":"review","s":"fn:006C95E0","h":{"body":"579d2908f13c","use":"40384ce45a7b","names":"e9e4f9ac8cce"},"n":284}
+{"kind":"finding","id":"F51c1accb45","s":"fn:006C95E0","rule":"lib-container-by-hand","quote":"n->next = n; n->prev = n;","at":[50,12],"sure":"high","note":"std::list sentinel built, walked and freed by hand"}
+{"kind":"finding","id":"F82bb3ee40d","s":"fn:006C95E0","rule":"obj-by-hand","quote":"l.Dtor();","at":[255,6],"sure":"high","note":"destructor called by hand"}
+{"kind":"review","s":"fn:006C4020","h":{"body":"1746f2116ca1","use":"1631458b58fe","names":"94f1c19f16f2"},"n":136}
+{"kind":"finding","id":"Fa9d102f15c","s":"fn:006C4020","rule":"decl-untrue","quote":"void * a_108","at":[65,3],"sure":"low"}
+{"kind":"review","s":"fn:006CA160","h":{"body":"76695704c353","use":"6569edb4f99f","names":"2a292589066d"},"n":484}
+{"kind":"finding","id":"F3b4bda7c1f","s":"fn:006CA160","rule":"type-magic-number","quote":"R(0x1000,0x2000,0,0)","at":[23,10],"sure":"low","note":"texture ids repeated as bare numbers"}
+{"kind":"review","s":"fn:006C78D0","h":{"body":"b5fc36fcc858","use":"62fa98322c24","names":"7f4ae264cb5f"},"n":289}
+{"kind":"finding","id":"F31e9d1a9d2","s":"fn:006C78D0","rule":"type-magic-number","quote":"x->Type() == 0x60000c40","at":[78,7],"sure":"high","note":"same id used twice"}
+{"kind":"finding","id":"F0b8c5ec99f","s":"fn:006C78D0","rule":"raii-release","quote":"o->AddRef();","at":[167,6],"sure":"medium","note":"AddRef and Release pair around a use"}
+{"kind":"review","s":"fn:006CC970","h":{"body":"885e63a15f25","use":"800785710c40","names":"776f5d33e588"},"n":832}
+{"kind":"finding","id":"Fdb17961678","s":"fn:006CC970","rule":"inline-not-extracted","quote":"neighbour = 0; if (z >= cityBounds.top && z <= cityBounds.bottom) neighbour = lotManager->GetLot(x, z, false);","at":[297,31],"sure":"high","note":"neighbour lookup and edge test repeated four times"}
+{"kind":"finding","id":"F1c22c742ca","s":"fn:006CC970","rule":"inline-not-extracted","quote":"cell.color.alpha = 0xff; cell.color.blue = 0xff; cell.color.green = 0xff; cell.color.red = 0xff;","at":[633,32],"sure":"medium","note":"colour set member by member"}
+{"kind":"finding","id":"F6328c7d5ed","s":"fn:006CC970","rule":"steer-code","quote":"cell.color.alpha = 0xff;","at":[633,8],"sure":"medium","note":"colour overwritten by cell.color = color before read"}
+{"kind":"finding","id":"Fc4aed3dd92","s":"fn:006CC970","rule":"opt-written-out","quote":"z += 2;","at":[359,4],"sure":"medium","note":"loop counters stepped in place to form neighbour coordinates"}
+{"kind":"review","s":"fn:006C5CF0","h":{"body":"9e4ed8f308a1","use":"1e915316b00d","names":"b46aededf25b"},"n":125}
+{"kind":"review","s":"fn:005E2B40","h":{"body":"ff858da561cd","use":"6c3b604df8d8","names":"2a8871b65378"},"n":152}
+{"kind":"finding","id":"Fd425fe0d93","s":"fn:005E2B40","rule":"inline-not-extracted","quote":"G200R *r = p34; p34 = 0; r->Release();","at":[113,16],"sure":"high","note":"release-and-clear of counted pointer"}
+{"kind":"review","s":"fn:0080FC30","h":{"body":"3cf82c961361","use":"647fc03f3781","names":"e994e91e65a3"},"n":238}
+{"kind":"finding","id":"Fdd55aabe47","s":"fn:0080FC30","rule":"obj-by-hand","quote":"G225P* p = (G225P*)(t - 0x224);","at":[51,14],"sure":"medium","note":"this viewed as other classes by offset casts"}
+{"kind":"finding","id":"Fd18a1fd140","s":"fn:0080FC30","rule":"steer-code","quote":"char* c_6 = t;","at":[125,6],"sure":"high","note":"needless alias of t"}
+{"kind":"review","s":"fn:0053CE20","h":{"body":"ce11d1f65d00","use":"44d5612534a9","names":"57c6a60a9bd6"},"n":110}
+{"kind":"finding","id":"F0db9b48d7b","s":"fn:0053CE20","rule":"lib-container-by-hand","quote":"unsigned n = v.e - v.b;","at":[34,11],"sure":"high","note":"begin/end/capacity struct imitates std::vector"}
+{"kind":"review","s":"fn:00490A60","h":{"body":"322623b83e9e","use":"5f90c13d91d1","names":"46a1ff765188"},"n":96}
+{"kind":"finding","id":"F24fe6430b4","s":"fn:00490A60","rule":"lib-container-by-hand","quote":"G184E *__cdecl G184F(G184E *f, G184E *l, G184E *d)","at":[0,17],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:0048F200","h":{"body":"09fef84cd70f","use":"f5f6826c84e5","names":"3f4cf4526ca5"},"n":118}
+{"kind":"finding","id":"F0083389189","s":"fn:0048F200","rule":"type-wrong-basic","quote":"((G203O*)p)->GetPos(pos);","at":[22,13],"sure":"high","note":"object pointer passed as int"}
+{"kind":"finding","id":"F3585a91484","s":"fn:0048F200","rule":"local-reused","quote":"&p, &z","at":[49,5],"sure":"medium","note":"object parameter p reused as output x coordinate"}
+{"kind":"review","s":"fn:00491A30","h":{"body":"d2a3d23cb124","use":"999f15528134","names":"b00d35d10a4d"},"n":55}
+{"kind":"finding","id":"Fcb4999da44","s":"fn:00491A30","rule":"type-wrong-basic","quote":"char FUN_004965f0(int a);","at":[55,7],"sure":"medium","note":"char result used only as condition"}
+{"kind":"review","s":"fn:00492780","h":{"body":"22aa0948fadc","use":"ad0a45272eba","names":"f3207d4a6e94"},"n":211}
+{"kind":"finding","id":"F15de789909","s":"fn:00492780","rule":"lib-container-by-hand","quote":"h0->next = h0; h0->prev = h0;","at":[34,12],"sure":"high","note":"std::list sentinel built and walked by hand"}
+{"kind":"finding","id":"F61a9fbec48","s":"fn:00492780","rule":"flow-unstructured","quote":"if (n != h)","at":[92,6],"sure":"high","note":"do-while behind if repeating its condition"}
+{"kind":"finding","id":"Fb2d4073a09","s":"fn:00492780","rule":"type-magic-number","quote":"Alloc(0xc)","at":[29,4],"sure":"high","note":"literal node size, Node is in view"}
+{"kind":"finding","id":"F38cd4ed573","s":"fn:00492780","rule":"steer-code","quote":"*(Node * *)&lst.h","at":[191,10],"sure":"medium","note":"cast without effect into a copy"}
+{"kind":"finding","id":"F8bd3342db8","s":"fn:00492780","rule":"inline-not-extracted","quote":"Node *h0 = (Node *)DAT_00b207e4->Alloc(0xc);","at":[19,15],"sure":"medium","note":"allocator fetch macro written before both allocate and free"}
+{"kind":"review","s":"fn:00490B80","h":{"body":"7187fad28812","use":"44a9d021bf9a","names":"45bdd4f4ec1e"},"n":119}
+{"kind":"finding","id":"F3884f8fd1e","s":"fn:00490B80","rule":"lib-container-by-hand","quote":"Vec490B80::Vec490B80(unsigned n)","at":[0,7],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:00490C70","h":{"body":"be7b5cecedbf","use":"f3fe2e06b6c9","names":"00fb659bdec3"},"n":561}
+{"kind":"finding","id":"F0fcb0383b2","s":"fn:00490C70","rule":"flow-unstructured","quote":"else if (purpose == 0x74758926)","at":[439,7],"sure":"medium","note":"chain of constant tests on purpose, a switch"}
+{"kind":"finding","id":"Fcd5b822553","s":"fn:00490C70","rule":"opt-written-out","quote":"++i, first += 3","at":[175,6],"sure":"medium","note":"first is always i * 3"}
+{"kind":"finding","id":"Fe8ecf2dff8","s":"fn:00490C70","rule":"type-magic-number","quote":"axis < 3","at":[218,3],"sure":"medium","note":"bound equals length of offset array"}
+{"kind":"review","s":"fn:004930F0","h":{"body":"92ee26b664ce","use":"54e2a158757d","names":"71afbff940cb"},"n":210,"unsure":["steer-code"]}
+{"kind":"finding","id":"F008da58e26","s":"fn:004930F0","rule":"raii-release","quote":"filter->AddRef();","at":[101,6],"sure":"high","note":"manual AddRef and Release around use"}
+{"kind":"review","s":"fn:00496830","h":{"body":"d5e522da1957","use":"5ef4fdc61a3d","names":"28cd5fa2d0f9"},"n":293}
+{"kind":"finding","id":"Faf794cbefc","s":"fn:00496830","rule":"inline-not-extracted","quote":"int turns = rotation * 3;","at":[104,7],"sure":"high","note":"turn computation and type/group reads repeated across cases"}
+{"kind":"review","s":"fn:00496AC0","h":{"body":"a5da9a164c26","use":"b85f3f0c3cb2","names":"19a644bd50a3"},"n":240}
+{"kind":"finding","id":"F9f38a57278","s":"fn:00496AC0","rule":"lib-container-by-hand","quote":"for (unsigned i = 0; i < n; i++)","at":[96,14],"sure":"high","note":"std::find written out three times"}
+{"kind":"finding","id":"Fb4ff3557fb","s":"fn:00496AC0","rule":"lib-container-by-hand","quote":"unsigned*b, *e, *c;","at":[366,10],"sure":"high","note":"std::vector imitated"}
+{"kind":"finding","id":"F3ecf364cf3","s":"fn:00496AC0","rule":"type-wrong-basic","quote":"char FUN_005ff510_00496AC0","at":[242,2],"sure":"medium","note":"boolean results declared char"}
+{"kind":"review","s":"fn:00662840","h":{"body":"58514a7e5ad2","use":"c62f6b878529","names":"41da416131a2"},"n":52}
+{"kind":"finding","id":"F88fc7cc7de","s":"fn:00662840","rule":"lib-container-by-hand","quote":"Node66* Tree66::FUN_00662840(const RZ66* k)","at":[0,11],"sure":"high","note":"library-instance"}
+{"kind":"review","s":"fn:00428590","h":{"body":"f00595f3a721","use":"203ad608ba75","names":"af96d1041aa5"},"n":258}
+{"kind":"finding","id":"F34efb424af","s":"fn:00428590","rule":"obj-by-hand","quote":"((SB *)((char *)this + 0xb8))->v44();","at":[65,20],"sure":"low","note":"base or member view made by pointer cast"}
+{"kind":"review","s":"fn:0042DC90","h":{"body":"fbdeca16b996","use":"807a484bef1e","names":"d1258807c23d"},"n":179}
+{"kind":"finding","id":"Fd32cc15bd0","s":"fn:0042DC90","rule":"steer-code","quote":"int a_9 = -1;","at":[104,6],"sure":"medium","note":"local only holds a constant argument"}
+{"kind":"finding","id":"F752ac4826f","s":"fn:0042DC90","rule":"type-wrong-basic","quote":"char f160;","at":[203,3],"sure":"medium","note":"flags and boolean results declared char"}
+{"kind":"finding","id":"Ff93d402556","s":"fn:0042DC90","rule":"decl-untrue","quote":"((B8_836k *)fb8)->M110();","at":[70,12],"sure":"medium","note":"char array member is really an object"}
+{"kind":"review","s":"fn:00429FE0","h":{"body":"aacfea6256b9","use":"ee8b89651df6","names":"731988034a96"},"n":503}
+{"kind":"finding","id":"F21813f8385","s":"fn:00429FE0","rule":"lib-container-by-hand","quote":"hd->next = hd; hd->prev = hd;","at":[114,12],"sure":"high","note":"std::list built and walked by hand"}
+{"kind":"finding","id":"F592ef46253","s":"fn:00429FE0","rule":"lib-container-by-hand","quote":"o.c = p + 8;","at":[306,8],"sure":"high","note":"string begin, end, capacity set by hand"}
+{"kind":"finding","id":"F04d4ec30cc","s":"fn:00429FE0","rule":"obj-by-hand","quote":"o.vt = (void *)0xa80810;","at":[319,10],"sure":"high","note":"vtable pointer stored by hand"}
+{"kind":"finding","id":"F4720eae339","s":"fn:00429FE0","rule":"obj-by-hand","quote":"Cn *self = (Cn *)this;","at":[14,10],"sure":"high","note":"second class views the same object"}
+{"kind":"finding","id":"Fae1c4a6ce2","s":"fn:00429FE0","rule":"inline-not-extracted","quote":"g_alloc = sp.p; sp.Rel();","at":[86,12],"sure":"high","note":"allocator initialisation block repeated twice"}
+{"kind":"finding","id":"Fbbf02849ea","s":"fn:00429FE0","rule":"type-magic-number","quote":"Alloc(0xc)","at":[109,4],"sure":"high","note":"literal node size, LN is in view"}
+{"kind":"finding","id":"F855529b846","s":"fn:00429FE0","rule":"decl-untrue","quote":"unsigned *Z::F(unsigned *res, int arg)","at":[0,13],"sure":"medium","note":"res only receives a returned value"}
+{"kind":"finding","id":"F0a9dabff41","s":"fn:00429FE0","rule":"type-wrong-basic","quote":"virtual char Test(int);","at":[614,7],"sure":"low","note":"char result used only as condition"}
+{"kind":"review","s":"fn:0042DDF0","h":{"body":"f58b9b469c1c","use":"da2d15b24d71","names":"9371f2c3e4bd"},"n":129}
+{"kind":"finding","id":"F530860f878","s":"fn:0042DDF0","rule":"inline-not-extracted","quote":"d1 = f17c - h1[i1];","at":[63,9],"sure":"high","note":"ring buffer update repeated for two histories"}
+{"kind":"finding","id":"F0d42c8f3d5","s":"fn:0042DDF0","rule":"type-magic-number","quote":"++i1 == 6","at":[81,4],"sure":"high","note":"bound equals history array length"}
+{"kind":"finding","id":"F9d5aa731fd","s":"fn:0042DDF0","rule":"decl-untrue","quote":"int FUN_008793ec(...);","at":[283,8],"sure":"high","note":"variadic prototype for a fixed call"}
+{"kind":"finding","id":"Fbfa91096cb","s":"fn:0042DDF0","rule":"decl-untrue","quote":"int*p;","at":[345,4],"sure":"medium","note":"object with methods declared int pointer"}
+{"kind":"review","s":"fn:00426DF0","h":{"body":"2e2ae1ea9aa1","use":"7712a0a19890","names":"971543b2946a"},"n":181}
+{"kind":"finding","id":"Fdd4288a3ff","s":"fn:00426DF0","rule":"inline-not-extracted","quote":"*ps = 0;","at":[101,5],"sure":"high","note":"release-and-clear of counted pointer written out"}
+{"kind":"finding","id":"F2e6e33b1a9","s":"fn:00426DF0","rule":"obj-by-hand","quote":"(I426Snd2 *)*ps","at":[149,6],"sure":"medium","note":"second class views the same object"}
+{"kind":"finding","id":"F545c6ad6f9","s":"fn:00426DF0","rule":"type-wrong-basic","quote":"virtual char Create(unsigned*key, I426Snd**out);","at":[264,14],"sure":"low","note":"char results used only as conditions"}
+{"kind":"review","s":"fn:00426330","h":{"body":"5e1cccff6f70","use":"07b3f4dbfc88","names":"3a999893378a"},"n":233,"unsure":["type-wrong-basic"]}
+{"kind":"finding","id":"F1ea68c1eeb","s":"fn:00426330","rule":"steer-code","quote":"if (type == 0xca380b06)","at":[153,6],"sure":"medium","note":"always true after the earlier guard"}
+{"kind":"finding","id":"Fc5402d685e","s":"fn:00426330","rule":"obj-by-hand","quote":"((IOwner *)((char *)this - 0xb0))","at":[160,15],"sure":"medium","note":"base-to-derived adjustment spelled out"}
+{"kind":"finding","id":"F7ed852f558","s":"fn:00426330","rule":"obj-by-hand","quote":"d.p->Release();","at":[223,8],"sure":"low","note":"smart pointer destructor spelled out"}
+{"kind":"review","s":"fn:00426C10","h":{"body":"d6cbfadf9b33","use":"d11cbd7cf147","names":"91f51a0d449b"},"n":208}
+{"kind":"finding","id":"Ffdac098040","s":"fn:00426C10","rule":"obj-by-hand","quote":"M *m = (M *)((char *)this - 0xb8);","at":[44,18],"sure":"medium","note":"class adjustment by hand"}
+{"kind":"review","s":"fn:00425DF0","h":{"body":"208397fac6e0","use":"fbeddb937bec","names":"0fccf1761a37"},"n":76}
+{"kind":"review","s":"fn:00426EF0","h":{"body":"cdf4e78fdee7","use":"473d78cecd9e","names":"cbfc15e5aabb"},"n":112}
+{"kind":"finding","id":"F666d9f0c14","s":"fn:00426EF0","rule":"obj-by-hand","quote":"M *m = (M *)((char *)this - 0xb8);","at":[32,18],"sure":"medium","note":"class adjustment by hand"}
+{"kind":"finding","id":"F1edb45e357","s":"fn:00426EF0","rule":"type-magic-number","quote":"st == 2 || st == 1 || st == 5","at":[19,11],"sure":"medium","note":"several bare state numbers on one member"}
+{"kind":"review","s":"fn:0042CAD0","h":{"body":"0bcd8829194c","use":"2541a75e6983","names":"775976dedc76"},"n":72}
+{"kind":"finding","id":"F7e7f675b24","s":"fn:0042CAD0","rule":"obj-by-hand","quote":"((SB *)((char *)this + 0xb8))->v05();","at":[49,20],"sure":"low","note":"base or member view made by pointer cast"}
+{"kind":"review","s":"fn:004251A0","h":{"body":"8e4a541770a5","use":"2feb020cd4db","names":"33c500f40113"},"n":409}
+{"kind":"finding","id":"F8dd133af05","s":"fn:004251A0","rule":"inline-not-extracted","quote":"out.SetUint8(m1CD); out.SetFloat32(m1D4);","at":[263,14],"sure":"medium","note":"byte, float, six floats group written twice"}
+{"kind":"finding","id":"F829d0d31fa","s":"fn:004251A0","rule":"type-magic-number","quote":"i < 6","at":[246,3],"sure":"high","note":"bound equals declared array length"}
+{"kind":"finding","id":"Ff3e5d7b64b","s":"fn:004251A0","rule":"type-wrong-basic","quote":"int32_t mHasSim;","at":[479,3],"sure":"medium","note":"flag used only as condition and written as byte"}
+{"kind":"finding","id":"F2b3d8d4e3a","s":"fn:004251A0","rule":"steer-code","quote":"int32_t hasSim = mHasSim;","at":[17,5],"sure":"low","note":"local copy of member saves nothing"}
+{"kind":"review","s":"fn:0042BDB0","h":{"body":"ca339058bf54","use":"adbfac20be33","names":"3f26bf4df1fd"},"n":200}
+{"kind":"finding","id":"F41c543f931","s":"fn:0042BDB0","rule":"steer-code","quote":"IUnk859* c_25 = A.p;","at":[76,8],"sure":"low","note":"alias used once"}
+{"kind":"review","s":"fn:0042A700","h":{"body":"4233faecb97b","use":"f5bba16c751a","names":"037da5e457f1"},"n":242}
+{"kind":"finding","id":"Fc25ef667f2","s":"fn:0042A700","rule":"type-magic-number","quote":"Notify(0x6a57dd94, 0);","at":[210,7],"sure":"high","note":"same message id used twice"}
+{"kind":"finding","id":"Fbc8af1f164","s":"fn:0042A700","rule":"steer-code","quote":"else continue;","at":[191,3],"sure":"low","note":"continue at loop end has no visible effect"}
+{"kind":"review","s":"fn:0042E880","h":{"body":"e2b16f5619bf","use":"90e41e6ee48b","names":"1df258eb384b"},"n":122}
+{"kind":"review","s":"fn:0042EFA0","h":{"body":"45d5432487d8","use":"8cfadd85c7b2","names":"6420784a6c0c"},"n":521}
+{"kind":"finding","id":"Fd05b9cafb7","s":"fn:0042EFA0","rule":"inline-not-extracted","quote":"request->SetData1(RZHexToULong(value.ToChar())); DAT_00b43ccc_0042EFA0->MessageSend(request, 0);","at":[137,23],"sure":"high","note":"create, fill and send message repeated four times"}
+{"kind":"finding","id":"F788f5964ad","s":"fn:0042EFA0","rule":"type-magic-number","quote":"== 0x278128a0","at":[345,2],"sure":"high","note":"same id used three times"}
+{"kind":"review","s":"fn:00430530","h":{"body":"e09dd0faf59b","use":"0a65becf5ffd","names":"463569506151"},"n":103}
+{"kind":"finding","id":"Ff2ef260a1f","s":"fn:00430530","rule":"inline-not-extracted","quote":"Z121 *t = a; a = 0; t->Rel();","at":[17,16],"sure":"high","note":"release-and-clear written out three times"}
+{"kind":"review","s":"fn:004305F0","h":{"body":"e94d41c06818","use":"8621ec29c3db","names":"97e408f5b406"},"n":96}
+{"kind":"finding","id":"F1f36b99d25","s":"fn:004305F0","rule":"type-wrong-basic","quote":"char enabled;","at":[101,3],"sure":"high","note":"flag used only as condition"}
+{"kind":"finding","id":"Fb04fc6a281","s":"fn:004305F0","rule":"type-magic-number","quote":"state != 5","at":[51,3],"sure":"high","note":"state number 5 repeated"}
+{"kind":"review","s":"fn:00431300","h":{"body":"6003096c1c52","use":"5429486399c1","names":"ce5c7a821b7d"},"n":26}
+{"kind":"finding","id":"F2553772c32","s":"fn:00431300","rule":"lib-container-by-hand","quote":"return b < a ? b : a;","at":[16,9],"sure":"high","note":"private copy of std::min"}
+{"kind":"review","s":"fn:00435840","h":{"body":"20ec0e125837","use":"144cb176e02a","names":"607a87d369a0"},"n":1926}
+{"kind":"finding","id":"F1dd2a60d59","s":"fn:00435840","rule":"inline-not-extracted","quote":"flagsToSet = 0x200; flagsToClear = 0x436;","at":[1070,8],"sure":"high","note":"dispatch and set flags block repeated several times"}
+{"kind":"finding","id":"F765354e355","s":"fn:00435840","rule":"type-magic-number","quote":"notifyMySim(0xeba06c12, 0, 0, 0);","at":[361,11],"sure":"high","note":"same message id repeated"}
+{"kind":"finding","id":"F835fe22ee9","s":"fn:00435840","rule":"type-wrong-basic","quote":"int isClose = distance < switchDistance * switchDistance;","at":[462,9],"sure":"high","note":"boolean held in int"}
+{"kind":"finding","id":"Fb41b85316d","s":"fn:00435840","rule":"steer-code","quote":"area.NormalizeInline();","at":[829,6],"sure":"medium","note":"forced-inline twin of Normalize"}
+{"kind":"finding","id":"Fd8230906ee","s":"fn:00435840","rule":"opt-written-out","quote":"cISC4OccupantManager *occupantManager = gOccupantManager;","at":[703,6],"sure":"low","note":"global loaded early and kept, reloaded elsewhere"}
+{"kind":"review","s":"fn:00435030","h":{"body":"38f749777dc2","use":"31ce453549d8","names":"410f1ab963ea"},"n":106}
+{"kind":"finding","id":"F2efd0fab81","s":"fn:00435030","rule":"inline-not-extracted","quote":"if (oldFlags != mFlags)","at":[80,6],"sure":"medium","note":"body of a set-flags member helper"}
+{"kind":"review","s":"fn:00431180","h":{"body":"623f4982c80a","use":"24f1a2e4f89e","names":"2a1dc867783f"},"n":63}
+{"kind":"finding","id":"Ffb08dfe0b4","s":"fn:00431180","rule":"type-wrong-basic","quote":"int Equals(const int*o)const;","at":[63,10],"sure":"high","note":"result is only 0 or 1"}
+{"kind":"finding","id":"F0c7e991fb0","s":"fn:00431180","rule":"ub-accidental","quote":"(const int *)this","at":[17,6],"sure":"medium","note":"object read through int pointer"}
+{"kind":"finding","id":"Faa4118de40","s":"fn:00431180","rule":"inline-not-extracted","quote":"s[0] == o[0] && s[1] == o[1] && s[2] == o[2]","at":[26,29],"sure":"medium","note":"whole structure compared member by member"}
+{"kind":"review","s":"fn:00437C90","h":{"body":"7426137f2c49","use":"05d7c1910cf2","names":"0f8195895992"},"n":62}
+{"kind":"review","s":"fn:00439660","h":{"body":"65a4eaa84621","use":"d0412f990fac","names":"d88bc67fdf39"},"n":117}
+{"kind":"finding","id":"F23f8f5a4a9","s":"fn:00439660","rule":"inline-not-extracted","quote":"if (h) { G138O *t = h; h = 0; t->Release(); }","at":[35,22],"sure":"high","note":"release-and-clear written out"}
+{"kind":"finding","id":"F3cb9e64fa0","s":"fn:00439660","rule":"inline-not-extracted","quote":"if (n) n->AddRef(); h = n; if (old) old->Release();","at":[71,24],"sure":"high","note":"counted pointer assignment written out"}
+{"kind":"review","s":"fn:0043B710","h":{"body":"b04beb1ddc0d","use":"c6e72ab1677d","names":"7d21b03f30d9"},"n":195}
+{"kind":"finding","id":"F0a4ce13a3c","s":"fn:0043B710","rule":"lib-container-by-hand","quote":"if(b!=e){ *b= 0; e= b; }","at":[377,17],"sure":"medium","note":"hand-made string clear over begin and end pointers"}
+{"kind":"finding","id":"Fd5247bbd73","s":"fn:0043B710","rule":"steer-code","quote":"int c = key->c, ty = key->type;","at":[107,13],"sure":"low","note":"copies of members used once"}
+{"kind":"review","s":"fn:0043B290","h":{"body":"451a5d69a2eb","use":"2431a1a2776e","names":"3b2a6c0c463c"},"n":81}
+{"kind":"finding","id":"F590c953a82","s":"fn:0043B290","rule":"lib-container-by-hand","quote":"G276_E *G276_A::Fn(unsigned int n, G276_E *first, G276_E *last)","at":[0,18],"sure":"high","note":"library-instance"}
+{"kind":"finding","id":"Fc08b9b14bf","s":"fn:0043B290","rule":"type-magic-number","quote":"n * 0x30","at":[33,3],"sure":"medium","note":"element size written as literal"}
+{"kind":"review","s":"fn:0076F450","h":{"body":"d7913449b336","use":"ede2de3e7e67","names":"529aa8f3b3c5"},"n":824}
+{"kind":"finding","id":"F7a314d0cf2","s":"fn:0076F450","rule":"inline-not-extracted","quote":"p = b.s.b; b.vt = vt; if (p)","at":[747,18],"sure":"high","note":"string cleanup and construction written out repeatedly"}
+{"kind":"finding","id":"F1d3395342e","s":"fn:0076F450","rule":"obj-by-hand","quote":"a.vt = vt;","at":[240,6],"sure":"high","note":"string objects constructed and destroyed by hand with vtable stores"}
+{"kind":"finding","id":"Fa5a85a0481","s":"fn:0076F450","rule":"obj-by-hand","quote":"((IStr*)&b)->FromChar","at":[330,10],"sure":"high","note":"object viewed through a second class"}
+{"kind":"finding","id":"Fc362c0731a","s":"fn:0076F450","rule":"steer-code","quote":"RZ* a_156 = &a;","at":[700,7],"sure":"high","note":"alias of a local saves nothing"}
+{"kind":"finding","id":"F7fbcbf8dbb","s":"fn:0076F450","rule":"type-wrong-basic","quote":"(void*)sims[idx]->v28()","at":[645,12],"sure":"medium","note":"result declared int is really a pointer"}
+{"kind":"review","s":"fn:0043D450","h":{"body":"cf6de735e79c","use":"6247f031f524","names":"8b75aef60eb3"},"n":256}
+{"kind":"finding","id":"F6162e7d3ca","s":"fn:0043D450","rule":"type-wrong-basic","quote":"int param_1","at":[4,2],"sure":"high","note":"object pointer passed as int"}
+{"kind":"finding","id":"Fd8fa23de98","s":"fn:0043D450","rule":"decl-untrue","quote":"int *piVar2;","at":[12,4],"sure":"high","note":"object with methods called declared int pointer"}
+{"kind":"finding","id":"Fe27f915f32","s":"fn:0043D450","rule":"decl-untrue","quote":"extern undefined DAT_00b43dc4;","at":[287,4],"sure":"high","note":"every use casts it to an object pointer"}
+{"kind":"finding","id":"Faa5f5fd70d","s":"fn:0043D450","rule":"steer-code","quote":"&iStack_4 != piVar1","at":[169,4],"sure":"medium","note":"always true test against a dummy stack local"}
+{"kind":"finding","id":"F71defe6b8e","s":"fn:0043D450","rule":"raii-release","quote":"VC0(piVar2,1);","at":[71,7],"sure":"high","note":"AddRef and Release pair around use"}
+{"kind":"finding","id":"F57bdbc96f7","s":"fn:0043D450","rule":"inline-not-extracted","quote":"*piVar1 = (int)piVar2; if (piVar3 != (int *)0x0) {","at":[198,19],"sure":"high","note":"counted pointer assignment written out"}
+{"kind":"review","s":"fn:0043E8B0","h":{"body":"56dfe917bba5","use":"85c2ff1c4823","names":"93f74ee56712"},"n":576}
+{"kind":"finding","id":"Fee248b370a","s":"fn:0043E8B0","rule":"inline-not-extracted","quote":"IMy* q = my2; my2 = 0; q->Release();","at":[109,16],"sure":"high","note":"release-and-clear of counted pointer written out"}
+{"kind":"finding","id":"Fd0ed8eadb8","s":"fn:0043E8B0","rule":"steer-code","quote":"Ctrl* self = this;","at":[15,6],"sure":"high","note":"alias of this; also unneeded alias of list head"}
+{"kind":"finding","id":"F427946f4ea","s":"fn:0043E8B0","rule":"lib-container-by-hand","quote":"h->next = h; h->prev = h;","at":[360,12],"sure":"high","note":"list built and walked by hand"}
+{"kind":"finding","id":"Fb5db86c835","s":"fn:0043E8B0","rule":"obj-by-hand","quote":"list.Dtor();","at":[525,6],"sure":"high"}
+{"kind":"finding","id":"Fef346abd82","s":"fn:0043E8B0","rule":"flow-unstructured","quote":"while (n != c_234);","at":[509,7],"sure":"high","note":"do-while behind if repeating its condition"}
+{"kind":"finding","id":"F4975d26696","s":"fn:0043E8B0","rule":"type-magic-number","quote":"QI(0x8b99ee7c, &my2)","at":[130,7],"sure":"high","note":"same interface id used twice"}
+{"kind":"finding","id":"Fdea5101e54","s":"fn:0043E8B0","rule":"type-wrong-basic","quote":"char Ctrl::OnMove","at":[0,4],"sure":"medium","note":"only returns 1, a boolean"}
+{"kind":"review","s":"fn:004985A0","h":{"body":"f49281738d28","use":"99559d4d10fb","names":"c33ef0edbd0f"},"n":245}
+{"kind":"finding","id":"Fdfd0a87228","s":"fn:004985A0","rule":"obj-by-hand","quote":"str.init();","at":[35,6],"sure":"high","note":"construction and destruction done by init and fini calls"}
+{"kind":"finding","id":"F85efeccd08","s":"fn:004985A0","rule":"steer-code","quote":"{ char tmp;","at":[31,4],"sure":"low","note":"bare block removable without name clash"}
+{"kind":"review","s":"fn:00497770","h":{"body":"5f59ee8c794f","use":"9171e7651984","names":"ba42b81d1a41"},"n":25}
+{"kind":"finding","id":"F4c9f938d86","s":"fn:00497770","rule":"steer-code","quote":"uint32_t idx = index;","at":[7,5],"sure":"medium","note":"member copies save nothing"}
+{"kind":"review","s":"fn:00497CF0","h":{"body":"3eb3dcc544d4","use":"c8634a15d3cb","names":"b641bba48d6b"},"n":149}
+{"kind":"review","s":"fn:00498750","h":{"body":"f959a0965a9a","use":"286725669a5e","names":"01d82b98665f"},"n":474,"unsure":["raii-release"]}
+{"kind":"finding","id":"Ff1094cf58b","s":"fn:00498750","rule":"inline-not-extracted","quote":"cRZString name(regionName->Data(), regionName->Strlen()); name.MakeLower();","at":[276,22],"sure":"high","note":"lowercased region name built twice"}
+{"kind":"review","s":"fn:006CF720","h":{"body":"987dd03f867d","use":"9f35dfb482b4","names":"9936e97940ed"},"n":85}
+{"kind":"finding","id":"F988691f83c","s":"fn:006CF720","rule":"flow-unstructured","quote":"if (n != list) { do {","at":[21,9],"sure":"high","note":"for loop written as guarded do-while"}
+{"kind":"finding","id":"F798633d2d9","s":"fn:006CF720","rule":"lib-container-by-hand","quote":"n = n->next;","at":[66,6],"sure":"medium","note":"find loop over hand-walked list nodes"}
+{"kind":"review","s":"fn:006CE260","h":{"body":"42fd291ec9b6","use":"82e418b5786c","names":"47fcaf759f4d"},"n":64}
+{"kind":"finding","id":"Fc8f7aa3b5c","s":"fn:006CE260","rule":"flow-unstructured","quote":"if (id != 1 && id != 0x773fef1) {","at":[14,11],"sure":"medium","note":"three id constants tested; a switch"}
+{"kind":"review","s":"fn:0049C800","h":{"body":"c1c216ddc13d","use":"1892ec030d45","names":"5d60a9898bd0"},"n":40}
+{"kind":"finding","id":"Ff9e5193932","s":"fn:0049C800","rule":"lib-container-by-hand","quote":"void FUN_0049c800(undefined2 *arg1, undefined2 *arg2, undefined2 *arg3)","at":[0,15],"sure":"medium","note":"library-instance"}
+{"kind":"review","s":"fn:006CE220","h":{"body":"073acf5b55cd","use":"654378e9eb75","names":"4c0af4f1644c"},"n":33}
+{"kind":"finding","id":"F4ce2262566","s":"fn:006CE220","rule":"type-wrong-basic","quote":"int arg1","at":[4,2],"sure":"high","note":"integer holds an object pointer"}
+{"kind":"finding","id":"Fda64c0f515","s":"fn:006CE220","rule":"obj-by-hand","quote":"bool __fastcall FUN_006ce220(int arg1, int _edx, uint arg2)","at":[0,13],"sure":"high","note":"member function written as free function"}
+{"kind":"review","s":"fn:006CE7A0","h":{"body":"a52248475008","use":"7f2f08a50cf7","names":"85652e047d5c"},"n":135}
+{"kind":"finding","id":"F04069c2e88","s":"fn:006CE7A0","rule":"decl-untrue","quote":"extern char DAT_00b43c94[];","at":[135,6],"sure":"high","note":"every use casts it to an object pointer"}
+{"kind":"finding","id":"Fa1a4248182","s":"fn:006CE7A0","rule":"type-wrong-basic","quote":"int __cdecl G164(","at":[0,4],"sure":"medium","note":"returns only 0 or 1"}
+{"kind":"review","s":"fn:006CE820","h":{"body":"ebb8cdb05573","use":"2ce138c8c8e2","names":"2c49d5fbc0f9"},"n":231}
+{"kind":"finding","id":"F271edf9661","s":"fn:006CE820","rule":"decl-untrue","quote":"extern undefined DAT_00b43c94;","at":[281,4],"sure":"high","note":"every use casts it to an object pointer"}
+{"kind":"finding","id":"F54f7f2621e","s":"fn:006CE820","rule":"decl-untrue","quote":"int *c = city;","at":[25,6],"sure":"high","note":"object with methods called declared int pointer"}
+{"kind":"finding","id":"F3410663d9f","s":"fn:006CE820","rule":"local-reused","quote":"VC2(c,7,&city,&h);","at":[59,13],"sure":"high","note":"city object parameter overwritten with a size"}
+{"kind":"review","s":"fn:00605530","h":{"body":"5b5dae116ec3","use":"4e77bf635993","names":"283fba4a28fc"},"n":216}
+{"kind":"finding","id":"Ff83aed59a4","s":"fn:00605530","rule":"type-magic-number","quote":"i < 4","at":[101,3],"sure":"high","note":"bound equals declared array length"}
+{"kind":"finding","id":"Fd884c28e28","s":"fn:00605530","rule":"type-wrong-basic","quote":"char flip","at":[12,2],"sure":"medium","note":"used only as a condition"}
+{"kind":"finding","id":"F3323c03d04","s":"fn:00605530","rule":"steer-code","quote":"int t28 = m28;","at":[28,5],"sure":"medium","note":"member copy used once"}
+{"kind":"review","s":"fn:00607C30","h":{"body":"811fd42ab8f2","use":"e1a4d918944d","names":"9840fe541190"},"n":254,"unsure":["lib-container-by-hand"]}
+{"kind":"finding","id":"Fabbe313591","s":"fn:00607C30","rule":"steer-code","quote":"Crew* c_15 = begin;","at":[36,6],"sure":"high","note":"unused local"}
+{"kind":"finding","id":"F113cb73e53","s":"fn:00607C30","rule":"inline-not-extracted","quote":"AnimateVehicle(dt, c->a3c, c); slow = !c->f54;","at":[84,18],"sure":"medium","note":"same animate step repeated for second vehicle"}
+{"kind":"review","s":"fn:006066E0","h":{"body":"00430986ddc7","use":"60d6dc61b084","names":"e1a2fb097b83"},"n":84,"unsure":["type-wrong-basic"]}

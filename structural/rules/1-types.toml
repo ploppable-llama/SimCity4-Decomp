@@ -1,0 +1,222 @@
+# Types and declarations (requirements 1-10, 22, 43, 58). Field meanings: docs/structural-review.md, "Rule files".
+
+[[rule]]
+id = "type-private-copy"
+version = 1
+title = "A type is defined privately although other files define it too"
+requirement = { 1 = "One definition per type" }
+subjects = ["fn"]
+check = "script"
+detector = "private-type"
+precision = "high"
+level = "S2"
+gate = true
+fix = "Include the shared header; if there is none, propose one."
+
+[[rule]]
+id = "mem-offset-cast"
+version = 1
+title = "Field reached by offset arithmetic"
+requirement = { 3 = "Access by member" }
+subjects = ["fn"]
+check = "script"
+detector = "offset-cast"
+precision = "20/20"
+level = "S1"
+gate = true
+fix = "Declare the member and use it."
+
+[[rule]]
+id = "mem-offset-macro"
+version = 1
+title = "Field reached by an offset macro"
+requirement = { 3 = "Access by member" }
+subjects = ["fn"]
+check = "script"
+detector = "offset-macro"
+precision = "15/15"
+level = "S1"
+gate = true
+fix = "Declare the member and use it."
+
+[[rule]]
+id = "mem-scalar-pun"
+version = 1
+title = "Value reinterpreted through a pointer cast"
+requirement = { 7 = "Unions and bit-fields" }
+subjects = ["fn"]
+check = "script"
+detector = "scalar-pun"
+precision = "14/20"
+feeds = "ub-accidental"
+fix = "Use a union or the shared helper."
+
+[[rule]]
+id = "ptr-as-int"
+version = 1
+title = "Pointer converted to an integer"
+requirement = { 58 = "Pointers are not integers" }
+subjects = ["fn"]
+check = "script"
+detector = "pointer-as-int"
+precision = "16/20"
+feeds = "type-wrong-basic"
+fix = "Give the field, parameter or variable its pointer type."
+
+[[rule]]
+id = "decl-unused"
+version = 1
+title = "Declarations the file never uses"
+requirement = { 43 = "No dead declarations" }
+subjects = ["file"]
+check = "script"
+detector = "unused-decl"
+precision = "high"
+level = "S2"
+gate = true
+fix = "Delete them (mechanical, done by a maintainer script)."
+
+[[rule]]
+id = "pad-false-offset"
+version = 1
+title = "Padding named pad_0xad, an offset it does not have"
+requirement = { 52 = "Names and comments are true" }
+subjects = ["file"]
+check = "script"
+detector = "false-pad"
+precision = "~100%"
+level = "S2"
+gate = true
+fix = "Rename to unknown_0xNN with the true offset."
+
+[[rule]]
+id = "header-shape-macro"
+version = 1
+title = "A shared type changes shape by macro"
+requirement = { 10 = "A shared type has one shape" }
+subjects = ["file"]
+check = "script"
+detector = "shape-macro"
+precision = "not measured"
+level = "S2"
+gate = true
+fix = "One shape for all users; a use that cannot match with it is a finding of its own."
+
+[[rule]]
+id = "type-wrong-basic"
+version = 2
+title = "A variable, field, parameter or result has the wrong basic type"
+requirement = { 4 = "The right basic type" }
+subjects = ["fn", "type"]
+check = "agent"
+facet = "use"
+level = "S1"
+ask = "Does the code show that a declared type is not the real one?"
+report = "A result, field or flag declared int, char or unsigned that is only ever 0 or 1 or used as a condition; an integer that holds a pointer (it is cast to a pointer to be used); an unsigned that is compared or shifted as signed; T* passed as int; a character compared with or set to its number instead of a literal."
+skip = "A type only unproven, not contradicted here: a field that is only cleared, a parameter judged only by the constants passed. A code that also takes other values. WPARAM and LPARAM. An id, handle or mask kept as unsigned. Names."
+example = "char F(X *p) { if (!p) return 0; return 1; }"
+good = "bool F(X *p) { return p != 0; }"
+fix = "State the type the uses show."
+
+[[rule]]
+id = "type-magic-number"
+version = 2
+title = "A size, count or closed set written as a bare number"
+requirement = { 5 = "Enumerations and flags" }
+subjects = ["fn"]
+check = "agent"
+facet = "use"
+level = "S2"
+ask = "Is a number used where the declarations in view give a sizeof, an array length or a named constant?"
+report = "memset(&x, 0, 0x40), new or a count * 8 with a literal size where the type is in view; a bound equal to the length of a declared array, or a mask equal to that length minus 1; the same state, message or id number used two or more times in the function, or three or more different state numbers given to one member."
+skip = "Ids used once. 0, 1, -1. The length of a string literal. Byte counts of a basic type. Shift counts and masks in pixel or bit code."
+example = "for (i = 0; i < 8; ++i) slots[i] = 0;   // int slots[8]"
+good = "for (i = 0; i < sizeof(slots) / sizeof(slots[0]); ++i)"
+fix = "sizeof, array length or an enumeration."
+
+[[rule]]
+id = "decl-untrue"
+version = 2
+title = "A prototype or signature that does not tell the truth"
+requirement = { 22 = "One declaration per function" }
+subjects = ["fn"]
+check = "agent"
+facet = "use"
+level = "S2"
+ask = "Does a declaration used here contradict how it is used?"
+report = "A variadic prototype f(...) for a function called with a fixed list; a result declared but never set, or void and then used; an object pointer declared int* or void* though methods are called on it or its class is in view; a parameter that only receives the result (a structure returned by value, written out); a global or member declared with a type that every use casts away."
+skip = "Parameters that are merely unused: virtual overrides have them. Placeholder names. A pointer declared int (type-wrong-basic). A cast whose target is not in view."
+example = "extern int FUN_0052ab10(...);  FUN_0052ab10(this, 4);"
+good = "void Notify(cWindow *w, int code);"
+fix = "Declare the real parameter and result types, as a member if `this` is passed."
+
+[[rule]]
+id = "type-false-layout"
+version = 1
+title = "Members added or shaped only to reach an offset"
+requirement = { 2 = "The compiler does the layout" }
+subjects = ["type"]
+check = "agent"
+facet = "use"
+level = "S2"
+ask = "Does the definition hide what is unknown?"
+report = "Padding that is not one unknown_0xNN member per gap with its true offset; a member that exists only to shift another; a gap covering bytes that another member or a base class already explains."
+skip = "A gap that is named and placed correctly. Compiler alignment that is not written out."
+example = "char pad[0x60]; T *p;"
+good = "char unknown_0x04[0x5c]; T *p;   // 0x60"
+fix = "One unknown_0xNN member per gap."
+
+[[rule]]
+id = "type-one-function"
+version = 1
+title = "A type known from one function, not labelled as a guess"
+requirement = { 9 = "A type is not fitted to one function" }
+subjects = ["type"]
+check = "agent"
+facet = "use"
+level = "S2"
+ask = "Is this type justified by more than one user, or marked as a guess?"
+report = "A shared type with one user in the packet's user count and no comment that says so."
+skip = "Types with two or more users; types whose vtable or RTTI names them."
+example = "struct G15 { char pad[0x60]; T *p; };   // one user"
+good = "// Guess: seen only in 004EBF40.  struct ..."
+fix = "Merge it with the class it belongs to, or label it."
+
+[[rule]]
+id = "data-image-address"
+version = 1
+title = "An address of the original image written as a number"
+requirement = { 35 = "No image address as a number" }
+subjects = ["fn"]
+check = "script"
+detector = "image-address"
+precision = "20/20"
+level = "S1"
+gate = true
+fix = "Declare the object and use its name, or write the constant."
+
+[[rule]]
+id = "mem-offset-index"
+version = 1
+title = "Field reached by a byte offset divided into an array index"
+requirement = { 3 = "Access by member" }
+subjects = ["fn"]
+check = "script"
+detector = "offset-index"
+precision = "20/20"
+level = "S1"
+gate = true
+fix = "Declare the member and use it."
+
+[[rule]]
+id = "data-float-bits"
+version = 1
+title = "A float written as its bit pattern"
+requirement = { 4 = "The right basic type", 36 = "Constants and strings are literals" }
+subjects = ["fn"]
+check = "script"
+detector = "float-bits"
+precision = "14/14"
+level = "S1"
+gate = true
+fix = "Declare the target float and write 1.0f."
