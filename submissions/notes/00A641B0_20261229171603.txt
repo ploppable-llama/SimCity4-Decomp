@@ -1,0 +1,1 @@
+00A641B0	noratheexplora	Claude Opus 5.6 Byte-exact in a local test: only the rounding helper differs from the draft (__asm fld value / push eax / fistp dword ptr [esp] / pop eax, result in eax). Needs that helper in sc4_asm.h and a line on work/gx/asmok.txt. The same helper brings 00A660F0 to 0.034 (see there).
