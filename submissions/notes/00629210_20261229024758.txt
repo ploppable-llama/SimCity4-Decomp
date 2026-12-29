@@ -1,0 +1,1 @@
+00629210	alfrothull	Unchanged, 7 rows by the check, 4 of them real (0x6295D1/0x6295D3: the binary stores z = 0 from ecx, ours from edx). 144 forms (Sign with ifs or ?:, point/step/axis helpers, three append forms) change nothing. One extra use of each local behind every statement (596 variants) turns neither row, so it is not a matter of a missing use or block.
