@@ -1,3 +1,7 @@
+"/alternatename:?FUN_005f5ef0@Full_005F73A0@@QAEXXZ=?LoadTextures@G5F_Sign@@QAEXXZ"
+"/alternatename:?FUN_005f5fb0@Full_005F73A0@@QAEXXZ=_sub_005F5FB0"
+"/alternatename:?FUN_005f7810@@YAHZZ=?UpdateDecal@cSC4TextDecalOccupant@@QAEXXZ"
+"/alternatename:?FUN_005f7810@G198_005F7B50@@QAEXXZ=?UpdateDecal@cSC4TextDecalOccupant@@QAEXXZ"
 "/alternatename:?FUN_005f87d0@@YAHZZ=?KD_005f87d0@@YAXD@Z"
 "/alternatename:?FUN_005f87d0@@YAXI@Z=?KD_005f87d0@@YAXD@Z"
 "/alternatename:?FUN_005f8970_007B7F90@@YAXPAURZS_007B7F90@@0H@Z=?G150F_005F8970@@YAXPAUG150S_005F8970@@0I@Z"
@@ -909,4 +913,3 @@
 "/alternatename:?FUN_00709520_0070A3D0@@YAXPAPAUCand_0070A3D0@@0PAX@Z=?FUN_00709520@@YAXHHI@Z"
 "/alternatename:?FUN_0070a370@MVal_0070C540@@QAEXXZ=??0C70A370@@QAE@XZ"
 "/alternatename:?FUN_0070bda0@MSub_0070C540@@QAEXPBU1@@Z=??0T_BDA0_0070BDA0@@QAE@ABU0@@Z"
-"/alternatename:?FUN_0070c100_0070C540@MMap_0070C540@@QAE?AUMIt_0070C540@@U2@PAUMPair_0070C540@@@Z=?insert_unique@?$_Rb_tree@UKey_70C100@@U?$pair@$$CBUKey_70C100@@UVal_70C100@@@_STL@@U?$_Select1st@U?$pair@$$CBUKey_70C100@@UVal_70C100@@@_STL@@@3@U?$less@UKey_70C100@@@3@V?$allocator@U?$pair@$$CBUKey_70C100@@UVal_70C100@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUKey_70C100@@UVal_70C100@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUKey_70C100@@UVal_70C100@@@_STL@@@2@@2@U32@ABU?$pair@$$CBUKey_70C100@@UVal_70C100@@@2@@Z"

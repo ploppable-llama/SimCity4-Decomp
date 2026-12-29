@@ -1,3 +1,4 @@
+"/alternatename:?EraseSub@CurTree@@QAEXPAUCNode@@@Z=?_M_erase@?$_Rb_tree@U?$pair@II@_STL@@U?$pair@$$CBU?$pair@II@_STL@@I@2@U?$_Select1st@U?$pair@$$CBU?$pair@II@_STL@@I@_STL@@@2@U?$less@U?$pair@II@_STL@@@2@V?$allocator@U?$pair@$$CBU?$pair@II@_STL@@I@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@II@_STL@@I@_STL@@@2@@Z"
 "/alternatename:?EraseSub_0042A420@Mp42A_0042A420@@QAEXH@Z=?Free_00426A60@d26A00426A60@@QAEXPAUd26N@@@Z"
 "/alternatename:?Erase_0040E050@G119_T_0040EB00@@QAEXPAUG119_N_0040EB00@@@Z=?_M_erase@?$_Rb_tree@V?$cAdvRef@VcISC4Advice@@@@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@2@@Z"
 "/alternatename:?Erase_0040E050_004E3F80@G119_T_0040EB00_004E3F80@@QAEXPAUG119_N_0040EB00_004E3F80@@@Z=?Free_00458E00@d26A00458E00@@QAEXPAUd26N@@@Z"
@@ -963,8 +964,3 @@
 "/alternatename:?F602680_118@@YAPAUG118Mgr_0061CB50@@XZ=?F00602680@@YAHXZ"
 "/alternatename:?F60d410@G139V_0060D5E0@@QAEXH@Z=?CreateLotObjects@NLM887_0060D410@@QAEXPAUILot887_0060D410@@@Z"
 "/alternatename:?F6187d0_00618A70@S_8A70_00618A70@@QAEXHHH@Z=?AddTriangles@cColorMeshClipper_006187D0@@QAEXPBGHH@Z"
-"/alternatename:?F619ec0@G57_0065A900@@QAEXH@Z=?F@G134C_00619EC0@@QAEXI@Z"
-"/alternatename:?F61c690@@YAXXZ=?G225_0061C690@@YA_NXZ"
-"/alternatename:?F61c690_118@@YAXXZ=?G225_0061C690@@YA_NXZ"
-"/alternatename:?F61cb50@GM23B@@QAEXXZ=?Init@G118Occ_0061CB50@@UAE_NXZ"
-"/alternatename:?F61e340@GM23P@@QAEXH@Z=?UpdateShadow@NetOcc_0061E340@@QAEX_N@Z"

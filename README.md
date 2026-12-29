@@ -14,7 +14,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 3,895.5 KB of 4,328.3 KB | **90.00%** | 19,238 of 19,561 |
 | Game code near or better | 4,234.3 KB | 97.83% | 19,478 |
-| Whole executable integrated | 5,729.5 KB of 6,449.9 KB | 88.83% | 34,696 of 35,649 |
+| Whole executable integrated | 5,739.5 KB of 6,449.9 KB | 88.99% | 34,700 of 35,649 |
 
 "Integrated" counts functions merged into the source tree plus 8.6 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -24,7 +24,7 @@ toolchain, and the progress data that the numbers below come from.
 
 | Stage | What it means | Progress | State |
 | --- | --- | --- | --- |
-| **Matching** | the source compiles to the original bytes | 90.00% of game code, 88.83% of the executable (bytes) | being finished |
+| **Matching** | the source compiles to the original bytes | 90.00% of game code, 88.99% of the executable (bytes) | being finished |
 | **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 77.77% of functions (81.98% of bytes), and in 20.79% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
 | **Semantic** | names and comments say what things mean | not measured | not started |
 
@@ -36,7 +36,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 90.00% | 97.83% | 4.7 | 338.9 | 82.7 | 11.1 | 0.1 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 88.62% | 97.20% | 1.9 | 128.3 | 34.8 | 4.7 | 0.2 | 2.3 |
-| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 81.24% | 89.02% | 2.1 | 48.7 | 26.9 | 27.2 | 14.6 | 0.0 |
+| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 82.84% | 91.17% | 2.1 | 52.2 | 13.4 | 27.2 | 14.6 | 0.0 |
 
 ### Map of the binary
 

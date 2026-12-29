@@ -41066,3 +41066,11 @@
 0089F3E6 CC text  # ?T2K_DeleteT2K@@YAXPAUT2K@@PAH@Z  src/o1/_unsorted/T2K_api_ok.cpp
 0089F4B2 41 text  # ?T2K_GetGlyphIndex@@YAGPAUT2K@@GPAH@Z  src/o1/_unsorted/T2K_api_ok.cpp
 0089F4F3 45 text  # ?T2K_GetT1Value@@YAJPAUT2K@@GPAH@Z  src/o1/_unsorted/T2K_api_ok.cpp
+00A055B0 1C0 text  # ?lib1_A055B0_00A055B0@@YGHPBEPAH@Z  src/icl/_unsorted/SUB12290105_00A055B0_MU.cpp
+00A10BC0 1530 text  # ?SHAPE_info_A10BC0_00A10BC0@@YGPAUGINFO_00A10BC0@@PAUShapeInstance_00A10BC0@@H@Z  src/icl/_unsorted/SUB12290105_00A10BC0_MU.cpp
+00BBD300 80 data1  # .data1  src/icl/_unsorted/SUB12290105_00A10BC0_MU.cpp
+00A23B90 1040 text  # ?lib_A23B90_00A23B90@@YAHPAXPAUShapeGroup_00A23B90@@HHHIHHHHH@Z  src/icl/_unsorted/SUB12290105_00A23B90_MU.cpp
+00AEEC4C C rdata  # ??_C@_08A@Buy?5ERTS?$AA@  src/icl/_unsorted/SUB12290105_00A23B90_MU.cpp
+00AEEC58 C rdata  # ??_C@_08A@EASports?$AA@  src/icl/_unsorted/SUB12290105_00A23B90_MU.cpp
+00A3E040 E0 text  # ?lib_A3E040_00A3E040@@YAXXZ  src/icl/_unsorted/SUB12290105_00A3E040_MU.cpp
+00BBE870 30 data1  # _2il0floatpacket.11  src/icl/_unsorted/SUB12290105_00A3E040_MU.cpp

@@ -38866,3 +38866,9 @@
 00000000 X ?T2K_NewTransformation@@YAXPAUT2K@@JJPAH@Z  # src/o1/_unsorted/T2K_api_ok.cpp
 00000000 X ?T2K_ReleaseSafe@@YAXPAUT2KRec@@HPAH@Z  # src/o1/_unsorted/T2K_api_ok.cpp
 00000000 X ?T2K_RenderGlyph@@YAXPAUT2K@@JDDEKPAH@Z  # src/o1/_unsorted/T2K_api_ok.cpp
+00000000 X ?lib1_A055B0_00A055B0@@YGHPBEPAH@Z  # src/icl/_unsorted/SUB12290105_00A055B0_MU.cpp
+00000000 X ?SHAPE_info_A10BC0_00A10BC0@@YGPAUGINFO_00A10BC0@@PAUShapeInstance_00A10BC0@@H@Z  # src/icl/_unsorted/SUB12290105_00A10BC0_MU.cpp
+00000000 X ??_C@_08A@Buy?5ERTS?$AA@  # src/icl/_unsorted/SUB12290105_00A23B90_MU.cpp
+00000000 X ??_C@_08A@EASports?$AA@  # src/icl/_unsorted/SUB12290105_00A23B90_MU.cpp
+00000000 X ?lib_A23B90_00A23B90@@YAHPAXPAUShapeGroup_00A23B90@@HHHIHHHHH@Z  # src/icl/_unsorted/SUB12290105_00A23B90_MU.cpp
+00000000 X ?lib_A3E040_00A3E040@@YAXXZ  # src/icl/_unsorted/SUB12290105_00A3E040_MU.cpp

@@ -1,3 +1,6 @@
+"/alternatename:?Callback_0063D080_0063E240@@YAXXZ=?AddMultiTypeIntersectionSolution_0063D080@@YAXHPAVZRS_0063D080_0063D080@@PAUNMap_0063D080@@@Z"
+"/alternatename:?Callee1346_004C3CA0_004C5350@@YA_NPAX0M@Z=?SetPerformanceMeterValue@@YA_NPAUWin_4C3CA0@@IH@Z"
+"/alternatename:?CanCreateLotOnCell@cSC4ZoneDeveloper@@QAE_NHH@Z=?F@G134C_0072C050@@QAE_NHH@Z"
 "/alternatename:?CanDemolishLot_004C1110@cSC4ViewInputControlPlaceLot_004C1110@@AAE_NPAVcISC4LotConfiguration_004C1110@@ABUcS3DVector3_004C1110@@HABUtCellRect_004C1110@@AA_J@Z=?CanDemolishLot@PL4BE_004BEAB0@@QAE_NUV3BE_004BEAB0@@PBUR4BE_004BEAB0@@H@Z"
 "/alternatename:?CanDriveOnCell_00561D20@@YA_NHHPAVcISC4LotManager_00561D20@@IIMM@Z=?FUN_00561a30_00561A30@@YA_NHHPAUNet3_00561A30@@IIHH@Z"
 "/alternatename:?CanGetVal@cRZVariant@@UBE_NW4Type@tagRZVariant@@@Z=?CanSwitchToCountry@cRZLanguageManagerStub@@UAE_NI@Z"
@@ -808,5 +811,3 @@
 "/alternatename:?ConvertTokens@cADVString_0043EC30@@QAE_NHH@Z=?Do@G133T_00602FB0@@QAE_NPAUG133X_00602FB0@@_N@Z"
 "/alternatename:?ConvertTokens@cSLString_00424450@@QAE_N_N0@Z=?Do@G133T_00602FB0@@QAE_NPAUG133X_00602FB0@@_N@Z"
 "/alternatename:?ConvertTokens@cSLString_00424760@@QAE_N_N0@Z=?Do@G133T_00602FB0@@QAE_NPAUG133X_00602FB0@@_N@Z"
-"/alternatename:?ConvertURLFromEncodedForm_00409300@@YA_NABVcRZString@@AAV1@@Z=?gConvertURLFromEncodedForm_004184B0@@YA_NABVcRZString@@AAV1@@Z"
-"/alternatename:?ConvertWideToRZString_00930833@@YAXABV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@AAVcRZString@@@Z=?RZWideToNarrow@@YAXPBUWVecF90@@PAUsStr78@@@Z"
