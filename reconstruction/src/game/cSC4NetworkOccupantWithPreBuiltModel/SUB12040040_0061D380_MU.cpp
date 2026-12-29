@@ -26,9 +26,9 @@ struct Rs_0061D380 {
 struct RM2_0061D380 { V1 V1 V1 virtual void Create(Key*, uint, Rs_0061D380**, int, int); };
 extern RM2_0061D380* DAT_00b45254_0061D380;
 struct T16_0061D380 { int a[4]; void FUN_00466590(void*, void*, void*, void*); };
-struct NO_0061D380 { V4 V4 virtual char Has_0061D380(uint); Pa_0061D380* FUN_0061d380(); };
+struct NO_0061D380 { V4 V4 virtual char Has_0061D380(uint); Pa_0061D380* GetPathInfo(); };
 #pragma code_seg(".text$0061D380")
-Pa_0061D380* NO_0061D380::FUN_0061d380()
+Pa_0061D380* NO_0061D380::GetPathInfo()
 {
     if (!FLD_0061D380(Pa_0061D380*, 0x140))
     {

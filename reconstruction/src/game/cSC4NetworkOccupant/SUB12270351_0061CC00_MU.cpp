@@ -19,7 +19,7 @@ public:
 	virtual void GetUint16(uint16_t &value);	// 0x1c
 	virtual void vfn_0x20_0061CC00();
 	virtual void GetUint32(uint32_t &value);	// 0x24
-	virtual void GetUint64(void *value);	// 0x28
+	virtual void GetSint64(void *value);	// 0x28
 	virtual void vfn_0x2c_0061CC00();
 	virtual void GetFloat32(float &value);	// 0x30
 	virtual void vfn_0x34_0061CC00();
@@ -304,7 +304,7 @@ bool cSC4NetworkOccupant_0061CC00::Read(cIGZIStream_0061CC00 &stream)
 				SetRetrofitFlag_0061CC00(true);
 		}
 		ReadObject_005D9820_0061CC00(stream, 0xa9667793, &mField_0x140);
-		stream.GetUint64(mField_0x170);
+		stream.GetSint64(mField_0x170);
 
 		cMaterialSettings_0061CC00 settings;
 		GetMaterialSettings_0061CC00(settings);

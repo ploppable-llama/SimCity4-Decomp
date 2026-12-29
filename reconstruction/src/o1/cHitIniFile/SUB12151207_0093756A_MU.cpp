@@ -79,15 +79,15 @@ public:
 	virtual bool Open(uint32_t access, uint32_t creation, uint32_t sharing) = 0;
 	virtual bool IsOpen() = 0;
 	virtual bool Close() = 0;
-	virtual uint32_t GetPosition_0093756A() = 0;   // (names of 06..27 inferred from use)
-	virtual uint32_t GetSize_0093756A() = 0;
+	virtual uint32_t Position_0093756A() = 0;   // (names of 06..27 inferred from use)
+	virtual uint32_t Length_0093756A() = 0;
 	virtual void Unused08() = 0;   virtual void Unused09() = 0;
-	virtual void Unused10() = 0;   virtual bool SeekRelative_0093756A(int offset) = 0;
-	virtual uint32_t SetPosition_0093756A(uint32_t position) = 0;   virtual void Unused13() = 0;
+	virtual void Unused10() = 0;   virtual bool SeekToRelativePosition_0093756A(int offset) = 0;
+	virtual uint32_t SeekToPosition_0093756A(uint32_t position) = 0;   virtual void Unused13() = 0;
 	virtual bool Read(void *buffer, uint32_t size) = 0;   virtual void Unused15() = 0;
 	virtual bool Write(const void *buffer, uint32_t size) = 0;   virtual void Unused17() = 0;
 	virtual void Unused18() = 0;   virtual void Unused19() = 0;
-	virtual void Unused20() = 0;   virtual bool RetryOpen_0093756A() = 0;
+	virtual void Unused20() = 0;   virtual bool Exists_0093756A() = 0;
 	virtual void Unused22() = 0;   virtual void Unused23() = 0;
 	virtual void Unused24() = 0;   virtual void Unused25() = 0;
 	virtual void Unused26() = 0;   virtual void Unused27() = 0;
@@ -157,18 +157,18 @@ public:
 	virtual cIGZFile *GetFile_0093756A() const;              // (0x009DB800, shared)
 	virtual bool SetFile_0093756A(cIGZFile *file);
 	virtual bool Close();
-	virtual bool GetString_0093756A(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool GetInt_0093756A(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t GetBinary_0093756A(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary_0093756A(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool SetString_0093756A(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool SetInt_0093756A(const cRZString &section, const cRZString &key, int value);
-	virtual bool SetBinary_0093756A(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
+	virtual bool ReadEntry_0093756A(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadNumber_0093756A(const cRZString &section, const cRZString &key, int *value);
+	virtual uint32_t ReadBinaryEntry_0093756A(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry_0093756A(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual bool WriteEntry_0093756A(const cRZString &section, const cRZString &key, const cRZString &value);
+	virtual bool WriteNumber_0093756A(const cRZString &section, const cRZString &key, int value);
+	virtual bool WriteBinaryEntry_0093756A(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
 	virtual bool EnumEntries_0093756A(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
 	virtual bool EnumSections_0093756A(void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
-	virtual bool HasSection_0093756A(const cIGZString &section);
-	virtual bool SetFlag18_0093756A(bool value);
-	virtual bool Load(bool create);   // 0x0091DB73
+	virtual bool SectionExists_0093756A(const cIGZString &section);
+	virtual bool SetLeaveFileOpenBetweenOperations_0093756A(bool value);
+	virtual bool LoadSectionNames(bool create);   // 0x0091DB73
 	virtual bool GetFileLine_0093756A(cRZString &line);
 	virtual bool Open(bool forWriting);
 
@@ -363,7 +363,7 @@ public:
 	virtual bool Slot4_0093756A() = 0;      // 0x00937159
 	virtual bool EnumEntries_0093756A(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context) = 0;
 	virtual bool SetPath(const cIGZString &path) = 0;
-	virtual bool GetString_0093756A(const cRZString &section, const cRZString &key, cRZString &value) = 0;
+	virtual bool ReadEntry_0093756A(const cRZString &section, const cRZString &key, cRZString &value) = 0;
 };
 
 class cSndConfig_0093756A : public cRZIniFile_0093756A, public cIGZSoundConfig_0093756A
@@ -380,7 +380,7 @@ public:
 	virtual bool Slot4_0093756A();
 	virtual bool EnumEntries_0093756A(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);
 	virtual bool SetPath(const cIGZString &path);
-	virtual bool GetString_0093756A(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadEntry_0093756A(const cRZString &section, const cRZString &key, cRZString &value);
 	using cRZIniFile_0093756A::SetPath;
 
 	bool AddDataBlock_0093756A(const cIGZString &path);
@@ -453,13 +453,13 @@ bool cSndConfig_0093756A::Load()
 		cRZString section("Config");
 		cRZString key("DefaultSndDataSourcePlayer2DClassId");
 		cRZString value;
-		if (GetString_0093756A(section, key, value))
+		if (ReadEntry_0093756A(section, key, value))
 		{
 			uint32_t id = RZStringToULong_0093756A(value.ToCharCall());
 			finder->SetDefault2DClassId(id);
 		}
 		key = cRZString("DefaultSndDataSourcePlayer3DClassId");
-		if (GetString_0093756A(section, key, value))
+		if (ReadEntry_0093756A(section, key, value))
 		{
 			uint32_t id = RZStringToULong_0093756A(value.ToCharCall());
 			finder->SetDefault3DClassId(id);

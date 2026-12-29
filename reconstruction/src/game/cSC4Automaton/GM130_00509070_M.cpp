@@ -13,7 +13,7 @@ struct G130A_00509070 {
 };
 void __stdcall G130P_00505730(G130A_00509070 *a);
 #pragma code_seg(".text$00509070")
-bool __stdcall G130F_00509070(G130A_00509070 *a, float dt)
+bool __stdcall TranslatePlayerDriveCommands_00509070(G130A_00509070 *a, float dt)
 {
     G130P_00505730(a);
     for (int i = 0; i < 13; i++) {

@@ -118,7 +118,7 @@ public:
 	virtual void vfn_0x20_00793400();
 	virtual void vfn_0x24_00793400();
 	virtual void vfn_0x28_00793400();
-	virtual void DoEvent(bool on, uint32_t id, int a, int b, int c);   // +0x2c
+	virtual void PostEvent(bool on, uint32_t id, int a, int b, int c);   // +0x2c
 };
 class cIGZFrameWork_00793400
 {
@@ -237,7 +237,7 @@ bool cSC4WinAdviceList_00793400::DoMessage(cGZMessage *message)
 		if (framework)
 			framework->GetSystemService(0x23cecba0, 0x106077d2, audio.AsPPVoid());
 		if (audio)
-			audio->DoEvent(true, 0x2a5c322b, 0, 0, 0);
+			audio->PostEvent(true, 0x2a5c322b, 0, 0, 0);
 		audio = 0;
 		if (link->BeginsWith("sc4://action/toggle?", 0x14))
 		{

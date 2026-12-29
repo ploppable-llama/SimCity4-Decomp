@@ -40,10 +40,10 @@ class cHW
 {
 public:
 	bool F8FBDE4(int a, int b);    // 0x008FBDE4
-	bool F9(int a);                // 0x008FBBB9
+	bool SetBaseURL(int a);                // 0x008FBBB9
 	bool F7(int a, int b);         // 0x008FBBF7
 	void Dtor();                   // 0x008FB6B2
-	bool F5(std::string *out);     // 0x008FC0C5
+	bool GetDocument(std::string *out);     // 0x008FC0C5
 	bool Shutdown();               // 0x008FA329
 	virtual void s0();
 };
@@ -66,7 +66,7 @@ void Thunk8FA31D(void *p)
 }
 
 #pragma code_seg(".text$008FBBB9")
-bool cHW::F9(int a)
+bool cHW::SetBaseURL(int a)
 {
 	cURL url(a);
 	((cObj148 *)((char *)this + 0x148))->F821E20(&url);
@@ -81,7 +81,7 @@ bool cHW::F7(int a, int b)
 }
 
 #pragma code_seg(".text$008FC0C5")
-bool cHW::F5(std::string *out)
+bool cHW::GetDocument(std::string *out)
 {
 	cBufI *b = ((cBufP *)FLD(void *, 0x70))->Get();
 	unsigned n = b->Size();

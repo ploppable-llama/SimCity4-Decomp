@@ -151,10 +151,10 @@ bool cGZWinTextEdit_009BDB83::GZPaint()
 	uint32_t lineEnd = 0;
 	uint32_t extraX = 0;
 	bool focused = GetFocusWindow() == static_cast<cIGZWin *>(this);
-	uint32_t c1 = MakeColorFromPacked(colors[0]);
-	uint32_t c2 = MakeColorFromPacked(colors[1]);
-	uint32_t c3 = MakeColorFromPacked(colors[4]);
-	uint32_t c4 = MakeColorFromPacked(colors[5]);
+	uint32_t c1 = ConvertPackedRGBToNative(colors[0]);
+	uint32_t c2 = ConvertPackedRGBToNative(colors[1]);
+	uint32_t c3 = ConvertPackedRGBToNative(colors[4]);
+	uint32_t c4 = ConvertPackedRGBToNative(colors[5]);
 	uint32_t selA = selectionStart;
 	uint32_t selB = selectionEnd;
 	cRZString *str = &text;

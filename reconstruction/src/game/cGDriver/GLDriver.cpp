@@ -1104,7 +1104,7 @@ bool cGDriver::AttachWindow(HWND window, uint32_t modeIndex, WNDPROC prevProc)
 
 
 #pragma code_seg(".text$0087DBC0")
-bool cGDriver::IsNVidiaGeForce()
+bool cGDriver::CanDoPartialRegionWrites()
 {
 	sLower96 s(driverInfo.begin(), driverInfo.end());
 	s.MakeLower();

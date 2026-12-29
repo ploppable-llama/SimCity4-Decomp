@@ -27,8 +27,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_0046B060 {
 	virtual void vfn_0x00_0046B060(); virtual void vfn_0x04_0046B060(); virtual void vfn_0x08_0046B060();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct cAllocatorHolder_0046B060 { cIGZAllocatorService_0046B060 *p; ~cAllocatorHolder_0046B060(); };   // 0x411870
 extern cIGZAllocatorService_0046B060 *DAT_00b207e4_0046B060;   // 0xB207E4
@@ -58,8 +58,8 @@ public:
 		}
 		return DAT_00b207e4_0046B060;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0046B060()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0046B060()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_0046B060()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_0046B060()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -155,7 +155,7 @@ class cSC4DispatchManager_0046B060
 public:
     V4_0046B060(0) V4_0046B060(1) V4_0046B060(2)
     virtual void vfn_0x30_0046B060(); virtual void vfn_0x34_0046B060(); virtual void vfn_0x38_0046B060();
-    virtual cISC4DispatchStation_0046B060 *GetStation_0046B060(int dispatchType);
+    virtual cISC4DispatchStation_0046B060 *GetDispatchSource_0046B060(int dispatchType);
     bool BeginDispatchTool(int dispatchType);
     void ClearAvailablePylonList_0046B060();                // 0x00469E10
 private:
@@ -171,7 +171,7 @@ bool cSC4DispatchManager_0046B060::BeginDispatchTool(int dispatchType)
 {
     if (dispatchType == mDispatchType)
         return true;
-    cISC4DispatchStation_0046B060 *station = GetStation_0046B060(dispatchType);
+    cISC4DispatchStation_0046B060 *station = GetDispatchSource_0046B060(dispatchType);
     if (!station)
         return false;
     mDispatchType = dispatchType;

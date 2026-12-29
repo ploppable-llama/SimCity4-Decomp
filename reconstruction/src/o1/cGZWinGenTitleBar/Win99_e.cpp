@@ -21,7 +21,7 @@ struct Obj
 	Obj *f99A59A(uint32_t);
 	void f999FB2();
 	Obj *f99A67E();
-	void f99944B();
+	void Shutdown_0099944B();
 	void b9cd1b2();
 	void b9cd842();
 };
@@ -32,7 +32,7 @@ void Obj::f999FB2()
 	FLD(uint32_t, 0) = 0xadc398;
 	FLD(uint32_t, 0xd8) = 0xadc348;
 	FLD(uint32_t, 0xf0) = 0xadc330;
-	f99944B();
+	Shutdown_0099944B();
 	if (FLD(IQI *, 0x100))
 		FLD(IQI *, 0x100)->Release();
 	b9cd1b2();

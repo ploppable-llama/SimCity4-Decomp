@@ -57,10 +57,10 @@ struct Self6e_006E9F60 {
   int pad0; char sub4[9]; char f0d; char pad_0xad0e[0xe];
   R6e_006E9F60* f1c; R6e_006E9F60* f20; R6e_006E9F60* f24; R6e_006E9F60* f28; R6e_006E9F60* f2c; char pad_0xad30[0x14];
   Node6e_006E9F60* f44; Item6e_006E9F60** f48; Item6e_006E9F60** f4c;
-  char FUN_006e9f60();
+  char Shutdown();
 };
 #pragma code_seg(".text$006E9F60")
-char Self6e_006E9F60::FUN_006e9f60()
+char Self6e_006E9F60::Shutdown()
 {
     X6e_006E9F60 *c_397;
     M6e_006E9F60 *c_595;

@@ -10,7 +10,7 @@ struct Vec3 { float x; float y; float z; };
 struct Ctl { V16 V1 virtual void Update(float x, float z, void *a, void *b); };
 extern Ctl *DAT_00b43d0c;
 struct cSC4Airplane {
-    V16 V16 V16 V4 V4 virtual char *Driver();
+    V16 V16 V16 V4 V4 virtual char *GetState();
     V16 V16 V4 V4 V1 V1 V1 virtual void Set100(int a, int b);
     V1 V1 V1 virtual void F104();
     V1 V1 virtual void F107();
@@ -37,7 +37,7 @@ char cSC4Airplane::DoPlayerDriveTick(float dt)
     float dy = pos.y - old.y;
     float dz = pos.z - old.z;
     speed = (float)sqrt(dz * dz + dy * dy + dx * dx) / dt;
-    char *d = Driver();
+    char *d = GetState();
     if (d) DAT_00b43d0c->Update(pos.x, pos.z, d + 0x26c, d + 0x270);
     return r;
 }

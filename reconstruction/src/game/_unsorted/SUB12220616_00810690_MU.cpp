@@ -43,8 +43,8 @@ public:
 	SLOT4_00810690(0x2) SLOT4_00810690(0x3)
 	virtual int GetBitsPerPixel();                        // +0x40
 	SLOT_00810690(0x44) SLOT_00810690(0x48) SLOT_00810690(0x4c) SLOT4_00810690(0x5) SLOT4_00810690(0x6) SLOT4_00810690(0x7) SLOT_00810690(0x80) SLOT_00810690(0x84)
-	virtual unsigned char *GetPixels();                   // +0x88
-	virtual int GetPitch();                               // +0x8c
+	virtual unsigned char *GetColorSurfaceBits();                   // +0x88
+	virtual int GetColorSurfaceStride();                               // +0x8c
 };
 // vector with the game's resize(n, const T &)
 class cByteBuffer_00810690 : public std::vector<unsigned char>
@@ -199,10 +199,10 @@ bool cSC4MadCowPlayerWin_00810690::DecodeFrame(uint32_t type, bool skipDraw)
 	}
 	if (!skipDraw)
 	{
-		int pitch = surface->GetPitch();
+		int pitch = surface->GetColorSurfaceStride();
 		uint32_t rowSize = width * 4 / 2;
 		surface->Lock(0x8040);
-		unsigned char *dst = surface->GetPixels();
+		unsigned char *dst = surface->GetColorSurfaceBits();
 		unsigned char *src = frameData[currentFrame].begin();
 		if (surface->GetBitsPerPixel() == 32)
 		{

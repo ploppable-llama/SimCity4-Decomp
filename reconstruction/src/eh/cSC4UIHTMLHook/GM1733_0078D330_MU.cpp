@@ -19,9 +19,9 @@ void* FUN_0090cf54_0078D330(uint);
 void FUN_0090cf63_0078D330(void*);
 uint FUN_0090fcef_0078D330(const char*);
 char FUN_00418a40_0078D330(SS_0078D330*, const char*);
-struct TS_0078D330_0078D330 { char FUN_0078d330(Url_0078D330* url, void* p2); };
+struct TS_0078D330_0078D330 { char LoadDocument(Url_0078D330* url, void* p2); };
 #pragma code_seg(".text$0078D330")
-char TS_0078D330_0078D330::FUN_0078d330(Url_0078D330* url, void* p2)
+char TS_0078D330_0078D330::LoadDocument(Url_0078D330* url, void* p2)
 {
     Str_0078D330 s, t, u;
     uint key[3];

@@ -313,7 +313,7 @@ uint FUN_0090fe93(...);
 uint FUN_00985d40(...);
 uint FUN_00998f83(...);
 uint FUN_00999039(...);
-uint FUN_0099a804(...);
+uint Shutdown_0099A804(...);
 uint FUN_0099af6e(...);
 uint FUN_0099b6a5(...);
 uint FUN_0099bc31(...);

@@ -95,9 +95,9 @@ public:
 	V1 V1 V1
 	virtual void Start(int arg);                                      // +0x0c
 	virtual void Stop(int arg);                                       // +0x10
-	virtual bool IsActive();                                          // +0x14
+	virtual bool IsStarted();                                          // +0x14
 	V1 V1
-	virtual void SetTransform(const cS3DTransform *transform);        // +0x20
+	virtual void SetSourceTransform(const cS3DTransform *transform);        // +0x20
 };
 
 // A value measured from the time of its last change of target.
@@ -165,7 +165,7 @@ class cSC4Automaton
 {
 public:
 	V4 V1
-	virtual cISC4Automaton *GetAutomaton();                           // +0x14
+	virtual cISC4Automaton *AsOccupant();                           // +0x14
 	V4 V1 V1
 	virtual void GetTransform(cS3DTransform *transform);              // +0x30
 	V16 V16 V16 V4 V1 V1
@@ -315,11 +315,11 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 			state->soundCount++;
 		}
 	}
-	if (GetAutomaton()->IsType(0x4409) && spray != 0)
+	if (AsOccupant()->IsType(0x4409) && spray != 0)
 	{
 		if (state->toggleSpray != 0)
 		{
-			if (spray->IsActive())
+			if (spray->IsStarted())
 			{
 				spray->Stop(1);
 			}
@@ -329,12 +329,12 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 				{
 					cS3DTransform transform;
 					GetTransform(&transform);
-					spray->SetTransform(&transform);
+					spray->SetSourceTransform(&transform);
 					spray->Start(0);
 				}
 			}
 		}
-		if (speed <= 0.0f && spray != 0 && spray->IsActive())
+		if (speed <= 0.0f && spray != 0 && spray->IsStarted())
 		{
 			spray->Stop(1);
 		}
@@ -342,11 +342,11 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 		{
 			if (speed > 0.0f)
 			{
-				if (spray != 0 && spray->IsActive())
+				if (spray != 0 && spray->IsStarted())
 				{
 					cS3DTransform transform;
 					GetTransform(&transform);
-					spray->SetTransform(&transform);
+					spray->SetSourceTransform(&transform);
 				}
 			}
 		}
@@ -412,9 +412,9 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 		if (field_0x280 == 0)
 		{
 			field_0x2d8 = 1;
-			if (towEffect != 0 && !towEffect->IsActive())
+			if (towEffect != 0 && !towEffect->IsStarted())
 			{
-				towEffect->SetTransform(&transform);
+				towEffect->SetSourceTransform(&transform);
 				towEffect->Start(0);
 			}
 		}
@@ -423,9 +423,9 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 			EndTowing();
 		}
 	}
-	if (towEffect != 0 && towEffect->IsActive())
+	if (towEffect != 0 && towEffect->IsStarted())
 	{
-		towEffect->SetTransform(&transform);
+		towEffect->SetSourceTransform(&transform);
 	}
 	field_0x2e0 = state->steering = Clamp(state->steering, minimumSteering, maximumSteering);
 	state->field_0x23c = 0.0f;

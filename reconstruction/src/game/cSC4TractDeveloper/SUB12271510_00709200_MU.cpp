@@ -66,7 +66,7 @@ class cISC4BuildingDevelopmentSimulator_00709200
 public:
 	struct GrowthProfile_00709200 { cGrowthDemand_00709200 *demand; int x, z; };
 	SLOT4_00709200(0) SLOT4_00709200(1) SLOT4_00709200(2) SLOT4_00709200(3) SLOT4_00709200(4) SLOT4_00709200(5) SLOT4_00709200(6) SLOT4_00709200(7) SLOT4_00709200(8) SLOT_00709200(90) SLOT_00709200(94) SLOT_00709200(98)
-	virtual cBuildingInfo_00709200 *GetBuildingInfo(unsigned int buildingType);   // +0x9c
+	virtual cBuildingInfo_00709200 *GetBuildingProfile(unsigned int buildingType);   // +0x9c
 };
 class cSC4TractDeveloper_00709200
 {
@@ -107,7 +107,7 @@ int cSC4TractDeveloper_00709200::Decline(const cISC4BuildingDevelopmentSimulator
 			unsigned int buildingType = lot->GetBuildingType(0);
 			if (buildingType)
 			{
-				cBuildingInfo_00709200 *building = buildingSimulator->GetBuildingInfo(buildingType);
+				cBuildingInfo_00709200 *building = buildingSimulator->GetBuildingProfile(buildingType);
 				int wealth = lot->GetOccupantWealth();
 				if (building->purpose == demand->GetPurpose() && wealth == demand->GetWealth())
 				{

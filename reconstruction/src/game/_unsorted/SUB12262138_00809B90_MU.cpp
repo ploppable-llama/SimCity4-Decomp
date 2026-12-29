@@ -83,7 +83,7 @@ struct cIGZGDriver
 	virtual void vfn_0xe8_00809B90();
 	virtual void vfn_0xec_00809B90();
 	virtual void vfn_0xf0_00809B90();
-	virtual void SetTextureImage(uint32_t texture, uint32_t level, int x, int y, uint32_t width, uint32_t height,
+	virtual void LoadTextureLevel(uint32_t texture, uint32_t level, int x, int y, uint32_t width, uint32_t height,
 		uint32_t format, uint32_t pixelType, uint32_t rowLength, const void *data);	// 0xf4
 };
 struct cBindingHash_00809B90 { size_t operator()(const cS3DTextureBinding_00809B90 *binding) const { return (size_t)binding >> 2; } };
@@ -124,7 +124,7 @@ void cS3DTextureBindingFactory_00809B90::SetBindingImageData(cS3DTextureBinding_
 			for (uint32_t level = 0; level < levelCount; ++level)
 			{
 				uint32_t levelWidth = width >> level;	// computed before the driver is loaded (0x809C5A), pushed twice
-				mDriver->SetTextureImage(textures[face], level, 0, 0, levelWidth, height >> level, format, pixelType, levelWidth,
+				mDriver->LoadTextureLevel(textures[face], level, 0, 0, levelWidth, height >> level, format, pixelType, levelWidth,
 					levelData[face * bufferLevels + firstLevel + level]);
 			}
 		}

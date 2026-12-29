@@ -8,17 +8,17 @@ class cISC4Demand_006A4E70   // names after what DoDemandIndexLinks does with th
 {
 public:
 	virtual void vfn_0x00_006A4E70(); virtual void vfn_0x04_006A4E70(); virtual void vfn_0x08_006A4E70(); virtual void vfn_0x0c_006A4E70(); virtual void vfn_0x10_006A4E70(); virtual void vfn_0x14_006A4E70(); virtual void vfn_0x18_006A4E70(); virtual void vfn_0x1c_006A4E70();
-	virtual float GetSupply();         // +0x20
-	virtual float GetDemand();         // +0x24
-	virtual float GetSupplyChange();   // +0x28
-	virtual float GetDemandChange();   // +0x2c
+	virtual float QuerySupplyValue();         // +0x20
+	virtual float QueryDemandValue();         // +0x24
+	virtual float QueryNewSupply();   // +0x28
+	virtual float QueryNewDemand();   // +0x2c
 	virtual void vfn_0x30_006A4E70(); virtual void vfn_0x34_006A4E70(); virtual void vfn_0x38_006A4E70(); virtual void vfn_0x3c_006A4E70();
-	virtual void AddSupply(float amount);   // +0x40
-	virtual void AddDemand(float amount);   // +0x44
+	virtual void AddToSupplyValue(float amount);   // +0x40
+	virtual void AddToDemandValue(float amount);   // +0x44
 	virtual void vfn_0x48_006A4E70(); virtual void vfn_0x4c_006A4E70(); virtual void vfn_0x50_006A4E70(); virtual void vfn_0x54_006A4E70(); virtual void vfn_0x58_006A4E70(); virtual void vfn_0x5c_006A4E70(); virtual void vfn_0x60_006A4E70(); virtual void vfn_0x64_006A4E70(); virtual void vfn_0x68_006A4E70();
-	virtual void SetRatio(const float &ratio);   // +0x6c
+	virtual void SetDemandCap(const float &ratio);   // +0x6c
 	virtual void vfn_0x70_006A4E70(); virtual void vfn_0x74_006A4E70();
-	virtual void Finish();   // +0x78
+	virtual void EndOfCycle();   // +0x78
 };
 struct DemandIndexLink_006A4E70
 {
@@ -61,10 +61,10 @@ void cSC4DemandSimulator_006A4E70::DoDemandIndexLinks()
 				case 0x47bb3f31:
 				{
 					float coefficient = (*link).second.coefficient;
-					float amount = source->GetSupplyChange() * coefficient;
+					float amount = source->QueryNewSupply() * coefficient;
 					if (fabs(amount) > 0.01f)
 					{
-						target->AddSupply(amount);
+						target->AddToSupplyValue(amount);
 						done = false;
 					}
 					break;
@@ -72,10 +72,10 @@ void cSC4DemandSimulator_006A4E70::DoDemandIndexLinks()
 				case 0x47bb3f30:
 				{
 					float coefficient = (*link).second.coefficient;
-					float amount = source->GetSupplyChange() * coefficient;
+					float amount = source->QueryNewSupply() * coefficient;
 					if (fabs(amount) > 0.01f)
 					{
-						target->AddDemand(amount);
+						target->AddToDemandValue(amount);
 						done = false;
 					}
 					break;
@@ -83,50 +83,50 @@ void cSC4DemandSimulator_006A4E70::DoDemandIndexLinks()
 				case 0x47bb3f32:
 				{
 					float coefficient = (*link).second.coefficient;
-					float amount = source->GetDemandChange() * coefficient;
+					float amount = source->QueryNewDemand() * coefficient;
 					if (fabs(amount) > 0.01f)
 					{
-						target->AddDemand(amount);
+						target->AddToDemandValue(amount);
 						done = false;
 					}
 					break;
 				}
 				case 0x47bb3f41:
 				{
-					float supply = source->GetSupply();
-					float demand = source->GetDemand();
+					float supply = source->QuerySupplyValue();
+					float demand = source->QueryDemandValue();
 					if (supply < 0.01f)
 						supply = 0.01f;
 					if (demand < 0.0f)
 						demand = 0.0f;
-					target->SetRatio((float)(demand < supply ? demand / supply : (double)DAT_00a81228_006A4E70));
+					target->SetDemandCap((float)(demand < supply ? demand / supply : (double)DAT_00a81228_006A4E70));
 					break;
 				}
 				case 0x47bb3f50:
 					summed = true;
-					supplySum += target->GetSupply();
-					demandSum += target->GetDemand();
+					supplySum += target->QuerySupplyValue();
+					demandSum += target->QueryDemandValue();
 					break;
 				}
 			}
 			if (summed)
 			{
-				source->Finish();
-				float supplyDelta = supplySum - source->GetSupply();
-				float demandDelta = demandSum - source->GetDemand();
+				source->EndOfCycle();
+				float supplyDelta = supplySum - source->QuerySupplyValue();
+				float demandDelta = demandSum - source->QueryDemandValue();
 				if (fabs(supplyDelta) > 0.01f)
 				{
-					source->AddSupply(supplyDelta);
+					source->AddToSupplyValue(supplyDelta);
 					done = false;
 				}
 				if (fabs(demandDelta) > 0.01f)
 				{
-					source->AddDemand(demandDelta);
+					source->AddToDemandValue(demandDelta);
 					done = false;
 				}
 			}
 			else
-				source->Finish();
+				source->EndOfCycle();
 		}
 	}
 	while (!done);

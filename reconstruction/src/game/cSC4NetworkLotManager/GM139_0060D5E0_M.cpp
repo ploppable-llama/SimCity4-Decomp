@@ -2,9 +2,9 @@ struct G139A_0060D5E0 { virtual void p0(); virtual void p1(); virtual void p2();
 struct G139B_0060D5E0 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void F50(int *r, int z); };
 extern G139A_0060D5E0 *DAT_00b43d10;
 extern G139B_0060D5E0 *DAT_00b43d80;
-struct G139V_0060D5E0 { void F60d410(int c); void F0060D5E0(int a, int b, int c); };
+struct cSC4NetworkLotManager_0060D5E0 { void F60d410(int c); void RedevelopLot(int a, int b, int c); };
 #pragma code_seg(".text$0060D5E0")
-void G139V_0060D5E0::F0060D5E0(int a, int b, int c)
+void cSC4NetworkLotManager_0060D5E0::RedevelopLot(int a, int b, int c)
 {
     DAT_00b43d10->F84(a & 0xff, b & 0xff);
     int r[4];

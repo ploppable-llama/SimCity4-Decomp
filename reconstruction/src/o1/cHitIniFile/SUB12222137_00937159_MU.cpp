@@ -44,18 +44,18 @@ public:
 	virtual cIGZFile *GetFile_00937159() const;              // (0x009DB800, shared)
 	virtual bool SetFile_00937159(cIGZFile *file);
 	virtual bool Close();
-	virtual bool GetString_00937159(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool GetInt_00937159(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t GetBinary_00937159(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary_00937159(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool SetString_00937159(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool SetInt_00937159(const cRZString &section, const cRZString &key, int value);
-	virtual bool SetBinary_00937159(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
+	virtual bool ReadEntry_00937159(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadNumber_00937159(const cRZString &section, const cRZString &key, int *value);
+	virtual uint32_t ReadBinaryEntry_00937159(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry_00937159(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual bool WriteEntry_00937159(const cRZString &section, const cRZString &key, const cRZString &value);
+	virtual bool WriteNumber_00937159(const cRZString &section, const cRZString &key, int value);
+	virtual bool WriteBinaryEntry_00937159(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
 	virtual bool EnumEntries_00937159(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
 	virtual bool EnumSections_00937159(void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
-	virtual bool HasSection_00937159(const cIGZString &section);
-	virtual bool SetFlag18_00937159(bool value);
-	virtual bool Load(bool create);   // 0x0091DB73
+	virtual bool SectionExists_00937159(const cIGZString &section);
+	virtual bool SetLeaveFileOpenBetweenOperations_00937159(bool value);
+	virtual bool LoadSectionNames(bool create);   // 0x0091DB73
 	virtual bool GetFileLine_00937159(cRZString &line);
 	virtual bool Open(bool forWriting);
 
@@ -82,7 +82,7 @@ public:
 	virtual bool Slot4() = 0;      // 0x00937159
 	virtual bool EnumEntries_00937159(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context) = 0;
 	virtual bool SetPath(const cIGZString &path) = 0;
-	virtual bool GetString_00937159(const cRZString &section, const cRZString &key, cRZString &value) = 0;
+	virtual bool ReadEntry_00937159(const cRZString &section, const cRZString &key, cRZString &value) = 0;
 };
 
 class cSndConfig_00937159 : public cRZIniFile_00937159, public cIGZSoundConfig_00937159
@@ -99,7 +99,7 @@ public:
 	virtual bool Slot4();
 	virtual bool EnumEntries_00937159(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);
 	virtual bool SetPath(const cIGZString &path);
-	virtual bool GetString_00937159(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadEntry_00937159(const cRZString &section, const cRZString &key, cRZString &value);
 	using cRZIniFile_00937159::SetPath;
 
 	bool AddDataBlock_00937159(const cIGZString &path);
@@ -135,7 +135,7 @@ bool cSndConfig_00937159::Slot4()
 {
 	cRZString section("Config");
 	cRZString value;
-	if (GetString_00937159(section, *gDisableFlushKey_00937159, value))
+	if (ReadEntry_00937159(section, *gDisableFlushKey_00937159, value))
 		flag50 = RZStringEqual_00937159(&value, &cRZString("true")) != 0;
 	tSndEntryMap_00937159 segments;
 	section = "DBSegments";

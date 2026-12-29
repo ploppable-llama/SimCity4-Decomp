@@ -85,7 +85,7 @@ public:
 	cRZIniFile_008FD76C(const cRZString &path);      // 0x0091CEE3
 	virtual ~cRZIniFile_008FD76C();                  // 0x0091CDE3
 	virtual void v1_008FD76C(); virtual void v2_008FD76C(); virtual void v3(); virtual void v4(); virtual void v5_008FD76C(); virtual void v6_008FD76C(); virtual void v7_008FD76C(); virtual void v8_008FD76C(); virtual void v9_008FD76C();
-	virtual bool SetString_008FD76C(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
+	virtual bool WriteEntry_008FD76C(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
 	virtual bool EnumEntries_008FD76C(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // 0x0091D91C
 private:
 	uint8_t data[0x3c - 4];

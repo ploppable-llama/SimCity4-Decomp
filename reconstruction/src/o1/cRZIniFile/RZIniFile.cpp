@@ -78,7 +78,7 @@ public:
 	virtual void Unused14() = 0;   virtual void Unused15() = 0;
 	virtual void Unused16() = 0;   virtual void Unused17() = 0;
 	virtual void Unused18() = 0;   virtual void Unused19() = 0;
-	virtual void Unused20() = 0;   virtual bool RetryOpen() = 0;
+	virtual void Unused20() = 0;   virtual bool Exists() = 0;
 	virtual void Unused22() = 0;   virtual void Unused23() = 0;
 	virtual void Unused24() = 0;   virtual void Unused25() = 0;
 	virtual void Unused26() = 0;   virtual void Unused27() = 0;
@@ -137,18 +137,18 @@ public:
 	virtual cIGZFile *GetFile() const;              // (0x009DB800, shared)
 	virtual bool SetFile(cIGZFile *file);
 	virtual bool Close();
-	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool GetInt(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool SetString(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool SetInt(const cRZString &section, const cRZString &key, int value);
-	virtual bool SetBinary(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadNumber(const cRZString &section, const cRZString &key, int *value);
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);
+	virtual bool WriteNumber(const cRZString &section, const cRZString &key, int value);
+	virtual bool WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
 	virtual void Method13();
 	virtual void Method14();
-	virtual bool HasSection(const cIGZString &section);
-	virtual bool SetFlag18(bool value);
-	virtual bool Load(bool create);
+	virtual bool SectionExists(const cIGZString &section);
+	virtual bool SetLeaveFileOpenBetweenOperations(bool value);
+	virtual bool LoadSectionNames(bool create);
 	virtual void Method18();
 	virtual bool Open(bool forWriting);
 
@@ -184,7 +184,7 @@ bool cRZIniFile::SetFile(cIGZFile *newFile)
 }
 
 #pragma code_seg(".text$0091C699")
-bool cRZIniFile::SetFlag18(bool value)
+bool cRZIniFile::SetLeaveFileOpenBetweenOperations(bool value)
 {
 	if (flag18 != value)
 	{
@@ -249,20 +249,20 @@ cRZIniFile::cRZIniFile(cIGZFile *newFile) : flag18(true), dirty(false)
 }
 
 #pragma code_seg(".text$0091C6B3")
-bool cRZIniFile::SetInt(const cRZString &section, const cRZString &key, int value)
+bool cRZIniFile::WriteNumber(const cRZString &section, const cRZString &key, int value)
 {
 	if (section.size() && key.size())
 	{
 		cRZString text;
 		RZStringSprintf(&text, "%ld", value);
-		return SetString(section, key, text);
+		return WriteEntry(section, key, text);
 	}
 	return false;
 }
 
 // (binary data is stored as hexadecimal text)
 #pragma code_seg(".text$0091C722")
-bool cRZIniFile::SetBinary(const cRZString &section, const cRZString &key, const void *data, uint32_t size)
+bool cRZIniFile::WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size)
 {
 	bool result = false;
 	if (section.size() && key.size())
@@ -273,7 +273,7 @@ bool cRZIniFile::SetBinary(const cRZString &section, const cRZString &key, const
 		bool stored;
 		{
 			cRZString text(hex);
-			stored = SetString(section, key, text);
+			stored = WriteEntry(section, key, text);
 		}
 		if (stored)
 			result = true;
@@ -283,10 +283,10 @@ bool cRZIniFile::SetBinary(const cRZString &section, const cRZString &key, const
 }
 
 #pragma code_seg(".text$0091C7B5")
-uint32_t cRZIniFile::GetBinary(const cRZString &section, const cRZString &key, void **data)
+uint32_t cRZIniFile::ReadBinaryEntry(const cRZString &section, const cRZString &key, void **data)
 {
 	cRZString text;
-	if (GetString(section, key, text))
+	if (ReadEntry(section, key, text))
 	{
 		*data = new char[text.size() / 2];
 		if (!RZHexToBinary(text.data(), text.size(), *data))
@@ -300,10 +300,10 @@ uint32_t cRZIniFile::GetBinary(const cRZString &section, const cRZString &key, v
 }
 
 #pragma code_seg(".text$0091C84F")
-uint32_t cRZIniFile::GetBinary(const cRZString &section, const cRZString &key, void *data, uint32_t size)
+uint32_t cRZIniFile::ReadBinaryEntry(const cRZString &section, const cRZString &key, void *data, uint32_t size)
 {
 	cRZString text;
-	if (GetString(section, key, text))
+	if (ReadEntry(section, key, text))
 	{
 		uint32_t length = size * 2;
 		if (length > text.size())
@@ -316,19 +316,19 @@ uint32_t cRZIniFile::GetBinary(const cRZString &section, const cRZString &key, v
 }
 
 #pragma code_seg(".text$0091C8D2")
-bool cRZIniFile::GetInt(const cRZString &section, const cRZString &key, int *value)
+bool cRZIniFile::ReadNumber(const cRZString &section, const cRZString &key, int *value)
 {
 	cRZString text;
-	if (GetString(section, key, text) && sscanf(text.data(), "%ld", value) == 1)
+	if (ReadEntry(section, key, text) && sscanf(text.data(), "%ld", value) == 1)
 		return true;
 	return false;
 }
 
 // (section names are not case-sensitive)
 #pragma code_seg(".text$0091C95A")
-bool cRZIniFile::HasSection(const cIGZString &section)
+bool cRZIniFile::SectionExists(const cIGZString &section)
 {
-	if (!dirty && !Load(false))
+	if (!dirty && !LoadSectionNames(false))
 		return false;
 	cRZString name(section);
 	name.MakeLower();

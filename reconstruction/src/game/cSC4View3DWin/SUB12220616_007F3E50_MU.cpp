@@ -57,7 +57,7 @@ public:
 	virtual void vfn_0x50_007F3E50(); virtual void vfn_0x54_007F3E50(); virtual void vfn_0x58_007F3E50(); virtual void vfn_0x5c_007F3E50(); virtual void vfn_0x60_007F3E50();
 	virtual void vfn_0x64_007F3E50(); virtual void vfn_0x68_007F3E50(); virtual void vfn_0x6c_007F3E50(); virtual void vfn_0x70_007F3E50(); virtual void vfn_0x74_007F3E50();
 	virtual void vfn_0x78_007F3E50(); virtual void vfn_0x7c_007F3E50(); virtual void vfn_0x80_007F3E50(); virtual void vfn_0x84_007F3E50();
-	virtual void Refresh_007F3E50();                          // +0x88
+	virtual void ScrollStop_007F3E50();                          // +0x88
 	char pad_0x04[8];
 };
 class cGZWin
@@ -180,7 +180,7 @@ bool cSC4View3DWin_007F3E50::DoMessage(cGZMessage &message)
 			field_0x350 = 0;
 			field_0x354 = 0;
 			RecalcScrollVelocity_007F3E50();
-			Refresh_007F3E50();
+			ScrollStop_007F3E50();
 			vfn_0x238_007F3E50(0);
 		}
 		return true;

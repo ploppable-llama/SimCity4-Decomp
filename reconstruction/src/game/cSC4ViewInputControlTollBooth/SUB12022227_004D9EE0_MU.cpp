@@ -71,7 +71,7 @@ struct cISC4Effect : cIGZUnknown
 struct cISC4EffectsManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool CreateEffect(const char *name, cISC4Effect **out);   // +0x1c
+	virtual bool CreateVisualEffect(const char *name, cISC4Effect **out);   // +0x1c
 };
 struct cISCPropertyHolder;
 struct cSC4PlacementWindow
@@ -113,7 +113,7 @@ struct cISC4BuildingInfo
 struct cISC4LotConfigurationManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISC4BuildingInfo *GetInfo(uint32_t id);          // +0x20
+	virtual cISC4BuildingInfo *GetLotConfiguration(uint32_t id);          // +0x20
 };
 struct cISC4PropManager
 {
@@ -288,13 +288,13 @@ bool cSC4ViewInputControlTollBooth::OnMouseMove(int x, int y, uint32_t modifiers
 			switch (state)
 			{
 			case 0:
-				gEffectsManager->CreateEffect("building_footprint_notok", (cISC4Effect **)footprintEffect.AsPPVoid());
+				gEffectsManager->CreateVisualEffect("building_footprint_notok", (cISC4Effect **)footprintEffect.AsPPVoid());
 				break;
 			case 1:
-				gEffectsManager->CreateEffect("building_footprint_ok", (cISC4Effect **)footprintEffect.AsPPVoid());
+				gEffectsManager->CreateVisualEffect("building_footprint_ok", (cISC4Effect **)footprintEffect.AsPPVoid());
 				break;
 			case 2:
-				gEffectsManager->CreateEffect("building_footprint_ok", (cISC4Effect **)footprintEffect.AsPPVoid());
+				gEffectsManager->CreateVisualEffect("building_footprint_ok", (cISC4Effect **)footprintEffect.AsPPVoid());
 				break;
 			}
 		}
@@ -317,7 +317,7 @@ bool cSC4ViewInputControlTollBooth::OnMouseMove(int x, int y, uint32_t modifiers
 			}
 			if (previewLotId)
 			{
-				cISC4BuildingInfo *info = gLotManager->GetInfo(previewLotId);
+				cISC4BuildingInfo *info = gLotManager->GetLotConfiguration(previewLotId);
 				if (info)
 				{
 					uint32_t width, depth;

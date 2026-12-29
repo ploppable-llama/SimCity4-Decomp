@@ -90,23 +90,23 @@ public:
 class __declspec(novtable) cI5DD9D787 : public cIGZUnknown
 {
 public:
-	virtual cBDD9D7A5Data *GetData() = 0;
-	virtual bool SetData(cBDD9D7A5Data *data) = 0;
+	virtual cBDD9D7A5Data *GetCell() = 0;
+	virtual bool SetCell(cBDD9D7A5Data *data) = 0;
 	virtual bool Start() = 0;
 	virtual void Update() = 0;
 	virtual bool Stop() = 0;
-	virtual bool Reset() = 0;
-	virtual bool SetVolume(int32_t volume) = 0;
+	virtual bool Kill() = 0;
+	virtual bool SetVol(int32_t volume) = 0;
 	virtual bool Check() = 0;
 	virtual bool IsPlaying() = 0;
-	virtual bool IsBlocked() = 0;
-	virtual void SetBlocked(bool blocked) = 0;
+	virtual bool IsDead() = 0;
+	virtual void SetDead(bool blocked) = 0;
 	virtual void UpdatePosition() = 0;
-	virtual bool SetFlag(bool flag) = 0;
-	virtual bool SetValues(int32_t a, int32_t b, int32_t c) = 0;
-	virtual bool SetRange(int32_t a, int32_t b) = 0;
-	virtual void SetObject(cIGZUnknown *object) = 0;
-	virtual bool GetFlag() = 0;
+	virtual bool SetHeadRelative(bool flag) = 0;
+	virtual bool Set3DPosition(int32_t a, int32_t b, int32_t c) = 0;
+	virtual bool SetMinMaxDistance(int32_t a, int32_t b) = 0;
+	virtual void SetExternalSoundSystemInterface(cIGZUnknown *object) = 0;
+	virtual bool GetHeadRelative() = 0;
 	virtual int32_t GetValueA() = 0;
 	virtual int32_t GetValueB() = 0;
 	virtual int32_t GetValueC() = 0;
@@ -227,23 +227,23 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual cBDD9D7A5Data *GetData();
-	virtual bool SetData(cBDD9D7A5Data *data);
+	virtual cBDD9D7A5Data *GetCell();
+	virtual bool SetCell(cBDD9D7A5Data *data);
 	virtual bool Start();
 	virtual void Update();
 	virtual bool Stop();
-	virtual bool Reset();
-	virtual bool SetVolume(int32_t volume);
+	virtual bool Kill();
+	virtual bool SetVol(int32_t volume);
 	virtual bool Check();
 	virtual bool IsPlaying();
-	virtual bool IsBlocked();
-	virtual void SetBlocked(bool blocked);
+	virtual bool IsDead();
+	virtual void SetDead(bool blocked);
 	virtual void UpdatePosition();
-	virtual bool SetFlag(bool flag);
-	virtual bool SetValues(int32_t a, int32_t b, int32_t c);
-	virtual bool SetRange(int32_t a, int32_t b);
-	virtual void SetObject(cIGZUnknown *object);
-	virtual bool GetFlag();
+	virtual bool SetHeadRelative(bool flag);
+	virtual bool Set3DPosition(int32_t a, int32_t b, int32_t c);
+	virtual bool SetMinMaxDistance(int32_t a, int32_t b);
+	virtual void SetExternalSoundSystemInterface(cIGZUnknown *object);
+	virtual bool GetHeadRelative();
 	virtual int32_t GetValueA();
 	virtual int32_t GetValueB();
 	virtual int32_t GetValueC();
@@ -289,7 +289,7 @@ void cClassBDD9D7A5::Update()
 		}
 		else if (voice && voice->GetState() == 0)
 		{
-			Reset();
+			Kill();
 			state = 0;
 		}
 		return;
@@ -312,7 +312,7 @@ void cClassBDD9D7A5::Update()
 		if (flag2D)
 		{
 			if (repeatsLeft)
-				Reset();
+				Kill();
 		}
 		else if (repeatsLeft == 0)
 			repeatsLeft = data->repeat;

@@ -247,7 +247,7 @@ void __fastcall FUN_00466b90(int arg1, int _edx, undefined4 *arg2);
 short  FUN_00466c50(undefined4 arg1);
 undefined4 *  FUN_00466e40(...);
 undefined4 __fastcall FUN_00466ef0(int arg1);
-char __fastcall FUN_00466ff0(int arg1, int _edx, int *arg2);
+char __fastcall DoMessage_00466FF0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_004670c0(int arg1, int _edx, int *arg2, int *arg3, undefined4 arg4, uint arg5, undefined4 arg6, undefined4 arg7, undefined4 arg8);
 void  FUN_004673b0(int *arg1, int *arg2, char arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_004677f0(int *arg1, int _edx, uint arg2, int arg3);
@@ -265,7 +265,7 @@ undefined4 __fastcall FUN_00469c80(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00469e50(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0046a050(int *arg1);
 undefined4 __fastcall FUN_0046a1a0(int arg1);
-undefined4 __fastcall FUN_0046a320(int arg1, int _edx, int *arg2);
+undefined4 __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0046a4e0(int arg1, int _edx, int arg2);
 undefined4 * __fastcall FUN_0046a510(undefined4 *arg1);
 int __fastcall FUN_0046a630(int *arg1, int _edx, int arg2, undefined4 arg3);
@@ -365,7 +365,7 @@ struct Rgn466 { int r[4]; CM466 cm; void FUN_00442640(int*, int); };
 struct D466 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10();
   virtual void s11(Rgn466*, int, int, int, int, int, int, int, int, int); };
 struct X466 { void FUN_00466cd0(); };
-char __fastcall FUN_00466ff0(int arg1, int _edx, int *arg2)
+char __fastcall DoMessage_00466FF0(int arg1, int _edx, int *arg2)
 {
     int *pi1;
     int i3;

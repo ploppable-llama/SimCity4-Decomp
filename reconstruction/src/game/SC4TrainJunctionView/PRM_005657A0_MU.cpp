@@ -12,9 +12,9 @@ struct Grid_005657A0 { VS4 VS4 VS4 VS1 virtual Node_005657A0* GetAt(int, int); V
 struct Mgr2_005657A0 { VS16 VS16 VS4 VS4 virtual Grid_005657A0* GetGrid(); };
 extern Mgr2_005657A0* DAT_00b43cec_005657A0;
 void __cdecl FUN_0090cf63_005657A0(void*);
-struct TJV_005657A0 { char pad_u2[0x18]; float m18; unsigned char FUN_00564be0_005657A0(void*, int, int, int, int, SStr_005657A0*, int); bool FUN_005657a0(void*); };
+struct TJV_005657A0 { char pad_u2[0x18]; float m18; unsigned char FUN_00564be0_005657A0(void*, int, int, int, int, SStr_005657A0*, int); bool Update(void*); };
 #pragma code_seg(".text$005657A0")
-bool TJV_005657A0::FUN_005657a0(void* ctx)
+bool TJV_005657A0::Update(void* ctx)
 {
     Grid_005657A0* g = DAT_00b43cec_005657A0->GetGrid();
     bool r_170 = true;

@@ -92,7 +92,7 @@ public:
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual int GetThreadID();   // +0x28
+	virtual int GetID();   // +0x28
 };
 
 #pragma code_seg(".text$008B9360")
@@ -123,7 +123,7 @@ void default_error_reporter_008B9360(cIGZLua5Thread_008B9360 *thread, int errorT
 	{
 		cRZString buffer;
 		cIGZString &idBuffer = buffer;
-		cRZString idText(idBuffer.Sprintf("%i\n", thread->GetThreadID()));
+		cRZString idText(idBuffer.Sprintf("%i\n", thread->GetID()));
 		report += idText;
 	}
 	else

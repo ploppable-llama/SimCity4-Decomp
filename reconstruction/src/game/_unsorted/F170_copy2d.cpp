@@ -66,12 +66,12 @@ public:
 	virtual bool Lock(u32 flags);   // +0x18
 	virtual void Unlock(u32 flags);   // +0x1C
 	virtual void vfn_0x20();
-	virtual int GetWidth();   // +0x24
-	virtual int GetHeight();   // +0x28
+	virtual int Width();   // +0x24
+	virtual int Height();   // +0x28
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
-	virtual void GetDesc(sGrabDesc *desc);   // +0x38
+	virtual void GetColorType(sGrabDesc *desc);   // +0x38
 	virtual void vfn_0x3c();
 	virtual void vfn_0x40();
 	virtual void vfn_0x44();
@@ -91,12 +91,12 @@ public:
 	virtual void vfn_0x7c();
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
-	virtual u8 *GetBits();   // +0x88
-	virtual int GetPitch();   // +0x8C
+	virtual u8 *GetColorSurfaceBits();   // +0x88
+	virtual int GetColorSurfaceStride();   // +0x8C
 	virtual void vfn_0x90();
 	virtual void vfn_0x94();
 	virtual void vfn_0x98();
-	virtual bool IsInitialized();   // +0x9C
+	virtual bool IsReady();   // +0x9C
 };
 
 class cIGZFrameWork
@@ -210,14 +210,14 @@ cIGZBuffer *cGDriver::CopyColorBuffer(int x, int y, int w, int h, cIGZBuffer *su
 	w = right - x;
 	h = bottom - y;
 	FlushPrimitives();
-	if (surface && surface->IsInitialized())
+	if (surface && surface->IsReady())
 	{
 		sGrabDesc desc(3, 0x10);
-		surface->GetDesc(&desc);
+		surface->GetColorType(&desc);
 		if (desc.kind != 9)
 			return 0;
-		int sw = surface->GetWidth();
-		int sh = surface->GetHeight();
+		int sw = surface->Width();
+		int sh = surface->Height();
 		if (w > sw)
 			w = sw;
 		if (h > sh)
@@ -227,14 +227,14 @@ cIGZBuffer *cGDriver::CopyColorBuffer(int x, int y, int w, int h, cIGZBuffer *su
 		RZGetFramework()->GetSystemService(0xc470d325, 0x20732180, &surface);
 	if (surface)
 	{
-		bool ready = surface->IsInitialized();
+		bool ready = surface->IsReady();
 		if (!ready)
 			ready = surface->Init(w, h, sGrabDesc(9, 0x20));
 		if (ready)
 		{
 			if (surface->Lock(0x8040))
 			{
-				Copy2D(surface->GetBits(), surface->GetPitch(), colorBits + y * colorPitch + x * 4, colorPitch, w * 4, h);
+				Copy2D(surface->GetColorSurfaceBits(), surface->GetColorSurfaceStride(), colorBits + y * colorPitch + x * 4, colorPitch, w * 4, h);
 				surface->Unlock(0x8040);
 			}
 			else

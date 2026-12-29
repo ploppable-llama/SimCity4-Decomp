@@ -25,7 +25,7 @@ public:
 	virtual void vfn_0x08_008FAD0E();
 	virtual void vfn_0x0C_008FAD0E();
 	virtual void vfn_0x10_008FAD0E();
-	virtual void SetPosition(int position);   // +0x14
+	virtual void SetValue(int position);   // +0x14
 };
 
 struct cHTMLDocumentInfo_008FAD0E
@@ -148,7 +148,7 @@ public:
 	virtual void vfn_0x164_008FAD0E();
 	virtual void vfn_0x168_008FAD0E();
 	virtual void vfn_0x16C_008FAD0E();
-	virtual void Refresh_008FAD0E();   // +0x170
+	virtual void InvalidateSelfAndParents_008FAD0E();   // +0x170
 	char pad_0x04[0xD8 - 4];   // TODO(layout): the window base classes
 };
 
@@ -204,10 +204,10 @@ void cGZWinHTML_008FAD0E::SetScrollPosition(int x, int y)
 	{
 		visibleArea.Set(x, y, x + width, y + height);
 		if (horizontalBar)
-			horizontalBar->SetPosition(x);
+			horizontalBar->SetValue(x);
 		if (verticalBar)
-			verticalBar->SetPosition(y);
-		Refresh_008FAD0E();
+			verticalBar->SetValue(y);
+		InvalidateSelfAndParents_008FAD0E();
 	}
 }
 #pragma code_seg()

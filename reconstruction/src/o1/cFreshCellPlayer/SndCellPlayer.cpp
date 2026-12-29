@@ -84,23 +84,23 @@ public:
 class __declspec(novtable) cI5DD9D787 : public cIGZUnknown
 {
 public:
-	virtual cBDD9D7A5Data *GetData() = 0;
-	virtual bool SetData(cBDD9D7A5Data *data) = 0;
+	virtual cBDD9D7A5Data *GetCell() = 0;
+	virtual bool SetCell(cBDD9D7A5Data *data) = 0;
 	virtual bool Start() = 0;
 	virtual void Update() = 0;
 	virtual bool Stop() = 0;
-	virtual bool Reset() = 0;
-	virtual bool SetVolume(int32_t volume) = 0;
+	virtual bool Kill() = 0;
+	virtual bool SetVol(int32_t volume) = 0;
 	virtual bool Check() = 0;
 	virtual bool IsPlaying() = 0;
-	virtual bool IsBlocked() = 0;
-	virtual void SetBlocked(bool blocked) = 0;
+	virtual bool IsDead() = 0;
+	virtual void SetDead(bool blocked) = 0;
 	virtual void UpdatePosition() = 0;
-	virtual bool SetFlag(bool flag) = 0;
-	virtual bool SetValues(int32_t a, int32_t b, int32_t c) = 0;
-	virtual bool SetRange(int32_t a, int32_t b) = 0;
-	virtual void SetObject(cIGZUnknown *object) = 0;
-	virtual bool GetFlag() = 0;
+	virtual bool SetHeadRelative(bool flag) = 0;
+	virtual bool Set3DPosition(int32_t a, int32_t b, int32_t c) = 0;
+	virtual bool SetMinMaxDistance(int32_t a, int32_t b) = 0;
+	virtual void SetExternalSoundSystemInterface(cIGZUnknown *object) = 0;
+	virtual bool GetHeadRelative() = 0;
 	virtual int32_t GetValueA() = 0;
 	virtual int32_t GetValueB() = 0;
 	virtual int32_t GetValueC() = 0;
@@ -135,23 +135,23 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual cBDD9D7A5Data *GetData();
-	virtual bool SetData(cBDD9D7A5Data *data);
+	virtual cBDD9D7A5Data *GetCell();
+	virtual bool SetCell(cBDD9D7A5Data *data);
 	virtual bool Start();
 	virtual void Update();
 	virtual bool Stop();
-	virtual bool Reset();
-	virtual bool SetVolume(int32_t volume);
+	virtual bool Kill();
+	virtual bool SetVol(int32_t volume);
 	virtual bool Check();
 	virtual bool IsPlaying();
-	virtual bool IsBlocked();
-	virtual void SetBlocked(bool blocked);
+	virtual bool IsDead();
+	virtual void SetDead(bool blocked);
 	virtual void UpdatePosition();
-	virtual bool SetFlag(bool flag);
-	virtual bool SetValues(int32_t a, int32_t b, int32_t c);
-	virtual bool SetRange(int32_t a, int32_t b);
-	virtual void SetObject(cIGZUnknown *object);
-	virtual bool GetFlag();
+	virtual bool SetHeadRelative(bool flag);
+	virtual bool Set3DPosition(int32_t a, int32_t b, int32_t c);
+	virtual bool SetMinMaxDistance(int32_t a, int32_t b);
+	virtual void SetExternalSoundSystemInterface(cIGZUnknown *object);
+	virtual bool GetHeadRelative();
 	virtual int32_t GetValueA();
 	virtual int32_t GetValueB();
 	virtual int32_t GetValueC();
@@ -248,26 +248,26 @@ bool cClassBDD9D7A5::IsPlaying()
 }
 
 #pragma code_seg(".text$0094595C")
-bool cClassBDD9D7A5::IsBlocked()
+bool cClassBDD9D7A5::IsDead()
 {
 	return blocked;
 }
 
 #pragma code_seg(".text$00945960")
-void cClassBDD9D7A5::SetBlocked(bool newBlocked)
+void cClassBDD9D7A5::SetDead(bool newBlocked)
 {
 	blocked = newBlocked;
 }
 
 #pragma code_seg(".text$0094596A")
-bool cClassBDD9D7A5::SetFlag(bool flag)
+bool cClassBDD9D7A5::SetHeadRelative(bool flag)
 {
 	flag3D = flag;
 	return true;
 }
 
 #pragma code_seg(".text$00945976")
-bool cClassBDD9D7A5::SetValues(int32_t a, int32_t b, int32_t c)
+bool cClassBDD9D7A5::Set3DPosition(int32_t a, int32_t b, int32_t c)
 {
 	valueA = a;
 	valueB = b;
@@ -277,7 +277,7 @@ bool cClassBDD9D7A5::SetValues(int32_t a, int32_t b, int32_t c)
 }
 
 #pragma code_seg(".text$00945994")
-bool cClassBDD9D7A5::SetRange(int32_t a, int32_t b)
+bool cClassBDD9D7A5::SetMinMaxDistance(int32_t a, int32_t b)
 {
 	rangeA = a;
 	rangeB = b;
@@ -285,7 +285,7 @@ bool cClassBDD9D7A5::SetRange(int32_t a, int32_t b)
 }
 
 #pragma code_seg(".text$00945A70")
-bool cClassBDD9D7A5::Reset()
+bool cClassBDD9D7A5::Kill()
 {
 	voice = 0;
 	state = 0;
@@ -294,7 +294,7 @@ bool cClassBDD9D7A5::Reset()
 }
 
 #pragma code_seg(".text$00945A89")
-bool cClassBDD9D7A5::SetVolume(int32_t newVolume)
+bool cClassBDD9D7A5::SetVol(int32_t newVolume)
 {
 	volume = newVolume;
 	if (!voice)
@@ -323,7 +323,7 @@ bool cClassBDD9D7A5::OnSoundState(cBDD9D7A5Data *soundData)
 }
 
 #pragma code_seg(".text$00945C64")
-void cClassBDD9D7A5::SetObject(cIGZUnknown *object)
+void cClassBDD9D7A5::SetExternalSoundSystemInterface(cIGZUnknown *object)
 {
 	sound = (cIBDD9D7A5Sound *)object;
 }

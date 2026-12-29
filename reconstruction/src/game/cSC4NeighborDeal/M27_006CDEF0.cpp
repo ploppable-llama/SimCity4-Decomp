@@ -7,7 +7,7 @@ int FUN_006c7280(...);
 void __fastcall FUN_006c7320(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006c77d0(int *arg1, int _edx, int *arg2);
 int  FUN_006c7860(undefined4 arg1, int *arg2);
-undefined4 __fastcall FUN_006c7a70(int arg1, int _edx, undefined4 *arg2, int arg3);
+undefined4 __fastcall NeedsAnchorBuilding_006C7A70(int arg1, int _edx, undefined4 *arg2, int arg3);
 undefined4 __fastcall FUN_006c7c50(int *arg1, int _edx, undefined4 arg2, int arg3, int arg4, int arg5, int arg6);
 int * __fastcall FUN_006c7e50(int *arg1, int _edx, int *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10);
 int FUN_006c8080(...);
@@ -34,16 +34,16 @@ undefined4  FUN_006cdff0();
 int FUN_006ce000(...);
 int __fastcall FUN_006ce060(int arg1);
 undefined4  FUN_006ce080();
-void __fastcall FUN_006ce090(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_006ce0b0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_006ce0d0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined8 __fastcall FUN_006ce110(int arg1);
+void __fastcall SetRegionCellOnCitySideOfConnection_006CE090(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall GetRegionCellOnCitySideOfConnection_006CE0B0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall SetRegionCellOnOtherSideOfConnection_006CE0D0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined8 __fastcall GetCost_006CE110(int arg1);
 void  FUN_006ce120(int *arg1);
 void  FUN_006ce160(int *arg1);
 void  FUN_006ce1a0(int *arg1);
 void  FUN_006ce1e0(int *arg1);
-bool __fastcall FUN_006ce200(int arg1, int _edx, uint arg2);
-bool __fastcall FUN_006ce220(int arg1, int _edx, uint arg2);
+bool __fastcall CheckFlagsAnd_006CE200(int arg1, int _edx, uint arg2);
+bool __fastcall CheckFlagsOr_006CE220(int arg1, int _edx, uint arg2);
 int FUN_006ce260(...);
 int __fastcall FUN_006ce2c0(int arg1);
 bool __fastcall FUN_006ce400(int arg1, int _edx, int *arg2);
@@ -60,7 +60,7 @@ int FUN_006cf270(...);
 int FUN_006cf2f0(...);
 undefined4 __fastcall FUN_006cf330(int arg1);
 void __fastcall FUN_006cf360(int *arg1);
-int FUN_006cf3e0(...);
+int Clone_006CF3E0(...);
 int FUN_006cf660(...);
 int * __fastcall FUN_006cf6b0(int arg1, int _edx, int arg2, int arg3, int arg4);
 int * __fastcall FUN_006cf720(int arg1, int _edx, int arg2, int arg3);
@@ -178,7 +178,7 @@ extern undefined PTR_PTR_00ab1cb0;
 void __fastcall FUN_006c7320(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006c77d0(int *arg1, int _edx, int *arg2);
 int  FUN_006c7860(undefined4 arg1, int *arg2);
-undefined4 __fastcall FUN_006c7a70(int arg1, int _edx, undefined4 *arg2, int arg3);
+undefined4 __fastcall NeedsAnchorBuilding_006C7A70(int arg1, int _edx, undefined4 *arg2, int arg3);
 undefined4 __fastcall FUN_006c7c50(int *arg1, int _edx, undefined4 arg2, int arg3, int arg4, int arg5, int arg6);
 int * __fastcall FUN_006c7e50(int *arg1, int _edx, int *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10);
 void __fastcall FUN_006c90a0(int arg1, int _edx, int *arg2);
@@ -238,7 +238,7 @@ undefined4  FUN_006ce080()
 }
 
 #pragma code_seg(".text$006CE090")
-void __fastcall FUN_006ce090(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetRegionCellOnCitySideOfConnection_006CE090(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x2c) = arg2;
   *(undefined4 *)(arg1 + 0x30) = arg3;
@@ -246,7 +246,7 @@ void __fastcall FUN_006ce090(int arg1, int _edx, undefined4 arg2, undefined4 arg
 }
 
 #pragma code_seg(".text$006CE0B0")
-void __fastcall FUN_006ce0b0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetRegionCellOnCitySideOfConnection_006CE0B0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x2c);
   *arg3 = *(undefined4 *)(arg1 + 0x30);
@@ -254,7 +254,7 @@ void __fastcall FUN_006ce0b0(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 }
 
 #pragma code_seg(".text$006CE0D0")
-void __fastcall FUN_006ce0d0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetRegionCellOnOtherSideOfConnection_006CE0D0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x24) = arg2;
   *(undefined4 *)(arg1 + 0x28) = arg3;
@@ -262,19 +262,19 @@ void __fastcall FUN_006ce0d0(int arg1, int _edx, undefined4 arg2, undefined4 arg
 }
 
 #pragma code_seg(".text$006CE110")
-undefined8 __fastcall FUN_006ce110(int arg1)
+undefined8 __fastcall GetCost_006CE110(int arg1)
 {
   return *(undefined8 *)(arg1 + 0x50);
 }
 
 #pragma code_seg(".text$006CE200")
-bool __fastcall FUN_006ce200(int arg1, int _edx, uint arg2)
+bool __fastcall CheckFlagsAnd_006CE200(int arg1, int _edx, uint arg2)
 {
   return (*(uint *)(arg1 + 0x78) & arg2) == arg2;
 }
 
 #pragma code_seg(".text$006CE220")
-bool __fastcall FUN_006ce220(int arg1, int _edx, uint arg2)
+bool __fastcall CheckFlagsOr_006CE220(int arg1, int _edx, uint arg2)
 {
   return (*(uint *)(arg1 + 0x78) & arg2) != 0;
 }

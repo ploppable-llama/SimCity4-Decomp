@@ -12,8 +12,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *gListAllocService_006588D0;   // 0xB207E4
@@ -43,8 +43,8 @@ public:
 		}
 		return gListAllocService_006588D0;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -100,7 +100,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual float GetVertexHeight(uint32_t vertex);   // +0x30
+	virtual float GetAltitude(uint32_t vertex);   // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40();
 	virtual void GetCellCornerAltitudes(int32_t x, int32_t z, float *heights);   // +0x44
 };
@@ -359,7 +359,7 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 				float heights[4];
 				for (int32_t i = 0; i < 4; i++)
 				{
-					heights[i] = mTerrain->GetVertexHeight(info->cornerVertices[i]);
+					heights[i] = mTerrain->GetAltitude(info->cornerVertices[i]);
 					mVertexHeights.GetHeight(info->cornerVertices[i], &info->edgeHeights[i]);
 				}
 				occupant->SetEdgeHeights(info->edgeHeights);
@@ -391,7 +391,7 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 				bool deepEnough = true;
 				for (int32_t i = 0; i < 4 && deepEnough; i++)
 				{
-					heights[i] = mTerrain->GetVertexHeight(info->cornerVertices[i]);
+					heights[i] = mTerrain->GetAltitude(info->cornerVertices[i]);
 					if (heights[i] < clearance + edgeHeights[i])
 						deepEnough = false;
 				}

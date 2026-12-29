@@ -45,7 +45,7 @@ int FUN_00710ff0(...);
 int FUN_007110b0(...);
 undefined4 __fastcall FUN_007114e0(int arg1, int _edx, int arg2, int arg3, int arg4);
 uint __fastcall FUN_00711590(int arg1, int _edx, byte arg2, ushort arg3);
-/* WARNING: Removing unreachable block (ram,0x00711b62) */ void  FUN_00711b50(int *arg1, undefined4 *arg2);
+/* WARNING: Removing unreachable block (ram,0x00711b62) */ void  GetSubnetworksForLot_00711B50(int *arg1, undefined4 *arg2);
 int * __fastcall FUN_00711ba0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_00711cd0(int *arg1, int _edx, uint arg2);
 int FUN_00711db0(...);
@@ -136,7 +136,7 @@ void __fastcall FUN_00710ec0(int *arg1, int _edx, int *arg2, int arg3, int arg4,
 void  FUN_00710f90(int *arg1, int arg2);
 undefined4 __fastcall FUN_007114e0(int arg1, int _edx, int arg2, int arg3, int arg4);
 uint __fastcall FUN_00711590(int arg1, int _edx, byte arg2, ushort arg3);
-/* WARNING: Removing unreachable block (ram,0x00711b62) */ void  FUN_00711b50(int *arg1, undefined4 *arg2);
+/* WARNING: Removing unreachable block (ram,0x00711b62) */ void  GetSubnetworksForLot_00711B50(int *arg1, undefined4 *arg2);
 int * __fastcall FUN_00711ba0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_00711cd0(int *arg1, int _edx, uint arg2);
 int  FUN_007123b0(int arg1, int arg2, int arg3);

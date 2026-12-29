@@ -37,7 +37,7 @@ uint32_t d26C_0043F640()
 
 
 #pragma code_seg(".text$0043FD00")
-uint32_t __fastcall d26G_0043FD00(char *p)
+uint32_t __fastcall GetRenderer_0043FD00(char *p)
 {
     return *(uint32_t *)(p + 0xf4);
 }
@@ -244,7 +244,7 @@ uint32_t d26C_00472900()
 
 
 #pragma code_seg(".text$00472E50")
-uint32_t __fastcall d26G_00472E50(char *p)
+uint32_t __fastcall GetSubType_00472E50(char *p)
 {
     return *(uint32_t *)(p + 0xcc);
 }
@@ -279,7 +279,7 @@ uint32_t d26C_00477100()
 
 
 #pragma code_seg(".text$00477110")
-uint32_t __fastcall d26G_00477110(char *p)
+uint32_t __fastcall GetMonthlyDemand_00477110(char *p)
 {
     return *(uint32_t *)(p + 0x60);
 }
@@ -328,14 +328,14 @@ float __fastcall d26F_00477860(char *p)
 
 
 #pragma code_seg(".text$00477870")
-unsigned char __fastcall d26G_00477870(char *p)
+unsigned char __fastcall GetGrowthStage_00477870(char *p)
 {
     return *(unsigned char *)(p + 0x3c);
 }
 
 
 #pragma code_seg(".text$00477880")
-unsigned char __fastcall d26G_00477880(char *p)
+unsigned char __fastcall IsCompatibleWithWater_00477880(char *p)
 {
     return *(unsigned char *)(p + 0x42);
 }
@@ -356,35 +356,35 @@ char *__fastcall d26L_004778A0(char *p)
 
 
 #pragma code_seg(".text$004778B0")
-char *__fastcall d26L_004778B0(char *p)
+char *__fastcall GetFenceIDArray_004778B0(char *p)
 {
     return p + 0xa8;
 }
 
 
 #pragma code_seg(".text$004778C0")
-char *__fastcall d26L_004778C0(char *p)
+char *__fastcall GetFenceSegmentPositionArray_004778C0(char *p)
 {
     return p + 0xb4;
 }
 
 
 #pragma code_seg(".text$004798E0")
-unsigned short __fastcall d26G_004798E0(char *p)
+unsigned short __fastcall GetMinBuildingCapacity_004798E0(char *p)
 {
     return *(unsigned short *)(p + 0x3e);
 }
 
 
 #pragma code_seg(".text$004798F0")
-unsigned short __fastcall d26G_004798F0(char *p)
+unsigned short __fastcall GetMaxBuildingCapacity_004798F0(char *p)
 {
     return *(unsigned short *)(p + 0x40);
 }
 
 
 #pragma code_seg(".text$00479900")
-unsigned char __fastcall d26G_00479900(char *p)
+unsigned char __fastcall IsDoConstruction_00479900(char *p)
 {
     return *(unsigned char *)(p + 0x8d);
 }
@@ -405,7 +405,7 @@ uint32_t d26C_0048EA60()
 
 
 #pragma code_seg(".text$004976E0")
-uint32_t d26C_004976E0()
+uint32_t GetGZCLSID_004976E0()
 {
     return 0xc9dc0477;
 }
@@ -461,7 +461,7 @@ uint32_t __fastcall d26G_004ABCE0(char *p)
 
 
 #pragma code_seg(".text$004ADA40")
-uint32_t d26C_004ADA40()
+uint32_t GetGZCLSID_004ADA40()
 {
     return 0xabf98cb5;
 }
@@ -550,7 +550,7 @@ uint32_t __fastcall d26G_004E0960(char *p)
 
 
 #pragma code_seg(".text$004E7650")
-char *__fastcall d26L_004E7650(char *p)
+char *__fastcall GetName_004E7650(char *p)
 {
     return p + 0x188;
 }
@@ -642,28 +642,28 @@ uint32_t __fastcall d26G_004FAF50(char *p)
 
 
 #pragma code_seg(".text$004FBBE0")
-unsigned char __fastcall d26G_004FBBE0(char *p)
+unsigned char __fastcall IsActive_004FBBE0(char *p)
 {
     return *(unsigned char *)(p + 0x4c);
 }
 
 
 #pragma code_seg(".text$004FBC10")
-unsigned char __fastcall d26G_004FBC10(char *p)
+unsigned char __fastcall IsPaused_004FBC10(char *p)
 {
     return *(unsigned char *)(p + 0x4d);
 }
 
 
 #pragma code_seg(".text$004FBC30")
-char *__fastcall d26L_004FBC30(char *p)
+char *__fastcall GetExemplarData_004FBC30(char *p)
 {
     return p + 0xa18;
 }
 
 
 #pragma code_seg(".text$004FBC40")
-char *__fastcall d26L_004FBC40(char *p)
+char *__fastcall GetExemplarDataMap_004FBC40(char *p)
 {
     return p + 0xa24;
 }
@@ -677,7 +677,7 @@ uint32_t d26C_004FBC50()
 
 
 #pragma code_seg(".text$004FD280")
-uint32_t d26C_004FD280()
+uint32_t GetGZCLSID_004FD280()
 {
     return 0xcbeb4f62;
 }
@@ -775,14 +775,14 @@ uint32_t __fastcall d26G_00505100(char *p)
 
 
 #pragma code_seg(".text$00512740")
-uint32_t d26C_00512740()
+uint32_t GetGZCLSID_00512740()
 {
     return 0x498f9cb5;
 }
 
 
 #pragma code_seg(".text$00517F00")
-uint32_t d26C_00517F00()
+uint32_t GetGZCLSID_00517F00()
 {
     return 0x4a18672b;
 }
@@ -873,7 +873,7 @@ char *__fastcall d26L_005200B0(char *p)
 
 
 #pragma code_seg(".text$00523F50")
-uint32_t d26C_00523F50()
+uint32_t GetModelResourceInstance_00523F50()
 {
     return 0x818f120;
 }
@@ -901,70 +901,70 @@ uint32_t d26C_005274E0()
 
 
 #pragma code_seg(".text$005274F0")
-uint32_t __fastcall d26G_005274F0(char *p)
+uint32_t __fastcall GetCurrentStatus_005274F0(char *p)
 {
     return *(uint32_t *)(p + 0xa48);
 }
 
 
 #pragma code_seg(".text$00527500")
-unsigned char __fastcall d26G_00527500(char *p)
+unsigned char __fastcall GetCSIVisible_00527500(char *p)
 {
     return *(unsigned char *)(p + 0x9f0);
 }
 
 
 #pragma code_seg(".text$00527510")
-uint32_t __fastcall d26G_00527510(char *p)
+uint32_t __fastcall GetCurrentTargetIndex_00527510(char *p)
 {
     return *(uint32_t *)(p + 0xa60);
 }
 
 
 #pragma code_seg(".text$00527520")
-uint32_t __fastcall d26G_00527520(char *p)
+uint32_t __fastcall GetNumTargets_00527520(char *p)
 {
     return *(uint32_t *)(p + 0xa5c);
 }
 
 
 #pragma code_seg(".text$00527550")
-float __fastcall d26F_00527550(char *p)
+float __fastcall GetCurrentTimeLimitSeconds_00527550(char *p)
 {
     return *(float *)(p + 0xa94);
 }
 
 
 #pragma code_seg(".text$00527560")
-float __fastcall d26F_00527560(char *p)
+float __fastcall GetCurrentSituationTime_00527560(char *p)
 {
     return *(float *)(p + 0xa8c);
 }
 
 
 #pragma code_seg(".text$00527620")
-uint32_t __fastcall d26G_00527620(char *p)
+uint32_t __fastcall GetActiveSituation_00527620(char *p)
 {
     return *(uint32_t *)(p + 0x9f4);
 }
 
 
 #pragma code_seg(".text$00527630")
-uint32_t __fastcall d26G_00527630(char *p)
+uint32_t __fastcall GetActiveAuto_00527630(char *p)
 {
     return *(uint32_t *)(p + 0xa4c);
 }
 
 
 #pragma code_seg(".text$00527640")
-uint32_t __fastcall d26G_00527640(char *p)
+uint32_t __fastcall GetCurrentTarget_00527640(char *p)
 {
     return *(uint32_t *)(p + 0xa50);
 }
 
 
 #pragma code_seg(".text$00527690")
-uint32_t __fastcall d26G_00527690(char *p)
+uint32_t __fastcall GetTrackedAutomataCount_00527690(char *p)
 {
     return *(uint32_t *)(p + 0xa18);
 }
@@ -992,7 +992,7 @@ uint32_t d26C_00533BF0()
 
 
 #pragma code_seg(".text$00533C30")
-uint32_t d26C_00533C30()
+uint32_t GetModelResourceInstance_00533C30()
 {
     return 0x10c10000;
 }
@@ -1069,7 +1069,7 @@ char *__fastcall d26L_00546020(char *p)
 
 
 #pragma code_seg(".text$00546030")
-uint32_t d26C_00546030()
+uint32_t GetGZCLSID_00546030()
 {
     return 0x896e75af;
 }
@@ -1157,7 +1157,7 @@ uint32_t d26C_0056DC60()
 
 
 #pragma code_seg(".text$00574910")
-uint32_t d26C_00574910()
+uint32_t GetGZCLSID_00574910()
 {
     return 0xa98f9d28;
 }
@@ -1339,7 +1339,7 @@ unsigned char __fastcall d26G_00581940(char *p)
 
 
 #pragma code_seg(".text$00583850")
-unsigned char __fastcall d26G_00583850(char *p)
+unsigned char __fastcall IsStarted_00583850(char *p)
 {
     return *(unsigned char *)(p + 0x9c);
 }

@@ -44,7 +44,7 @@ int FUN_005d77a0_005D63A0_005D63A0(...);
 void  FUN_005d7800_005D63A0_005D63A0(float *arg1, float *arg2, int arg3, int arg4, int arg5, int arg6, int *arg7);
 int FUN_005d79d0_005D63A0_005D63A0(...);
 int __fastcall FUN_005d7b50_005D63A0_005D63A0(int arg1);
-int FUN_005d7b70_005D63A0_005D63A0(...);
+int QueryInterface_005D7B70_005D63A0_005D63A0(...);
 bool  FUN_005d7c00_005D63A0_005D63A0(int *arg1, int arg2);
 void __fastcall FUN_005d7c40_005D63A0_005D63A0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005d7c70_005D63A0_005D63A0(int arg1, int _edx, undefined4 *arg2);

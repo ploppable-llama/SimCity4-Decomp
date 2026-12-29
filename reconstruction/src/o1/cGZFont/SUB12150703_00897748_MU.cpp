@@ -53,7 +53,7 @@ public:
 	virtual void vfn_0xf0_00897748(); virtual void vfn_0xf4_00897748();
 	virtual bool CopyGlyphToSourceData(CachedBitmapData_00897748 *page, CachedBitmapDataDetail_00897748 *glyph, uint32_t x, uint32_t y,
 		const uint8_t *src, uint32_t width, uint32_t rows, uint32_t pitch, uint32_t format);   // +0xf8
-	virtual bool ResizeCachedBitmap_00897748(CachedBitmapData_00897748 *page, uint32_t width, uint32_t height);   // +0xfc
+	virtual bool ReallocateSourceData_00897748(CachedBitmapData_00897748 *page, uint32_t width, uint32_t height);   // +0xfc
 
 	int GetUnderlineThickness_00897748();       // 0x00896618
 	int GetStrikethroughThickness_00897748();   // 0x00896636
@@ -103,10 +103,10 @@ bool cGZFont_00897748::CopyGlyphToSourceData(CachedBitmapData_00897748 *page, Ca
 	uint32_t right = cellWidth + x;
 	page->used = right;
 	if (right >= page->width)
-		ResizeCachedBitmap_00897748(page, (cellWidth << 5) + x, MaxOf_00897748(page->height, maxHeight));
+		ReallocateSourceData_00897748(page, (cellWidth << 5) + x, MaxOf_00897748(page->height, maxHeight));
 	if (y + rows > page->height)
 	{
-		ResizeCachedBitmap_00897748(page, page->width, y + rows);
+		ReallocateSourceData_00897748(page, page->width, y + rows);
 		if (page->height >= y)
 			rows = page->height - y;
 		else

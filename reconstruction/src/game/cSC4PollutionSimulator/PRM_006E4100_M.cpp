@@ -21,7 +21,7 @@ struct PNode { PNode* next; PNode* prev; POcc* o; };
 struct PList { PNode* head; };
 struct cSC4PollutionSimulator {
     V64 V1
-    virtual bool GetCost(POcc* o, __int64* c);
+    virtual bool CalcOccupantMaintenanceCost(POcc* o, __int64* c);
     void CalcMaintenanceCosts(PList* l);
 };
 #pragma code_seg(".text$006E4100")
@@ -35,7 +35,7 @@ void cSC4PollutionSimulator::CalcMaintenanceCosts(PList* l)
         {
             unsigned id = n->o->GetID();
             __int64 cost = 0;
-            if (GetCost(n->o, &cost))
+            if (CalcOccupantMaintenanceCost(n->o, &cost))
             {
                 PBud* b = DAT_00b43d64;
                 PKey k;

@@ -6,10 +6,10 @@ struct G170S_T_00517240 {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual bool Chk(int f);
   char pad_u1[4]; char on; char pad_u2[7]; G170S_Sub_00517240 *sub; char pad_0x14[0x44 - 0x14]; G170S_List_00517240 list; int cnt;
   void Base516aa0(int x);
-  void F00517240(int x);
+  void Activate(int x);
 };
 #pragma code_seg(".text$00517240")
-void G170S_T_00517240::F00517240(int x)
+void G170S_T_00517240::Activate(int x)
 {
   if (on && !(char)x && sub && sub->id == 0x4a1628c5) {
     if (Chk(0x100)) {

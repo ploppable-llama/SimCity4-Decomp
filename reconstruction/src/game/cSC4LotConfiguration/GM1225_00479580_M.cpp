@@ -314,7 +314,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 void __fastcall FUN_004766b0(int *arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_004766f0(int arg1);
+undefined4 __fastcall Init_004766F0(int arg1);
 undefined4 * __fastcall FUN_00476840(undefined4 *arg1, int _edx, undefined4 *arg2);
 undefined4 * __fastcall FUN_004768a0(undefined4 *arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_00476900(undefined4 *arg1);

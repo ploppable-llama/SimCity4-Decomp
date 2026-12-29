@@ -42,7 +42,7 @@ class cGZWin
 {
 public:
 	virtual void vfn_0x00_007A8EA0(); virtual void vfn_0x04_007A8EA0(); virtual void vfn_0x08_007A8EA0(); virtual void vfn_0x0c_007A8EA0(); virtual void vfn_0x10_007A8EA0(); virtual void vfn_0x14_007A8EA0(); virtual void vfn_0x18(); virtual void vfn_0x1c_007A8EA0(); virtual void vfn_0x20_007A8EA0(); virtual void vfn_0x24_007A8EA0(); virtual void vfn_0x28_007A8EA0(); virtual void vfn_0x2c_007A8EA0(); virtual void vfn_0x30_007A8EA0(); virtual void vfn_0x34_007A8EA0(); virtual void vfn_0x38_007A8EA0(); virtual void vfn_0x3c_007A8EA0(); virtual void vfn_0x40_007A8EA0(); virtual void vfn_0x44_007A8EA0(); virtual void vfn_0x48_007A8EA0(); virtual void vfn_0x4c_007A8EA0(); virtual void vfn_0x50_007A8EA0(); virtual void vfn_0x54_007A8EA0(); virtual void vfn_0x58_007A8EA0(); virtual void vfn_0x5c_007A8EA0(); virtual void vfn_0x60_007A8EA0(); virtual void vfn_0x64_007A8EA0(); virtual void vfn_0x68_007A8EA0(); virtual void vfn_0x6c_007A8EA0(); virtual void vfn_0x70_007A8EA0(); virtual void vfn_0x74_007A8EA0(); virtual void vfn_0x78_007A8EA0(); virtual void vfn_0x7c_007A8EA0(); virtual void vfn_0x80_007A8EA0(); virtual void vfn_0x84_007A8EA0(); virtual void vfn_0x88_007A8EA0(); virtual void vfn_0x8c_007A8EA0(); virtual void vfn_0x90_007A8EA0(); virtual void vfn_0x94_007A8EA0(); virtual void vfn_0x98_007A8EA0(); virtual void vfn_0x9c_007A8EA0(); virtual void vfn_0xa0_007A8EA0(); virtual void vfn_0xa4_007A8EA0(); virtual void vfn_0xa8_007A8EA0(); virtual void vfn_0xac_007A8EA0(); virtual void vfn_0xb0_007A8EA0(); virtual void vfn_0xb4_007A8EA0(); virtual void vfn_0xb8_007A8EA0(); virtual void vfn_0xbc_007A8EA0(); virtual void vfn_0xc0_007A8EA0(); virtual void vfn_0xc4(); virtual void vfn_0xc8_007A8EA0(); virtual void vfn_0xcc_007A8EA0(); virtual void vfn_0xd0_007A8EA0(); virtual void vfn_0xd4_007A8EA0(); virtual void vfn_0xd8_007A8EA0(); virtual void vfn_0xdc_007A8EA0(); virtual void vfn_0xe0_007A8EA0(); virtual void vfn_0xe4_007A8EA0(); virtual void vfn_0xe8_007A8EA0(); virtual void vfn_0xec_007A8EA0(); virtual void vfn_0xf0_007A8EA0(); virtual void vfn_0xf4_007A8EA0(); virtual void vfn_0xf8_007A8EA0(); virtual void vfn_0xfc_007A8EA0(); virtual void vfn_0x100_007A8EA0(); virtual void vfn_0x104_007A8EA0(); virtual void vfn_0x108_007A8EA0(); virtual void vfn_0x10c_007A8EA0(); virtual void vfn_0x110_007A8EA0(); virtual void vfn_0x114_007A8EA0(); virtual void vfn_0x118_007A8EA0(); virtual void vfn_0x11c_007A8EA0(); virtual void vfn_0x120_007A8EA0(); virtual void vfn_0x124_007A8EA0(); virtual void vfn_0x128_007A8EA0(); virtual void vfn_0x12c_007A8EA0(); virtual void vfn_0x130_007A8EA0(); virtual void vfn_0x134_007A8EA0(); virtual void vfn_0x138_007A8EA0(); virtual void vfn_0x13c_007A8EA0(); virtual void vfn_0x140_007A8EA0(); virtual void vfn_0x144_007A8EA0(); virtual void vfn_0x148_007A8EA0(); virtual void vfn_0x14c_007A8EA0(); virtual void vfn_0x150_007A8EA0(); virtual void vfn_0x154_007A8EA0(); virtual void vfn_0x158_007A8EA0(); virtual void vfn_0x15c_007A8EA0(); virtual void vfn_0x160_007A8EA0(); virtual void vfn_0x164_007A8EA0(); virtual void vfn_0x168_007A8EA0(); virtual void vfn_0x16c_007A8EA0();
-	virtual void Redraw_007A8EA0();   // +0x170
+	virtual void InvalidateSelfAndParents_007A8EA0();   // +0x170
 	char pad_0x04[0xd8 - 0x04];
 };
 bool IsWindowVisible_007A8EA0(cGZWin *window);   // 0x7A6590
@@ -106,7 +106,7 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cGZMessage *message)
 	case 0x26d31ec1:
 		OnCityInit_007A8EA0();
 		Update_007A8EA0();
-		Redraw_007A8EA0();
+		InvalidateSelfAndParents_007A8EA0();
 		return true;
 	case 0x07699455:
 	{
@@ -139,7 +139,7 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cGZMessage *message)
 			}
 			if (redrawNeeded)
 			{
-				Redraw_007A8EA0();
+				InvalidateSelfAndParents_007A8EA0();
 				redrawNeeded = false;
 			}
 		}

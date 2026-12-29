@@ -111,7 +111,7 @@ public:
 	virtual void vfn_0x6c_00480D10();
 	virtual void vfn_0x70_00480D10();
 	virtual void vfn_0x74_00480D10();
-	virtual void SetColumns(int count, int width, int flags);   // 0x78
+	virtual void ActLikeAListbox(int count, int width, int flags);   // 0x78
 	virtual void vfn_0x7c_00480D10();
 	virtual void vfn_0x80_00480D10();
 	virtual void vfn_0x84_00480D10();
@@ -122,12 +122,12 @@ public:
 	virtual void vfn_0x98_00480D10();
 	virtual void vfn_0x9c_00480D10();
 	virtual void vfn_0xa0_00480D10();
-	virtual void GetSelectedCells(cGridCell_00480D10* cells, int& count);   // 0xa4
+	virtual void GetSelections(cGridCell_00480D10* cells, int& count);   // 0xa4
 	virtual void vfn_0xa8_00480D10();
 	virtual void vfn_0xac_00480D10();
-	virtual void SelectCell(int column, int row, bool select);   // 0xb0
+	virtual void AddCellToSelection(int column, int row, bool select);   // 0xb0
 	virtual void vfn_0xb4_00480D10();
-	virtual void RemoveAllRows();   // 0xb8
+	virtual void ClearSelection();   // 0xb8
 	virtual void vfn_0xbc_00480D10();
 	virtual void vfn_0xc0_00480D10();
 	virtual void vfn_0xc4_00480D10();
@@ -193,7 +193,7 @@ public:
 	virtual void vfn_0x1b4_00480D10();
 	virtual void vfn_0x1b8_00480D10();
 	virtual void vfn_0x1bc_00480D10();
-	virtual void SetCellText(int column, int row, const char* text, uint32_t length, bool redraw, int flags);   // 0x1c0
+	virtual void SetCellTextValue(int column, int row, const char* text, uint32_t length, bool redraw, int flags);   // 0x1c0
 };
 class cIGZWin
 {
@@ -276,11 +276,11 @@ public:
 	virtual void vfn_0x88_00480D10();
 	virtual void vfn_0x8c_00480D10();
 	virtual void vfn_0x90_00480D10();
-	virtual void ReleaseFocus(class cSC4WinLotConfigurationEditor_00480D10* window);   // 0x94
+	virtual void GZSetFocus(class cSC4WinLotConfigurationEditor_00480D10* window);   // 0x94
 	virtual void vfn_0x98_00480D10();
 	virtual void vfn_0x9c_00480D10();
 	virtual void vfn_0xa0_00480D10();
-	virtual uint32_t DoModal(cIGZWin* dialog);   // 0xa4
+	virtual uint32_t DoModalWin(cIGZWin* dialog);   // 0xa4
 };
 class cISC4App_00480D10
 {
@@ -398,178 +398,178 @@ bool cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI()
 		{
 			cRZString number;
 			cRZString text;
-			zoneGrid->SetColumns(2, 32, 0);
-			zoneGrid->RemoveAllRows();
+			zoneGrid->ActLikeAListbox(2, 32, 0);
+			zoneGrid->ClearSelection();
 			RZSprintf_00480D10(&number, "%d", 1);
 			text = "Low Density Residential";
-			zoneGrid->SetCellText(0, 0, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 0, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 0, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 0, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[1])
-				zoneGrid->SelectCell(0, 0, true);
+				zoneGrid->AddCellToSelection(0, 0, true);
 			RZSprintf_00480D10(&number, "%d", 2);
 			text = "Medium Density Residential";
-			zoneGrid->SetCellText(0, 1, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 1, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 1, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 1, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[2])
-				zoneGrid->SelectCell(0, 1, true);
+				zoneGrid->AddCellToSelection(0, 1, true);
 			RZSprintf_00480D10(&number, "%d", 3);
 			text = "High Density Residential";
-			zoneGrid->SetCellText(0, 2, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 2, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 2, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 2, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[3])
-				zoneGrid->SelectCell(0, 2, true);
+				zoneGrid->AddCellToSelection(0, 2, true);
 			RZSprintf_00480D10(&number, "%d", 4);
 			text = "Low Density Commercial";
-			zoneGrid->SetCellText(0, 3, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 3, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 3, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 3, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[4])
-				zoneGrid->SelectCell(0, 3, true);
+				zoneGrid->AddCellToSelection(0, 3, true);
 			RZSprintf_00480D10(&number, "%d", 5);
 			text = "Medium Density Commercial";
-			zoneGrid->SetCellText(0, 4, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 4, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 4, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 4, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[5])
-				zoneGrid->SelectCell(0, 4, true);
+				zoneGrid->AddCellToSelection(0, 4, true);
 			RZSprintf_00480D10(&number, "%d", 6);
 			text = "High Density Commercial";
-			zoneGrid->SetCellText(0, 5, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 5, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 5, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 5, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[6])
-				zoneGrid->SelectCell(0, 5, true);
+				zoneGrid->AddCellToSelection(0, 5, true);
 			RZSprintf_00480D10(&number, "%d", 7);
 			text = "Resource Industrial";
-			zoneGrid->SetCellText(0, 6, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 6, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 6, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 6, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[7])
-				zoneGrid->SelectCell(0, 6, true);
+				zoneGrid->AddCellToSelection(0, 6, true);
 			RZSprintf_00480D10(&number, "%d", 8);
 			text = "Light Industrial";
-			zoneGrid->SetCellText(0, 7, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 7, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 7, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 7, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[8])
-				zoneGrid->SelectCell(0, 7, true);
+				zoneGrid->AddCellToSelection(0, 7, true);
 			RZSprintf_00480D10(&number, "%d", 9);
 			text = "Heavy Industrial";
-			zoneGrid->SetCellText(0, 8, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 8, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 8, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 8, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[9])
-				zoneGrid->SelectCell(0, 8, true);
+				zoneGrid->AddCellToSelection(0, 8, true);
 			RZSprintf_00480D10(&number, "%d", 10);
 			text = "Military";
-			zoneGrid->SetCellText(0, 9, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 9, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 9, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 9, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[10])
-				zoneGrid->SelectCell(0, 9, true);
+				zoneGrid->AddCellToSelection(0, 9, true);
 			RZSprintf_00480D10(&number, "%d", 11);
 			text = "Airport";
-			zoneGrid->SetCellText(0, 10, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 10, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 10, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 10, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[11])
-				zoneGrid->SelectCell(0, 10, true);
+				zoneGrid->AddCellToSelection(0, 10, true);
 			RZSprintf_00480D10(&number, "%d", 12);
 			text = "Seaport";
-			zoneGrid->SetCellText(0, 11, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 11, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 11, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 11, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[12])
-				zoneGrid->SelectCell(0, 11, true);
+				zoneGrid->AddCellToSelection(0, 11, true);
 			RZSprintf_00480D10(&number, "%d", 13);
 			text = "Spaceport";
-			zoneGrid->SetCellText(0, 12, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 12, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 12, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 12, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[13])
-				zoneGrid->SelectCell(0, 12, true);
+				zoneGrid->AddCellToSelection(0, 12, true);
 			RZSprintf_00480D10(&number, "%d", 14);
 			text = " Landfill";
-			zoneGrid->SetCellText(0, 13, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 13, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 13, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 13, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[14])
-				zoneGrid->SelectCell(0, 13, true);
+				zoneGrid->AddCellToSelection(0, 13, true);
 			RZSprintf_00480D10(&number, "%d", 15);
 			text = "Plopped Building";
-			zoneGrid->SetCellText(0, 14, number.c_str(), number.size(), true, 0);
-			zoneGrid->SetCellText(1, 14, text.c_str(), text.size(), true, 0);
+			zoneGrid->SetCellTextValue(0, 14, number.c_str(), number.size(), true, 0);
+			zoneGrid->SetCellTextValue(1, 14, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->zoneTypes[15])
-				zoneGrid->SelectCell(0, 14, true);
+				zoneGrid->AddCellToSelection(0, 14, true);
 		}
 		if (dialog->GetChildAs(0x49405342, 0xdaa6b9be, (void**)&wealthGrid))
 		{
 			cRZString number;
 			cRZString text;
-			wealthGrid->SetColumns(2, 32, 0);
-			wealthGrid->RemoveAllRows();
+			wealthGrid->ActLikeAListbox(2, 32, 0);
+			wealthGrid->ClearSelection();
 			RZSprintf_00480D10(&number, "%d", 1);
 			text = "Low Wealth";
-			wealthGrid->SetCellText(0, 0, number.c_str(), number.size(), true, 0);
-			wealthGrid->SetCellText(1, 0, text.c_str(), text.size(), true, 0);
+			wealthGrid->SetCellTextValue(0, 0, number.c_str(), number.size(), true, 0);
+			wealthGrid->SetCellTextValue(1, 0, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->wealthTypes[1])
-				wealthGrid->SelectCell(0, 0, true);
+				wealthGrid->AddCellToSelection(0, 0, true);
 			RZSprintf_00480D10(&number, "%d", 2);
 			text = "Medium Wealth";
-			wealthGrid->SetCellText(0, 1, number.c_str(), number.size(), true, 0);
-			wealthGrid->SetCellText(1, 1, text.c_str(), text.size(), true, 0);
+			wealthGrid->SetCellTextValue(0, 1, number.c_str(), number.size(), true, 0);
+			wealthGrid->SetCellTextValue(1, 1, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->wealthTypes[2])
-				wealthGrid->SelectCell(0, 1, true);
+				wealthGrid->AddCellToSelection(0, 1, true);
 			RZSprintf_00480D10(&number, "%d", 3);
 			text = "High Wealth";
-			wealthGrid->SetCellText(0, 2, number.c_str(), number.size(), true, 0);
-			wealthGrid->SetCellText(1, 2, text.c_str(), text.size(), true, 0);
+			wealthGrid->SetCellTextValue(0, 2, number.c_str(), number.size(), true, 0);
+			wealthGrid->SetCellTextValue(1, 2, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->wealthTypes[3])
-				wealthGrid->SelectCell(0, 2, true);
+				wealthGrid->AddCellToSelection(0, 2, true);
 		}
 		if (dialog->GetChildAs(0x49405343, 0xdaa6b9be, (void**)&purposeGrid))
 		{
 			cRZString number;
 			cRZString text;
-			purposeGrid->SetColumns(2, 32, 0);
-			purposeGrid->RemoveAllRows();
+			purposeGrid->ActLikeAListbox(2, 32, 0);
+			purposeGrid->ClearSelection();
 			RZSprintf_00480D10(&number, "%d", 1);
 			text = "Residence";
-			purposeGrid->SetCellText(0, 0, number.c_str(), number.size(), true, 0);
-			purposeGrid->SetCellText(1, 0, text.c_str(), text.size(), true, 0);
+			purposeGrid->SetCellTextValue(0, 0, number.c_str(), number.size(), true, 0);
+			purposeGrid->SetCellTextValue(1, 0, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->purposeTypes[1])
-				purposeGrid->SelectCell(0, 0, true);
+				purposeGrid->AddCellToSelection(0, 0, true);
 			RZSprintf_00480D10(&number, "%d", 2);
 			text = "Services";
-			purposeGrid->SetCellText(0, 1, number.c_str(), number.size(), true, 0);
-			purposeGrid->SetCellText(1, 1, text.c_str(), text.size(), true, 0);
+			purposeGrid->SetCellTextValue(0, 1, number.c_str(), number.size(), true, 0);
+			purposeGrid->SetCellTextValue(1, 1, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->purposeTypes[2])
-				purposeGrid->SelectCell(0, 1, true);
+				purposeGrid->AddCellToSelection(0, 1, true);
 			RZSprintf_00480D10(&number, "%d", 3);
 			text = "Office";
-			purposeGrid->SetCellText(0, 2, number.c_str(), number.size(), true, 0);
-			purposeGrid->SetCellText(1, 2, text.c_str(), text.size(), true, 0);
+			purposeGrid->SetCellTextValue(0, 2, number.c_str(), number.size(), true, 0);
+			purposeGrid->SetCellTextValue(1, 2, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->purposeTypes[3])
-				purposeGrid->SelectCell(0, 2, true);
+				purposeGrid->AddCellToSelection(0, 2, true);
 			RZSprintf_00480D10(&number, "%d", 4);
 			text = "Tourism";
-			purposeGrid->SetCellText(0, 3, number.c_str(), number.size(), true, 0);
-			purposeGrid->SetCellText(1, 3, text.c_str(), text.size(), true, 0);
+			purposeGrid->SetCellTextValue(0, 3, number.c_str(), number.size(), true, 0);
+			purposeGrid->SetCellTextValue(1, 3, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->purposeTypes[4])
-				purposeGrid->SelectCell(0, 3, true);
+				purposeGrid->AddCellToSelection(0, 3, true);
 			RZSprintf_00480D10(&number, "%d", 5);
 			text = "Agriculture";
-			purposeGrid->SetCellText(0, 4, number.c_str(), number.size(), true, 0);
-			purposeGrid->SetCellText(1, 4, text.c_str(), text.size(), true, 0);
+			purposeGrid->SetCellTextValue(0, 4, number.c_str(), number.size(), true, 0);
+			purposeGrid->SetCellTextValue(1, 4, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->purposeTypes[5])
-				purposeGrid->SelectCell(0, 4, true);
+				purposeGrid->AddCellToSelection(0, 4, true);
 			RZSprintf_00480D10(&number, "%d", 6);
 			text = "Processing";
-			purposeGrid->SetCellText(0, 5, number.c_str(), number.size(), true, 0);
-			purposeGrid->SetCellText(1, 5, text.c_str(), text.size(), true, 0);
+			purposeGrid->SetCellTextValue(0, 5, number.c_str(), number.size(), true, 0);
+			purposeGrid->SetCellTextValue(1, 5, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->purposeTypes[6])
-				purposeGrid->SelectCell(0, 5, true);
+				purposeGrid->AddCellToSelection(0, 5, true);
 			RZSprintf_00480D10(&number, "%d", 7);
 			text = "Manufacturing";
-			purposeGrid->SetCellText(0, 6, number.c_str(), number.size(), true, 0);
-			purposeGrid->SetCellText(1, 6, text.c_str(), text.size(), true, 0);
+			purposeGrid->SetCellTextValue(0, 6, number.c_str(), number.size(), true, 0);
+			purposeGrid->SetCellTextValue(1, 6, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->purposeTypes[7])
-				purposeGrid->SelectCell(0, 6, true);
+				purposeGrid->AddCellToSelection(0, 6, true);
 			RZSprintf_00480D10(&number, "%d", 8);
 			text = "High Tech";
-			purposeGrid->SetCellText(0, 7, number.c_str(), number.size(), true, 0);
-			purposeGrid->SetCellText(1, 7, text.c_str(), text.size(), true, 0);
+			purposeGrid->SetCellTextValue(0, 7, number.c_str(), number.size(), true, 0);
+			purposeGrid->SetCellTextValue(1, 7, text.c_str(), text.size(), true, 0);
 			if (mLotConfiguration->purposeTypes[8])
-				purposeGrid->SelectCell(0, 7, true);
+				purposeGrid->AddCellToSelection(0, 7, true);
 		}
 		for (int i = 0; i < 4; i++)
 		{
@@ -578,26 +578,26 @@ bool cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI()
 		}
 
 		gApp_00480D10->BeginDialog(dialog, true);
-		uint32_t command = mWindowManager->DoModal(dialog);
+		uint32_t command = mWindowManager->DoModalWin(dialog);
 		gApp_00480D10->EndDialog(dialog);
-		mWindowManager->ReleaseFocus(this);
+		mWindowManager->GZSetFocus(this);
 		if (command == 0x42b7c356)
 		{
 			accepted = true;
 			cGridCell_00480D10 cells[32];
 			int count;
 			count = 32;
-			zoneGrid->GetSelectedCells(cells, count);
+			zoneGrid->GetSelections(cells, count);
 			std::fill(mLotConfiguration->zoneTypes.begin(), mLotConfiguration->zoneTypes.end(), false);
 			for (int i = 0; i < count; i++)
 				mLotConfiguration->zoneTypes[cells[i].row + 1] = true;
 			count = 32;
-			wealthGrid->GetSelectedCells(cells, count);
+			wealthGrid->GetSelections(cells, count);
 			std::fill(mLotConfiguration->wealthTypes.begin(), mLotConfiguration->wealthTypes.end(), false);
 			for (int i = 0; i < count; i++)
 				mLotConfiguration->wealthTypes[cells[i].row + 1] = true;
 			count = 32;
-			purposeGrid->GetSelectedCells(cells, count);
+			purposeGrid->GetSelections(cells, count);
 			std::fill(mLotConfiguration->purposeTypes.begin(), mLotConfiguration->purposeTypes.end(), false);
 			for (int i = 0; i < count; i++)
 				mLotConfiguration->purposeTypes[cells[i].row + 1] = true;

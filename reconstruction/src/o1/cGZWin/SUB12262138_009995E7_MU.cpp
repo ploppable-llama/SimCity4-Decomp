@@ -33,8 +33,8 @@ public:
 	virtual void vfn_0x18_009995E7();
 	virtual void vfn_0x1c_009995E7();
 	virtual void vfn_0x20_009995E7();
-	virtual uint32_t GetWidth();	// 0x24
-	virtual uint32_t GetHeight();	// 0x28
+	virtual uint32_t Width();	// 0x24
+	virtual uint32_t Height();	// 0x28
 	virtual void vfn_0x2c_009995E7();
 	virtual const cRZRect *GetBufferArea();	// 0x30
 };
@@ -260,7 +260,7 @@ bool cGZWinGen_009995E7::GZPaint()
 					mDraw->Blit(image, image->GetBufferArea(), &mArea);
 				else if (imageMode == 2)
 				{
-					cRZRect cell(0, 0, image->GetWidth() / 3, image->GetHeight() / 3);
+					cRZRect cell(0, 0, image->Width() / 3, image->Height() / 3);
 					RZDrawBltEdge_009995E7(mDraw, image, &cell, &mArea, true);
 				}
 			}

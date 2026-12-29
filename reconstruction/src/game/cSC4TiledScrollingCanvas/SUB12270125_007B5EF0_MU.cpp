@@ -47,9 +47,9 @@ public:
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	virtual bool CreateSurface(cIGZSurface_007B5EF0 **surface) = 0;               // +0x0c
+	virtual bool CreateBuffer(cIGZSurface_007B5EF0 **surface) = 0;               // +0x0c
 	virtual void vfn_0x10_007B5EF0() = 0; virtual void vfn_0x14_007B5EF0() = 0; virtual void vfn_0x18_007B5EF0() = 0; virtual void vfn_0x1c_007B5EF0() = 0;
-	virtual cIGZDisplay_007B5EF0 *GetDisplay() = 0;                               // +0x20
+	virtual cIGZDisplay_007B5EF0 *ActiveDrawBuffer() = 0;                               // +0x20
 };
 extern cIGZGraphicSystem *g_renderer_007B5EF0;
 
@@ -97,13 +97,13 @@ bool cSC4TiledScrollingCanvas_007B5EF0::Init(int width, int height, int tileWidt
 	mSource = source;
 
 	cIGZGraphicSystem *graphics = g_renderer_007B5EF0;
-	int format = FormatForDepth_007B5EF0(graphics->GetDisplay()->GetMode().depth);
+	int format = FormatForDepth_007B5EF0(graphics->ActiveDrawBuffer()->GetMode().depth);
 
 	mTiles.resize(mColumns * mRows);
 	TileVector_007B5EF0::iterator last = mTiles.end();
 	for (TileVector_007B5EF0::iterator tile = mTiles.begin(); tile != last; ++tile)
 	{
-		if (!graphics->CreateSurface((cIGZSurface_007B5EF0 **)tile->surface.AsPPVoid())
+		if (!graphics->CreateBuffer((cIGZSurface_007B5EF0 **)tile->surface.AsPPVoid())
 			|| !tile->surface->Init(mTileWidth, mTileHeight, cPixelFormat_007B5EF0(format)))
 		{
 			Clear();

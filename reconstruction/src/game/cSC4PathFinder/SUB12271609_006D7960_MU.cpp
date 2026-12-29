@@ -13,8 +13,8 @@ cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006D7960
 {
 	virtual void vfn_0x00_006D7960(); virtual void vfn_0x04_006D7960(); virtual void vfn_0x08_006D7960();
-	virtual void *Alloc(uint32_t size);
-	virtual void Free(void *block);
+	virtual void *Allocate(uint32_t size);
+	virtual void Deallocate(void *block);
 };
 struct cAllocatorHolder_006D7960 { cIGZAllocatorService_006D7960 *p; ~cAllocatorHolder_006D7960(); };   // 0x411870
 extern cIGZAllocatorService_006D7960 *gOccupantListAllocService_006D7960;                        // 0xB207E4
@@ -44,8 +44,8 @@ public:
 		}
 		return gOccupantListAllocService_006D7960;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006D7960()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006D7960()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_006D7960()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_006D7960()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -84,7 +84,7 @@ public:
 	virtual bool GetOccupants(OccupantList_006D7960 &occupants, const cCellPoint_006D7960 &min, const cCellPoint_006D7960 &max, int32_t unknown, int32_t limit);   // +0xa0
 	virtual void vfn_0xA4_006D7960(); virtual void vfn_0xA8_006D7960(); virtual void vfn_0xAC_006D7960(); virtual void vfn_0xB0_006D7960();
 	virtual void vfn_0xB4_006D7960(); virtual void vfn_0xB8_006D7960(); virtual void vfn_0xBC_006D7960();
-	virtual void ReleaseOccupants_006D7960(OccupantList_006D7960 &occupants);         // +0xc0
+	virtual void ReleaseOccupantList_006D7960(OccupantList_006D7960 &occupants);         // +0xc0
 };
 extern cISC4OccupantManager_006D7960 *gOccupantManager_006D7960;                         // 0xB43D0C
 

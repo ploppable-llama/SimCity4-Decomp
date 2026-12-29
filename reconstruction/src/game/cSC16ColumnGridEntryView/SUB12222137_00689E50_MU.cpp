@@ -96,33 +96,33 @@ public:
 	virtual void SetOption(uint32_t option);   // +0x28
 	virtual void vfn_0x2C_00689E50(); virtual void vfn_0x30_00689E50(); virtual void vfn_0x34_00689E50(); virtual void vfn_0x38_00689E50();
 	virtual void vfn_0x3C_00689E50(); virtual void vfn_0x40_00689E50();
-	virtual void SetTextColor(uint32_t color, bool selected);   // +0x44
+	virtual void SetDefaultFontColor(uint32_t color, bool selected);   // +0x44
 	virtual void vfn_0x48_00689E50(); virtual void vfn_0x4C_00689E50(); virtual void vfn_0x50_00689E50(); virtual void vfn_0x54_00689E50();
 	virtual void vfn_0x58_00689E50(); virtual void vfn_0x5C_00689E50(); virtual void vfn_0x60_00689E50(); virtual void vfn_0x64_00689E50();
 	virtual void vfn_0x68_00689E50(); virtual void vfn_0x6C_00689E50(); virtual void vfn_0x70_00689E50(); virtual void vfn_0x74_00689E50();
 	virtual void vfn_0x78_00689E50(); virtual void vfn_0x7C_00689E50(); virtual void vfn_0x80_00689E50(); virtual void vfn_0x84_00689E50();
 	virtual void vfn_0x88_00689E50(); virtual void vfn_0x8C_00689E50(); virtual void vfn_0x90_00689E50(); virtual void vfn_0x94_00689E50();
 	virtual void vfn_0x98_00689E50();
-	virtual void SetHeaderSize(int32_t rows, int32_t columns);   // +0x9C
+	virtual void SetSelectionRules(int32_t rows, int32_t columns);   // +0x9C
 	virtual void vfn_0xA0_00689E50(); virtual void vfn_0xA4_00689E50(); virtual void vfn_0xA8_00689E50(); virtual void vfn_0xAC_00689E50();
 	virtual void vfn_0xB0_00689E50(); virtual void vfn_0xB4_00689E50(); virtual void vfn_0xB8_00689E50(); virtual void vfn_0xBC_00689E50();
 	virtual void vfn_0xC0_00689E50(); virtual void vfn_0xC4_00689E50(); virtual void vfn_0xC8_00689E50(); virtual void vfn_0xCC_00689E50();
 	virtual void vfn_0xD0_00689E50(); virtual void vfn_0xD4_00689E50(); virtual void vfn_0xD8_00689E50(); virtual void vfn_0xDC_00689E50();
-	virtual void SetGridLineColor(uint32_t color);   // +0xE0
+	virtual void SetBackgroundColor(uint32_t color);   // +0xE0
 	virtual void vfn_0xE4_00689E50();
-	virtual void SetHeaderColors(uint32_t background, uint32_t text);   // +0xE8
+	virtual void SetGridColors(uint32_t background, uint32_t text);   // +0xE8
 	virtual void vfn_0xEC_00689E50(); virtual void vfn_0xF0_00689E50(); virtual void vfn_0xF4_00689E50(); virtual void vfn_0xF8_00689E50();
 	virtual void vfn_0xFC_00689E50(); virtual void vfn_0x100_00689E50();
-	virtual void SetColumnWidths(int32_t first, int32_t count, int32_t width);   // +0x104
+	virtual void SetColumnWidth(int32_t first, int32_t count, int32_t width);   // +0x104
 	virtual void vfn_0x108_00689E50(); virtual void vfn_0x10C_00689E50(); virtual void vfn_0x110_00689E50();
-	virtual int32_t GetDefaultColumnWidth();   // +0x114
+	virtual int32_t GetDefaultRowHeight();   // +0x114
 	virtual void vfn_0x118_00689E50(); virtual void vfn_0x11C_00689E50(); virtual void vfn_0x120_00689E50(); virtual void vfn_0x124_00689E50();
 	virtual void vfn_0x128_00689E50(); virtual void vfn_0x12C_00689E50();
-	virtual void SetHeaderCellSize(int32_t width, int32_t height);   // +0x130
+	virtual void SetHeaderSizes(int32_t width, int32_t height);   // +0x130
 	virtual void vfn_0x134_00689E50(); virtual void vfn_0x138_00689E50();
-	virtual void SetColumnHeader(int32_t column, const cIGZString &text);   // +0x13C
+	virtual void SetColumnHeading(int32_t column, const cIGZString &text);   // +0x13C
 	virtual void vfn_0x140_00689E50();
-	virtual void SetRowHeader(int32_t row, const cIGZString &text);   // +0x144
+	virtual void SetRowHeading(int32_t row, const cIGZString &text);   // +0x144
 	virtual void vfn_0x148_00689E50(); virtual void vfn_0x14C_00689E50(); virtual void vfn_0x150_00689E50(); virtual void vfn_0x154_00689E50();
 	virtual void vfn_0x158_00689E50(); virtual void vfn_0x15C_00689E50(); virtual void vfn_0x160_00689E50(); virtual void vfn_0x164_00689E50();
 	virtual void vfn_0x168_00689E50(); virtual void vfn_0x16C_00689E50(); virtual void vfn_0x170_00689E50(); virtual void vfn_0x174_00689E50();
@@ -131,7 +131,7 @@ public:
 	virtual void vfn_0x198_00689E50(); virtual void vfn_0x19C_00689E50(); virtual void vfn_0x1A0_00689E50(); virtual void vfn_0x1A4_00689E50();
 	virtual void vfn_0x1A8_00689E50(); virtual void vfn_0x1AC_00689E50(); virtual void vfn_0x1B0_00689E50(); virtual void vfn_0x1B4_00689E50();
 	virtual void vfn_0x1B8_00689E50(); virtual void vfn_0x1BC_00689E50();
-	virtual void SetCellText(int32_t column, int32_t row, const char *text, int32_t style, bool redraw, bool copyText);   // +0x1C0
+	virtual void SetCellTextValue(int32_t column, int32_t row, const char *text, int32_t style, bool redraw, bool copyText);   // +0x1C0
 };
 
 // The value of the edited property (a variant): type, count and the typed array getters.
@@ -244,26 +244,26 @@ bool cSC16ColumnGridEntryView_00689E50::Init()
 		gridWin->SetArea(5, 5, GetW() - 5, GetH() - 0x17);
 
 		cGraphicsServicePtr_00689E50 graphics;
-		uint32_t black = graphics->MakeColor(0, 0, 0);
-		uint32_t white = graphics->MakeColor(0xff, 0xff, 0xff);
-		uint32_t gray = graphics->MakeColor(0xe0, 0xe0, 0xe0);
+		uint32_t black = graphics->ConvertRGBValueToNative(0, 0, 0);
+		uint32_t white = graphics->ConvertRGBValueToNative(0xff, 0xff, 0xff);
+		uint32_t gray = graphics->ConvertRGBValueToNative(0xe0, 0xe0, 0xe0);
 
 		grid->SetOption(8);
 		grid->SetOption(0x10);
 		grid->SetOption(1);
-		grid->SetTextColor(black, false);
-		grid->SetTextColor(white, true);
-		grid->SetHeaderColors(black, black);
-		grid->SetGridLineColor(gray);
-		int32_t width = grid->GetDefaultColumnWidth();
-		grid->SetHeaderCellSize(width, width);
-		grid->SetColumnWidths(0, kColumnCount, width * 2);
-		grid->SetHeaderSize(2, 1);
+		grid->SetDefaultFontColor(black, false);
+		grid->SetDefaultFontColor(white, true);
+		grid->SetGridColors(black, black);
+		grid->SetBackgroundColor(gray);
+		int32_t width = grid->GetDefaultRowHeight();
+		grid->SetHeaderSizes(width, width);
+		grid->SetColumnWidth(0, kColumnCount, width * 2);
+		grid->SetSelectionRules(2, 1);
 
 		for (row = 0; row < rowCount; row++)
-			grid->SetRowHeader(row, cRZString().Sprintf("%d", row));
+			grid->SetRowHeading(row, cRZString().Sprintf("%d", row));
 		for (column = 0; column < kColumnCount; column++)
-			grid->SetColumnHeader(column, cRZString().Sprintf("%d", column));
+			grid->SetColumnHeading(column, cRZString().Sprintf("%d", column));
 
 		switch (values->GetType())
 		{
@@ -286,7 +286,7 @@ bool cSC16ColumnGridEntryView_00689E50::Init()
 			}
 			for (row = 0; row < rowCount; row++)
 				for (column = 0; column < kColumnCount; column++)
-					grid->SetCellText(column, row, cRZString().Sprintf("%u", cells_00689E50[row * kColumnCount + column]).ToChar(), 0, true, true);
+					grid->SetCellTextValue(column, row, cRZString().Sprintf("%u", cells_00689E50[row * kColumnCount + column]).ToChar(), 0, true, true);
 			break;
 		}
 		case 0x8003:   // sint8
@@ -308,7 +308,7 @@ bool cSC16ColumnGridEntryView_00689E50::Init()
 			}
 			for (row = 0; row < rowCount; row++)
 				for (column = 0; column < kColumnCount; column++)
-					grid->SetCellText(column, row, cRZString().Sprintf("%d", cells_00689E50[row * kColumnCount + column]).ToChar(), 0, true, true);
+					grid->SetCellTextValue(column, row, cRZString().Sprintf("%d", cells_00689E50[row * kColumnCount + column]).ToChar(), 0, true, true);
 			break;
 		}
 		case 0x800a:   // float32
@@ -316,7 +316,7 @@ bool cSC16ColumnGridEntryView_00689E50::Init()
 			const float *cells_00689E50 = values->RefFloat32();
 			for (row = 0; row < rowCount; row++)
 				for (column = 0; column < kColumnCount; column++)
-					grid->SetCellText(column, row, cRZString().Sprintf("%.3g", cells_00689E50[row * kColumnCount + column]).ToChar(), 0, true, true);
+					grid->SetCellTextValue(column, row, cRZString().Sprintf("%.3g", cells_00689E50[row * kColumnCount + column]).ToChar(), 0, true, true);
 			break;
 		}
 		}

@@ -112,10 +112,10 @@ struct Aut {
     virtual char Flag(uint);
     char pad_0xad[0x3c];
     float x; float y; float z;
-    RZStr* FUN_00511a90();
+    RZStr* GetDebugFlagsText();
 };
 #pragma code_seg(".text$00511A90")
-RZStr* Aut::FUN_00511a90() {
+RZStr* Aut::GetDebugFlagsText() {
     char al;
     if (!(*(char*)&DAT_00b22774 & 1)) {
         uint g = DAT_00b22774 | 1;

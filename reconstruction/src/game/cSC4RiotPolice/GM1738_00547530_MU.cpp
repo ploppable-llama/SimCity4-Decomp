@@ -99,10 +99,10 @@ struct RP54_00547530 {
     bool FUN_00544580_00547530(int a, int b);
     void FUN_00546d20_00547530(unsigned msg, BehB54_00547530* p, int v, int a, int b, int c);
     void FUN_0050e620_00547530(Mdl54_00547530* m, const Key54_00547530& k);
-    bool FUN_00547530(int a, int b);
+    bool DoAnimationTick(int a, int b);
 };
 #pragma code_seg(".text$00547530")
-bool RP54_00547530::FUN_00547530(int a, int b)
+bool RP54_00547530::DoAnimationTick(int a, int b)
 {
     bool r = FUN_00544580_00547530(a, b);
     if (S31_00547530(1))

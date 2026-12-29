@@ -143,7 +143,7 @@ public:
 	virtual void vfn_0x60_004C1110(); virtual void vfn_0x64_004C1110(); virtual void vfn_0x68_004C1110(); virtual void vfn_0x6C_004C1110();
 	virtual void vfn_0x70_004C1110(); virtual void vfn_0x74_004C1110(); virtual void vfn_0x78_004C1110(); virtual void vfn_0x7C_004C1110();
 	virtual void vfn_0x80_004C1110(); virtual void vfn_0x84_004C1110(); virtual void vfn_0x88_004C1110(); virtual void vfn_0x8C_004C1110();
-	virtual cISC4CellCostSimulator_004C1110 *GetCostSimulator();   // +0x90
+	virtual cISC4CellCostSimulator_004C1110 *GetLotDeveloper();   // +0x90
 };
 class cISC4LotManager_004C1110
 {
@@ -154,7 +154,7 @@ public:
 	virtual void vfn_0x30_004C1110(); virtual void vfn_0x34_004C1110(); virtual void vfn_0x38_004C1110(); virtual void vfn_0x3C_004C1110();
 	virtual void vfn_0x40_004C1110(); virtual void vfn_0x44_004C1110(); virtual void vfn_0x48_004C1110(); virtual void vfn_0x4C_004C1110();
 	virtual void vfn_0x50_004C1110();
-	virtual int CanPlaceLot(tCellRect_004C1110 cells, int orientation, cISC4LotConfiguration_004C1110 *configuration);   // +0x54
+	virtual int CanCreatePloppedLot(tCellRect_004C1110 cells, int orientation, cISC4LotConfiguration_004C1110 *configuration);   // +0x54
 };
 extern cISC4BuildingDevelopmentSimulator_004C1110 *gpBuildingDevelopmentSimulator_004C1110;   // 0x00B43D68
 extern cISC4LotManager_004C1110 *gpLotManager_004C1110;       // 0x00B43D08
@@ -208,9 +208,9 @@ bool cSC4ViewInputControlPlaceLot_004C1110::CanPlaceLot(const cS3DVector3_004C11
 		if (covered && !mHoverCells.Contains(cellX, cellZ))
 		{
 			cISC4BuildingDevelopmentSimulator_004C1110 *simulators = gpBuildingDevelopmentSimulator_004C1110;
-			cost = mLotCost != 0 ? simulators->GetCostSimulator()->GetCost(cells) + mLotCost : 0;
+			cost = mLotCost != 0 ? simulators->GetLotDeveloper()->GetCost(cells) + mLotCost : 0;
 			cISC4LotManager_004C1110 *lotManager = gpLotManager_004C1110;
-			reason = lotManager->CanPlaceLot(cells, orientation, configuration);
+			reason = lotManager->CanCreatePloppedLot(cells, orientation, configuration);
 			if (reason == 8)
 			{
 				int64_t demolitionCost;

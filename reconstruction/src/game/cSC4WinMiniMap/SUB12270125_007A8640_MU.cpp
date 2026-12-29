@@ -19,7 +19,7 @@ struct cSC4MiniMapFilter_007A8640 {
     void *operator new(unsigned size);                                                 // 005E55E0
 };
 struct cISC4OccupantManager_007A8640 {
-    V16 V16 virtual bool GetOccupantAt(cISC4Occupant_007A8640 **out, long x, long z, cSC4MiniMapFilter_007A8640 *filter);  // +0x80
+    V16 V16 virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant_007A8640 **out, long x, long z, cSC4MiniMapFilter_007A8640 *filter);  // +0x80
 };
 struct cIGZTexture_007A8640 {
     V4 V1 V1
@@ -46,7 +46,7 @@ extern "C" void FUN_007a67f0_007A8640(int a, void *pixels, int b, int width, cIG
 // TODO(layout): window base (vtable 00AB83B8 at +0); only slot 0x170 is used here
 struct cSC4WinMiniMapBase_007A8640 {
     V64 V16 V4 V4 V4
-    virtual void Refresh_007A8640();                                                            // +0x170
+    virtual void InvalidateSelfAndParents_007A8640();                                                            // +0x170
     char pad_0x4[0xd4];
 };
 struct cISC4WinMiniMap_007A8640 {
@@ -131,7 +131,7 @@ void cSC4WinMiniMap_007A8640::Update()
                         {
                             cISC4Occupant_007A8640 *occupant;
                             *word = ~occupied & *word;
-                            if (occupants->GetOccupantAt(&occupant, x, z, filter))
+                            if (occupants->GetFirstOccupantByStandardCityCell(&occupant, x, z, filter))
                             {
                                 *word |= occupied;
                                 occupant->Release();
@@ -154,7 +154,7 @@ void cSC4WinMiniMap_007A8640::Update()
                 FUN_007a66f0_007A8640(mf0, buffer, m118, width, view->GetCameraControl()->m10c);
         }
         needsUpdate = false;
-        Refresh_007A8640();
+        InvalidateSelfAndParents_007A8640();
         hookPending = false;
         HookOccupantMessages_007A8640();
     }

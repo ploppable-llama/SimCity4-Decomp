@@ -119,7 +119,7 @@ public:
 	virtual void vfn_0x44_00880F50(); virtual void vfn_0x48_00880F50();
 	virtual void Pop(int count);   // +0x4c
 	virtual void vfn_0x50_00880F50();
-	virtual void XMove(lua_State_00880F50 *to, int count);   // +0x54
+	virtual void Move(lua_State_00880F50 *to, int count);   // +0x54
 	virtual void vfn_0x58_00880F50();
 	virtual int Type(int index);   // +0x5c
 	virtual void vfn_0x60_00880F50(); virtual void vfn_0x64_00880F50(); virtual void vfn_0x68_00880F50(); virtual void vfn_0x6c_00880F50();
@@ -141,7 +141,7 @@ public:
 	virtual void PushBoolean(bool value);   // +0xd4
 	virtual void PushLightUserData(void *data);   // +0xd8
 	virtual void vfn_0xdc_00880F50();
-	virtual void NewTable_00880F50();   // +0xe0
+	virtual void PushNewTable_00880F50();   // +0xe0
 	virtual void GetTable_00880F50(int index);   // +0xe4
 	virtual void RawGet(int index);   // +0xe8
 	virtual void vfn_0xec_00880F50(); virtual void vfn_0xf0_00880F50(); virtual void vfn_0xf4_00880F50(); virtual void vfn_0xf8_00880F50();
@@ -151,7 +151,7 @@ public:
 	virtual void vfn_0x118_00880F50(); virtual void vfn_0x11c_00880F50(); virtual void vfn_0x120_00880F50(); virtual void vfn_0x124_00880F50();
 	virtual void vfn_0x128_00880F50(); virtual void vfn_0x12c_00880F50(); virtual void vfn_0x130_00880F50(); virtual void vfn_0x134_00880F50();
 	virtual void vfn_0x138_00880F50(); virtual void vfn_0x13c_00880F50(); virtual void vfn_0x140_00880F50(); virtual void vfn_0x144_00880F50();
-	virtual int UpValueIndex(int n);   // +0x148
+	virtual int GetUpValueIndex(int n);   // +0x148
 };
 class cISC4GameDataRegistry_00880F50   // TODO(layout)
 {
@@ -159,13 +159,13 @@ public:
 	virtual void vfn_0x0_00880F50(); virtual void vfn_0x4_00880F50(); virtual void vfn_0x8_00880F50(); virtual void vfn_0xc_00880F50();
 	virtual void vfn_0x10_00880F50(); virtual void vfn_0x14_00880F50(); virtual void vfn_0x18_00880F50(); virtual void vfn_0x1c_00880F50();
 	virtual void vfn_0x20_00880F50();
-	virtual void *GetKeyForObject(cIGZUnknown *object);   // +0x24
-	virtual cIGZUnknown *GetObject(void *key);   // +0x28
+	virtual void *GetEntryID(cIGZUnknown *object);   // +0x24
+	virtual cIGZUnknown *GetNode(void *key);   // +0x28
 	virtual void vfn_0x2c_00880F50();
-	virtual bool IsValid(void *key);   // +0x30
-	virtual bool IsObject(void *key);   // +0x34
+	virtual bool IsValidEntry(void *key);   // +0x30
+	virtual bool IsNodeEntry(void *key);   // +0x34
 	virtual void vfn_0x38_00880F50();
-	virtual void Exchange(void *key, cRZVariant *value, bool store);   // +0x3c
+	virtual void DoValueExchange(void *key, cRZVariant *value, bool store);   // +0x3c
 };
 struct cSCLua_00880F50   // TODO(layout)
 {
@@ -177,10 +177,10 @@ struct cSCLua_00880F50   // TODO(layout)
 int __cdecl LuaExchangeProperty_00880F50(lua_State_00880F50 *L)
 {
 	cIGZLua5Thread_00880F50 *thread = reinterpret_cast<cIGZLua5Thread_00880F50 **>(L)[-1];
-	cISC4GameDataRegistry_00880F50 *registry = static_cast<cISC4GameDataRegistry_00880F50 *>(thread->ToUserData(thread->UpValueIndex(1)));
-	void *key = thread->ToUserData(thread->UpValueIndex(2));
-	cSCLua_00880F50 *host = static_cast<cSCLua_00880F50 *>(thread->ToUserData(thread->UpValueIndex(3)));
-	if (registry->IsValid(key))
+	cISC4GameDataRegistry_00880F50 *registry = static_cast<cISC4GameDataRegistry_00880F50 *>(thread->ToUserData(thread->GetUpValueIndex(1)));
+	void *key = thread->ToUserData(thread->GetUpValueIndex(2));
+	cSCLua_00880F50 *host = static_cast<cSCLua_00880F50 *>(thread->ToUserData(thread->GetUpValueIndex(3)));
+	if (registry->IsValidEntry(key))
 	{
 		bool store = thread->GetTop() > 0;
 		cRZVariant value;
@@ -203,8 +203,8 @@ int __cdecl LuaExchangeProperty_00880F50(lua_State_00880F50 *L)
 				thread->PushString(kLuaEntryKey_00880F50);
 				thread->RawGet(1);
 				void *objectKey = thread->ToUserData(-1);
-				if (objectKey && registry->IsValid(objectKey) && registry->IsObject(objectKey))
-					object = registry->GetObject(objectKey);
+				if (objectKey && registry->IsValidEntry(objectKey) && registry->IsNodeEntry(objectKey))
+					object = registry->GetNode(objectKey);
 				value.SetValUnknown(object);
 				thread->Pop(1);
 				break;
@@ -217,7 +217,7 @@ int __cdecl LuaExchangeProperty_00880F50(lua_State_00880F50 *L)
 				break;
 			}
 		}
-		registry->Exchange(key, &value, store);
+		registry->DoValueExchange(key, &value, store);
 		if (!store)
 		{
 			uint32_t type = value.GetType();
@@ -233,13 +233,13 @@ int __cdecl LuaExchangeProperty_00880F50(lua_State_00880F50 *L)
 				break;
 			case 16:
 			{
-				void *objectKey = registry->GetKeyForObject(value.GetValUnknown());
+				void *objectKey = registry->GetEntryID(value.GetValUnknown());
 				if (objectKey)
 				{
 					cIGZLua5Thread_00880F50 *hostLua = &host->lua;
 					hostLua->PushLightUserData(objectKey);
 					hostLua->RawGet(kLuaRegistryIndex);
-					hostLua->XMove(L, 1);
+					hostLua->Move(L, 1);
 				}
 				else
 					thread->PushNil();

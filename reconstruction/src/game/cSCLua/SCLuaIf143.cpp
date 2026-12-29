@@ -62,7 +62,7 @@ extern void *gLuaKey;   // 0x00B12270
 struct LuaIface40
 {
 	int Method480(int unused);                         // 0x00880480
-	int Method490(int a, int b);                   // 0x00880490
+	int CallProtected(int a, int b);                   // 0x00880490
 	int GetN(int idx);                             // 0x00880570
 	void *ToTypedUserData(LuaObjIfaceB *o, int idx);   // 0x00880760
 };
@@ -74,7 +74,7 @@ int LuaIface40::Method480(int unused)
 }
 
 #pragma code_seg(".text$00880490")
-int LuaIface40::Method490(int a, int b)
+int LuaIface40::CallProtected(int a, int b)
 {
 	return ((LuaB *)((char *)this - 0x38))->CallProtected(a, b, 0, 1);
 }

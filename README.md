@@ -26,7 +26,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | --- | --- | --- |
 | **Matching** | the source compiles to the original bytes | 91.30% of game code, 90.18% of the executable (bytes) | being finished |
 | **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 77.82% of functions (82.22% of bytes), and in 20.74% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
-| **Semantic** | names and comments say what things mean | not measured | not started |
+| **Semantic** | names and comments say what things mean | 50% of names are chosen rather than generated or weak; whether they are right is not measured | names are counted; giving the rest good names has not started systematically |
 
 ### By region and status
 
@@ -56,13 +56,45 @@ Cumulative game-code bytes integrated, by the day each source file last changed 
 
 An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).
 
-- **Counted by scripts: 90,401** in 25,968 functions (third-party code left out), 3,481 per 1,000 functions; on 2026-12-03 it was 2,926. The total grows because newly matched functions bring their issues with them.
+- **Counted by scripts: 90,402** in 25,968 functions (third-party code left out), 3,481 per 1,000 functions; on 2026-12-03 it was 2,926. The total grows because newly matched functions bring their issues with them.
 - **Seen only by a reader: about 39,000** (95% range 35,000 to 45,000). This is an estimate from a random 10% of the functions, read by a language model on 2026-12-28 and corrected by an audit. It overlaps a little with the scripts' count.
 - **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; the script counts of all dates are then computed again.
 
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
-Since 2026-12-03: 25,452 issues came with new functions, 8,346 appeared in existing ones and 4,503 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+Since 2026-12-03: 25,452 issues came with new functions, 8,380 appeared in existing ones and 4,536 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+
+### Names
+
+![Names over time](docs/img/semantic_names.svg)
+
+A name is *generated* when a tool, an address or a counter made it (`FUN_00412345`, `iVar3`, `field_0x34`), *weak* when it says little (`p`, `tmp`), and *chosen* otherwise. **Chosen does not mean right.** On 2026-12-03, 40% of the names were chosen.
+
+| Names in our own code | Generated | Weak | Chosen | Share chosen |
+| --- | ---: | ---: | ---: | ---: |
+| Functions | 5,880 | 2,472 | 15,982 | 66% |
+| Types | 29,160 | 2,230 | 15,233 | 33% |
+| Members | 20,710 | 18,069 | 34,064 | 47% |
+| Virtual methods | 16,222 | 2,040 | 20,689 | 53% |
+| Parameters | 5,282 | 19,586 | 25,188 | 50% |
+| Locals | 4,742 | 30,940 | 47,674 | 57% |
+| Globals | 3,830 | 13 | 1,196 | 24% |
+| Other | 477 | 192 | 4,867 | 88% |
+| **All** | 86,303 | 75,542 | 164,893 | 50% |
+
+A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
+
+**Original names.** For 11,268 of the 34,352 functions in the executable (32.80%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
+
+| Functions with an original name available | Functions | Share |
+| --- | ---: | ---: |
+| Our source uses it | 4,468 | 39.65% |
+| Our source has another name | 2,147 | 19.05% |
+| Our source has a generated name | 2,135 | 18.95% |
+| Our source has a weak name | 773 | 6.86% |
+| Not integrated yet | 1,745 | 15.49% |
+
+For another 2,189 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 
 ### Where the work is
 

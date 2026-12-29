@@ -9,7 +9,7 @@ struct ByteVector_004E2120 {
 struct cIGZFile {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual unsigned GetSize();
+    virtual unsigned Length();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual bool Read(void* buf, unsigned size);
 };
@@ -27,8 +27,8 @@ unsigned char G183_C_004E2120_004E2120::F(cIGZFile* f)
 {
     if (!f)
         return false;
-    mBuffer.resize(f->GetSize());
-    bool ok = f->Read(mBuffer.begin(), f->GetSize());
+    mBuffer.resize(f->Length());
+    bool ok = f->Read(mBuffer.begin(), f->Length());
     if (!ok)
         return false;
     Lock_00864d10_004E2120();

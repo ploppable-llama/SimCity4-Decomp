@@ -55,7 +55,7 @@ public:
 	virtual void vfn_0x38_007C7370();
 	virtual void vfn_0x3c_007C7370();
 	virtual void vfn_0x40_007C7370();
-	virtual void GetSortBias(uint32_t *bias);                 // 0x44
+	virtual void GetSortValue(uint32_t *bias);                 // 0x44
 };
 
 struct SC4QuadGridElement_007C7370
@@ -181,7 +181,7 @@ void cSC43DRender_007C7370::DrawModels()
 						cModelDrawKey_007C7370 key;
 						key.Set(element, plane);
 						uint32_t bias;
-						element->mModel->GetSortBias(&bias);
+						element->mModel->GetSortValue(&bias);
 						key.mDepth = (bias << 16) + ((bias & 0xffff0000) + key.mDepth);
 						mDrawLists[0].push_back(key);
 					}

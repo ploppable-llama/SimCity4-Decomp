@@ -30,7 +30,7 @@ struct LV_006BE3B0 {
     P(0,4) char m4; P(5,0xc) char mc; P(0xd,0x14) Notif_006BE3B0* m14; AR_006BE3B0* m18; AR_006BE3B0* m1c; AR_006BE3B0* m20; Map_006BE3B0* m24; Map_006BE3B0* m28; Map_006BE3B0* m2c; Map_006BE3B0* m30; P(0x34,0x38)
     int m38; It* m3c; It* m40; P(0x44,0x50) Vec_006BE3B0 m50; int m5c; P(0x60,0x7c) unsigned char m7c;
     void FUN_006be110_006BE3B0();
-    char FUN_006be3b0();
+    char Init();
 };
 #define NEWMAP_006BE3B0(VT, VT2, K) \
     { \
@@ -52,7 +52,7 @@ struct LV_006BE3B0 {
         np = (Map_006BE3B0*)f; \
     }
 #pragma code_seg(".text$006BE3B0")
-char LV_006BE3B0::FUN_006be3b0()
+char LV_006BE3B0::Init()
 {
     int cnt;
     if (!mc)

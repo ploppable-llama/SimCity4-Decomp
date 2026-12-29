@@ -5,7 +5,7 @@ public:
     virtual void vfn_0x8_00505E50();
     virtual void vfn_0xc_00505E50();
     virtual void vfn_0x10_00505E50();
-    virtual bool GetSint8_00505E50(char& v);                     // 0x14
+    virtual bool GetUint8_00505E50(char& v);                     // 0x14
     virtual void vfn_0x18_00505E50();
     virtual bool GetUint16(unsigned short& v);          // 0x1c
     virtual bool GetSint16_00505E50(short& v);                   // 0x20

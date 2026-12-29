@@ -67,7 +67,7 @@ struct cTrafficTrip_004CFB30
 class cISC4TrafficSource_004CFB30 : public cIGZUnknown
 {
 public:
-	virtual const std::list<cTrafficTrip_004CFB30> &GetTrips() = 0;   // +0x0c
+	virtual const std::list<cTrafficTrip_004CFB30> &GetTripDataList() = 0;   // +0x0c
 };
 
 class cISC4Lot_004CFB30 : public cIGZUnknown
@@ -89,7 +89,7 @@ void __stdcall GetTravelVolumeText_004CFB30(cISC4Lot_004CFB30 *occupant, cRZStri
 		cISC4TrafficSource_004CFB30 *trafficSource = occupant->AsTrafficSource();
 		if (trafficSource)
 		{
-			const std::list<cTrafficTrip_004CFB30> &trips = trafficSource->GetTrips();
+			const std::list<cTrafficTrip_004CFB30> &trips = trafficSource->GetTripDataList();
 			uint32_t volumes[kTravelTypeCount];
 			memset(volumes, 0, sizeof(volumes));
 			for (std::list<cTrafficTrip_004CFB30>::const_iterator it = trips.begin(); it != trips.end(); ++it)

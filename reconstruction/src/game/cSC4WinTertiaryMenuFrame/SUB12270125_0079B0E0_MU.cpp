@@ -23,10 +23,10 @@ public:
 	virtual bool Lock(uint32_t flags);   // 0x18
 	virtual bool Unlock(uint32_t flags);   // 0x1c
 	virtual void vfn_0x20_0079B0E0();
-	virtual int32_t GetWidth();   // 0x24
-	virtual int32_t GetHeight();   // 0x28
+	virtual int32_t Width();   // 0x24
+	virtual int32_t Height();   // 0x28
 	virtual void vfn_0x2c_0079B0E0();
-	virtual const cRZRect *GetArea();   // 0x30
+	virtual const cRZRect *GetBufferArea();   // 0x30
 	virtual void vfn_0x34_0079B0E0();
 	virtual void vfn_0x38_0079B0E0();
 	virtual void vfn_0x3c_0079B0E0();
@@ -43,7 +43,7 @@ public:
 	virtual void vfn_0x68_0079B0E0();
 	virtual void vfn_0x6c_0079B0E0();
 	virtual void vfn_0x70_0079B0E0();
-	virtual bool Blit(cIGZBuffer *image, const cRZRect *source, const cRZRect *target, const cRZRect *clip);   // 0x74
+	virtual bool Blt(cIGZBuffer *image, const cRZRect *source, const cRZRect *target, const cRZRect *clip);   // 0x74
 };
 
 class cIGZGraphicSystem : public cIGZUnknown
@@ -94,7 +94,7 @@ bool cSC4WinTertiaryMenuFrame_0079B0E0::GZPaint()
 	{
 		cIGZGraphicSystem *graphicSystem = RZGetGraphicSystem();
 		mFlags = 0;
-		if (!mFrame || mFrame->GetWidth() != mWindowArea.Width() || mFrame->GetHeight() != mWindowArea.Height())
+		if (!mFrame || mFrame->Width() != mWindowArea.Width() || mFrame->Height() != mWindowArea.Height())
 		{
 			if (graphicSystem)
 				graphicSystem->CreateBuffer(mFrame.AsPPVoid());
@@ -132,24 +132,24 @@ bool cSC4WinTertiaryMenuFrame_0079B0E0::GZPaint()
 				}
 			}
 			// (the rects are temporaries of each call: the original loads mFrame before it computes them)
-			mFrame->Blit(mImage, &cRZRect(upX, 0, upX + mEdgeWidth, mEdgeHeight),
+			mFrame->Blt(mImage, &cRZRect(upX, 0, upX + mEdgeWidth, mEdgeHeight),
 				&cRZRect(mWindowArea.right - mWindowArea.left - mEdgeWidth, 0, mWindowArea.Width(), mEdgeHeight), 0);
 			RZDrawBltTiled_0079B0E0(mFrame, mImage,
 				&cRZRect(middleX, mEdgeHeight, middleX + mEdgeWidth, mEdgeHeight + mMiddleHeight),
 				&cRZRect(mWindowArea.right - mWindowArea.left - mEdgeWidth, mEdgeHeight, mWindowArea.Width(),
 					mWindowArea.Height() - mEdgeHeight), 0, 0, 0);
-			mFrame->Blit(mImage,
+			mFrame->Blt(mImage,
 				&cRZRect(downX, mEdgeHeight + mMiddleHeight, downX + mEdgeWidth, mEdgeHeight * 2 + mMiddleHeight),
 				&cRZRect(mWindowArea.right - mWindowArea.left - mEdgeWidth, mWindowArea.Height() - mEdgeHeight,
 					mWindowArea.Width(), mWindowArea.Height()), 0);
-			mFrame->Blit(mImage, &cRZRect(0, 0, mPointerWidth, mPointerHeight),
+			mFrame->Blt(mImage, &cRZRect(0, 0, mPointerWidth, mPointerHeight),
 				&cRZRect(0, mPointerTop, mPointerWidth, mPointerTop + mPointerHeight), 0);
 			mFrame->Unlock(0x8010);
 		}
 	}
 	if (mFrame && mBuffer->Lock(0x8010))
 	{
-		mBuffer->Blit(mFrame, mFrame->GetArea(), &mArea, 0);
+		mBuffer->Blt(mFrame, mFrame->GetBufferArea(), &mArea, 0);
 		mBuffer->Unlock(0x8010);
 	}
 	return true;

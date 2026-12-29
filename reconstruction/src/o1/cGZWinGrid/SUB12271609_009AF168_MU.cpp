@@ -177,7 +177,7 @@ class cIGZCursor : public cIGZUnknown
 public:
 	virtual void Unused03() = 0;
 	virtual void Unused04() = 0;
-	virtual void Show(bool show) = 0;   // slot 5
+	virtual void SetCursor(bool show) = 0;   // slot 5
 };
 
 class cIGZCursorManager : public cIGZUnknown
@@ -259,10 +259,10 @@ class cIGZBuffer;
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	virtual void CreateSurface(cIGZWinSurface **surface) = 0;   // slot 3
+	virtual void CreateBuffer(cIGZWinSurface **surface) = 0;   // slot 3
 	virtual void Unused04() = 0; virtual void Unused05() = 0;
 	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual cIGZBuffer *GetScreenBuffer() = 0;   // slot 8
+	virtual cIGZBuffer *ActiveDrawBuffer() = 0;   // slot 8
 	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
 	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
 	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
@@ -272,9 +272,9 @@ public:
 	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
 	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
 	virtual void Unused33() = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
 	virtual void Unused35() = 0;
-	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
+	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
 };
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
@@ -365,7 +365,7 @@ public:
 	virtual void Unlock(uint32_t flags) = 0;   // slot 7
 	virtual void Unused08() = 0;
 	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual const cRZRect *GetArea() = 0;   // slot 12
+	virtual const cRZRect *GetBufferArea() = 0;   // slot 12
 	virtual void Unused13() = 0; virtual void Unused14() = 0;
 	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
 	virtual void Unused18() = 0; virtual void Unused19() = 0;
@@ -373,8 +373,8 @@ public:
 	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
 	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
 	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
-	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
+	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
 };
 
 class cIGZWin : public cIGZUnknown
@@ -1344,7 +1344,7 @@ bool cGZWinGrid_009AF168::GZPaint()
 	if (flags & 0x100)
 	{
 		if (backgroundBitmap)
-			member6C->BltTiled(backgroundBitmap, *backgroundBitmap->GetArea(), rect24, 0, 0);
+			member6C->BltTiled(backgroundBitmap, *backgroundBitmap->GetBufferArea(), rect24, 0, 0);
 		else
 		{
 			member6C->SetColor(GetFillColorRGB());
@@ -1613,7 +1613,7 @@ bool cGZWinGrid_009AF168::GZPaint()
 		{
 			member6C->PushState();
 			member6C->Clip(corner);
-			member6C->BltTiled(backgroundBitmap, *backgroundBitmap->GetArea(), rect24, 0, 0);
+			member6C->BltTiled(backgroundBitmap, *backgroundBitmap->GetBufferArea(), rect24, 0, 0);
 			member6C->PopState();
 		}
 		else

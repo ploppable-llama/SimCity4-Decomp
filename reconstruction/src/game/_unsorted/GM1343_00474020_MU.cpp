@@ -4,9 +4,9 @@ typedef unsigned unsigned char undefined; typedef unsigned char undefined1; type
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong_00474020; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10_00474020;
-undefined4  FUN_00473bb0_00474020(int arg1);
+undefined4  GetParentNodeEntry_00473BB0_00474020(int arg1);
 undefined4  FUN_00473bd0_00474020(undefined4 arg1, undefined4 *arg2);
-uint __fastcall FUN_00473ce0_00474020(undefined4 arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4);
+uint __fastcall DoValueExchange_00473CE0_00474020(undefined4 arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4);
 int FUN_00473df0_00474020(...);
 undefined4  FUN_00473e60_00474020(int *arg1, code *arg2, undefined4 arg3);
 undefined4 __fastcall FUN_00473fb0_00474020(int arg1, int _edx, int *arg2);

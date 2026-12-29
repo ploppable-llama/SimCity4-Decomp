@@ -241,7 +241,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Removing unreachable block (ram,0x0070b3d9) */ char __fastcall FUN_0070b210(int arg1);
+/* WARNING: Removing unreachable block (ram,0x0070b3d9) */ char __fastcall Shutdown_0070B210(int arg1);
 uint FUN_005e5620(...);
 uint FUN_00704a50(...);
 uint FUN_00705d10(...);
@@ -281,7 +281,7 @@ __forceinline char *Erase7(int base, char *first, char *last)
 }
 #define REL7(o) if (*(int **)(arg1 + (o)) != 0) { VC0(*(int **)(arg1 + (o)),2); *(int *)(arg1 + (o)) = 0; }
 #pragma code_seg(".text$0070B210")
-char __fastcall FUN_0070b210(int arg1)
+char __fastcall Shutdown_0070B210(int arg1)
 {
     // KEEP-WORSE
     if (*(char *)(arg1 + 0xc) != '\0')

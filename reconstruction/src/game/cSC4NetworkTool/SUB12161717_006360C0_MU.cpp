@@ -35,7 +35,7 @@ struct cSC4LotBounds_006360C0 {
 };
 struct cISC4Lot_006360C0 {
     V4 V4 V4 V1 V1
-    virtual void GetBoundingBox(cSC4LotBounds_006360C0 *bounds); // +0x38
+    virtual void GetBoundingRect(cSC4LotBounds_006360C0 *bounds); // +0x38
 };
 struct cISC4LotManager_006360C0 {
     V4 V1 V1
@@ -67,7 +67,7 @@ void cSC4NetworkTool_006360C0::InsertRangeConstraintsForCell(int cell)
             return;
         }
         cSC4LotBounds_006360C0 bounds;
-        lot->GetBoundingBox(&bounds);
+        lot->GetBoundingRect(&bounds);
         unsigned mask = 0;
         int i;
         for (i = 0; i < 13; i++)

@@ -12,7 +12,7 @@ public:
 	virtual void vfn_0x60_005348C0(); virtual void vfn_0x64_005348C0(); virtual void vfn_0x68_005348C0(); virtual void vfn_0x6C_005348C0();
 	virtual void vfn_0x70_005348C0();
 	virtual float GetSeaLevel();                         // +0x74
-	virtual float GetAltitude(float x, float z);         // +0x78
+	virtual float GetWaterLevel(float x, float z);         // +0x78
 };
 
 struct cS3DVector3_005348C0
@@ -46,7 +46,7 @@ public:
 	virtual void vfn_0x50_005348C0(); virtual void vfn_0x54_005348C0(); virtual void vfn_0x58_005348C0(); virtual void vfn_0x5C_005348C0();
 	virtual void vfn_0x60_005348C0(); virtual void vfn_0x64_005348C0(); virtual void vfn_0x68_005348C0(); virtual void vfn_0x6C_005348C0();
 	virtual void vfn_0x70_005348C0();
-	virtual void GetOccupantAt(cISC4Occupant_005348C0 **out, float x, float z, unsigned long type);   // +0x74
+	virtual void GetFirstOccupantByPosition(cISC4Occupant_005348C0 **out, float x, float z, unsigned long type);   // +0x74
 };
 
 extern cISTETerrain_005348C0 *gTerrain_005348C0;         // 0x00B43CF4
@@ -111,7 +111,7 @@ void cSC4Helicopter_005348C0::MoveYReal(cFlightState_005348C0 *state, float dt)
 	if (inBounds)
 	{
 		cISC4Occupant_005348C0 *building = 0;
-		gOccupantManager_005348C0->GetOccupantAt(&building, mPosition.x, mPosition.z, 0x278128A0);
+		gOccupantManager_005348C0->GetFirstOccupantByPosition(&building, mPosition.x, mPosition.z, 0x278128A0);
 		if (building)
 		{
 			cS3DVector3_005348C0 low, high;
@@ -120,7 +120,7 @@ void cSC4Helicopter_005348C0::MoveYReal(cFlightState_005348C0 *state, float dt)
 			building->Release();
 		}
 	}
-	float surface = inBounds ? terrain->GetAltitude(mPosition.x, mPosition.z) : terrain->GetSeaLevel();
+	float surface = inBounds ? terrain->GetWaterLevel(mPosition.x, mPosition.z) : terrain->GetSeaLevel();
 	state->isBelowSurface = surface > altitude;
 
 	if (state->phase == 5 || state->phase == 6)

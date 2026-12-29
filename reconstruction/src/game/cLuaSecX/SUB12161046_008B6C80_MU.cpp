@@ -34,7 +34,7 @@ public:
 	virtual void vfn_0x20_008B6C80();
 	virtual void vfn_0x24_008B6C80();
 	virtual void vfn_0x28_008B6C80();
-	virtual bool IsAttached();   // slot 11
+	virtual bool IsValid();   // slot 11
 	int tag;
 	lua_State_008B6C80 *L;
 };
@@ -49,13 +49,13 @@ public:
 class cGZLua5Thread_008B6C80 : public cLuaMainBase_008B6C80, public cSCLua_008B6C80
 {
 public:
-	bool IsAttached();
+	bool IsValid();
 };
 
 __forceinline cSCLua_008B6C80 *LuaHostOf_008B6C80(lua_State_008B6C80 *L) { return ((cSCLua_008B6C80 **)L)[-1]; }
 
 #pragma code_seg(".text$008B6C80")
-bool cGZLua5Thread_008B6C80::IsAttached()
+bool cGZLua5Thread_008B6C80::IsValid()
 {
     cFPUGuard_008B6C80 guard;
     bool r;

@@ -60,7 +60,7 @@ struct T373b_004766F0 {
     char F_004766F0();
 };
 #pragma code_seg(".text$004766F0")
-char __fastcall F373_004766F0_004766F0(T373b_004766F0 *t)
+char __fastcall Init_004766F0(T373b_004766F0 *t)
 {
     Sv373c_004766F0 *s = DAT_00b43ccc_004766F0;
     s->Reg(t ? &t->x4 : 0, 0x89efa536);

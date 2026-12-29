@@ -15,7 +15,7 @@ int FUN_004e6d20(...);
 int FUN_004e6fd0(...);
 int FUN_004e7290(...);
 void __fastcall FUN_004e7660(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_004e76b0(int arg1, int _edx, undefined4 *arg2);
+void __fastcall GetAveragePosition_004E76B0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_004e78e0(int arg1);
 int __fastcall FUN_004e7a60(int arg1);
 int FUN_004e8230(...);
@@ -130,7 +130,7 @@ undefined4  FUN_004eaaa0(int arg1, int *arg2);
 void __fastcall FUN_004eaae0(int arg1);
 
 #pragma code_seg(".text$004E76B0")
-void __fastcall FUN_004e76b0(int arg1, int _edx, undefined4 *arg2)
+void __fastcall GetAveragePosition_004E76B0(int arg1, int _edx, undefined4 *arg2)
 {
   *arg2 = *(undefined4 *)(arg1 + 200);
   arg2[1] = *(undefined4 *)(arg1 + 0xcc);

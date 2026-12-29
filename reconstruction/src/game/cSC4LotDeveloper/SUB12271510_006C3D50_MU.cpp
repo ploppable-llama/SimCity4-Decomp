@@ -15,7 +15,7 @@ public:
 	virtual void vfn_0xf0_006C3D50(); virtual void vfn_0xf4_006C3D50(); virtual void vfn_0xf8_006C3D50(); virtual void vfn_0xfc_006C3D50(); virtual void vfn_0x100_006C3D50(); virtual void vfn_0x104_006C3D50();
 	virtual void vfn_0x108_006C3D50(); virtual void vfn_0x10c_006C3D50(); virtual void vfn_0x110_006C3D50(); virtual void vfn_0x114_006C3D50(); virtual void vfn_0x118_006C3D50(); virtual void vfn_0x11c_006C3D50();
 	virtual void vfn_0x120_006C3D50();
-	virtual int *RefValue();   // +0x124
+	virtual int *AsUint32();   // +0x124
 };
 
 class cISCProperty_006C3D50
@@ -73,7 +73,7 @@ public:
 	virtual int GetWealthType(int developerType);   // +0x7c
 	virtual void vfn_0x80_006C3D50(); virtual void vfn_0x84_006C3D50(); virtual void vfn_0x88_006C3D50(); virtual void vfn_0x8c_006C3D50(); virtual void vfn_0x90_006C3D50(); virtual void vfn_0x94_006C3D50();
 	virtual void vfn_0x98_006C3D50();
-	virtual SC4BuildingInfo_006C3D50 *GetBuildingInfo(int buildingType);   // +0x9c
+	virtual SC4BuildingInfo_006C3D50 *GetBuildingProfile(int buildingType);   // +0x9c
 };
 
 class cSC4LotDeveloper_006C3D50
@@ -89,13 +89,13 @@ public:
 void cSC4LotDeveloper_006C3D50::ReoccupyBuilding(cISC4Lot_006C3D50 *lot, int developerType)
 {
 	int buildingType = lot->GetBuildingType(false);
-	SC4BuildingInfo_006C3D50 *info = buildingDevelopmentSimulator->GetBuildingInfo(buildingType);
+	SC4BuildingInfo_006C3D50 *info = buildingDevelopmentSimulator->GetBuildingProfile(buildingType);
 	int wealth = buildingDevelopmentSimulator->GetWealthType(developerType);
 	int wealthDrop = info->wealth - wealth;
 
 	int condition;
 	cISCProperty_006C3D50 *property = lot->AsPropertyHolder()->GetProperty(0xe999b11f);
-	if (property && *property->GetPropertyValue()->RefValue() != 0)
+	if (property && *property->GetPropertyValue()->AsUint32() != 0)
 		condition = 1;
 	else
 		condition = 0;

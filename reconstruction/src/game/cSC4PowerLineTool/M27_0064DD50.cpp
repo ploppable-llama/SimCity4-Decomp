@@ -42,7 +42,7 @@ void  FUN_0064e340();
 int FUN_0064e380(...);
 int FUN_0064e920(...);
 int FUN_0064e990(...);
-undefined1 __fastcall FUN_0064f0d0(int arg1);
+undefined1 __fastcall Shutdown_0064F0D0(int arg1);
 int __fastcall FUN_0064f0f0(int arg1);
 void  FUN_0064f140(int arg1, int arg2);
 int __fastcall FUN_0064f230(int arg1, int _edx, int arg2, int arg3);
@@ -242,7 +242,7 @@ undefined4  FUN_0064dd50()
 }
 
 #pragma code_seg(".text$0064F0D0")
-undefined1 __fastcall FUN_0064f0d0(int arg1)
+undefined1 __fastcall Shutdown_0064F0D0(int arg1)
 {
   undefined1 u1;
   

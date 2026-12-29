@@ -148,7 +148,7 @@ public:
 class cIGZPersistSurveyorWriter : public cIGZPersistWriter
 {
 public:
-	virtual void Reset() = 0;                                                           // +0x74
+	virtual void Clear() = 0;                                                           // +0x74
 	virtual cIGZPersistResource2 *Resource() = 0;                                       // +0x78
 	// (names kept from the integrated w14 file; from the vtable and the callers the
 	// object-ref methods are slots 31-33 and the dependent-resource ones 34-36)
@@ -202,7 +202,7 @@ public:
 	virtual void WriteTypeInfo(cGZPersistTypeInfo const &info);
 	virtual cIGZOStream *OutputStream();
 
-	virtual void Reset();
+	virtual void Clear();
 	virtual cIGZPersistResource2 *Resource();
 	virtual uint32_t NumDependentResources();
 	virtual cIGZPersistResource2 *DependentResource(uint32_t index);
@@ -257,7 +257,7 @@ cGZPersistSurveyorWriter::~cGZPersistSurveyorWriter()
 }
 
 #pragma code_seg(".text$0098178F")
-void cGZPersistSurveyorWriter::Reset()
+void cGZPersistSurveyorWriter::Clear()
 {
 	resource = 0;
 	objectRefs.clear();
@@ -311,7 +311,7 @@ void cGZPersistSurveyorWriter::AddDependentResource(cIGZPersistResource2 *res)
 #pragma code_seg(".text$00981943")
 void cGZPersistSurveyorWriter::WriteRoot(cIGZPersistResource2 const *root, cIGZOStream *s)
 {
-	Reset();
+	Clear();
 	resource = (cIGZPersistResource2 *)root;
 	AddObjectRef((cIGZPersistResource2 *)root);
 	for (uint32_t i = 0; i < objectRefs.size(); i++)

@@ -16,7 +16,7 @@ struct cISC4Lot_006C8AB0
 	virtual unsigned GetFlags();                              // +0x30
 	virtual void SetFlags(unsigned flags);                    // +0x34
 	virtual void GetBoundingRect(cRZRect *area);              // +0x38
-	virtual void GetPosition(cS3DVector3_006C8AB0 *position);          // +0x3c
+	virtual void GetCenter(cS3DVector3_006C8AB0 *position);          // +0x3c
 	virtual float GetAltitude();                              // +0x40
 	virtual void SetAltitude(float altitude);                 // +0x44
 	V4 V1
@@ -48,7 +48,7 @@ struct cSC4LotDeveloper_006C8AB0
 bool cSC4LotDeveloper_006C8AB0::AddLotFoundation(cISC4Lot_006C8AB0 *lot, int type, bool keepAltitude, bool levelTerrain, bool addWalls)
 {
 	cS3DVector3_006C8AB0 position;
-	lot->GetPosition(&position);
+	lot->GetCenter(&position);
 	cRZRect area;
 	lot->GetBoundingRect(&area);
 	int facing = lot->GetFacing();

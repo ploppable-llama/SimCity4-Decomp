@@ -137,7 +137,7 @@ public:
 	virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0; virtual void S62() = 0;
 	virtual void S63() = 0; virtual void S64() = 0; virtual void S65() = 0; virtual void S66() = 0;
 	virtual void S67() = 0; virtual void S68() = 0;
-	virtual void PushObject(cIGZUnknown *obj, int tag) = 0;   // +0x114
+	virtual void PushUserData(cIGZUnknown *obj, int tag) = 0;   // +0x114
 	virtual void S70() = 0; virtual void S71() = 0; virtual void S72() = 0;
 	virtual bool S73(int index) = 0;                       // +0x124
 };

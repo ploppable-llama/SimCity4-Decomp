@@ -13,8 +13,8 @@ cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00435840
 {
 	virtual void vfn_0x00_00435840(); virtual void vfn_0x04_00435840(); virtual void vfn_0x08_00435840();
-	virtual void *Alloc(uint32_t size);
-	virtual void Free(void *block);
+	virtual void *Allocate(uint32_t size);
+	virtual void Deallocate(void *block);
 };
 struct cAllocatorHolder_00435840 { cIGZAllocatorService_00435840 *p; ~cAllocatorHolder_00435840(); };   // 0x411870
 extern cIGZAllocatorService_00435840 *gOccupantListAllocService_00435840;                        // 0xB207E4
@@ -44,8 +44,8 @@ public:
 		}
 		return gOccupantListAllocService_00435840;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00435840()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00435840()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00435840()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00435840()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -136,7 +136,7 @@ public:
 	virtual bool GetOccupants(OccupantList_00435840 &occupants, const cCellPoint_00435840 &min, const cCellPoint_00435840 &max, int32_t unknown, int32_t limit);   // +0xa0
 	virtual void vfn_0xA4_00435840(); virtual void vfn_0xA8_00435840(); virtual void vfn_0xAC_00435840(); virtual void vfn_0xB0_00435840();
 	virtual void vfn_0xB4_00435840(); virtual void vfn_0xB8_00435840(); virtual void vfn_0xBC_00435840();
-	virtual void ReleaseOccupants(OccupantList_00435840 &occupants);         // +0xc0
+	virtual void ReleaseOccupantList(OccupantList_00435840 &occupants);         // +0xc0
 };
 extern cISC4OccupantManager_00435840 *gOccupantManager_00435840;                         // 0xB43D0C
 
@@ -478,7 +478,7 @@ bool cSC4MySimDispatch_00435840::switchTravel()
 					break;
 				}
 			}
-			manager->ReleaseOccupants(stops);
+			manager->ReleaseOccupantList(stops);
 			stops.clear();
 		}
 		if (currentLocation.occupant)
@@ -523,7 +523,7 @@ bool cSC4MySimDispatch_00435840::switchTravel()
 						break;
 					}
 				}
-				occupantManager->ReleaseOccupants(occupants);
+				occupantManager->ReleaseOccupantList(occupants);
 				occupants.clear();
 			}
 		}

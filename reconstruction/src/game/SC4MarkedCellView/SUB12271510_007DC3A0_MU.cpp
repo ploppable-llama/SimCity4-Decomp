@@ -14,7 +14,7 @@ struct cISTETerrain_007DC3A0
 	virtual uint32_t CellCountX();                 // +0x1c
 	virtual uint32_t CellCountZ();                 // +0x20
 	virtual void vfn_0x24_007DC3A0(); virtual void vfn_0x28_007DC3A0(); virtual void vfn_0x2c_007DC3A0();
-	virtual float GetVertexAltitude(int vertex);      // +0x30
+	virtual float GetAltitude(int vertex);      // +0x30
 	virtual void vfn_0x34_007DC3A0(); virtual void vfn_0x38_007DC3A0(); virtual void vfn_0x3c_007DC3A0(); virtual void vfn_0x40_007DC3A0(); virtual void vfn_0x44_007DC3A0(); virtual void vfn_0x48_007DC3A0(); virtual void vfn_0x4c_007DC3A0(); virtual void vfn_0x50_007DC3A0(); virtual void vfn_0x54_007DC3A0(); virtual void vfn_0x58_007DC3A0(); virtual void vfn_0x5c_007DC3A0(); virtual void vfn_0x60_007DC3A0(); virtual void vfn_0x64_007DC3A0(); virtual void vfn_0x68_007DC3A0(); virtual void vfn_0x6c_007DC3A0(); virtual void vfn_0x70_007DC3A0(); virtual void vfn_0x74_007DC3A0(); virtual void vfn_0x78_007DC3A0();
 	virtual float GetWaterLevel(int vertex); // +0x7c
 	virtual void vfn_0x80_007DC3A0(); virtual void vfn_0x84_007DC3A0(); virtual void vfn_0x88_007DC3A0(); virtual void vfn_0x8c_007DC3A0(); virtual void vfn_0x90_007DC3A0(); virtual void vfn_0x94_007DC3A0(); virtual void vfn_0x98_007DC3A0(); virtual void vfn_0x9c_007DC3A0(); virtual void vfn_0xa0(); virtual void vfn_0xa4_007DC3A0(); virtual void vfn_0xa8_007DC3A0(); virtual void vfn_0xac_007DC3A0(); virtual void vfn_0xb0_007DC3A0(); virtual void vfn_0xb4_007DC3A0(); virtual void vfn_0xb8_007DC3A0(); virtual void vfn_0xbc_007DC3A0(); virtual void vfn_0xc0_007DC3A0(); virtual void vfn_0xc4_007DC3A0(); virtual void vfn_0xc8_007DC3A0(); virtual void vfn_0xcc_007DC3A0(); virtual void vfn_0xd0_007DC3A0(); virtual void vfn_0xd4_007DC3A0(); virtual void vfn_0xd8_007DC3A0(); virtual void vfn_0xdc_007DC3A0(); virtual void vfn_0xe0_007DC3A0(); virtual void vfn_0xe4_007DC3A0(); virtual void vfn_0xe8_007DC3A0(); virtual void vfn_0xec_007DC3A0(); virtual void vfn_0xf0_007DC3A0(); virtual void vfn_0xf4_007DC3A0(); virtual void vfn_0xf8_007DC3A0(); virtual void vfn_0xfc_007DC3A0(); virtual void vfn_0x100_007DC3A0(); virtual void vfn_0x104_007DC3A0(); virtual void vfn_0x108_007DC3A0(); virtual void vfn_0x10c_007DC3A0(); virtual void vfn_0x110_007DC3A0(); virtual void vfn_0x114_007DC3A0();
@@ -128,7 +128,7 @@ void SC4MarkedCellView_007DC3A0::DrawCells(SC4DrawContext_007DC3A0 *context, con
 					vertices[vertexCount + j].x = x + kCornerOffsets[j][0];
 					vertices[vertexCount + j].z = z + kCornerOffsets[j][1];
 					vertex += vertexStep[j];
-					vertices[vertexCount + j].y = terrain->GetVertexAltitude(vertex);
+					vertices[vertexCount + j].y = terrain->GetAltitude(vertex);
 					if (keepAboveWater)
 					{
 						float waterAltitude = terrain->GetWaterLevel(vertex);
@@ -214,7 +214,7 @@ void SC4MarkedCellView_007DC3A0::DrawCells(SC4DrawContext_007DC3A0 *context, con
 				int vertexX = FloorToInt_007DC3A0(x * 0.0625f);
 				int vertexZ = FloorToInt_007DC3A0(z * 0.0625f);
 				int vertex = vertexZ * columns + vertexX;
-				vertices[vertexCount + j].y = terrain->GetVertexAltitude(vertex);
+				vertices[vertexCount + j].y = terrain->GetAltitude(vertex);
 				if (keepAboveWater)
 				{
 					float waterAltitude = terrain->GetWaterLevel(vertex);

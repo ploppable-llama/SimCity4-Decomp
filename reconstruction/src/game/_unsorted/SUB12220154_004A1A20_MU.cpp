@@ -19,7 +19,7 @@ struct cISC4Occupant_004A1A20 {
     virtual void vfn_0x30_004A1A20(); virtual void vfn_0x34_004A1A20(); virtual void vfn_0x38_004A1A20(); virtual void vfn_0x3c_004A1A20();
     virtual void vfn_0x40_004A1A20(); virtual void vfn_0x44_004A1A20(); virtual void vfn_0x48_004A1A20(); virtual void vfn_0x4c_004A1A20();
     virtual void vfn_0x50_004A1A20(); virtual void vfn_0x54_004A1A20(); virtual void vfn_0x58_004A1A20(); virtual void vfn_0x5c_004A1A20(); virtual void vfn_0x60_004A1A20();
-    virtual bool GetCellRect(unsigned char *rect);
+    virtual bool GetOccupantManagerBBox(unsigned char *rect);
 };
 bool __cdecl ReadGZSerialObject_004A1A20(cIGZSerial_004A1A20 *stream, unsigned iid, void **object, int flags);   // 0x5d9730
 typedef std::list<unsigned> Cell_004A1A20;
@@ -89,7 +89,7 @@ bool cSC4OccupantManager_004A1A20::Read(cIGZSerial_004A1A20 *stream)
                     if (ReadGZSerialObject_004A1A20(stream, 0x26bb767e, (void **)&occupant, 0)) {
                         unsigned char rect[4];
                         bool singleCell = false;
-                        if (occupant->GetCellRect(rect)) {
+                        if (occupant->GetOccupantManagerBBox(rect)) {
                             if (rect[2] > rect[0] || rect[3] > rect[1])
                                 singleCell = false;
                             else

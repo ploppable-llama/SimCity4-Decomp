@@ -91,23 +91,23 @@ public:
 class cI5DD9D787_00945D1A : public cIGZUnknown
 {
 public:
-	virtual cBDD9D7A5Data_00945D1A *GetData_00945D1A() = 0;
-	virtual bool SetData_00945D1A(cBDD9D7A5Data_00945D1A *data) = 0;
+	virtual cBDD9D7A5Data_00945D1A *GetCell_00945D1A() = 0;
+	virtual bool SetCell_00945D1A(cBDD9D7A5Data_00945D1A *data) = 0;
 	virtual bool Start() = 0;
 	virtual void Update_00945D1A() = 0;
 	virtual bool Stop() = 0;
-	virtual bool Reset() = 0;
-	virtual bool SetVolume_00945D1A(int32_t volume) = 0;
+	virtual bool Kill() = 0;
+	virtual bool SetVol_00945D1A(int32_t volume) = 0;
 	virtual bool Check() = 0;
 	virtual bool IsPlaying_00945D1A() = 0;
-	virtual bool IsBlocked_00945D1A() = 0;
-	virtual void SetBlocked_00945D1A(bool blocked) = 0;
+	virtual bool IsDead_00945D1A() = 0;
+	virtual void SetDead_00945D1A(bool blocked) = 0;
 	virtual void UpdatePosition_00945D1A() = 0;
-	virtual bool SetFlag(bool flag) = 0;
-	virtual bool SetValues_00945D1A(int32_t a, int32_t b, int32_t c) = 0;
-	virtual bool SetRange_00945D1A(int32_t a, int32_t b) = 0;
-	virtual void SetObject_00945D1A(cIGZUnknown *object) = 0;
-	virtual bool GetFlag() = 0;
+	virtual bool SetHeadRelative(bool flag) = 0;
+	virtual bool Set3DPosition_00945D1A(int32_t a, int32_t b, int32_t c) = 0;
+	virtual bool SetMinMaxDistance_00945D1A(int32_t a, int32_t b) = 0;
+	virtual void SetExternalSoundSystemInterface_00945D1A(cIGZUnknown *object) = 0;
+	virtual bool GetHeadRelative() = 0;
 	virtual int32_t GetValueA_00945D1A() = 0;
 	virtual int32_t GetValueB_00945D1A() = 0;
 	virtual int32_t GetValueC_00945D1A() = 0;
@@ -203,23 +203,23 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual cBDD9D7A5Data_00945D1A *GetData_00945D1A();
-	virtual bool SetData_00945D1A(cBDD9D7A5Data_00945D1A *data);
+	virtual cBDD9D7A5Data_00945D1A *GetCell_00945D1A();
+	virtual bool SetCell_00945D1A(cBDD9D7A5Data_00945D1A *data);
 	virtual bool Start();
 	virtual void Update_00945D1A();
 	virtual bool Stop();
-	virtual bool Reset();
-	virtual bool SetVolume_00945D1A(int32_t volume);
+	virtual bool Kill();
+	virtual bool SetVol_00945D1A(int32_t volume);
 	virtual bool Check();
 	virtual bool IsPlaying_00945D1A();
-	virtual bool IsBlocked_00945D1A();
-	virtual void SetBlocked_00945D1A(bool blocked);
+	virtual bool IsDead_00945D1A();
+	virtual void SetDead_00945D1A(bool blocked);
 	virtual void UpdatePosition_00945D1A();
-	virtual bool SetFlag(bool flag);
-	virtual bool SetValues_00945D1A(int32_t a, int32_t b, int32_t c);
-	virtual bool SetRange_00945D1A(int32_t a, int32_t b);
-	virtual void SetObject_00945D1A(cIGZUnknown *object);
-	virtual bool GetFlag();
+	virtual bool SetHeadRelative(bool flag);
+	virtual bool Set3DPosition_00945D1A(int32_t a, int32_t b, int32_t c);
+	virtual bool SetMinMaxDistance_00945D1A(int32_t a, int32_t b);
+	virtual void SetExternalSoundSystemInterface_00945D1A(cIGZUnknown *object);
+	virtual bool GetHeadRelative();
 	virtual int32_t GetValueA_00945D1A();
 	virtual int32_t GetValueB_00945D1A();
 	virtual int32_t GetValueC_00945D1A();
@@ -279,7 +279,7 @@ bool cClassBDD9D7A5_00945D1A::Stop()
 				voice->Fade(voice->GetState(), 0, data->loops, 1);
 		}
 		else
-			Reset();
+			Kill();
 		return true;
 	case 3:
 		return true;

@@ -59,10 +59,10 @@ public:
 	virtual unsigned int GetType();                     // +0x10
 	SLOT_0074A470(14) SLOT_0074A470(18) SLOT_0074A470(1c) SLOT_0074A470(20)
 	virtual int GetData1();                             // +0x24
-	virtual cIGZCommandParameters_0074A470 *GetParameters();     // +0x28
+	virtual cIGZCommandParameters_0074A470 *GetVoid1();     // +0x28
 	SLOT_0074A470(2c) SLOT_0074A470(30) SLOT_0074A470(34)
-	virtual int GetTickCount();                         // +0x38
-	virtual void *GetVoid();                            // +0x3c
+	virtual int GetData2();                         // +0x38
+	virtual void *GetVoid2();                            // +0x3c
 };
 class cIGZService000005A4_0074A470
 {
@@ -159,8 +159,8 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
 	default:
 		if (type >= 0xc4a6af0)
 		{
-			cIGZCommandParameters_0074A470 *parameters = message->GetParameters();
-			cIGZCommandResult_0074A470 *result = static_cast<cIGZCommandResult_0074A470 *>(message->GetVoid());
+			cIGZCommandParameters_0074A470 *parameters = message->GetVoid1();
+			cIGZCommandResult_0074A470 *result = static_cast<cIGZCommandResult_0074A470 *>(message->GetVoid2());
 			switch (type)
 			{
 			case 0xc4a6af0:
@@ -285,7 +285,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
 		break;
 	case 0xa6b79602:
 	{
-		int stamp = *static_cast<int *>(message->GetVoid());
+		int stamp = *static_cast<int *>(message->GetVoid2());
 		if (stamp != textureStamp)
 		{
 			textureStamp = stamp;
@@ -297,7 +297,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
 		break;
 	}
 	case 0x86ad10ee:
-		DoAnimationTick_0074A470(message->GetTickCount());
+		DoAnimationTick_0074A470(message->GetData2());
 		break;
 	case 0x66956816:
 	case 0x6716a4e6:

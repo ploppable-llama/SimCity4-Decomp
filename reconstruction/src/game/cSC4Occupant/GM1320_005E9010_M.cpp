@@ -260,7 +260,7 @@ void __fastcall FUN_005e8b70(int *arg1, int _edx, uint arg2);
 void __fastcall FUN_005e8ba0(int *arg1, int _edx, byte arg2);
 void __fastcall FUN_005e8c40(undefined4 *arg1);
 uint __fastcall FUN_005e8d60(int arg1, int _edx, int *arg2);
-void __fastcall FUN_005e9010(int *arg1, int _edx, int arg2, int arg3);
+void __fastcall PostOccupantMessage_005E9010(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_005e90e0(int *arg1, int _edx, int arg2, char arg3);
 undefined4 * __fastcall FUN_005e9220(undefined4 *arg1);
 undefined4 * __fastcall FUN_005e9280(undefined4 *arg1, int _edx, byte arg2);
@@ -347,7 +347,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 #pragma code_seg(".text$005E9010")
 struct C9134d6_5E9010 { int *FUN_009134d6(); };
-void __fastcall FUN_005e9010(int *arg1, int _edx, int arg2, int arg3)
+void __fastcall PostOccupantMessage_005E9010(int *arg1, int _edx, int arg2, int arg3)
 {
     int i2;
     int *pi3;

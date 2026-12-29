@@ -116,7 +116,7 @@ struct cISC4VisualEffect_00528580 : cIGZUnknown {
 	virtual void Start(int mode);                          // +0x0c
 	virtual void Stop(int mode);                           // +0x10
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void SetTransform(const cS3DTransform_00528580 *transform);   // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_00528580 *transform);   // +0x20
 };
 struct cISC4EffectsManager_00528580 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -281,7 +281,7 @@ void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant_00528580 *newTar
 					transform.RotateY(4.712389f);
 					position.y += 10.0f;
 					transform.SetPosition(position);
-					arrowEffect->SetTransform(&transform);
+					arrowEffect->SetSourceTransform(&transform);
 					arrowEffect->Start(0);
 				}
 			}

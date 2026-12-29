@@ -86,14 +86,14 @@ public:
 	virtual int GetDeveloperType(int purpose, int wealth);   // +0x78
 	virtual void vfn_0x7c_006BF800(); virtual void vfn_0x80_006BF800(); virtual void vfn_0x84_006BF800(); virtual void vfn_0x88_006BF800();
 	virtual void vfn_0x8c_006BF800(); virtual void vfn_0x90_006BF800(); virtual void vfn_0x94_006BF800(); virtual void vfn_0x98_006BF800();
-	virtual int *GetPurpose(int zoneType);                   // +0x9c
+	virtual int *GetBuildingProfile(int zoneType);                   // +0x9c
 };
 class cISC4DemandSimulator_006BF800
 {
 public:
 	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_006BF800(); virtual void vfn_0x14_006BF800(); virtual void vfn_0x18_006BF800(); virtual void vfn_0x1c_006BF800();
-	virtual void GetJobFractions(float *jobs, int demandType, int year);   // +0x20
+	virtual void CalculateJobsPerUnitOfDemand(float *jobs, int demandType, int year);   // +0x20
 };
 extern cISC4BuildingDevelopmentSimulator_006BF800 *gDevelopmentSimulator_006BF800;   // 0x00B43D68
 extern cISC4DemandSimulator_006BF800 *gDemandSimulator_006BF800;                     // 0x00B43D74
@@ -117,7 +117,7 @@ public:
 	virtual void vfn_0xbc_006BF800();
 	virtual cISC4BuildingOccupant_006BF800 *GetBuilding_006BF800();      // +0xc0
 	virtual void vfn_0xc4_006BF800(); virtual void vfn_0xc8_006BF800(); virtual void vfn_0xcc_006BF800(); virtual void vfn_0xd0_006BF800();
-	virtual unsigned short GetCapacity_006BF800(int developerType);   // +0xd4
+	virtual unsigned short GetPopulation_006BF800(int developerType);   // +0xd4
 	void GetJobs(float *jobs);
 	char pad_0x04[0x34 - 0x04];
 	cRZAutoRefCount<cISC4LotConfiguration_006BF800> configuration;   // +0x34
@@ -135,12 +135,12 @@ void cSC4Lot_006BF800::GetJobs(float *jobs)
 	if (type)
 	{
 		cISC4BuildingDevelopmentSimulator_006BF800 *simulator = gDevelopmentSimulator_006BF800;
-		int purpose = *simulator->GetPurpose(type);
+		int purpose = *simulator->GetBuildingProfile(type);
 		if (purpose)
 		{
 			int developerType = simulator->GetDeveloperType(purpose, wealth);
-			unsigned short capacity = GetCapacity_006BF800(developerType);
-			gDemandSimulator_006BF800->GetJobFractions(jobs, developerType + 1, 0);
+			unsigned short capacity = GetPopulation_006BF800(developerType);
+			gDemandSimulator_006BF800->CalculateJobsPerUnitOfDemand(jobs, developerType + 1, 0);
 			float count = capacity;
 			jobs[1] *= count;
 			jobs[2] *= count;

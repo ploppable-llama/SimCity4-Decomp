@@ -9,9 +9,9 @@ public:
 	SLOT4_004DC460(0x8) SLOT4_004DC460(0x9) SLOT4_004DC460(0xa) SLOT4_004DC460(0xb) SLOT4_004DC460(0xc) SLOT4_004DC460(0xd) SLOT4_004DC460(0xe) SLOT4_004DC460(0xf)
 	SLOT4_004DC460(0x10) SLOT4_004DC460(0x11) SLOT4_004DC460(0x12) SLOT4_004DC460(0x13) SLOT4_004DC460(0x14) SLOT4_004DC460(0x15) SLOT4_004DC460(0x16) SLOT4_004DC460(0x17)
 	SLOT4_004DC460(0x18) SLOT_004DC460(0x190) SLOT_004DC460(0x194) SLOT_004DC460(0x198)
-	virtual const int *RefSint32();                    // +0x19c
+	virtual const int *RefUint32();                    // +0x19c
 	SLOT_004DC460(0x1a0)
-	virtual const uint32_t *RefUint32();               // +0x1a4
+	virtual const uint32_t *RefSint32();               // +0x1a4
 	SLOT_004DC460(0x1a8) SLOT_004DC460(0x1ac) SLOT_004DC460(0x1b0)
 	virtual const __int64 *RefSint64();                // +0x1b4
 	SLOT_004DC460(0x1b8)
@@ -82,13 +82,13 @@ void cSC4ZoneManager_004DC460::ReadSimulatorTunableValues()
 		cISCPropertyHolder_004DC460 *holder = exemplar->AsISCPropertyHolder();
 		if (cISCProperty_004DC460 *property = holder->GetProperty(0xe94825b2))
 		{
-			const uint32_t *values = property->GetPropertyValue()->RefUint32();
+			const uint32_t *values = property->GetPropertyValue()->RefSint32();
 			for (int i = 0; i < 16; ++i)
 				field_0x11c[i] = values[i];
 		}
 		if (cISCProperty_004DC460 *property = holder->GetProperty(0xe94825b3))
 		{
-			const uint32_t *values = property->GetPropertyValue()->RefUint32();
+			const uint32_t *values = property->GetPropertyValue()->RefSint32();
 			for (int i = 0; i < 16; ++i)
 				field_0x15c[i] = values[i];
 		}
@@ -112,7 +112,7 @@ void cSC4ZoneManager_004DC460::ReadSimulatorTunableValues()
 		}
 		if (cISCProperty_004DC460 *property = holder->GetProperty(0xe94825b6))
 		{
-			const int *values = property->GetPropertyValue()->RefSint32();
+			const int *values = property->GetPropertyValue()->RefUint32();
 			for (int i = 0; i < 16; ++i)
 				field_0x2e0[i] = values[i];
 		}
@@ -120,7 +120,7 @@ void cSC4ZoneManager_004DC460::ReadSimulatorTunableValues()
 		field_0x361 = field_0x360;
 		if (cISCProperty_004DC460 *property = holder->GetProperty(0xe94825b8))
 		{
-			const int *values = property->GetPropertyValue()->RefSint32();
+			const int *values = property->GetPropertyValue()->RefUint32();
 			for (int i = 0; i < 16; ++i)
 				field_0x320[i] = values[i];
 		}

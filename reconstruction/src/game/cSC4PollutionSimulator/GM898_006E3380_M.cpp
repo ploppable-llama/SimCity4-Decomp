@@ -8,9 +8,9 @@ int FUN_006e3190(...);
 void __fastcall FUN_006e31c0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_006e3250(...);
 void __fastcall FUN_006e32e0(int arg1, int _edx, int arg2);
-undefined4 __fastcall FUN_006e3340(int arg1);
-undefined4 __fastcall FUN_006e3360(int arg1, int _edx, int arg2);
-bool __fastcall FUN_006e3380(int arg1, int _edx, int *arg2);
+undefined4 __fastcall GetGarbageSupply_006E3340(int arg1);
+undefined4 __fastcall GetPollutionGrid_006E3360(int arg1, int _edx, int arg2);
+bool __fastcall Write_006E3380(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e3720(int *arg1);
 int __fastcall FUN_006e3bc0(int arg1, int _edx, int *arg2);
 void  FUN_006e3c80(int *arg1, undefined4 arg2, undefined4 arg3);
@@ -21,25 +21,25 @@ int FUN_006e41f0(...);
 int FUN_006e4270(...);
 void __fastcall FUN_006e44b0(int arg1);
 int FUN_006e45f0(...);
-int FUN_006e4c70(...);
+int GetGarbageBuildings_006E4C70(...);
 int FUN_006e4e20(...);
 undefined4  FUN_006e4f10();
-void __fastcall FUN_006e4fa0(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4);
-void __fastcall FUN_006e4fd0(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4);
-void __fastcall FUN_006e5000(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4);
-undefined4  FUN_006e5030();
-undefined4 __fastcall FUN_006e5040(int arg1);
-undefined4  FUN_006e5060();
-undefined4  FUN_006e5070();
-undefined4  FUN_006e5080();
+void __fastcall GetWorstAirTract_006E4FA0(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4);
+void __fastcall GetWorstWaterTract_006E4FD0(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4);
+void __fastcall GetWorstGarbageTract_006E5000(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4);
+undefined4  GetRequesterSatisfactionId_006E5030();
+undefined4 __fastcall GetGarbageCapacity_006E5040(int arg1);
+undefined4  GetMaxAirPollutionLevelForUI_006E5060();
+undefined4  GetMaxWaterPollutionLevelForUI_006E5070();
+undefined4  GetMaxGarbagePollutionLevelForUI_006E5080();
 undefined4  FUN_006e5090();
 void  FUN_006e50a0();
 void  FUN_006e50b0();
 void  FUN_006e50c0();
-int __fastcall FUN_006e50d0(int arg1);
-int __fastcall FUN_006e50f0(int arg1);
-int __fastcall FUN_006e5110(int arg1);
-int __fastcall FUN_006e5130(int arg1);
+int __fastcall GetIncineratorCount_006E50D0(int arg1);
+int __fastcall GetWasteToEnergyBuildingCount_006E50F0(int arg1);
+int __fastcall GetRecyclingCenterCount_006E5110(int arg1);
+int __fastcall GetWaterTreatmentPlantCount_006E5130(int arg1);
 int FUN_006e5150(...);
 int FUN_006e5660(...);
 int FUN_006e56e0(...);
@@ -105,7 +105,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct VSP { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual int s5(unsigned char); virtual void d6(); virtual int s7(unsigned short); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual int s13(double); };
 #pragma code_seg(".text$006E3380")
-bool __fastcall FUN_006e3380(int arg1, int _edx, int *arg2)
+bool __fastcall Write_006E3380(int arg1, int _edx, int *arg2)
 {
 
   undefined4 *pu1;

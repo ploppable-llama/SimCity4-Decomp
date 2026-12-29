@@ -79,7 +79,7 @@ public:
 	virtual void vfn_0x6c_0047CC30();
 	virtual void vfn_0x70_0047CC30();
 	virtual void vfn_0x74_0047CC30();
-	virtual void SetColumns(int count, int width, int flags);   // 0x78
+	virtual void ActLikeAListbox(int count, int width, int flags);   // 0x78
 	virtual void vfn_0x7c_0047CC30();
 	virtual void vfn_0x80_0047CC30();
 	virtual void vfn_0x84_0047CC30();
@@ -90,12 +90,12 @@ public:
 	virtual void vfn_0x98_0047CC30();
 	virtual void vfn_0x9c_0047CC30();
 	virtual void vfn_0xa0_0047CC30();
-	virtual void GetSelectedCells(cGridCell_0047CC30* cells, int& count);   // 0xa4
+	virtual void GetSelections(cGridCell_0047CC30* cells, int& count);   // 0xa4
 	virtual void vfn_0xa8_0047CC30();
 	virtual void vfn_0xac_0047CC30();
-	virtual void SelectCell(int column, int row, bool select);   // 0xb0
+	virtual void AddCellToSelection(int column, int row, bool select);   // 0xb0
 	virtual void vfn_0xb4_0047CC30();
-	virtual void RemoveAllRows();   // 0xb8
+	virtual void ClearSelection();   // 0xb8
 	virtual void vfn_0xbc_0047CC30();
 	virtual void vfn_0xc0_0047CC30();
 	virtual void vfn_0xc4_0047CC30();
@@ -160,10 +160,10 @@ public:
 	virtual void vfn_0x1b0_0047CC30();
 	virtual void vfn_0x1b4_0047CC30();
 	virtual void vfn_0x1b8_0047CC30();
-	virtual void GetCellText(int column, int row, cIGZString& text);   // 0x1bc
-	virtual void SetCellText(int column, int row, const char* text, uint32_t length, bool redraw, int flags);   // 0x1c0
+	virtual void GetCellTextValue(int column, int row, cIGZString& text);   // 0x1bc
+	virtual void SetCellTextValue(int column, int row, const char* text, uint32_t length, bool redraw, int flags);   // 0x1c0
 	virtual void vfn_0x1c4_0047CC30();
-	virtual void SetCellBuffer(int column, int row, class cIGZBuffer* buffer, bool redraw);   // 0x1c8
+	virtual void SetCellBitmap(int column, int row, class cIGZBuffer* buffer, bool redraw);   // 0x1c8
 	virtual void vfn_0x1cc_0047CC30();
 	virtual void vfn_0x1d0_0047CC30();
 	virtual void vfn_0x1d4_0047CC30();
@@ -301,8 +301,8 @@ public:
 	virtual void vfn_0x1c4_0047CC30();
 	virtual void vfn_0x1c8_0047CC30();
 	virtual void vfn_0x1cc_0047CC30();
-	virtual bool AddWinProc(cIGZWinProc_0047CC30* proc);   // 0x1d0
-	virtual bool RemoveWinProc(cIGZWinProc_0047CC30* proc);   // 0x1d4
+	virtual bool AddMessageFilter(cIGZWinProc_0047CC30* proc);   // 0x1d0
+	virtual bool RemoveMessageFilter(cIGZWinProc_0047CC30* proc);   // 0x1d4
 };
 class cIGZWinMgr
 {
@@ -344,11 +344,11 @@ public:
 	virtual void vfn_0x88_0047CC30();
 	virtual void vfn_0x8c_0047CC30();
 	virtual void vfn_0x90_0047CC30();
-	virtual void ReleaseFocus(class cSC4WinLotConfigurationEditor_0047CC30* window);   // 0x94
+	virtual void GZSetFocus(class cSC4WinLotConfigurationEditor_0047CC30* window);   // 0x94
 	virtual void vfn_0x98_0047CC30();
 	virtual void vfn_0x9c_0047CC30();
 	virtual void vfn_0xa0_0047CC30();
-	virtual uint32_t DoModal(cIGZWin* dialog);   // 0xa4
+	virtual uint32_t DoModalWin(cIGZWin* dialog);   // 0xa4
 };
 class cISC4App_0047CC30
 {
@@ -403,8 +403,8 @@ bool cSC4WinLotConfigurationEditor_0047CC30::DoSelectTexturesUI(std::vector<unsi
 		if (dialog->GetChildAs(0x6987b3f9, 0xdaa6b9be, (void**)&grid))
 		{
 			int row = 0;
-			grid->SetColumns(2, 32, 0);
-			grid->RemoveAllRows();
+			grid->ActLikeAListbox(2, 32, 0);
+			grid->ClearSelection();
 			if (!mTextureTypes.empty())
 			{
 				for (uint32_t i = 0; i < mTextureTypes.size(); i++)
@@ -412,36 +412,36 @@ bool cSC4WinLotConfigurationEditor_0047CC30::DoSelectTexturesUI(std::vector<unsi
 					unsigned long texture = mTextureTypes[i];
 					cRZString text;
 					RZSprintf_0047CC30(&text, "0x%08x", texture);
-					grid->SetCellText(0, row, text.data(), text.size(), true, 0);
-					grid->SetCellBuffer(1, row, mTextureBuffers[row], true);
+					grid->SetCellTextValue(0, row, text.data(), text.size(), true, 0);
+					grid->SetCellBitmap(1, row, mTextureBuffers[row], true);
 					if (currentTextures)
 					{
 						// a second variable: at 0x0047CD83 the value goes from ebp to a stack slot of its own for this
 						// call, everything before the call uses ebp
 						unsigned long wanted = texture;
 						if (std::find(currentTextures->begin(), currentTextures->end(), wanted) != currentTextures->end())
-							grid->SelectCell(0, row, true);
+							grid->AddCellToSelection(0, row, true);
 					}
 					row++;
 				}
 			}
 			grid->vfn_0x20c(0, 0, true, gridOption);
-			dialog->AddWinProc(this);
+			dialog->AddMessageFilter(this);
 			gApp_0047CC30->BeginDialog(dialog, true);
-			uint32_t button = mWindowManager->DoModal(dialog);
+			uint32_t button = mWindowManager->DoModalWin(dialog);
 			gApp_0047CC30->EndDialog(dialog);
-			mWindowManager->ReleaseFocus(this);
-			dialog->RemoveWinProc(this);
+			mWindowManager->GZSetFocus(this);
+			dialog->RemoveMessageFilter(this);
 			if (button == 0x42b7c356)
 			{
 				cGridCell_0047CC30 cells[32];
 				int count = 32;
 				accepted = true;
-				grid->GetSelectedCells(cells, count);
+				grid->GetSelections(cells, count);
 				for (int i = 0; i < count; i++)
 				{
 					cRZString text;
-					grid->GetCellText(0, cells[i].row, text);
+					grid->GetCellTextValue(0, cells[i].row, text);
 					unsigned long texture = RZHexToULong_0047CC30(text.c_str());
 					if (texture)
 						chosenTextures->push_back(texture);

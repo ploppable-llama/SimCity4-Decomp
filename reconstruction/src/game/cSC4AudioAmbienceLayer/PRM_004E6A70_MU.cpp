@@ -49,7 +49,7 @@ int FUN_004e6d20_004E6A70(...);
 int FUN_004e6fd0_004E6A70(...);
 int FUN_004e7290_004E6A70(...);
 void __fastcall FUN_004e7660_004E6A70(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_004e76b0_004E6A70(int arg1, int _edx, undefined4 *arg2);
+void __fastcall GetAveragePosition_004E76B0_004E6A70(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_004e78e0_004E6A70(int arg1);
 int __fastcall FUN_004e7a60_004E6A70(int arg1);
 int FUN_004e8230_004E6A70(...);

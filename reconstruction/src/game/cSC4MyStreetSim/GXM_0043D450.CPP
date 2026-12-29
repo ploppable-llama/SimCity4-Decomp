@@ -9,7 +9,7 @@ int FUN_0043bb90(...);
 int FUN_0043bbd0(...);
 undefined4 __fastcall FUN_0043d170(int param_1, int _edx, undefined4 param_2);
 undefined4 __fastcall FUN_0043d3a0(int *param_1);
-void __fastcall FUN_0043d450(int param_1);
+void __fastcall HideLocation_0043D450(int param_1);
 int FUN_0043d520(...);
 int FUN_0043d590(...);
 int FUN_0043d5f0(...);
@@ -39,14 +39,14 @@ int FUN_0043f5a0(...);
 void __fastcall FUN_0043f660(int param_1);
 int FUN_0043f6e0(...);
 int FUN_0043f760(...);
-int FUN_0043f7a0(...);
+int Init_0043F7A0(...);
 int FUN_0043f870(...);
 void  FUN_0043fb60(int *param_1, int *param_2);
 undefined4 __fastcall FUN_0043fc70(int param_1, int _edx, int *param_2);
 int FUN_00408480(...);
 int FUN_004085d0(...);
 int FUN_00408be0(...);
-int FUN_00408c70(...);
+int Init_00408C70(...);
 int FUN_00418a40(...);
 int FUN_00419490(...);
 int FUN_00428590(...);
@@ -143,7 +143,7 @@ struct V5_0043D450 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0043D450*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$0043D450")
-void __fastcall FUN_0043d450(int param_1)
+void __fastcall HideLocation_0043D450(int param_1)
 {
 
   int *piVar1;

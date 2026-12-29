@@ -26,8 +26,8 @@ struct cIGZFramework : cIGZUnknown
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_0060ACD0 : cIGZUnknown
 {
-	virtual void *Alloc(uint32_t size);
-	virtual void Free(void *block);
+	virtual void *Allocate(uint32_t size);
+	virtual void Deallocate(void *block);
 };
 struct AllocHold_0060ACD0 { cIGZAllocatorService_0060ACD0 *p; ~AllocHold_0060ACD0(); };	// 0x411870
 extern cIGZAllocatorService_0060ACD0 *gOccupantListAllocService_0060ACD0;	// 0xB207E4
@@ -58,8 +58,8 @@ public:
 		}
 		return gOccupantListAllocService_0060ACD0;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0060ACD0()->Alloc(n * sizeof(T)); }
-	void deallocate(T *block, size_type) { Service_0060ACD0()->Free(block); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_0060ACD0()->Allocate(n * sizeof(T)); }
+	void deallocate(T *block, size_type) { Service_0060ACD0()->Deallocate(block); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *slot, const T &value) { new (slot) T(value); }
 	void destroy(T *slot) { slot->~T(); }
@@ -122,7 +122,7 @@ struct cISC4OccupantManager_0060ACD0 : cIGZUnknown
 	virtual void vfn_0x3c_0060ACD0(); virtual void vfn_0x40_0060ACD0(); virtual void vfn_0x44_0060ACD0(); virtual void vfn_0x48_0060ACD0(); virtual void vfn_0x4c_0060ACD0(); virtual void vfn_0x50_0060ACD0();
 	virtual void vfn_0x54_0060ACD0(); virtual void vfn_0x58_0060ACD0(); virtual void vfn_0x5c_0060ACD0(); virtual void vfn_0x60_0060ACD0(); virtual void vfn_0x64_0060ACD0(); virtual void vfn_0x68_0060ACD0();
 	virtual void vfn_0x6c_0060ACD0(); virtual void vfn_0x70_0060ACD0(); virtual void vfn_0x74_0060ACD0(); virtual void vfn_0x78_0060ACD0(); virtual void vfn_0x7c_0060ACD0();
-	virtual bool FindOccupant(cISC4Occupant_0060ACD0 **occupant, uint32_t x, uint32_t z, cISC4OccupantFilter_0060ACD0 *filter);	// +0x80
+	virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant_0060ACD0 **occupant, uint32_t x, uint32_t z, cISC4OccupantFilter_0060ACD0 *filter);	// +0x80
 	virtual void vfn_0x84_0060ACD0(); virtual void vfn_0x88_0060ACD0(); virtual void vfn_0x8c_0060ACD0(); virtual void vfn_0x90_0060ACD0(); virtual void vfn_0x94_0060ACD0(); virtual void vfn_0x98_0060ACD0();
 	virtual void vfn_0x9c_0060ACD0(); virtual void vfn_0xa0_0060ACD0();
 	virtual bool GetOccupants(OccupantList_0060ACD0 *occupants, const void *minimum, const void *maximum, uint32_t type, int limit);	// +0xa4
@@ -476,7 +476,7 @@ void cSC4NetworkQuadBuilder_0060ACD0::Build()
 					if (slot != 0)
 					{
 						cRZAutoRefCount<cISC4Occupant_0060ACD0> occupant;
-						if (manager->FindOccupant(&occupant.p, (entry >> 8) & 0xff, entry >> 16, filter))
+						if (manager->GetFirstOccupantByStandardCityCell(&occupant.p, (entry >> 8) & 0xff, entry >> 16, filter))
 						{
 							cRZAutoRefCount<cISC4NetworkSurface_0060ACD0> surface;
 							occupant->QueryInterface(0xa821ef94, (void **)&surface.p);

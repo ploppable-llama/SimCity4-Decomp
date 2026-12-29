@@ -48,9 +48,9 @@ struct cISC4VisualEffect_005AD890
 	virtual void Release();
 	virtual void Start(int mode);
 	virtual void Stop(int mode);
-	virtual bool IsActive();
+	virtual bool IsStarted();
 	virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void SetTransform(cS3DTransform_005AD890 *transform);   // +0x20
+	virtual void SetSourceTransform(cS3DTransform_005AD890 *transform);   // +0x20
 };
 struct cISC4EffectsManager_005AD890 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual bool CreateVisualEffect(const char *name, void **effect); };
 struct cFollowedObject_005AD890 { char p0[0x1c]; cS3DVector3_005AD890 vel; char p28[0x44 - 0x28]; cISC4VisualEffect_005AD890* effect; };
@@ -93,13 +93,13 @@ bool cSC4FakePerspective_005AD890::ApplyFakePerspective(float bias, cCameraView_
                 transform.t = *pos;
                 transform.b = 1;
                 transform.a = 1;
-                effect->SetTransform(&transform);
+                effect->SetSourceTransform(&transform);
                 effect->Start(startMode);
             }
         }
         else
         {
-            if (object->effect && object->effect->IsActive())
+            if (object->effect && object->effect->IsStarted())
             {
                 object->effect->Stop(stopMode);
                 cISC4VisualEffect_005AD890* e = object->effect;

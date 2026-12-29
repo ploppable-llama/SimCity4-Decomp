@@ -62,7 +62,7 @@ class cISModelInstance_0050A310
 {
 public:
 	virtual void vfn_0x00_0050A310(); virtual void vfn_0x04_0050A310(); virtual void vfn_0x08_0050A310(); virtual void vfn_0x0c_0050A310(); virtual void vfn_0x10_0050A310(); virtual void vfn_0x14_0050A310(); virtual void vfn_0x18_0050A310();
-	virtual void GetBoundingBox(cS3DBox3_0050A310 *box);        // +0x1c
+	virtual void GetBounds(cS3DBox3_0050A310 *box);        // +0x1c
 	virtual void vfn_0x20_0050A310();
 	virtual void GetTransform(cS3DTransform_0050A310 *transform);   // +0x24
 };
@@ -111,7 +111,7 @@ cOrientedFootprint_0050A310::cOrientedFootprint_0050A310(cISC4Automaton_0050A310
 	cISModelInstance_0050A310 *model = automaton->GetModelInstance();
 	if (model)
 	{
-		model->GetBoundingBox(&box);
+		model->GetBounds(&box);
 		cS3DVector3_0050A310 size = box.max - box.min;
 		cIGZUnknown *vehicle = 0;
 		if (automaton->QueryInterface(0x4a416254, reinterpret_cast<void **>(&vehicle)))

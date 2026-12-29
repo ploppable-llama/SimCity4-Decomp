@@ -53,7 +53,7 @@ class cSTETerrainView                                   // first base; only the 
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b) SLOT(c0) SLOT(c4)
-	virtual void SetHeight(uint32_t cell, float height);   // +0xc8
+	virtual void SetAltitude(uint32_t cell, float height);   // +0xc8
 
 	SLOT(cc) SLOT4(d) SLOT4(e) SLOT4(f) SLOT(100) SLOT(104) SLOT(108) SLOT(10c)
 	virtual void RedisplayTerrain(int a, int b, void *region, int d);   // +0x110
@@ -262,9 +262,9 @@ private:
 				height = (float)(offset + cliffHeight);
 			else
 				height = (float)(cliffHeight - offset);
-			SetHeight(cliff.shoreCell, height);
+			SetAltitude(cliff.shoreCell, height);
 			for (int j = 0; j < 5; j++)
-				SetHeight(cliff.landCells[j], (float)(g_rng4.Uniform(-8.0, 8.0) + height));
+				SetAltitude(cliff.landCells[j], (float)(g_rng4.Uniform(-8.0, 8.0) + height));
 		}
 	}
 

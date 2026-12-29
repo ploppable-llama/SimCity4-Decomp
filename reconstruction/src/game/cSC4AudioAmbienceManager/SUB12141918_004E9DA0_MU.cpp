@@ -91,12 +91,12 @@ public:
     virtual void vfn_0x60_004E9DA0(); virtual void vfn_0x64_004E9DA0(); virtual void vfn_0x68_004E9DA0(); virtual void vfn_0x6c_004E9DA0();
     virtual void vfn_0x70_004E9DA0(); virtual void vfn_0x74_004E9DA0(); virtual void vfn_0x78_004E9DA0(); virtual void vfn_0x7c_004E9DA0();
     virtual void vfn_0x80_004E9DA0(); virtual void vfn_0x84_004E9DA0(); virtual void vfn_0x88_004E9DA0();
-    virtual int GetLotState();                              // 0x8c
+    virtual int GetCondition();                              // 0x8c
     virtual void vfn_0x90_004E9DA0(); virtual void vfn_0x94_004E9DA0(); virtual void vfn_0x98_004E9DA0(); virtual void vfn_0x9c_004E9DA0();
     virtual void vfn_0xa0_004E9DA0(); virtual void vfn_0xa4_004E9DA0(); virtual void vfn_0xa8_004E9DA0(); virtual void vfn_0xac_004E9DA0();
     virtual void vfn_0xb0_004E9DA0(); virtual void vfn_0xb4_004E9DA0(); virtual void vfn_0xb8_004E9DA0(); virtual void vfn_0xbc_004E9DA0();
     virtual void vfn_0xc0_004E9DA0();
-    virtual bool GetOccupants(tOccupantList_004E9DA0 &list);         // 0xc4
+    virtual bool GetLotOccupants(tOccupantList_004E9DA0 &list);         // 0xc4
 };
 
 class cISC4OccupantManager_004E9DA0
@@ -150,9 +150,9 @@ void cSC4AudioAmbienceManager_004E9DA0::UpdateLotOccupantsForConditionChange(cIS
 {
     if (lot) {
         if (state < 0)
-            state = lot->GetLotState();
+            state = lot->GetCondition();
         tOccupantList_004E9DA0 occupants;
-        lot->GetOccupants(occupants);
+        lot->GetLotOccupants(occupants);
         for (tOccupantList_004E9DA0::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it) {
             cISC4Occupant_004E9DA0 *occupant = *it;
             cRZAutoRefCount<cIGZUnknown> building;

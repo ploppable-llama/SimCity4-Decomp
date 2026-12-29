@@ -126,7 +126,7 @@ public:
 	virtual int GetAdvicePopupPriorityThreshold_0041A990();
 	virtual int GetDataTag_0041A990(int id);
 	virtual int vfn_0x5c_0041A990();
-	virtual bool StartAdvisorWindow_0041A990();
+	virtual bool startAdvisorWindow_0041A990();
 	virtual bool vfn_0x64_0041A990();
 	virtual bool HideAdvisorWindow_0041A990();
 	virtual bool vfn_0x6c_0041A990();

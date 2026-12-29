@@ -8,7 +8,7 @@ void  FUN_00522720(int arg1, int arg2, undefined4 arg3, int arg4, undefined4 arg
 void  FUN_00522800(int arg1, int arg2);
 int FUN_00522f30(...);
 int FUN_00523b10(...);
-int FUN_00523c80(...);
+int Init_00523C80(...);
 undefined4 __fastcall FUN_00523f20(int *arg1);
 int FUN_00523f60(...);
 int FUN_00523ff0(...);
@@ -21,7 +21,7 @@ int FUN_005244c0(...);
 undefined4  FUN_00524560(undefined4 *arg1, int *arg2, char arg3);
 undefined4 __fastcall FUN_00524580(int arg1);
 int __fastcall FUN_005245a0(int arg1);
-undefined1  FUN_005245c0();
+undefined1  GetMaxCSI_005245C0();
 undefined4 __fastcall FUN_005245d0(int *arg1);
 undefined4  FUN_005245f0(int *arg1);
 float10  FUN_00524660(float arg1);

@@ -178,7 +178,7 @@ struct cGZWinChildList
 class cIGZWinMessageFilter : public cIGZUnknown
 {
 public:
-	virtual bool FilterMessage(cIGZWin *win, cGZMessage &msg) = 0;   // slot 3
+	virtual bool DoMessage(cIGZWin *win, cGZMessage &msg) = 0;   // slot 3
 };
 
 struct cGZPixelFormat
@@ -215,7 +215,7 @@ class cIGZCursor : public cIGZUnknown
 public:
 	virtual void Unused03() = 0;
 	virtual void Unused04() = 0;
-	virtual void Show(bool show) = 0;   // slot 5
+	virtual void SetCursor(bool show) = 0;   // slot 5
 };
 
 class cIGZCursorManager : public cIGZUnknown
@@ -239,7 +239,7 @@ public:
 	virtual void Unused05() = 0;
 	virtual void Unused06() = 0;
 	virtual void Unused07() = 0;
-	virtual void Present() = 0;   // slot 8
+	virtual void ExecutePlotStrategy() = 0;   // slot 8
 	virtual void Unused09() = 0;
 	virtual void Unused10() = 0;
 	virtual void Unused11() = 0;
@@ -251,10 +251,10 @@ public:
 	virtual void Unused17() = 0;
 	virtual void Unused18() = 0;
 	virtual void Unused19() = 0;
-	virtual void RegisterWindow(cIGZWin *win) = 0;     // slot 20
-	virtual void UnregisterWindow(cIGZWin *win) = 0;   // slot 21
+	virtual void AddWindowToValidList(cIGZWin *win) = 0;     // slot 20
+	virtual void RemoveWindowFromValidList(cIGZWin *win) = 0;   // slot 21
 	virtual void Unknown22(cIGZWin *win) = 0;
-	virtual bool DeleteWindow(cIGZWin *win) = 0;   // slot 23
+	virtual bool DestroyWindow(cIGZWin *win) = 0;   // slot 23
 	virtual bool IsWindowValid(cIGZWin *win) = 0;   // slot 24
 	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z) = 0;   // slot 25
 	virtual void Unused26() = 0;
@@ -268,7 +268,7 @@ public:
 	virtual void Unused34() = 0;
 	virtual void Unused35() = 0;
 	virtual cIGZWin *Unknown36() = 0;
-	virtual bool SetFocus(cIGZWin *win) = 0;   // slot 37
+	virtual bool GZSetFocus(cIGZWin *win) = 0;   // slot 37
 	virtual cIGZKeyboard *GetKeyboard() = 0;   // slot 38
 };
 
@@ -288,7 +288,7 @@ public:
 	virtual void Unused11() = 0;
 	virtual void Unused12() = 0;
 	virtual void Unused13() = 0;
-	virtual bool ProcessMessage(cGZMessage const &msg) = 0;   // slot 14
+	virtual bool ProcessAccelerator(cGZMessage const &msg) = 0;   // slot 14
 };
 
 // (the graphics system and draw buffers make colours: slots 34 and 30)
@@ -297,10 +297,10 @@ class cIGZBuffer;
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	virtual void CreateSurface(cIGZWinSurface **surface) = 0;   // slot 3
+	virtual void CreateBuffer(cIGZWinSurface **surface) = 0;   // slot 3
 	virtual void Unused04() = 0; virtual void Unused05() = 0;
 	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual cIGZBuffer *GetScreenBuffer() = 0;   // slot 8
+	virtual cIGZBuffer *ActiveDrawBuffer() = 0;   // slot 8
 	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
 	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
 	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
@@ -310,9 +310,9 @@ public:
 	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
 	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
 	virtual void Unused33() = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
 	virtual void Unused35() = 0;
-	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
+	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
 };
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
@@ -401,8 +401,8 @@ public:
 	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
 	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
 	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
-	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
+	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
 };
 
 class __declspec(novtable) cIGZWin : public cIGZUnknown
@@ -490,7 +490,7 @@ public:
 	virtual void SetKeyEquivalent(uint32_t value) = 0;
 	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
 	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
-	virtual cIGZWin *GetChildWithKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
+	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
 	virtual void Slot083() = 0;
 	virtual void UpdateCursor() = 0;
 	virtual void SetCursor(cIGZCursor *cursor, bool update) = 0;
@@ -501,22 +501,22 @@ public:
 	virtual void Slot090() = 0;
 	virtual void InvalidateSelf() = 0;
 	virtual void InvalidateSelfAndParents() = 0;
-	virtual cIGZWinDraw *GetMember6C() = 0;
-	virtual void *GetMember68() = 0;
+	virtual cIGZWinDraw *GetDrawContext() = 0;
+	virtual cIGZBuffer *GetBufferToDrawTo() = 0;
 	virtual void Slot095() = 0;
 	virtual void Slot095Recursive() = 0;
 	virtual void Slot097() = 0;
 	virtual void Slot097Recursive() = 0;
 	virtual void Slot099() = 0;
 	virtual bool Slot100(bool value) = 0;
-	virtual cIGZBuffer *GetDrawBuffer() = 0;
+	virtual cIGZBuffer *GetPrivateBuffer() = 0;
 	virtual bool GetFillColor(uint32_t &color) = 0;
 	virtual uint32_t GetFillColorNative() = 0;
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;
 	virtual bool SetFillColor(uint32_t color) = 0;
 	virtual void SetFillColorNative(uint32_t color) = 0;
 	virtual void SetFillColorRGB(uint8_t red, uint8_t green, uint8_t blue) = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;
+	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue) = 0;
 	virtual void SetFadeEffectPeriod(int32_t a, int32_t b) = 0;
 	virtual void GetFadeEffectPeriod(int32_t &a, int32_t &b) = 0;
 	virtual void SetShadeColor(uint32_t color) = 0;
@@ -530,13 +530,13 @@ public:
 	virtual void CenterWindowInRect(const cRZRect &rect) = 0;
 	virtual void CenterWindowInRectPtr(const cRZRect *rect) = 0;
 	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y) = 0;
-	virtual uint32_t IsPointInArea(int32_t x, int32_t y) = 0;
+	virtual uint32_t IsPointInWindowParentCoordinates(int32_t x, int32_t y) = 0;
 	virtual bool PlotComposite() = 0;
 	virtual bool PlotPresent() = 0;
 	virtual void SetFillColorPacked(uint32_t color) = 0;
 	virtual uint32_t GetFillColorPacked() = 0;
-	virtual uint32_t MakeColorFromPacked(uint32_t packed) = 0;
-	virtual uint32_t GetPackedColor(uint32_t color) = 0;
+	virtual uint32_t ConvertPackedRGBToNative(uint32_t packed) = 0;
+	virtual uint32_t ConvertNativeToPackedRGB(uint32_t color) = 0;
 	virtual bool GZOnCharacter(uint8_t character) = 0;
 	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers) = 0;
 	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers) = 0;
@@ -655,7 +655,7 @@ public:
 	virtual void SetKeyEquivalent(uint32_t value);
 	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers);
 	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers);
-	virtual cIGZWin *GetChildWithKeyEquivalent(uint32_t key, uint32_t modifiers);
+	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers);
 	virtual void Slot083();
 	virtual void UpdateCursor();
 	virtual void SetCursor(cIGZCursor *cursor, bool update);
@@ -666,22 +666,22 @@ public:
 	virtual void Slot090();
 	virtual void InvalidateSelf();
 	virtual void InvalidateSelfAndParents();
-	virtual cIGZWinDraw *GetMember6C();
-	virtual void *GetMember68();
+	virtual cIGZWinDraw *GetDrawContext();
+	virtual cIGZBuffer *GetBufferToDrawTo();
 	virtual void Slot095();
 	virtual void Slot095Recursive();
 	virtual void Slot097();
 	virtual void Slot097Recursive();
 	virtual void Slot099();
 	virtual bool Slot100(bool value);
-	virtual cIGZBuffer *GetDrawBuffer();
+	virtual cIGZBuffer *GetPrivateBuffer();
 	virtual bool GetFillColor(uint32_t &color);
 	virtual uint32_t GetFillColorNative();
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue);
 	virtual bool SetFillColor(uint32_t color);
 	virtual void SetFillColorNative(uint32_t color);
 	virtual void SetFillColorRGB(uint8_t red, uint8_t green, uint8_t blue);
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);
+	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);
 	virtual void SetFadeEffectPeriod(int32_t a, int32_t b);
 	virtual void GetFadeEffectPeriod(int32_t &a, int32_t &b);
 	virtual void SetShadeColor(uint32_t color);
@@ -695,13 +695,13 @@ public:
 	virtual void CenterWindowInRect(const cRZRect &rect);
 	virtual void CenterWindowInRectPtr(const cRZRect *rect);
 	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y);
-	virtual uint32_t IsPointInArea(int32_t x, int32_t y);
+	virtual uint32_t IsPointInWindowParentCoordinates(int32_t x, int32_t y);
 	virtual bool PlotComposite();
 	virtual bool PlotPresent();
 	virtual void SetFillColorPacked(uint32_t color);
 	virtual uint32_t GetFillColorPacked();
-	virtual uint32_t MakeColorFromPacked(uint32_t packed);
-	virtual uint32_t GetPackedColor(uint32_t color);
+	virtual uint32_t ConvertPackedRGBToNative(uint32_t packed);
+	virtual uint32_t ConvertNativeToPackedRGB(uint32_t color);
 	virtual bool GZOnCharacter(uint8_t character);
 	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
 	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
@@ -826,10 +826,10 @@ public:
 	virtual bool GetGridArea(cRZRect *out) = 0;   // 8
 	virtual bool GetCellArea(cRZRect *out) = 0;   // 9
 	virtual void SetFlagBits(uint32_t flag) = 0;   // 10
-	virtual void SetFlagsAll(uint32_t flags) = 0;   // 11
-	virtual void ClearFlagBits(uint32_t flag) = 0;   // 12
-	virtual bool IsFlagBitSet(uint32_t flag) = 0;   // 13
-	virtual uint32_t GetFlagBits() = 0;   // 14
+	virtual void SetFlags(uint32_t flags) = 0;   // 11
+	virtual void ClearFlag(uint32_t flag) = 0;   // 12
+	virtual bool IsFlagSet(uint32_t flag) = 0;   // 13
+	virtual uint32_t GetFlags() = 0;   // 14
 	virtual void SetDefaultFont(cIGZFont *font) = 0;   // 15
 	virtual cIGZFont * GetDefaultFont() = 0;   // 16
 	virtual bool SetDefaultFontColor(uint32_t color, uint32_t index) = 0;   // 17
@@ -846,12 +846,12 @@ public:
 	virtual void Slot28() = 0;   // 28
 	virtual int32_t PauseRecalculations(bool pause) = 0;   // 29
 	virtual void Slot30() = 0;   // 30
-	virtual bool ScrollVerticallyBy(int32_t amount) = 0;   // 31
-	virtual bool ScrollHorizontallyBy(int32_t amount) = 0;   // 32
+	virtual bool ScrollCellsVertically(int32_t amount) = 0;   // 31
+	virtual bool ScrollCellsHorizontally(int32_t amount) = 0;   // 32
 	virtual bool ScrollPagesVertically(int32_t pages) = 0;   // 33
 	virtual bool ScrollPagesHorizontally(int32_t pages) = 0;   // 34
-	virtual bool SetScrollX(int32_t x) = 0;   // 35
-	virtual bool SetScrollY(int32_t y) = 0;   // 36
+	virtual bool ScrollToColumn(int32_t x) = 0;   // 35
+	virtual bool ScrollToRow(int32_t y) = 0;   // 36
 	virtual bool ScrollToCell(int32_t column, int32_t row) = 0;   // 37
 	virtual bool GetSelectionRules(int32_t *a, int32_t *b) = 0;   // 38
 	virtual bool SetSelectionRules(int32_t a, int32_t b) = 0;   // 39
@@ -885,20 +885,20 @@ public:
 	virtual void Slot67() = 0;   // 67
 	virtual void Slot68() = 0;   // 68
 	virtual void Slot69() = 0;   // 69
-	virtual int32_t GetColumnsExtent(int32_t first, int32_t count) = 0;   // 70
-	virtual int32_t GetRowsExtent(int32_t first, int32_t count) = 0;   // 71
+	virtual int32_t GetColumnWidth(int32_t first, int32_t count) = 0;   // 70
+	virtual int32_t GetRowHeight(int32_t first, int32_t count) = 0;   // 71
 	virtual void Slot72() = 0;   // 72
 	virtual void Slot73() = 0;   // 73
 	virtual bool EnableHeaders(bool columns, bool rows) = 0;   // 74
 	virtual bool GetHeaderSizes(int32_t *a, int32_t *b) = 0;   // 75
 	virtual bool SetHeaderSizes(int32_t a, int32_t b) = 0;   // 76
-	virtual bool SetDefaultCellFormat(const cCellFormat *format) = 0;   // 77
-	virtual bool GetHeadingA(int32_t index, cIGZString *out) = 0;   // 78
-	virtual bool SetHeadingA(int32_t index, cIGZString *text) = 0;   // 79
-	virtual bool GetHeadingB(int32_t index, cIGZString *out) = 0;   // 80
-	virtual bool SetHeadingB(int32_t index, cIGZString *text) = 0;   // 81
-	virtual bool ClearHeadingsB() = 0;   // 82
-	virtual bool ClearHeadingsA() = 0;   // 83
+	virtual bool SetHeadingFormat(const cCellFormat *format) = 0;   // 77
+	virtual bool GetColumnHeading(int32_t index, cIGZString *out) = 0;   // 78
+	virtual bool SetColumnHeading(int32_t index, cIGZString *text) = 0;   // 79
+	virtual bool GetRowHeading(int32_t index, cIGZString *out) = 0;   // 80
+	virtual bool SetRowHeading(int32_t index, cIGZString *text) = 0;   // 81
+	virtual bool ClearAllRowHeadings() = 0;   // 82
+	virtual bool ClearAllColumnHeadings() = 0;   // 83
 	virtual void Slot84() = 0;   // 84
 	virtual void Slot85() = 0;   // 85
 	virtual void Slot86() = 0;   // 86
@@ -949,7 +949,7 @@ public:
 	virtual void Slot131() = 0;   // 131
 	virtual void Slot132() = 0;   // 132
 	virtual void Slot133() = 0;   // 133
-	virtual bool SetBuffer168(cIGZUnknown *buffer) = 0;   // 134
+	virtual bool SetOwnerDrawNotification(cIGZUnknown *buffer) = 0;   // 134
 	virtual bool GetBufferToDrawTo(cIGZBuffer **buffer, cRZRect *rect) = 0;   // 135
 	virtual bool SetScrollBarImageVertical(cIGZUnknown *image, const cRZRect *area) = 0;   // 136
 	virtual bool SetScrollBarImageHorizontal(cIGZUnknown *image, const cRZRect *area) = 0;   // 137
@@ -982,10 +982,10 @@ public:
 	virtual bool GetGridArea(cRZRect *out);   // 8
 	virtual bool GetCellArea(cRZRect *out);   // 9
 	virtual void SetFlagBits(uint32_t flag);   // 10
-	virtual void SetFlagsAll(uint32_t flags);   // 11
-	virtual void ClearFlagBits(uint32_t flag);   // 12
-	virtual bool IsFlagBitSet(uint32_t flag);   // 13
-	virtual uint32_t GetFlagBits();   // 14
+	virtual void SetFlags(uint32_t flags);   // 11
+	virtual void ClearFlag(uint32_t flag);   // 12
+	virtual bool IsFlagSet(uint32_t flag);   // 13
+	virtual uint32_t GetFlags();   // 14
 	virtual void SetDefaultFont(cIGZFont *font);   // 15
 	virtual cIGZFont * GetDefaultFont();   // 16
 	virtual bool SetDefaultFontColor(uint32_t color, uint32_t index);   // 17
@@ -1002,12 +1002,12 @@ public:
 	virtual void Slot28();   // 28
 	virtual int32_t PauseRecalculations(bool pause);   // 29
 	virtual void Slot30();   // 30
-	virtual bool ScrollVerticallyBy(int32_t amount);   // 31
-	virtual bool ScrollHorizontallyBy(int32_t amount);   // 32
+	virtual bool ScrollCellsVertically(int32_t amount);   // 31
+	virtual bool ScrollCellsHorizontally(int32_t amount);   // 32
 	virtual bool ScrollPagesVertically(int32_t pages);   // 33
 	virtual bool ScrollPagesHorizontally(int32_t pages);   // 34
-	virtual bool SetScrollX(int32_t x);   // 35
-	virtual bool SetScrollY(int32_t y);   // 36
+	virtual bool ScrollToColumn(int32_t x);   // 35
+	virtual bool ScrollToRow(int32_t y);   // 36
 	virtual bool ScrollToCell(int32_t column, int32_t row);   // 37
 	virtual bool GetSelectionRules(int32_t *a, int32_t *b);   // 38
 	virtual bool SetSelectionRules(int32_t a, int32_t b);   // 39
@@ -1041,20 +1041,20 @@ public:
 	virtual void Slot67();   // 67
 	virtual void Slot68();   // 68
 	virtual void Slot69();   // 69
-	virtual int32_t GetColumnsExtent(int32_t first, int32_t count);   // 70
-	virtual int32_t GetRowsExtent(int32_t first, int32_t count);   // 71
+	virtual int32_t GetColumnWidth(int32_t first, int32_t count);   // 70
+	virtual int32_t GetRowHeight(int32_t first, int32_t count);   // 71
 	virtual void Slot72();   // 72
 	virtual void Slot73();   // 73
 	virtual bool EnableHeaders(bool columns, bool rows);   // 74
 	virtual bool GetHeaderSizes(int32_t *a, int32_t *b);   // 75
 	virtual bool SetHeaderSizes(int32_t a, int32_t b);   // 76
-	virtual bool SetDefaultCellFormat(const cCellFormat *format);   // 77
-	virtual bool GetHeadingA(int32_t index, cIGZString *out);   // 78
-	virtual bool SetHeadingA(int32_t index, cIGZString *text);   // 79
-	virtual bool GetHeadingB(int32_t index, cIGZString *out);   // 80
-	virtual bool SetHeadingB(int32_t index, cIGZString *text);   // 81
-	virtual bool ClearHeadingsB();   // 82
-	virtual bool ClearHeadingsA();   // 83
+	virtual bool SetHeadingFormat(const cCellFormat *format);   // 77
+	virtual bool GetColumnHeading(int32_t index, cIGZString *out);   // 78
+	virtual bool SetColumnHeading(int32_t index, cIGZString *text);   // 79
+	virtual bool GetRowHeading(int32_t index, cIGZString *out);   // 80
+	virtual bool SetRowHeading(int32_t index, cIGZString *text);   // 81
+	virtual bool ClearAllRowHeadings();   // 82
+	virtual bool ClearAllColumnHeadings();   // 83
 	virtual void Slot84();   // 84
 	virtual void Slot85();   // 85
 	virtual void Slot86();   // 86
@@ -1105,7 +1105,7 @@ public:
 	virtual void Slot131();   // 131
 	virtual void Slot132();   // 132
 	virtual void Slot133();   // 133
-	virtual bool SetBuffer168(cIGZUnknown *buffer);   // 134
+	virtual bool SetOwnerDrawNotification(cIGZUnknown *buffer);   // 134
 	virtual bool GetBufferToDrawTo(cIGZBuffer **buffer, cRZRect *rect);   // 135
 	virtual bool SetScrollBarImageVertical(cIGZUnknown *image, const cRZRect *area);   // 136
 	virtual bool SetScrollBarImageHorizontal(cIGZUnknown *image, const cRZRect *area);   // 137
@@ -1180,19 +1180,19 @@ protected:
 #pragma code_seg(".text$009A5F23")
 void cGZWinGrid::ScrollPageVertically(bool backward)
 {
-	ScrollVerticallyBy((int32_t)(backward ? -visibleRows : visibleRows));
+	ScrollCellsVertically((int32_t)(backward ? -visibleRows : visibleRows));
 }
 
 #pragma code_seg(".text$009A5F48")
 void cGZWinGrid::ScrollPageHorizontally(bool backward)
 {
-	ScrollHorizontallyBy((int32_t)(backward ? -visibleColumns : visibleColumns));
+	ScrollCellsHorizontally((int32_t)(backward ? -visibleColumns : visibleColumns));
 }
 
 #pragma code_seg(".text$009A5F7D")
 bool cGZWinGrid::GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta)
 {
-	ScrollVerticallyBy(delta / -100);
+	ScrollCellsVertically(delta / -100);
 	return true;
 }
 
@@ -1247,14 +1247,14 @@ uint32_t cGZWinGrid::SetFlag(uint32_t flag, bool value)
 void cGZWinGrid::SetFlagBits(uint32_t flag)
 {
 	if (!(flag & flags))
-		SetFlagsAll(flag | flags);
+		SetFlags(flag | flags);
 }
 
 #pragma code_seg(".text$009A629F")
-void cGZWinGrid::ClearFlagBits(uint32_t flag)
+void cGZWinGrid::ClearFlag(uint32_t flag)
 {
 	if (flag & flags)
-		SetFlagsAll(flags & ~flag);
+		SetFlags(flags & ~flag);
 }
 
 #pragma code_seg(".text$009A62CF")
@@ -1311,12 +1311,12 @@ bool cGZWinGrid::GetDefaultFontColor(uint32_t *color, uint32_t index)
 #pragma code_seg(".text$009A6376")
 bool cGZWinGrid::SetDefaultTextWrapping(bool wrap)
 {
-	if (wrap != IsFlagBitSet(0x800))
+	if (wrap != IsFlagSet(0x800))
 	{
 		if (wrap)
 			SetFlagBits(0x800);
 		else
-			ClearFlagBits(0x800);
+			ClearFlag(0x800);
 		layoutDirty = true;
 		RequestRedraw();
 	}
@@ -1326,7 +1326,7 @@ bool cGZWinGrid::SetDefaultTextWrapping(bool wrap)
 #pragma code_seg(".text$009A63B4")
 bool cGZWinGrid::GetDefaultTextWrapping()
 {
-	return IsFlagBitSet(0x800);
+	return IsFlagSet(0x800);
 }
 
 #pragma code_seg(".text$009A63BF")
@@ -1394,20 +1394,20 @@ int32_t cGZWinGrid::PauseRecalculations(bool pause)
 #pragma code_seg(".text$009A64CB")
 bool cGZWinGrid::ScrollPagesVertically(int32_t pages)
 {
-	return ScrollVerticallyBy(pages << 2);
+	return ScrollCellsVertically(pages << 2);
 }
 
 #pragma code_seg(".text$009A64DB")
 bool cGZWinGrid::ScrollPagesHorizontally(int32_t pages)
 {
-	return ScrollHorizontallyBy(pages << 2);
+	return ScrollCellsHorizontally(pages << 2);
 }
 
 #pragma code_seg(".text$009A65D8")
 bool cGZWinGrid::ScrollToCell(int32_t column, int32_t row)
 {
-	SetScrollX(column);
-	SetScrollY(row);
+	ScrollToColumn(column);
+	ScrollToRow(row);
 	return true;
 }
 
@@ -1435,14 +1435,14 @@ bool cGZWinGrid::EnableFixedRanges(bool columns, bool rows)
 		SetFlagBits(0x2000);
 	else
 	{
-		ClearFlagBits(0x2000);
+		ClearFlag(0x2000);
 		columnLimit = -1;
 	}
 	if (rows)
 		SetFlagBits(0x4000);
 	else
 	{
-		ClearFlagBits(0x4000);
+		ClearFlag(0x4000);
 		rowLimit = -1;
 	}
 	return true;
@@ -1523,8 +1523,8 @@ bool cGZWinGrid::SetBackgroundBitmap(cIGZUnknown *bitmap)
 #pragma code_seg(".text$009A67DE")
 bool cGZWinGrid::SetGridColors(uint32_t a, uint32_t b)
 {
-	gridColorA = GetPackedColor(a);
-	gridColorB = GetPackedColor(b);
+	gridColorA = ConvertNativeToPackedRGB(a);
+	gridColorB = ConvertNativeToPackedRGB(b);
 	return true;
 }
 
@@ -1553,11 +1553,11 @@ bool cGZWinGrid::EnableHeaders(bool columns, bool rows)
 	if (columns)
 		SetFlagBits(8);
 	else
-		ClearFlagBits(8);
+		ClearFlag(8);
 	if (rows)
 		SetFlagBits(0x10);
 	else
-		ClearFlagBits(0x10);
+		ClearFlag(0x10);
 	return false;
 }
 
@@ -1580,7 +1580,7 @@ bool cGZWinGrid::SetHeaderSizes(int32_t a, int32_t b)
 }
 
 #pragma code_seg(".text$009A69F9")
-bool cGZWinGrid::SetDefaultCellFormat(const cCellFormat *format)
+bool cGZWinGrid::SetHeadingFormat(const cCellFormat *format)
 {
 	if (format->font)
 		format->font->AddRef();
@@ -1675,7 +1675,7 @@ bool cGZWinGrid::SetExtraDataObject(cIGZUnknown *object)
 }
 
 #pragma code_seg(".text$009A6E90")
-bool cGZWinGrid::SetBuffer168(cIGZUnknown *buffer)
+bool cGZWinGrid::SetOwnerDrawNotification(cIGZUnknown *buffer)
 {
 	if (buffer)
 		buffer->AddRef();
@@ -1789,7 +1789,7 @@ bool cGZWinGrid::Slot06()
 }
 
 #pragma code_seg(".text$009AE35C")
-int32_t cGZWinGrid::GetColumnsExtent(int32_t first, int32_t count)
+int32_t cGZWinGrid::GetColumnWidth(int32_t first, int32_t count)
 {
 	int32_t total = 0;
 	for (; count > 0; --count, ++first)
@@ -1798,7 +1798,7 @@ int32_t cGZWinGrid::GetColumnsExtent(int32_t first, int32_t count)
 }
 
 #pragma code_seg(".text$009AF0F6")
-int32_t cGZWinGrid::GetRowsExtent(int32_t first, int32_t count)
+int32_t cGZWinGrid::GetRowHeight(int32_t first, int32_t count)
 {
 	int32_t total = 0;
 	for (; count > 0; --count, ++first)
@@ -1807,7 +1807,7 @@ int32_t cGZWinGrid::GetRowsExtent(int32_t first, int32_t count)
 }
 
 #pragma code_seg(".text$009AD986")
-bool cGZWinGrid::GetHeadingA(int32_t index, cIGZString *out)
+bool cGZWinGrid::GetColumnHeading(int32_t index, cIGZString *out)
 {
 	int32_t copy = index;
 	*out = *GRID_AT(cGridHeadingMap, 0x2A8)->Lookup(&copy);
@@ -1815,7 +1815,7 @@ bool cGZWinGrid::GetHeadingA(int32_t index, cIGZString *out)
 }
 
 #pragma code_seg(".text$009AD9B3")
-bool cGZWinGrid::SetHeadingA(int32_t index, cIGZString *text)
+bool cGZWinGrid::SetColumnHeading(int32_t index, cIGZString *text)
 {
 	int32_t copy = index;
 	*GRID_AT(cGridHeadingMap, 0x2A8)->Lookup(&copy) = *text;
@@ -1823,7 +1823,7 @@ bool cGZWinGrid::SetHeadingA(int32_t index, cIGZString *text)
 }
 
 #pragma code_seg(".text$009AD931")
-bool cGZWinGrid::GetHeadingB(int32_t index, cIGZString *out)
+bool cGZWinGrid::GetRowHeading(int32_t index, cIGZString *out)
 {
 	int32_t copy = index;
 	*out = *GRID_AT(cGridHeadingMap, 0x2B4)->Lookup(&copy);
@@ -1831,7 +1831,7 @@ bool cGZWinGrid::GetHeadingB(int32_t index, cIGZString *out)
 }
 
 #pragma code_seg(".text$009AD95E")
-bool cGZWinGrid::SetHeadingB(int32_t index, cIGZString *text)
+bool cGZWinGrid::SetRowHeading(int32_t index, cIGZString *text)
 {
 	int32_t copy = index;
 	*GRID_AT(cGridHeadingMap, 0x2B4)->Lookup(&copy) = *text;
@@ -1839,14 +1839,14 @@ bool cGZWinGrid::SetHeadingB(int32_t index, cIGZString *text)
 }
 
 #pragma code_seg(".text$009AB87B")
-bool cGZWinGrid::ClearHeadingsB()
+bool cGZWinGrid::ClearAllRowHeadings()
 {
 	GRID_AT(cGridHeadingMap, 0x2B4)->Clear();
 	return true;
 }
 
 #pragma code_seg(".text$009AB889")
-bool cGZWinGrid::ClearHeadingsA()
+bool cGZWinGrid::ClearAllColumnHeadings()
 {
 	GRID_AT(cGridHeadingMap, 0x2A8)->Clear();
 	return true;
@@ -2000,9 +2000,9 @@ bool cGZWinGrid::MakeCellVisible(int32_t column, int32_t row)
 		Method9AEE63();
 	if (!IsCellVisible(column, row))
 	{
-		ScrollVerticallyBy(row - scrollY);
+		ScrollCellsVertically(row - scrollY);
 		if (!IsCellVisible(column, row))
-			ScrollHorizontallyBy(column - scrollX);
+			ScrollCellsHorizontally(column - scrollX);
 	}
 	return true;
 }

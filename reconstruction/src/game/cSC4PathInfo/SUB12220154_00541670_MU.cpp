@@ -25,13 +25,13 @@ struct cISC4NetworkOccupant_00541670 {
     virtual void v18_00541670(); virtual void v19_00541670(); virtual void v1a_00541670(); virtual void v1b_00541670(); virtual void v1c_00541670(); virtual void v1d_00541670(); virtual void v1e_00541670(); virtual void v1f_00541670();
     virtual void v20_00541670(); virtual void v21_00541670(); virtual void v22_00541670(); virtual void v23_00541670(); virtual void v24_00541670(); virtual void v25_00541670(); virtual void v26_00541670(); virtual void v27_00541670();
     virtual void v28_00541670();
-    virtual uchar GetEdgeFlags(int);      // +0xa4
-    virtual uchar GetConnectedEdges(int); // +0xa8
+    virtual uchar GetActiveEdgesForType(int);      // +0xa4
+    virtual uchar GetActiveEdgesForTypeNoGroup(int); // +0xa8
     virtual void v2b_00541670(); virtual void v2c_00541670(); virtual void v2d_00541670(); virtual void v2e_00541670(); virtual void v2f_00541670();
     virtual void v30_00541670(); virtual void v31_00541670(); virtual void v32_00541670(); virtual void v33_00541670(); virtual void v34_00541670(); virtual void v35_00541670(); virtual void v36_00541670(); virtual void v37_00541670();
     virtual void v38_00541670(); virtual void v39_00541670(); virtual void v3a_00541670(); virtual void v3b_00541670(); virtual void v3c_00541670(); virtual void v3d_00541670(); virtual void v3e_00541670(); virtual void v3f_00541670();
     virtual void v40_00541670(); virtual void v41_00541670(); virtual void v42_00541670(); virtual void v43_00541670(); virtual void v44_00541670();
-    virtual uchar GetOneWayFlags();          // +0x114
+    virtual uchar GetOneWayDirections();          // +0x114
 };
 struct cSC4PathInfo_00541670 {
     void *vt;
@@ -44,14 +44,14 @@ struct cSC4PathInfo_00541670 {
 void cSC4PathInfo_00541670::RemoveWrongWayPaths(cISC4NetworkOccupant_00541670 *occupant)
 {
     PathMap_00541670::iterator it = paths.begin();
-    uchar oneWay = occupant->GetOneWayFlags();
+    uchar oneWay = occupant->GetOneWayDirections();
     PathMultiMap_00541670 reversed(100);
-    unsigned long allowed = occupant->GetEdgeFlags(10);
+    unsigned long allowed = occupant->GetActiveEdgesForType(10);
     unsigned long connected = 0;
     for (int i = 0; i < 13; i++)
     {
         if (kNetworkMask_a99ce0_00541670[i] & 0xc49)
-            connected |= occupant->GetConnectedEdges(i);
+            connected |= occupant->GetActiveEdgesForTypeNoGroup(i);
     }
     while (it != paths.end())
     {

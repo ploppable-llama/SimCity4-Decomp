@@ -3,18 +3,18 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-undefined1 __fastcall FUN_0080bbc0(int arg1, int _edx, undefined1 arg2);
-undefined1 __fastcall FUN_0080bbd0(int arg1, int _edx, undefined1 arg2);
+undefined1 __fastcall ForceAvailable_0080BBC0(int arg1, int _edx, undefined1 arg2);
+undefined1 __fastcall ForceOn_0080BBD0(int arg1, int _edx, undefined1 arg2);
 undefined4 __fastcall FUN_0080bbe0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_0080bc00(int arg1);
-int __fastcall FUN_0080bc10(int arg1);
-int __fastcall FUN_0080bc20(int arg1);
-undefined8 __fastcall FUN_0080bc30(int arg1);
-undefined8 __fastcall FUN_0080bc40(int arg1);
-float10 __fastcall FUN_0080bc50(int arg1);
-undefined1 __fastcall FUN_0080bc60(int arg1);
-undefined4 __fastcall FUN_0080bc70(int arg1);
-undefined1 __fastcall FUN_0080bc90(int arg1);
+int __fastcall GetName_0080BC10(int arg1);
+int __fastcall GetChanceAvailability_0080BC20(int arg1);
+undefined8 __fastcall GetEnactmentIncome_0080BC30(int arg1);
+undefined8 __fastcall GetRetracmentIncome_0080BC40(int arg1);
+float10 __fastcall GetMonthlyIncomeFactor_0080BC50(int arg1);
+undefined1 __fastcall IsAvailable_0080BC60(int arg1);
+undefined4 __fastcall IsOn_0080BC70(int arg1);
+undefined1 __fastcall IsEnabled_0080BC90(int arg1);
 undefined4  FUN_0080bcb0();
 void  FUN_0080bcc0();
 void  FUN_0080bcd0();
@@ -72,7 +72,7 @@ int FUN_0069e3a0(...);
 int FUN_0080c920(...);
 int FUN_0080c990(...);
 int FUN_0080c9b0(...);
-int FUN_0080c9d0(...);
+int Shutdown_0080C9D0(...);
 int FUN_0080ca50(...);
 int FUN_0080cab0(...);
 int FUN_0080cb30(...);
@@ -160,14 +160,14 @@ void __fastcall FUN_0080c1d0(int *arg1);
 void __fastcall FUN_0080c750(int arg1);
 
 #pragma code_seg(".text$0080BBC0")
-undefined1 __fastcall FUN_0080bbc0(int arg1, int _edx, undefined1 arg2)
+undefined1 __fastcall ForceAvailable_0080BBC0(int arg1, int _edx, undefined1 arg2)
 {
   *(undefined1 *)(arg1 + 0x91) = arg2;
   return 1;
 }
 
 #pragma code_seg(".text$0080BBD0")
-undefined1 __fastcall FUN_0080bbd0(int arg1, int _edx, undefined1 arg2)
+undefined1 __fastcall ForceOn_0080BBD0(int arg1, int _edx, undefined1 arg2)
 {
   *(undefined1 *)(arg1 + 0x92) = arg2;
   return 1;
@@ -180,43 +180,43 @@ undefined4 __fastcall FUN_0080bc00(int arg1)
 }
 
 #pragma code_seg(".text$0080BC10")
-int __fastcall FUN_0080bc10(int arg1)
+int __fastcall GetName_0080BC10(int arg1)
 {
   return arg1 + 0x3c;
 }
 
 #pragma code_seg(".text$0080BC20")
-int __fastcall FUN_0080bc20(int arg1)
+int __fastcall GetChanceAvailability_0080BC20(int arg1)
 {
   return arg1 + 0x68;
 }
 
 #pragma code_seg(".text$0080BC30")
-undefined8 __fastcall FUN_0080bc30(int arg1)
+undefined8 __fastcall GetEnactmentIncome_0080BC30(int arg1)
 {
   return *(undefined8 *)(arg1 + 0x70);
 }
 
 #pragma code_seg(".text$0080BC40")
-undefined8 __fastcall FUN_0080bc40(int arg1)
+undefined8 __fastcall GetRetracmentIncome_0080BC40(int arg1)
 {
   return *(undefined8 *)(arg1 + 0x78);
 }
 
 #pragma code_seg(".text$0080BC50")
-float10 __fastcall FUN_0080bc50(int arg1)
+float10 __fastcall GetMonthlyIncomeFactor_0080BC50(int arg1)
 {
   return (float10)*(float *)(arg1 + 0x88);
 }
 
 #pragma code_seg(".text$0080BC60")
-undefined1 __fastcall FUN_0080bc60(int arg1)
+undefined1 __fastcall IsAvailable_0080BC60(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x91);
 }
 
 #pragma code_seg(".text$0080BC70")
-undefined4 __fastcall FUN_0080bc70(int arg1)
+undefined4 __fastcall IsOn_0080BC70(int arg1)
 {
   if ((*(char *)(arg1 + 0x91) != '\0') && (*(char *)(arg1 + 0x92) != '\0')) {
     return 1;
@@ -225,7 +225,7 @@ undefined4 __fastcall FUN_0080bc70(int arg1)
 }
 
 #pragma code_seg(".text$0080BC90")
-undefined1 __fastcall FUN_0080bc90(int arg1)
+undefined1 __fastcall IsEnabled_0080BC90(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x93);
 }

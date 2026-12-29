@@ -35,7 +35,7 @@ class cStmX
 public:
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
 	virtual void v5(); virtual void v6();
-	virtual bool v7();                  // +0x1C
+	virtual bool Open();                  // +0x1C
 	virtual void v8();                  // +0x20
 	virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
 	virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
@@ -72,7 +72,7 @@ bool cStmX::IsReady()
 		return true;
 	if (f21)
 		return false;
-	v18(v7());
+	v18(Open());
 	v8();
 	return f20;
 }
@@ -105,7 +105,7 @@ bool cStmX::Rewind()
 {
 	pos = 0;
 	v8();
-	return v7();
+	return Open();
 }
 
 #pragma code_seg(".text$0096BC99")
@@ -117,7 +117,7 @@ bool cStmX::IsOpened()
 #pragma code_seg(".text$0096BCB5")
 uint32_t cStmX::Read(void *dst, uint32_t n)
 {
-	if (!opened && !v7())
+	if (!opened && !Open())
 		return 0;
 	uint32_t avail = size - pos;
 	if (avail < n)

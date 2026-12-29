@@ -177,7 +177,7 @@ public:
 	virtual bool ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t, int32_t) = 0;
 	virtual bool DrawBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t xDest, int32_t yDest) = 0;
 	virtual bool Unknown08(uint32_t) = 0;
-	virtual bool IsNVidiaGeForce() = 0;
+	virtual bool CanDoPartialRegionWrites() = 0;
 	virtual bool Unknown10() = 0;
 };
 
@@ -185,7 +185,7 @@ public:
 class cIGZGSnapshotExtension : public cIGZUnknown
 {
 public:
-	virtual cIGZBuffer96_0087D880 *Snapshot(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer96_0087D880 *out) = 0;
+	virtual cIGZBuffer96_0087D880 *CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer96_0087D880 *out) = 0;
 };
 
 // fixed-function lighting (interface ID 0x87E2B87D; name inferred)
@@ -233,10 +233,10 @@ public:
 	virtual bool ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t, int32_t);
 	virtual bool DrawBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t xDest, int32_t yDest);
 	virtual bool Unknown08(uint32_t);
-	virtual bool IsNVidiaGeForce();
+	virtual bool CanDoPartialRegionWrites();
 	virtual bool Unknown10();
 
-	virtual cIGZBuffer96_0087D880 *Snapshot(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer96_0087D880 *out);
+	virtual cIGZBuffer96_0087D880 *CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer96_0087D880 *out);
 
 	virtual void EnableLighting(bool enable);
 	virtual void EnableLight(uint32_t light, bool enable);
@@ -385,7 +385,7 @@ protected:
 
 }  // namespace nSGLGL
 
-// The image object Snapshot() fills (names of the slots inferred from their use here).
+// The image object CopyColorBuffer() fills (names of the slots inferred from their use here).
 struct sColorType96_0087D880
 {
 	uint32_t type;   // 9 = 32-bit ARGB (inferred)
@@ -425,7 +425,7 @@ namespace nSGLGL
 {
 #pragma code_seg(".text$0087D880")
 
-cIGZBuffer96_0087D880 *cGDriver::Snapshot(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer96_0087D880 *out)
+cIGZBuffer96_0087D880 *cGDriver::CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer96_0087D880 *out)
 {
 	GLint vp[4];
 	glGetIntegerv(GL_VIEWPORT, vp);

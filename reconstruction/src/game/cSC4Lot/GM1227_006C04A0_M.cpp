@@ -33,9 +33,9 @@ undefined4  FUN_006bf180();
 int FUN_006bf190(...);
 void __fastcall FUN_006bf200(int *arg1);
 void __fastcall FUN_006bf220(int arg1, int _edx, byte arg2);
-void __fastcall FUN_006bf2e0(int arg1, int _edx, uint *arg2, uint *arg3);
-void __fastcall FUN_006bf300(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3);
-void __fastcall FUN_006bf320(int arg1, int _edx, uint *arg2);
+void __fastcall GetLocation_006BF2E0(int arg1, int _edx, uint *arg2, uint *arg3);
+void __fastcall GetSize_006BF300(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3);
+void __fastcall GetBoundingRect_006BF320(int arg1, int _edx, uint *arg2);
 float10 __fastcall FUN_006bf350(int arg1, int _edx, int arg2);
 undefined4  FUN_006bf380();
 int FUN_006bf390(...);
@@ -59,7 +59,7 @@ int FUN_006bff70(...);
 void  FUN_006bfff0(undefined4 *arg1);
 char __fastcall FUN_006c0370(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006c03e0(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
-short __fastcall FUN_006c04a0(int arg1, int _edx, uint arg2);
+short __fastcall GetPopulation_006C04A0(int arg1, int _edx, uint arg2);
 undefined2 __fastcall FUN_006c0510(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_006c0550(int arg1);
 int FUN_006c0800(...);
@@ -77,12 +77,12 @@ void __fastcall FUN_006c0ff0(int *arg1);
 void  FUN_006c1040(int arg1, int arg2, undefined4 arg3);
 int  FUN_006c1070(int arg1, int arg2, undefined4 arg3);
 int  FUN_006c10a0(int arg1, int arg2, int arg3);
-void __fastcall FUN_006c1da0(int arg1);
+void __fastcall UpdateRoadAccess_006C1DA0(int arg1);
 int FUN_006c1e10(...);
 int FUN_006c1e50(...);
-undefined1 __fastcall FUN_006c2020(int arg1);
+undefined1 __fastcall IsInitialized_006C2020(int arg1);
 undefined1 __fastcall FUN_006c2030(int arg1);
-float10 __fastcall FUN_006c2060(int arg1);
+float10 __fastcall GetAltitude_006C2060(int arg1);
 float10 __fastcall FUN_006c2070(int arg1);
 int FUN_0040d5e0(...);
 int FUN_00423320(...);
@@ -162,7 +162,7 @@ extern undefined PTR_PTR_00ab1800;
 typedef std::map<unsigned int, short> PopMap_6c0;
 typedef std::vector<PopMap_6c0> PopVec_6c0;
 #pragma code_seg(".text$006C04A0")
-short __fastcall FUN_006c04a0(int arg1, int _edx, uint arg2)
+short __fastcall GetPopulation_006C04A0(int arg1, int _edx, uint arg2)
 {
     PopVec_6c0& v = *(PopVec_6c0*)(arg1 + 0x54);
     short loc_4 = 0;

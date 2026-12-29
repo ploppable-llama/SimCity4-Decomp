@@ -66,7 +66,7 @@ public:
 	virtual void vfn_0x28_005B8B50(); virtual void vfn_0x2c_005B8B50(); virtual void vfn_0x30_005B8B50(); virtual void vfn_0x34_005B8B50();
 	virtual void vfn_0x38_005B8B50(); virtual void vfn_0x3c_005B8B50(); virtual void vfn_0x40_005B8B50(); virtual void vfn_0x44_005B8B50();
 	virtual void vfn_0x48_005B8B50(); virtual void vfn_0x4c_005B8B50();
-	virtual bool InitParticle_005B8B50(cParticle_005B8B50 *particle, float age);   // +0x50
+	virtual bool UpdateParticlePhysics_005B8B50(cParticle_005B8B50 *particle, float age);   // +0x50
 };
 class cSC4ParticlesEffect_005B8B50 : public cISC4ParticlesEffect_005B8B50
 {
@@ -111,7 +111,7 @@ void cSC4ParticlesEffect_005B8B50::EmitParticles(float time)
 				cParticle_005B8B50 *particle = mPool.Allocate();
 				if (particle)
 				{
-					if (particle->alive && InitParticle_005B8B50(particle, age))
+					if (particle->alive && UpdateParticlePhysics_005B8B50(particle, age))
 					{
 						if (mDescription->HasFlag(31))
 							LaunchTimeZeroEffects_005B8B50(particle);

@@ -16,7 +16,7 @@ public:
 struct cCellRect_006A15B0 { int left, top, right, bottom; };
 
 // Header class: its method was visible here. The address of a local rect goes to the call, and yet the binary
-// loads the vtable for GetCellCountX() before it stores left and top.
+// loads the vtable for GetTractCountX() before it stores left and top.
 class cRandomCellIterator_006A15B0
 {
 public:
@@ -186,14 +186,14 @@ public:
 	virtual void Init();	// 0xc
 	virtual void vfn_0x10_006A15B0();
 	virtual void vfn_0x14_006A15B0();
-	virtual void SetType(uint32_t type);	// 0x18
+	virtual void SetInstanceID(uint32_t type);	// 0x18
 	virtual void vfn_0x1c_006A15B0();
 	virtual void vfn_0x20_006A15B0();
-	virtual void SetCellSize(int size);	// 0x24
+	virtual void SetTractSize(int size);	// 0x24
 	virtual void vfn_0x28_006A15B0();
 	virtual void vfn_0x2c_006A15B0();
-	virtual int GetCellCountX();	// 0x30
-	virtual int GetCellCountZ();	// 0x34
+	virtual int GetTractCountX();	// 0x30
+	virtual int GetTractCountZ();	// 0x34
 	virtual void vfn_0x38_006A15B0();
 	virtual void vfn_0x3c_006A15B0();
 	virtual void vfn_0x40_006A15B0();
@@ -207,7 +207,7 @@ public:
 	virtual void vfn_0x60_006A15B0();
 	virtual void vfn_0x64_006A15B0();
 	virtual void vfn_0x68_006A15B0();
-	virtual void Fill(int value);	// 0x6c
+	virtual void SetTractValues(int value);	// 0x6c
 	virtual void vfn_0x70_006A15B0();
 };
 class cSC4SimGrid_006A15B0 : public cISC4SimGrid_006A15B0, public cIGZSerializable_006A15B0
@@ -221,14 +221,14 @@ public:
 	virtual void Init();	// 0xc
 	virtual void vfn_0x10_006A15B0();
 	virtual void vfn_0x14_006A15B0();
-	virtual void SetType(uint32_t type);	// 0x18
+	virtual void SetInstanceID(uint32_t type);	// 0x18
 	virtual void vfn_0x1c_006A15B0();
 	virtual void vfn_0x20_006A15B0();
-	virtual void SetCellSize(int size);	// 0x24
+	virtual void SetTractSize(int size);	// 0x24
 	virtual void vfn_0x28_006A15B0();
 	virtual void vfn_0x2c_006A15B0();
-	virtual int GetCellCountX();	// 0x30
-	virtual int GetCellCountZ();	// 0x34
+	virtual int GetTractCountX();	// 0x30
+	virtual int GetTractCountZ();	// 0x34
 	virtual void vfn_0x38_006A15B0();
 	virtual void vfn_0x3c_006A15B0();
 	virtual void vfn_0x40_006A15B0();
@@ -242,7 +242,7 @@ public:
 	virtual void vfn_0x60_006A15B0();
 	virtual void vfn_0x64_006A15B0();
 	virtual void vfn_0x68_006A15B0();
-	virtual void Fill(int value);	// 0x6c
+	virtual void SetTractValues(int value);	// 0x6c
 	virtual void vfn_0x70_006A15B0();
 	virtual bool Write(void *stream);
 	virtual bool Read(void *stream);
@@ -355,26 +355,26 @@ bool cSC4CrimeSimulator_006A15B0::Init()
 			mGrid_0x5c = new cSC4SimGrid_006A15B0;
 			mGrid_0x5c->AddRef();
 			mGrid_0x5c->Init();
-			mGrid_0x5c->SetCellSize(mCellSize);
-			mGrid_0x5c->SetType(0x89d5b895);
-			mGrid_0x5c->Fill(0);
+			mGrid_0x5c->SetTractSize(mCellSize);
+			mGrid_0x5c->SetInstanceID(0x89d5b895);
+			mGrid_0x5c->SetTractValues(0);
 		}
 		if (!mGrid_0x60)
 		{
 			mGrid_0x60 = new cSC4SimGrid_006A15B0;
 			mGrid_0x60->AddRef();
 			mGrid_0x60->Init();
-			mGrid_0x60->SetCellSize(mCellSize);
-			mGrid_0x60->SetType(0x2a5ba1b3);
-			mGrid_0x60->Fill(0);
+			mGrid_0x60->SetTractSize(mCellSize);
+			mGrid_0x60->SetInstanceID(0x2a5ba1b3);
+			mGrid_0x60->SetTractValues(0);
 		}
 		if (!mbLoaded)
 		{
-			int bottom = mGrid_0x5c->GetCellCountZ() - 1;
+			int bottom = mGrid_0x5c->GetTractCountZ() - 1;
 			cCellRect_006A15B0 area;
 			area.left = 0;
 			area.top = 0;
-			area.right = mGrid_0x5c->GetCellCountX() - 1;
+			area.right = mGrid_0x5c->GetTractCountX() - 1;
 			area.bottom = bottom;
 			mCells.SetArea(area);
 			DAT_00b43db8_006A15B0->AddPropRequester(this);

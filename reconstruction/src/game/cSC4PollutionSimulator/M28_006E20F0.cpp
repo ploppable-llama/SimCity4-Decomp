@@ -15,7 +15,7 @@ undefined4 __fastcall FUN_006e20f0(undefined4 arg1, int _edx, byte arg2);
 int FUN_006e2570(...);
 void  FUN_006e2610(int *arg1, int arg2);
 int FUN_006e2720(...);
-int FUN_006e2740(...);
+int Init_006E2740(...);
 int FUN_006e2a80(...);
 int FUN_006e2b50(...);
 undefined4  FUN_006e2cc0();
@@ -27,20 +27,20 @@ void __fastcall FUN_006e2df0(int *arg1, int _edx, undefined4 arg2, undefined4 *a
 void __fastcall FUN_006e2e10(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3);
 void __fastcall FUN_006e2e30(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3);
 void __fastcall FUN_006e2e50(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3);
-void  FUN_006e2e70(int *arg1, undefined4 *arg2);
-void  FUN_006e2ea0(int *arg1, undefined4 *arg2);
+void  GetIncineratorUsedCapacity_006E2E70(int *arg1, undefined4 *arg2);
+void  GetWasteToEnergyUsedCapacity_006E2EA0(int *arg1, undefined4 *arg2);
 bool __fastcall FUN_006e2ed0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_006e2ef0(int arg1, int _edx, int *arg2, undefined4 arg3);
 void __fastcall FUN_006e2f10(int arg1, int _edx, int *arg2, undefined4 arg3);
 void __fastcall FUN_006e2f30(int arg1, int _edx, uint *arg2, undefined4 arg3);
 undefined4 __fastcall FUN_006e3000(int arg1);
-undefined4 __fastcall FUN_006e3010(int arg1);
+undefined4 __fastcall GetAverageWaterValue_006E3010(int arg1);
 void __fastcall FUN_006e3030(int arg1, int _edx, uint arg2, uint arg3, undefined1 arg4);
 void __fastcall FUN_006e3070(int arg1, int _edx, uint arg2, uint arg3, undefined4 arg4);
 void __fastcall FUN_006e30b0(int arg1, int _edx, uint arg2, uint arg3, undefined4 arg4);
 void __fastcall FUN_006e30f0(int arg1, int _edx, uint arg2, uint arg3);
-int __fastcall FUN_006e3150(int arg1);
-uint  FUN_006e3160(int *arg1);
+int __fastcall GetRecyclingCenterEffect_006E3150(int arg1);
+uint  GetBuildingGarbageCapacity_006E3160(int *arg1);
 int FUN_006e3190(...);
 void __fastcall FUN_006e31c0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_00407990(...);
@@ -105,8 +105,8 @@ void __fastcall FUN_006e2df0(int *arg1, int _edx, undefined4 arg2, undefined4 *a
 void __fastcall FUN_006e2e10(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3);
 void __fastcall FUN_006e2e30(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3);
 void __fastcall FUN_006e2e50(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3);
-void  FUN_006e2e70(int *arg1, undefined4 *arg2);
-void  FUN_006e2ea0(int *arg1, undefined4 *arg2);
+void  GetIncineratorUsedCapacity_006E2E70(int *arg1, undefined4 *arg2);
+void  GetWasteToEnergyUsedCapacity_006E2EA0(int *arg1, undefined4 *arg2);
 bool __fastcall FUN_006e2ed0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_006e2ef0(int arg1, int _edx, int *arg2, undefined4 arg3);
 void __fastcall FUN_006e2f10(int arg1, int _edx, int *arg2, undefined4 arg3);
@@ -115,7 +115,7 @@ void __fastcall FUN_006e3030(int arg1, int _edx, uint arg2, uint arg3, undefined
 void __fastcall FUN_006e3070(int arg1, int _edx, uint arg2, uint arg3, undefined4 arg4);
 void __fastcall FUN_006e30b0(int arg1, int _edx, uint arg2, uint arg3, undefined4 arg4);
 void __fastcall FUN_006e30f0(int arg1, int _edx, uint arg2, uint arg3);
-uint  FUN_006e3160(int *arg1);
+uint  GetBuildingGarbageCapacity_006E3160(int *arg1);
 void __fastcall FUN_006e31c0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 
 #pragma code_seg(".text$006E20F0")
@@ -141,13 +141,13 @@ undefined4 __fastcall FUN_006e3000(int arg1)
 }
 
 #pragma code_seg(".text$006E3010")
-undefined4 __fastcall FUN_006e3010(int arg1)
+undefined4 __fastcall GetAverageWaterValue_006E3010(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x104);
 }
 
 #pragma code_seg(".text$006E3150")
-int __fastcall FUN_006e3150(int arg1)
+int __fastcall GetRecyclingCenterEffect_006E3150(int arg1)
 {
   return arg1 + 0x134;
 }

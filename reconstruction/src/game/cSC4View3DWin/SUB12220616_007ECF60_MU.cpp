@@ -12,7 +12,7 @@ class cIGZWin : public cIGZUnknown                                              
 {
 public:
 	SLOT_007ECF60(0x0c) SLOT4_007ECF60(0x1) SLOT4_007ECF60(0x2) SLOT4_007ECF60(0x3) SLOT4_007ECF60(0x4) SLOT4_007ECF60(0x5) SLOT4_007ECF60(0x6) SLOT4_007ECF60(0x7) SLOT_007ECF60(0x80) SLOT_007ECF60(0x84)
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id) = 0;             // +0x88
+	virtual cIGZWin *GetChildWindowFromID(uint32_t id) = 0;             // +0x88
 	SLOT_007ECF60(0x8c) SLOT4_007ECF60(0x9) SLOT_007ECF60(0xa0)
 	virtual int GetW() = 0;                                                      // +0xa4
 	SLOT_007ECF60(0xa8) SLOT_007ECF60(0xac)
@@ -20,7 +20,7 @@ public:
 	SLOT_007ECF60(0xb4) SLOT_007ECF60(0xb8) SLOT_007ECF60(0xbc) SLOT4_007ECF60(0xc)
 	virtual void vfn_0xd0(int value) = 0;
 	SLOT_007ECF60(0xd4) SLOT_007ECF60(0xd8) SLOT_007ECF60(0xdc)
-	virtual void MoveTo(int x, int y) = 0;                                       // +0xe0
+	virtual void GZWinMoveTo(int x, int y) = 0;                                       // +0xe0
 	SLOT_007ECF60(0xe4) SLOT_007ECF60(0xe8) SLOT_007ECF60(0xec) SLOT4_007ECF60(0xf) SLOT4_007ECF60(0x10) SLOT_007ECF60(0x110) SLOT_007ECF60(0x114)
 	virtual void vfn_0x118() = 0;
 	SLOT_007ECF60(0x11c) SLOT4_007ECF60(0x12) SLOT4_007ECF60(0x13) SLOT4_007ECF60(0x14) SLOT4_007ECF60(0x15) SLOT4_007ECF60(0x16) SLOT4_007ECF60(0x17) SLOT4_007ECF60(0x18) SLOT4_007ECF60(0x19) SLOT4_007ECF60(0x1a) SLOT4_007ECF60(0x1b) SLOT4_007ECF60(0x1c)
@@ -74,11 +74,11 @@ void cSC4View3DWin_007ECF60::ShowMissionStatusPanel(uint32_t panelID)
 		if (missionStatusPanel)
 		{
 			SetWindowVisible_007ECF60(missionStatusPanel, 0xcc1a6983, false, false);
-			missionStatusPanel->MoveTo(AsIGZWin()->GetW() - missionStatusPanel->GetW() - 8, 8);
+			missionStatusPanel->GZWinMoveTo(AsIGZWin()->GetW() - missionStatusPanel->GetW() - 8, 8);
 			SetWindowNotificationTargetRecursive_007ECF60(missionStatusPanel, missionStatusPanel);
 			missionStatusPanel->vfn_0x1d0(static_cast<cSC4WinBase0x8_007ECF60 *>(this));
-			cRZAutoRefCount<cIGZWin> background_007ECF60(missionStatusPanel->GetChildWindowFromIDRecursive(0x10000005));
-			cRZAutoRefCount<cIGZWin> text(background_007ECF60->GetChildWindowFromIDRecursive(0xc3cb614));
+			cRZAutoRefCount<cIGZWin> background_007ECF60(missionStatusPanel->GetChildWindowFromID(0x10000005));
+			cRZAutoRefCount<cIGZWin> text(background_007ECF60->GetChildWindowFromID(0xc3cb614));
 			background_007ECF60->vfn_0xd0(text->vfn_0xb0() + 8);
 			text->vfn_0x118();
 			vfn_0x8c_007ECF60();

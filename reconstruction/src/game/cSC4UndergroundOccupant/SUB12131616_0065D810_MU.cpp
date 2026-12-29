@@ -24,18 +24,18 @@ extern Mgr_0065D810* DAT_00b45254_0065D810;
 
 struct cSC4UndergroundOccupant_0065D810 {
   V16 V4 V4
-  virtual unsigned char GetOri_0065D810();       // 24
+  virtual unsigned char GetRotation_0065D810();       // 24
   V1
-  virtual unsigned char GetFlags_0065D810();     // 26
+  virtual unsigned char GetRotationAndFlip_0065D810();     // 26
   V16 V16 V4 V4 V4 V1 V1 V1
   virtual void SetOri_0065D810(unsigned char a); // 74
   V4 V4 V1 V1
   virtual void Update_0065D810();                // 85
   V4 V4 V4 V1
-  virtual int GetKind_0065D810(char* out);       // 99
-  virtual void Show(int a);             // 100
+  virtual int GetZipperPieceType_0065D810(char* out);       // 99
+  virtual void ModelStateChanged(int a);             // 100
   V4
-  virtual int GetId_0065D810();                  // 105
+  virtual int GetModelInstanceOffset_0065D810();                  // 105
 
   char pad_0xad004[0xf8];
   unsigned type;                             // fc
@@ -67,7 +67,7 @@ void cSC4UndergroundOccupant_0065D810::CreateUndergroundModel(int a1, char a2, c
     long o0;
     Key key2;
     bool flag = 0;
-    unsigned char ori = GetOri_0065D810();
+    unsigned char ori = GetRotation_0065D810();
     int o3;
     int w;
     int d;
@@ -203,7 +203,7 @@ void cSC4UndergroundOccupant_0065D810::CreateUndergroundModel(int a1, char a2, c
             }
             char b = 0;
             int u, v;
-            switch (GetKind_0065D810(&b))
+            switch (GetZipperPieceType_0065D810(&b))
             {
                 default:
                 v = 0;
@@ -264,8 +264,8 @@ void cSC4UndergroundOccupant_0065D810::CreateUndergroundModel(int a1, char a2, c
             if (flag)
             {
                 {
-                    unsigned x = (GetOri_0065D810() + 2) % 4;
-                    SetOri_0065D810((GetFlags_0065D810() & 0x80) | (unsigned char)x);
+                    unsigned x = (GetRotation_0065D810() + 2) % 4;
+                    SetOri_0065D810((GetRotationAndFlip_0065D810() & 0x80) | (unsigned char)x);
                 }
                 Update_0065D810();
                 w = q;
@@ -288,7 +288,7 @@ void cSC4UndergroundOccupant_0065D810::CreateUndergroundModel(int a1, char a2, c
         key2.inst = 0;
         key2.type = 0x5ad0e817;
         key2.group = 0xbadb57f1;
-        key2.inst = GetId_0065D810() | type;
+        key2.inst = GetModelInstanceOffset_0065D810() | type;
         {
             Obj_0065D810* out;
             if (DAT_00b45254_0065D810->Find(&key2, 0x9ad0e7e3, &out, 0, 0))
@@ -320,7 +320,7 @@ void cSC4UndergroundOccupant_0065D810::CreateUndergroundModel(int a1, char a2, c
     srv.p->Get(&key, &t178);
     if (a3)
     {
-        Show(1);
+        ModelStateChanged(1);
     }
     m262 = 1;
     srv.Dtor();

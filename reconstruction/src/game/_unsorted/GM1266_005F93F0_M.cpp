@@ -35,7 +35,7 @@ int FUN_005fae50(...);
 int FUN_005faef0(...);
 int FUN_005fafc0(...);
 void __fastcall FUN_005fb020(int arg1, int _edx, int *arg2);
-void __fastcall FUN_005fb070(int *arg1, int _edx, int arg2);
+void __fastcall SetCursor_005FB070(int *arg1, int _edx, int arg2);
 void __fastcall FUN_005fb0c0(int arg1);
 void __fastcall FUN_005fb0e0(int *arg1);
 int FUN_005fb100(...);

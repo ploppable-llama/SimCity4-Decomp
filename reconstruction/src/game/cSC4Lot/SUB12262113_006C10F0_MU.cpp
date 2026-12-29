@@ -37,7 +37,7 @@ public:
     virtual void vfn_0x90_006C10F0(); virtual void vfn_0x94_006C10F0(); virtual void vfn_0x98_006C10F0(); virtual void vfn_0x9c_006C10F0();
     virtual void vfn_0xa0_006C10F0(); virtual void vfn_0xa4_006C10F0(); virtual void vfn_0xa8_006C10F0(); virtual void vfn_0xac_006C10F0();
     virtual void vfn_0xb0_006C10F0(); virtual void vfn_0xb4_006C10F0();
-    virtual int GetLotConfigID_006C10F0(int flags);
+    virtual int GetBuildingType_006C10F0(int flags);
     char pad_0x04[0x54 - 4];
     std::vector<tTypeCountMap_006C10F0> occupantCounts;
     void GetOccupancyByType(tPercentMap_006C10F0 *out);
@@ -51,7 +51,7 @@ void cSC4Lot_006C10F0::GetOccupancyByType(tPercentMap_006C10F0 *out)
     long total = 0;
     // long, not int: push_back calls the copy of _M_insert_overflow at 0x51CA60, std::vector<int> has its own at 0x6151B0
     std::vector<long> averages;
-    int id = GetLotConfigID_006C10F0(1);
+    int id = GetBuildingType_006C10F0(1);
     std::vector<tTypeCountMap_006C10F0> &types = DAT_00b43d68_006C10F0->GetLotConfiguration(id)->occupantTypes;
     for (i = 0; i < types.size(); i++) {
         averages.push_back(0);

@@ -417,7 +417,7 @@ undefined4 __fastcall FUN_005ecc70(int *arg1, int _edx, int arg2, undefined4 *ar
 undefined4 *  FUN_005ece10(...);
 undefined4 * __fastcall FUN_005ed0c0(undefined4 *arg1);
 void __fastcall FUN_005ed220(int arg1);
-/* WARNING: Removing unreachable block (ram,0x005ed3d2) */ /* WARNING: Removing unreachable block (ram,0x005ed3da) */ void __fastcall FUN_005ed290(int arg1, int _edx, uint arg2);
+/* WARNING: Removing unreachable block (ram,0x005ed3d2) */ /* WARNING: Removing unreachable block (ram,0x005ed3da) */ void __fastcall SetState_005ED290(int arg1, int _edx, uint arg2);
 void __fastcall FUN_005ed400(int *arg1, int _edx, float arg2, float arg3);
 void __fastcall FUN_005ed500(undefined4 *arg1);
 void __fastcall FUN_005ed8d0(int arg1, int _edx, uint arg2);
@@ -437,7 +437,7 @@ void __fastcall FUN_005eeff0(int *arg1, int _edx, int arg2, int arg3, undefined1
 int  FUN_005ef180(...);
 undefined4 * __fastcall FUN_005ef1c0(undefined4 *arg1, int _edx, byte arg2);
 uint  FUN_005ef2e0(int arg1);
-bool __fastcall FUN_005ef360(int arg1, int _edx, int *arg2);
+bool __fastcall Read_005EF360(int arg1, int _edx, int *arg2);
 char __fastcall FUN_005ef4e0(int arg1, int _edx, int *arg2);
 uint __fastcall FUN_005ef750(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_005ef810(undefined4 *arg1, int _edx, int arg2);
@@ -461,7 +461,7 @@ uint FUN_005da550(...);
 uint FUN_005da5b0(...);
 uint FUN_005e55e0(...);
 uint FUN_005e5620(...);
-uint FUN_005e89b0(...);
+uint AddRef_005E89B0(...);
 uint FUN_005e8b90(...);
 uint FUN_005e8c40(...);
 uint FUN_005e8c90(...);
@@ -555,7 +555,7 @@ struct SA5ED { int cap; void *heap; void *buf[8]; void *New(uint n); };
 struct QI5ED { virtual bool QI(uint id, int **out); };
 struct TC_005eccc0_1 { int FUN_005eccc0(int); };
 #pragma code_seg(".text$005ED290")
-    void __fastcall FUN_005ed290(int arg1, int _edx, uint arg2)
+    void __fastcall SetState_005ED290(int arg1, int _edx, uint arg2)
 {
     uint stack0x00000000;
     uint stack0xffffffd0;

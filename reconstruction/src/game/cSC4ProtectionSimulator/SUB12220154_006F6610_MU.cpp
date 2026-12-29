@@ -28,7 +28,7 @@ public:
 	virtual void vfn_0x00_006F6610();
 	virtual void AddRef();
 	virtual void vfn_0x08_006F6610(); virtual void vfn_0x0c_006F6610(); virtual void vfn_0x10_006F6610(); virtual void vfn_0x14_006F6610();
-	virtual cIModel_006F6610 *GetModel();
+	virtual cIModel_006F6610 *AsPropertyHolder();
 	virtual unsigned GetType();
 };
 #define SLOT_006F6610(n) virtual void vfn_##n();
@@ -53,10 +53,10 @@ class cProtectionBase_006F6610
 {
 public:
 	SLOTS4_006F6610(a) SLOTS4_006F6610(b) SLOT_006F6610(c0) SLOT_006F6610(c1)
-	virtual void SetVehicleMask_006F6610(cISC4Occupant_006F6610 *station, unsigned mask);
+	virtual void ProtectionSetStationAvailabilityFlags_006F6610(cISC4Occupant_006F6610 *station, unsigned mask);
 	SLOT_006F6610(d0) SLOT_006F6610(d1) SLOT_006F6610(d2)
-	virtual bool GetProtectionInfo_006F6610(cISC4Occupant_006F6610 *station, ProtectionInfo_006F6610 *info);
-	virtual void SetFirstVehicle_006F6610(cISC4Occupant_006F6610 *station, unsigned first);
+	virtual bool ProtectionGetStationEffect_006F6610(cISC4Occupant_006F6610 *station, ProtectionInfo_006F6610 *info);
+	virtual void ProtectionSetStationBaseCallNumber_006F6610(cISC4Occupant_006F6610 *station, unsigned first);
 };
 class cSC4ProtectionSimulator_006F6610 : public cProtectionBase_006F6610, public cIStationInfo_006F6610
 {
@@ -87,13 +87,13 @@ inline void cSC4ProtectionSimulator_006F6610::UpdateBothGridsByPosition(float x,
 void cSC4ProtectionSimulator_006F6610::AddStation(cISC4Occupant_006F6610 *station)
 {
 	ProtectionInfo_006F6610 info;
-	if (station->GetType() == 0x278128a0 && GetProtectionInfo_006F6610(station, &info))
+	if (station->GetType() == 0x278128a0 && ProtectionGetStationEffect_006F6610(station, &info))
 	{
 		station->AddRef();
 		stations.push_back(station);
 		unsigned slotCount;
 		GetVehicleSlots_006F6610(station, 0, 0, &slotCount);
-		SetVehicleMask_006F6610(station, (1 << slotCount) - 1);
+		ProtectionSetStationAvailabilityFlags_006F6610(station, (1 << slotCount) - 1);
 		std::vector<bool> used;
 		used.resize(vehicleCount);
 		for (std::list<cISC4Occupant_006F6610 *, ServiceAllocator_006F6610<cISC4Occupant_006F6610 *> >::iterator it = stations.begin(); it != stations.end(); ++it)
@@ -119,14 +119,14 @@ void cSC4ProtectionSimulator_006F6610::AddStation(cISC4Occupant_006F6610 *statio
 				break;
 			first += j + 1;
 		}
-		SetFirstVehicle_006F6610(station, first);
+		ProtectionSetStationBaseCallNumber_006F6610(station, first);
 		vehicleCount = std::max(vehicleCount, first + slotCount);
 		ModelKey_006F6610 key;
-		if (overlays->GetModelKey(station->GetModel(), overlayProperty, &key))
+		if (overlays->GetModelKey(station->AsPropertyHolder(), overlayProperty, &key))
 		{
 			cIOverlay_006F6610 *overlay = overlays->GetOverlay(key.instance);
 			if (overlay)
-				overlay->Attach(station->GetModel(), overlayProperty);
+				overlay->Attach(station->AsPropertyHolder(), overlayProperty);
 		}
 		UpdateBothGridsByPosition(info.x, info.z, info.radius);
 	}

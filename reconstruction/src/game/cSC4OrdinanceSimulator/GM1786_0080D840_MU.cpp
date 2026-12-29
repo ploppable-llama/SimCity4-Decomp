@@ -13,7 +13,7 @@ struct IOrd_0080D840 {
 };
 #pragma pack(push, 4)
 struct cSC4OrdinanceSimulator_0080D840 {
-    VS4 VS4 VS1 VS1 virtual void SetOrdinance_0080D840(unsigned, bool);
+    VS4 VS4 VS1 VS1 virtual void SetOrdinanceAvailable_0080D840(unsigned, bool);
     int pad[5];
     __int64 expense;
     __int64 income;
@@ -34,11 +34,11 @@ void cSC4OrdinanceSimulator_0080D840::SimulationBegin()
         if (o->IsAvailable())
         {
             if (!o->IsOn())
-                SetOrdinance_0080D840(o->GetID(), false);
+                SetOrdinanceAvailable_0080D840(o->GetID(), false);
         }
         else if (o->IsOn())
         {
-            SetOrdinance_0080D840(o->GetID(), true);
+            SetOrdinanceAvailable_0080D840(o->GetID(), true);
         }
         if (o->IsIncome())
         {

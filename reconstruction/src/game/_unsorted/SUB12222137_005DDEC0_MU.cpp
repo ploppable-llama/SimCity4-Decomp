@@ -76,7 +76,7 @@ public:
 	virtual bool Lock(int flags);   // +0x18
 	virtual void Unlock(int flags);   // +0x1C
 	virtual void vfn_0x20_005DCAD0(); virtual void vfn_0x24_005DCAD0(); virtual void vfn_0x28_005DCAD0(); virtual void vfn_0x2C_005DCAD0();
-	virtual const cImageRect_005DCAD0 &GetBounds();   // +0x30
+	virtual const cImageRect_005DCAD0 &GetBufferArea();   // +0x30
 	virtual void vfn_0x34_005DCAD0(); virtual void vfn_0x38_005DCAD0();
 	virtual cGDrawColorType_005DCAD0 GetColorType();   // +0x3C
 	virtual void vfn_0x40_005DCAD0(); virtual void vfn_0x44_005DCAD0();
@@ -88,8 +88,8 @@ public:
 	virtual void vfn_0x6C_005DCAD0(); virtual void vfn_0x70_005DCAD0();
 	virtual void Copy(cIGZBuffer *source, const cImageRect_005DCAD0 &area, const cImageRect_005DCAD0 &target, int mode);   // +0x74
 	virtual void vfn_0x78_005DCAD0(); virtual void vfn_0x7C_005DCAD0(); virtual void vfn_0x80_005DCAD0(); virtual void vfn_0x84_005DCAD0();
-	virtual uint32_t *GetPixels();   // +0x88
-	virtual int GetStride();   // +0x8C
+	virtual uint32_t *GetColorSurfaceBits();   // +0x88
+	virtual int GetColorSurfaceStride();   // +0x8C
 };
 class cIGZGraphicSystem : public cIGZUnknown
 {
@@ -217,14 +217,14 @@ class cISC43DRender_005DCAD0 : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_005DCAD0(); virtual void vfn_0x10_005DCAD0(); virtual void vfn_0x14_005DCAD0(); virtual void vfn_0x18_005DCAD0();
 	virtual void vfn_0x1C_005DCAD0(); virtual void vfn_0x20_005DCAD0();
-	virtual cISC4Lighting_005DCAD0 *GetLighting();   // +0x24
+	virtual cISC4Lighting_005DCAD0 *GetLightingManager();   // +0x24
 	virtual void vfn_0x28_005DCAD0(); virtual void vfn_0x2C_005DCAD0(); virtual void vfn_0x30_005DCAD0();
-	virtual void SetViewOffset(float x, float y);   // +0x34
+	virtual void SetSubpixelImageBias(float x, float y);   // +0x34
 	virtual void vfn_0x38_005DCAD0(); virtual void vfn_0x3C_005DCAD0();
 	virtual cSC4CameraControl_005DCAD0 *GetCameraControl();   // +0x40
 	virtual void vfn_0x44_005DCAD0(); virtual void vfn_0x48_005DCAD0(); virtual void vfn_0x4C_005DCAD0();
-	virtual void Draw();   // +0x50
-	virtual void Present();   // +0x54
+	virtual void ForceFullRedraw();   // +0x50
+	virtual void Draw();   // +0x54
 	virtual void vfn_0x58_005DCAD0(); virtual void vfn_0x5C_005DCAD0(); virtual void vfn_0x60_005DCAD0(); virtual void vfn_0x64_005DCAD0();
 	virtual void vfn_0x68_005DCAD0(); virtual void vfn_0x6C_005DCAD0(); virtual void vfn_0x70_005DCAD0(); virtual void vfn_0x74_005DCAD0();
 	virtual void vfn_0x78_005DCAD0(); virtual void vfn_0x7C_005DCAD0(); virtual void vfn_0x80_005DCAD0(); virtual void vfn_0x84_005DCAD0();
@@ -235,7 +235,7 @@ public:
 	virtual void vfn_0xC8_005DCAD0(); virtual void vfn_0xCC_005DCAD0();
 	virtual cIGZBuffer *GetRenderTarget(int &option);   // +0xD0
 	virtual void vfn_0xD4_005DCAD0();
-	virtual void SetRenderTarget(cIGZBuffer *target, int option);   // +0xD8
+	virtual void SetBackgroundPicture(cIGZBuffer *target, int option);   // +0xD8
 };
 class cISC4ViewInputControl_005DCAD0 : public cIGZUnknown
 {
@@ -254,7 +254,7 @@ class cISC4App_005DCAD0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_005DCAD0(); virtual void vfn_0x10_005DCAD0();
-	virtual void RunFor(int minimumTime, int maximumTime, int count);   // +0x14
+	virtual void RunMessageServer2Pump(int minimumTime, int maximumTime, int count);   // +0x14
 };
 class cISC4City_005DCAD0 : public cIGZUnknown
 {
@@ -280,10 +280,10 @@ public:
 	virtual void vfn_0x12C_005DCAD0(); virtual void vfn_0x130_005DCAD0(); virtual void vfn_0x134_005DCAD0(); virtual void vfn_0x138_005DCAD0();
 	virtual void vfn_0x13C_005DCAD0(); virtual void vfn_0x140_005DCAD0(); virtual void vfn_0x144_005DCAD0(); virtual void vfn_0x148_005DCAD0();
 	virtual void vfn_0x14C_005DCAD0(); virtual void vfn_0x150_005DCAD0(); virtual void vfn_0x154_005DCAD0(); virtual void vfn_0x158_005DCAD0();
-	virtual int GetSizeType();   // +0x15C
+	virtual int GetCitySizeType();   // +0x15C
 	virtual void vfn_0x160_005DCAD0();
-	virtual float GetWorldSizeX();   // +0x164
-	virtual float GetWorldSizeZ();   // +0x168
+	virtual float SizeX();   // +0x164
+	virtual float SizeZ();   // +0x168
 };
 class cISC4DrawOptions_005DCAD0 : public cIGZUnknown
 {
@@ -355,7 +355,7 @@ template <class T> inline T Max(T a, T b) { return a > b ? a : b; }
 // It is `inline` only so that this file emits no copy of it.
 inline cIGZBuffer *CombineViews_005DCAD0(cIGZBuffer **sources)
 {
-	cImageRect_005DCAD0 area = sources[0]->GetBounds();
+	cImageRect_005DCAD0 area = sources[0]->GetBufferArea();
 	int width = area.Width();
 	int height = area.Height();
 	cRZAutoRefCount<cIGZBuffer> result;
@@ -373,16 +373,16 @@ inline cIGZBuffer *CombineViews_005DCAD0(cIGZBuffer **sources)
 				{
 					if (sources[3]->Lock(0x40))
 					{
-						uint32_t *target = result->GetPixels();
-						uint32_t *source0 = sources[0]->GetPixels();
-						uint32_t *source1 = sources[1]->GetPixels();
-						uint32_t *source2 = sources[2]->GetPixels();
-						uint32_t *source3 = sources[3]->GetPixels();
-						int targetStride = result->GetStride();
-						int stride0 = sources[0]->GetStride();
-						int stride1 = sources[1]->GetStride();
-						int stride2 = sources[2]->GetStride();
-						int stride3 = sources[3]->GetStride();
+						uint32_t *target = result->GetColorSurfaceBits();
+						uint32_t *source0 = sources[0]->GetColorSurfaceBits();
+						uint32_t *source1 = sources[1]->GetColorSurfaceBits();
+						uint32_t *source2 = sources[2]->GetColorSurfaceBits();
+						uint32_t *source3 = sources[3]->GetColorSurfaceBits();
+						int targetStride = result->GetColorSurfaceStride();
+						int stride0 = sources[0]->GetColorSurfaceStride();
+						int stride1 = sources[1]->GetColorSurfaceStride();
+						int stride2 = sources[2]->GetColorSurfaceStride();
+						int stride3 = sources[3]->GetColorSurfaceStride();
 						for (int y = 0; y < height; ++y)
 						{
 							for (int x = 0; x < width; ++x)
@@ -422,8 +422,8 @@ static __declspec(noinline) bool FindVisibleArea_005DCAD0(cIGZBuffer *image, cIm
 	area.left = area.top = area.right = area.bottom = 0;
 	if (image->Lock(0x8080))
 	{
-		int width = image->GetBounds().Width();
-		int height = image->GetBounds().Height();
+		int width = image->GetBufferArea().Width();
+		int height = image->GetBufferArea().Height();
 		bool found = false;
 		for (int y = 0; y < height; y++)
 		{
@@ -458,8 +458,8 @@ static __declspec(noinline) bool FindVisibleArea_005DCAD0(cIGZBuffer *image, cIm
 #pragma code_seg(".text$005DCC00")
 static __declspec(noinline) cIGZBuffer *CropImage_005DCAD0(cIGZBuffer *source, const cImageRect_005DCAD0 &area)
 {
-	source->GetBounds();   // the original also calls it once and drops the result
-	if (area == source->GetBounds())
+	source->GetBufferArea();   // the original also calls it once and drops the result
+	if (area == source->GetBufferArea())
 	{
 		source->AddRef();
 		return source;
@@ -469,7 +469,7 @@ static __declspec(noinline) cIGZBuffer *CropImage_005DCAD0(cIGZBuffer *source, c
 	{
 		if (result->Init(area.Width(), area.Height(), cGDrawColorType_005DCAD0(source->GetColorType().type)) && result->Lock(0x8010))
 		{
-			result->Copy(source, area, result->GetBounds(), 0);
+			result->Copy(source, area, result->GetBufferArea(), 0);
 			result->Unlock(0x8010);
 			return result;
 		}
@@ -494,7 +494,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	cISC4City_005DCAD0 *city = gCity_00B43CEC_005DCAD0;
 	cSC4CameraControl_005DCAD0 *camera = renderer->GetCameraControl();
 	cISC4DrawOptions_005DCAD0 *drawOptions = gDrawOptions_00B43CC4_005DCAD0;
-	cISC4Lighting_005DCAD0 *lighting = renderer->GetLighting();
+	cISC4Lighting_005DCAD0 *lighting = renderer->GetLightingManager();
 	cISC4GridView_005DCAD0 *gridView = SC4GetGridView_005DCAD0();
 
 	int savedViewMode = 0;
@@ -502,7 +502,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	cS3DVector3_005DCAD0 savedPosition_005DCAD0(gDefaultCoordinate_00B23050_005DCAD0, gDefaultCoordinate_00B23050_005DCAD0, gDefaultCoordinate_00B23050_005DCAD0);
 	cRZAutoRefCount<cIGZBuffer> savedTarget;
 	SC4SetInterfaceActive_005DCAD0(true, true, true, true, true);
-	app->RunFor(20, 100, -1);
+	app->RunMessageServer2Pump(20, 100, -1);
 
 	int savedZoom = static_cast<int>(camera->GetZoom());
 	int savedRotation = camera->mRotation;
@@ -528,7 +528,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 				target->Fill(0, 0);
 				target->Unlock(0x8001);
 			}
-			renderer->SetRenderTarget(target, 0);
+			renderer->SetBackgroundPicture(target, 0);
 		}
 		else
 			succeeded = false;
@@ -544,26 +544,26 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 			beginMessage_005DCAD0->SetType(0x4ab04cbe);
 			gMessageServer_00B43CCC_005DCAD0->MessageSend(beginMessage_005DCAD0);
 			viewControl->SetZoomAndRotation(0, 0);
-			app->RunFor(20, 100, -1);
+			app->RunMessageServer2Pump(20, 100, -1);
 			viewControl->SetViewMode(&viewMode);
-			app->RunFor(20, 100, -1);
+			app->RunMessageServer2Pump(20, 100, -1);
 			viewControl->SetOccupantFilter(&occupantFilter);
-			app->RunFor(20, 100, -1);
+			app->RunMessageServer2Pump(20, 100, -1);
 			cRZAutoRefCount<cRZMessage2Standard_005DCAD0> endMessage_005DCAD0(new cRZMessage2Standard_005DCAD0);
 			endMessage_005DCAD0->SetType(0x4ab04cbf);
 			gMessageServer_00B43CCC_005DCAD0->MessageSend(endMessage_005DCAD0);
 		}
 
 		{
-			float sizeX = city->GetWorldSizeX();
-			float sizeZ = city->GetWorldSizeZ();
+			float sizeX = city->SizeX();
+			float sizeZ = city->SizeZ();
 			cS3DVector3_005DCAD0 center_005DCAD0(sizeX * 0.5f, 0.0f, sizeZ * 0.5f);
 			camera->SetCustomMagnification(0.25f);
 			camera->SetViewTargetPosition(center_005DCAD0);
 		}
-		app->RunFor(20, 100, -1);
+		app->RunMessageServer2Pump(20, 100, -1);
 
-		int citySize = city->GetSizeType();
+		int citySize = city->GetCitySizeType();
 		int centerX = graphicMode->width / 2;
 		int halfWidth = kCityWidths_00AA2BB8_005DCAD0[citySize] / 2;
 		cImageRect_005DCAD0 area(centerX - halfWidth - 1, 0, centerX + halfWidth + 1, graphicMode->height / 2 + kCityHeights_00AA2BAC_005DCAD0[citySize]);
@@ -574,9 +574,9 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 		cRZAutoRefCount<cIGZBuffer> nightMasks[4];
 		for (int i = 0; i < 4; i++)
 		{
-			renderer->SetViewOffset(kViewOffsets_00AA2B8C[i][0], kViewOffsets_00AA2B8C[i][1]);
+			renderer->SetSubpixelImageBias(kViewOffsets_00AA2B8C[i][0], kViewOffsets_00AA2B8C[i][1]);
+			renderer->ForceFullRedraw();
 			renderer->Draw();
-			renderer->Present();
 			dayViews[i].p = SC4CaptureView_005DCAD0(area.left, area.top, area.Width(), area.Height());
 			if (!dayViews[i])
 			{
@@ -594,12 +594,12 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 		if (succeeded)
 		{
 			SC4GetEffectsManager_005DCAD0()->PushDate(0xf3);
-			app->RunFor(20, 100, -1);
+			app->RunMessageServer2Pump(20, 100, -1);
 			for (int i = 0; i < 4; i++)
 			{
-				renderer->SetViewOffset(kViewOffsets_00AA2B8C[i][0], kViewOffsets_00AA2B8C[i][1]);
+				renderer->SetSubpixelImageBias(kViewOffsets_00AA2B8C[i][0], kViewOffsets_00AA2B8C[i][1]);
+				renderer->ForceFullRedraw();
 				renderer->Draw();
-				renderer->Present();
 				nightViews[i].p = SC4CaptureView_005DCAD0(area.left, area.top, area.Width(), area.Height());
 				if (!nightViews[i])
 				{
@@ -616,7 +616,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 			}
 			SC4GetEffectsManager_005DCAD0()->PopDate(0xf3);
 		}
-		renderer->SetViewOffset(0.0f, 0.0f);
+		renderer->SetSubpixelImageBias(0.0f, 0.0f);
 
 		if (succeeded)
 		{
@@ -681,7 +681,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	drawOptions->SetOption(0x1c, false);
 	lighting->SetTimeOfDay(savedTimeOfDay);
 	gridView->SetVisible(savedGridVisible);
-	renderer->SetRenderTarget(savedTarget, savedTargetOption);
+	renderer->SetBackgroundPicture(savedTarget, savedTargetOption);
 	camera->SetViewTargetPosition(savedPosition_005DCAD0);
 	camera->SetCustomMagnification(savedMagnification);
 	viewControl->SetViewMode(&savedViewMode);
@@ -690,9 +690,9 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 		savedFilter->Release();
 	viewControl->SetZoomAndRotation(savedZoom, savedRotation);
 	SC4GetEffectsManager_005DCAD0()->PopDate(0);
-	app->RunFor(20, 100, -1);
+	app->RunMessageServer2Pump(20, 100, -1);
+	renderer->ForceFullRedraw();
 	renderer->Draw();
-	renderer->Present();
 	SC4SetInterfaceActive_005DCAD0(false, true, true, true, true);
 
 	focusWatcher_005DCAD0->Update();

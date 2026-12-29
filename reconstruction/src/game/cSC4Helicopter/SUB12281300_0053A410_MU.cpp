@@ -256,7 +256,7 @@ public:
 	virtual cISC4Occupant_0053A410 *AsOccupant();   // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void SetUp(const cS3DVector3_0053A410 &up);   // +0x38
+	virtual void SetOrientation(const cS3DVector3_0053A410 &up);   // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
@@ -355,7 +355,7 @@ bool cSC4Helicopter_0053A410::Init()
 		mHoverHeight = mPosition.y;
 		InitInstance(0);
 		PhysicsInit(mHeliData, mPosition);
-		SetUp(mUp);
+		SetOrientation(mUp);
 		mSearchlight = CreateAttachedEffect("fx_00_searchlight");
 		GetEffectCreator_0053A410()->CreateVisualEffect("copter_spotlight", mSpotlight.AsPPVoid());
 		mSearchlightDirection = cS3DVector3_0053A410(0.0f, -1.0f, 1.0f);

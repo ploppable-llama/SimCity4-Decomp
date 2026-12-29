@@ -55,7 +55,7 @@ public:
 	virtual uint32_t Release();
 	virtual void v3(); virtual void v4(); virtual void v5();
 	virtual bool GetTriple(uint32_t *p);
-	virtual bool v7();
+	virtual bool Open();
 	virtual void v8();
 	virtual bool IsOpened();
 	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();

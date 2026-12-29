@@ -179,8 +179,8 @@ public:
 	virtual void vfn_0x34_006F6A70();
 	virtual void vfn_0x38_006F6A70();
 	virtual void vfn_0x3C_006F6A70();
-	virtual void SetProtectionValue_006F6A70(int x, int z, int value);
-	virtual void FinishPass_006F6A70();
+	virtual void ProtectionProcessCell_006F6A70(int x, int z, int value);
+	virtual void ProtectionEndOfCycle_006F6A70();
 
 private:
 	int CalculateAndWriteAdjustedGridDataByCell_006F6A70(int x, int z, ShortGrid_006F6A70 *input, ByteGrid_006F6A70 *output);  // 0x006F5E40
@@ -216,7 +216,7 @@ void cSC4ProtectionSimulator_006F6A70::DoDailySimulation(uint32_t day)
 		if (mCellIterator.GetNext(&x, &z))
 		{
 			int value = CalculateAndWriteAdjustedGridDataByCell_006F6A70(x, z, input, output);
-			SetProtectionValue_006F6A70(x, z, value);
+			ProtectionProcessCell_006F6A70(x, z, value);
 			if (IsProtectionGridCellZoned_006F6A70(x, z, zones))
 			{
 				++mZonedCells;
@@ -241,7 +241,7 @@ void cSC4ProtectionSimulator_006F6A70::DoDailySimulation(uint32_t day)
 			mZonedCells = 0;
 			mZonedTotal = 0;
 			mCoveredCells = 0;
-			FinishPass_006F6A70();
+			ProtectionEndOfCycle_006F6A70();
 			mCellIterator.Reset(true);
 		}
 	}

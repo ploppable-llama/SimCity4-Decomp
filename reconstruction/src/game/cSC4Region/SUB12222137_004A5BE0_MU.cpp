@@ -66,7 +66,7 @@ class cISC4App_004A5BE0
 public:
 	V4_004A5BE0(0) V4_004A5BE0(1) V4_004A5BE0(2) V4_004A5BE0(3) V4_004A5BE0(4) V4_004A5BE0(5) V4_004A5BE0(6) V4_004A5BE0(7)
 	virtual void vfn_0x80_004A5BE0(); virtual void vfn_0x84_004A5BE0();
-	virtual cIGZDirectories_004A5BE0 *GetDirectories();
+	virtual cIGZDirectories_004A5BE0 *GetNation();
 };
 extern cISC4App_004A5BE0 *gApp_004A5BE0;
 extern const char *gRegionIni_004A5BE0;
@@ -123,7 +123,7 @@ bool cSC4Region_004A5BE0::Shutdown()
 			(*it)->OnRegionShutdown();
 		mListeners.clear();
 
-		cIGZString *dir = gApp_004A5BE0->GetDirectories()->GetRegionsDir();
+		cIGZString *dir = gApp_004A5BE0->GetNation()->GetRegionsDir();
 		cRZString path(dir->Data(), dir->Strlen());
 		path += MakeDirectoryName_004A5BE0(&mDirName, '\\');
 		path += gRegionIni_004A5BE0;

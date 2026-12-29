@@ -95,7 +95,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool CreateImage(cIGZImage **out);   // +0x0c
+	virtual bool CreateBuffer(cIGZImage **out);   // +0x0c
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
@@ -174,7 +174,7 @@ bool cCursorObj::LoadCursor(const cIGZString &path)
 					header.biYPelsPerMeter = 0;
 					header.biClrUsed = 0;
 					header.biClrImportant = 0;
-					if (RZGetGraphicSystem()->CreateImage(&image))
+					if (RZGetGraphicSystem()->CreateBuffer(&image))
 					{
 						int width = header.biWidth;
 						int height = header.biHeight;

@@ -322,7 +322,7 @@ void __fastcall FUN_00506330_00508C50(undefined4 *arg1);
 void __fastcall FUN_00506370_00508C50(undefined4 *arg1);
 void __fastcall FUN_00506420_00508C50(undefined4 *arg1);
 undefined4 __fastcall FUN_00506600_00508C50(int *arg1);
-undefined4 __fastcall FUN_005066b0_00508C50(int *arg1);
+undefined4 __fastcall Init_005066B0_00508C50(int *arg1);
 void  FUN_00506850_00508C50(...);
 void  FUN_00506910_00508C50(...);
 undefined4 __fastcall FUN_00506970_00508C50(int arg1, int _edx, int *arg2);

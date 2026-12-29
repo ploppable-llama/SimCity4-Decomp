@@ -7,8 +7,8 @@ public:
 	virtual bool Lock(uint32_t flags);                // +0x18
 	virtual void Unlock(uint32_t flags);              // +0x1c
 	virtual void vfn_0x20_007A65D0(); virtual void vfn_0x24_007A65D0(); virtual void vfn_0x28_007A65D0(); virtual void vfn_0x2c_007A65D0(); virtual void vfn_0x30_007A65D0(); virtual void vfn_0x34_007A65D0(); virtual void vfn_0x38_007A65D0(); virtual void vfn_0x3c_007A65D0(); virtual void vfn_0x40_007A65D0(); virtual void vfn_0x44_007A65D0(); virtual void vfn_0x48_007A65D0(); virtual void vfn_0x4c_007A65D0(); virtual void vfn_0x50_007A65D0(); virtual void vfn_0x54_007A65D0(); virtual void vfn_0x58_007A65D0(); virtual void vfn_0x5c_007A65D0(); virtual void vfn_0x60_007A65D0(); virtual void vfn_0x64_007A65D0(); virtual void vfn_0x68_007A65D0(); virtual void vfn_0x6c_007A65D0(); virtual void vfn_0x70_007A65D0(); virtual void vfn_0x74_007A65D0(); virtual void vfn_0x78_007A65D0(); virtual void vfn_0x7c_007A65D0(); virtual void vfn_0x80_007A65D0(); virtual void vfn_0x84_007A65D0();
-	virtual uint32_t *GetPixels();                    // +0x88
-	virtual uint32_t GetPitch();                      // +0x8c
+	virtual uint32_t *GetColorSurfaceBits();                    // +0x88
+	virtual uint32_t GetColorSurfaceStride();                      // +0x8c
 };
 // pixel steps of one column and one row of a bitmap rotated by quarter turns
 #pragma code_seg(".text$007A65D0")
@@ -48,8 +48,8 @@ void RotateBlt_007A65D0(cIGZBuffer *dst, const uint32_t *src, int srcPitch, uint
 	src += -(startX * stepX + startY * stepY);
 	if (dst->Lock(0x8040))
 	{
-		uint32_t *dstRow = dst->GetPixels();
-		uint32_t dstPitch = dst->GetPitch();
+		uint32_t *dstRow = dst->GetColorSurfaceBits();
+		uint32_t dstPitch = dst->GetColorSurfaceStride();
 		for (uint32_t y = 0; y < size; ++y)
 		{
 			const uint32_t *srcPixel = src;
@@ -69,18 +69,18 @@ void RotateBltDual_007A65D0(cIGZBuffer *dst, uint32_t *under, int underPitch, ui
 {
 	if (src->Lock(0x8040))
 	{
-		uint32_t *srcRow = src->GetPixels();
+		uint32_t *srcRow = src->GetColorSurfaceBits();
 		int underStepX, underStepY, srcStepX, srcStepY;
 		GetRotationSteps_007A65D0(rotation, underPitch, &underStepX, &underStepY);
-		GetRotationSteps_007A65D0(rotation, src->GetPitch() >> 2, &srcStepX, &srcStepY);
+		GetRotationSteps_007A65D0(rotation, src->GetColorSurfaceStride() >> 2, &srcStepX, &srcStepY);
 		int startX = underStepX < 0 ? size - 1 : 0;
 		int startY = underStepY < 0 ? size - 1 : 0;
 		under += -(startX * underStepX + startY * underStepY);
 		srcRow += -(startX * srcStepX + startY * srcStepY);
 		if (dst->Lock(0x8040))
 		{
-			uint32_t *dstRow = dst->GetPixels();
-			uint32_t dstPitch = dst->GetPitch();
+			uint32_t *dstRow = dst->GetColorSurfaceBits();
+			uint32_t dstPitch = dst->GetColorSurfaceStride();
 			for (uint32_t y = 0; y < size; ++y)
 			{
 				const uint32_t *underPixel = under;

@@ -16,8 +16,8 @@ public:
 	virtual void vfn_0x60_0097768C();	virtual void vfn_0x64_0097768C();	virtual void vfn_0x68_0097768C();	virtual void vfn_0x6c_0097768C();
 	virtual void vfn_0x70_0097768C();	virtual void vfn_0x74_0097768C();	virtual void vfn_0x78_0097768C();	virtual void vfn_0x7c_0097768C();
 	virtual void vfn_0x80_0097768C();	virtual void vfn_0x84_0097768C();
-	virtual uint8_t *GetBits();   // +0x88
-	virtual int32_t GetPitch();   // +0x8c
+	virtual uint8_t *GetColorSurfaceBits();   // +0x88
+	virtual int32_t GetColorSurfaceStride();   // +0x8c
 };
 
 struct cBitmapInfoHeader_0097768C
@@ -42,8 +42,8 @@ bool cBitmapConverter_0097768C::CopyRows8(const cBitmapInfoHeader_0097768C *info
 {
 	int32_t height = info->height;
 	int32_t width = info->width;
-	int32_t pitch = mpBuffer->GetPitch();
-	uint8_t *bits = mpBuffer->GetBits();
+	int32_t pitch = mpBuffer->GetColorSurfaceStride();
+	uint8_t *bits = mpBuffer->GetColorSurfaceBits();
 	int32_t rowPadding = ((width - 1) | 3) - width + 1;   // (source rows are padded to 4 bytes)
 	for (int32_t y = 0; y < height; y++)
 	{

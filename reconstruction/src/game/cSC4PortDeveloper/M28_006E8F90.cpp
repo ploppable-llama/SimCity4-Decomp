@@ -12,7 +12,7 @@ int FUN_006e7930(...);
 undefined4 __fastcall FUN_006e8e20(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e8f10(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6, undefined4 arg7, undefined4 arg8);
 undefined4 __fastcall FUN_006e8f50(int arg1, int _edx, int *arg2);
-int __fastcall FUN_006e8f90(int *arg1);
+int __fastcall Release_006E8F90(int *arg1);
 void __fastcall FUN_006e8fb0(int *arg1);
 undefined4 __fastcall FUN_006e8fd0(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_006e9050(int *arg1, int _edx, byte arg2);
@@ -30,7 +30,7 @@ undefined4 __fastcall FUN_006e9850(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e9900(int arg1, int _edx, float *arg2);
 undefined4 __fastcall FUN_006e9bd0(int *arg1);
 int FUN_006e9c60(...);
-undefined4  FUN_006e9ce0();
+undefined4  GetGZCLSID_006E9CE0();
 int FUN_006e9cf0(...);
 int FUN_006e9d00(...);
 int FUN_006e9d10(...);
@@ -102,7 +102,7 @@ void __fastcall FUN_006e9ea0(int arg1, int _edx, int *arg2, undefined4 arg3, int
 undefined4 __fastcall FUN_006eabc0(int *arg1, int _edx, uint arg2, int *arg3);
 
 #pragma code_seg(".text$006E8F90")
-int __fastcall FUN_006e8f90(int *arg1)
+int __fastcall Release_006E8F90(int *arg1)
 {
   int i1;
   
@@ -116,7 +116,7 @@ int __fastcall FUN_006e8f90(int *arg1)
 }
 
 #pragma code_seg(".text$006E9CE0")
-undefined4  FUN_006e9ce0()
+undefined4  GetGZCLSID_006E9CE0()
 {
   return 0xa2c4eee;
 }

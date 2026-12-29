@@ -94,7 +94,7 @@ public:
 	virtual void vfn_0x80_007898A0();
 	virtual void vfn_0x84_007898A0();
 	virtual void vfn_0x88_007898A0();
-	virtual cIGZWin* GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual bool GetChildAs(uint32_t id, uint32_t iid, void** ppv);   // 0x90
 	virtual void vfn_0x94_007898A0();
 	virtual void vfn_0x98_007898A0();
@@ -115,7 +115,7 @@ public:
 	virtual void vfn_0xd4_007898A0();
 	virtual void vfn_0xd8_007898A0();
 	virtual void vfn_0xdc_007898A0();
-	virtual void MoveTo(int x, int y);   // 0xe0
+	virtual void GZWinMoveTo(int x, int y);   // 0xe0
 	virtual void vfn_0xe4_007898A0();
 	virtual void vfn_0xe8_007898A0();
 	virtual void vfn_0xec_007898A0();
@@ -173,7 +173,7 @@ public:
 	virtual void vfn_0x1bc_007898A0();
 	virtual void vfn_0x1c0_007898A0();
 	virtual void vfn_0x1c4_007898A0();
-	virtual void SetProperty(uint32_t id, class cRZVariant* value);   // 0x1c8
+	virtual void SetParam(uint32_t id, class cRZVariant* value);   // 0x1c8
 };
 class cIGZWinText_007898A0
 {
@@ -207,9 +207,9 @@ public:
 	virtual void vfn_0x0c_007898A0();
 	virtual void vfn_0x10_007898A0();
 	virtual void SetValue(int v);   // 0x14
-	virtual void SetMinimum(int v);   // 0x18
+	virtual void SetMinimumValue(int v);   // 0x18
 	virtual void vfn_0x1c_007898A0();
-	virtual void SetMaximum(int v);   // 0x20
+	virtual void SetMaximumValue(int v);   // 0x20
 };
 class cISC4LineItem_007898A0
 {
@@ -222,16 +222,16 @@ public:
 	virtual void vfn_0x14_007898A0();
 	virtual void GetName(cRZString& name);   // 0x18
 	virtual void vfn_0x1c_007898A0();
-	virtual __int64 GetCount();   // 0x20
+	virtual __int64 GetSecondaryInfoField();   // 0x20
 	virtual void vfn_0x24_007898A0();
-	virtual __int64 GetFullExpense();   // 0x28
-	virtual __int64 GetExpense();   // 0x2c
+	virtual __int64 GetFullExpenses();   // 0x28
+	virtual __int64 GetCurrentExpenses();   // 0x2c
 	virtual void vfn_0x30_007898A0();
 	virtual void vfn_0x34_007898A0();
 	virtual __int64 GetIncome();   // 0x38
 	virtual void vfn_0x3c_007898A0();
 	virtual void vfn_0x40_007898A0();
-	virtual uint32_t GetFlags();   // 0x44
+	virtual uint32_t GetDisplayFlags();   // 0x44
 };
 class cISC4DepartmentBudget_007898A0
 {
@@ -239,25 +239,25 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
 	virtual uint32_t AddRef();   // 0x04
 	virtual uint32_t Release();   // 0x08
-	virtual uint32_t GetID();   // 0x0c
-	virtual void GetName(cRZString& name);   // 0x10
+	virtual uint32_t GetDepartmentID();   // 0x0c
+	virtual void GetDepartmentName(cRZString& name);   // 0x10
 	virtual void vfn_0x14_007898A0();
 	virtual void vfn_0x18_007898A0();
 	virtual void vfn_0x1c_007898A0();
-	virtual bool IsFixedFunding();   // 0x20
+	virtual bool GetIsFixedFunding();   // 0x20
 	virtual void vfn_0x24_007898A0();
-	virtual float* GetFunding();   // 0x28
+	virtual float* GetFundingPercentage();   // 0x28
 	virtual void vfn_0x2c_007898A0();
-	virtual float* GetMaxFunding();   // 0x30
+	virtual float* GetMaxAllowedFundingPercentage();   // 0x30
 	virtual void vfn_0x34_007898A0();
-	virtual __int64 GetFullExpense();   // 0x38
-	virtual __int64 GetExpense();   // 0x3c
-	virtual __int64 GetIncome();   // 0x40
+	virtual __int64 GetIdealMonthlyFunding();   // 0x38
+	virtual __int64 GetTotalExpenses();   // 0x3c
+	virtual __int64 GetTotalIncome();   // 0x40
 	virtual void vfn_0x44_007898A0();
 	virtual void vfn_0x48_007898A0();
 	virtual void vfn_0x4c_007898A0();
 	virtual void vfn_0x50_007898A0();
-	virtual void GetLineItems(std::vector<cISC4LineItem_007898A0*>& items);   // 0x54
+	virtual void GetAllLineItems(std::vector<cISC4LineItem_007898A0*>& items);   // 0x54
 	virtual void vfn_0x58_007898A0();
 	virtual void vfn_0x5c_007898A0();
 	virtual void vfn_0x60_007898A0();
@@ -269,7 +269,7 @@ public:
 	virtual void vfn_0x78_007898A0();
 	virtual void vfn_0x7c_007898A0();
 	virtual void vfn_0x80_007898A0();
-	virtual bool HasOccupants(uint32_t type);   // 0x84
+	virtual bool HasLocallyFundedItemsByPurpose(uint32_t type);   // 0x84
 };
 struct cSC4BudgetGroup_007898A0
 {
@@ -309,9 +309,9 @@ public:
 	virtual void vfn_0x68_007898A0();
 	virtual void vfn_0x6c_007898A0();
 	virtual void vfn_0x70_007898A0();
-	virtual void GetBudgetGroups(std::vector<cSC4BudgetGroup_007898A0>& groups);   // 0x74
+	virtual void GetAllGroups(std::vector<cSC4BudgetGroup_007898A0>& groups);   // 0x74
 	virtual void vfn_0x78_007898A0();
-	virtual void GetDepartmentBudgets(uint32_t groupID, std::vector<cISC4DepartmentBudget_007898A0*>& departments);   // 0x7c
+	virtual void GetDepartmentBudgetsInGroup(uint32_t groupID, std::vector<cISC4DepartmentBudget_007898A0*>& departments);   // 0x7c
 };
 class cISC4City_007898A0
 {
@@ -430,9 +430,9 @@ public:
 	// 0x007795A0, inlined here
 	void set_item_007898A0(cIGZWin* w, uint32_t id, void* item)
 	{
-		cIGZWin* child = w->GetChildWindowFromID(id);
+		cIGZWin* child = w->GetChildWindowFromIDRecursive(id);
 		if (child)
-			child->SetProperty(0x4bfee088, new cRZVariant(item));
+			child->SetParam(0x4bfee088, new cRZVariant(item));
 	}
 	bool UpdateValues(cIGZWin* w);
 };
@@ -454,7 +454,7 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 		return false;
 	updating = true;
 	std::vector<cSC4BudgetGroup_007898A0> groups;
-	DAT_00b43cec_007898A0->GetBudgetSimulator()->GetBudgetGroups(groups);
+	DAT_00b43cec_007898A0->GetBudgetSimulator()->GetAllGroups(groups);
 	uint32_t groupIndex = 0;
 	for (uint32_t i = 0; i < groups.size(); i++)
 	{
@@ -468,7 +468,7 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 	if (visibleIncomeRows > 9)
 		visibleIncomeRows = 9;
 	std::vector<cISC4DepartmentBudget_007898A0*> departments;
-	DAT_00b43cec_007898A0->GetBudgetSimulator()->GetDepartmentBudgets(groups[groupIndex].id, departments);
+	DAT_00b43cec_007898A0->GetBudgetSimulator()->GetDepartmentBudgetsInGroup(groups[groupIndex].id, departments);
 	sliderItems.erase(sliderItems.begin(), sliderItems.end());
 	uint32_t id = 0xabcde01;
 	uint32_t row;
@@ -483,57 +483,57 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 		for (uint32_t d = 0; d < departments.size(); d++)
 		{
 			int nameDone = 0;
-			departments[d]->GetLineItems(lineItems);
+			departments[d]->GetAllLineItems(lineItems);
 			for (item = 0; item < lineItems.size(); item++)
 			{
 				if (lineItems[item]->GetType() == 1)
 				{
 					if (!nameDone)
 					{
-						if (!((budgetKind == 0x6a357b96 || budgetKind == 0xea597195 || budgetKind == 0xa5a72d1) && departments[d]->GetIncome() == 0))
+						if (!((budgetKind == 0x6a357b96 || budgetKind == 0xea597195 || budgetKind == 0xa5a72d1) && departments[d]->GetTotalIncome() == 0))
 						{
 							nameDone = 1;
 							if (row >= incomeScroll && shown < 9)
 							{
-								departments[d]->GetName(departmentName);
-								win->GetChildWindowFromID(id)->SetCaption(departmentName);
+								departments[d]->GetDepartmentName(departmentName);
+								win->GetChildWindowFromIDRecursive(id)->SetCaption(departmentName);
 								cRZAutoRefCount<cIGZWinText_007898A0> text;
 								if (GetWinText_007898A0(win, id++, text))
 									text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d306));
-								FormatMoney_007898A0(departments[d]->GetIncome() * costScale, valueText);
-								total += departments[d]->GetIncome() * costScale;
-								win->GetChildWindowFromID(id)->SetCaption(valueText);
+								FormatMoney_007898A0(departments[d]->GetTotalIncome() * costScale, valueText);
+								total += departments[d]->GetTotalIncome() * costScale;
+								win->GetChildWindowFromIDRecursive(id)->SetCaption(valueText);
 								if (GetWinText_007898A0(win, id++, text))
 									text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d306));
-								win->GetChildWindowFromID(id++)->SetFlag(1, false);
+								win->GetChildWindowFromIDRecursive(id++)->SetFlag(1, false);
 								shown++;
 							}
 							else
-								total += departments[d]->GetIncome() * costScale;
+								total += departments[d]->GetTotalIncome() * costScale;
 							row++;
 						}
 					}
 					if (lineItems[item]->GetID() > 100 && lineItems[item]->GetIncome() == 0)
 						continue;
-					if (lineItems[item]->GetFlags() & 1)
+					if (lineItems[item]->GetDisplayFlags() & 1)
 					{
 						if (row >= incomeScroll && shown < 9)
 						{
 							lineItems[item]->GetName(lineItemName);
-							win->GetChildWindowFromID(id)->SetCaption(lineItemName);
+							win->GetChildWindowFromIDRecursive(id)->SetCaption(lineItemName);
 							cRZAutoRefCount<cIGZWinText_007898A0> text;
 							if (GetWinText_007898A0(win, id++, text))
 								text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d305));
 							FormatMoney_007898A0(lineItems[item]->GetIncome() * costScale, valueText);
-							win->GetChildWindowFromID(id)->SetCaption(valueText);
+							win->GetChildWindowFromIDRecursive(id)->SetCaption(valueText);
 							if (GetWinText_007898A0(win, id++, text))
 								text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d305));
-							RZSprintf_007898A0(&valueText, "%d", lineItems[item]->GetCount());
-							win->GetChildWindowFromID(id)->SetCaption(valueText);
-							if (lineItems[item]->GetFlags() & 2)
-								win->GetChildWindowFromID(id++)->SetFlag(1, true);
+							RZSprintf_007898A0(&valueText, "%d", lineItems[item]->GetSecondaryInfoField());
+							win->GetChildWindowFromIDRecursive(id)->SetCaption(valueText);
+							if (lineItems[item]->GetDisplayFlags() & 2)
+								win->GetChildWindowFromIDRecursive(id++)->SetFlag(1, true);
 							else
-								win->GetChildWindowFromID(id++)->SetFlag(1, false);
+								win->GetChildWindowFromIDRecursive(id++)->SetFlag(1, false);
 						}
 						shown++;
 					}
@@ -548,13 +548,13 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 			sliderTop += rowHeight;
 		if (incomeRows >= 9 && shown < 9)
 		{
-			win->GetChildWindowFromID(id++)->SetCaption(cRZString());
-			win->GetChildWindowFromID(id++)->SetCaption(cRZString());
-			win->GetChildWindowFromID(id++)->SetCaption(cRZString());
+			win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
+			win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
+			win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
 		}
 		id++;
 		FormatMoney_007898A0(total, valueText);
-		win->GetChildWindowFromID(id++)->SetCaption(valueText);
+		win->GetChildWindowFromIDRecursive(id++)->SetCaption(valueText);
 	}
 	if (expenseRows != 0)
 	{
@@ -565,78 +565,78 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 		for (uint32_t d = 0; d < departments.size(); d++)
 		{
 			int nameDone = 0;
-			departments[d]->GetLineItems(lineItems);
+			departments[d]->GetAllLineItems(lineItems);
 			for (item = 0; item < lineItems.size(); item++)
 			{
 				if (lineItems[item]->GetType() == 0)
 				{
 					if (!nameDone)
 					{
-						if (!((budgetKind == 0x6a357b96 || budgetKind == 0xea597195 || budgetKind == 0xa5a72d1) && departments[d]->GetFullExpense() == 0))
+						if (!((budgetKind == 0x6a357b96 || budgetKind == 0xea597195 || budgetKind == 0xa5a72d1) && departments[d]->GetIdealMonthlyFunding() == 0))
 						{
 							nameDone = 1;
 							if (row >= expenseScroll && shown < 9)
 							{
-								departments[d]->GetName(departmentName);
-								win->GetChildWindowFromID(id)->SetCaption(departmentName);
+								departments[d]->GetDepartmentName(departmentName);
+								win->GetChildWindowFromIDRecursive(id)->SetCaption(departmentName);
 								cRZAutoRefCount<cIGZWinText_007898A0> text;
 								if (GetWinText_007898A0(win, id++, text))
 									text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d306));
-								FormatMoney_007898A0(departments[d]->GetExpense() * costScale, valueText);
-								total += departments[d]->GetExpense() * costScale;
-								win->GetChildWindowFromID(id)->SetCaption(valueText);
+								FormatMoney_007898A0(departments[d]->GetTotalExpenses() * costScale, valueText);
+								total += departments[d]->GetTotalExpenses() * costScale;
+								win->GetChildWindowFromIDRecursive(id)->SetCaption(valueText);
 								if (GetWinText_007898A0(win, id++, text))
 									text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d306));
-								win->GetChildWindowFromID(id++)->SetFlag(1, false);
+								win->GetChildWindowFromIDRecursive(id++)->SetFlag(1, false);
 								cSC4BudgetSliderItem_007898A0 sliderItem;
 								sliderItem.id = sliderID;
 								sliderItem.department = departments[d];
 								sliderItems.push_back(sliderItem);
 								cIGZWinSlider* slider;
-								if (w->GetChildWindowFromID(sliderID)->QueryInterface(0x21325207, (void**)&slider))
+								if (w->GetChildWindowFromIDRecursive(sliderID)->QueryInterface(0x21325207, (void**)&slider))
 								{
-									slider->SetMinimum(0);
-									slider->SetMaximum((int)(*departments[d]->GetMaxFunding() * 100.0f));
-									slider->SetValue((int)(*departments[d]->GetFunding() * 100.0f));
+									slider->SetMinimumValue(0);
+									slider->SetMaximumValue((int)(*departments[d]->GetMaxAllowedFundingPercentage() * 100.0f));
+									slider->SetValue((int)(*departments[d]->GetFundingPercentage() * 100.0f));
 									slider->Release();
 									slider = 0;
 								}
-								if (!departments[d]->IsFixedFunding())
+								if (!departments[d]->GetIsFixedFunding())
 								{
-									cIGZWin* image = w->GetChildWindowFromID(imageID);
+									cIGZWin* image = w->GetChildWindowFromIDRecursive(imageID);
 									image->SetFlag(1, true);
 									cRZRect area = *image->GetArea();
-									image->MoveTo((int)(11000.0f / (*departments[d]->GetMaxFunding() * 100.0f) + 260.0f - 12.0f), area.top);
-									w->GetChildWindowFromID(sliderID)->SetFlag(1, true);
+									image->GZWinMoveTo((int)(11000.0f / (*departments[d]->GetMaxAllowedFundingPercentage() * 100.0f) + 260.0f - 12.0f), area.top);
+									w->GetChildWindowFromIDRecursive(sliderID)->SetFlag(1, true);
 								}
 								else
 								{
-									w->GetChildWindowFromID(imageID)->SetFlag(1, false);
-									w->GetChildWindowFromID(sliderID)->SetFlag(1, false);
+									w->GetChildWindowFromIDRecursive(imageID)->SetFlag(1, false);
+									w->GetChildWindowFromIDRecursive(sliderID)->SetFlag(1, false);
 								}
 								bool hasOccupants = false;
-								switch (departments[d]->GetID())
+								switch (departments[d]->GetDepartmentID())
 								{
 								case 0x4a538cc6:
 								case 0x09188f4c:
-									hasOccupants = departments[d]->HasOccupants(0xea5654b6);
+									hasOccupants = departments[d]->HasLocallyFundedItemsByPurpose(0xea5654b6);
 									break;
 								case 0x09188f42:
 								case 0xaa538cb3:
-									hasOccupants = departments[d]->HasOccupants(0xca565486);
+									hasOccupants = departments[d]->HasLocallyFundedItemsByPurpose(0xca565486);
 									break;
 								case 0x28f55a9f:
-									hasOccupants = departments[d]->HasOccupants(0xea567bc3);
+									hasOccupants = departments[d]->HasLocallyFundedItemsByPurpose(0xea567bc3);
 									break;
 								case 0xa2963983:
 								case 0xa2963984:
-									hasOccupants = departments[d]->HasOccupants(0x0a567baa);
+									hasOccupants = departments[d]->HasLocallyFundedItemsByPurpose(0x0a567baa);
 									break;
 								case 0x8910bc8a:
-									hasOccupants = departments[d]->HasOccupants(0xca58e540);
+									hasOccupants = departments[d]->HasLocallyFundedItemsByPurpose(0xca58e540);
 									break;
 								}
-								w->GetChildWindowFromID(buttonID)->SetFlag(1, hasOccupants);
+								w->GetChildWindowFromIDRecursive(buttonID)->SetFlag(1, hasOccupants);
 								set_item_007898A0(w, buttonID, departments[d]);
 								imageID++;
 								sliderID++;
@@ -644,39 +644,39 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 								shown++;
 							}
 							else
-								total += departments[d]->GetExpense() * costScale;
+								total += departments[d]->GetTotalExpenses() * costScale;
 							row++;
 						}
 					}
-					if (lineItems[item]->GetID() > 100 && lineItems[item]->GetFullExpense() == 0)
+					if (lineItems[item]->GetID() > 100 && lineItems[item]->GetFullExpenses() == 0)
 						continue;
-					if (!(lineItems[item]->GetFlags() & 1))
+					if (!(lineItems[item]->GetDisplayFlags() & 1))
 						continue;
 					if (row >= expenseScroll && shown < 9)
 					{
 						lineItemName.clear();
 						lineItems[item]->GetName(lineItemName);
-						win->GetChildWindowFromID(id)->SetCaption(lineItemName);
+						win->GetChildWindowFromIDRecursive(id)->SetCaption(lineItemName);
 						cRZAutoRefCount<cIGZWinText_007898A0> text;
 						if (GetWinText_007898A0(win, id++, text))
 							text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d305));
-						FormatMoney_007898A0(lineItems[item]->GetExpense() * costScale, valueText);
-						win->GetChildWindowFromID(id)->SetCaption(valueText);
+						FormatMoney_007898A0(lineItems[item]->GetCurrentExpenses() * costScale, valueText);
+						win->GetChildWindowFromIDRecursive(id)->SetCaption(valueText);
 						if (GetWinText_007898A0(win, id++, text))
 							text->SetFont(RZGetFontSystem_007898A0()->GetFont(0xea85d305));
-						RZSprintf_007898A0(&valueText, "%d", lineItems[item]->GetCount());
-						win->GetChildWindowFromID(id)->SetCaption(valueText);
-						if (lineItems[item]->GetFlags() & 2)
-							win->GetChildWindowFromID(id++)->SetFlag(1, true);
+						RZSprintf_007898A0(&valueText, "%d", lineItems[item]->GetSecondaryInfoField());
+						win->GetChildWindowFromIDRecursive(id)->SetCaption(valueText);
+						if (lineItems[item]->GetDisplayFlags() & 2)
+							win->GetChildWindowFromIDRecursive(id++)->SetFlag(1, true);
 						else
-							win->GetChildWindowFromID(id++)->SetFlag(1, false);
+							win->GetChildWindowFromIDRecursive(id++)->SetFlag(1, false);
 						cSC4BudgetSliderItem_007898A0 sliderItem;
 						sliderItem.id = sliderID;
 						sliderItem.department = departments[d];
 						sliderItems.push_back(sliderItem);
-						w->GetChildWindowFromID(imageID)->SetFlag(1, false);
-						w->GetChildWindowFromID(sliderID)->SetFlag(1, false);
-						w->GetChildWindowFromID(buttonID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(imageID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(sliderID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(buttonID)->SetFlag(1, false);
 						set_item_007898A0(w, buttonID, departments[d]);
 						imageID++;
 						sliderID++;
@@ -694,15 +694,15 @@ bool cSC4SubBudgetWindow_007898A0::UpdateValues(cIGZWin* w)
 			comboTop += rowHeight;
 		if (expenseRows >= 9 && shown < 9)
 		{
-			win->GetChildWindowFromID(id++)->SetCaption(cRZString());
-			win->GetChildWindowFromID(id++)->SetCaption(cRZString());
-			win->GetChildWindowFromID(id++)->SetCaption(cRZString());
-			w->GetChildWindowFromID(imageID)->SetFlag(1, false);
-			w->GetChildWindowFromID(sliderID)->SetFlag(1, false);
+			win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
+			win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
+			win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
+			w->GetChildWindowFromIDRecursive(imageID)->SetFlag(1, false);
+			w->GetChildWindowFromIDRecursive(sliderID)->SetFlag(1, false);
 		}
 		FormatMoney_007898A0(total, valueText);
 		id++;
-		win->GetChildWindowFromID(id)->SetCaption(valueText);
+		win->GetChildWindowFromIDRecursive(id)->SetCaption(valueText);
 	}
 	for (uint32_t i = 0; i < departments.size(); i++)
 		departments[i]->Release();

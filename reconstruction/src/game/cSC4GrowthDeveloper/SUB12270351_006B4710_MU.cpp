@@ -8,9 +8,9 @@ public:
 	virtual void vfn_0x00_006B4710(); virtual void vfn_0x04_006B4710(); virtual void vfn_0x08_006B4710(); virtual void vfn_0x0C_006B4710();
 	virtual void vfn_0x10_006B4710(); virtual void vfn_0x14_006B4710(); virtual void vfn_0x18_006B4710(); virtual void vfn_0x1C_006B4710();
 	virtual void vfn_0x20_006B4710(); virtual void vfn_0x24_006B4710(); virtual void vfn_0x28_006B4710();
-	virtual int GetCellShift();    // +0x2C
-	virtual int GetCellCountX();   // +0x30
-	virtual int GetCellCountZ();   // +0x34
+	virtual int GetTractShift();    // +0x2C
+	virtual int GetTractCountX();   // +0x30
+	virtual int GetTractCountZ();   // +0x34
 	virtual void vfn_0x38_006B4710(); virtual void vfn_0x3C_006B4710(); virtual void vfn_0x40_006B4710(); virtual void vfn_0x44_006B4710();
 	virtual void vfn_0x48_006B4710(); virtual void vfn_0x4C_006B4710(); virtual void vfn_0x50_006B4710(); virtual void vfn_0x54_006B4710();
 	virtual void vfn_0x58_006B4710(); virtual void vfn_0x5C_006B4710();
@@ -25,13 +25,13 @@ typedef void (*CellFunction_006B4710)(short *targetCell, unsigned short sourceVa
 // a finer source is averaged, a coarser one repeated
 void ApplyGridToGrid_006B4710_006B4710(cISC4SimGrid_006B4710<short> *target, cISC4SimGrid_006B4710<unsigned short> *source, CellFunction_006B4710 cellFunction_006B4710, int context)
 {
-	int targetShift = target->GetCellShift();
-	int targetCountX = target->GetCellCountX();
-	int targetCountZ = target->GetCellCountZ();
+	int targetShift = target->GetTractShift();
+	int targetCountX = target->GetTractCountX();
+	int targetCountZ = target->GetTractCountZ();
 	std::vector<std::vector<short> > *targetGrid = target->GetGrid();
-	int sourceShift = source->GetCellShift();
-	int sourceCountX = source->GetCellCountX();
-	int sourceCountZ = source->GetCellCountZ();
+	int sourceShift = source->GetTractShift();
+	int sourceCountX = source->GetTractCountX();
+	int sourceCountZ = source->GetTractCountZ();
 	const std::vector<std::vector<unsigned short> > *sourceGrid = source->GetGridConst();
 
 	if (targetShift == sourceShift)

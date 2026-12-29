@@ -1,4 +1,4 @@
-va	name	source	evidence
+va	name	source	evidence	fix
 00408720	cSC4Advice::QueryInterface	classtables:ppc	anchor
 00408730	cSC4Advice::~cSC4Advice	classtables:ppc	anchor (paired in a round)
 00408740	cSC4Advice::QueryInterface	classtables:ppc	anchor
@@ -155,7 +155,7 @@ va	name	source	evidence
 0043F6A0	cSC4TutorialSystem::QueryInterface	classtables:ppc	anchor
 0043F6B0	cSC4TutorialSystem::QueryInterface	classtables:ppc	anchor
 0043F6C0	cSC4TutorialSystem::~cSC4TutorialSystem	classtables:ppc	anchor (paired in a round)
-0043FD10	cSC4PoliceSimulator::GetJailPopulation	classtables:ppc	anchor
+0043FD10	cSC4PoliceSimulator::GetJailCapacity	classtables:ppc	anchor	gzcom; was cSC4PoliceSimulator::GetJailPopulation
 00441090	cSC4DisasterInstanceFire::GetCause	classtables:ppc	anchor
 00441C50	cSC4TutorialUIWinProc::FilterLeftMouseClick	classtables:ppc	anchor (paired in a round)
 00442320	cSC4TutorialUIWinProc::GetCurrentTask	classtables:ppc	anchor (paired in a round)
@@ -229,10 +229,10 @@ va	name	source	evidence
 004498C0	cSC4App::PreFrameWorkShutdown	classtables:ppc	anchor
 004499F0	cSC4App::RunMessageServerPump	classtables:ppc	anchor
 00449A70	cSC4App::RunMessageServer2Pump	classtables:ppc	anchor
-00449DE0	cSC4App::GetDataDirectory	classtables:ppc	anchor
-00449E00	cSC4App::GetCDDataDirectory	classtables:ppc	anchor
-00449E20	cSC4App::GetSkuSpecificDirectory	classtables:ppc	anchor
-00449E40	cSC4App::GetUserDataDirectory	classtables:ppc	anchor
+00449DE0	cSC4App::GetAppDirectory	classtables:ppc	anchor	gzcom; was cSC4App::GetDataDirectory
+00449E00	cSC4App::GetCDAppDirectory	classtables:ppc	anchor	gzcom; was cSC4App::GetCDDataDirectory
+00449E20	cSC4App::GetPluginDirectory	classtables:ppc	anchor	gzcom; was cSC4App::GetSkuSpecificDirectory
+00449E40	cSC4App::GetCDPluginDirectory	classtables:ppc	anchor	gzcom; was cSC4App::GetUserDataDirectory
 00449EA0	cSC4App::GetUserPluginDirectory	classtables:ppc	anchor
 00449F00	cSC4App::GetRegionsDirectory	classtables:ppc	aligned
 00449F60	cSC4App::GetMySimDirectory	classtables:ppc	anchor
@@ -253,7 +253,7 @@ va	name	source	evidence
 0044B4D0	cSC4App::GetStringDetokenizer	classtables:ppc	anchor
 0044B4E0	cSC4App::GetWinLocationSaver	classtables:ppc	anchor
 0044B510	cSC4App::GetTutorialRegistry	classtables:ppc	anchor
-0044B520	cSC4App::GetCDAppDirectory	classtables:ppc	anchor
+0044B520	cSC4App::IsRunFirstTimeAfterInstall	classtables:ppc	anchor	gzcom; was cSC4App::GetCDAppDirectory
 0044B530	cSC4App::QueryInterface	classtables:ppc	anchor
 0044B540	cSC4App::AddRef	classtables:ppc	anchor
 0044B550	cSC4App::QueryInterface	classtables:ppc	anchor
@@ -273,8 +273,8 @@ va	name	source	evidence
 0044B660	cSC4App::GetRenderProperties	classtables:ppc	anchor
 0044B670	cSC4App::GetLuaInterpreter	classtables:ppc	anchor
 0044B680	cSC4App::OnIdle	classtables:ppc	anchor
-0044BF90	cSC4App::GetPluginDirectory	classtables:ppc	anchor
-0044C010	cSC4App::GetCDPluginDirectory	classtables:ppc	anchor
+0044BF90	cSC4App::GetDataDirectory	classtables:ppc	anchor	gzcom; was cSC4App::GetPluginDirectory
+0044C010	cSC4App::GetCDDataDirectory	classtables:ppc	anchor	gzcom; was cSC4App::GetCDPluginDirectory
 0044C090	cSC4App::GetAppPreferencesFilePath	classtables:ppc	anchor
 0044C130	cSC4App::RegisterShutdownCallbackFunction	classtables:ppc	anchor (paired in a round)
 0044C320	cSC4App::Init	classtables:ppc	anchor
@@ -329,7 +329,7 @@ va	name	source	evidence
 00466E00	cSC4Demolition::Release	classtables:ppc	anchor
 00466EA0	cSC4DemolitionOccupantFilter::~cSC4DemolitionOccupantFilter	classtables:ppc	anchor
 004670C0	cSC4Demolition::DemolishLots	classtables:ppc	anchor
-004673B0	cSC4Demolition::DoDemolishGroupEffect	classtables:ppc	anchor
+004673B0	cSC4Demolition::DoDemolishOccupantEffect	classtables:ppc	anchor	gzcom; was cSC4Demolition::DoDemolishGroupEffect
 00467BB0	cSC4Demolition::ModifyTerrainHeight	classtables:ppc	anchor
 00468410	cSC4Demolition::DemolishRegion	classtables:ppc	anchor
 004695B0	cSC4DispatchManager::QueryInterface	classtables:ppc	anchor
@@ -511,8 +511,8 @@ va	name	source	evidence
 004A1A20	cSC4OccupantManager::Read	classtables:ppc	anchor
 004A1D30	cSC4PropManager::QueryInterface	classtables:ppc	anchor
 004A1E70	cSC4PropManager::AddCityProp	classtables:ppc	anchor
-004A1FD0	cSC4PropManager::RemoveCityProps	classtables:ppc	aligned
-004A20C0	cSC4PropManager::GetLotProps	classtables:ppc	aligned
+004A1FD0	cSC4PropManager::GetLotProps	classtables:ppc	aligned	gzcom; was cSC4PropManager::RemoveCityProps
+004A20C0	cSC4PropManager::AddLotProp	classtables:ppc	aligned	gzcom; was cSC4PropManager::GetLotProps
 004A2120	cSC4PropManager::AddStreetProp	classtables:ppc	anchor
 004A21F0	cSC4PropManager::QueryInterface	classtables:ppc	anchor
 004A2200	cSC4PropManager::QueryInterface	classtables:ppc	anchor
@@ -1123,7 +1123,6 @@ va	name	source	evidence
 005510D0	cSC4TrafficAutomaton::OffsetPathPoint	classtables:ppc	anchor (paired in a round)
 00551300	cSC4TrafficAutomaton::GetSafeDistance	classtables:ppc	anchor (paired in a round)
 00551480	cSC4TrafficAutomaton::RemoveSurroundingAutomata	classtables:ppc	anchor (paired in a round)
-00552520	cSC4TrafficAutomaton::ChooseBestPath	classtables:ppc	anchor (paired in a round)
 005527E0	cSC4TrafficAutomaton::ChooseLookaheadTileByRoute	classtables:ppc	anchor (paired in a round)
 00552DE0	cSC4TrafficAutomataManager::UpdateResponseList	classtables:ppc	anchor (paired in a round)
 00554410	cSC4TrafficAutomataManager::Read	classtables:ppc	anchor
@@ -1229,7 +1228,6 @@ va	name	source	evidence
 00576260	cSC4DisasterInstanceEarthquake::QueryInterface	classtables:ppc	anchor
 00576E10	cSC4DisasterManagerEffect::QueryInterface	classtables:ppc	anchor
 00576E50	cSC4DisasterManagerEffect::GetID	classtables:ppc	anchor
-00576F60	cSC4DisasterInstanceEarthquake::GetLocation	classtables:ppc	anchor
 00576F80	cSC4DisasterManagerEffect::QueryInterface	classtables:ppc	anchor
 00576F90	cSC4DisasterManagerEffect::QueryInterface	classtables:ppc	anchor
 00576FA0	cSC4DisasterManagerEffect::QueryInterface	classtables:ppc	anchor
@@ -1471,7 +1469,7 @@ va	name	source	evidence
 005D1570	cSC4DBSegmentIStream::Skip	classtables:ppc	anchor
 005D15E0	cSC4DBSegmentIStream::GetGZSerializable	classtables:ppc	anchor
 005D16B0	cSC4DBSegmentIStream::GetError	classtables:ppc	anchor
-005D1760	cSC4DBSegment::Close	classtables:ppc	anchor
+005D1760	cSC4DBSegment::IsOpen	classtables:ppc	anchor	gzcom; was cSC4DBSegment::Close
 005D1800	cSC4DBSegmentIStream::QueryInterface	classtables:ppc	anchor
 005D1810	cSC4DBSegmentIStream::ReadGZSerializable	classtables:ppc	anchor
 005D1890	cSC4DBSegmentIStream::ReadVariant	classtables:ppc	anchor
@@ -1486,8 +1484,8 @@ va	name	source	evidence
 005D1B80	cSC4DBSegmentIStream::SetUserData	classtables:ppc	anchor
 005D1BC0	cSC4DBSegmentIStream::Close	classtables:ppc	anchor
 005D1C30	cSC4DBSegmentIStream::IsOpen	classtables:ppc	anchor
-005D2110	cSC4DBSegment::IsOpen	classtables:ppc	anchor
-005D2170	cGZDBSegmentPackedFile::Flush	classtables:ppc	anchor
+005D2110	cSC4DBSegment::Open	classtables:ppc	anchor	gzcom; was cSC4DBSegment::IsOpen
+005D2170	cGZDBSegmentPackedFile::Close	classtables:ppc	anchor	gzcom; was cGZDBSegmentPackedFile::Flush
 005D2290	cSC4DBSegmentIStream::~cSC4DBSegmentIStream	classtables:ppc	anchor
 005D22F0	cSC4DBSegmentIStream::Open	classtables:ppc	anchor
 005D26A0	cSC4DBSegment::~cSC4DBSegment	classtables:ppc	anchor (paired in a round)
@@ -2222,7 +2220,7 @@ va	name	source	evidence
 00695570	cSC4BuildingDevelopmentSimulator::PlopBuilding	classtables:ppc	anchor
 00695590	cSC4BuildingDevelopmentSimulator::LocationIsOKForNewBuilding	classtables:ppc	anchor
 006956A0	cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant	classtables:ppc	anchor (paired in a round)
-00695770	cSC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition	classtables:ppc	anchor (paired in a round)
+00695770	cSC4BuildingDevelopmentSimulator::DemolishFoundationOccupant	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition
 006958B0	cSC4BuildingDevelopmentSimulator::GetDeveloper	classtables:ppc	anchor
 006958E0	cSC4BuildingDevelopmentSimulator::GetFreeConstructionResources	classtables:ppc	anchor
 00695910	cSC4BuildingDevelopmentSimulator::GetTotalConstructionResources	classtables:ppc	anchor
@@ -2234,14 +2232,14 @@ va	name	source	evidence
 00696C20	cSC4BuildingDevelopmentSimulator::GetMaxCapacity	classtables:ppc	anchor
 00696CC0	cSC4BuildingDevelopmentSimulator::GetDayOfLastSuccessfulBuild	classtables:ppc	anchor
 00697800	cSC4BuildingDevelopmentSimulator::Write	classtables:ppc	anchor
-00697B80	cSC4BuildingDevelopmentSimulator::GetAllBuildingFamilyTypes	classtables:ppc	anchor (paired in a round)
+00697B80	cSC4BuildingDevelopmentSimulator::GetAllBuildingTypes	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::GetAllBuildingFamilyTypes
 00697C50	cSC4BuildingDevelopmentSimulator::GetAllBuildingTypes	classtables:ppc	anchor (paired in a round)
-00697D10	cSC4BuildingDevelopmentSimulator::GetBuildingKeyFromType	classtables:ppc	anchor (paired in a round)
-00697DD0	cSC4BuildingDevelopmentSimulator::IsBuildingTypeValid	classtables:ppc	anchor (paired in a round)
+00697D10	cSC4BuildingDevelopmentSimulator::GetAllBuildingFamilyTypes	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::GetBuildingKeyFromType
+00697DD0	cSC4BuildingDevelopmentSimulator::GetBuildingKeyFromType	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::IsBuildingTypeValid
 00697EF0	cSC4BuildingDevelopmentSimulator::GetBuildingTypesByFamily	classtables:ppc	anchor (paired in a round)
-00697FE0	cSC4BuildingDevelopmentSimulator::GetAllFoundationTypes	classtables:ppc	anchor (paired in a round)
-00698050	cSC4BuildingDevelopmentSimulator::GetFoundationKeyFromType	classtables:ppc	anchor (paired in a round)
-00698120	cSC4BuildingDevelopmentSimulator::AddNewFoundationOccupant	classtables:ppc	anchor (paired in a round)
+00697FE0	cSC4BuildingDevelopmentSimulator::IsBuildingInFamily	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::GetAllFoundationTypes
+00698050	cSC4BuildingDevelopmentSimulator::GetAllFoundationTypes	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::GetFoundationKeyFromType
+00698120	cSC4BuildingDevelopmentSimulator::GetFoundationKeyFromType	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::AddNewFoundationOccupant
 00698180	cSC4BuildingDevelopmentSimulator::GetAllLotRetainingWallTypes	classtables:ppc	anchor (paired in a round)
 00698250	cSC4BuildingDevelopmentSimulator::GetLotRetainingWallKeyFromType	classtables:ppc	anchor (paired in a round)
 00698D30	cSC4BuildingDevelopmentSimulator::QueryInterface	classtables:ppc	anchor
@@ -2249,7 +2247,7 @@ va	name	source	evidence
 00698D60	cSC4BuildingDevelopmentSimulator::GetDeveloperType	classtables:ppc	anchor
 00698DB0	cSC4BuildingDevelopmentSimulator::Release	classtables:ppc	anchor
 00698DC0	cSC4BuildingDevelopmentSimulator::Release	classtables:ppc	anchor
-00699D20	cSC4BuildingDevelopmentSimulator::IsBuildingInFamily	classtables:ppc	anchor (paired in a round)
+00699D20	cSC4BuildingDevelopmentSimulator::GetBuildingTypesByFamily	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::IsBuildingInFamily
 0069A210	cSC4BuildingDevelopmentSimulator::Shutdown	classtables:ppc	anchor
 0069D6C0	cSC4CivicBuildingSimulator::QueryInterface	classtables:ppc	anchor
 0069D7A0	cSC4CivicBuildingSimulator::Release	classtables:ppc	anchor
@@ -2537,7 +2535,7 @@ va	name	source	evidence
 006E0060	cSC4PoliceSimulator::QueryInterface	classtables:ppc	anchor
 006E01A0	cSC4PoliceSimulator::GetJails	classtables:ppc	anchor
 006E01C0	cSC4PoliceSimulator::IsPoliceStation	classtables:ppc	anchor
-006E01E0	cSC4PoliceSimulator::GetArrestCount	classtables:ppc	anchor
+006E01E0	cSC4PoliceSimulator::IsJail	classtables:ppc	anchor	gzcom; was cSC4PoliceSimulator::GetArrestCount
 006E08A0	cSC4PoliceSimulator::GetJailbreakBuildings	classtables:ppc	anchor
 006E0940	cSC4PoliceSimulator::GetOccupantCoverage	classtables:ppc	anchor
 006E0A00	cSC4PoliceSimulator::ResetUnjailedCriminals	classtables:ppc	anchor
@@ -2548,7 +2546,7 @@ va	name	source	evidence
 006E0E70	cSC4PoliceSimulator::GetStationEfficiency	classtables:ppc	anchor
 006E0F90	cSC4PoliceSimulator::GetChanceOfStrike	classtables:ppc	anchor
 006E1070	cSC4PoliceSimulator::IsInJailbreak	classtables:ppc	anchor
-006E14B0	cSC4PoliceSimulator::GetJailCapacity	classtables:ppc	anchor (paired in a round)
+006E14B0	cSC4PoliceSimulator::GetJailCount	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4PoliceSimulator::GetJailCapacity
 006E14D0	cSC4PoliceSimulator::GetPoliceStationArrestCount	classtables:ppc	anchor
 006E1520	cSC4PoliceSimulator::GetPoliceStationCrimeCount	classtables:ppc	anchor
 006E1570	cSC4PoliceSimulator::DoOccupantRemoved	classtables:ppc	anchor
@@ -2615,7 +2613,7 @@ va	name	source	evidence
 00703080	cSC4Simulator::GetAgentEnabled	classtables:ppc	anchor
 00703120	cSC4Simulator::SetAgentEnabled	classtables:ppc	anchor
 007031C0	cSC4Simulator::SetCityEstablished	classtables:ppc	anchor
-00703AF0	cSC4Simulator::RemoveAllAgents	classtables:ppc	anchor (paired in a round)
+00703AF0	cSC4Simulator::RemoveAgent	classtables:ppc	anchor (paired in a round)	gzcom; was cSC4Simulator::RemoveAllAgents
 00703D20	cSC4Simulator::GetSimDate	classtables:ppc	anchor
 00703D40	cSC4Simulator::GetSimDateNumber	classtables:ppc	anchor
 00703D70	cSC4Simulator::IsEmergencyPaused	classtables:ppc	anchor
@@ -2837,7 +2835,6 @@ va	name	source	evidence
 0076B6E0	cGZLineGraph::Release	classtables:ppc	aligned
 0076B6F0	cGZLineGraph::GetHighestAxisValue	classtables:ppc	anchor (paired in a round)
 0076B700	cGZLineGraph::GetLowestAxisValue	classtables:ppc	anchor (paired in a round)
-0076B730	cGZLineGraph::CompleteRedraw	classtables:ppc	anchor (paired in a round)
 0076B840	cSC4LineGraph::~cSC4LineGraph	classtables:ppc	anchor
 0076E6B0	cSC4MySimWinProc::QueryInterface	classtables:ppc	anchor (paired in a round)
 0076F0F0	cSC4MySimWinProc::QueryInterface	classtables:ppc	anchor (paired in a round)
@@ -2985,11 +2982,8 @@ va	name	source	evidence
 007BF5A0	cSC4WinTrendBar::~cSC4WinTrendBar	classtables:ppc	anchor (paired in a round)
 007BF9D0	cWinBMPView::Shutdown	classtables:ppc	anchor
 007BFA00	cWinBMPView::SetBMP	classtables:ppc	aligned
-007BFA10	cGZWinBMP::GetBMP	classtables:ppc	anchor
-007BFA20	cGZWinBMP::SetAlphaBlending	classtables:ppc	anchor
 007BFA30	cWinBMPView::GZOnKeyDown	classtables:ppc	anchor
 007BFBD0	cWinBMPView::GZOnMouseWheel	classtables:ppc	anchor
-007BFD40	cGZWinBMP::GetAlphaBlending	classtables:ppc	anchor
 007C0730	cWinBMPView::~cWinBMPView	classtables:ppc	anchor
 007C1670	cWinBMPView::SetBMPFromFile	classtables:ppc	anchor
 007C1890	cSC43DRender::QueryInterface	classtables:ppc	anchor
@@ -3576,30 +3570,30 @@ va	name	source	evidence
 00891DFB	cRZCursorManager::ShowCursor	classtables:ppc	anchor
 00891E08	cRZCursorManager::Release	classtables:ppc	anchor
 00891E1F	cRZCursorManager::QueryInterface	classtables:ppc	anchor
-00891E70	cRZCursorManager::PushAutoCursor	classtables:ppc	anchor
+00891E70	cRZCursorManager::SetCursor	classtables:ppc	anchor	gzcom; was cRZCursorManager::PushAutoCursor
 00891E9F	cRZCursorManager::SetCursor	classtables:ppc	anchor (paired in a round)
-00892149	cRZCursorManager::GetCursor	classtables:ppc	anchor (paired in a round)
+00892149	cRZCursorManager::RemoveCursor	classtables:ppc	anchor (paired in a round)	gzcom; was cRZCursorManager::GetCursor
 0089217F	cRZCursorManager::SetCursor	classtables:ppc	anchor (paired in a round)
 008921CA	cRZCursorManager::~cRZCursorManager	classtables:ppc	aligned
 008921E6	cRZCursorManager::Shutdown	classtables:ppc	anchor
-00892205	cRZCursorManager::AddCursor	classtables:ppc	anchor (paired in a round)
+00892205	cRZCursorManager::PopAutoCursor	classtables:ppc	anchor (paired in a round)	gzcom; was cRZCursorManager::AddCursor
 008927BB	cRZCursorManager::Init	classtables:ppc	anchor
-0089288B	cRZCursorManager::RemoveCursor	classtables:ppc	anchor
+0089288B	cRZCursorManager::AddCursor	classtables:ppc	anchor	gzcom; was cRZCursorManager::RemoveCursor
 00892970	cRZCursorManager::AddCursor	classtables:ppc	anchor (paired in a round)
-0089299E	cRZCursorManager::PopAutoCursor	classtables:ppc	anchor
+0089299E	cRZCursorManager::PushAutoCursor	classtables:ppc	anchor	gzcom; was cRZCursorManager::PopAutoCursor
 00892A51	cRZExceptionNotification::Release	classtables:ppc	anchor
 00892A68	cRZExceptionNotification::Notify	classtables:ppc	anchor
 00892AEB	cRZExceptionNotification::~cRZExceptionNotification	classtables:ppc	anchor
 00893D2C	cGZFontSys::QueryInterface	classtables:ppc	anchor (paired in a round)
 00893D87	cGZSndMgr::SetSystemSndVol	classtables:ppc	anchor
 00893DD7	cGZFontSys::Release	classtables:ppc	anchor (paired in a round)
-00893F22	cGZFontSys::FontAcquire	classtables:ppc	aligned
+00893F22	cGZFontSys::FontRelease	classtables:ppc	aligned	gzcom; was cGZFontSys::FontAcquire
 00894864	cGZFontSys::AddAllFontsFromDirectory	classtables:ppc	anchor
 00894ADF	cGZFontSys::FontAcquire	classtables:ppc	anchor
 00894F7D	cGZFontSys::QueryInterface	classtables:ppc	anchor (paired in a round)
 00894F85	cGZFontSys::Release	classtables:ppc	anchor (paired in a round)
 00895564	cGZFontSys::AddFont	classtables:ppc	anchor (paired in a round)
-008957D6	cGZFontSys::FontRelease	classtables:ppc	anchor (paired in a round)
+008957D6	cGZFontSys::AddFont	classtables:ppc	anchor (paired in a round)	gzcom; was cGZFontSys::FontRelease
 008AE7D0	cGZLuaScriptServer::QueryInterface	classtables:ppc	anchor
 008AE810	cGZLuaScriptServer::Release	classtables:ppc	anchor
 008AE830	cGZLuaScriptServer::FinalRelease	classtables:ppc	anchor (paired in a round)
@@ -3710,7 +3704,7 @@ va	name	source	evidence
 008D2FDC	cRZRadio::SetVolume	classtables:ppc	aligned
 008D300B	cRZRadio::GetCurrentStation	classtables:ppc	anchor (paired in a round)
 008D3025	cRZRadio::GetCurrentStation	classtables:ppc	anchor (paired in a round)
-008D3048	cRZRadio::SetStation	classtables:ppc	anchor
+008D3048	cRZRadio::GetStation	classtables:ppc	anchor	gzcom; was cRZRadio::SetStation
 008D3066	cRZRadio::SetStation	classtables:ppc	aligned
 008D30C7	cRZRadio::GetStationCount	classtables:ppc	anchor
 008D30D1	cRZRadio::OnIdle	classtables:ppc	aligned
@@ -3809,7 +3803,6 @@ va	name	source	evidence
 0090CB00	cGZGimexWriter::BeginWrite	classtables:ppc	anchor (paired in a round)
 0090CBF3	cGZGimexReader::BeginRead	classtables:ppc	anchor (paired in a round)
 0090CE94	cHitMan::Callback	classtables:ppc	anchor
-0090CE9E	cHitControlGroup::SetDataSource	classtables:ppc	anchor (paired in a round)
 0090DA01	cRZRefCount::~cRZRefCount	classtables:ppc	anchor
 0090DA2B	cRZUnknown::~cRZUnknown	classtables:ppc	anchor
 009128CD	cGZDate::Copy	classtables:ppc	anchor
@@ -3823,10 +3816,10 @@ va	name	source	evidence
 009129E7	cGZDate::operator>=	classtables:ppc	anchor
 00912A08	cGZDate::operator==	classtables:ppc	anchor
 00912A2B	cGZDate::operator!=	classtables:ppc	anchor
-00912A4E	cGZDate::operator+	classtables:ppc	anchor (paired in a round)
+00912A4E	cGZDate::operator-	classtables:ppc	anchor (paired in a round)	gzcom; was cGZDate::operator+
 00912A65	cGZDate::operator+	classtables:ppc	anchor (paired in a round)
 00912A78	cGZDate::operator-	classtables:ppc	anchor (paired in a round)
-00912A82	cGZDate::operator-	classtables:ppc	anchor (paired in a round)
+00912A82	cGZDate::operator+	classtables:ppc	anchor (paired in a round)	gzcom; was cGZDate::operator-
 00912A8C	cGZDate::operator++	classtables:ppc	anchor (paired in a round)
 00912A99	cGZDate::operator--	classtables:ppc	anchor (paired in a round)
 00912AA6	cGZDate::operator+=	classtables:ppc	anchor
@@ -3939,7 +3932,7 @@ va	name	source	evidence
 0092B355	cRZTextOStream::SetGZStr	classtables:ppc	anchor
 0092B734	cRZOStream::SetRZCharStr	classtables:ppc	anchor
 0092B765	cRZOStream::SetGZStr	classtables:ppc	anchor
-0092B7F1	cRZIStream::GetUint32	classtables:ppc	anchor
+0092B7F1	cRZIStream::GetSint32	classtables:ppc	anchor	gzcom; was cRZIStream::GetUint32
 0092B82B	cRZIStream::GetUint64	classtables:ppc	anchor
 0092B8BC	cRZIStream::GetRZCharStr	classtables:ppc	anchor
 0092B92D	cRZIStream::GetGZStr	classtables:ppc	anchor
@@ -4079,7 +4072,6 @@ va	name	source	evidence
 00938527	cHitControlGroup::AddTrack	classtables:ppc	anchor
 00938540	cHitMan::RemoveDBSegment	classtables:ppc	anchor
 00938567	cHitMan::RemoveSem	classtables:ppc	anchor
-00938783	cHitControlGroup::GetPosition	classtables:ppc	anchor (paired in a round)
 00938793	cHitControlGroup::SetAll	classtables:ppc	anchor (paired in a round)
 00938798	cHitControlGroup::SetName	classtables:ppc	anchor
 009387A9	cHitControlGroup::GetName	classtables:ppc	anchor (paired in a round)
@@ -4125,7 +4117,6 @@ va	name	source	evidence
 0093ACB1	cHitTrackPlayer::GetHitList	classtables:ppc	anchor
 0093ACD6	cHitTrackPlayer::CompletionTime	classtables:ppc	anchor
 0093ADAA	cHitTrackPlayer::Reset	classtables:ppc	anchor
-0093ADBA	cHitTrackPlayer::SetRegisterVal	classtables:ppc	anchor
 0093AF0D	cHitTrackPlayer::SetFrequency	classtables:ppc	anchor
 0093AF41	cHitTrackPlayer::Load	classtables:ppc	anchor
 0093AF5D	cHitTrackPlayer::Unload	classtables:ppc	anchor
@@ -4146,7 +4137,6 @@ va	name	source	evidence
 0093E4B2	cHitTrackPlayer::HasRegisterVal	classtables:ppc	anchor
 0093E4C5	cHitTrackPlayer::GetPan	classtables:ppc	anchor
 0093E4D0	cHitTrackPlayer::SetPan	classtables:ppc	anchor
-0093E4E3	cHitTrackPlayer::ClearRegisterVal	classtables:ppc	anchor
 0093E4F6	cHitTrackPlayer::GetRegisterVal	classtables:ppc	anchor
 0093E509	cHitTrackPlayer::IsFading	classtables:ppc	anchor
 0093E51A	cHitTrackPlayer::GetFrequency	classtables:ppc	anchor
@@ -4339,9 +4329,9 @@ va	name	source	evidence
 009669F3	cGZSndSys::IsSndPlaying	classtables:ppc	anchor
 00966A1B	cGZSndSys::DoMessage	classtables:ppc	anchor
 00966A95	cGZSndSys::PostEvent	classtables:ppc	anchor
-00966AB2	cGZSndSys::DoEvent	classtables:ppc	aligned
-00966B55	cGZSndSys::DoEvent	classtables:ppc	anchor (paired in a round)
-00966C15	cGZSndSys::DoEvent	classtables:ppc	aligned
+00966AB2	cGZSndSys::PostEvent	classtables:ppc	aligned	gzcom; was cGZSndSys::DoEvent
+00966B55	cGZSndSys::PostEvent	classtables:ppc	anchor (paired in a round)	gzcom; was cGZSndSys::DoEvent
+00966C15	cGZSndSys::PostEvent	classtables:ppc	aligned	gzcom; was cGZSndSys::DoEvent
 00966F31	cGZSndSys::GetSndPropertyCache	classtables:ppc	anchor (paired in a round)
 00966F63	cGZSndSys::GetSndInstanceCache	classtables:ppc	anchor (paired in a round)
 00966F95	cGZSndSys::IsRegisteredRenderer	classtables:ppc	anchor
@@ -4447,12 +4437,11 @@ va	name	source	evidence
 0096DF3C	cGZDBSegmentPackedFile::FinalRelease	classtables:ppc	anchor
 0096DF60	cGZDBSegmentPackedFile::Init	classtables:ppc	aligned
 0096DF8D	cGZDBSegmentPackedFile::Shutdown	classtables:ppc	aligned
-0096DFC9	cGZDBSegmentPackedFile::GetRecordCount	classtables:ppc	anchor
+0096DFC9	cGZDBSegmentPackedFile::SetSegmentID	classtables:ppc	anchor	gzcom; was cGZDBSegmentPackedFile::GetRecordCount
 0096E7C3	cGZDBSDFRecord::SetSize	classtables:ppc	aligned
 0096E91B	cGZDBWriteRecordPackedFile::GetSize	classtables:ppc	anchor
 0096E957	cGZSndSegmentWavDataSource::IsLocked	classtables:ppc	aligned
 0096EB2A	cGZDBWriteRecordPackedFile::GetFieldVoid	classtables:ppc	anchor
-0096EB78	cGZPersistDBSerialRecord::SetFieldVoid	classtables:ppc	anchor
 0096F3AD	cGZDBWriteRecordPackedFile::GetPosition	classtables:ppc	anchor
 0096F3B5	cGZDBWriteRecordPackedFile::SeekAbsolute	classtables:ppc	anchor
 0096F3BD	cGZDBWriteRecordPackedFile::SeekRelative	classtables:ppc	anchor
@@ -4460,19 +4449,18 @@ va	name	source	evidence
 0096F3CD	cGZDBWriteRecordPackedFile::~cGZDBWriteRecordPackedFile	classtables:ppc	aligned
 0096F3DD	cGZDBWriteRecordPackedFile::GetSize	classtables:ppc	anchor
 0096F3E5	cGZDBWriteRecordPackedFile::GetFieldVoid	classtables:ppc	anchor
-0096F70F	cGZPersistDBSerialRecord::SetVoid	classtables:ppc	aligned
 00970163	cGZDBSegmentPackedFile::QueryInterface	classtables:ppc	anchor
 0097016B	cGZDBSegmentPackedFile::AddRef	classtables:ppc	aligned
 00970173	cGZDBSegmentPackedFile::Release	classtables:ppc	aligned
-00970183	cGZDBSegmentPackedFile::Open	classtables:ppc	aligned
+00970183	cGZDBSegmentPackedFile::Shutdown	classtables:ppc	aligned	gzcom; was cGZDBSegmentPackedFile::Open
 0097018B	cGZDBSegmentPackedFile::~cGZDBSegmentPackedFile	classtables:ppc	anchor (paired in a round)
-00970193	cGZDBSegmentPackedFile::GetPath	classtables:ppc	anchor
+00970193	cGZDBSegmentPackedFile::Flush	classtables:ppc	anchor	gzcom; was cGZDBSegmentPackedFile::GetPath
 00970EE5	cGZDBWriteRecordPackedFile::SetSize	classtables:ppc	anchor
 00970F0F	cGZDBWriteRecordPackedFile::SetFieldVoid	classtables:ppc	anchor
-009710F2	cGZDBSegmentPackedFile::Flush	classtables:ppc	aligned
+009710F2	cGZDBSegmentPackedFile::Close	classtables:ppc	aligned	gzcom; was cGZDBSegmentPackedFile::Flush
 00971981	cGZDBWriteRecordPackedFile::SetFieldVoid	classtables:ppc	anchor
 00971989	cGZDBWriteRecordPackedFile::SetSize	classtables:ppc	anchor
-00972A17	cGZDBSegmentPackedFile::IsOpen	classtables:ppc	anchor (paired in a round)
+00972A17	cGZDBSegmentPackedFile::Open	classtables:ppc	anchor (paired in a round)	gzcom; was cGZDBSegmentPackedFile::IsOpen
 00972B51	cGZPersistResourceManager::QueryInterface	classtables:ppc	anchor (paired in a round)
 0097356D	cGZPersistResourceManager::OnIdle	classtables:ppc	anchor
 00973ED3	cGZPersistResourceManager::QueryInterface	classtables:ppc	anchor (paired in a round)
@@ -4580,9 +4568,9 @@ va	name	source	evidence
 0097E899	cGZPersistDBSegmentMultiPackedFiles::Release	classtables:ppc	anchor
 0097E8A2	cGZPersistDBSegmentMultiPackedFiles::GetPath	classtables:ppc	anchor
 0097E8B4	cGZPersistDBSegmentMultiPackedFiles::SetPath	classtables:ppc	anchor
-0097E8CF	cGZPersistDBSegmentMultiPackedFiles::GetRecordCount	classtables:ppc	anchor (paired in a round)
+0097E8CF	cGZPersistDBSegmentMultiPackedFiles::SetSegmentID	classtables:ppc	anchor (paired in a round)	gzcom; was cGZPersistDBSegmentMultiPackedFiles::GetRecordCount
 0097E8ED	cGZPersistDBSegmentMultiPackedFiles::Release	classtables:ppc	anchor
-0097E8FF	cGZPersistDBSegmentMultiPackedFiles::GetResourceKeyList	classtables:ppc	anchor (paired in a round)
+0097E8FF	cGZPersistDBSegmentMultiPackedFiles::GetRecordCount	classtables:ppc	anchor (paired in a round)	gzcom; was cGZPersistDBSegmentMultiPackedFiles::GetResourceKeyList
 0097EB09	cGZPersistDBSegmentMultiPackedFiles::~cGZPersistDBSegmentMultiPackedFiles	classtables:ppc	aligned
 0097EFA9	cSLTokenRecord::Release	classtables:ppc	anchor
 0097EFC3	cSLTokenRecord::GetKey	classtables:ppc	anchor
@@ -4790,7 +4778,6 @@ va	name	source	evidence
 00993785	cGZWinIMEComposition::GetTextGutterX	classtables:ppc	anchor
 0099378C	cGZWinIMEComposition::SetTextGutterX	classtables:ppc	anchor
 0099379E	cGZWinIMEComposition::SetTextGutterY	classtables:ppc	anchor
-009937B4	cGZWinIMEComposition::GetText	classtables:ppc	anchor (paired in a round)
 009937BF	cGZWinIMEComposition::SetCompositionFlag	classtables:ppc	anchor (paired in a round)
 009937E3	cGZWinIMEComposition::SetCompositionFlags	classtables:ppc	anchor
 00993832	cGZWinIMEComposition::ClearCompositionFlag	classtables:ppc	anchor (paired in a round)
@@ -4817,14 +4804,12 @@ va	name	source	evidence
 009940AA	cGZWinIMEComposition::DoMessage	classtables:ppc	anchor
 0099412D	cGZWinIMEComposition::SetWindowPosition	classtables:ppc	anchor (paired in a round)
 0099425F	cGZWinIMEComposition::SetWindowColors	classtables:ppc	anchor (paired in a round)
-009944F2	cGZWinIMEComposition::GetText	classtables:ppc	anchor (paired in a round)
 00994992	cGZWinIMECandidateList::DoMessage	classtables:ppc	anchor
 009949E4	cGZWinIMECandidateList::GetFont	classtables:ppc	anchor (paired in a round)
 009949EB	cGZWinIMECandidateList::SetFont	classtables:ppc	anchor (paired in a round)
 00994A09	cGZWinIMEProxy::Release	classtables:ppc	anchor
 00994A11	cGZWinIMEProxy::Release	classtables:ppc	anchor
 00994A29	cGZWinIMEProxy::Release	classtables:ppc	anchor
-00994CF8	cGZWinIMEComposition::GetText	classtables:ppc	anchor (paired in a round)
 00994D07	cGZWinIMEComposition::GetTextLength	classtables:ppc	anchor
 00994E6A	cGZWinTextEdit::GetMaximumTextToAllow	classtables:ppc	anchor
 00994E7E	cGZWinTextEdit::GetFirstVisibleLine	classtables:ppc	anchor
@@ -4862,7 +4847,7 @@ va	name	source	evidence
 00995017	cGZWinIMEComposition::Shutdown	classtables:ppc	anchor
 00995022	cGZWinIMEComposition::GetText	classtables:ppc	anchor (paired in a round)
 0099502D	cGZWinIMEComposition::GetTextLength	classtables:ppc	anchor
-00995038	cGZWinIMEComposition::GetText	classtables:ppc	anchor (paired in a round)
+00995038	cGZWinIMEComposition::GetTextLength	classtables:ppc	anchor (paired in a round)	gzcom; was cGZWinIMEComposition::GetText
 0099556F	cGZWinIMECandidateList::SetupWindow	classtables:ppc	anchor (paired in a round)
 00995BF4	cGZWinIMEServer::QueryInterface	classtables:ppc	anchor
 00995C04	cGZWinIMEServer::QueryInterface	classtables:ppc	anchor
@@ -5062,7 +5047,6 @@ va	name	source	evidence
 009B696F	cGZScatterGraph::SetData	classtables:ppc	anchor (paired in a round)
 009B6A77	cGZLineGraph::SetData	classtables:ppc	anchor (paired in a round)
 009B6AAE	cGZBarGraph::SetData	classtables:ppc	anchor (paired in a round)
-009B7774	cGZGraph::CompleteRedraw	classtables:ppc	aligned
 009B82CE	cGZLineGraph::SetData	classtables:ppc	anchor (paired in a round)
 009B830E	cGZLineGraph::InsertData	classtables:ppc	anchor (paired in a round)
 009B836F	cGZLineGraph::AppendData	classtables:ppc	anchor (paired in a round)
@@ -5093,7 +5077,6 @@ va	name	source	evidence
 009BA0DB	cGZScatterGraph::GetHighestAxisValue	classtables:ppc	anchor (paired in a round)
 009BA0E6	cGZScatterGraph::GetLowestAxisValue	classtables:ppc	anchor (paired in a round)
 009BA0FC	cGZScatterGraph::GetAutomaticGraphAreaRect	classtables:ppc	anchor (paired in a round)
-009BA107	cGZScatterGraph::CompleteRedraw	classtables:ppc	anchor
 009BA183	cGZScatterGraph::SetSeriesName	classtables:ppc	anchor (paired in a round)
 009BA1EB	cGZScatterGraph::SetSeriesInfo	classtables:ppc	anchor (paired in a round)
 009BA307	cGZPieGraph::QueryInterface	classtables:ppc	anchor
@@ -5139,7 +5122,7 @@ va	name	source	evidence
 009BC991	cGZWinTextEdit::GetBackgroundImage	classtables:ppc	anchor
 009BC9AC	cGZWinTextEdit::SetBackgroundImage	classtables:ppc	anchor
 009BCA09	cGZWinTextEdit::SetTextGutterY	classtables:ppc	anchor
-009BCA39	cGZWinTextEdit::SetText	classtables:ppc	aligned
+009BCA39	cGZWinTextEdit::InsertText	classtables:ppc	aligned	gzcom; was cGZWinTextEdit::SetText
 009BCAFE	cGZWinTextEdit::SetInsertMode	classtables:ppc	anchor
 009BCB14	cGZWinTextEdit::GetInsertMode	classtables:ppc	anchor
 009BCB2E	cGZWinTextEdit::GetInsertionLineAndColumn	classtables:ppc	anchor
@@ -5177,7 +5160,7 @@ va	name	source	evidence
 009C160F	cGZWinText::QueryInterface	classtables:ppc	anchor
 009C163C	cGZWinText::DoMessage	classtables:ppc	anchor
 009C16C3	cGZWinText::ClearTextColor	classtables:ppc	anchor (paired in a round)
-009C16D1	cGZWinText::SetTextColor	classtables:ppc	anchor (paired in a round)
+009C16D1	cGZWinText::GetTextColor	classtables:ppc	anchor (paired in a round)	gzcom; was cGZWinText::SetTextColor
 009C16DF	cGZWinText::ClearTextColor	classtables:ppc	anchor (paired in a round)
 009C16E7	cGZWinText::SetBackgroundOpaque	classtables:ppc	anchor (paired in a round)
 009C16F5	cGZWinText::IsBackgroundOpaque	classtables:ppc	anchor (paired in a round)
@@ -5194,7 +5177,7 @@ va	name	source	evidence
 009C1864	cGZWinText::GetTextColor	classtables:ppc	anchor (paired in a round)
 009C1931	cGZWinText::GetTextColor	classtables:ppc	anchor (paired in a round)
 009C1967	cGZWinText::SetTextColor	classtables:ppc	anchor (paired in a round)
-009C198E	cGZWinText::GetTextColor	classtables:ppc	anchor (paired in a round)
+009C198E	cGZWinText::ClearTextColor	classtables:ppc	anchor (paired in a round)	gzcom; was cGZWinText::GetTextColor
 009C1E18	cGZWinText::FitWindowToText	classtables:ppc	anchor
 009C1F89	cGZWinText::SetWinTextFlag	classtables:ppc	anchor (paired in a round)
 009C200E	cGZWinText::SetFont	classtables:ppc	anchor (paired in a round)
@@ -5218,22 +5201,15 @@ va	name	source	evidence
 009C2E65	cGZWinSlider::Shutdown	classtables:ppc	anchor
 009C2E86	cGZWinSlider::GZOnMouseDownL	classtables:ppc	anchor
 009C2F35	cGZWinSlider::GZOnMouseMove	classtables:ppc	anchor
-009C2F78	cGZWinSlider::SetValue	classtables:ppc	anchor
-009C2FF9	cGZWinSlider::GetValue	classtables:ppc	anchor
-009C31E7	cGZWinSlider::SetMaximumValue	classtables:ppc	anchor
+009C2F78	cGZWinSlider::CalculateAllMetrics	classtables:ppc	anchor	order; was cGZWinSlider::SetValue
+009C2FF9	cGZWinSlider::CalculateThumbPosition	classtables:ppc	anchor	order; was cGZWinSlider::GetValue
+009C31E7	cGZWinSlider::SetPercentage	classtables:ppc	anchor	order; was cGZWinSlider::SetMaximumValue
 009C32F3	cGZWinSlider::QueryInterface	classtables:ppc	anchor
 009C3623	cGZWinSlider::GZPaint	classtables:ppc	anchor
-009C37DA	cGZWinSlider::SetMinimumValue	classtables:ppc	anchor
-009C3809	cGZWinSlider::GetMinimumValue	classtables:ppc	anchor
+009C3809	cGZWinSlider::GetThumbHeight	classtables:ppc	anchor	order; was cGZWinSlider::GetMinimumValue
 009C38FD	cGZWinScrollbar::QueryInterface	classtables:ppc	anchor
 009C3A1C	cGZWinScrollbar::GZOnMouseMove	classtables:ppc	anchor
-009C3A92	cGZWinSlider::GetMaximumValue	classtables:ppc	anchor
-009C3ACA	cGZWinSlider::SetDirection	classtables:ppc	anchor
-009C3B02	cGZWinSlider::GetDirection	classtables:ppc	anchor
-009C3B3B	cGZWinScrollbar::SetImage	classtables:ppc	anchor
-009C3E16	cGZWinScrollbar::SetValue	classtables:ppc	anchor
-009C3E9D	cGZWinSlider::ConvertCursorPositionToPercentage	classtables:ppc	anchor
-009C3EA5	cGZWinSlider::CalculateThumbPosition	classtables:ppc	anchor
+009C3E16	cGZWinScrollbar::CalculateAllMetrics	classtables:ppc	anchor	order; was cGZWinScrollbar::SetValue
 009C4094	cGZWinScrollbar::QueryInterface	classtables:ppc	anchor
 009C409F	cGZWinScrollbar::QueryInterface	classtables:ppc	anchor
 009C4772	cGZWinSpinner::GetButtonImageArea	classtables:ppc	anchor
@@ -5242,9 +5218,9 @@ va	name	source	evidence
 009C4908	cGZWinSpinner::GetStepSize	classtables:ppc	anchor
 009C4916	cGZWinSpinner::SetFontStyle	classtables:ppc	anchor
 009C4950	cGZWinSpinner::GetFontStyle	classtables:ppc	anchor
-009C495E	cGZWinSpinner::GetFontColor	classtables:ppc	anchor (paired in a round)
+009C495E	cGZWinSpinner::SetFontColor	classtables:ppc	anchor (paired in a round)	gzcom; was cGZWinSpinner::GetFontColor
 009C4995	cGZWinSpinner::GetFontColor	classtables:ppc	anchor (paired in a round)
-009C49C2	cGZWinSpinner::SetFontColor	classtables:ppc	anchor (paired in a round)
+009C49C2	cGZWinSpinner::GetFontColor	classtables:ppc	anchor (paired in a round)	gzcom; was cGZWinSpinner::SetFontColor
 009C49E0	cGZWinSpinner::ClearFontColor	classtables:ppc	anchor
 009C49F3	cGZWinSpinner::SetTextAlignment	classtables:ppc	anchor
 009C4A5F	cGZWinSpinner::GetGutters	classtables:ppc	anchor
@@ -5268,7 +5244,6 @@ va	name	source	evidence
 009C5C6B	cGZWinLineInput::ClearFontColor	classtables:ppc	anchor
 009C5C7C	cGZWinLineInput::SetFilled	classtables:ppc	anchor
 009C5C9A	cGZWinLineInput::SetOutlineColor	classtables:ppc	anchor (paired in a round)
-009C5CAF	cGZWinLineInput::SetOutlineColor	classtables:ppc	anchor (paired in a round)
 009C5CBD	cGZWinLineInput::SetOutlineType	classtables:ppc	anchor
 009C5CC9	cGZWinLineInput::GetOutlineColor	classtables:ppc	anchor
 009C5D0E	cGZWinLineInput::SetOutline	classtables:ppc	anchor
@@ -5309,7 +5284,6 @@ va	name	source	evidence
 009C83C2	cGZWinOptGrp::GetMinMaxInfo	classtables:ppc	anchor
 009C83DE	cGZWinListBox::QueryInterface	classtables:ppc	anchor
 009C85EE	cGZWinListBox::Shutdown	classtables:ppc	anchor
-009C8666	cGZWinListBox::InsertString	classtables:ppc	anchor
 009C8909	cGZWinListBox::RemoveString	classtables:ppc	anchor (paired in a round)
 009C8AF2	cGZWinListBox::AsIGZWin	classtables:ppc	anchor
 009C8BB0	cGZWinListBox::RemoveString	classtables:ppc	anchor (paired in a round)
@@ -5318,9 +5292,7 @@ va	name	source	evidence
 009C91B4	cGZWinListBox::end_dialog	classtables:ppc	aligned
 009C91EE	cGZWinListBox::emit_selection_changed_msg	classtables:ppc	anchor
 009C9A19	cGZWinListBox::GetSelection	classtables:ppc	anchor
-009C9B9B	cGZWinListBox::ResizeWindowForExactLineHeights	classtables:ppc	anchor
 009C9C20	cGZWinListBox::ModifyString	classtables:ppc	anchor
-009CA0DF	cGZWinListBox::SetSelection	classtables:ppc	anchor
 009CA9FA	cGZWinListBox::send_selection_changed_msg	classtables:ppc	aligned
 009CAA02	cGZWinListBox::send_dblclick_msg	classtables:ppc	aligned
 009CAA0A	cGZWinListBox::QueryInterface	classtables:ppc	anchor
@@ -5437,7 +5409,6 @@ va	name	source	evidence
 009D8512	cGZWinScrollbar2::SetArrowsImage	classtables:ppc	anchor
 009D853D	cGZWinScrollbar2::SetContainerImage	classtables:ppc	anchor
 009D8568	cGZWinScrollbar2::SetThumbImage	classtables:ppc	anchor
-009D980E	cGZWinToolTip::SetFont	classtables:ppc	anchor
 009D9841	cGZWinToolTipMgr::QueryInterface	classtables:ppc	anchor (paired in a round)
 009D9863	cGZWinToolTipMgr::Release	classtables:ppc	anchor (paired in a round)
 009D9A38	cGZWinToolTip::QueryInterface	classtables:ppc	anchor

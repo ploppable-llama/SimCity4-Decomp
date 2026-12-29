@@ -26,7 +26,7 @@ struct cISC4View3DWin_004D9740 {
 	virtual void v24_004D9740(); virtual void v25_004D9740(); virtual void v26_004D9740(); virtual void v27_004D9740(); virtual void v28_004D9740(); virtual void v29_004D9740(); virtual void v30_004D9740(); virtual void v31_004D9740();
 	virtual void v32_004D9740(); virtual void v33_004D9740(); virtual void v34_004D9740(); virtual void v35_004D9740(); virtual void v36_004D9740(); virtual void v37_004D9740(); virtual void v38_004D9740(); virtual void v39_004D9740();
 	virtual void v40_004D9740(); virtual void v41_004D9740();
-	virtual void SetRange(int, int);       // +0xa8
+	virtual void SetCostIndicator(int, int);       // +0xa8
 };
 struct cISC4TerrainTool_004D9740 {
 	virtual void v00_004D9740(); virtual void v01_004D9740(); virtual void v02_004D9740(); virtual void v03_004D9740(); virtual void v04_004D9740(); virtual void v05_004D9740(); virtual void v06_004D9740(); virtual void v07_004D9740();
@@ -115,7 +115,7 @@ void cSC4ViewInputControlTerrainScrubber_004D9740::ProcessDelayedActions(bool fl
 		{
 			cISC4BudgetSimulator_004D9740* budget = gBudgetSimulator_004D9740;
 			__int64 cost = RoundToInt_004D9740((float)terrain->GetCost(id) * scale);
-			view->SetRange((int)total + (int)cost, (int)cost);
+			view->SetCostIndicator((int)total + (int)cost, (int)cost);
 			if (budget->WithdrawFunds(cost))
 			{
 				total += cost;

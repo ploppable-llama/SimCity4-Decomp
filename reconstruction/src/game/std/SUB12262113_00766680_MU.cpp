@@ -81,7 +81,7 @@ public:
 	virtual void vfn_0x20_00766680();
 	virtual void vfn_0x24_00766680();
 	virtual void vfn_0x28_00766680();
-	virtual cIGZWin *GetMainWindow();   // 0x2c
+	virtual cIGZWin *GetParentWin();   // 0x2c
 	virtual void vfn_0x30_00766680();
 	virtual void vfn_0x34_00766680();
 	virtual void vfn_0x38_00766680();
@@ -105,9 +105,9 @@ public:
 	virtual void vfn_0x80_00766680();
 	virtual void vfn_0x84_00766680();
 	virtual void vfn_0x88_00766680();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90_00766680();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **ppv);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **ppv);   // 0x94
 	virtual void vfn_0x98_00766680();
 	virtual void vfn_0x9c_00766680();
 	virtual void vfn_0xa0_00766680();
@@ -211,12 +211,12 @@ public:
 	virtual void vfn_0x90_00766680();
 	virtual void vfn_0x94_00766680();
 	virtual void vfn_0x98_00766680();
-	virtual int GetMinimumLoan();   // 0x9c
+	virtual int GetBondIncrement();   // 0x9c
 	virtual void vfn_0xa0_00766680();
-	virtual __int64 GetLoanBalance();   // 0xa4
-	virtual __int64 GetLoanLimit();   // 0xa8
+	virtual __int64 GetTotalBorrowed();   // 0xa4
+	virtual __int64 GetCurrentBorrowingLimit();   // 0xa8
 	virtual void vfn_0xac_00766680();
-	virtual __int64 GetMaximumLoanCount();   // 0xb0
+	virtual __int64 GetCurrentMaxOutstandingBondsLimit();   // 0xb0
 };
 class cISC4City_00766680
 {
@@ -311,46 +311,46 @@ void cSC4BudgetUIWinProc_00766680::UpdateLoans()
 {
 	uint32_t paymentScale = 1;
 	cRZString empty;
-	cIGZWin *main = window->AsIGZWin()->GetMainWindow();
+	cIGZWin *main = window->AsIGZWin()->GetParentWin();
 	if (!budgetSim)
 		budgetSim = DAT_00b43cec_00766680->GetBudgetSimulator();
 	if (showYearly)
 		paymentScale = 12;
-	main->GetChildWindowFromID(0x4a4c33ad)->SetCaption(empty);
-	main->GetChildWindowFromID(0x8a4c33d0)->SetCaption(empty);
-	main->GetChildWindowFromID(0x0a4c3405)->SetCaption(empty);
-	main->GetChildWindowFromID(0xca4c3426)->SetCaption(empty);
-	main->GetChildWindowFromID(0x4a4c33ae)->SetCaption(empty);
-	main->GetChildWindowFromID(0x8a4c33d1)->SetCaption(empty);
-	main->GetChildWindowFromID(0x0a4c3406)->SetCaption(empty);
-	main->GetChildWindowFromID(0xca4c3427)->SetCaption(empty);
-	main->GetChildWindowFromID(0x4a4c33af)->SetCaption(empty);
-	main->GetChildWindowFromID(0x8a4c33d2)->SetCaption(empty);
-	main->GetChildWindowFromID(0x0a4c3407)->SetCaption(empty);
-	main->GetChildWindowFromID(0xca4c3428)->SetCaption(empty);
-	main->GetChildWindowFromID(0x4a4c33b0)->SetCaption(empty);
-	main->GetChildWindowFromID(0x8a4c33d3)->SetCaption(empty);
-	main->GetChildWindowFromID(0x0a4c3408)->SetCaption(empty);
-	main->GetChildWindowFromID(0xca4c3429)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x4a4c33ad)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x8a4c33d0)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x0a4c3405)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0xca4c3426)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x4a4c33ae)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x8a4c33d1)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x0a4c3406)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0xca4c3427)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x4a4c33af)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x8a4c33d2)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x0a4c3407)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0xca4c3428)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x4a4c33b0)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x8a4c33d3)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0x0a4c3408)->SetCaption(empty);
+	main->GetChildWindowFromIDRecursive(0xca4c3429)->SetCaption(empty);
 
 	cRZAutoRefCount<cIGZWinSlider> slider;
-	if (main->GetChildAs(0x8a4c34d4, 0x612ce0c3, slider.AsPPVoid()))
+	if (main->GetChildAsRecursive(0x8a4c34d4, 0x612ce0c3, slider.AsPPVoid()))
 	{
-		if (budgetSim->GetLoanLimit() - loanTotal - budgetSim->GetLoanBalance() != 0)
+		if (budgetSim->GetCurrentBorrowingLimit() - loanTotal - budgetSim->GetTotalBorrowed() != 0)
 		{
 			// both amounts are cut to 32 bits before they are subtracted
-			slider->SetRange(budgetSim->GetMinimumLoan(), (int)budgetSim->GetLoanLimit() - (int)budgetSim->GetLoanBalance() - loanTotal);
+			slider->SetRange(budgetSim->GetBondIncrement(), (int)budgetSim->GetCurrentBorrowingLimit() - (int)budgetSim->GetTotalBorrowed() - loanTotal);
 			slider->SetValue(loanAmount);
-			main->GetChildWindowFromID(0xaa4c33e6)->SetFlag(2, true);
+			main->GetChildWindowFromIDRecursive(0xaa4c33e6)->SetFlag(2, true);
 		}
 		else
 		{
 			slider->SetRange(0, 0);
 			slider->SetValue(0);
-			main->GetChildWindowFromID(0xaa4c33e6)->SetFlag(2, false);
+			main->GetChildWindowFromIDRecursive(0xaa4c33e6)->SetFlag(2, false);
 		}
 	}
-	SetAmount_00766680(0xca4c349d, budgetSim->GetLoanBalance() + loanTotal);
+	SetAmount_00766680(0xca4c349d, budgetSim->GetTotalBorrowed() + loanTotal);
 
 	int totalPayment = 0;
 	loanCount = loans.size();
@@ -361,7 +361,7 @@ void cSC4BudgetUIWinProc_00766680::UpdateLoans()
 		{
 			cRZString term;
 			term.Sprintf(cSLString_00766680(0x6a3ff01c, 0xea569d4b, 1).ToChar(), loans[i].years, loans[i].months);
-			main->GetChildWindowFromID(0x4a4c33ad + shown)->SetCaption(term);
+			main->GetChildWindowFromIDRecursive(0x4a4c33ad + shown)->SetCaption(term);
 			SetAmount_00766680(0x8a4c33d0 + shown, loans[i].amount);
 			SetAmount_00766680(0x0a4c3405 + shown, loans[i].remaining);
 			SetAmount_00766680(0xca4c3426 + shown, loans[i].payment * paymentScale);
@@ -372,22 +372,22 @@ void cSC4BudgetUIWinProc_00766680::UpdateLoans()
 	SetAmount_00766680(0x6a4c3494, totalPayment);
 
 	if (loanScroll != 0)
-		main->GetChildWindowFromID(0x2a4c33a6)->SetFlag(1, true);
+		main->GetChildWindowFromIDRecursive(0x2a4c33a6)->SetFlag(1, true);
 	else
-		main->GetChildWindowFromID(0x2a4c33a6)->SetFlag(1, false);
+		main->GetChildWindowFromIDRecursive(0x2a4c33a6)->SetFlag(1, false);
 	if (loanScroll < loanCount - 4 && loanCount > 4)
-		main->GetChildWindowFromID(0xaa4c339c)->SetFlag(1, true);
+		main->GetChildWindowFromIDRecursive(0xaa4c339c)->SetFlag(1, true);
 	else
-		main->GetChildWindowFromID(0xaa4c339c)->SetFlag(1, false);
+		main->GetChildWindowFromIDRecursive(0xaa4c339c)->SetFlag(1, false);
 
-	if (loans.size() == DAT_00b43cec_00766680->GetBudgetSimulator()->GetMaximumLoanCount())
+	if (loans.size() == DAT_00b43cec_00766680->GetBudgetSimulator()->GetCurrentMaxOutstandingBondsLimit())
 	{
 		cRZAutoRefCount<cIGZWinSlider> fullSlider;
-		if (main->GetChildAs(0x8a4c34d4, 0x612ce0c3, fullSlider.AsPPVoid()))
+		if (main->GetChildAsRecursive(0x8a4c34d4, 0x612ce0c3, fullSlider.AsPPVoid()))
 		{
 			fullSlider->SetRange(0, 0);
 			fullSlider->SetValue(0);
-			main->GetChildWindowFromID(0xaa4c33e6)->SetFlag(2, false);
+			main->GetChildWindowFromIDRecursive(0xaa4c33e6)->SetFlag(2, false);
 		}
 	}
 }

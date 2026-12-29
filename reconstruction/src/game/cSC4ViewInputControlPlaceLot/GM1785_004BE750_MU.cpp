@@ -69,9 +69,9 @@ public:
 	virtual uint32_t Release();
 	virtual void Start(int mode);                              // +0x0c
 	virtual void Stop(int mode);                               // +0x10
-	virtual bool IsRunning();                                  // +0x14
+	virtual bool IsStarted();                                  // +0x14
 	SLOT(0x18) SLOT(0x1c) SLOT4(0x2)
-	virtual void SetParameter(int id, const float *values, int count);  // +0x30
+	virtual void SetFloatParams(int id, const float *values, int count);  // +0x30
 };
 class cISC4EffectsManager
 {
@@ -236,7 +236,7 @@ void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &posi
 					}
 					if (buildingEffects[blueCount])
 					{
-						buildingEffects[blueCount]->SetParameter(12, corners, 4);
+						buildingEffects[blueCount]->SetFloatParams(12, corners, 4);
 						buildingEffects[blueCount]->Start(0);
 					}
 					++blueCount;
@@ -263,7 +263,7 @@ void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &posi
 					}
 					if (coverageEffects[redCount])
 					{
-						coverageEffects[redCount]->SetParameter(12, corners, 4);
+						coverageEffects[redCount]->SetFloatParams(12, corners, 4);
 						coverageEffects[redCount]->Start(0);
 					}
 					++redCount;

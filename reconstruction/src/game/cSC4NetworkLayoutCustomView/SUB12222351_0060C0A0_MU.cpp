@@ -59,7 +59,7 @@ public:
 	virtual void vfn_0x48_0060C0A0(); virtual void vfn_0x4c_0060C0A0(); virtual void vfn_0x50_0060C0A0(); virtual void vfn_0x54_0060C0A0(); virtual void vfn_0x58_0060C0A0(); virtual void vfn_0x5c_0060C0A0();
 	virtual void vfn_0x60_0060C0A0(); virtual void vfn_0x64_0060C0A0(); virtual void vfn_0x68_0060C0A0(); virtual void vfn_0x6c_0060C0A0(); virtual void vfn_0x70_0060C0A0(); virtual void vfn_0x74_0060C0A0();
 	virtual void vfn_0x78_0060C0A0(); virtual void vfn_0x7c_0060C0A0();
-	virtual void AddView(void *view, int layer, int priority);   // +0x80
+	virtual void AddViewObject(void *view, int layer, int priority);   // +0x80
 };
 typedef std::vector<uint8_t> tCompressedRoute_0060C0A0;
 class cISC4TrafficSimulator_0060C0A0
@@ -70,7 +70,7 @@ public:
 	virtual void vfn_0x30_0060C0A0(); virtual void vfn_0x34_0060C0A0(); virtual void vfn_0x38_0060C0A0(); virtual void vfn_0x3c_0060C0A0(); virtual void vfn_0x40_0060C0A0(); virtual void vfn_0x44_0060C0A0();
 	virtual void vfn_0x48_0060C0A0(); virtual void vfn_0x4c_0060C0A0(); virtual void vfn_0x50_0060C0A0(); virtual void vfn_0x54_0060C0A0(); virtual void vfn_0x58_0060C0A0(); virtual void vfn_0x5c_0060C0A0();
 	virtual void vfn_0x60_0060C0A0(); virtual void vfn_0x64_0060C0A0(); virtual void vfn_0x68_0060C0A0(); virtual void vfn_0x6c_0060C0A0(); virtual void vfn_0x70_0060C0A0(); virtual void vfn_0x74_0060C0A0();
-	virtual void GetRoutes(std::list<tCompressedRoute_0060C0A0> &routes);   // +0x78
+	virtual void GetAllFerryRoutes(std::list<tCompressedRoute_0060C0A0> &routes);   // +0x78
 };
 struct sRouteCell_0060C0A0
 {
@@ -115,7 +115,7 @@ bool cSC4NetworkLayoutCustomView_0060C0A0::InitCustomView()
 		mLayoutView = new cSC4NetworkLayoutView_0060C0A0;
 		mLayoutView->Init();
 		mLayoutView->RebuildMap();
-		render->AddView(mLayoutView, 5, 1000);
+		render->AddViewObject(mLayoutView, 5, 1000);
 	}
 	if (!mPathView)
 	{
@@ -127,7 +127,7 @@ bool cSC4NetworkLayoutCustomView_0060C0A0::InitCustomView()
 		std::vector<cS3DVector3_0060C0A0> points;
 		std::vector<cS3DVector3_0060C0A0> smoothed;
 		std::list<tCompressedRoute_0060C0A0> routes;
-		traffic->GetRoutes(routes);
+		traffic->GetAllFerryRoutes(routes);
 		for (std::list<tCompressedRoute_0060C0A0>::iterator route = routes.begin(), last = routes.end(); route != last; ++route)
 		{
 			cRGBAColor_0060C0A0 color;
@@ -162,7 +162,7 @@ bool cSC4NetworkLayoutCustomView_0060C0A0::InitCustomView()
 			for (int i = 0, count = points.size(); i < count; ++i)
 				mPathView->AddPathVertex(points[i]);
 		}
-		render->AddView(mPathView, 5, 1000);
+		render->AddViewObject(mPathView, 5, 1000);
 	}
 	return true;
 }

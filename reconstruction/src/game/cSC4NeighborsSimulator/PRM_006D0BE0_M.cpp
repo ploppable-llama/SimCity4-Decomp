@@ -116,14 +116,14 @@ typedef std::list<cRZAutoRefCount<cISC4RegionalCity_006D42B0>, ServiceAllocator_
 class cISC4PropManager_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0();
-    virtual void GetOccupants(OccupantList &occupants, const SC4CellRect *cells);   // +0x48
+    virtual void GetCityProps(OccupantList &occupants, const SC4CellRect *cells);   // +0x48
 };
 class cISC4OccupantManager_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0(); virtual void vfn_0x48_006D42B0(); virtual void vfn_0x4C_006D42B0(); virtual void vfn_0x50_006D42B0(); virtual void vfn_0x54_006D42B0(); virtual void vfn_0x58_006D42B0(); virtual void vfn_0x5C_006D42B0();
-    virtual void OccupantMoved(cISC4Occupant *occupant, int flags);   // +0x60
+    virtual void MoveOccupant(cISC4Occupant *occupant, int flags);   // +0x60
     virtual void vfn_0x64_006D42B0(); virtual void vfn_0x68_006D42B0(); virtual void vfn_0x6C_006D42B0(); virtual void vfn_0x70_006D42B0(); virtual void vfn_0x74_006D42B0(); virtual void vfn_0x78_006D42B0(); virtual void vfn_0x7C_006D42B0(); virtual void vfn_0x80_006D42B0(); virtual void vfn_0x84_006D42B0(); virtual void vfn_0x88_006D42B0(); virtual void vfn_0x8C_006D42B0(); virtual void vfn_0x90_006D42B0(); virtual void vfn_0x94_006D42B0(); virtual void vfn_0x98_006D42B0(); virtual void vfn_0x9C_006D42B0(); virtual void vfn_0xA0_006D42B0(); virtual void vfn_0xA4_006D42B0(); virtual void vfn_0xA8_006D42B0(); virtual void vfn_0xAC_006D42B0(); virtual void vfn_0xB0_006D42B0(); virtual void vfn_0xB4_006D42B0(); virtual void vfn_0xB8_006D42B0(); virtual void vfn_0xBC_006D42B0();
-    virtual void OccupantsMoved(OccupantList &occupants);   // +0xc0
+    virtual void ReleaseOccupantList(OccupantList &occupants);   // +0xc0
 };
 extern cISTETerrain *DAT_00b43cf4;
 extern cISC4PropManager_006D42B0 *DAT_00b43d10;
@@ -213,7 +213,7 @@ void cSC4NeighborsSimulator::DoTerrainChanged(const SC4CellRect *cells)
             cell.top = z;
             cell.right = x;
             cell.bottom = z;
-            DAT_00b43d10->GetOccupants(occupants, &cell);
+            DAT_00b43d10->GetCityProps(occupants, &cell);
             for (OccupantList::iterator occupant = occupants.begin(); occupant != occupants.end(); ++occupant)
             {
                 cISC4Occupant *prop = *occupant;
@@ -222,10 +222,10 @@ void cSC4NeighborsSimulator::DoTerrainChanged(const SC4CellRect *cells)
                 if (isConnectionProp)
                 {
                     prop->SetPosition(&position);
-                    DAT_00b43d0c->OccupantMoved(prop, 1);
+                    DAT_00b43d0c->MoveOccupant(prop, 1);
                 }
             }
-            DAT_00b43d0c->OccupantsMoved(occupants);
+            DAT_00b43d0c->ReleaseOccupantList(occupants);
         }
     }
 }

@@ -10,7 +10,7 @@ for C and C++.
 |---|---|---|
 | **Matching** | Does the source compile to the original bytes? | By machine: yes or no |
 | **Structural** | Is it built the way a C++ program is built? | Partly by machine, partly by review |
-| **Semantic** | Does it say what things mean? | By review, against evidence |
+| **Semantic** | Does it say what things mean? | By review, against evidence. A script counts generated and weak names ([`semantic-names.md`](semantic-names.md)), not whether the others are right |
 
 **They are separate qualities, not steps.** A function can match and be unreadable, or be well named and not
 match. They do support each other:

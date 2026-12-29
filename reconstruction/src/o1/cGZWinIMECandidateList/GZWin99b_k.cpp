@@ -74,7 +74,7 @@ struct WinX
 	char pad_0x10[0x2bc - 0x10];
 	RefH r2bc;
 	RefH r2c0;
-	void f994005();
+	void Shutdown();
 };
 struct WinY
 {
@@ -82,11 +82,11 @@ struct WinY
 	cISvcAOwner *owner;
 	char pad_0xc[0x148 - 0xc];
 	RefH r148;
-	void f99490C();
+	void Shutdown();
 };
 
 #pragma code_seg(".text$00994005")
-void WinX::f994005()
+void WinX::Shutdown()
 {
 	SubObj *sub = (SubObj *)((char *)this + 8);
 	if (sub->IsInit99BC31())
@@ -111,7 +111,7 @@ void WinX::f994005()
 }
 
 #pragma code_seg(".text$0099490C")
-void WinY::f99490C()
+void WinY::Shutdown()
 {
 	SubObj *sub = (SubObj *)((char *)this + 4);
 	if (sub->IsInit99BC31())

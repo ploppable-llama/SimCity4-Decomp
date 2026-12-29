@@ -34,7 +34,7 @@ public:
     virtual bool GetFloat32(float *value);              // +0x30
     virtual bool GetFloat64_006AC1D0(double *value);
     virtual bool GetRZString_006AC1D0(void *value);
-    virtual bool GetGZString(cIGZString_006AC1D0_006AC1D0 &value); // +0x3c
+    virtual bool GetGZStr(cIGZString_006AC1D0_006AC1D0 &value); // +0x3c
     virtual bool GetGZSerializable_006AC1D0(void *value);
     virtual bool GetVoid_006AC1D0(void *data, unsigned long size);
     virtual bool GetError();                            // +0x48
@@ -96,7 +96,7 @@ bool cSC4DepartmentBudget_006AC1D0_006AC1D0::Read(cIGZIStream_006AC1D0_006AC1D0 
 
     ReadBool_006AC1D0_006AC1D0(stream, &active);
     stream->GetUint32(&budgetItem);
-    stream->GetGZString(name);
+    stream->GetGZStr(name);
     stream->GetUint32(&type);
     if (version >= 10)
     {

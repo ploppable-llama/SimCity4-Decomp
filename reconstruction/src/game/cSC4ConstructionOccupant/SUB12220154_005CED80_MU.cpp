@@ -25,7 +25,7 @@ struct cISCResExemplar_005CED80 {
     V1 V1
     virtual void Release();                        // +0x08
     V4
-    virtual cISCPropertyHolder_005CED80 *AsPropertyHolder(); // +0x1c
+    virtual cISCPropertyHolder_005CED80 *AsISCPropertyHolder(); // +0x1c
 };
 struct cS3DModelInstance_005CED80 {
     V1 V1
@@ -99,7 +99,7 @@ void cSC4ConstructionOccupant_005CED80::StaticInit()
     cISCResExemplar_005CED80 *exemplar;
     if (resources->GetResource(exemplarKey_005CED80, 0xa52160f5, (void **)&exemplar, 0, 0))
     {
-        cISCPropertyHolder_005CED80 *properties = exemplar->AsPropertyHolder();
+        cISCPropertyHolder_005CED80 *properties = exemplar->AsISCPropertyHolder();
         GetPropertyValue_005CED80(properties, 0x8989ec22, g_tuning_00B0A7C8);
         GetPropertyValue_005CED80(properties, 0x8989ec23, g_tuning_00B0A7CC);
         GetPropertyValue_005CED80(properties, 0x8989ec24, g_tuning_00B0A7D0);

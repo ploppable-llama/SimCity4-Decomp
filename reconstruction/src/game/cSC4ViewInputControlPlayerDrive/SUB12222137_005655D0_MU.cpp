@@ -36,7 +36,7 @@ public:
 	S16 S16 S4 S4 S4 S1
 	virtual cISC4Occupant_005655D0 *AsOccupant();                      // +0xc0
 	S4 S4 S1 S1
-	virtual void GetCell(int &cellX, int &cellZ);             // +0xec
+	virtual void GetOccupiedCell(int &cellX, int &cellZ);             // +0xec
 };
 class cISC4Automaton_005655D0 : public cIGZUnknown                     // iid 0xA9B40F05
 {
@@ -44,9 +44,9 @@ public:
 	S1 S1
 	virtual cISC4Occupant_005655D0 *AsOccupant();                       // +0x14
 	S16 S4 S4 S1
-	virtual bool HasFlag(unsigned int flag);                  // +0x7c
+	virtual bool CheckAutomataFlag(unsigned int flag);                  // +0x7c
 	S16 S4 S4 S4
-	virtual void SetState(int state, int argument);           // +0xf0
+	virtual void HandlePlayerDriveCommand(int state, int argument);           // +0xf0
 };
 class cISC4Situation_005655D0
 {
@@ -64,7 +64,7 @@ class cISC4City_005655D0
 {
 public:
 	S16 S16 S16 S1
-	virtual cISC4SimulatorSettings_005655D0 *GetSimulator();           // +0xc4
+	virtual cISC4SimulatorSettings_005655D0 *GetCitySituationManager();           // +0xc4
 };
 class cISC4ViewControls_005655D0
 {
@@ -193,17 +193,17 @@ bool cSC4ViewInputControlPlayerDrive_005655D0::OnMouseDownL(int x, int y, unsign
 			}
 			target->Release();
 			int cellX, cellZ;
-			target->GetCell(cellX, cellZ);
+			target->GetOccupiedCell(cellX, cellZ);
 			goal->SetCell(cellX, cellZ);
 			return true;
 		}
 		target->Release();
 	}
-	if (driven && !driven->HasFlag(0x8000000) && !driven->HasFlag(1))
+	if (driven && !driven->CheckAutomataFlag(0x8000000) && !driven->CheckAutomataFlag(1))
 	{
-		if (!gCity_00B43CEC_005655D0->GetSimulator()->IsPaused() && driven->AsOccupant()->IsOccupantGroup(0x4006) && CanStopDriving_005655D0())
+		if (!gCity_00B43CEC_005655D0->GetCitySituationManager()->IsPaused() && driven->AsOccupant()->IsOccupantGroup(0x4006) && CanStopDriving_005655D0())
 		{
-			driven->SetState(7, 1);
+			driven->HandlePlayerDriveCommand(7, 1);
 			GetViewControls_005655D0()->SetMode(4);
 		}
 	}

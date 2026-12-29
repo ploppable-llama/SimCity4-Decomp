@@ -57,8 +57,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00416030 {
 	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00416030 { cIGZAllocatorService_00416030 *p; ~AllocHold_00416030(); };   // 0x411870
 extern cIGZAllocatorService_00416030 *gOccupantListAllocService_00416030;   // 0xB207E4
@@ -88,8 +88,8 @@ public:
 		}
 		return gOccupantListAllocService_00416030;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00416030()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00416030()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00416030()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00416030()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -184,7 +184,7 @@ class cISC4OccupantManager_00416030
 {
 public:
 	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030(); virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030(); virtual void vfn_0x28_00416030(); virtual void vfn_0x2c_00416030(); virtual void vfn_0x30_00416030(); virtual void vfn_0x34_00416030(); virtual void vfn_0x38_00416030(); virtual void vfn_0x3c_00416030(); virtual void vfn_0x40_00416030(); virtual void vfn_0x44_00416030(); virtual void vfn_0x48_00416030(); virtual void vfn_0x4c_00416030(); virtual void vfn_0x50_00416030(); virtual void vfn_0x54_00416030(); virtual void vfn_0x58_00416030(); virtual void vfn_0x5c_00416030(); virtual void vfn_0x60_00416030(); virtual void vfn_0x64_00416030(); virtual void vfn_0x68_00416030(); virtual void vfn_0x6c_00416030(); virtual void vfn_0x70_00416030(); virtual void vfn_0x74_00416030(); virtual void vfn_0x78_00416030(); virtual void vfn_0x7c_00416030(); virtual void vfn_0x80_00416030(); virtual void vfn_0x84_00416030(); virtual void vfn_0x88_00416030(); virtual void vfn_0x8c_00416030(); virtual void vfn_0x90_00416030(); virtual void vfn_0x94_00416030(); virtual void vfn_0x98_00416030(); virtual void vfn_0x9c_00416030(); virtual void vfn_0xa0_00416030(); virtual void vfn_0xa4_00416030(); virtual void vfn_0xa8_00416030(); virtual void vfn_0xac_00416030(); virtual void vfn_0xb0_00416030(); virtual void vfn_0xb4_00416030(); virtual void vfn_0xb8_00416030(); virtual void vfn_0xbc_00416030();
-	virtual void ReleaseOccupants(OccupantList_00416030 &occupants);   // +0xc0
+	virtual void ReleaseOccupantList(OccupantList_00416030 &occupants);   // +0xc0
 };
 extern cISC4GlobalVariables_00416030 *gGlobalVariables_00416030;        // 0xB207C0
 extern cISC4LotManager_00416030 *gLotManager_00416030;                  // 0xB43D08
@@ -242,7 +242,7 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 			}
 			++it;
 		}
-		occupantManager->ReleaseOccupants(fireStations);
+		occupantManager->ReleaseOccupantList(fireStations);
 		context = 0;
 		if (lowestFunded)
 		{
@@ -295,7 +295,7 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 			}
 			++it;
 		}
-		occupantManager->ReleaseOccupants(policeStations);
+		occupantManager->ReleaseOccupantList(policeStations);
 		context = 0;
 		if (lowestFunded)
 		{

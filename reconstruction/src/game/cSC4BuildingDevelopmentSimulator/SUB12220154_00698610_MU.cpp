@@ -53,7 +53,7 @@ struct cISC4LotManager_00698610
 	V4 V1 V1
 	virtual void Update(cISC4Occupant_00698610 *occupant, int kind);                 // +0x94
 };
-struct cISC4City_00698610 { V64 V16 V4 V4 V1 V1 V1 virtual float GetCellSize(); };   // +0x16c
+struct cISC4City_00698610 { V64 V16 V4 V4 V1 V1 V1 virtual float CellWidthX(); };   // +0x16c
 struct cISTETerrain_00698610 { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };   // +0x34
 struct cISC4Demolition2_00698610 { V4 V4 V1 V1 V1 virtual void DemolishRegion(cCellRegion_00698610 &region, bool a, bool b, bool pay, int c, bool d, bool e, int f, int g, int h); };   // +0x2c
 struct cISC4Demolition_00698610 { V4 V1 V1 V1 virtual void DemolishOccupants(bool a, OccupantList_00698610 &occupants, int b, bool c, bool d, int e, __int64 *cost, int f); };   // +0x1c
@@ -107,7 +107,7 @@ void cLotLevelChecker_00698610::UpdateOccupants(const cRZRect &area, int kind)
 			{
 				float altitude = occupant->GetAltitude();
 				float target = lotManager->GetTargetAltitude(occupant, false);
-				float scale = 1.0f / city->GetCellSize();
+				float scale = 1.0f / city->CellWidthX();
 				change = (float)atan(target * scale) - (float)atan(scale * altitude) > 0.08726647f;
 			}
 			if (change)

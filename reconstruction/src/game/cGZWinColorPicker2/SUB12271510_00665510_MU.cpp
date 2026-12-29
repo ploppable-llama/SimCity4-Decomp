@@ -22,7 +22,7 @@ public:
 	SLOT4_00665510(0x2) SLOT4_00665510(0x3) SLOT4_00665510(0x4) SLOT_00665510(0x50) SLOT_00665510(0x54)
 	virtual void SetPixel(int x, int y, uint32_t color) = 0;   // +0x58
 	SLOT_00665510(0x5c) SLOT4_00665510(0x6) SLOT_00665510(0x70) SLOT_00665510(0x74)
-	virtual uint32_t MakeColor(uint8_t r, uint8_t g, uint8_t b) = 0;   // +0x78
+	virtual uint32_t ConvertRGBValueToNative(uint8_t r, uint8_t g, uint8_t b) = 0;   // +0x78
 };
 void FillWithTransparencyGrid_00665510(cIGZBuffer *buffer, const cRZRect &area, uint32_t color);   // 0x00664C90
 class cGZWinColorPicker2_00665510                              // the window base classes are not declared
@@ -80,7 +80,7 @@ bool cGZWinColorPicker2_00665510::GZPaint()
 						float r = pixel.r * pixel.a + background;
 						float g = pixel.g * pixel.a + background;
 						float b = pixel.b * pixel.a + background;
-						buffer->SetPixel(area.left + column, area.top + row, buffer->MakeColor((int)(r * 255.0f + 0.5f), (int)(g * 255.0f + 0.5f), (int)(b * 255.0f + 0.5f)));
+						buffer->SetPixel(area.left + column, area.top + row, buffer->ConvertRGBValueToNative((int)(r * 255.0f + 0.5f), (int)(g * 255.0f + 0.5f), (int)(b * 255.0f + 0.5f)));
 					}
 				}
 			}
@@ -105,7 +105,7 @@ bool cGZWinColorPicker2_00665510::GZPaint()
 					int r = (int)(saturation * hueRed + gray + 0.5f);
 					int g = (int)(saturation * hueGreen + gray + 0.5f);
 					int b = (int)(saturation * hueBlue + gray + 0.5f);
-					buffer->SetPixel(originX + column, originY + row, buffer->MakeColor(r, g, b));
+					buffer->SetPixel(originX + column, originY + row, buffer->ConvertRGBValueToNative(r, g, b));
 				}
 			}
 		}

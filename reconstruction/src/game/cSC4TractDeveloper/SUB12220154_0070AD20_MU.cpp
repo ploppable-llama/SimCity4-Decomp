@@ -8,7 +8,7 @@
 #define V16 V4 V4 V4 V4
 struct cISC4LotConfiguration_0070AD20;
 void *__cdecl operator new(unsigned size);   // 0x005E55E0
-struct cISC4BuildingDevelopmentSimulator_0070AD20 { V16 V16 V16 V4 V4 V1 virtual bool IsRecordingAttempts(); };   // +0xe4
+struct cISC4BuildingDevelopmentSimulator_0070AD20 { V16 V16 V16 V4 V4 V1 virtual bool CheatDebugGrowth(); };   // +0xe4
 struct cTract_0070AD20
 {
 	cTract_0070AD20();                                    // 0x00707680
@@ -51,7 +51,7 @@ struct cSC4TractDeveloper_0070AD20
 #pragma code_seg(".text$0070AD20")
 void cSC4TractDeveloper_0070AD20::RecordBuildAttempt()
 {
-	if (simulator->IsRecordingAttempts())
+	if (simulator->CheatDebugGrowth())
 	{
 		cBuildAttempt_0070AD20 attempt;
 		attempt.field_0x0 = field_0xc8;

@@ -138,7 +138,7 @@ class cISC4LandfillDeveloper_004DD780
 {
 public:
 	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT_004DD780(20)
-	virtual __int64 GetRemovalCost(const cSC4CellRegion_004DD780 &region);   // +0x24
+	virtual __int64 GetZoningCost(const cSC4CellRegion_004DD780 &region);   // +0x24
 };
 class cISC4City_004DD780
 {
@@ -153,7 +153,7 @@ class cISC4OccupantManager_004DD780
 {
 public:
 	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT4_004DD780(7) SLOT_004DD780(80)
-	virtual bool FindOccupant(cISC4BuildingOccupant_004DD780 **occupant, int x, int z, uint32_t type);   // +0x84
+	virtual bool GetFirstOccupantByStandardCityCell(cISC4BuildingOccupant_004DD780 **occupant, int x, int z, uint32_t type);   // +0x84
 };
 class cISC4LotDeveloper_004DD780
 {
@@ -205,7 +205,7 @@ class cISC4ZoneDeveloper_004DD780
 {
 public:
 	SLOT4_004DD780(0) SLOT_004DD780(10) SLOT_004DD780(14)
-	virtual void SetZonedCells(cSC4CellRegion_004DD780 *region, int zoneType, bool test);   // +0x18
+	virtual void DoParcellization(cSC4CellRegion_004DD780 *region, int zoneType, bool test);   // +0x18
 };
 class cRZMessage2Standard_004DD780 : public cIGZUnknown          // 0x2c bytes, the class of RZMessage2Standard.cpp
 {
@@ -407,7 +407,7 @@ bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32
 				else
 				{
 					cISC4BuildingOccupant_004DD780 *occupant = 0;
-					if (mOccupantManager->FindOccupant(&occupant, x, z, 0x6a11bd2b))
+					if (mOccupantManager->GetFirstOccupantByStandardCityCell(&occupant, x, z, 0x6a11bd2b))
 					{
 						bool removable = occupant->vfn_0x38(2);
 						occupant->Release();
@@ -446,7 +446,7 @@ checked:
 			affectedLots->insert(*it);
 	}
 	if (zoneType == kZoneType14)
-		cost += mCity->GetLandfillDeveloper()->GetRemovalCost(region);
+		cost += mCity->GetLandfillDeveloper()->GetZoningCost(region);
 	if (isFree)
 		cost = 0;
 	else if (cost > funds)
@@ -470,7 +470,7 @@ checked:
 					mZoneCounts[zoneType]++;
 				}
 				DAT_00b43d00_004DD780->DemolishLots(1, &lots, testFlag, 0x2000, 0, 0, 0, 0);
-				DAT_00b43db0_004DD780->SetZonedCells(changed, zoneType, test);
+				DAT_00b43db0_004DD780->DoParcellization(changed, zoneType, test);
 
 				cSC4ZoneMessage_004DD780 *message = new cSC4ZoneMessage_004DD780;
 				message->AddRef();

@@ -18,7 +18,7 @@ extern void ctor676110_00676110(void *, const char *);
 extern void __stdcall throw676110_00676110(void *, void *);
 extern char Dat676110_00676110[];
 #pragma code_seg(".text$00676110")
-void __stdcall F676110_00676110(int, P676110_00676110 *p)
+void __stdcall Parse_00676110(int, P676110_00676110 *p)
 {
     if (p->blocks.empty())
     {

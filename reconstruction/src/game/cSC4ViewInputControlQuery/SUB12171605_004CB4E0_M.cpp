@@ -372,8 +372,8 @@ undefined1  FUN_004cb140(int *param_1, int *param_2, int *param_3, undefined4 pa
 undefined1  FUN_004cb340(undefined4 param_1, int param_2, int *param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6);
 undefined1  FUN_004cb740(undefined4 param_1, undefined4 param_2, char param_3, int *param_4, undefined4 param_5);
 bool  FUN_004cb8b0(int param_1);
-uint __stdcall FUN_004cb900(int param_1, int _edx, int *param_2, int *param_3);
-/* WARNING: Removing unreachable block (ram,0x004cbb1e) */ /* WARNING: Removing unreachable block (ram,0x004cbb74) */ undefined4 __fastcall FUN_004cba80(int param_1);
+uint __stdcall DoWinProcMessage_004CB900(int param_1, int _edx, int *param_2, int *param_3);
+/* WARNING: Removing unreachable block (ram,0x004cbb1e) */ /* WARNING: Removing unreachable block (ram,0x004cbb74) */ undefined4 __fastcall Shutdown_004CBA80(int param_1);
 uint FUN_00413fe0(...);
 uint FUN_004c3750(...);
 uint FUN_004c4160(...);

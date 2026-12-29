@@ -22,7 +22,7 @@ public:
 	virtual void vfn_0x30_0047B890();
 	virtual void vfn_0x34_0047B890();
 	virtual void vfn_0x38_0047B890();
-	virtual cGZBufferFormat_0047B890 GetFormat();   // 0x3c
+	virtual cGZBufferFormat_0047B890 GetColorType();   // 0x3c
 };
 class cIGZWin : public cIGZUnknown
 {
@@ -118,7 +118,7 @@ public:
 class cIGZCursor : public cIGZUnknown
 {
 public:
-	virtual void Load();   // 0x0c
+	virtual void Init();   // 0x0c
 };
 class cIGZCursorManager
 {
@@ -202,7 +202,7 @@ void cSC4WinLotConfigurationEditor_0047B890::PostInit()
 		{
 			image->Init(mLotImage->AsIGZWin()->GetW(), mLotImage->AsIGZWin()->GetH(), cGZBufferFormat_0047B890(3, 16));
 			mLotImage->SetImage(image);
-			InitBlendTables_0047B890(image->GetFormat());
+			InitBlendTables_0047B890(image->GetColorType());
 			image->Release();
 		}
 	}
@@ -221,13 +221,13 @@ void cSC4WinLotConfigurationEditor_0047B890::PostInit()
 	{
 		mCursor_0x194 = GetCursorManager()->CreateCursor(3, 1);
 		mCursor_0x194->AddRef();
-		mCursor_0x194->Load();
+		mCursor_0x194->Init();
 	}
 	if (!mCursor_0x198)
 	{
 		mCursor_0x198 = GetCursorManager()->CreateCursor(0, 1);
 		mCursor_0x198->AddRef();
-		mCursor_0x198->Load();
+		mCursor_0x198->Init();
 	}
 }
 #pragma code_seg()

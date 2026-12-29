@@ -301,7 +301,7 @@ void __fastcall FUN_00466b90(int arg1, int _edx, undefined4 *arg2);
 void  FUN_00466c50(undefined4 arg1);
 undefined4 *  FUN_00466e40(...);
 undefined4 __fastcall FUN_00466ef0(int arg1);
-undefined4 __fastcall FUN_00466ff0(int arg1, int _edx, int *arg2);
+undefined4 __fastcall DoMessage_00466FF0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_004670c0(int arg1, int _edx, int *arg2, int *arg3, undefined4 arg4, uint arg5, undefined4 arg6, undefined4 arg7, undefined4 arg8);
 bool  FUN_004673b0(int *arg1, int *arg2, char arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_004677f0(int *arg1, int _edx, uint arg2, int arg3);
@@ -319,7 +319,7 @@ undefined4 __cdecl FUN_00469c80(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00469e50(int *arg1, bool _edx, int *arg2);
 undefined4 __stdcall FUN_0046a050(int *arg1);
 undefined4 __fastcall FUN_0046a1a0(int arg1);
-char __fastcall FUN_0046a320(int arg1, int _edx, int *arg2);
+char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0046a4e0(int arg1, int _edx, int arg2);
 undefined4 * __fastcall FUN_0046a510(undefined4 *arg1);
 int __cdecl FUN_0046a630(int *arg1, int _edx, int arg2, undefined4 arg3);
@@ -422,7 +422,7 @@ bool _memmove(...);
 struct TC_0046efb0_2 { char FUN_0046efb0(int,int); };
 __int64 __cdecl ABI_0090cf63(int);
 #pragma code_seg(".text$0046A320")
-char __fastcall FUN_0046a320(int arg1, int _edx, int *arg2)
+char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2)
 {
     int *c_743;
     {

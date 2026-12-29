@@ -19,7 +19,7 @@ public:
 	virtual void vfn_0x6C_00993EA8(); virtual void vfn_0x70_00993EA8(); virtual void vfn_0x74_00993EA8(); virtual void vfn_0x78_00993EA8();
 	virtual void vfn_0x7C_00993EA8(); virtual void vfn_0x80_00993EA8(); virtual void vfn_0x84_00993EA8(); virtual void vfn_0x88_00993EA8();
 	virtual void vfn_0x8C_00993EA8();
-	virtual cIGZWin *GetFocusWindow();   // +0x90
+	virtual cIGZWin *GZGetFocus();   // +0x90
 };
 
 class cIGZWinIMEComposition_00993EA8
@@ -116,10 +116,10 @@ public:
 	virtual void vfn_0xC4_00993EA8(); virtual void vfn_0xC8_00993EA8(); virtual void vfn_0xCC_00993EA8(); virtual void vfn_0xD0_00993EA8();
 	virtual void vfn_0xD4_00993EA8(); virtual void vfn_0xD8_00993EA8(); virtual void vfn_0xDC_00993EA8(); virtual void vfn_0xE0_00993EA8();
 	virtual void vfn_0xE4_00993EA8(); virtual void vfn_0xE8_00993EA8(); virtual void vfn_0xEC_00993EA8();
-	virtual void GetTextPosition_00993EA8(int32_t line, int32_t column, int32_t &x, int32_t &y);   // +0xF0
+	virtual void GetPositionFromLineAndColumn_00993EA8(int32_t line, int32_t column, int32_t &x, int32_t &y);   // +0xF0
 	virtual void vfn_0xF4_00993EA8(); virtual void vfn_0xF8_00993EA8(); virtual void vfn_0xFC_00993EA8(); virtual void vfn_0x100_00993EA8();
 	virtual void vfn_0x104_00993EA8(); virtual void vfn_0x108_00993EA8(); virtual void vfn_0x10C_00993EA8(); virtual void vfn_0x110_00993EA8();
-	virtual void GetCaretPosition_00993EA8(int32_t &line, int32_t &column);   // +0x114
+	virtual void GetInsertionLineAndColumn_00993EA8(int32_t &line, int32_t &column);   // +0x114
 	virtual void vfn_0x118_00993EA8(); virtual void vfn_0x11C_00993EA8(); virtual void vfn_0x120_00993EA8(); virtual void vfn_0x124_00993EA8();
 	virtual void vfn_0x128_00993EA8(); virtual void vfn_0x12C_00993EA8();
 	virtual void vfn_0x130_00993EA8(uint32_t value);   // +0x130
@@ -214,7 +214,7 @@ bool cGZWinIMEComposition_00993EA8::Init()
 				SetFont_00993EA8(fontSystem->GetFont(0x68963C4C));
 		}
 		cGZWinTextEdit_00993EA8::Init();
-		targetWindow = winMgr->GetFocusWindow();
+		targetWindow = winMgr->GZGetFocus();
 		if (targetWindow)
 			targetWindow->QueryInterface(0x231A1C57, targetEdit.AsPPVoid());
 		imeSlot_0x7C_00993EA8();

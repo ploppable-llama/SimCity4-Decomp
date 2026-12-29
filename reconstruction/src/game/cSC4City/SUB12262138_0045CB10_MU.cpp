@@ -37,20 +37,20 @@ public:
 	virtual void vfn_0x08_0045CB10();
 	virtual void vfn_0x0c_0045CB10();
 	virtual void vfn_0x10_0045CB10();
-	virtual bool ReadUint8(uint8_t &value);   // 0x14
+	virtual bool GetUint8(uint8_t &value);   // 0x14
 	virtual void vfn_0x18_0045CB10();
-	virtual bool ReadUint16(uint16_t &value);   // 0x1c
-	virtual bool ReadInt32(int32_t &value);   // 0x20
-	virtual bool ReadUint32(uint32_t &value);   // 0x24
+	virtual bool GetUint16(uint16_t &value);   // 0x1c
+	virtual bool GetSint32(int32_t &value);   // 0x20
+	virtual bool GetUint32(uint32_t &value);   // 0x24
 	virtual void vfn_0x28_0045CB10();
 	virtual void vfn_0x2c_0045CB10();
-	virtual bool ReadFloat32(float &value);   // 0x30
+	virtual bool GetFloat32(float &value);   // 0x30
 	virtual void vfn_0x34_0045CB10();
 	virtual void vfn_0x38_0045CB10();
-	virtual bool ReadString(cIGZString &value);   // 0x3c
+	virtual bool GetGZStr(cIGZString &value);   // 0x3c
 	virtual void vfn_0x40_0045CB10();
 	virtual void vfn_0x44_0045CB10();
-	virtual bool HasError();   // 0x48
+	virtual bool GetError();   // 0x48
 };
 class cIGZPersistDBRecord_0045CB10
 {
@@ -288,48 +288,48 @@ bool cSC4City_0045CB10::Read(cIGZIStream_0045CB10 *stream)
 {
 	field_0x24 = true;
 	bool success = false;
-	if (!stream->HasError())
+	if (!stream->GetError())
 	{
 		uint16_t version;
-		stream->ReadUint16(version);
+		stream->GetUint16(version);
 		if (version < 8 || version > 12)
 			return false;
 
 		mProperties.Read(stream);
-			stream->ReadUint32(field_0x28);
-			stream->ReadUint32(field_0x2c);
-			stream->ReadInt32(field_0x30);
-			stream->ReadInt32(field_0x34);
-			stream->ReadInt32(field_0x38);
-			stream->ReadInt32(field_0x3c);
-			stream->ReadUint32(field_0x40);
-			stream->ReadUint8(field_0x1d);
+			stream->GetUint32(field_0x28);
+			stream->GetUint32(field_0x2c);
+			stream->GetSint32(field_0x30);
+			stream->GetSint32(field_0x34);
+			stream->GetSint32(field_0x38);
+			stream->GetSint32(field_0x3c);
+			stream->GetUint32(field_0x40);
+			stream->GetUint8(field_0x1d);
 		if (version >= 10)
 		{
 			uint8_t value;
-			stream->ReadUint8(value);
+			stream->GetUint8(value);
 			field_0x20 = value;
 		}
 		else
 			field_0x20 = field_0x1d ? 2 : 0;
-			stream->ReadString(field_0x6c);
-			stream->ReadString(field_0x80);
-			stream->ReadString(field_0x94);
-			stream->ReadString(field_0xa8);
-			stream->ReadString(field_0xbc);
-			stream->ReadString(field_0xd0);
-			stream->ReadFloat32(field_0xe4);
-			stream->ReadFloat32(field_0xe8);
-			stream->ReadFloat32(field_0xec);
-			stream->ReadUint32(field_0xf0);
-			stream->ReadFloat32(field_0xf8);
-			stream->ReadFloat32(field_0xfc);
-			stream->ReadFloat32(field_0x100);
-			stream->ReadFloat32(field_0x104);
-			stream->ReadFloat32(field_0x108);
-			stream->ReadFloat32(field_0x10c);
-			stream->ReadInt32(field_0x110);
-			stream->ReadInt32(field_0x114);
+			stream->GetGZStr(field_0x6c);
+			stream->GetGZStr(field_0x80);
+			stream->GetGZStr(field_0x94);
+			stream->GetGZStr(field_0xa8);
+			stream->GetGZStr(field_0xbc);
+			stream->GetGZStr(field_0xd0);
+			stream->GetFloat32(field_0xe4);
+			stream->GetFloat32(field_0xe8);
+			stream->GetFloat32(field_0xec);
+			stream->GetUint32(field_0xf0);
+			stream->GetFloat32(field_0xf8);
+			stream->GetFloat32(field_0xfc);
+			stream->GetFloat32(field_0x100);
+			stream->GetFloat32(field_0x104);
+			stream->GetFloat32(field_0x108);
+			stream->GetFloat32(field_0x10c);
+			stream->GetSint32(field_0x110);
+			stream->GetSint32(field_0x114);
 		if (!field_0x1d)
 			LoadLocalizedString_0045CB10(&field_0x6c, 0x6a231eaa, 0xaa738c4e, 0);
 			LoadSerializedObject_0045CB10(stream, 0x69f4a803, &mpObject_0x120, 0);
@@ -394,7 +394,7 @@ bool cSC4City_0045CB10::Read(cIGZIStream_0045CB10 *stream)
 		{
 				LoadSerializedObject_0045CB10(stream, 0xa9764c8c, &mpObject_0x1f8, 0);
 		}
-			stream->ReadUint8(field_0x1fc);
+			stream->GetUint8(field_0x1fc);
 
 		{
 			cSC4AutoLoadRecord_0045CB10 record(stream, 0x89d9b9ee, 0x69d9b9f1, 0);

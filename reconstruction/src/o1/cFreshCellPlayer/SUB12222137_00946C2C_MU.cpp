@@ -213,16 +213,16 @@ extern double gPitchTable_00946C2C[];       // 0x00B16EB0
 class cI5DD9D787_00946C2C : public cIGZUnknown
 {
 public:
-	virtual cBDD9D7A5Data_00946C2C *GetData_00946C2C() = 0;
-	virtual bool SetData_00946C2C(cBDD9D7A5Data_00946C2C *data) = 0;
+	virtual cBDD9D7A5Data_00946C2C *GetCell_00946C2C() = 0;
+	virtual bool SetCell_00946C2C(cBDD9D7A5Data_00946C2C *data) = 0;
 	virtual bool Start() = 0;
 	virtual void Update_00946C2C() = 0;
 	virtual bool Stop_00946C2C() = 0;
-	virtual bool Reset() = 0;
-	virtual bool SetVolume(int32_t volume) = 0;
+	virtual bool Kill() = 0;
+	virtual bool SetVol(int32_t volume) = 0;
 	virtual bool Check() = 0;
 	virtual bool IsPlaying_00946C2C() = 0;
-	virtual bool IsBlocked_00946C2C() = 0;
+	virtual bool IsDead_00946C2C() = 0;
 };
 class cClassBDD9D7A5_00946C2C : public cI5DD9D787_00946C2C
 {
@@ -258,7 +258,7 @@ protected:
 #pragma code_seg(".text$00946C2C")
 bool cClassBDD9D7A5_00946C2C::Start()
 {
-	if (RZGetService106077D2_00946C2C() && !IsBlocked_00946C2C() && !IsPlaying_00946C2C())
+	if (RZGetService106077D2_00946C2C() && !IsDead_00946C2C() && !IsPlaying_00946C2C())
 	{
 		flag2D = false;
 		if (sound)

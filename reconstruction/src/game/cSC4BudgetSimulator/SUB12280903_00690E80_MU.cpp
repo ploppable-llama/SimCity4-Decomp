@@ -37,7 +37,7 @@ class cIGZMessageServer_00690E80
 {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void MessageSend(cGZMessage* message, int flags);   // +0x10
+    virtual void MessagePost(cGZMessage* message, int flags);   // +0x10
 };
 
 struct sBudgetGroup_00690E80
@@ -101,7 +101,7 @@ void cSC4BudgetSimulator_00690E80::FUN_00690e80(uint32_t groupId)
             message->SetData1(groupId);
             message->SetData2((int)expenses);
             message->SetData3(newIncome);
-            DAT_00b43ccc_00690E80->MessageSend(message, 0);
+            DAT_00b43ccc_00690E80->MessagePost(message, 0);
             message->Release();
         }
     }

@@ -374,11 +374,11 @@ public:
 	virtual cIGZSystemService *AsIGZSystemService() = 0;
 	virtual bool AddApplicationService(cIGZSystemService *service) = 0;
 	virtual const char *ModuleName() = 0;
-	virtual bool PreFrameworkInit() = 0;
-	virtual bool PostFrameworkInit() = 0;
+	virtual bool PreFrameWorkInit() = 0;
+	virtual bool PostFrameWorkInit() = 0;
 	virtual bool GZRun() = 0;
-	virtual bool PreFrameworkShutdown() = 0;
-	virtual cIGZFramework *Framework() = 0;
+	virtual bool PreFrameWorkShutdown() = 0;
+	virtual cIGZFramework *FrameWork() = 0;
 	virtual void AddDynamicLibrariesHere() = 0;
 	virtual void AddCOMDirectorsHere() = 0;
 	virtual void AddApplicationServicesHere() = 0;

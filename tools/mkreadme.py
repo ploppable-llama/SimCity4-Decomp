@@ -10,6 +10,8 @@ Inputs (relative to D, the folder that holds tools/):
     work/burn/daily.tsv  integrated game bytes per day (trend chart, date stamp)
     work/gx/winmac.tsv   Windows VA -> Mac class::method (per-class table)
     work/struct_history.tsv   structural issues per day (tools/struct_history.py; optional)
+    work/names_history.tsv    generated, weak and chosen names per day (tools/semnames/history.py; optional)
+    work/name_evidence_history.tsv   functions with a known original name (tools/name_evidence.py; optional)
 Outputs: OUT, plus docs/img/progress_regions.svg, progress_trend.svg, progress_map.svg (map of .text),
 structure_issues.svg and structure_changes.svg.
 
@@ -31,6 +33,8 @@ IMG = os.path.join(D, 'docs', 'img')
 FNDB = os.path.join(D, 'work', 'fndb.tsv')
 DAILY = os.path.join(D, 'work', 'burn', 'daily.tsv')
 STRUCT = os.path.join(D, 'work', 'struct_history.tsv')
+NAMES = os.path.join(D, 'work', 'names_history.tsv')
+ORIGINAL = os.path.join(D, 'work', 'name_evidence_history.tsv')
 WINMAC = os.path.join(D, 'work', 'gx', 'winmac.tsv')
 
 # status key, label, colour (mid-tones that read on GitHub's light and dark themes)
@@ -233,6 +237,28 @@ def chart_map(fns, cls):
 MB = 1024 * 1024   # binary units, matching the KB (1024 B) used in the tables
 
 
+def load_names():
+    """{kind: rows by date} of work/names_history.tsv; {} when there is none."""
+    if not os.path.exists(NAMES): return {}
+    out = collections.defaultdict(list)
+    for r in tsv(NAMES):
+        x = {k: int(v) if v.isdigit() and k not in ('commit', 'rules', 'ids') else v for k, v in r.items()}
+        x['date'] = datetime.date.fromisoformat(r['date']); out[r['kind']].append(x)
+    if len({r['rules'] for v in out.values() for r in v}) > 1: raise ValueError('rows made with different rules')
+    return dict(out)
+
+
+def load_original():
+    """The last row of work/name_evidence_history.tsv as numbers; None when there is none."""
+    rows = tsv(ORIGINAL) if os.path.exists(ORIGINAL) else []
+    if not rows: return None
+    r = {k: int(rows[-1][k]) for k in ('functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated')}
+    if not 0 < r['available'] <= r['functions'] or sum(r[k] for k in ('used', 'other', 'generated', 'weak', 'missing')) != r['available']:
+        raise ValueError('the figures do not add up')
+    r['recheck'] = int(rows[-1].get('recheck') or 0)
+    return r
+
+
 def nice_step(top, n=5):
     raw = top / n; p = 10 ** math.floor(math.log10(raw))
     for m in (1, 2, 2.5, 5, 10):
@@ -280,6 +306,7 @@ def chart_trend(pts, total):
 # ---- structural issues -----------------------------------------------------
 
 COUNTED, ESTIMATED = '#3b8eea', '#e07b39'
+NAMED = [('chosen', 'Chosen', '#3b8eea'), ('weak', 'Weak', '#e07b39'), ('generated', 'Generated', '#8b7cf0')]
 CHANGES = [('added_new', 'Added with new functions', '#3b8eea'), ('added_existing', 'Added in existing functions', '#d9508a'),
            ('resolved', 'Resolved', '#2f9e44')]
 
@@ -350,6 +377,32 @@ def chart_issues(rows):
             body.append("<text x='%.1f' y='%.1f' fill='%s' text-anchor='end' font-weight='600'>about %s in all (estimate)</text>"
                         % (x - 14, mid + 4, TEXT, '{:,}'.format(round(r['issues'] + r['reader_issues'], -3))))
     return svg(W, H, body, 'Structural issues over time')
+
+
+def chart_names(rows):
+    """Names of the project's own code by category, stacked: chosen at the bottom, weak, generated on top."""
+    W, H, L, R, T, B = 820, 300, 70, 130, 44, 34
+    top = max(sum(r[k] for k, _, _ in NAMED) for r in rows) * 1.05
+    step = nice_step(top); top = step * math.ceil(top / step)
+    d0, d1 = rows[0]['date'], rows[-1]['date']
+    body, px, py = frame(W, H, L, R, T, B, d0, d1, 0, top, step, 'names')
+    head, _ = legend(L, 10, [(l, c) for _, l, c in NAMED], W - L - R)
+    body += head
+    low = [0] * len(rows)
+    for k, label, col in NAMED:
+        high = [a + r[k] for a, r in zip(low, rows)]
+        up = ['%.1f,%.1f' % (px(r['date']), py(v)) for r, v in zip(rows, high)]
+        down = ['%.1f,%.1f' % (px(r['date']), py(v) - (2 if v else 0)) for r, v in zip(rows, low)]      # a gap of 2 px between the areas
+        body.append("<polygon points='%s' fill='%s' fill-opacity='0.75'/>" % (' '.join(up + down[::-1]), col))
+        share = 100.0 * rows[-1][k] / sum(rows[-1][c] for c, _, _ in NAMED)
+        body.append("<text x='%d' y='%.1f' fill='%s' font-weight='600'>%s %.0f%%</text>" % (W - R + 10, (py(low[-1]) + py(high[-1])) / 2 + 4, TEXT, label, share))
+        low = high
+    for a, r in enumerate(rows):                               # hover: the whole height around each day
+        x0 = (px(rows[a - 1]['date']) + px(r['date'])) / 2 if a else px(r['date'])
+        x1 = (px(rows[a + 1]['date']) + px(r['date'])) / 2 if a + 1 < len(rows) else px(r['date'])
+        body.append("<rect x='%.1f' y='%d' width='%.1f' height='%d' fill-opacity='0'><title>%s: %s</title></rect>" % (
+            x0, T, x1 - x0, H - T - B, r['date'], ', '.join('%s %s' % ('{:,}'.format(r[k]), k) for k, _, _ in NAMED)))
+    return svg(W, H, body, 'Names over time: chosen, weak, generated')
 
 
 def chart_changes(rows):
@@ -490,7 +543,7 @@ def sec_classes(fns, cls, N=25):
 def about(v): return '{:,}'.format(round(v, -3))
 
 
-def sec_stages(reg, struct):
+def sec_stages(reg, struct, names):
     g = reg['game']; a = collections.Counter()
     for c in reg.values(): a.update(c)
     if struct:
@@ -499,13 +552,55 @@ def sec_stages(reg, struct):
             pct(e['ok1_functions'], e['functions']), pct(e['ok1_bytes'], e['bytes']), pct(e['ok2_functions'], e['functions']))
     else:
         how = 'not measured'
+    mean = 'not measured'
+    if names:
+        n = names['all'][-1]
+        mean = '%s of names are chosen rather than generated or weak; whether they are right is not measured' % share_chosen(n)
     return ('"Decompiled" can mean three things; [docs/decompilation-levels.md](docs/decompilation-levels.md) (a draft) defines them.\n\n'
             + table(['Stage', 'What it means', 'Progress', 'State'], [
                 ['**Matching**', 'the source compiles to the original bytes',
                  '%s of game code, %s of the executable (bytes)' % (pct(integ(g), sum(g.values())), pct(integ(a), sum(a.values()))), 'being finished'],
                 ['**Structural**', 'it is built like a C++ program: shared types, real classes, no tricks for the compiler', how,
                  'rules, tools and a first survey exist; systematic repair has not started'],
-                ['**Semantic**', 'names and comments say what things mean', 'not measured', 'not started']], right_from=4))
+                ['**Semantic**', 'names and comments say what things mean', mean,
+                 'names are counted; giving the rest good names has not started systematically']], right_from=4))
+
+
+def share_chosen(r): return '%.0f%%' % (100.0 * r['chosen'] / ((r['generated'] + r['weak'] + r['chosen']) or 1))
+
+
+KINDS = [('function', 'Functions'), ('type', 'Types'), ('member', 'Members'), ('slot', 'Virtual methods'), ('parameter', 'Parameters'),
+         ('local', 'Locals'), ('global', 'Globals')]
+
+
+def sec_names(names, original, img):
+    """Names over time (work/names_history.tsv) and original names (work/name_evidence_history.tsv); each part only when its data exists."""
+    n = '{:,}'.format
+    o = []
+    if names:
+        rows = names['all']; e, first = rows[-1], rows[0]
+        line = lambda label, r: [label] + [n(r[k]) for k in ('generated', 'weak', 'chosen')] + [share_chosen(r)]
+        rest = {k: e[k] - sum(names[q][-1][k] for q, _ in KINDS) for k in ('generated', 'weak', 'chosen')}
+        o += ['![Names over time](%s/semantic_names.svg)' % img,
+              'A name is *generated* when a tool, an address or a counter made it (`FUN_00412345`, `iVar3`, `field_0x34`), *weak* when it says little '
+              '(`p`, `tmp`), and *chosen* otherwise. **Chosen does not mean right.** On %s, %s of the names were chosen.' % (first['date'], share_chosen(first)),
+              table(['Names in our own code', 'Generated', 'Weak', 'Chosen', 'Share chosen'],
+                    [line(label, names[k][-1]) for k, label in KINDS] + [line('Other', rest), line('**All**', e)], right_from=1),
+              'A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).']
+    if original:
+        r = original
+        row = lambda label, k: [label, n(r[k]), pct(r[k], r['available'])]
+        o += ['**Original names.** For %s of the %s functions in the executable (%s) a name the developers used is available: at least 90%% likely by '
+              'measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.'
+              % (n(r['available']), n(r['functions']), pct(r['available'], r['functions'])),
+              table(['Functions with an original name available', 'Functions', 'Share'],
+                    [row('Our source uses it', 'used'), row('Our source has another name', 'other'), row('Our source has a generated name', 'generated'),
+                     row('Our source has a weak name', 'weak'), row('Not integrated yet', 'missing')], right_from=1),
+              'For another %s functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. '
+              'How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).' % n(r['estimated'])]
+        if r['recheck']:
+            o.append('%s names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.' % n(r['recheck']))
+    return '\n\n'.join(['### Names'] + o) if o else ''
 
 
 def sec_structure(struct, img):
@@ -559,10 +654,26 @@ def main():
     except (ValueError, KeyError, TypeError, OSError, IndexError) as e:
         struct = []
         print('WARNING: structural figures left out, work/struct_history.tsv is not usable: %s' % e)
+    names = {}
+    try:
+        names = load_names()
+        if names and len(names['all']) > 1:
+            with open(os.path.join(IMG, 'semantic_names.svg'), 'w', encoding='utf-8', newline='\n') as f: f.write(chart_names(names['all']))
+            sec_names(names, None, '')
+        else:
+            names = {}
+    except (ValueError, KeyError, TypeError, OSError, IndexError, ZeroDivisionError) as e:
+        names = {}
+        print('WARNING: figures about names left out, work/names_history.tsv is not usable: %s' % e)
+    original = None
+    try:
+        original = load_original()
+    except (ValueError, KeyError, TypeError, OSError) as e:
+        print('WARNING: figures about original names left out, work/name_evidence_history.tsv is not usable: %s' % e)
     img = os.path.relpath(IMG, os.path.dirname(out)).replace(os.sep, '/')
     parts = {'summary': sec_summary(reg, regn), 'regions': sec_regions(reg, regn, img), 'trend': sec_trend(pts, total, img),
              'todo': sec_todo(fns), 'sizes': sec_sizes(fns), 'classes': sec_classes(fns, cls), 'map': sec_map(img),
-             'stages': sec_stages(reg, struct), 'structure': sec_structure(struct, img),
+             'stages': sec_stages(reg, struct, names), 'structure': sec_structure(struct, img), 'names': sec_names(names, original, img),
              'updated': '<sub>Last updated %s (newest date in the progress data).</sub>' % pts[-1][0].isoformat()}
     with open(TPL, encoding='utf-8') as f: md = f.read()
     for k, v in parts.items(): md = md.replace('<!-- progress:%s -->' % k, v)

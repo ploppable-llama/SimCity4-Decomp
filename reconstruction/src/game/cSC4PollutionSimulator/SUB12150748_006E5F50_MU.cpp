@@ -61,12 +61,12 @@ public:
     V1 V1                                              // 0x80, 0x84
     virtual cISC4OccupantManager_006E5F50 *GetOccupantManager(); // 0x88
     V4 V1 V1                                           // 0x8c..0xa0
-    virtual cISC4SimulatorList_006E5F50 *GetSimulatorList();    // 0xa4
+    virtual cISC4SimulatorList_006E5F50 *GetPropDeveloper();    // 0xa4
     V4 V4                                              // 0xa8..0xc4
-    virtual cISC4AdvisorList_006E5F50 *GetAdvisorList();        // 0xc8
+    virtual cISC4AdvisorList_006E5F50 *GetSimulator();        // 0xc8
     V16 V16 V4 V4 V1 V1                                // 0xcc..0x170
-    virtual int GetCellCountX();                       // 0x174
-    virtual int GetCellCountZ();                       // 0x178
+    virtual int CellCountX();                       // 0x174
+    virtual int CellCountZ();                       // 0x178
 };
 extern cISC4City_006E5F50 *DAT_00b43cec_006E5F50;
 
@@ -136,8 +136,8 @@ bool cSC4PollutionSimulator_006E5F50::Shutdown()
         occupantManager->ReleaseOccupantList(lists_[3]);
         listSize_ = lists_[3].size();
 
-        int tractsX = DAT_00b43cec_006E5F50->GetCellCountX() / 8;
-        int tractsZ = DAT_00b43cec_006E5F50->GetCellCountZ() / 8;
+        int tractsX = DAT_00b43cec_006E5F50->CellCountX() / 8;
+        int tractsZ = DAT_00b43cec_006E5F50->CellCountZ() / 8;
         unsigned int count = tractsX * tractsZ;
         for (unsigned int i = 0; i < count; i++) {
             ReleaseEntry_006E5F50(entries_[0], i);
@@ -176,10 +176,10 @@ bool cSC4PollutionSimulator_006E5F50::Shutdown()
             messageServer_ = 0;
         }
 
-        cISC4AdvisorList_006E5F50 *advisors = DAT_00b43cec_006E5F50->GetAdvisorList();
+        cISC4AdvisorList_006E5F50 *advisors = DAT_00b43cec_006E5F50->GetSimulator();
         if (advisors)
             advisors->RemoveAdvisor(this);
-        cISC4SimulatorList_006E5F50 *simulators = DAT_00b43cec_006E5F50->GetSimulatorList();
+        cISC4SimulatorList_006E5F50 *simulators = DAT_00b43cec_006E5F50->GetPropDeveloper();
         if (simulators)
             simulators->RemoveSimulator(this);
     }

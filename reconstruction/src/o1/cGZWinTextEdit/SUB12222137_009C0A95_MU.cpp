@@ -72,7 +72,7 @@ public:
 	virtual void vfn_0x25C_009C0A95() = 0;
 	virtual void vfn_0x260_009C0A95() = 0;
 	virtual void vfn_0x264_009C0A95() = 0;
-	virtual void MoveCaretByCharacter_009C0A95(int32_t direction) = 0;   // slot 154
+	virtual void IncrementInsertionPositionByComposedCharacter_009C0A95(int32_t direction) = 0;   // slot 154
 	virtual bool OnTextRejected_009C0A95(uint32_t reason) = 0;           // slot 155
 
 	bool IsMouseCaptured();          // 0x0099BE0A
@@ -335,7 +335,7 @@ bool cGZWinTextEdit_009C0A95::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 					else if (control)
 						MoveCaretByWord_009C0A95(-1);
 					else
-						MoveCaretByCharacter_009C0A95(-1);
+						IncrementInsertionPositionByComposedCharacter_009C0A95(-1);
 				}
 				if (shift)
 					caret.selectionEnd = caret.index;
@@ -371,7 +371,7 @@ bool cGZWinTextEdit_009C0A95::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 					if (control)
 						MoveCaretByWord_009C0A95(1);
 					else
-						MoveCaretByCharacter_009C0A95(1);
+						IncrementInsertionPositionByComposedCharacter_009C0A95(1);
 				}
 				if (shift)
 					caret.selectionEnd = caret.index;

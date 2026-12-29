@@ -49,7 +49,7 @@ int FUN_007a2e00_0079E540(...);
 int FUN_007a54d0_0079E540(...);
 int FUN_007a61e0_0079E540(...);
 void __fastcall FUN_007a6220_0079E540(int arg1, int _edx, int arg2);
-void __fastcall FUN_007a6270_0079E540(int arg1, int _edx, undefined4 arg2);
+void __fastcall SetBaseView_007A6270_0079E540(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_007a64d0_0079E540(int *arg1);
 undefined4  FUN_007a6580_0079E540();
 undefined4  FUN_007a6590_0079E540(int *arg1);
@@ -112,7 +112,7 @@ int FUN_007dccf0_0079E540(...);
 int FUN_0090cf54_0079E540(...);
 int FUN_0090cf63_0079E540(...);
 int FUN_00910003_0079E540(...);
-int FUN_0099a804_0079E540(...);
+int Shutdown_0099A804_0079E540(...);
 int FUN_0099af6e_0079E540(...);
 int FUN_0099b6a5_0079E540(...);
 int FUN_0099b774_0079E540(...);
@@ -366,7 +366,7 @@ struct cGZWinGen {
     virtual cIGZWinChild *GetParentWin();
     DM_V20(c) DM_V20(d) DM_V4(e) DM_V4(f) DM_V4(g) DM_V4(h)
     virtual void w68(); virtual void w69();
-    virtual void Refresh();
+    virtual void HideWindow();
 
     char pad_0x4[0x48 - 0x4];
     void *win;
@@ -503,7 +503,7 @@ bool cSC4WinMapView::DoMessage(cIGZMessage2Standard *msg)
                 ShowLargeWindow();
                 return true;
             case 0xea2871d9: case 0xea2871e9:
-                Refresh();
+                HideWindow();
                 break;
             case 0x4a32ca92: case 0xea8b80a6:
             {

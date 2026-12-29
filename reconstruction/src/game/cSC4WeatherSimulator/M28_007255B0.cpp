@@ -24,12 +24,12 @@ int FUN_00725130(...);
 undefined4 __fastcall FUN_00725490(int arg1);
 undefined4  FUN_007255b0();
 void  FUN_007255c0(undefined4 arg1, undefined4 arg2, undefined4 *arg3, undefined4 *arg4);
-void __fastcall FUN_007255f0(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5);
-void __fastcall FUN_00725610(int arg1, int _edx, int arg2, undefined4 arg3, int *arg4, int *arg5);
-void __fastcall FUN_00725640(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
-int __fastcall FUN_00725660(int *arg1);
+void __fastcall CellToPosition_007255F0(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5);
+void __fastcall CellToStandardCityCell_00725610(int arg1, int _edx, int arg2, undefined4 arg3, int *arg4, int *arg5);
+void __fastcall StandardCityCellToCell_00725640(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
+int __fastcall GetCurrentSeason_00725660(int *arg1);
 int __fastcall FUN_00725680(int arg1);
-void __fastcall FUN_007256c0(int arg1, int _edx, int *arg2);
+void __fastcall GetMoistureValueMapPtr_007256C0(int arg1, int _edx, int *arg2);
 uint __fastcall FUN_007256d0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 float10 __fastcall FUN_007256f0(int arg1);
 undefined4 __fastcall FUN_00725720(int *arg1, int _edx, uint arg2, int *arg3);
@@ -161,7 +161,7 @@ undefined4  FUN_007255b0()
 }
 
 #pragma code_seg(".text$007255F0")
-void __fastcall FUN_007255f0(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5)
+void __fastcall CellToPosition_007255F0(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5)
 {
   *arg4 = (float)arg2 * *(float *)(arg1 + 0x34);
   *arg5 = (float)arg3 * *(float *)(arg1 + 0x38);
@@ -169,7 +169,7 @@ void __fastcall FUN_007255f0(int arg1, int _edx, int arg2, int arg3, float *arg4
 }
 
 #pragma code_seg(".text$00725610")
-void __fastcall FUN_00725610(int arg1, int _edx, int arg2, undefined4 arg3, int *arg4, int *arg5)
+void __fastcall CellToStandardCityCell_00725610(int arg1, int _edx, int arg2, undefined4 arg3, int *arg4, int *arg5)
 {
   *arg4 = *(int *)(arg1 + 0x4c) * arg2;
   *arg5 = *(int *)(arg1 + 0x50) * arg2;
@@ -177,7 +177,7 @@ void __fastcall FUN_00725610(int arg1, int _edx, int arg2, undefined4 arg3, int 
 }
 
 #pragma code_seg(".text$00725640")
-void __fastcall FUN_00725640(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5)
+void __fastcall StandardCityCellToCell_00725640(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5)
 {
   *arg4 = arg2 / *(int *)(arg1 + 0x4c);
   *arg5 = arg3 / *(int *)(arg1 + 0x50);
@@ -185,7 +185,7 @@ void __fastcall FUN_00725640(int arg1, int _edx, int arg2, int arg3, int *arg4, 
 }
 
 #pragma code_seg(".text$00725660")
-int __fastcall FUN_00725660(int *arg1)
+int __fastcall GetCurrentSeason_00725660(int *arg1)
 {
   int i1;
   
@@ -194,7 +194,7 @@ int __fastcall FUN_00725660(int *arg1)
 }
 
 #pragma code_seg(".text$007256C0")
-void __fastcall FUN_007256c0(int arg1, int _edx, int *arg2)
+void __fastcall GetMoistureValueMapPtr_007256C0(int arg1, int _edx, int *arg2)
 {
   *arg2 = arg1 + 0xdc;
   return;

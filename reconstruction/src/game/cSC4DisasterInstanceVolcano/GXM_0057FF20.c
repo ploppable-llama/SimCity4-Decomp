@@ -248,7 +248,7 @@ int * __fastcall FUN_0057f600(int *param_1);
 undefined4 * __fastcall FUN_0057f680(undefined4 *param_1, int _edx, byte param_2);
 undefined4 __fastcall FUN_0057f7a0(int param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_0057f820(int *param_1, int _edx, int param_2);
-undefined4 __fastcall FUN_0057f920(int *param_1);
+undefined4 __fastcall Shutdown_0057F920(int *param_1);
 void __fastcall FUN_0057faf0(undefined4 *param_1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0057fb90(int param_1, int _edx, int param_2);
 undefined4 *  FUN_0057fe00();
@@ -410,7 +410,7 @@ undefined4 * __fastcall FUN_0057ff20(undefined4 *param_1, int _edx, byte param_2
   param_1[1] = &PTR_FUN_00a9ea3c;
   param_1[2] = &PTR_FUN_00a9ea2c;
   if (*(char *)(param_1 + 8) != '\0') {
-    ((uint (__fastcall*)())FUN_0057f920)();
+    ((uint (__fastcall*)())Shutdown_0057F920)();
   }
   if ((param_2 & 1) != 0) {
     FUN_005e5620(param_1);

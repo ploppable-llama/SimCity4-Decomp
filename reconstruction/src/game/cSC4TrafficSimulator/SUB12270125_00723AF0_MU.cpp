@@ -78,10 +78,10 @@ struct cISC4OccupantManager_00723AF0
 	virtual void vfn_0x78_00723AF0(); virtual void vfn_0x7c_00723AF0(); virtual void vfn_0x80_00723AF0(); virtual void vfn_0x84_00723AF0(); virtual void vfn_0x88_00723AF0();
 	virtual void vfn_0x8c_00723AF0(); virtual void vfn_0x90_00723AF0(); virtual void vfn_0x94_00723AF0(); virtual void vfn_0x98_00723AF0(); virtual void vfn_0x9c_00723AF0();
 	virtual void vfn_0xa0_00723AF0();
-	virtual void FindOccupants(OccupantList_00723AF0 *out, const cSC4Point_00723AF0 &first, const cSC4Point_00723AF0 &last, uint32_t type, int a);   // +0xa4
+	virtual void GetOccupantsByStandardCityCells(OccupantList_00723AF0 *out, const cSC4Point_00723AF0 &first, const cSC4Point_00723AF0 &last, uint32_t type, int a);   // +0xa4
 	virtual void vfn_0xa8_00723AF0(); virtual void vfn_0xac_00723AF0(); virtual void vfn_0xb0_00723AF0(); virtual void vfn_0xb4_00723AF0(); virtual void vfn_0xb8_00723AF0();
 	virtual void vfn_0xbc_00723AF0();
-	virtual void ReleaseOccupants(OccupantList_00723AF0 *list);   // +0xc0
+	virtual void ReleaseOccupantList(OccupantList_00723AF0 *list);   // +0xc0
 };
 struct cISC4City_00723AF0
 {
@@ -260,7 +260,7 @@ void cSC4TrafficSimulator_00723AF0::DoLotActivated(cISC4Lot_00723AF0 *lot)
 			OccupantList_00723AF0 found;
 			cSC4Point_00723AF0 first(bounds.left, bounds.top);
 			cSC4Point_00723AF0 last(bounds.right, bounds.bottom);
-			gOccupantManager_00723AF0->FindOccupants(&found, first, last, 0x8a13918a, -1);
+			gOccupantManager_00723AF0->GetOccupantsByStandardCityCells(&found, first, last, 0x8a13918a, -1);
 			if (!found.empty())
 			{
 				float position[3];
@@ -270,7 +270,7 @@ void cSC4TrafficSimulator_00723AF0::DoLotActivated(cISC4Lot_00723AF0 *lot)
 				info.hasCell = 1;
 				info.cellX = cellX;
 				info.cellZ = cellZ;
-				gOccupantManager_00723AF0->ReleaseOccupants(&found);
+				gOccupantManager_00723AF0->ReleaseOccupantList(&found);
 			}
 			else
 			{

@@ -11,7 +11,7 @@ class cIGZWin
 {
 public:
 	SLOT4_00771B90(0) SLOT4_00771B90(1) SLOT_00771B90(20) SLOT_00771B90(24) SLOT_00771B90(28)
-	virtual cIGZWin *GetParentWindow();                // +0x2c
+	virtual cIGZWin *GetParentWin();                // +0x2c
 };
 class cIMainWindowOwner_00771B90   // TODO(layout): only the slot used here
 {
@@ -58,7 +58,7 @@ class cISC4MySim_00771B90
 {
 public:
 	SLOT_00771B90(00) SLOT_00771B90(04) SLOT_00771B90(08)
-	virtual cISC4Portrait_00771B90 *GetPortrait();              // +0x0c
+	virtual cISC4Portrait_00771B90 *AsAdvisor();              // +0x0c
 	SLOT4_00771B90(1) SLOT4_00771B90(2) SLOT4_00771B90(3) SLOT4_00771B90(4) SLOT4_00771B90(5) SLOT4_00771B90(6) SLOT_00771B90(70) SLOT_00771B90(74) SLOT_00771B90(78)
 	virtual void Find();                               // +0x7c
 	SLOT4_00771B90(8) SLOT4_00771B90(9) SLOT4_00771B90(a) SLOT4_00771B90(b) SLOT4_00771B90(c) SLOT4_00771B90(d) SLOT4_00771B90(e) SLOT4_00771B90(f) SLOT_00771B90(100)
@@ -193,21 +193,21 @@ bool cSC4MySimWinProc_00771B90::DoWinProcMessage(cIGZWin *win, cGZMessage &messa
 			break;
 		case 0x4bba8aa1:
 			{
-				cIGZWin *root = mainWindow->GetMainWindow()->GetParentWindow();
+				cIGZWin *root = mainWindow->GetMainWindow()->GetParentWin();
 				nsGZWinUtils_SetWindowVisible_00771B90(root, 0xca1f1d9c, false, false);
 				nsGZWinUtils_SetWindowVisible_00771B90(root, 0xea1f1e4d, false, false);
 				nsGZWinUtils_SetWindowVisible_00771B90(root, 0xaa1f1ec5, false, false);
 				nsGZWinUtils_SetWindowVisible_00771B90(root, 0xea1f1e5e, false, false);
 				nsGZWinUtils_SetWindowVisible_00771B90(root, 0x6a61e29f, false, false);
 				nsGZWinUtils_SetWindowVisible_00771B90(root, 0xabbaa2d3, true, false);
-				cRZString s(*sims[currentSim]->GetPortrait()->GetName());
-				nsGZWinUtils_SetWindowCaption_00771B90(mainWindow->GetMainWindow()->GetParentWindow(), 0x3a1f1efb, &s);
+				cRZString s(*sims[currentSim]->AsAdvisor()->GetName());
+				nsGZWinUtils_SetWindowCaption_00771B90(mainWindow->GetMainWindow()->GetParentWin(), 0x3a1f1efb, &s);
 				break;
 			}
 		case 0x6bbaaa5d:
 			{
 				cIGZWin *w = mainWindow->GetMainWindow();
-				RZGetService000005A4_00771B90()->vfn_0x94(w->GetParentWindow());
+				RZGetService000005A4_00771B90()->vfn_0x94(w->GetParentWin());
 				sims[currentSim]->vfn_0x104();
 				break;
 			}

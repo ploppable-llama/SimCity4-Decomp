@@ -197,8 +197,8 @@ struct sDbgCtx_008B51A0 { char pad[0x49]; char flag; char pad2[2]; W_prmw_008B51
 class cSCLua_008B51A0 : public Fill<4>
 {
 public:
-	virtual lua_State_008B51A0 *GetState_008B51A0() = 0;      // 4
-	virtual sDbgCtx_008B51A0 *GetCtx_008B51A0() = 0;          // 5
+	virtual lua_State_008B51A0 *GetContext_008B51A0() = 0;      // 4
+	virtual sDbgCtx_008B51A0 *GetUserContext_008B51A0() = 0;          // 5
 	virtual void s6_008B51A0() = 0; virtual void s7_008B51A0() = 0; virtual void s8_008B51A0() = 0; virtual void s9_008B51A0() = 0;
 	virtual int V10_008B51A0() = 0;
 	virtual void s11_008B51A0() = 0; virtual void s12_008B51A0() = 0; virtual void s13_008B51A0() = 0;
@@ -222,14 +222,14 @@ public:
 	virtual void s53_008B51A0() = 0;
 	virtual void PushLightUserData_008B51A0(void *p) = 0;                   // 54
 	virtual void *NewUserData_008B51A0(unsigned sz) = 0;                    // 55
-	virtual void NewTable_008B51A0() = 0;                                   // 56
+	virtual void PushNewTable_008B51A0() = 0;                                   // 56
 	virtual void s57_008B51A0() = 0;
 	virtual void RawGet_008B51A0(int idx) = 0;                              // 58
 	virtual void s59_008B51A0() = 0; virtual void s60_008B51A0() = 0; virtual void s61_008B51A0() = 0; virtual void s62_008B51A0() = 0;
 	virtual void s63_008B51A0() = 0; virtual void s64_008B51A0() = 0;
 	virtual void RawSet_008B51A0(int idx) = 0;                              // 65
 	virtual void s66_008B51A0() = 0; virtual void s67_008B51A0() = 0;
-	virtual void SetMetatable_008B51A0(int idx) = 0;                        // 68
+	virtual void SetMetaTable_008B51A0(int idx) = 0;                        // 68
 };
 
 inline cSCLua_008B51A0 *LuaHostOf_008B51A0(lua_State_008B51A0 *L) { return ((cSCLua_008B51A0 **)L)[-1]; }
@@ -326,7 +326,7 @@ struct cWinV_008B51A0
 	virtual void SetKeyEquivalent(uint32_t value) = 0;   // 79
 	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 80
 	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 81
-	virtual cIGZWin *GetChildWithKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 82
+	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 82
 	virtual void Slot083() = 0;   // 83
 	virtual void UpdateCursor() = 0;   // 84
 	virtual void SetCursor(cIGZCursor *cursor, bool update) = 0;   // 85
@@ -337,15 +337,15 @@ struct cWinV_008B51A0
 	virtual void Slot090() = 0;   // 90
 	virtual void InvalidateSelf() = 0;   // 91
 	virtual void InvalidateSelfAndParents() = 0;   // 92
-	virtual cIGZWinDraw *GetMember6C() = 0;   // 93
-	virtual void *GetMember68() = 0;   // 94
+	virtual cIGZWinDraw *GetDrawContext() = 0;   // 93
+	virtual cIGZBuffer *GetBufferToDrawTo() = 0;   // 94
 	virtual void Slot095() = 0;   // 95
 	virtual void Slot095Recursive() = 0;   // 96
 	virtual void Slot097() = 0;   // 97
 	virtual void Slot097Recursive() = 0;   // 98
 	virtual void Slot099() = 0;   // 99
 	virtual bool Slot100(bool value) = 0;   // 100
-	virtual cIGZBuffer *GetDrawBuffer() = 0;   // 101
+	virtual cIGZBuffer *GetPrivateBuffer() = 0;   // 101
 	virtual bool GetFillColor(uint32_t &color) = 0;   // 102
 	virtual uint32_t GetFillColorNative() = 0;   // 103
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // 104

@@ -73,8 +73,8 @@ public:
 	virtual void vfn_0x6C_00992F80(); virtual void vfn_0x70_00992F80(); virtual void vfn_0x74_00992F80(); virtual void vfn_0x78_00992F80();
 	virtual void vfn_0x7C_00992F80(); virtual void vfn_0x80_00992F80(); virtual void vfn_0x84_00992F80(); virtual void vfn_0x88_00992F80();
 	virtual void vfn_0x8C_00992F80(); virtual void vfn_0x90_00992F80();
-	virtual cIGZUnknown *GetDriverImage();   // +0x94
-	virtual bool SetDriverImage(cIGZUnknown *image);   // +0x98
+	virtual cIGZUnknown *GetHardwareCache();   // +0x94
+	virtual bool SetHardwareCache(cIGZUnknown *image);   // +0x98
 };
 
 // the SimGL image attached to a buffer that has none yet
@@ -103,11 +103,11 @@ bool cGZDrawContextRenderToSimGL_00992F80::HWSetImage(cIGZBuffer *buffer)
 	image = NULL;
 	if (!buffer)
 		return false;
-	image = buffer->GetDriverImage();
+	image = buffer->GetHardwareCache();
 	if (!image)
 	{
 		cRZAutoRefCount<cIGZUnknown> newImage_00992F80(new cGZSimGLImage_00992F80);
-		if (buffer->SetDriverImage(newImage_00992F80))
+		if (buffer->SetHardwareCache(newImage_00992F80))
 			image = newImage_00992F80;
 	}
 	if (image && image->QueryInterface(0xEB4D101F, texture.AsPPVoid()))

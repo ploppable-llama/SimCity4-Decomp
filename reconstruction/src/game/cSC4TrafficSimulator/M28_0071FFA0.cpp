@@ -55,7 +55,7 @@ int FUN_0071e030(...);
 int FUN_0071e0e0(...);
 int FUN_0071e1b0(...);
 int FUN_0071f7c0(...);
-undefined4  FUN_0071ffa0();
+undefined4  GetSimulatorType_0071FFA0();
 float10 __fastcall FUN_0071ffb0(int arg1);
 float10 __fastcall FUN_0071ffc0(int arg1);
 float10 __fastcall FUN_0071ffd0(int arg1);
@@ -163,7 +163,7 @@ int __fastcall FUN_00718a80(int arg1);
 float10 __fastcall FUN_0071cb20(int arg1, int _edx, float arg2);
 
 #pragma code_seg(".text$0071FFA0")
-undefined4  FUN_0071ffa0()
+undefined4  GetSimulatorType_0071FFA0()
 {
   return 0x88027f0d;
 }

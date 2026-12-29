@@ -58,7 +58,7 @@ public:
 	virtual bool IsStarted();                                               // +0x14
 	virtual void SetTransforms_00584890(const cS3DTransform_00584890 &first, const cS3DTransform_00584890 &second);
 	virtual void vfn_0x1c_00584890();
-	virtual void SetTransform(const cS3DTransform_00584890 &transform);              // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_00584890 &transform);              // +0x20
 };
 
 class cISC4EffectsManager_00584890
@@ -126,7 +126,7 @@ void cSC4DynamicParticleEffect_00584890::ApplyEffect(float deltaTime)
 		return;
 	}
 	if (attachedEffect && attachedEffect->IsStarted())
-		attachedEffect->SetTransform(particle->transform);
+		attachedEffect->SetSourceTransform(particle->transform);
 
 	if (body->hasCollided && hasCollisionEffect && body->velocity.Length() > 0.01f)
 	{
@@ -154,7 +154,7 @@ void cSC4DynamicParticleEffect_00584890::ApplyEffect(float deltaTime)
 			transform.rotation[1][2] = side.y;
 			transform.rotation[2][0] = forward.z;
 			transform.rotation[2][2] = side.z;
-			effect->SetTransform(transform);
+			effect->SetSourceTransform(transform);
 			effect->Start(0);
 		}
 	}

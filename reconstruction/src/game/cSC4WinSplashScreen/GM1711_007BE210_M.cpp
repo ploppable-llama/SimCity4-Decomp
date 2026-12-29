@@ -19,7 +19,7 @@ undefined4 __fastcall FUN_007bec90(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_007bed10(int arg1, int _edx, undefined4 arg2);
 int FUN_007bedd0(...);
 int FUN_007bee50(...);
-void __fastcall FUN_007beeb0(int arg1, int _edx, int *arg2, int *arg3);
+void __fastcall SetArtwork_007BEEB0(int arg1, int _edx, int *arg2, int *arg3);
 void __fastcall FUN_007bef50(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_007beff0(...);
 void __fastcall FUN_007bf3c0(int arg1, int _edx, undefined4 arg2);

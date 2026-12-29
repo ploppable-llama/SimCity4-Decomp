@@ -11,8 +11,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_005B8020 {
 	virtual void vfn_0x00_005B8020(); virtual void vfn_0x04_005B8020(); virtual void vfn_0x08_005B8020();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_005B8020 { cIGZAllocatorService_005B8020 *p; ~AllocHold_005B8020(); };   // 0x411870
 extern cIGZAllocatorService_005B8020 *gOccupantAllocService_005B8020;   // 0xB207E4
@@ -42,8 +42,8 @@ public:
 		}
 		return gOccupantAllocService_005B8020;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_005B8020()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_005B8020()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_005B8020()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_005B8020()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -59,14 +59,14 @@ struct Vec3_005B8020
 };
 struct Box3_005B8020 { Vec3_005B8020 low, high; Box3_005B8020(const Vec3_005B8020 &a, const Vec3_005B8020 &b) : low(a), high(b) {} };
 struct CellRect_005B8020 { int x0, z0, x1, z1; };
-struct cISC4Occupant_005B8020 { virtual void vfn_0x0_005B8020(); virtual void vfn_0x4_005B8020(); virtual void vfn_0x8_005B8020(); virtual void vfn_0xc_005B8020(); virtual void vfn_0x10_005B8020(); virtual void vfn_0x14_005B8020(); virtual void vfn_0x18_005B8020(); virtual uint32_t GetType(); virtual void vfn_0x20_005B8020(); virtual void vfn_0x24_005B8020(); virtual void vfn_0x28_005B8020(); virtual void GetCellRect(CellRect_005B8020 *rect); };
+struct cISC4Occupant_005B8020 { virtual void vfn_0x0_005B8020(); virtual void vfn_0x4_005B8020(); virtual void vfn_0x8_005B8020(); virtual void vfn_0xc_005B8020(); virtual void vfn_0x10_005B8020(); virtual void vfn_0x14_005B8020(); virtual void vfn_0x18_005B8020(); virtual uint32_t GetType(); virtual void vfn_0x20_005B8020(); virtual void vfn_0x24_005B8020(); virtual void vfn_0x28_005B8020(); virtual void GetBoundingCityCells(CellRect_005B8020 *rect); };
 typedef std::list<cISC4Occupant_005B8020 *, OccupantAlloc_005B8020<cISC4Occupant_005B8020 *> > OccupantList_005B8020;
 struct cISC4OccupantManager_005B8020
 {
 	virtual void vfn_0x0_005B8020(); virtual void vfn_0x4_005B8020(); virtual void vfn_0x8_005B8020(); virtual void vfn_0xc_005B8020(); virtual void vfn_0x10_005B8020(); virtual void vfn_0x14_005B8020(); virtual void vfn_0x18_005B8020(); virtual void vfn_0x1c_005B8020(); virtual void vfn_0x20_005B8020(); virtual void vfn_0x24_005B8020(); virtual void vfn_0x28_005B8020(); virtual void vfn_0x2c_005B8020(); virtual void vfn_0x30_005B8020(); virtual void vfn_0x34_005B8020(); virtual void vfn_0x38_005B8020(); virtual void vfn_0x3c_005B8020(); virtual void vfn_0x40_005B8020(); virtual void vfn_0x44_005B8020(); virtual void vfn_0x48_005B8020(); virtual void vfn_0x4c_005B8020(); virtual void vfn_0x50_005B8020(); virtual void vfn_0x54_005B8020(); virtual void vfn_0x58_005B8020(); virtual void vfn_0x5c_005B8020(); virtual void vfn_0x60_005B8020(); virtual void vfn_0x64_005B8020(); virtual void vfn_0x68_005B8020(); virtual void vfn_0x6c_005B8020(); virtual void vfn_0x70_005B8020(); virtual void vfn_0x74_005B8020(); virtual void vfn_0x78_005B8020(); virtual void vfn_0x7c_005B8020(); virtual void vfn_0x80_005B8020(); virtual void vfn_0x84_005B8020(); virtual void vfn_0x88_005B8020(); virtual void vfn_0x8c_005B8020();
 	virtual void GetOccupants(OccupantList_005B8020 *out, const Vec3_005B8020 *low, const Vec3_005B8020 *high, void *filter, int flags);   // slot 36
 	virtual void vfn_0x94_005B8020(); virtual void vfn_0x98_005B8020(); virtual void vfn_0x9c_005B8020(); virtual void vfn_0xa0_005B8020(); virtual void vfn_0xa4_005B8020(); virtual void vfn_0xa8_005B8020(); virtual void vfn_0xac_005B8020(); virtual void vfn_0xb0_005B8020(); virtual void vfn_0xb4_005B8020(); virtual void vfn_0xb8_005B8020(); virtual void vfn_0xbc_005B8020();
-	virtual void ReleaseOccupants(OccupantList_005B8020 *occupants);   // slot 48
+	virtual void ReleaseOccupantList(OccupantList_005B8020 *occupants);   // slot 48
 };
 extern cISC4OccupantManager_005B8020 *DAT_00b43d0c_005B8020;
 
@@ -152,13 +152,13 @@ void __stdcall FUN_005b8020_005B8020(cEffectSite_005B8020 *site)
 		if (type == 0x278128a0 || type == 0xa823821e)
 		{
 			CellRect_005B8020 rect;
-			occupant->GetCellRect(&rect);
+			occupant->GetBoundingCityCells(&rect);
 			cFootprint_005B8020 footprint_005B8020(rect, true);
 			site->active = false;
 			break;
 		}
 	}
-	DAT_00b43d0c_005B8020->ReleaseOccupants(&occupants);
+	DAT_00b43d0c_005B8020->ReleaseOccupantList(&occupants);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

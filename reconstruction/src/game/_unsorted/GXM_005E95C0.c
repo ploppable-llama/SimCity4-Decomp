@@ -261,7 +261,7 @@ void __fastcall FUN_005e8b70(int *param_1, int _edx, uint param_2);
 void __fastcall FUN_005e8ba0(int *param_1, int _edx, byte param_2);
 void __fastcall FUN_005e8c40(undefined4 *param_1);
 uint __fastcall FUN_005e8d60(int param_1, int _edx, int *param_2);
-void __fastcall FUN_005e9010(int *param_1, int _edx, int param_2);
+void __fastcall PostOccupantMessage_005E9010(int *param_1, int _edx, int param_2);
 void __fastcall FUN_005e90e0(int *param_1, int _edx, int param_2, char param_3);
 undefined4 * __fastcall FUN_005e9220(undefined4 *param_1);
 undefined4 * __fastcall FUN_005e9280(undefined4 *param_1, int _edx, byte param_2);

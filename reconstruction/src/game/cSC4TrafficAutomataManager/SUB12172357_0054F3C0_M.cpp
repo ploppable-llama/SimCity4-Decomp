@@ -92,12 +92,12 @@ struct cISC4NetworkOccupant {
     virtual void vfn_0xb4();
     virtual void vfn_0xb8();
     virtual void vfn_0xbc();
-    virtual cIFootprint* GetFootprint(); // 0xc0
+    virtual cIFootprint* AsOccupant(); // 0xc0
     virtual cIGroupMgr* GetGroups(); // 0xc4
     virtual void vfn_0xc8();
     virtual void vfn_0xcc();
     virtual void vfn_0xd0();
-    virtual bool Has(int type, unsigned char dir, unsigned char x); // 0xd4
+    virtual bool PathConnectionExists(int type, unsigned char dir, unsigned char x); // 0xd4
 };
 struct cISC4Automaton {
     virtual void vfn_0x0();
@@ -133,7 +133,7 @@ struct cISC4Automaton {
     virtual void vfn_0x78();
     virtual void vfn_0x7c();
     virtual void vfn_0x80();
-    virtual void SetSpeed(float a, float b); // 0x84
+    virtual void SetOpacity(float a, float b); // 0x84
     virtual void vfn_0x88();
     virtual void vfn_0x8c();
     virtual void vfn_0x90();
@@ -299,7 +299,7 @@ struct cSC4TrafficAutomataManager {
     virtual void vfn_0x14();
     virtual void vfn_0x18();
     virtual void vfn_0x1c();
-    virtual void DestroyAutomaton(cISC4Automaton* a, int n); // 0x20
+    virtual void RemoveAutomaton(cISC4Automaton* a, int n); // 0x20
     virtual void vfn_0x24();
     virtual void vfn_0x28();
     virtual void vfn_0x2c();
@@ -316,7 +316,7 @@ struct cSC4TrafficAutomataManager {
     virtual void vfn_0x58();
     virtual void vfn_0x5c();
     virtual void vfn_0x60();
-    virtual cTemplate* FindTemplate(int kind, int layer, int x, int z); // 0x64
+    virtual cTemplate* ChooseRandomExemplar(int kind, int layer, int x, int z); // 0x64
     virtual void vfn_0x68();
     virtual void vfn_0x6c();
     virtual void vfn_0x70();
@@ -364,8 +364,8 @@ struct cSC4TrafficAutomataManager {
     virtual void vfn_0x118();
     virtual void vfn_0x11c();
     virtual void vfn_0x120();
-    virtual int GetGroupType(int layer); // 0x124
-    virtual int GetKind(int layer); // 0x128
+    virtual int GetPathTypeForLayer(int layer); // 0x124
+    virtual int GetAutomataGroupForLayer(int layer); // 0x128
     virtual void vfn_0x12c();
     virtual void vfn_0x130();
     virtual void vfn_0x134();
@@ -384,15 +384,15 @@ void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileI
     unsigned char sel = 0;
     if (!groups)
         return;
-    int type = GetGroupType(layer);
-    int kind = GetKind(layer);
-    if (!occ->Has(type, dir, x)) {
+    int type = GetPathTypeForLayer(layer);
+    int kind = GetAutomataGroupForLayer(layer);
+    if (!occ->PathConnectionExists(type, dir, x)) {
         unsigned char opp = (unsigned char)((x + 2) % 4);
-        if (occ->Has(type, opp, x)) {
+        if (occ->PathConnectionExists(type, opp, x)) {
             dir = opp;
         } else {
             for (dir = 0; dir < 4; dir++) {
-                if (dir != x && occ->Has(type, dir, x))
+                if (dir != x && occ->PathConnectionExists(type, dir, x))
                     break;
             }
             if (dir == 4) {
@@ -410,7 +410,7 @@ void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileI
     unsigned id = (((((unsigned)type << 8) | sel) << 8 | dir) << 8) | x;
     if (layer == 6 || layer == 4 || layer == 5 || layer == 9 || layer == 10) {
         cRect r;
-        occ->GetFootprint()->GetBounds(&r);
+        occ->AsOccupant()->GetBounds(&r);
         for (int cx = r.x1 - 2; cx <= r.x2 + 2; cx++) {
             for (int cz = r.z1 - 2; cz <= r.z2 + 2; cz++) {
                 for (cCell* cell = grid->At(cx, cz); cell; cell = cell->next) {
@@ -442,8 +442,8 @@ void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileI
     ex[0] = 0; ex[1] = 0; ex[2] = 0;
     {
         cRect r;
-        occ->GetFootprint()->GetBounds(&r);
-        cTemplate* t = FindTemplate(kind, layer, r.x1, r.z1);
+        occ->AsOccupant()->GetBounds(&r);
+        cTemplate* t = ChooseRandomExemplar(kind, layer, r.x1, r.z1);
         if (t) {
             ex[0] = t->ex[0];
             ex[1] = t->ex[1];
@@ -457,11 +457,11 @@ void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileI
         return;
     a->SetLayer(layer);
     if (!a->Setup(occ, id, 0)) {
-        DestroyAutomaton(a, 1);
+        RemoveAutomaton(a, 1);
         return;
     }
-    a->SetSpeed(0, 0);
-    a->SetSpeed(1.0f, DAT_00b21c84);
+    a->SetOpacity(0, 0);
+    a->SetOpacity(1.0f, DAT_00b21c84);
     if (layer == 7 || layer == 8)
         a->f1e8 = (char)rand.Range(DAT_00b21bd4, DAT_00b21bd8);
 }

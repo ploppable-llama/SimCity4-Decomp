@@ -104,7 +104,7 @@ class cRZDiskRadioStation : public cIRadioStation
 public:
 	virtual ~cRZDiskRadioStation();
 	virtual void LoadAllPlaylists();
-	virtual void MoveToNextPlaylist(uint32_t kind);   // +0x44
+	virtual void ShufflePlaylist(uint32_t kind);   // +0x44
 	virtual void ShufflePlayList(cRZString &directory, std::list<cRZString> &files, int strategy);
 	virtual void ShuffleCycle();
 	virtual bool IsCycleTypePresent(uint32_t kind);
@@ -180,7 +180,7 @@ bool cRZDiskRadioStation::PlayNextSelectionNotOnExclusionList()
 			return true;
 		}
 		if (currentSong == start)
-			MoveToNextPlaylist(field_0xfc);
+			ShufflePlaylist(field_0xfc);
 	}
 	return true;
 }

@@ -32,7 +32,7 @@ public:
 	virtual void vfn_0x0c_0046F240();
 	V4_0046F240(1) V4_0046F240(2) V4_0046F240(3) V4_0046F240(4) V4_0046F240(5) V4_0046F240(6)
 	virtual void vfn_0x70_0046F240(); virtual void vfn_0x74_0046F240();
-	virtual void SetNetworkFlag(uint32_t flag, bool set);   // +0x78
+	virtual void SetQuadDraw(uint32_t flag, bool set);   // +0x78
 };
 
 struct cModelDrawState_0046F240 { uint8_t flags; char pad_0x01[0x13]; };
@@ -240,7 +240,7 @@ uint32_t cSC4DispatchVehicleView_0046F240::TrackOccupant(cISC4Occupant_0046F240 
 				cISC4NetworkOccupant_0046F240 *network = 0;
 				if (occupant->QueryInterface(0xa9b40f05, (void **)&network))
 				{
-					network->SetNetworkFlag(0x200000, true);
+					network->SetQuadDraw(0x200000, true);
 					network->Release();
 				}
 			}

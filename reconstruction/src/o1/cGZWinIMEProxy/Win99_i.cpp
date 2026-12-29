@@ -32,7 +32,7 @@ struct Obj
 {
 	void f995043();
 	Obj *f9952EF(uint32_t);
-	bool f9958A7(Msg *);
+	bool DoMessage(Msg *);
 	void f9958F0(uint32_t);
 	void f995869(uint32_t, uint32_t *);
 	void f995B8F();
@@ -67,7 +67,7 @@ Obj *Obj::f9952EF(uint32_t flags)
 	return this;
 }
 #pragma code_seg(".text$009958A7")
-bool Obj::f9958A7(Msg *m)
+bool Obj::DoMessage(Msg *m)
 {
 	switch (m->id)
 	{

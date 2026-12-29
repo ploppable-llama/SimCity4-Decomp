@@ -143,10 +143,10 @@ struct Sim {
   Tm m48; Tm m60; char e[0x80]; Mf8* mf8; char f[0x18]; int m114[33]; char g[0x18]; int m1b0[11];
   void FUN_007025b0();
   void FUN_00702430(int);
-  char FUN_00703250();
+  char Init();
 };
 #pragma code_seg(".text$00703250")
-char Sim::FUN_00703250()
+char Sim::Init()
 {
   if (m2c == 0) {
     Sv* sv;

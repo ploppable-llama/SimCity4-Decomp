@@ -258,7 +258,7 @@ undefined4  FUN_004d7ac0(undefined4 arg1, undefined4 arg2);
 undefined4 __fastcall FUN_004d7af0(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_004d7b60(int *arg1);
 undefined4  FUN_004d7baa();
-bool __fastcall FUN_004d7be0(int arg1);
+bool __fastcall Init_004D7BE0(int arg1);
 undefined4  FUN_004d7cc0(int *arg1);
 int * __fastcall FUN_004d7e50(int *arg1, int _edx, uint arg2, undefined1 arg3);
 undefined4 * __fastcall FUN_004d7ed0(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3);
@@ -408,7 +408,7 @@ struct V4 { virtual int s0(int,int,int,int); virtual int s1(int,int,int,int); vi
 #define VC4(o,n,a,b,c,d) ((V4*)(o))->s##n((int)(a),(int)(b),(int)(c),(int)(d))
 struct VIC_4d7 { void Init(); };
 #pragma code_seg(".text$004D7BE0")
-bool __fastcall FUN_004d7be0(int arg1)
+bool __fastcall Init_004D7BE0(int arg1)
 {
   int *pi1;
   int u2;

@@ -181,7 +181,7 @@ class cISC4VisualEffect_005603F0
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void SetTransform(const cS3DTransform_005603F0 &transform);   // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_005603F0 &transform);   // +0x20
 };
 
 struct cS2DVector2_005603F0
@@ -619,7 +619,7 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 	{
 		cS3DTransform_005603F0 transform;
 		transform.SetPosition(position);
-		state->effect->SetTransform(transform);
+		state->effect->SetSourceTransform(transform);
 	}
 	if (state->marker && *state->marker)
 	{

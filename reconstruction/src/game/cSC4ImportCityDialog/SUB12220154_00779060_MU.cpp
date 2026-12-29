@@ -85,8 +85,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00779060 {
 	virtual void vfn_0x00_00779060(); virtual void vfn_0x04_00779060(); virtual void vfn_0x08_00779060();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00779060 { cIGZAllocatorService_00779060 *p; ~AllocHold_00779060(); };   // 0x411870
 extern cIGZAllocatorService_00779060 *gListAllocService_00779060;   // 0xB207E0
@@ -116,8 +116,8 @@ public:
 		}
 		return gListAllocService_00779060;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00779060()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00779060()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00779060()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00779060()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -178,10 +178,10 @@ struct cISC4Region_00779060 {
 	V1 V1 V1
 	virtual const cIGZString &GetName();                             // +0xc
 	V4
-	virtual void Load();                                             // +0x20
-	virtual void Unload();                                           // +0x24
+	virtual void Init();                                             // +0x20
+	virtual void Shutdown();                                           // +0x24
 	V4 V1 V1 V1
-	virtual void GetCities(CityList_00779060 &cities);                        // +0x44
+	virtual void GetAllCities(CityList_00779060 &cities);                        // +0x44
 };
 struct cISC4RegionManager_00779060 {
 	V4 V1 V1
@@ -193,7 +193,7 @@ struct cISC4RegionManager_00779060 {
 	V1 V1 V1
 	virtual const cIGZString &GetDownloadsDirectory();               // +0x3c
 };
-struct cISC4App_00779060 { V16 V16 V1 V1 virtual cISC4RegionManager_00779060 *GetRegionManager(); };
+struct cISC4App_00779060 { V16 V16 V1 V1 virtual cISC4RegionManager_00779060 *GetNation(); };
 extern cISC4App_00779060 *gSC4App_00779060;                                              // 0xB43C94
 
 struct LocaleFilter_00779060;
@@ -223,7 +223,7 @@ private:
 void cSC4ImportCityDialog_00779060::GZOnAttach()
 {
 	cIGZWinTreeView_00779060 *tree = QueryAs_00779060<cIGZWinTreeView_00779060>(window->GetChildWindowFromIDRecursive(0x1000), 0x3ae8bad2);
-	cISC4RegionManager_00779060 *regionManager = gSC4App_00779060->GetRegionManager();
+	cISC4RegionManager_00779060 *regionManager = gSC4App_00779060->GetNation();
 	cISC4Region_00779060 *currentRegion = regionManager->GetCurrentRegion();
 	uint32_t regionCount = regionManager->GetRegionCount();
 	switch (mode)
@@ -263,12 +263,12 @@ void cSC4ImportCityDialog_00779060::GZOnAttach()
 	{
 		cISC4Region_00779060 *region = regionManager->GetRegion(index);
 		if (region != currentRegion)
-			region->Load();
-		region->GetCities(cities);
+			region->Init();
+		region->GetAllCities(cities);
 		AddCities_00779060(tree, cities, region->GetName(), index, false);
 		cities.clear();
 		if (region != currentRegion)
-			region->Unload();
+			region->Shutdown();
 	}
 
 	cRZString downloads;

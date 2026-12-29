@@ -284,7 +284,7 @@ undefined4 * __fastcall FUN_004be100(undefined4 *arg1, int _edx, undefined4 arg2
 undefined4 __fastcall FUN_004be750(int arg1, int _edx, float *arg2, float *arg3, int *arg4);
 undefined1 __fastcall FUN_004beab0(int arg1, int _edx);
 undefined1 __fastcall FUN_004beb70(int arg1, int _edx, undefined4 arg2, undefined4 *arg3, int *arg4, undefined4 *arg5);
-undefined4 __fastcall FUN_004bedd0(int arg1, int _edx, int *arg2);
+undefined4 __fastcall IsLotConfigurationIncluded_004BEDD0(int arg1, int _edx, int *arg2);
 short  FUN_004beef0(...);
 int *  FUN_004bf2f0(...);
 void __fastcall FUN_004bf8e0(int *arg1, int _edx, undefined4 arg2, undefined1 *arg3, undefined4 arg4, uint arg5, char arg6);

@@ -13,7 +13,7 @@ public:
     virtual void vfn_0x50_006C56C0(); virtual void vfn_0x54_006C56C0(); virtual void vfn_0x58_006C56C0(); virtual void vfn_0x5c_006C56C0();
     virtual void vfn_0x60_006C56C0(); virtual void vfn_0x64_006C56C0(); virtual void vfn_0x68_006C56C0(); virtual void vfn_0x6c_006C56C0();
     virtual void vfn_0x70_006C56C0(); virtual void vfn_0x74_006C56C0();
-    virtual float GetWaterAltitude(float x, float z);
+    virtual float GetWaterLevel(float x, float z);
 };
 
 class cSC4LotDeveloper_006C56C0 {
@@ -35,7 +35,7 @@ public:
     {
         float h = terrain->GetAltitude(x, z);
         if (includeWater) {
-            float w = terrain->GetWaterAltitude(x, z);
+            float w = terrain->GetWaterLevel(x, z);
             if (w > h)
                 return w;
         }

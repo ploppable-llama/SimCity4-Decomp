@@ -43,7 +43,7 @@ void  FUN_0064e340_0064F3F0();
 int FUN_0064e380_0064F3F0(...);
 int FUN_0064e920_0064F3F0(...);
 int FUN_0064e990_0064F3F0(...);
-undefined1 __fastcall FUN_0064f0d0_0064F3F0(int arg1);
+undefined1 __fastcall Shutdown_0064F0D0_0064F3F0(int arg1);
 int __fastcall FUN_0064f0f0_0064F3F0(int arg1);
 void  FUN_0064f140_0064F3F0(int arg1, int arg2);
 int __fastcall FUN_0064f230_0064F3F0(int arg1, int _edx, int arg2, int arg3);

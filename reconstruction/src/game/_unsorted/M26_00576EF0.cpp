@@ -20,7 +20,7 @@ void __fastcall FUN_005771b0(int arg1, int _edx, undefined4 *arg2);
 int FUN_00577200(...);
 int FUN_005772b0(...);
 int FUN_00577310(...);
-int FUN_00577360(...);
+int StartDisasterEffect_00577360(...);
 void __fastcall FUN_005773c0(int *arg1, int _edx, char arg2);
 int FUN_00577400(...);
 void __fastcall FUN_00577460(int arg1);

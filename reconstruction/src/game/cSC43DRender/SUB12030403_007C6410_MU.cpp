@@ -42,10 +42,10 @@ struct Render_007C6410 {
     int m264; W_prmw_007C6410<float> m268; W_prmw_007C6410<float> m26c; W_prmw_007C6410<float> m270; W_prmw_007C6410<float> m274; W_prmw_007C6410<float> m278; W_prmw_007C6410<float> m27c; W_prmw_007C6410<float> m280; float m284;
     int FUN_007c2390_007C6410();
     void FUN_007c5f40_007C6410();
-    char FUN_007c6410();
+    char Init();
 };
 #pragma code_seg(".text$007C6410")
-char Render_007C6410::FUN_007c6410()
+char Render_007C6410::Init()
 {
     if (mc == 0)
     {

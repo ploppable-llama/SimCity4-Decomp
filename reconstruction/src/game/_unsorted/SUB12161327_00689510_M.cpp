@@ -465,7 +465,7 @@ undefined1 __fastcall FUN_00688510(int *param_1);
 void __fastcall FUN_006886a0(int param_1);
 undefined1 __fastcall FUN_00688830(int *param_1);
 void __fastcall FUN_006889c0(int param_1);
-undefined1 __fastcall FUN_00688b50(int *param_1);
+undefined1 __fastcall Init_00688B50(int *param_1);
 void __fastcall FUN_00688ce0(int param_1);
 undefined1 __fastcall FUN_00688e90(int *param_1);
 void __fastcall FUN_00689020(int param_1);

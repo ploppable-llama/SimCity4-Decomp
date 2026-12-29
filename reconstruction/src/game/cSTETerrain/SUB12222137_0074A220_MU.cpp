@@ -21,7 +21,7 @@ class cSTETerrain_0074A220 : public cTerrainBase_0074A220, public cTerrainInterf
 public:
 	SLOT_0074A220(04) SLOT_0074A220(08) SLOT_0074A220(0c) SLOT4_0074A220(1) SLOT4_0074A220(2) SLOT4_0074A220(3) SLOT4_0074A220(4) SLOT4_0074A220(5) SLOT4_0074A220(6) SLOT4_0074A220(7) SLOT4_0074A220(8) SLOT4_0074A220(9) SLOT4_0074A220(a) SLOT4_0074A220(b)
 	SLOT4_0074A220(c) SLOT4_0074A220(d) SLOT4_0074A220(e) SLOT4_0074A220(f) SLOT4_0074A220(10)
-	virtual void AreaChanged_0074A220(int a, int b, const cRZRect *area, int c);   // +0x110
+	virtual void RedisplayTerrain_0074A220(int a, int b, const cRZRect *area, int c);   // +0x110
 	typedef bool (cSTETerrain_0074A220::*tCellTest)(int cell);
 	void CreateFlatAreas(bool notify);
 	void vfn_unknown_0x740F70_0074A220();                        // 0x740F70
@@ -69,7 +69,7 @@ void cSTETerrain_0074A220::CreateFlatAreas(bool notify)
 		for (unsigned int i = 0; i < cellCount; ++i)
 			cells[i].flags &= ~3;
 		if (notify)
-			AreaChanged_0074A220(1, 1, &wholeArea, 0);
+			RedisplayTerrain_0074A220(1, 1, &wholeArea, 0);
 	}
 }
 #pragma code_seg()

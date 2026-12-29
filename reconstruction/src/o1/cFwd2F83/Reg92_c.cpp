@@ -28,11 +28,11 @@ struct cFwd2F83
 	char pad_0xad2[4];
 	void *p38;
 	bool SetRef(void *q);                                       // 0x00929B92
-	int Fw30(unsigned a, unsigned b, unsigned c);               // 0x00929BA8
-	int Fw38(unsigned a, unsigned b, unsigned c);               // 0x00929BBA
-	bool Fw38b(unsigned a, unsigned b, unsigned c, unsigned d); // 0x00929BCC
-	bool Fw38c(unsigned a, unsigned b, unsigned c);             // 0x00929BDD
-	bool Fw38d(unsigned a, unsigned b);                         // 0x00929BEE
+	int ExecuteCommand_00929BA8(unsigned a, unsigned b, unsigned c);               // 0x00929BA8
+	int ExecuteCommand_00929BBA(unsigned a, unsigned b, unsigned c);               // 0x00929BBA
+	bool ConvertStringToCommand(unsigned a, unsigned b, unsigned c, unsigned d); // 0x00929BCC
+	bool ConvertCommandToString(unsigned a, unsigned b, unsigned c);             // 0x00929BDD
+	bool ConvertCommandOutputToString(unsigned a, unsigned b);                         // 0x00929BEE
 };
 
 #pragma code_seg(".text$00929B92")
@@ -43,7 +43,7 @@ bool cFwd2F83::SetRef(void *q)
 	return true;
 }
 #pragma code_seg(".text$00929BA8")
-int cFwd2F83::Fw30(unsigned a, unsigned b, unsigned c)
+int cFwd2F83::ExecuteCommand_00929BA8(unsigned a, unsigned b, unsigned c)
 {
 	IFw5 *p = (IFw5 *)r30.p;
 	if (p)
@@ -51,7 +51,7 @@ int cFwd2F83::Fw30(unsigned a, unsigned b, unsigned c)
 	return 2;
 }
 #pragma code_seg(".text$00929BBA")
-int cFwd2F83::Fw38(unsigned a, unsigned b, unsigned c)
+int cFwd2F83::ExecuteCommand_00929BBA(unsigned a, unsigned b, unsigned c)
 {
 	IFw8 *p = (IFw8 *)p38;
 	if (p)
@@ -59,7 +59,7 @@ int cFwd2F83::Fw38(unsigned a, unsigned b, unsigned c)
 	return 2;
 }
 #pragma code_seg(".text$00929BCC")
-bool cFwd2F83::Fw38b(unsigned a, unsigned b, unsigned c, unsigned d)
+bool cFwd2F83::ConvertStringToCommand(unsigned a, unsigned b, unsigned c, unsigned d)
 {
 	IFw9 *p = (IFw9 *)p38;
 	if (p)
@@ -67,7 +67,7 @@ bool cFwd2F83::Fw38b(unsigned a, unsigned b, unsigned c, unsigned d)
 	return false;
 }
 #pragma code_seg(".text$00929BDD")
-bool cFwd2F83::Fw38c(unsigned a, unsigned b, unsigned c)
+bool cFwd2F83::ConvertCommandToString(unsigned a, unsigned b, unsigned c)
 {
 	IFw10 *p = (IFw10 *)p38;
 	if (p)
@@ -75,7 +75,7 @@ bool cFwd2F83::Fw38c(unsigned a, unsigned b, unsigned c)
 	return false;
 }
 #pragma code_seg(".text$00929BEE")
-bool cFwd2F83::Fw38d(unsigned a, unsigned b)
+bool cFwd2F83::ConvertCommandOutputToString(unsigned a, unsigned b)
 {
 	IFw11 *p = (IFw11 *)p38;
 	if (p)

@@ -44,7 +44,7 @@ int FUN_004bdc60(...);
 undefined4 __fastcall FUN_004bdce0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_004bdd80(...);
 int FUN_00414250(...);
-int FUN_004bac30(...);
+int Shutdown_004BAC30(...);
 int FUN_004bbf00(...);
 int FUN_004bd320(...);
 int FUN_004bd6b0(...);

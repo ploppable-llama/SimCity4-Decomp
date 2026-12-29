@@ -60,7 +60,7 @@ struct cISC4LotManager_006CB260
 {
 	virtual void vfn_0x00_006CB260(); virtual void vfn_0x04_006CB260(); virtual void vfn_0x08_006CB260(); virtual void vfn_0x0c_006CB260(); virtual void vfn_0x10_006CB260();
 	virtual void vfn_0x14_006CB260(); virtual void vfn_0x18_006CB260(); virtual void vfn_0x1c_006CB260(); virtual void vfn_0x20_006CB260();
-	virtual void GetNeighbours(cISC4Lot_006CB260 *lot, LotList_006CB260 *out, int side);   // +0x24
+	virtual void GetLotsSurroundingLot(cISC4Lot_006CB260 *lot, LotList_006CB260 *out, int side);   // +0x24
 };
 struct cRZRandom_006CB260 { uint32_t Uniform(uint32_t range); };   // 0x9136B1
 extern cRZRandom_006CB260 gRandom_006CB260;                             // 0xB49AF0
@@ -91,10 +91,10 @@ void cSC4LotDeveloper_006CB260::PickUnitToJoin(cISC4Lot_006CB260 *lot)
 		return;
 
 	LotList_006CB260 neighbours;
-	lotManager->GetNeighbours(lot, &neighbours, 1);
-	lotManager->GetNeighbours(lot, &neighbours, 2);
-	lotManager->GetNeighbours(lot, &neighbours, 4);
-	lotManager->GetNeighbours(lot, &neighbours, 8);
+	lotManager->GetLotsSurroundingLot(lot, &neighbours, 1);
+	lotManager->GetLotsSurroundingLot(lot, &neighbours, 2);
+	lotManager->GetLotsSurroundingLot(lot, &neighbours, 4);
+	lotManager->GetLotsSurroundingLot(lot, &neighbours, 8);
 
 	std::vector<cRZAutoRefCount<cISC4Lot_006CB260> > candidates;
 	for (LotList_006CB260::iterator it = neighbours.begin(); it != neighbours.end(); ++it)

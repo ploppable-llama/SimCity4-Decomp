@@ -108,8 +108,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00498750 {
 	virtual void vfn_0x00_00498750(); virtual void vfn_0x04_00498750(); virtual void vfn_0x08_00498750();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00498750 { cIGZAllocatorService_00498750 *p; ~AllocHold_00498750(); };   // 0x411870
 extern cIGZAllocatorService_00498750 *gListAllocService_00498750;   // 0xB207E0
@@ -139,8 +139,8 @@ public:
 		}
 		return gListAllocService_00498750;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00498750()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00498750()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00498750()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00498750()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -169,13 +169,13 @@ class cISC4Region_00498750 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00498750(); virtual void vfn_0x10_00498750();
-	virtual cIGZString *GetName();   // +0x14
+	virtual cIGZString *GetDirectoryName();   // +0x14
 	virtual void vfn_0x18_00498750(); virtual void vfn_0x1c_00498750();
 	virtual bool vfn_0x20();   // +0x20
 	virtual void vfn_0x24();   // +0x24
 	virtual void vfn_0x28_00498750(); virtual void vfn_0x2c_00498750(); virtual void vfn_0x30_00498750(); virtual void vfn_0x34_00498750(); virtual void vfn_0x38_00498750(); virtual void vfn_0x3c_00498750();
 	virtual void vfn_0x40_00498750();
-	virtual void GetCities(tCityList_00498750 &cities);   // +0x44
+	virtual void GetAllCities(tCityList_00498750 &cities);   // +0x44
 };
 class cSC4TutorialRegistry_00498750
 {
@@ -202,7 +202,7 @@ class cIGZLanguageManager_00498750
 public:
 	virtual void vfn_0x00_00498750(); virtual void vfn_0x04_00498750(); virtual void vfn_0x08_00498750(); virtual void vfn_0x0c_00498750(); virtual void vfn_0x10_00498750(); virtual void vfn_0x14_00498750();
 	virtual void vfn_0x18_00498750();
-	virtual long GetLanguage();   // +0x1c
+	virtual long GetCurrentLanguage();   // +0x1c
 };
 class cIGZMessageTarget2_00498750
 {
@@ -265,7 +265,7 @@ bool cSC4Nation_00498750::Init()
 			mRegions.push_back(cRZAutoRefCount<cISC4Region_00498750>(CreateDefaultRegion_00498750()));
 		int count = mRegions.size();
 		cSC4TutorialRegistry_00498750 *registry = DAT_00b43c94_00498750->GetTutorialRegistry();
-		cRZString defaultName_00498750(registry->GetDefDir(DAT_00b43c98_00498750->GetLanguage()));
+		cRZString defaultName_00498750(registry->GetDefDir(DAT_00b43c98_00498750->GetCurrentLanguage()));
 		mActiveRegion = -1;
 		int index;
 		if (GetIndexOfCurrentRegionSettingInPreferences_00498750(&index))
@@ -281,7 +281,7 @@ bool cSC4Nation_00498750::Init()
 				if (mRegions[i]->vfn_0x20())
 				{
 					tCityList_00498750 cities;
-					mRegions[i]->GetCities(cities);
+					mRegions[i]->GetAllCities(cities);
 					// the end iterator has its own slot (esp+0x30) and is not read again in the loop
 					for (tCityList_00498750::iterator it = cities.begin(), last = cities.end(); it != last; ++it)
 					{
@@ -298,7 +298,7 @@ bool cSC4Nation_00498750::Init()
 			{
 				int region = candidates.front();
 				candidates.pop_front();
-				cIGZString *regionName = mRegions[region]->GetName();
+				cIGZString *regionName = mRegions[region]->GetDirectoryName();
 				cRZString name(regionName->Data(), regionName->Strlen());
 				name.MakeLower();
 				if (defaultName_00498750 == name)
@@ -321,7 +321,7 @@ bool cSC4Nation_00498750::Init()
 		{
 			for (int i = 0, regionCount = mRegions.size(); i < regionCount && !found; ++i)
 			{
-				cIGZString *regionName = mRegions[i]->GetName();
+				cIGZString *regionName = mRegions[i]->GetDirectoryName();
 				cRZString name(regionName->Data(), regionName->Strlen());
 				name.MakeLower();
 				found = defaultName_00498750 == name;

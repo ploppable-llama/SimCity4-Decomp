@@ -117,8 +117,8 @@ class cISC4LotRetainingWallOccupant_005E3400 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_005E3400(); virtual void vfn_0x10_005E3400(); virtual void vfn_0x14_005E3400(); virtual void vfn_0x18_005E3400();
-	virtual uint32_t GetSides();                                             // +0x1C
-	virtual void SetSides(uint32_t sides);                                   // +0x20
+	virtual uint32_t GetEdgeFlags();                                             // +0x1C
+	virtual void SetEdgeFlags(uint32_t sides);                                   // +0x20
 };
 extern cIGZPersistResourceManager_005E3400 *gResourceManager_005E3400;                         // 0xB43CA8
 extern cISC43DRender_005E3400 *g3DRender_005E3400;                                             // 0xB43DD0
@@ -210,15 +210,15 @@ bool AddRetainingWallModel_005E3400(cISC4Occupant_005E3400 *occupant, cISC4LotRe
 						if (render && !render->IsModelInserted(model))
 							render->InsertModel(model);
 					}
-					uint32_t sides = wall->GetSides();
+					uint32_t sides = wall->GetEdgeFlags();
 					side = 1 << side;   // the original builds the bit in the register of the parameter
-					wall->SetSides(sides | side);
+					wall->SetEdgeFlags(sides | side);
 				}
 				else
 				{
-					uint32_t sides = wall->GetSides();
+					uint32_t sides = wall->GetEdgeFlags();
 					side = 1 << side;
-					wall->SetSides(sides & ~side);
+					wall->SetEdgeFlags(sides & ~side);
 				}
 				model->Release();
 			}

@@ -97,7 +97,7 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80();
-	virtual void GetModels(int zoom, int rotation, cIDrawable_0061DB50 **models, int capacity, int *count);
+	virtual void GetModelInstances(int zoom, int rotation, cIDrawable_0061DB50 **models, int capacity, int *count);
 	char pad_0x04[0x20 - 0x4];
 	cIModelSource_0061DB50 source;                                           // +0x20
 	char pad_0x24[0x3c - 0x24];
@@ -140,7 +140,7 @@ void cSC4NetworkOccupant_0061DB50::ComputeBounds(cS3DVector3_0061DB50 *lowest, c
 	gView3DWin_0061DB50->GetZoomAndRotation(&zoom, &rotation);
 	cIDrawable_0061DB50 *models[10];
 	int count;
-	GetModels(zoom, rotation, models, 10, &count);
+	GetModelInstances(zoom, rotation, models, 10, &count);
 	if (count == 0)
 		return;
 	cS3DBounds_0061DB50 bounds;

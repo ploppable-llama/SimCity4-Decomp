@@ -166,7 +166,7 @@ public:
 	virtual void Slot62() = 0;
 	virtual void Slot63() = 0;
 	virtual void Slot64_0099C026() = 0;
-	virtual uint8_t *RefUint8() = 0;     // slot 65
+	virtual uint8_t *AsUint8() = 0;     // slot 65
 	virtual void Slot66_0099C026() = 0;
 	virtual void Slot67_0099C026() = 0;
 	virtual void Slot68_0099C026() = 0;
@@ -174,9 +174,9 @@ public:
 	virtual void Slot70_0099C026() = 0;
 	virtual void Slot71_0099C026() = 0;
 	virtual void Slot72_0099C026() = 0;
-	virtual uint32_t *RefUint32() = 0;   // slot 73
+	virtual uint32_t *AsUint32() = 0;   // slot 73
 	virtual void Slot74_0099C026() = 0;
-	virtual int32_t *RefSint32() = 0;    // slot 75
+	virtual int32_t *AsSint32() = 0;    // slot 75
 };
 
 // (the fade effect a window surface exposes)
@@ -246,7 +246,7 @@ class cIGZCursor : public cIGZUnknown
 public:
 	virtual void Unused03() = 0;
 	virtual void Unused04() = 0;
-	virtual void Show(bool show) = 0;   // slot 5
+	virtual void SetCursor(bool show) = 0;   // slot 5
 };
 
 class cIGZCursorManager : public cIGZUnknown
@@ -328,10 +328,10 @@ class cIGZBuffer;
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	virtual void CreateSurface(cIGZWinSurface **surface) = 0;   // slot 3
+	virtual void CreateBuffer(cIGZWinSurface **surface) = 0;   // slot 3
 	virtual void Unused04() = 0; virtual void Unused05() = 0;
 	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual cIGZBuffer *GetScreenBuffer() = 0;   // slot 8
+	virtual cIGZBuffer *ActiveDrawBuffer() = 0;   // slot 8
 	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
 	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
 	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
@@ -341,9 +341,9 @@ public:
 	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
 	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
 	virtual void Unused33() = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
 	virtual void Unused35() = 0;
-	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
+	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
 };
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
@@ -473,8 +473,8 @@ public:
 	virtual void vfn_0x6c_0099C026_0099C026() = 0;
 	virtual void vfn_0x70_0099C026_0099C026() = 0;
 	virtual void DrawSurface_0099C026(cIGZWinSurface *surface, const cRZRect *source, const cRZRect *target, uint32_t flags) = 0;   // +0x74
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;   // +0x78
-	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // +0x7C
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // +0x78
+	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // +0x7C
 };
 
 class cIGZWin : public cIGZUnknown
@@ -865,19 +865,19 @@ void cGZWin::FadeStep()
 		cIGZVariant *variant = NULL;
 		if (GetParam(0xE6E998FD, &variant))
 		{
-			int32_t period = *variant->RefSint32();
+			int32_t period = *variant->AsSint32();
 			variant->Release();
 			variant = NULL;
 			if (period)
 			{
 				if (GetParam(0xE6E998FB, &variant))
 				{
-					uint8_t target = *variant->RefUint8();
+					uint8_t target = *variant->AsUint8();
 					variant->Release();
 					variant = NULL;
 					if (GetParam(0xE6E998FC, &variant))
 					{
-						uint32_t start = *variant->RefUint32();
+						uint32_t start = *variant->AsUint32();
 						variant->Release();
 						variant = NULL;
 						uint32_t elapsed = clock() - start;

@@ -38,8 +38,8 @@ public:
 	virtual bool DrawLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1, uint32_t color, int32_t mode);   // 0x70
 	virtual void vfn_0x74_00985690(); virtual void vfn_0x78_00985690(); virtual void vfn_0x7c_00985690(); virtual void vfn_0x80_00985690();
 	virtual void vfn_0x84_00985690();
-	virtual void *GetBits();       // 0x88
-	virtual uint32_t GetPitch();   // 0x8c
+	virtual void *GetColorSurfaceBits();       // 0x88
+	virtual uint32_t GetColorSurfaceStride();   // 0x8c
 };
 
 uint32_t Blend4444_00985690(uint32_t src, uint32_t dst, uint32_t alpha);   // 0x00985470
@@ -65,8 +65,8 @@ bool DrawLineAntialiasedNoClip_00985690(cIGZBuffer *buffer, int32_t x0, int32_t 
 		int32_t bitsPerPixel = pixelFormat.bitsPerPixel;
 		if (bitsPerPixel == 16 || bitsPerPixel == 24 || bitsPerPixel == 32)
 		{
-			int32_t pitch16 = buffer->GetPitch() >> 1;
-			uint16_t *bits16 = static_cast<uint16_t *>(buffer->GetBits());
+			int32_t pitch16 = buffer->GetColorSurfaceStride() >> 1;
+			uint16_t *bits16 = static_cast<uint16_t *>(buffer->GetColorSurfaceBits());
 			uint32_t *bits32 = reinterpret_cast<uint32_t *>(bits16);
 			int32_t pitch32 = pitch16 / 2;
 			if (y0 == y1)

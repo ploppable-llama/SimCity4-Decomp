@@ -58,7 +58,7 @@ class cISC4WeatherSimulator_00729720
 {
 public:
 	SLOT4_00729720(0) SLOT_00729720(10)
-	virtual void Reset();                               // +0x14
+	virtual void DoPostCityInit();                               // +0x14
 };
 class cIGZSerializable_00729720 { public: virtual void vfn_0x00_00729720(); };
 class cIGZMessageTarget2_00729720 { public: SLOT_00729720(00) SLOT_00729720(04) SLOT_00729720(08) virtual bool DoMessage(cIGZMessage2Standard_00729720 *message); };
@@ -109,7 +109,7 @@ bool cSC4WeatherSimulator_00729720::DoMessage(cIGZMessage2Standard_00729720 *mes
 		return true;
 	}
 	else if (type == 0x26d31ec1)
-		Reset();
+		DoPostCityInit();
 	return true;
 }
 #pragma code_seg()

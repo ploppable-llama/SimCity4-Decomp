@@ -103,7 +103,7 @@ class cISC4EffectsManager_00661260
 public:
 	virtual void vfn_0x00_00661260(); virtual void vfn_0x04_00661260(); virtual void vfn_0x08_00661260(); virtual void vfn_0x0c_00661260(); virtual void vfn_0x10_00661260(); virtual void vfn_0x14_00661260();
 	virtual void vfn_0x18_00661260();
-	virtual bool GetEffect(const char *name, void **effect);           // +0x1c
+	virtual bool CreateVisualEffect(const char *name, void **effect);           // +0x1c
 };
 
 class cISC4View3DWin_00661260
@@ -120,8 +120,8 @@ public:
 	virtual void SetCursorText(uint32_t id, int x, int y, const cRZString *text, int flags);   // +0xa0
 	virtual void ClearCursorText(uint32_t id);                         // +0xa4
 	virtual void vfn_0xa8_00661260();
-	virtual void SetCursorCost(int cost);                              // +0xac
-	virtual void SetCursorMoney(int amount);                           // +0xb0
+	virtual void SetCostIndicator(int cost);                              // +0xac
+	virtual void ClearCostIndicator(int amount);                           // +0xb0
 };
 
 class cISC4CursorMode_00661260
@@ -153,14 +153,14 @@ public:
 	virtual void vfn_0x18_00661260(); virtual void vfn_0x1c_00661260(); virtual void vfn_0x20_00661260(); virtual void vfn_0x24_00661260(); virtual void vfn_0x28_00661260(); virtual void vfn_0x2c_00661260();
 	virtual void vfn_0x30_00661260(); virtual void vfn_0x34_00661260(); virtual void vfn_0x38_00661260(); virtual void vfn_0x3c_00661260(); virtual void vfn_0x40_00661260(); virtual void vfn_0x44_00661260();
 	virtual void vfn_0x48_00661260(); virtual void vfn_0x4c_00661260();
-	virtual uint32_t GetCost();                                        // +0x50
+	virtual uint32_t GetCostOfSolution();                                        // +0x50
 	virtual void vfn_0x54_00661260(); virtual void vfn_0x58_00661260(); virtual void vfn_0x5c_00661260(); virtual void vfn_0x60_00661260(); virtual void vfn_0x64_00661260(); virtual void vfn_0x68_00661260();
 	virtual void vfn_0x6c_00661260(); virtual void vfn_0x70_00661260(); virtual void vfn_0x74_00661260(); virtual void vfn_0x78_00661260(); virtual void vfn_0x7c_00661260(); virtual void vfn_0x80_00661260();
 	virtual void vfn_0x84_00661260(); virtual void vfn_0x88_00661260(); virtual void vfn_0x8c_00661260(); virtual void vfn_0x90_00661260(); virtual void vfn_0x94_00661260(); virtual void vfn_0x98_00661260();
 	virtual void vfn_0x9c_00661260(); virtual void vfn_0xa0_00661260(); virtual void vfn_0xa4_00661260(); virtual void vfn_0xa8_00661260(); virtual void vfn_0xac_00661260(); virtual void vfn_0xb0_00661260();
 	virtual void vfn_0xb4_00661260(); virtual void vfn_0xb8_00661260(); virtual void vfn_0xbc_00661260(); virtual void vfn_0xc0_00661260(); virtual void vfn_0xc4_00661260(); virtual void vfn_0xc8_00661260();
 	virtual void vfn_0xcc_00661260();
-	virtual void GetErrorText(int error, cRZString &text);             // +0xd0
+	virtual void GetFailureReasonString(int error, cRZString &text);             // +0xd0
 	bool PlaceIntersection(int cellX, int cellZ, uint32_t ruleID, bool flag);   // 0x0062CD50
 
 	char pad_0x04[0x20c - 4];
@@ -245,16 +245,16 @@ public:
 	virtual void vfn_0x134_00661260(); virtual void vfn_0x138_00661260(); virtual void vfn_0x13c_00661260(); virtual void vfn_0x140_00661260(); virtual void vfn_0x144_00661260(); virtual void vfn_0x148_00661260();
 	virtual void vfn_0x14c_00661260(); virtual void vfn_0x150_00661260(); virtual void vfn_0x154_00661260(); virtual void vfn_0x158_00661260(); virtual void vfn_0x15c_00661260(); virtual void vfn_0x160_00661260();
 	virtual void vfn_0x164_00661260(); virtual void vfn_0x168_00661260(); virtual void vfn_0x16c_00661260(); virtual void vfn_0x170_00661260();
-	virtual uint32_t GetCellCountX();                                  // +0x174
-	virtual uint32_t GetCellCountZ();                                  // +0x178
+	virtual uint32_t CellCountX();                                  // +0x174
+	virtual uint32_t CellCountZ();                                  // +0x178
 };
 class cISTETerrain_00661260
 {
 public:
 	virtual void vfn_0x00_00661260(); virtual void vfn_0x04_00661260(); virtual void vfn_0x08_00661260(); virtual void vfn_0x0c_00661260(); virtual void vfn_0x10_00661260(); virtual void vfn_0x14_00661260();
 	virtual void vfn_0x18_00661260();
-	virtual int GetCellCountX();                                       // +0x1c
-	virtual int GetCellCountZ();                                       // +0x20
+	virtual int CellCountX();                                       // +0x1c
+	virtual int CellCountZ();                                       // +0x20
 	virtual void vfn_0x24_00661260(); virtual void vfn_0x28_00661260(); virtual void vfn_0x2c_00661260(); virtual void vfn_0x30_00661260();
 	virtual float GetAltitude(float x, float z);                       // +0x34
 };
@@ -400,8 +400,8 @@ bool cSC4ViewInputControlNetworkIntxTool_00661260::OnMouseMove(int x, int y, uin
 			mRule = 0;
 			cIntRule_00661260 *rule = 0;
 			cISC4City_00661260 *city = DAT_00b43cec_00661260;   // loaded once, ahead of both calls
-			uint32_t countX = city->GetCellCountX();
-			uint32_t countZ = city->GetCellCountZ();
+			uint32_t countX = city->CellCountX();
+			uint32_t countZ = city->CellCountZ();
 			cSC4NetworkTool_00661260 *tool = networkManager->GetNetworkTool(2, false);
 			tool->Init();
 			// Tries every rule of the ring at the cell under the cursor, then at its neighbours.
@@ -426,11 +426,11 @@ bool cSC4ViewInputControlNetworkIntxTool_00661260::OnMouseMove(int x, int y, uin
 							{
 								int error = tool->mError;   // loaded before the rule test in the original
 								if (rule == mRule && error)
-									tool->GetErrorText(error, errorText);
+									tool->GetFailureReasonString(error, errorText);
 							}
 							else
 							{
-								mCost = tool->GetCost();
+								mCost = tool->GetCostOfSolution();
 							}
 							if (!mRule || placed)
 								mRule = rule;
@@ -457,11 +457,11 @@ bool cSC4ViewInputControlNetworkIntxTool_00661260::OnMouseMove(int x, int y, uin
 					mCursorText = "## Intersection placement string missing ##";
 				SetCursor(0x417ee36b);
 				mView->SetCursorText(0xea282ca4, 0, 0, &mCursorText, 0);
-				mView->SetCursorCost((int)mCost);
+				mView->SetCostIndicator((int)mCost);
 			}
 			else
 			{
-				mView->SetCursorMoney(0);
+				mView->ClearCostIndicator(0);
 				if (!errorText.empty())
 				{
 					mCursorText = errorText;
@@ -493,7 +493,7 @@ bool cSC4ViewInputControlNetworkIntxTool_00661260::OnMouseMove(int x, int y, uin
 				effectPosition.x = (mCellX + 0.5f) * 16.0f + model.x;
 				effectPosition.z = (mCellZ + 0.5f) * 16.0f + model.z;
 				if (!(effectPosition.x < 0.0f || effectPosition.z < 0.0f
-					|| (float)(terrain->GetCellCountX() * 16) < effectPosition.x || (float)(terrain->GetCellCountZ() * 16) < effectPosition.z))
+					|| (float)(terrain->CellCountX() * 16) < effectPosition.x || (float)(terrain->CellCountZ() * 16) < effectPosition.z))
 				{
 					effectPosition.y = DAT_00b43cf4_00661260->GetAltitude(effectPosition.x, effectPosition.z) + 0.5f;
 					cRZString effectName(rule->effectName);
@@ -503,7 +503,7 @@ bool cSC4ViewInputControlNetworkIntxTool_00661260::OnMouseMove(int x, int y, uin
 					{
 						HideEffect_00661260();
 						cISC4EffectsManager_00661260 *effects = DAT_00b43d1c_00661260;   // loaded once, ahead of the AsPPVoid() call
-						if (effects->GetEffect(effectName.c_str(), mEffect.AsPPVoid()))
+						if (effects->CreateVisualEffect(effectName.c_str(), mEffect.AsPPVoid()))
 						{
 							mEffectName = effectName;
 							mEffect->Start(0);

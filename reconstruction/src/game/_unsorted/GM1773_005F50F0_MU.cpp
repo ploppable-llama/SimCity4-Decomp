@@ -17,7 +17,7 @@ struct G193_005F50F0_005F50F0 {
 	char b_a4; char b_a5;
 	char pad_0xa6[0xcc - 0xa6];
 	G193T_005F50F0_005F50F0 t;
-	bool FUN_005ef360_005F50F0(G193S_005F50F0_005F50F0 *s);
+	bool Read_005EF360_005F50F0(G193S_005F50F0_005F50F0 *s);
 	bool Read(G193S_005F50F0_005F50F0 *s);
 };
 #pragma code_seg(".text$005F50F0")
@@ -25,7 +25,7 @@ bool G193_005F50F0_005F50F0::Read(G193S_005F50F0_005F50F0 *s)
 {
     unsigned short ver;
     s->s7(&ver);
-    if (FUN_005ef360_005F50F0(s))
+    if (Read_005EF360_005F50F0(s))
     {
         s->s15(f88);
         if (ver == 1)

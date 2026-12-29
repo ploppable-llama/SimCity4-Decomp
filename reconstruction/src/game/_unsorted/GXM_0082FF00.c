@@ -245,8 +245,8 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 void  FUN_0082bc70();
 void  FUN_0082bc80();
 undefined4 __fastcall FUN_0082bc90(uint param_1);
-void __fastcall FUN_0082bd30(int param_1, int _edx, int *param_2);
-void __fastcall FUN_0082bd90(int param_1, int _edx, int param_2);
+void __fastcall AddEngine_0082BD30(int param_1, int _edx, int *param_2);
+void __fastcall RegisterBufferCache_0082BD90(int param_1, int _edx, int param_2);
 undefined4  FUN_0082bde0();
 undefined4 * __fastcall FUN_0082be00(undefined4 *param_1, int _edx, byte param_2);
 undefined4 __fastcall FUN_0082be90(int *param_1, int _edx, int param_2, undefined4 *param_3);

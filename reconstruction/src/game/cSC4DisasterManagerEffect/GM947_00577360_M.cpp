@@ -433,7 +433,7 @@ void __fastcall FUN_00577250(int arg1);
 void __fastcall FUN_00577280(int arg1);
 undefined4 * __fastcall FUN_005772b0(undefined4 *arg1, int _edx, int *arg2, undefined4 arg3);
 undefined4 * __fastcall FUN_00577310(undefined4 *arg1, int _edx, byte arg2);
-int *  FUN_00577360(undefined4 arg1, undefined4 arg2, undefined4 arg3);
+int *  StartDisasterEffect_00577360(undefined4 arg1, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_00577400(int *arg1, int _edx, int arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_00577470(int *arg1, int _edx, int arg2, undefined4 *arg3);
 void  FUN_005774c0(undefined4 arg1);
@@ -553,7 +553,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct TC_005772b0_0 { int *FUN_005772b0(int, int); };
 struct TC_00577010_0 { char Init(); };
 #pragma code_seg(".text$00577360")
-int * __stdcall FUN_00577360(int arg1, int arg2, int arg3)
+int * __stdcall StartDisasterEffect_00577360(int arg1, int arg2, int arg3)
 {
     long i1;
     int *pi2;

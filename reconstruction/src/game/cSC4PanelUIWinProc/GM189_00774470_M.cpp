@@ -2,7 +2,7 @@ struct G189D_00774470 { virtual void p0()=0; virtual void p1()=0; virtual void p
 extern int DAT_00b43dc4;
 extern G189D_00774470 *DAT_00b43cb0;
 #pragma code_seg(".text$00774470")
-bool __stdcall FUN_00774470(int unused, unsigned *m)
+bool __stdcall DoWinProcMessage_00774470(int unused, unsigned *m)
 {
     if (m[0] == 3 && m[1] == 0x287259f6 && DAT_00b43dc4 != 0) {
         switch (m[2]) {

@@ -9,7 +9,7 @@ int FUN_00500680(...);
 int FUN_00500980(...);
 int FUN_00502850(...);
 int FUN_00504be0(...);
-void  FUN_00504bf0(int *arg1);
+void  Write_00504BF0(int *arg1);
 void __fastcall FUN_00504c40(int *arg1);
 void  FUN_00504c70(int *arg1, undefined4 arg2, int *arg3, int arg4, int *arg5);
 void  FUN_00504cb0(int *arg1, undefined4 arg2, int *arg3, int arg4, int *arg5);
@@ -30,7 +30,7 @@ int FUN_005052d0(...);
 float10 __fastcall FUN_00505300(int arg1);
 int __fastcall FUN_00505330(int arg1);
 undefined4 __fastcall FUN_00505350(int *arg1, int _edx, int arg2, int arg3);
-undefined1  FUN_00505400();
+undefined1  IsCameraFollowUpdating_00505400();
 int FUN_00505410(...);
 undefined4 __fastcall FUN_00505480(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_00505520(int arg1, int _edx, undefined4 *arg2);
@@ -72,7 +72,7 @@ extern undefined PTR_FUN_00a94fb0;
 extern undefined PTR_FUN_00a95390;
 extern undefined PTR_FUN_00a9539c;
 
-void  FUN_00504bf0(int *arg1);
+void  Write_00504BF0(int *arg1);
 void __fastcall FUN_00504c40(int *arg1);
 void  FUN_00504c70(int *arg1, undefined4 arg2, int *arg3, int arg4, int *arg5);
 void  FUN_00504cb0(int *arg1, undefined4 arg2, int *arg3, int arg4, int *arg5);
@@ -116,7 +116,7 @@ void __fastcall FUN_00505140(int arg1, int _edx, undefined4 *arg2)
 }
 
 #pragma code_seg(".text$00505400")
-undefined1  FUN_00505400()
+undefined1  IsCameraFollowUpdating_00505400()
 {
   return DAT_00b21b94;
 }

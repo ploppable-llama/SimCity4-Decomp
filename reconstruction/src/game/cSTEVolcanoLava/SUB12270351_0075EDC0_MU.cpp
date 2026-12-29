@@ -37,7 +37,7 @@ public:
 class cISTETerrain_0075EDC0_0075EDC0 {
 public:
     virtual void vfn_0x00_0075EDC0_0075EDC0(); virtual void vfn_0x04_0075EDC0_0075EDC0(); virtual void vfn_0x08_0075EDC0_0075EDC0(); virtual void vfn_0x0C_0075EDC0_0075EDC0(); virtual void vfn_0x10_0075EDC0_0075EDC0(); virtual void vfn_0x14_0075EDC0_0075EDC0(); virtual void vfn_0x18_0075EDC0_0075EDC0(); virtual void vfn_0x1C_0075EDC0_0075EDC0(); virtual void vfn_0x20_0075EDC0_0075EDC0(); virtual void vfn_0x24_0075EDC0_0075EDC0(); virtual void vfn_0x28_0075EDC0_0075EDC0(); virtual void vfn_0x2C_0075EDC0_0075EDC0();
-    virtual float GetVertexHeight(int index);                        // +0x30
+    virtual float GetAltitude(int index);                        // +0x30
 };
 extern float DAT_00b0d774_0075EDC0;   // 60.0
 extern float DAT_00b0d790_0075EDC0;   // 2.2
@@ -88,7 +88,7 @@ void cSTEVolcanoLava_0075EDC0::AddDecal(int x, int z)
         position.x = x * cellSize;
         position.y = DAT_00b4d4f4_0075EDC0;
         position.z = z * cellSize;
-        position.y = terrain->GetVertexHeight(vertexIndex);
+        position.y = terrain->GetAltitude(vertexIndex);
         decal.occupant->PlaceInOccupantManager(true);
         decal.occupant->SetPosition(&position);
         decals[decalIndex] = decal;

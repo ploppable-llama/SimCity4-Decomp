@@ -321,13 +321,13 @@ public:
 	cRZIniFile_008F6E9A(const cRZString &path);      // 0x0091CEE3
 	virtual ~cRZIniFile_008F6E9A();                  // 0x0091CDE3
 	virtual void v1_008F6E9A(); virtual void v2_008F6E9A(); virtual void v3(); virtual void v4(); virtual void v5_008F6E9A();
-	virtual bool GetString_008F6E9A(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
+	virtual bool ReadEntry_008F6E9A(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
 	virtual void v7_008F6E9A();
-	virtual uint32_t GetBinary_008F6E9A(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary_008F6E9A(const cRZString &section, const cRZString &key, void *data, uint32_t size);   // 0x0091C84F
-	virtual bool SetString_008F6E9A(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
+	virtual uint32_t ReadBinaryEntry_008F6E9A(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry_008F6E9A(const cRZString &section, const cRZString &key, void *data, uint32_t size);   // 0x0091C84F
+	virtual bool WriteEntry_008F6E9A(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
 	virtual void v11_008F6E9A();
-	virtual bool SetBinary_008F6E9A(const cRZString &section, const cRZString &key, const void *data, uint32_t size);   // 0x0091C722
+	virtual bool WriteBinaryEntry_008F6E9A(const cRZString &section, const cRZString &key, const void *data, uint32_t size);   // 0x0091C722
 private:
 	uint8_t data[0x3c - 4];
 };

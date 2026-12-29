@@ -34,7 +34,7 @@ int FUN_005fae50(...);
 int FUN_005faef0(...);
 int FUN_005fafc0(...);
 void __fastcall FUN_005fb020(int param_1, int _edx, int *param_2);
-void __fastcall FUN_005fb070(int *param_1, int _edx, int param_2);
+void __fastcall SetCursor_005FB070(int *param_1, int _edx, int param_2);
 void __fastcall FUN_005fb0c0(int param_1);
 void __fastcall FUN_005fb0e0(int *param_1);
 int FUN_005fb100(...);
@@ -194,7 +194,7 @@ struct V5_005FB070 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_005FB070*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$005FB070")
-void __fastcall FUN_005fb070(int *param_1, int _edx, int param_2)
+void __fastcall SetCursor_005FB070(int *param_1, int _edx, int param_2)
 {
 
   int *piVar1;

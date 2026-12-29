@@ -33,10 +33,10 @@ struct BS {
     void FUN_00769890(uint);
     void FUN_007696d0();
     void FUN_00769660(char);
-    char FUN_00769920(void* a1, Msg* m);
+    char DoWinProcMessage(void* a1, Msg* m);
 };
 #pragma code_seg(".text$00769920")
-char BS::FUN_00769920(void* a1, Msg* m)
+char BS::DoWinProcMessage(void* a1, Msg* m)
 {
     if (m->type == 3) {
         if (!FUN_0043f530(m)) return 1;

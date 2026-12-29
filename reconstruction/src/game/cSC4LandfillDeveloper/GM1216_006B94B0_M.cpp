@@ -290,7 +290,7 @@ void __fastcall FUN_006b7640(undefined4 *arg1);
 void __stdcall FUN_006b7760(int arg1, int _edx, int arg2, uint arg3, undefined4 arg4);
 undefined4  FUN_006b7870(...);
 undefined4 __fastcall FUN_006b7890(undefined4 arg1, int _edx, byte arg2);
-uint __fastcall FUN_006b8510(int arg1, int _edx, int *arg2);
+uint __fastcall Init_006B8510(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_006b8a40(undefined4 *arg1, int _edx, byte arg2);
 uint  FUN_006b8a70(int *arg1);
 undefined4 *  FUN_006b8ad0(...);

@@ -392,8 +392,8 @@ public:
 
 	// new virtuals (primary vtable, slots 13-19)
 	virtual void SetField64(cIGZService0054B7D5 *v);
-	virtual void SetMessageServer(cMsgServer *server) { messages = server; }
-	virtual bool GetByte89();
+	virtual void SetSoundSystem(cMsgServer *server) { messages = server; }
+	virtual bool IsFading();
 	virtual bool SetupDiskStations();
 	virtual bool DoesAtLeastOneSoundEntryExistForTheGivenDirectory(const cRZString &dir);
 	virtual bool GetLanguageDirectoryName(u32 lang, cRZString *out);
@@ -754,7 +754,7 @@ bool cRZRadio::OnIdle()
 	if (on && !stations.empty())
 	{
 		NotifyChanged();
-		if (!b70 && !GetByte89())
+		if (!b70 && !IsFading())
 		{
 			if (b71)
 			{
@@ -799,7 +799,7 @@ bool cRZRadio::IsPlaying()
 }
 
 #pragma code_seg(".text$008D366C")
-bool cRZRadio::GetByte89()
+bool cRZRadio::IsFading()
 {
 	return b89;
 }

@@ -26,10 +26,10 @@ struct Self544_00544060 {
   char pad_0xad128[0x19c];
   int m2c4;
   void FUN_0050e620_00544060(Model544_00544060* m, Key544_00544060* k);
-  char FUN_00544060(float dt);
+  char DoArrestTick(float dt);
 };
 #pragma code_seg(".text$00544060")
-char Self544_00544060::FUN_00544060(float dt)
+char Self544_00544060::DoArrestTick(float dt)
 {
     Timer544_00544060* o = vb8[-1];
     if (o->t > 0.0f)

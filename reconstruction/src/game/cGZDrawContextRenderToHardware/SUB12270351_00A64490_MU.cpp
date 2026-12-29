@@ -17,7 +17,7 @@ public:
 	virtual void vfn_0x0c_00A64490(); virtual void vfn_0x10_00A64490(); virtual void vfn_0x14_00A64490();
 	virtual void vfn_0x18_00A64490(); virtual void vfn_0x1c_00A64490(); virtual void vfn_0x20_00A64490();
 	virtual void vfn_0x24_00A64490(); virtual void vfn_0x28_00A64490();
-	virtual void GetArea(cRZRect &area);   // +0x2C
+	virtual void GetBufferArea(cRZRect &area);   // +0x2C
 };
 
 // rounds x + 0.5 down (12582912 = 1.5 * 2^23)
@@ -92,7 +92,7 @@ bool cGZDrawContextRenderToHardware_00A64490::SetBltSource(cIGZUnknown *source, 
 			this->scaleY = scaleY;
 			this->scaled = fabsf(this->scaleX - 1.0f) + fabsf(this->scaleY - 1.0f) > 1e-5f;
 			cRZRect src;
-			image->GetArea(src);
+			image->GetBufferArea(src);
 			if (this->scaled)
 			{
 				area.left = RoundUp_00A64490(src.left * this->scaleX - 0.5f);

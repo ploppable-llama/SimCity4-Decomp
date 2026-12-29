@@ -24,14 +24,14 @@ public:
 	virtual void vfn_0x60_00660E60(); virtual void vfn_0x64_00660E60(); virtual void vfn_0x68_00660E60(); virtual void vfn_0x6c_00660E60();
 	virtual void vfn_0x70_00660E60(); virtual void vfn_0x74_00660E60(); virtual void vfn_0x78_00660E60(); virtual void vfn_0x7c_00660E60();
 	virtual void vfn_0x80_00660E60(); virtual void vfn_0x84_00660E60();
-	virtual void GetCursorPosition(cIGZWin *win, int *x, int *z);   // +0x88
+	virtual void GetCursorRelativePosition(cIGZWin *win, int *x, int *z);   // +0x88
 };
 class cIGZWin
 {
 public:
 	virtual void vfn_0x00_00660E60(); virtual void vfn_0x04_00660E60(); virtual void vfn_0x08_00660E60(); virtual void vfn_0x0c_00660E60();
 	virtual void vfn_0x10_00660E60(); virtual void vfn_0x14_00660E60();
-	virtual cIGZWinMgr *GetWinMgr();   // +0x18
+	virtual cIGZWinMgr *GetWindowManager();   // +0x18
 };
 class cISC4View3DWin_00660E60
 {
@@ -73,7 +73,7 @@ public:
 	__forceinline void RefreshPiece_00660E60()
 	{
 		int x, z;
-		view->AsIGZWin()->GetWinMgr()->GetCursorPosition(view->AsIGZWin(), &x, &z);
+		view->AsIGZWin()->GetWindowManager()->GetCursorRelativePosition(view->AsIGZWin(), &x, &z);
 		cursorID = 0x501502f9;
 		OnMouseMove_00660E60(x, z, 0);
 	}

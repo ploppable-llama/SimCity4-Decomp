@@ -409,7 +409,7 @@ public:
 	virtual void vfn_0x7c_0066C180();
 	virtual void vfn_0x80_0066C180();
 	virtual void vfn_0x84_0066C180();
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);   // 0x88
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue);   // 0x88
 };
 class cIGZFramework : public cIGZUnknown
 {
@@ -464,7 +464,7 @@ void cSCGeneralResponseCurveEntryView_0066C180::UpdateCurveDisplay()
 		plot->vfn_0x1c(0x2b, -1);
 		{
 			cGraphicSystemServicePtr_0066C180 graphics;
-			plot->vfn_0x24(graphics->MakeColor(0, 0, 0), -1);
+			plot->vfn_0x24(graphics->ConvertRGBValueToNative(0, 0, 0), -1);
 		}
 		float minX, minY, maxX, maxY;
 		if (mPoints.size() == 0)

@@ -44,7 +44,7 @@ struct cISC4Lot_006C27E0
     virtual void vfn_0xac_006C27E0(); virtual void vfn_0xb0_006C27E0(); virtual void vfn_0xb4_006C27E0(); virtual void vfn_0xb8_006C27E0(); virtual void vfn_0xbc_006C27E0();
     virtual void vfn_0xc0_006C27E0(); virtual void vfn_0xc4_006C27E0(); virtual void vfn_0xc8_006C27E0(); virtual void vfn_0xcc_006C27E0(); virtual void vfn_0xd0_006C27E0();
     virtual void vfn_0xd4_006C27E0(); virtual void vfn_0xd8_006C27E0(); virtual void vfn_0xdc_006C27E0();
-    virtual unsigned short GetCapacity_006C27E0(unsigned developerType); // +0xE0
+    virtual unsigned short GetTravelPopulation_006C27E0(unsigned developerType); // +0xE0
     virtual void vfn_0xe4_006C27E0(); virtual void vfn_0xe8_006C27E0();
     virtual int vfn_0xec_006C27E0();
 };
@@ -75,7 +75,7 @@ extern cTrafficShares_006C27E0 *gTrafficShares_006C27E0;
 struct cISC4TrafficSource_006C27E0
 {
     virtual void vfn_0x00_006C27E0(); virtual void vfn_0x04_006C27E0(); virtual void vfn_0x08_006C27E0(); virtual void vfn_0x0c_006C27E0();
-    virtual void UpdateTrips();                            // +0x10
+    virtual void UpdateTrafficVolume();                            // +0x10
 };
 // codegen-only: __forceinline on the three rounding helpers, the original has no calls for them and plain inline leaves some
 __forceinline int RoundToInt_006C27E0(float value)
@@ -103,14 +103,14 @@ struct cSC4LotBase_006C27E0 : cISC4Lot_006C27E0 { char pad_0x04[0x18]; };
 class cSC4Lot_006C27E0 : public cSC4LotBase_006C27E0, public cISC4TrafficSource_006C27E0
 {
 public:
-    virtual void UpdateTrips();
+    virtual void UpdateTrafficVolume();
 
     char pad_0x20[0x84 - 0x20];
     TripList_006C27E0 trips;                        // +0x84
     unsigned char wealthRoll;              // +0x88
 };
 #pragma code_seg(".text$006C27E0")
-void cSC4Lot_006C27E0::UpdateTrips()
+void cSC4Lot_006C27E0::UpdateTrafficVolume()
 {
     int x, z;
     GetLocation_006C27E0(x, z);
@@ -127,10 +127,10 @@ void cSC4Lot_006C27E0::UpdateTrips()
             float rate = gTrafficRates_006C27E0->GetTripRate(x, z).value;
             purpose = 0;
             int wealth = 1;
-            unsigned short residents = GetCapacity_006C27E0(0x1010);
+            unsigned short residents = GetTravelPopulation_006C27E0(0x1010);
             if (residents == 0)
             {
-                residents = GetCapacity_006C27E0(0x1020);
+                residents = GetTravelPopulation_006C27E0(0x1020);
                 if (residents > 0)
                 {
                     purpose = 1;
@@ -138,7 +138,7 @@ void cSC4Lot_006C27E0::UpdateTrips()
                 }
                 if (residents == 0)
                 {
-                    residents = GetCapacity_006C27E0(0x1030);
+                    residents = GetTravelPopulation_006C27E0(0x1030);
                     if (residents > 0)
                     {
                         purpose = 2;
@@ -183,7 +183,7 @@ void cSC4Lot_006C27E0::UpdateTrips()
         if (vfn_0x94_006C27E0())
         {
             cTrafficShares_006C27E0 *source = gTrafficShares_006C27E0;
-            float jobs = (float)(int)(GetCapacity_006C27E0(0x4400) + GetCapacity_006C27E0(0x4300) + GetCapacity_006C27E0(0x4200) + GetCapacity_006C27E0(0x4100));
+            float jobs = (float)(int)(GetTravelPopulation_006C27E0(0x4400) + GetTravelPopulation_006C27E0(0x4300) + GetTravelPopulation_006C27E0(0x4200) + GetTravelPopulation_006C27E0(0x4100));
             total = counts[2] = CeilToInt_006C27E0(source->GetTripsPerJob() * jobs);
         }
         break;

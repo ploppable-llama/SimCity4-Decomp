@@ -28,7 +28,7 @@ struct X7_007EBD70 {
 struct P0_007EBD70 {
     D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
     D(20) D(21) D(22) D(23)
-    virtual Y7_007EBD70 *GetY_007EBD70();                // +0x60
+    virtual Y7_007EBD70 *GetCurrentViewInputControl_007EBD70();                // +0x60
     D(25)
     virtual void M68_007EBD70(int);             // +0x68
     virtual void M6C_007EBD70(int);             // +0x6c
@@ -59,13 +59,13 @@ bool cSC4View3DWin_007EBD70::InvokeCatalogItemCommand(X7_007EBD70 *x, int mode)
 {
     if (x)
         x->M28(this);
-    YAR_007EBD70 y(GetY_007EBD70());
+    YAR_007EBD70 y(GetCurrentViewInputControl_007EBD70());
     F7E8090_007EBD70(y.p, x);
     if (mode == 1)
         M68_007EBD70(0);
     else if (mode == 2)
         M6C_007EBD70(0);
-    y = GetY_007EBD70();
+    y = GetCurrentViewInputControl_007EBD70();
     if (y.p) {
         y.p->M58();
         y.p->M60();

@@ -31,7 +31,7 @@ public:
 	V4 V1
 	virtual int FindState_0052FF60(int state);                         // +0xe4
 	V16 V16 V4 V4 V4
-	virtual void NotifyCallbacks_0052FF60(int event, int data);        // +0x198
+	virtual void SendCallbackMessage_0052FF60(int event, int data);        // +0x198
 	V64 V16 V4 V4 V1 V1 V1
 	virtual void ShowEmergencyLights_0052FF60(bool on);                // +0x308
 	void SendPathBlockedMessage_0052FF60();
@@ -45,7 +45,7 @@ void cSC4EmergencyVehicle_0052FF60::SetDispatchState(int newState)
 	if (mDispatchState == newState || FindState_0052FF60(0x10))
 		return;
 	mDispatchState = newState;
-	NotifyCallbacks_0052FF60(7, GetDispatchState_0052FF60());
+	SendCallbackMessage_0052FF60(7, GetDispatchState_0052FF60());
 	cIGZMessageServer_0052FF60 *messages = DAT_00b43cb8_0052FF60;
 	switch (newState)
 	{

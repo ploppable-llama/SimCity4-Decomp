@@ -2,12 +2,12 @@
 #include <string.h>
 struct cIGZOStream_006DB090 {
     virtual void a0_006DB090(); virtual void a1_006DB090(); virtual void a2(); virtual void a3_006DB090(); virtual void a4_006DB090();
-    virtual void WriteUint8(unsigned char v);
+    virtual void SetUint8(unsigned char v);
     virtual void a6_006DB090();
-    virtual void WriteUint16(unsigned short v);
-    virtual void WriteSint32(int v);
-    virtual void WriteUint32(unsigned v);
-    virtual void WriteUint64(unsigned __int64 v);
+    virtual void SetUint16(unsigned short v);
+    virtual void SetSint32(int v);
+    virtual void SetUint32(unsigned v);
+    virtual void SetSint64(unsigned __int64 v);
 };
 struct cIGZUnknownS_006DB090 { virtual bool QI_006DB090(unsigned id, void** pp); virtual void AddRef(); virtual void Release(); };
 bool G172W_005D99A0_006DB090(cIGZOStream_006DB090* s, cIGZUnknownS_006DB090* u);
@@ -33,18 +33,18 @@ struct cSC4PlumbingSimulator_006DB090 : PrimBase_006DB090, SerBase_006DB090 {
 #pragma code_seg(".text$006DB090")
 bool cSC4PlumbingSimulator_006DB090::Write(cIGZOStream_006DB090* s)
 {
-    s->WriteUint16(4);
+    s->SetUint16(4);
     G172W_005D99A0_006DB090(s, m30);
     G172W_005D99A0_006DB090(s, m34);
-    s->WriteUint32(w);
-    s->WriteUint32(h);
+    s->SetUint32(w);
+    s->SetUint32(h);
     for (unsigned i = 0; i < w * h; i++)
-        s->WriteUint8(cells[i]);
-    s->WriteSint32(m9c);
-    s->WriteUint32(ma0);
-    s->WriteUint64(m148);
-    s->WriteUint32(plumbs.size());
-    s->WriteUint32(m198);
+        s->SetUint8(cells[i]);
+    s->SetSint32(m9c);
+    s->SetUint32(ma0);
+    s->SetSint64(m148);
+    s->SetUint32(plumbs.size());
+    s->SetUint32(m198);
     std::list<PlumbD_006DB090>::iterator e = plumbs.end();
     for (std::list<PlumbD_006DB090>::iterator it = plumbs.begin(); it != e; ++it)
         WritePlumb_006DB090(s, &*it);
@@ -57,18 +57,18 @@ bool cSC4PlumbingSimulator_006DB090::Write(cIGZOStream_006DB090* s)
     else
         WritePlumb_006DB090(s, m140);
     G143Out_006DB090(*s, *m144);
-    s->WriteUint64(m130);
-    s->WriteUint32(m174);
-    s->WriteUint32(m178);
-    s->WriteUint32(m17c);
+    s->SetSint64(m130);
+    s->SetUint32(m174);
+    s->SetUint32(m178);
+    s->SetUint32(m17c);
     std::list<PipeObj_006DB090*>::iterator pe = pipes.end();
     for (std::list<PipeObj_006DB090*>::iterator p = pipes.begin(); p != pe; ++p)
         G172W_005D99A0_006DB090(s, *p ? &(*p)->u : 0);
     G172W_005D99A0_006DB090(s, ma4);
-    s->WriteUint64(m110);
-    s->WriteUint64(m118);
-    s->WriteUint64(m120);
-    s->WriteUint64(m128);
+    s->SetSint64(m110);
+    s->SetSint64(m118);
+    s->SetSint64(m120);
+    s->SetSint64(m128);
     return true;
 }
 #pragma code_seg()

@@ -46,7 +46,7 @@ public:
 	virtual void vfn_0x24_0094286B() = 0; virtual void vfn_0x28_0094286B() = 0; virtual void vfn_0x2c_0094286B() = 0;
 	virtual void vfn_0x30_0094286B() = 0; virtual void vfn_0x34_0094286B() = 0; virtual void vfn_0x38_0094286B() = 0;
 	virtual void vfn_0x3c_0094286B() = 0; virtual void vfn_0x40_0094286B() = 0;
-	virtual bool WriteVoid(const void *data, uint32_t length) = 0;   // 0x44
+	virtual bool SetVoid(const void *data, uint32_t length) = 0;   // 0x44
 };
 
 // the key traits: a key is written as 0x%08x (the original calls this Sprintf through the vtable, unlike all
@@ -82,13 +82,13 @@ bool cGZPropertySetSerializerXml_0094286B::Write(cIGZOStream_0094286B *out, cIGZ
 		return false;
 	cRZString header;
 	header.Sprintf("<?xml version=\"%d.%d\"?>\n", 1, 0);
-	if (!out->WriteVoid(header.data(), header.Strlen()))
+	if (!out->SetVoid(header.data(), header.Strlen()))
 		return false;
 	cRZString name;
 	GetSetName_0094286B(&name, &key);
 	cRZString open;
 	open.Sprintf("<%s>\n", name.data());
-	if (!out->WriteVoid(open.data(), open.Strlen()))
+	if (!out->SetVoid(open.data(), open.Strlen()))
 		return false;
 	do
 	{
@@ -128,13 +128,13 @@ bool cGZPropertySetSerializerXml_0094286B::Write(cIGZOStream_0094286B *out, cIGZ
 		default:
 			return false;
 		}
-		if (!out->WriteVoid(indent_0094286B.data(), indent_0094286B.Strlen()) || !out->WriteVoid(head.data(), head.Strlen())
-			|| !out->WriteVoid(text.data(), text.Strlen()) || !out->WriteVoid(tail.data(), tail.Strlen()))
+		if (!out->SetVoid(indent_0094286B.data(), indent_0094286B.Strlen()) || !out->SetVoid(head.data(), head.Strlen())
+			|| !out->SetVoid(text.data(), text.Strlen()) || !out->SetVoid(tail.data(), tail.Strlen()))
 			return false;
 	} while (set->GetNext(&key, &value));
 	cRZString close;
 	close.Sprintf("</%s>\n", name.data());
-	if (!out->WriteVoid(close.data(), close.Strlen()))
+	if (!out->SetVoid(close.data(), close.Strlen()))
 		return false;
 	return true;
 }

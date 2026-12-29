@@ -25,7 +25,7 @@ struct cS3DVector3_00568570 {
 struct cCellRect_00568570 { long left, top, right, bottom; };
 struct cISC4Occupant_00568570 { V4 V4 V1 V1 V1 virtual void GetBoundingCityCells(cCellRect_00568570 *bounds); };                    // +0x2c
 struct cISC4WaterMap_00568570 { V4 V4 V4 V1 virtual bool IsWaterCell(long cellX, long cellZ); };                           // +0x34
-struct cISTETerrain_00568570 { V16 V4 V4 V1 V1 V1 virtual void GetNormal(float x, float z, cS3DVector3_00568570 *normal); };   // +0x6c
+struct cISTETerrain_00568570 { V16 V4 V4 V1 V1 V1 virtual void GetLerpedNormal(float x, float z, cS3DVector3_00568570 *normal); };   // +0x6c
 extern cISC4WaterMap_00568570 *g_b43cf0_00568570;
 extern cISTETerrain_00568570 *g_b43cf4_00568570;
 struct cSC4Watercraft_00568570 {
@@ -80,7 +80,7 @@ void cSC4Watercraft_00568570::Crash_DetermineCase()
     {
         cS3DVector3_00568570 backward = -heading;
         cS3DVector3_00568570 normal;
-        g_b43cf4_00568570->GetNormal(position.x, position.z, &normal);
+        g_b43cf4_00568570->GetLerpedNormal(position.x, position.z, &normal);
         backward.Normalize();
         normal.Normalize();
         if (acos(normal.Dot(backward)) > maxCrashAngle)

@@ -1,5 +1,5 @@
 // flags: o1
-// cNotifierF31::Slot5 (class name from dec/f31_ntf.cpp). Stand-in interfaces are
+// cNotifierF31::Shutdown (class name from dec/f31_ntf.cpp). Stand-in interfaces are
 // padded to the slots the body calls.
 #include <stddef.h>
 
@@ -84,7 +84,7 @@ extern "C" IH11Svc2 *H11GetSvc913C46();
 class cNotifierF31
 {
 public:
-	bool Slot5();   // 0x009D987A
+	bool Shutdown();   // 0x009D987A
 
 protected:
 	void *vptr;
@@ -93,7 +93,7 @@ protected:
 };
 
 #pragma code_seg(".text$009D987A")
-bool cNotifierF31::Slot5()
+bool cNotifierF31::Shutdown()
 {
 	if (!b08)
 		return true;

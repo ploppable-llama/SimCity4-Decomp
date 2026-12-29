@@ -152,12 +152,12 @@ class cIGZLanguageManager_0044CE40 : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40();
 	virtual void SetCurrentLanguage(uint32_t language);   // +0x20
-	virtual bool IsLanguageSupported(uint32_t language);   // +0x24
-	virtual uint32_t GetDefaultLanguage();   // +0x28
+	virtual bool CanSwitchToLanguage(uint32_t language);   // +0x24
+	virtual uint32_t GetCurrentSystemLanguage();   // +0x28
 	virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40(); virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40();
 	virtual void vfn_0x44_0044CE40();
-	virtual bool GetLanguageFromName(const cIGZString &name, uint32_t &language);   // +0x48
-	virtual bool GetLanguageFromCode(const cIGZString &name, uint32_t &language);   // +0x4C
+	virtual bool GetLanguageIDFromLanguageEnglishName(const cIGZString &name, uint32_t &language);   // +0x48
+	virtual bool GetLanguageIDFromLanguageLocalName(const cIGZString &name, uint32_t &language);   // +0x4C
 };
 cIGZLanguageManager_0044CE40 *RZGetLanguageManager_0044CE40();                       // 0x00913D7A
 bool SC4GetSystemLanguage_0044CE40(uint32_t *language, uint32_t *region);   // 0x005FAEF0
@@ -180,7 +180,7 @@ class cIGZGraphicSystem : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40(); virtual void vfn_0x20_0044CE40();
 	virtual void vfn_0x24_0044CE40();
-	virtual void GetDisplayMode(sDisplayMode_0044CE40 &mode);   // +0x28
+	virtual void GetScreenMetrics(sDisplayMode_0044CE40 &mode);   // +0x28
 	virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40(); virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40();
 	virtual void vfn_0x44_0044CE40(); virtual void vfn_0x48_0044CE40(); virtual void vfn_0x4C_0044CE40(); virtual void vfn_0x50_0044CE40(); virtual void vfn_0x54_0044CE40(); virtual void vfn_0x58_0044CE40();
 	virtual void vfn_0x5C_0044CE40(); virtual void vfn_0x60_0044CE40(); virtual void vfn_0x64_0044CE40(); virtual void vfn_0x68_0044CE40(); virtual void vfn_0x6C_0044CE40(); virtual void vfn_0x70_0044CE40();
@@ -188,7 +188,7 @@ public:
 	virtual void vfn_0x8C_0044CE40(); virtual void vfn_0x90_0044CE40(); virtual void vfn_0x94_0044CE40(); virtual void vfn_0x98_0044CE40(); virtual void vfn_0x9C_0044CE40(); virtual void vfn_0xA0_0044CE40();
 	virtual void vfn_0xA4_0044CE40(); virtual void vfn_0xA8_0044CE40(); virtual void vfn_0xAC_0044CE40(); virtual void vfn_0xB0_0044CE40(); virtual void vfn_0xB4_0044CE40(); virtual void vfn_0xB8_0044CE40();
 	virtual void vfn_0xBC_0044CE40(); virtual void vfn_0xC0_0044CE40(); virtual void vfn_0xC4_0044CE40(); virtual void vfn_0xC8_0044CE40(); virtual void vfn_0xCC_0044CE40(); virtual void vfn_0xD0_0044CE40();
-	virtual void SetWindowMode(const sDisplayMode_0044CE40 &mode);   // +0xD4
+	virtual void PreInitSetDesiredGameResolution(const sDisplayMode_0044CE40 &mode);   // +0xD4
 	virtual void vfn_0xD8_0044CE40();
 	virtual void SetFullScreen(bool fullScreen);   // +0xDC
 };
@@ -232,13 +232,13 @@ public:
 	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40(); virtual void vfn_0x20_0044CE40();
 	virtual void vfn_0x24_0044CE40(); virtual void vfn_0x28_0044CE40(); virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40();
 	virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40(); virtual void vfn_0x44_0044CE40();
-	virtual void SetSoundEnabled_0044CE40(bool enable);   // +0x48
+	virtual void EnableFullGamePauseOnAppFocusLoss_0044CE40(bool enable);   // +0x48
 	virtual void vfn_0x4C_0044CE40(); virtual void vfn_0x50_0044CE40(); virtual void vfn_0x54_0044CE40(); virtual void vfn_0x58_0044CE40(); virtual void vfn_0x5C_0044CE40(); virtual void vfn_0x60_0044CE40();
 	virtual void vfn_0x64_0044CE40(); virtual void vfn_0x68_0044CE40(); virtual void vfn_0x6C_0044CE40(); virtual void vfn_0x70_0044CE40(); virtual void vfn_0x74_0044CE40(); virtual void vfn_0x78_0044CE40();
 	virtual void vfn_0x7C_0044CE40(); virtual void vfn_0x80_0044CE40();
-	virtual cISC4CheatManager_0044CE40 *GetCheatManager_0044CE40();   // +0x84
+	virtual cISC4CheatManager_0044CE40 *GetCheatCodeManager_0044CE40();   // +0x84
 	virtual void vfn_0x88_0044CE40(); virtual void vfn_0x8C_0044CE40(); virtual void vfn_0x90_0044CE40();
-	virtual cISC4ViewWindow_0044CE40 *GetViewWindow_0044CE40();   // +0x94
+	virtual cISC4ViewWindow_0044CE40 *GetCity_0044CE40();   // +0x94
 };
 
 struct cSC4Preferences_0044CE40
@@ -277,7 +277,7 @@ private:
 #pragma code_seg(".text$0044CE40")
 void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 {
-	SetSoundEnabled_0044CE40(mpPreferences->mSoundEnabled != 0);
+	EnableFullGamePauseOnAppFocusLoss_0044CE40(mpPreferences->mSoundEnabled != 0);
 	if (applySystemSettings)
 	{
 		mpPreferences->mFlag_0x4EB = false;
@@ -290,23 +290,23 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 			// a named language that is not supported, or none at all, falls back to the system's language
 			if (languageName_0044CE40.size() == 0)
 				goto useSystemLanguage;
-			if (languageManager->GetLanguageFromName(languageName_0044CE40, language))
+			if (languageManager->GetLanguageIDFromLanguageEnglishName(languageName_0044CE40, language))
 			{
-				if (!languageManager->IsLanguageSupported(language))
+				if (!languageManager->CanSwitchToLanguage(language))
 					goto useSystemLanguage;
 			}
-			else if (!languageManager->GetLanguageFromCode(languageName_0044CE40, language) || !languageManager->IsLanguageSupported(language))
+			else if (!languageManager->GetLanguageIDFromLanguageLocalName(languageName_0044CE40, language) || !languageManager->CanSwitchToLanguage(language))
 			{
 			useSystemLanguage:
-				if (!SC4GetSystemLanguage_0044CE40(&language, &region) || !languageManager->IsLanguageSupported(language))
+				if (!SC4GetSystemLanguage_0044CE40(&language, &region) || !languageManager->CanSwitchToLanguage(language))
 				{
-					language = languageManager->GetDefaultLanguage();
-					if (!languageManager->IsLanguageSupported(language))
+					language = languageManager->GetCurrentSystemLanguage();
+					if (!languageManager->CanSwitchToLanguage(language))
 					{
 						// (the binary tests `language`, not `candidate`)
 						for (uint32_t candidate = 1; candidate < 45; candidate++)
 						{
-							if (languageManager->IsLanguageSupported(language))
+							if (languageManager->CanSwitchToLanguage(language))
 							{
 								language = candidate;
 								break;
@@ -325,7 +325,7 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 		if (graphicSystem)
 		{
 			sDisplayMode_0044CE40 current;
-			graphicSystem->GetDisplayMode(current);
+			graphicSystem->GetScreenMetrics(current);
 			if (current.depth != 16 && current.depth != 32)
 				mpPreferences->mWindowed = true;
 			if (!mpPreferences->mWindowed && (current.width < mpPreferences->mWidth || current.height < mpPreferences->mHeight))
@@ -333,7 +333,7 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 			sDisplayMode_0044CE40 mode(mpPreferences->mWidth, mpPreferences->mHeight, mpPreferences->mDepth);
 			if ((mode.depth == 0 || !mpPreferences->mWindowed) && mode.depth != current.depth)
 				mode.depth = current.depth;
-			graphicSystem->SetWindowMode(mode);
+			graphicSystem->PreInitSetDesiredGameResolution(mode);
 			graphicSystem->SetFullScreen(!mpPreferences->mWindowed);
 
 			cIGZCursorTypeControl_0044CE40 *cursorControl;
@@ -361,7 +361,7 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 		}
 	}
 
-	cISC4ViewWindow_0044CE40 *viewWindow = GetViewWindow_0044CE40();
+	cISC4ViewWindow_0044CE40 *viewWindow = GetCity_0044CE40();
 	if (viewWindow)
 	{
 		cISC4View3D_0044CE40 *view = viewWindow->GetView3D();
@@ -377,7 +377,7 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 		}
 	}
 
-	cISC4CheatManager_0044CE40 *cheatManager = GetCheatManager_0044CE40();
+	cISC4CheatManager_0044CE40 *cheatManager = GetCheatCodeManager_0044CE40();
 	if (cheatManager)
 	{
 		cRZCmdLine_0044CE40 commandLine_0044CE40(*RZGetFramework()->CommandLine());

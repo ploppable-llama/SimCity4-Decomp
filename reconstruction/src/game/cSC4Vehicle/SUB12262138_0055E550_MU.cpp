@@ -111,7 +111,7 @@ class cISC4TrafficSimulator_0055E550
 {
 public:
 	V16 V4 V4 V1
-	virtual int GetCongestion(int kind, int cellX, int cellZ);              // +0x64
+	virtual int GetConnectionCount(int kind, int cellX, int cellZ);              // +0x64
 };
 extern cISC4NetworkManager_0055E550 *DAT_00b43d54_0055E550;
 extern cISC4City_0055E550 *DAT_00b43cec_0055E550;
@@ -131,17 +131,17 @@ class cSC4Vehicle_0055E550
 {
 public:
 	V16
-	virtual void SetPosition_0055E550(const cS3DVector3_0055E550 *position, const cS3DVector3_0055E550 *direction);   // +0x40
+	virtual void MoveTo_0055E550(const cS3DVector3_0055E550 *position, const cS3DVector3_0055E550 *direction);   // +0x40
 	V4 V4 V4 V1 V1
-	virtual bool HasFlag_0055E550(int flag);                               // +0x7c
+	virtual bool CheckAutomataFlag_0055E550(int flag);                               // +0x7c
 	V1 V1
-	virtual float GetSpeed_0055E550();                                     // +0x88
+	virtual float GetCurrentSpeed_0055E550();                                     // +0x88
 	V1
 	virtual void SetSpeed_0055E550(float speed, float step);               // +0x90
 	V16
-	virtual void Remove();                                        // +0xd4
+	virtual void PopState();                                        // +0xd4
 	V1 V1
-	virtual cPullOverState_0055E550 *GetPullOverState_0055E550();                   // +0xe0
+	virtual cPullOverState_0055E550 *GetState_0055E550();                   // +0xe0
 
 	bool DoPullOverTick(float elapsed);
 
@@ -158,9 +158,9 @@ public:
 #pragma code_seg(".text$0055E550")
 bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 {
-	if (HasFlag_0055E550(1))
+	if (CheckAutomataFlag_0055E550(1))
 		return true;
-	cPullOverState_0055E550 *state = GetPullOverState_0055E550();
+	cPullOverState_0055E550 *state = GetState_0055E550();
 	if (state->time == 0.0f)
 	{
 		SetSpeed_0055E550(0.25f * 0.01666667f, 1.0f);
@@ -184,7 +184,7 @@ bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 	{
 		if (state->time < 1000.0f)
 		{
-			float step = GetSpeed_0055E550() * elapsed;
+			float step = GetCurrentSpeed_0055E550() * elapsed;
 			if (step > 0.0f)
 			{
 				cS3DVector3_0055E550 sideStep = state->side;
@@ -198,7 +198,7 @@ bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 				if (!IsNaN_0055E550(newDirection.y))
 					direction = newDirection;
 				position = newPosition;
-				SetPosition_0055E550(&newPosition, &newDirection);
+				MoveTo_0055E550(&newPosition, &newDirection);
 			}
 			field_0x94 = 0;
 			state->time += elapsed;
@@ -207,14 +207,14 @@ bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 		else
 		{
 			direction = state->along;
-			SetPosition_0055E550(0, &direction);
+			MoveTo_0055E550(0, &direction);
 			int cellX = 0;
 			int cellZ = 0;
 			DAT_00b43cec_0055E550->PositionToCell(position.x, position.z, cellX, cellZ);
-			if (DAT_00b43da8_0055E550->GetCongestion(1, cellX, cellZ) > 3)
-				Remove();
+			if (DAT_00b43da8_0055E550->GetConnectionCount(1, cellX, cellZ) > 3)
+				PopState();
 			if (!state->road->ContainsPoint(position, 0))
-				Remove();
+				PopState();
 		}
 	}
 	state->time += elapsed;

@@ -21,10 +21,10 @@ struct S_4B0A00_004B0A00 {
     char pad_u1[0x24];
     std::hash_map<unsigned, LA_4B0A00_004B0A00> m;
     void FUN_004ae850_004B0A00(unsigned, Lt_4B0A00_004B0A00 *, bool);
-    void FUN_004b0a00(Occ_4B0A00_004B0A00 *o);
+    void SwitchStoplightStates(Occ_4B0A00_004B0A00 *o);
 };
 #pragma code_seg(".text$004B0A00")
-void S_4B0A00_004B0A00::FUN_004b0a00(Occ_4B0A00_004B0A00 *o)
+void S_4B0A00_004B0A00::SwitchStoplightStates(Occ_4B0A00_004B0A00 *o)
 {
     if (!o)
     {

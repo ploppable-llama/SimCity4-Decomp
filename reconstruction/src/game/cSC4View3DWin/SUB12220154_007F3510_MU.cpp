@@ -92,11 +92,11 @@ class cSC4View3DWin_007F3510
 {
 public:
 	SLOT4_007F3510(0) SLOT4_007F3510(1) SLOT4_007F3510(2) SLOT4_007F3510(3) SLOT_007F3510(40) SLOT_007F3510(44) SLOT_007F3510(48)
-	virtual void SetOccupantFilter_007F3510(cISC4OccupantFilter_007F3510 **filter);   // +0x4c
+	virtual void SetCurrentViewFilterInfo_007F3510(cISC4OccupantFilter_007F3510 **filter);   // +0x4c
 	SLOT4_007F3510(5) SLOT_007F3510(60)
-	virtual void AddViewInputControl_007F3510(cISC4ViewInputControl_007F3510 *control, int mode);   // +0x64
+	virtual void SetCurrentViewInputControl_007F3510(cISC4ViewInputControl_007F3510 *control, int mode);   // +0x64
 	SLOT_007F3510(68) SLOT_007F3510(6c) SLOT4_007F3510(7) SLOT4_007F3510(8) SLOT4_007F3510(9) SLOT_007F3510(a0) SLOT_007F3510(a4) SLOT_007F3510(a8) SLOT_007F3510(ac) SLOT_007F3510(b0)
-	virtual void ShowMessage_007F3510(const char *text);        // +0xb4
+	virtual void SetErrorReportString_007F3510(const char *text);        // +0xb4
 	char pad_0x04[0xec];
 	cSC4CameraControl_007F3510 *cameraControl;                  // +0xf0
 	char pad_0xf4[0x30];
@@ -127,7 +127,7 @@ bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments
 			SetRenderProperty_007F3510(arguments->GetArgument(1), cRZString());
 			return true;
 		}
-		ShowMessage_007F3510("Cheat code usage: renderprop <property name> [0|1] [true|false]");
+		SetErrorReportString_007F3510("Cheat code usage: renderprop <property name> [0|1] [true|false]");
 		return false;
 	case 0x8ab730ae:
 		field_0x126 = true;
@@ -163,7 +163,7 @@ bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments
 			filter->field_0x0c = !old->field_0x0c;
 		}
 		current = filter;
-		SetOccupantFilter_007F3510(&current);
+		SetCurrentViewFilterInfo_007F3510(&current);
 		break;
 	}
 	case 0xaa7a2746:
@@ -179,31 +179,31 @@ bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments
 			filter->field_0x0c = old->field_0x0c;
 		}
 		current = filter;
-		SetOccupantFilter_007F3510(&current);
+		SetCurrentViewFilterInfo_007F3510(&current);
 		break;
 	}
 	case 0x8973a69c:
 	{
 		cRZAutoRefCount<cISC4ViewInputControl_007F3510> control(new cViewInputControl0x88_007F3510);
-		AddViewInputControl_007F3510(control, 2);
+		SetCurrentViewInputControl_007F3510(control, 2);
 		return true;
 	}
 	case 0x4ac096c6:
 	{
 		cRZAutoRefCount<cISC4ViewInputControl_007F3510> control(new cViewInputControl0x158_007F3510(0, 0, 0, 0));
-		AddViewInputControl_007F3510(control, 2);
+		SetCurrentViewInputControl_007F3510(control, 2);
 		return true;
 	}
 	case 0x4ac096ca:
 	{
 		cRZAutoRefCount<cISC4ViewInputControl_007F3510> control(new cViewInputControl0x158_007F3510(1, 0, 0, 0));
-		AddViewInputControl_007F3510(control, 2);
+		SetCurrentViewInputControl_007F3510(control, 2);
 		return true;
 	}
 	case 0x0bfd8064:
 	{
 		cRZAutoRefCount<cISC4ViewInputControl_007F3510> control(new cViewInputControl0x38_007F3510);
-		AddViewInputControl_007F3510(control, 2);
+		SetCurrentViewInputControl_007F3510(control, 2);
 		return true;
 	}
 	case 0x6976afa0:

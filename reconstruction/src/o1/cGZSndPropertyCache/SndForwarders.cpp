@@ -22,15 +22,15 @@ public:
 class cFwd : public cITarget
 {
 public:
-	bool F969F31(uint32_t a1, uint32_t a2);
+	bool RemoveInstanceProperty(uint32_t a1, uint32_t a2);
 	bool F969F64(uint32_t a1, uint32_t a2);
 	bool F969F98(uint32_t a1, uint32_t a2);
 	bool F969FAD(uint32_t a1);
-	bool F969FBE(uint32_t a1);
+	bool RemoveGlobalProperty(uint32_t a1);
 };
 
 #pragma code_seg(".text$00969F31")
-bool cFwd::F969F31(uint32_t a1, uint32_t a2)
+bool cFwd::RemoveInstanceProperty(uint32_t a1, uint32_t a2)
 {
 	bool r = v10(0xCC3014EE, a2);
 	v17(0xCA232CF2, a2, a1, 0, 0);
@@ -58,7 +58,7 @@ bool cFwd::F969FAD(uint32_t a1)
 }
 
 #pragma code_seg(".text$00969FBE")
-bool cFwd::F969FBE(uint32_t a1)
+bool cFwd::RemoveGlobalProperty(uint32_t a1)
 {
 	v10(0xCC3014EE, a1);
 	v17(0xCA232CFF, a1, 0, 0, 0);

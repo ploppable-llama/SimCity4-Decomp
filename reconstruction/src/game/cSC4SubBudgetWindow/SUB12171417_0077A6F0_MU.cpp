@@ -26,7 +26,7 @@ public:
 	virtual void vfn_0xcc_0077A6F0(); virtual void vfn_0xd0_0077A6F0();
 	virtual void SetSize(uint32_t w, uint32_t h);              // 0xd4
 	virtual void vfn_0xd8_0077A6F0(); virtual void vfn_0xdc_0077A6F0();
-	virtual void MoveTo(int x, int y);                         // 0xe0
+	virtual void GZWinMoveTo(int x, int y);                         // 0xe0
 };
 
 // object fetched from the framework COM by class id 0x4386d516 / iid 0x5386d516
@@ -102,7 +102,7 @@ void cSC4SubBudgetWindow_0077A6F0::SetupWindowBig(cIGZWin* w, uint32_t a, uint32
     }
     { cIGZWin* parent = win; curY += GetBudgetSegment_0077A6F0(0x140155d7, 0, curY, parent); }
     w->SetSize(width, curY);
-    w->MoveTo((w->GetParentWin()->GetW() - w->GetW()) / 2, (w->GetParentWin()->GetH() - w->GetH()) / 2);
+    w->GZWinMoveTo((w->GetParentWin()->GetW() - w->GetW()) / 2, (w->GetParentWin()->GetH() - w->GetH()) / 2);
     win->SetSize(width, curY);
     view = 0;
     cIGZCOM* com = RZGetFramework_COM_0077A6F0();

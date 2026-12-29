@@ -126,10 +126,10 @@ public:
 	virtual void vfn_0x13c_00729900(); virtual void vfn_0x140_00729900(); virtual void vfn_0x144_00729900(); virtual void vfn_0x148_00729900();
 	virtual void vfn_0x14c_00729900(); virtual void vfn_0x150_00729900(); virtual void vfn_0x154_00729900(); virtual void vfn_0x158_00729900();
 	virtual void vfn_0x15c_00729900(); virtual void vfn_0x160_00729900();
-	virtual float GetSizeX();   // +0x164
-	virtual float GetSizeZ();   // +0x168
-	virtual float GetCellSizeX();   // +0x16c
-	virtual float GetCellSizeZ();   // +0x170
+	virtual float SizeX();   // +0x164
+	virtual float SizeZ();   // +0x168
+	virtual float CellWidthX();   // +0x16c
+	virtual float CellWidthZ();   // +0x170
 };
 class cISC4WeatherSimulator_00729900 : public cIGZUnknown
 {
@@ -253,16 +253,16 @@ bool cSC4WeatherSimulator_00729900::Init()
 		}
 		if (!isLoaded)
 		{
-			citySizeX = city->GetSizeX();
-			citySizeZ = city->GetSizeZ();
+			citySizeX = city->SizeX();
+			citySizeZ = city->SizeZ();
 			columnCount = (int)(citySizeX * 0.0625f);
 			rowCount = (int)(citySizeZ * 0.0625f);
 			columnSize = 16.0f;
 			rowSize = 16.0f;
 			inverseColumnSize = 0.0625f;
 			inverseRowSize = 0.0625f;
-			cellsPerColumn = (int)(columnSize / city->GetCellSizeX());
-			cellsPerRow = (int)(rowSize / city->GetCellSizeZ());
+			cellsPerColumn = (int)(columnSize / city->CellWidthX());
+			cellsPerRow = (int)(rowSize / city->CellWidthZ());
 			cellsPerUpdate = (rowCount * columnCount) / 8;
 			moisture.resize(columnCount, cGameVector_00729900<uint8_t>());
 			for (int x = 0, count = moisture.size(); x < count; x++)

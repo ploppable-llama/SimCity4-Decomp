@@ -8,7 +8,7 @@ struct cISC4Occupant_0058E260 : cIGZUnknown {
     virtual cISCPropertyHolder_0058E260* AsPropertyHolder();     // 0x18
     virtual void v1c_0058E260(); virtual void v20_0058E260(); virtual void v24_0058E260();
     virtual void GetBoundingBox(cS3DVector3_0058E260* mn, cS3DVector3_0058E260* mx);  // 0x28
-    virtual void GetOccupiedRect(int* r);               // 0x2c
+    virtual void GetBoundingCityCells(int* r);               // 0x2c
 };
 template <class T> struct cRZAutoRefCount {
     T* p;
@@ -65,7 +65,7 @@ void cSC4View_0058E260::AddOccupant(cISC4Occupant_0058E260* occ)
     occ->GetBoundingBox(&b.mn, &b.mx);
     float h = b.mx.y - b.mn.y;
     int r[4];
-    occ->GetOccupiedRect(r);
+    occ->GetBoundingCityCells(r);
     r[2]++;
     r[3]++;
     md98->Mark(1, r, h, 2);
@@ -126,7 +126,7 @@ public:
     virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
     virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c();
     virtual void va0();
-    virtual bool GetOccupantsInCellRect(OccupantList_00590380& list, const CellPoint_00590380& minCell, const CellPoint_00590380& maxCell, unsigned int typeFilter, int flags); // 0xa4
+    virtual bool GetOccupantsByStandardCityCells(OccupantList_00590380& list, const CellPoint_00590380& minCell, const CellPoint_00590380& maxCell, unsigned int typeFilter, int flags); // 0xa4
 };
 extern cISC4OccupantManager_00590380* DAT_00b43d0c;
 struct cISC4OccupantGrid_00590380 {
@@ -152,7 +152,7 @@ void cSC4View_00590380::DoOccupantInserted(cISC4Occupant_0058E260* occ)
     BBox_0058E260 b;
     occ->GetBoundingBox(&b.mn, &b.mx);
     int r[4];
-    occ->GetOccupiedRect(r);
+    occ->GetBoundingCityCells(r);
     r[2]++; r[3]++;
     r[0] -= 2; r[1] -= 2; r[2] += 2; r[3] += 2;
     md98->Invalidate(1, r);
@@ -169,7 +169,7 @@ void cSC4View_00590380::DoOccupantInserted(cISC4Occupant_0058E260* occ)
     h->next = h;
     h->prev = h;
     occupants.head = h;
-    DAT_00b43d0c->GetOccupantsInCellRect(occupants, minCell, maxCell, 0x278128a0, -1);
+    DAT_00b43d0c->GetOccupantsByStandardCityCells(occupants, minCell, maxCell, 0x278128a0, -1);
     for (OccupantNode_00590380* node = occupants.head->next; node != occupants.head; node = node->next) {
         AddOccupant(node->occupant);
         node->occupant->Release();

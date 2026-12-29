@@ -157,8 +157,8 @@ public:
 	virtual bool Equal(int a, int b);   // slot 36
 	virtual bool RawEqual(int a, int b);   // slot 37
 	virtual bool LessThan(int a, int b);   // slot 38
-	virtual int ToSint32(int idx);   // slot 39
-	virtual int ToUint32(int idx);   // slot 40
+	virtual int ToUint32(int idx);   // slot 39
+	virtual int ToSint32(int idx);   // slot 40
 	virtual double ToNumber(int idx);   // slot 41
 	virtual bool ToBoolean(int idx);   // slot 42
 	virtual const char * ToString(int idx);   // slot 43
@@ -179,14 +179,14 @@ public:
 	virtual void RawGet(int idx);   // slot 58
 	virtual void RawGetI(int idx, int n);   // slot 59
 	virtual void GetFunctionEnvironment(int idx);   // slot 60
-	virtual int GetMetatable(int idx);   // slot 61
+	virtual int GetMetaTable(int idx);   // slot 61
 	virtual void GetRegistryTable();   // slot 62
 	virtual void GetGlobalTable();   // slot 63
 	virtual void SetTable(int idx);   // slot 64
 	virtual void RawSet(int idx);   // slot 65
 	virtual void RawSetI(int idx, int n);   // slot 66
 	virtual void SetFunctionEnvironment(int idx);   // slot 67
-	virtual void SetMetatable(int idx);   // slot 68
+	virtual void SetMetaTable(int idx);   // slot 68
 	virtual void Call(int nargs, int nresults);   // slot 69
 	virtual int CallProtected(int nargs, int nresults, int errfunc, bool reset);   // slot 70
 	virtual int DoFile(const char *name);   // slot 71

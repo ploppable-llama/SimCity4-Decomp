@@ -12,8 +12,8 @@ struct cIGZOStream_004DC7A0 : cIGZUnknown {
     virtual bool SetUint64_004DC7A0(unsigned __int64);
     virtual bool SetFloat32_004DC7A0(float);
     virtual bool SetFloat64_004DC7A0(double);
-    virtual bool SetRZString_004DC7A0(void*);
-    virtual bool SetGZString_004DC7A0(void*);
+    virtual bool SetRZCharStr_004DC7A0(void*);
+    virtual bool SetGZStr_004DC7A0(void*);
     virtual bool SetGZSerializable_004DC7A0(void*);
     virtual bool SetVoid_004DC7A0(void*, unsigned long);
     virtual bool GetError();

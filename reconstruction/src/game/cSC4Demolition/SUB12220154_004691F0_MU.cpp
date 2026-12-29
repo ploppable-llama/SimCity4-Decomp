@@ -41,17 +41,17 @@ struct cSC4BaseOccupant_004691F0 : cSC4OccupantOwner_004691F0, cISC4Occupant_004
 struct cISC4PowerPoleOccupant_004691F0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_004691F0();
-	virtual int GetLineCount();   // +0x10
+	virtual int GetNumberOfConnections();   // +0x10
 	virtual void vfn_0x14_004691F0();
 	virtual void vfn_0x18(int value);   // +0x18
-	virtual cISC4Occupant_004691F0 *GetLine(int index);   // +0x1c
+	virtual cISC4Occupant_004691F0 *GetConnectionOccupant(int index);   // +0x1c
 	virtual void vfn_0x20_004691F0(); virtual void vfn_0x24_004691F0();
-	virtual __int64 GetDemolitionCost();   // +0x28
+	virtual __int64 GetCostOfDemolition();   // +0x28
 };
 struct cISC4NetworkOccupant_004691F0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_004691F0(); virtual void vfn_0x10(); virtual void vfn_0x14_004691F0(); virtual void vfn_0x18(); virtual void vfn_0x1c_004691F0(); virtual void vfn_0x20_004691F0(); virtual void vfn_0x24_004691F0(); virtual void vfn_0x28_004691F0(); virtual void vfn_0x2c_004691F0(); virtual void vfn_0x30_004691F0(); virtual void vfn_0x34_004691F0(); virtual void vfn_0x38_004691F0(); virtual void vfn_0x3c_004691F0(); virtual void vfn_0x40_004691F0(); virtual void vfn_0x44_004691F0(); virtual void vfn_0x48_004691F0(); virtual void vfn_0x4c_004691F0(); virtual void vfn_0x50_004691F0(); virtual void vfn_0x54_004691F0(); virtual void vfn_0x58_004691F0(); virtual void vfn_0x5c_004691F0(); virtual void vfn_0x60_004691F0(); virtual void vfn_0x64_004691F0(); virtual void vfn_0x68_004691F0(); virtual void vfn_0x6c_004691F0(); virtual void vfn_0x70_004691F0(); virtual void vfn_0x74_004691F0(); virtual void vfn_0x78_004691F0(); virtual void vfn_0x7c_004691F0(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88_004691F0(); virtual void vfn_0x8c_004691F0(); virtual void vfn_0x90_004691F0(); virtual void vfn_0x94_004691F0(); virtual void vfn_0x98_004691F0(); virtual void vfn_0x9c_004691F0(); virtual void vfn_0xa0_004691F0(); virtual void vfn_0xa4_004691F0(); virtual void vfn_0xa8_004691F0(); virtual void vfn_0xac_004691F0(); virtual void vfn_0xb0_004691F0(); virtual void vfn_0xb4_004691F0(); virtual void vfn_0xb8_004691F0(); virtual void vfn_0xbc_004691F0(); virtual void vfn_0xc0_004691F0(); virtual void vfn_0xc4_004691F0(); virtual void vfn_0xc8_004691F0(); virtual void vfn_0xcc_004691F0(); virtual void vfn_0xd0_004691F0(); virtual void vfn_0xd4_004691F0(); virtual void vfn_0xd8_004691F0(); virtual void vfn_0xdc_004691F0(); virtual void vfn_0xe0_004691F0(); virtual void vfn_0xe4_004691F0(); virtual void vfn_0xe8_004691F0(); virtual void vfn_0xec_004691F0(); virtual void vfn_0xf0_004691F0(); virtual void vfn_0xf4_004691F0(); virtual void vfn_0xf8_004691F0();
-	virtual __int64 GetDemolitionCost();   // +0xfc
+	virtual __int64 GetCostOfDemolition();   // +0xfc
 };
 struct cISC4LotManager_004691F0
 {
@@ -61,12 +61,12 @@ struct cISC4LotManager_004691F0
 struct cISC4FloraSimulator_004691F0
 {
 	virtual void vfn_0x00_004691F0(); virtual void vfn_0x04_004691F0(); virtual void vfn_0x08_004691F0(); virtual void vfn_0x0c_004691F0(); virtual void vfn_0x10(); virtual void vfn_0x14_004691F0(); virtual void vfn_0x18(); virtual void vfn_0x1c_004691F0(); virtual void vfn_0x20_004691F0(); virtual void vfn_0x24_004691F0(); virtual void vfn_0x28_004691F0(); virtual void vfn_0x2c_004691F0(); virtual void vfn_0x30_004691F0(); virtual void vfn_0x34_004691F0(); virtual void vfn_0x38_004691F0(); virtual void vfn_0x3c_004691F0(); virtual void vfn_0x40_004691F0(); virtual void vfn_0x44_004691F0(); virtual void vfn_0x48_004691F0(); virtual void vfn_0x4c_004691F0(); virtual void vfn_0x50_004691F0(); virtual void vfn_0x54_004691F0();
-	virtual __int64 GetDemolitionCost(cISC4Occupant_004691F0 *occupant, int value);   // +0x58
+	virtual __int64 GetCostOfOccupantDemolition(cISC4Occupant_004691F0 *occupant, int value);   // +0x58
 };
 struct cISC4City_004691F0
 {
 	virtual void vfn_0x00_004691F0(); virtual void vfn_0x04_004691F0(); virtual void vfn_0x08_004691F0(); virtual void vfn_0x0c_004691F0(); virtual void vfn_0x10(); virtual void vfn_0x14_004691F0(); virtual void vfn_0x18(); virtual void vfn_0x1c_004691F0(); virtual void vfn_0x20_004691F0(); virtual void vfn_0x24_004691F0(); virtual void vfn_0x28_004691F0(); virtual void vfn_0x2c_004691F0(); virtual void vfn_0x30_004691F0(); virtual void vfn_0x34_004691F0(); virtual void vfn_0x38_004691F0(); virtual void vfn_0x3c_004691F0(); virtual void vfn_0x40_004691F0(); virtual void vfn_0x44_004691F0(); virtual void vfn_0x48_004691F0(); virtual void vfn_0x4c_004691F0(); virtual void vfn_0x50_004691F0(); virtual void vfn_0x54_004691F0(); virtual void vfn_0x58_004691F0(); virtual void vfn_0x5c_004691F0(); virtual void vfn_0x60_004691F0(); virtual void vfn_0x64_004691F0(); virtual void vfn_0x68_004691F0(); virtual void vfn_0x6c_004691F0(); virtual void vfn_0x70_004691F0(); virtual void vfn_0x74_004691F0(); virtual void vfn_0x78_004691F0(); virtual void vfn_0x7c_004691F0(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88_004691F0(); virtual void vfn_0x8c_004691F0(); virtual void vfn_0x90_004691F0(); virtual void vfn_0x94_004691F0(); virtual void vfn_0x98_004691F0(); virtual void vfn_0x9c_004691F0(); virtual void vfn_0xa0_004691F0(); virtual void vfn_0xa4_004691F0(); virtual void vfn_0xa8_004691F0(); virtual void vfn_0xac_004691F0(); virtual void vfn_0xb0_004691F0(); virtual void vfn_0xb4_004691F0(); virtual void vfn_0xb8_004691F0(); virtual void vfn_0xbc_004691F0(); virtual void vfn_0xc0_004691F0(); virtual void vfn_0xc4_004691F0(); virtual void vfn_0xc8_004691F0(); virtual void vfn_0xcc_004691F0(); virtual void vfn_0xd0_004691F0();
-	virtual cISC4LotManager_004691F0 *GetLotManager();   // +0xd4
+	virtual cISC4LotManager_004691F0 *GetBuildingDevelopmentSimulator();   // +0xd4
 	virtual void vfn_0xd8_004691F0(); virtual void vfn_0xdc_004691F0(); virtual void vfn_0xe0_004691F0(); virtual void vfn_0xe4_004691F0(); virtual void vfn_0xe8_004691F0();
 	virtual cISC4FloraSimulator_004691F0 *GetFloraSimulator();   // +0xec
 };
@@ -78,7 +78,7 @@ struct cISC4OccupantManager_004691F0
 struct cISC4PropManager_004691F0
 {
 	virtual void vfn_0x00_004691F0(); virtual void vfn_0x04_004691F0(); virtual void vfn_0x08_004691F0(); virtual void vfn_0x0c_004691F0(); virtual void vfn_0x10(); virtual void vfn_0x14_004691F0(); virtual void vfn_0x18(); virtual void vfn_0x1c_004691F0(); virtual void vfn_0x20_004691F0(); virtual void vfn_0x24_004691F0(); virtual void vfn_0x28_004691F0(); virtual void vfn_0x2c_004691F0(); virtual void vfn_0x30_004691F0(); virtual void vfn_0x34_004691F0(); virtual void vfn_0x38_004691F0(); virtual void vfn_0x3c_004691F0(); virtual void vfn_0x40_004691F0(); virtual void vfn_0x44_004691F0(); virtual void vfn_0x48_004691F0(); virtual void vfn_0x4c_004691F0(); virtual void vfn_0x50_004691F0(); virtual void vfn_0x54_004691F0(); virtual void vfn_0x58_004691F0(); virtual void vfn_0x5c_004691F0(); virtual void vfn_0x60_004691F0(); virtual void vfn_0x64_004691F0(); virtual void vfn_0x68_004691F0(); virtual void vfn_0x6c_004691F0(); virtual void vfn_0x70_004691F0();
-	virtual bool RemoveProp(cISC4Occupant_004691F0 *occupant);   // +0x74
+	virtual bool RemovePropA(cISC4Occupant_004691F0 *occupant);   // +0x74
 };
 extern cISC4PropManager_004691F0 *gPropManager_004691F0;    // 0xB43D10
 typedef std::vector<cRZAutoRefCount<cISC4Occupant_004691F0> > OccupantVector_004691F0;
@@ -108,15 +108,15 @@ bool cSC4Demolition_004691F0::DemolishOccupant(bool demolish, cISC4Occupant_0046
 		cISC4PowerPoleOccupant_004691F0 *pole;
 		if (occupant->QueryInterface(0xa8c86142, (void **)&pole))
 		{
-			cost = pole->GetDemolitionCost();
+			cost = pole->GetCostOfDemolition();
 			result = true;
 			if (demolish)
 			{
 				OccupantVector_004691F0 lines;
-				int lineCount = pole->GetLineCount();
+				int lineCount = pole->GetNumberOfConnections();
 				for (int i = 0; i < lineCount; i++)
 				{
-					cRZAutoRefCount<cISC4Occupant_004691F0> line(pole->GetLine(i));
+					cRZAutoRefCount<cISC4Occupant_004691F0> line(pole->GetConnectionOccupant(i));
 					lines.push_back(line);
 				}
 				SendOccupantMessage_004691F0(0xaa7a014d, occupant, false);
@@ -147,7 +147,7 @@ bool cSC4Demolition_004691F0::DemolishOccupant(bool demolish, cISC4Occupant_0046
 	}
 	case 0x278128a0:
 	{
-		cISC4LotManager_004691F0 *lotManager = city->GetLotManager();
+		cISC4LotManager_004691F0 *lotManager = city->GetBuildingDevelopmentSimulator();
 		if (lotManager)
 		{
 			cSC4BaseOccupant_004691F0 *building = static_cast<cSC4BaseOccupant_004691F0 *>(occupant);
@@ -173,7 +173,7 @@ bool cSC4Demolition_004691F0::DemolishOccupant(bool demolish, cISC4Occupant_0046
 		cISC4NetworkOccupant_004691F0 *network;
 		if (occupant->QueryInterface(0xa821ef94, (void **)&network))
 		{
-			cost = network->GetDemolitionCost();
+			cost = network->GetCostOfDemolition();
 			result = true;
 			if (demolish && !keepNetwork && (result & occupant->vfn_0x84()))
 			{
@@ -197,7 +197,7 @@ bool cSC4Demolition_004691F0::DemolishOccupant(bool demolish, cISC4Occupant_0046
 			result = true;
 			if (demolish)
 			{
-				result = propManager->RemoveProp(occupant);
+				result = propManager->RemovePropA(occupant);
 				if (result)
 					occupant->vfn_0x10();
 			}
@@ -210,7 +210,7 @@ bool cSC4Demolition_004691F0::DemolishOccupant(bool demolish, cISC4Occupant_0046
 		if (flora)
 		{
 			cSC4BaseOccupant_004691F0 *plant = static_cast<cSC4BaseOccupant_004691F0 *>(occupant);
-			cost = flora->GetDemolitionCost(plant, 0);
+			cost = flora->GetCostOfOccupantDemolition(plant, 0);
 			result = true;
 			if (demolish)
 				occupantManager->RemoveOccupant(plant, 1, 0);

@@ -260,7 +260,7 @@ undefined4 * __fastcall FUN_007a9ae0(undefined4 *arg1);
 void __fastcall FUN_007a9b90(undefined4 *arg1);
 undefined4 __fastcall FUN_007a9c00(undefined4 arg1, int _edx, byte arg2);
 void __fastcall FUN_007a9c20(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-undefined4 __fastcall FUN_007a9d60(int arg1);
+undefined4 __fastcall GZPaint_007A9D60(int arg1);
 float10  FUN_007aa0e0(double arg1);
 undefined4 __fastcall FUN_007aa2a0(int *arg1, int _edx, int arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_007aa640(int *arg1, int _edx, int arg2, int *arg3);

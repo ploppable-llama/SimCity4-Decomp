@@ -35,12 +35,12 @@ void __fastcall FUN_007e5740(int arg1);
 bool __fastcall FUN_007e5780(int arg1);
 bool __fastcall FUN_007e57a0(int arg1);
 int FUN_007e57c0(...);
-void __fastcall FUN_007e57e0(int arg1, int _edx, undefined4 *arg2);
-undefined4 __fastcall FUN_007e57f0(int arg1);
+void __fastcall GetCurrentViewLevelInfo_007E57E0(int arg1, int _edx, undefined4 *arg2);
+undefined4 __fastcall GetCurrentViewLevel_007E57F0(int arg1);
 void __fastcall FUN_007e5800(int *arg1, int _edx, int arg2);
 void __fastcall FUN_007e5820(int *arg1, int _edx, undefined4 arg2);
 uint __fastcall FUN_007e5840(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4, undefined4 arg5);
-undefined1 __fastcall FUN_007e5900(int arg1);
+undefined1 __fastcall GetTerrainQueryEnabled_007E5900(int arg1);
 void __fastcall FUN_007e5910(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 bool __fastcall FUN_007e5960(int arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_007e5b00(int *arg1);
@@ -172,20 +172,20 @@ undefined4 __fastcall FUN_007e56f0(int arg1)
 }
 
 #pragma code_seg(".text$007E57E0")
-void __fastcall FUN_007e57e0(int arg1, int _edx, undefined4 *arg2)
+void __fastcall GetCurrentViewLevelInfo_007E57E0(int arg1, int _edx, undefined4 *arg2)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x324);
   return;
 }
 
 #pragma code_seg(".text$007E57F0")
-undefined4 __fastcall FUN_007e57f0(int arg1)
+undefined4 __fastcall GetCurrentViewLevel_007E57F0(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x324);
 }
 
 #pragma code_seg(".text$007E5900")
-undefined1 __fastcall FUN_007e5900(int arg1)
+undefined1 __fastcall GetTerrainQueryEnabled_007E5900(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x126);
 }

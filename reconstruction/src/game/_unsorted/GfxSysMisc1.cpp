@@ -22,9 +22,9 @@ class IQ75 : public IQI { public: virtual void p3() = 0; virtual void p4() = 0; 
 struct Obj
 {
 	bool fn99C20D();
-	bool fn99C291();
+	bool Plot();
 	int fn99C1E1(const cRZRect *o);
-	void fn99B4A1(const void *s);
+	void SetCaption(const void *s);
 	bool PlotD();
 	void SetCaptionD(const void *);
 	void B0eb();

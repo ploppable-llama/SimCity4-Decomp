@@ -27,7 +27,7 @@ struct IW_005546E0 { V8 virtual char s8(int); virtual char s9(int); };
 struct TA_005546E0 {
     V4 V1 virtual void *s5_005546E0(); V16 V8 virtual void s30_005546E0(int, int); V4 V1 virtual void s36_005546E0(int, float); V64 V64 V8 V1 virtual S174_005546E0 *s174_005546E0();
     char HandleEnterState(char *st);
-    char FUN_00511450_005546E0(char *st);
+    char HandleEnterState_00511450_005546E0(char *st);
 };
 #pragma code_seg(".text$005546E0")
 char TA_005546E0::HandleEnterState(char *st)
@@ -65,7 +65,7 @@ char TA_005546E0::HandleEnterState(char *st)
             s30_005546E0(0x40, 0);
             ((DQ1_005546E0 *)((char *)this + 0x22c))->FUN_006db440();
             ((DQ2_005546E0 *)((char *)this + 0x204))->FUN_00554280();
-            FUN_00511450_005546E0(st);
+            HandleEnterState_00511450_005546E0(st);
             IW_005546E0 **w = (IW_005546E0 **)((char *)this + 0x1ec);
             if (*w && (*w)->s9(0x403c1004)) {
                 if ((*w)->s8(0x80000))
@@ -77,6 +77,6 @@ char TA_005546E0::HandleEnterState(char *st)
         }
         }
     }
-    return FUN_00511450_005546E0(st);
+    return HandleEnterState_00511450_005546E0(st);
 }
 #pragma code_seg()

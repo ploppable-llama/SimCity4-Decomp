@@ -46,7 +46,7 @@ struct Mat
 struct Grid_009AECB7
 { char pad_0x0[0xe4]; bool f_0xe4; char pad_0xe5[0x77]; int f_0x15c; int f_0x160; 
 	bool f9AEB66_009AECB7(int row, int col, void *obj, int mode);
-	bool f9AECB7(int row, int col, void *obj, bool fa, bool fb, int mode);
+	bool SetCellWindow(int row, int col, void *obj, bool fa, bool fb, int mode);
 	bool f9AEE63_009AECB7();
 	void Method9ADE44_009AECB7(int r, int c, int a, int b);   // 0x009ADE44
 	void F9AA91A_009AECB7(int r, int c, void *o, bool a, bool b);   // 0x009AA91A
@@ -60,7 +60,7 @@ struct Grid_009AECB7
 
 #pragma code_seg(".text$009AECB7")
 #define MAT ((Mat *)((char *)this + 0x1e4))
-bool Grid_009AECB7::f9AECB7(int row, int col, void *obj, bool fa, bool fb, int mode)
+bool Grid_009AECB7::SetCellWindow(int row, int col, void *obj, bool fa, bool fb, int mode)
 {
 	if (mode == 0)
 		mode = 1;

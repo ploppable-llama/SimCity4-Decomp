@@ -264,7 +264,7 @@ undefined4 __fastcall FUN_006df0d0(int param_1);
 undefined4 __fastcall FUN_006df570(int param_1, int _edx, int *param_2);
 undefined1  FUN_006df770(int *param_1, uint *param_2, undefined4 *param_3, undefined4 *param_4);
 undefined4 __fastcall FUN_006df820(int *param_1, int _edx, int *param_2);
-void  FUN_006df8b0();
+void  RevokeDispatchFromStation_006DF8B0();
 undefined4 __fastcall FUN_006df8c0(int param_1);
 uint __fastcall FUN_006df970(int param_1, int _edx, int *param_2);
 void  FUN_006df9c0(undefined4 param_1);
@@ -435,7 +435,7 @@ extern uint _auStack_50;
 
 
 #pragma code_seg(".text$006DF8B0")
-void  FUN_006df8b0()
+void  RevokeDispatchFromStation_006DF8B0()
 {
   ((uint (__fastcall*)())FUN_006df820)();
   return;

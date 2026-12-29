@@ -28,7 +28,7 @@ struct cIGZBuffer_0079E0C0 {
     virtual void vfn_0x24();
     virtual void vfn_0x28();
     virtual void vfn_0x2c();
-    virtual const G169R_0079DD60 *GetArea();   // 0x30
+    virtual const G169R_0079DD60 *GetBufferArea();   // 0x30
 };
 void BlendPixel_0079DC00(cIGZBuffer_0079E0C0 *buffer, int x, int y, unsigned color, int alpha);
 void BlendRect(cIGZBuffer_0079E0C0 *buffer, const G169R_0079DD60 *rect, unsigned color);
@@ -36,7 +36,7 @@ void BlendRect(cIGZBuffer_0079E0C0 *buffer, const G169R_0079DD60 *rect, unsigned
 void BlendRect(cIGZBuffer_0079E0C0 *buffer, const G169R_0079DD60 *rect, unsigned color)
 {
     G169R_0079DD60 area;
-    area.F(rect, buffer->GetArea());
+    area.F(rect, buffer->GetBufferArea());
     for (int y = area.t; y < area.b; y++)
         for (int x = area.l; x < area.r; x++)
             BlendPixel_0079DC00(buffer, x, y, color, color >> 24);

@@ -166,7 +166,7 @@ undefined4 * __fastcall FUN_00748e90_00749540(undefined4 *arg1, int _edx, undefi
 undefined4 * __fastcall FUN_00749040_00749540(undefined4 *arg1, int _edx, undefined4 *arg2);
 int FUN_007490b0_00749540(...);
 uint __fastcall FUN_00749130_00749540(int arg1, int _edx, uint arg2, int *arg3);
-void __fastcall FUN_00749540_00749540(int arg1);
+void __fastcall DoPostCityInit_00749540_00749540(int arg1);
 int FUN_00749660_00749540(...);
 int FUN_00749850_00749540(...);
 int FUN_00749a00_00749540(...);
@@ -307,7 +307,7 @@ struct TTerr_00749540 {
 };
 
 #pragma code_seg(".text$00749540")
-void __fastcall FUN_00749540_00749540(TTerr_00749540 *t)
+void __fastcall DoPostCityInit_00749540_00749540(TTerr_00749540 *t)
 {
     if (t->inited == 0) {
         t->inited = 1;

@@ -16,9 +16,9 @@ struct cISC4LineItem_006AB0C0 {      // interface; TODO(layout)
     virtual void vfn_0x00_006AB0C0(); virtual void vfn_0x04_006AB0C0(); virtual void vfn_0x08_006AB0C0(); virtual void vfn_0x0c_006AB0C0();
     virtual void vfn_0x10_006AB0C0(); virtual void vfn_0x14_006AB0C0(); virtual void vfn_0x18_006AB0C0(); virtual void vfn_0x1c_006AB0C0();
     virtual void vfn_0x20_006AB0C0(); virtual void vfn_0x24_006AB0C0(); virtual void vfn_0x28_006AB0C0();
-    virtual __int64 GetCurrentExpense();            // +0x2c
+    virtual __int64 GetCurrentExpenses();            // +0x2c
     virtual void vfn_0x30_006AB0C0();
-    virtual void AddFullExpense(__int64 amount);    // +0x34
+    virtual void AddToFullExpenses(__int64 amount);    // +0x34
 };
 struct cSC4LineItem_006AB0C0 : cISC4LineItem_006AB0C0 {   // TODO(layout)
     char pad_0x4[0x3c];
@@ -34,15 +34,15 @@ struct cISC4BudgetSimulator_006AB0C0 {   // TODO(layout)
     virtual void vfn_0x60_006AB0C0(); virtual void vfn_0x64_006AB0C0(); virtual void vfn_0x68_006AB0C0(); virtual void vfn_0x6c_006AB0C0();
     virtual void vfn_0x70_006AB0C0(); virtual void vfn_0x74_006AB0C0(); virtual void vfn_0x78_006AB0C0(); virtual void vfn_0x7c_006AB0C0();
     virtual void vfn_0x80_006AB0C0();
-    virtual void DepartmentChanged(void *department);                                   // +0x84
+    virtual void FundingPercentageChanged(void *department);                                   // +0x84
     virtual void vfn_0x88_006AB0C0(); virtual void vfn_0x8c_006AB0C0();
     virtual void vfn_0x90_006AB0C0(); virtual void vfn_0x94_006AB0C0(); virtual void vfn_0x98_006AB0C0(); virtual void vfn_0x9c_006AB0C0();
     virtual void vfn_0xa0_006AB0C0(); virtual void vfn_0xa4_006AB0C0(); virtual void vfn_0xa8_006AB0C0(); virtual void vfn_0xac_006AB0C0();
     virtual void vfn_0xb0_006AB0C0(); virtual void vfn_0xb4_006AB0C0(); virtual void vfn_0xb8_006AB0C0(); virtual void vfn_0xbc_006AB0C0();
     virtual void vfn_0xc0_006AB0C0(); virtual void vfn_0xc4_006AB0C0(); virtual void vfn_0xc8_006AB0C0();
-    virtual void GetObjectBudgetInfo(cISCPropertyHolder_006AB0C0 *obj, unsigned long key, ObjectBudgetInfo_006AB0C0 *info);   // +0xcc
+    virtual void GetBudgetItemForPurpose(cISCPropertyHolder_006AB0C0 *obj, unsigned long key, ObjectBudgetInfo_006AB0C0 *info);   // +0xcc
     virtual void vfn_0xd0_006AB0C0(); virtual void vfn_0xd4_006AB0C0();
-    virtual void SetObjectFunding(cISCPropertyHolder_006AB0C0 *obj, int f18, float *percent);    // +0xd8
+    virtual void ChangeBudgetItemLocalFunding(cISCPropertyHolder_006AB0C0 *obj, int f18, float *percent);    // +0xd8
 };
 struct FundedObject_006AB0C0 { cISCPropertyHolder_006AB0C0 *obj; unsigned long key; };
 struct InsertResult_006AB0C0 { void *it; bool inserted; };
@@ -68,7 +68,7 @@ void cSC4DepartmentBudget_006AB0C0::AddLocallyFundedObject(cISCPropertyHolder_00
 {
     ObjectBudgetInfo_006AB0C0 info;
     info.f1c = 0;
-    DAT_00b43d64_006AB0C0->GetObjectBudgetInfo(obj, key, &info);
+    DAT_00b43d64_006AB0C0->GetBudgetItemForPurpose(obj, key, &info);
     cIGZUnknown *probe;
     if (obj->QueryInterface(0xe4fda3d4, (void **)&probe))
         probe->Release();
@@ -82,13 +82,13 @@ void cSC4DepartmentBudget_006AB0C0::AddLocallyFundedObject(cISCPropertyHolder_00
     }
     __int64 cost = info.cost;
     cSC4LineItem_006AB0C0 *item = lineItems[info.department];
-    item->AddFullExpense(cost);
+    item->AddToFullExpenses(cost);
     float *percent = GetFundingPercentage_006AB0C0();
     float rate = *percent;
-    __int64 expense = item->GetCurrentExpense() + (__int64)((double)rate * cost);
+    __int64 expense = item->GetCurrentExpenses() + (__int64)((double)rate * cost);
     item->currentExpense = expense < 0 ? 0 : expense;
-    DAT_00b43d64_006AB0C0->SetObjectFunding(obj, info.f18, percent);
-    DAT_00b43d64_006AB0C0->DepartmentChanged(this);
+    DAT_00b43d64_006AB0C0->ChangeBudgetItemLocalFunding(obj, info.f18, percent);
+    DAT_00b43d64_006AB0C0->FundingPercentageChanged(this);
 }
 #pragma code_seg()
 // submitted: noratheexplora

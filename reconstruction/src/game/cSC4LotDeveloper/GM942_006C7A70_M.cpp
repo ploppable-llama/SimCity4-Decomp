@@ -108,12 +108,12 @@ struct R24 {
 struct R18 { V16 V16 V4 V1 V1 V1 virtual int* f39(int); };
 void* FUN_0090cf54(int);
 void FUN_0090cf63(void*);
-struct D {
+struct cSC4LotDeveloper_006C7A70 {
   char a[0x18]; R18* m18; char b[8]; R24* m24;
-  char FUN_006c7a70(int* r, int zone);
+  char NeedsAnchorBuilding(int* r, int zone);
 };
 #pragma code_seg(".text$006C7A70")
-char D::FUN_006c7a70(int* r, int zone)
+char cSC4LotDeveloper_006C7A70::NeedsAnchorBuilding(int* r, int zone)
 {
   if (zone >= 6 && zone <= 8) {
     List L;

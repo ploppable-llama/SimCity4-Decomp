@@ -30,15 +30,15 @@ struct cISC4BuildingDevelopmentSimulator_0048AD40
     virtual void vfn_0x10_0048AD40(); virtual void vfn_0x14_0048AD40(); virtual void vfn_0x18_0048AD40(); virtual void vfn_0x1c_0048AD40();
     virtual void vfn_0x20_0048AD40(); virtual void vfn_0x24_0048AD40(); virtual void vfn_0x28_0048AD40(); virtual void vfn_0x2c_0048AD40();
     virtual void vfn_0x30_0048AD40(); virtual void vfn_0x34_0048AD40();
-    virtual void GetBuildingKey(unsigned long id, cGZPersistResourceKey *key);   // +0x38
+    virtual void GetBuildingKeyFromType(unsigned long id, cGZPersistResourceKey *key);   // +0x38
     virtual void vfn_0x3c_0048AD40(); virtual void vfn_0x40_0048AD40(); virtual void vfn_0x44_0048AD40(); virtual void vfn_0x48_0048AD40();
-    virtual void GetBuildingsOfFamily(std::hash_set<unsigned long> *out, unsigned long family);  // +0x4c
+    virtual void GetBuildingTypesByFamily(std::hash_set<unsigned long> *out, unsigned long family);  // +0x4c
     virtual void vfn_0x50_0048AD40(); virtual void vfn_0x54_0048AD40(); virtual void vfn_0x58_0048AD40(); virtual void vfn_0x5c_0048AD40();
     virtual void vfn_0x60_0048AD40(); virtual void vfn_0x64_0048AD40(); virtual void vfn_0x68_0048AD40(); virtual void vfn_0x6c_0048AD40();
     virtual void vfn_0x70_0048AD40(); virtual void vfn_0x74_0048AD40(); virtual void vfn_0x78_0048AD40(); virtual void vfn_0x7c_0048AD40();
     virtual void vfn_0x80_0048AD40(); virtual void vfn_0x84_0048AD40(); virtual void vfn_0x88_0048AD40(); virtual void vfn_0x8c_0048AD40();
     virtual void vfn_0x90_0048AD40(); virtual void vfn_0x94_0048AD40(); virtual void vfn_0x98_0048AD40();
-    virtual cBuildingSize_0048AD40 *GetBuildingSize(unsigned long id);   // +0x9c
+    virtual cBuildingSize_0048AD40 *GetBuildingProfile(unsigned long id);   // +0x9c
 };
 
 struct cFamilyList_0048AD40 { char pad_0x00[0x28]; std::vector<unsigned long> families; };
@@ -83,7 +83,7 @@ void cLotSizer_0048AD40::Fill(cLotInfo_0048AD40 *info)
         {
             unsigned long family = *f;
             std::hash_set<unsigned long> buildings_0048AD40(100);
-            sim->GetBuildingsOfFamily(&buildings_0048AD40, family);
+            sim->GetBuildingTypesByFamily(&buildings_0048AD40, family);
             std::hash_set<unsigned long>::iterator b;
             for (b = buildings_0048AD40.begin(); b != buildings_0048AD40.end(); ++b)
             {
@@ -92,7 +92,7 @@ void cLotSizer_0048AD40::Fill(cLotInfo_0048AD40 *info)
                 key.type = 0;
                 key.group = 0;
                 key.instance = 0;
-                sim->GetBuildingKey(id, &key);
+                sim->GetBuildingKeyFromType(id, &key);
                 GetResourceKeyLotIds_0048AD40(&key, &ids);
                 lots.insert(ids.begin(), ids.end());
                 bool flag = false;
@@ -104,7 +104,7 @@ void cLotSizer_0048AD40::Fill(cLotInfo_0048AD40 *info)
                 }
                 if (!flag)
                     anyUnflagged = true;
-                unsigned short size = sim->GetBuildingSize(id)->size;
+                unsigned short size = sim->GetBuildingProfile(id)->size;
                 if (size < minSize)
                     minSize = size;
                 if (size > maxSize)

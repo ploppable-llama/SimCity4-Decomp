@@ -48,11 +48,11 @@ public:
 	V4 V1 V1 V1
 	virtual void GetPosition(cS3DVector3_00551300 &position);      // +0x1c
 	V4 V4 V1
-	virtual float GetLength_00551300();                            // +0x44
+	virtual float GetRadius_00551300();                            // +0x44
 	V4 V4 V4 V1
-	virtual bool HasFlag_00551300(int flag);                       // +0x7c
+	virtual bool CheckAutomataFlag_00551300(int flag);                       // +0x7c
 	V64 V16 V16 V16 V4 V1 V1
-	virtual bool IsBlocked_00551300();                             // +0x258
+	virtual bool GetDetectCollisions_00551300();                             // +0x258
 
 	float GetSafeDistance();
 
@@ -70,19 +70,19 @@ float cSC4TrafficAutomaton_00551300::GetSafeDistance()
 	cS3DVector3_00551300 offset;
 	cS3DVector3_00551300 position;
 	GetPosition(position);
-	if (path && HasFlag_00551300(0x10))
+	if (path && CheckAutomataFlag_00551300(0x10))
 	{
 		offset = path->back();
 		offset -= position;
-		pathDistance = offset.Length() - GetLength_00551300();
+		pathDistance = offset.Length() - GetRadius_00551300();
 		if (pathDistance < 1.0f)
 			pathDistance = 0.0f;
 	}
-	if (obstacle && IsBlocked_00551300())
+	if (obstacle && GetDetectCollisions_00551300())
 	{
 		obstacle->GetPosition(offset);
 		offset = offset - position;
-		obstacleDistance = offset.Length() - GetLength_00551300() - 3.0f;
+		obstacleDistance = offset.Length() - GetRadius_00551300() - 3.0f;
 	}
 	return Min_00551300(pathDistance, obstacleDistance);
 }

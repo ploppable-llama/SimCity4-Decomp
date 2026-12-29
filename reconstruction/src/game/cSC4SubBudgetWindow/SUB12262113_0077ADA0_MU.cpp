@@ -35,7 +35,7 @@ public:
 	virtual uint32_t AddRef();   // 0x04
 	virtual uint32_t Release();   // 0x08
 	virtual void vfn_0x0c_0077ADA0();
-	virtual void SetText(const cRZString& text);   // 0x10
+	virtual void SetCaption(const cRZString& text);   // 0x10
 };
 class cIGZWinBtn_0077ADA0
 {
@@ -49,7 +49,7 @@ public:
 	virtual void vfn_0x18_0077ADA0();
 	virtual void vfn_0x1c_0077ADA0();
 	virtual void vfn_0x20_0077ADA0();
-	virtual void SetOn(bool on);   // 0x24
+	virtual void SetChecked(bool on);   // 0x24
 };
 class cIGZWin
 {
@@ -89,7 +89,7 @@ public:
 	virtual void vfn_0x80_0077ADA0();
 	virtual void vfn_0x84_0077ADA0();
 	virtual void vfn_0x88_0077ADA0();
-	virtual cIGZWin* GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90_0077ADA0();
 	virtual void vfn_0x94_0077ADA0();
 	virtual void vfn_0x98_0077ADA0();
@@ -138,7 +138,7 @@ public:
 	virtual uint32_t Release();   // 0x08
 	virtual void vfn_0x0c_0077ADA0();
 	virtual void vfn_0x10_0077ADA0();
-	virtual __int64 GetMonthlyCost();   // 0x14
+	virtual __int64 GetCurrentMonthlyIncome();   // 0x14
 	virtual void vfn_0x18_0077ADA0();
 	virtual const cRZString& GetName();   // 0x1c
 	virtual void vfn_0x20_0077ADA0();
@@ -172,7 +172,7 @@ public:
 	virtual void vfn_0x24_0077ADA0();
 	virtual void vfn_0x28_0077ADA0();
 	virtual void vfn_0x2c_0077ADA0();
-	virtual void GetOrdinanceIDs(uint32_t* ids, uint32_t* count);   // 0x30
+	virtual void GetOrdinanceAvailableArray(uint32_t* ids, uint32_t* count);   // 0x30
 	virtual void vfn_0x34_0077ADA0();
 	virtual void vfn_0x38_0077ADA0();
 	virtual void vfn_0x3c_0077ADA0();
@@ -226,7 +226,7 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 	uint32_t index;
 	unsigned long i;   // not the element type of rowItems: push_back copies it to a temporary
 
-	simulator->GetOrdinanceIDs(ordinanceIDs, &ordinanceCount);
+	simulator->GetOrdinanceAvailableArray(ordinanceIDs, &ordinanceCount);
 	uint32_t id = 0xabcde01;
 	rowItems.clear();
 
@@ -238,22 +238,22 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 		index = 0;
 		for (i = 0; i < ordinanceCount; i++)
 		{
-			__int64 cost = simulator->GetOrdinanceByID(ordinanceIDs[i])->GetMonthlyCost();
+			__int64 cost = simulator->GetOrdinanceByID(ordinanceIDs[i])->GetCurrentMonthlyIncome();
 			if (simulator->GetOrdinanceByID(ordinanceIDs[i])->IsIncomeOrdinance())
 			{
 				if (index >= incomeScroll && shown < 9)
 				{
 					// fetched before the label window is looked up
 					cISC4Ordinance_0077ADA0* ordinance = simulator->GetOrdinanceByID(ordinanceIDs[i]);
-					win->GetChildWindowFromID(id++)->SetCaption(ordinance->GetName());
+					win->GetChildWindowFromIDRecursive(id++)->SetCaption(ordinance->GetName());
 					if (ordinanceFlags[i].enabled)
 					{
 						FormatMoney_0077ADA0(cost * costScale, text);
 						total += cost * costScale;
 						cIGZWinBtn_0077ADA0* button;
-						if (buttons->GetChildWindowFromID(buttonID)->QueryInterface(0x8810, (void**)&button))
+						if (buttons->GetChildWindowFromIDRecursive(buttonID)->QueryInterface(0x8810, (void**)&button))
 						{
-							button->SetOn(true);
+							button->SetChecked(true);
 							button->Release();
 							button = 0;
 						}
@@ -262,14 +262,14 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 					{
 						text.erase();
 						cIGZWinBtn_0077ADA0* button;
-						if (buttons->GetChildWindowFromID(buttonID)->QueryInterface(0x8810, (void**)&button))
+						if (buttons->GetChildWindowFromIDRecursive(buttonID)->QueryInterface(0x8810, (void**)&button))
 						{
-							button->SetOn(false);
+							button->SetChecked(false);
 							button->Release();
 							button = 0;
 						}
 					}
-					win->GetChildWindowFromID(id++)->SetCaption(text);
+					win->GetChildWindowFromIDRecursive(id++)->SetCaption(text);
 					rowItems.push_back(i);
 					buttonID++;
 					labelID++;
@@ -286,23 +286,23 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 		{
 			if (shown < 9)
 			{
-				win->GetChildWindowFromID(id++)->SetCaption(cRZString());
-				win->GetChildWindowFromID(id++)->SetCaption(cRZString());
-				buttons->GetChildWindowFromID(buttonID++)->SetFlag(1, false);
-				buttons->GetChildWindowFromID(labelID++)->SetFlag(1, false);
+				win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
+				win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
+				buttons->GetChildWindowFromIDRecursive(buttonID++)->SetFlag(1, false);
+				buttons->GetChildWindowFromIDRecursive(labelID++)->SetFlag(1, false);
 			}
 			else
 			{
-				buttons->GetChildWindowFromID(buttonID - 1)->SetFlag(1, true);
-				buttons->GetChildWindowFromID(labelID - 1)->SetFlag(1, true);
+				buttons->GetChildWindowFromIDRecursive(buttonID - 1)->SetFlag(1, true);
+				buttons->GetChildWindowFromIDRecursive(labelID - 1)->SetFlag(1, true);
 			}
 		}
 		id++;
 		FormatMoney_0077ADA0(total, text);
 		cIGZWinText_0077ADA0* totalText = 0;
-		if (win->GetChildWindowFromID(id++)->QueryInterface(0x212cdc1f, (void**)&totalText))
+		if (win->GetChildWindowFromIDRecursive(id++)->QueryInterface(0x212cdc1f, (void**)&totalText))
 		{
-			totalText->SetText(text);
+			totalText->SetCaption(text);
 			totalText->Release();
 		}
 	}
@@ -315,38 +315,38 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 		index = 0;
 		for (i = 0; i < ordinanceCount; i++)
 		{
-			__int64 cost = simulator->GetOrdinanceByID(ordinanceIDs[i])->GetMonthlyCost();
+			__int64 cost = simulator->GetOrdinanceByID(ordinanceIDs[i])->GetCurrentMonthlyIncome();
 			if (!simulator->GetOrdinanceByID(ordinanceIDs[i])->IsIncomeOrdinance())
 			{
 				if (index >= expenseScroll && shown < 9)
 				{
 					cIGZWinText_0077ADA0* label = 0;
-					if (win->GetChildWindowFromID(id++)->QueryInterface(0x212cdc1f, (void**)&label))
+					if (win->GetChildWindowFromIDRecursive(id++)->QueryInterface(0x212cdc1f, (void**)&label))
 					{
-						label->SetText(simulator->GetOrdinanceByID(ordinanceIDs[i])->GetName());
+						label->SetCaption(simulator->GetOrdinanceByID(ordinanceIDs[i])->GetName());
 						label->Release();
 						label = 0;
 					}
 					cIGZWinBtn_0077ADA0* button;
-					if (buttons->GetChildWindowFromID(buttonID)->QueryInterface(0x8810, (void**)&button))
+					if (buttons->GetChildWindowFromIDRecursive(buttonID)->QueryInterface(0x8810, (void**)&button))
 					{
 						if (ordinanceFlags[i].enabled)
 						{
 							FormatMoney_0077ADA0(-(cost * costScale), text);
 							total -= cost * costScale;
-							button->SetOn(true);
+							button->SetChecked(true);
 						}
 						else
 						{
 							text.erase();
-							button->SetOn(false);
+							button->SetChecked(false);
 						}
 						button->Release();
 						button = 0;
 					}
-					if (win->GetChildWindowFromID(id++)->QueryInterface(0x212cdc1f, (void**)&label))
+					if (win->GetChildWindowFromIDRecursive(id++)->QueryInterface(0x212cdc1f, (void**)&label))
 					{
-						label->SetText(text);
+						label->SetCaption(text);
 						label->Release();
 						label = 0;
 					}
@@ -366,22 +366,22 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 		{
 			if (shown < 9)
 			{
-				win->GetChildWindowFromID(id++)->SetCaption(cRZString());
-				win->GetChildWindowFromID(id++)->SetCaption(cRZString());
-				buttons->GetChildWindowFromID(buttonID++)->SetFlag(1, false);
-				buttons->GetChildWindowFromID(labelID++)->SetFlag(1, false);
+				win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
+				win->GetChildWindowFromIDRecursive(id++)->SetCaption(cRZString());
+				buttons->GetChildWindowFromIDRecursive(buttonID++)->SetFlag(1, false);
+				buttons->GetChildWindowFromIDRecursive(labelID++)->SetFlag(1, false);
 			}
 			else
 			{
-				buttons->GetChildWindowFromID(buttonID - 1)->SetFlag(1, true);
-				buttons->GetChildWindowFromID(labelID - 1)->SetFlag(1, true);
+				buttons->GetChildWindowFromIDRecursive(buttonID - 1)->SetFlag(1, true);
+				buttons->GetChildWindowFromIDRecursive(labelID - 1)->SetFlag(1, true);
 			}
 		}
 		FormatMoney_0077ADA0(total, text);
 		cIGZWinText_0077ADA0* totalText = 0;
-		if (win->GetChildWindowFromID(++id)->QueryInterface(0x212cdc1f, (void**)&totalText))
+		if (win->GetChildWindowFromIDRecursive(++id)->QueryInterface(0x212cdc1f, (void**)&totalText))
 		{
-			totalText->SetText(text);
+			totalText->SetCaption(text);
 			totalText->Release();
 		}
 	}

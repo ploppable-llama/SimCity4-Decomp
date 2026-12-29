@@ -35,19 +35,19 @@ protected:
 
 struct IRef_006FEAD0 { V1 virtual void AddRef(); };
 
-// cISC4SimGrid_006FEAD0: +0xc Init, +0x18 SetId, +0x24 Create(size), +0x28 size, +0x30/+0x34 extents
+// cISC4SimGrid_006FEAD0: +0xc Init, +0x18 SetInstanceID, +0x24 SetTractSize(size), +0x28 size, +0x30/+0x34 extents
 struct cISC4SimGrid_006FEAD0
 {
 	V1 virtual void AddRef(); V1
 	virtual void Init();
 	V1 V1
-	virtual void SetId(unsigned long id);
+	virtual void SetInstanceID(unsigned long id);
 	V1 V1
-	virtual void Create(int size);
-	virtual int GetSize();
+	virtual void SetTractSize(int size);
+	virtual int GetTractSize();
 	V1
-	virtual int GetCellCountX();
-	virtual int GetCellCountZ();
+	virtual int GetTractCountX();
+	virtual int GetTractCountZ();
 };
 
 struct IGridSource_006FEAD0 { V4 V4 V4 V1 V1 V1 virtual cISC4SimGrid_006FEAD0 *GetGrid(); };   // +0x3c
@@ -272,7 +272,7 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 
 	if (!tractsSet)
 	{
-		int size = obj28->GetGrid()->GetSize();
+		int size = obj28->GetGrid()->GetTractSize();
 		gridSize = size;
 		populationTotal = 0;
 		ma8 = 0;
@@ -291,24 +291,24 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 		proximity[2] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
 		proximity[2]->AddRef();
 		proximity[2]->Init();
-		proximity[2]->Create(proximitySize);
-		proximity[2]->SetId(0x49d5bc96);
+		proximity[2]->SetTractSize(proximitySize);
+		proximity[2]->SetInstanceID(0x49d5bc96);
 	}
 	if (!proximity[1])
 	{
 		proximity[1] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
 		proximity[1]->AddRef();
 		proximity[1]->Init();
-		proximity[1]->Create(proximitySize);
-		proximity[1]->SetId(0x49d5bca6);
+		proximity[1]->SetTractSize(proximitySize);
+		proximity[1]->SetInstanceID(0x49d5bca6);
 	}
 	if (!proximity[0])
 	{
 		proximity[0] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
 		proximity[0]->AddRef();
 		proximity[0]->Init();
-		proximity[0]->Create(proximitySize);
-		proximity[0]->SetId(0x49d5bcb7);
+		proximity[0]->SetTractSize(proximitySize);
+		proximity[0]->SetInstanceID(0x49d5bcb7);
 	}
 	if (!population[0])
 	{
@@ -317,8 +317,8 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 			population[i] = (cISC4SimGrid_006FEAD0 *)new GridU16_006FEAD0;
 			population[i]->AddRef();
 			population[i]->Init();
-			population[i]->Create(gridSize);
-			population[i]->SetId(0x69d5c2a0 + i);
+			population[i]->SetTractSize(gridSize);
+			population[i]->SetInstanceID(0x69d5c2a0 + i);
 		}
 	}
 	if (!averageAge)
@@ -326,8 +326,8 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 		averageAge = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
 		averageAge->AddRef();
 		averageAge->Init();
-		averageAge->Create(gridSize);
-		averageAge->SetId(0x69d5c303);
+		averageAge->SetTractSize(gridSize);
+		averageAge->SetInstanceID(0x69d5c303);
 	}
 	if (!*vec58.start)
 	{
@@ -336,8 +336,8 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 			vec58.start[i] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
 			vec58.start[i]->AddRef();
 			vec58.start[i]->Init();
-			vec58.start[i]->Create(gridSize);
-			vec58.start[i]->SetId(DAT_00ab2b7c_006FEAD0[i]);
+			vec58.start[i]->SetTractSize(gridSize);
+			vec58.start[i]->SetInstanceID(DAT_00ab2b7c_006FEAD0[i]);
 		}
 	}
 	if (!*vec64.start)
@@ -348,8 +348,8 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 			vec64.start[i] = (cISC4SimGrid_006FEAD0 *)new GridU8_006FEAD0;
 			vec64.start[i]->AddRef();
 			vec64.start[i]->Init();
-			vec64.start[i]->Create(gridSize);
-			vec64.start[i]->SetId(DAT_00ab2ba4_006FEAD0[i]);
+			vec64.start[i]->SetTractSize(gridSize);
+			vec64.start[i]->SetInstanceID(DAT_00ab2ba4_006FEAD0[i]);
 		}
 	}
 	if (!schoolGrade)
@@ -357,16 +357,16 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 		schoolGrade = (cISC4SimGrid_006FEAD0 *)new GridF32_006FEAD0;
 		schoolGrade->AddRef();
 		schoolGrade->Init();
-		schoolGrade->Create(gridSize);
-		schoolGrade->SetId(0x69d5c324);
+		schoolGrade->SetTractSize(gridSize);
+		schoolGrade->SetInstanceID(0x69d5c324);
 	}
 	if (!hospitalGrade)
 	{
 		hospitalGrade = (cISC4SimGrid_006FEAD0 *)new GridF32_006FEAD0;
 		hospitalGrade->AddRef();
 		hospitalGrade->Init();
-		hospitalGrade->Create(gridSize);
-		hospitalGrade->SetId(0x69d5c330);
+		hospitalGrade->SetTractSize(gridSize);
+		hospitalGrade->SetInstanceID(0x69d5c330);
 	}
 	if (!eq[0])
 	{
@@ -375,8 +375,8 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 			eq[i] = (cISC4SimGrid_006FEAD0 *)new GridF32_006FEAD0;
 			eq[i]->AddRef();
 			eq[i]->Init();
-			eq[i]->Create(tractSize);
-			eq[i]->SetId(0x69d5c2d0 + i);
+			eq[i]->SetTractSize(tractSize);
+			eq[i]->SetInstanceID(0x69d5c2d0 + i);
 		}
 	}
 	if (!hq[0])
@@ -386,8 +386,8 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 			hq[i] = (cISC4SimGrid_006FEAD0 *)new GridF32_006FEAD0;
 			hq[i]->AddRef();
 			hq[i]->Init();
-			hq[i]->Create(tractSize);
-			hq[i]->SetId(0x69d5c2e0 + i);
+			hq[i]->SetTractSize(tractSize);
+			hq[i]->SetInstanceID(0x69d5c2e0 + i);
 		}
 	}
 
@@ -428,8 +428,8 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 		eduDept[1]->GetLine(1)->Set(1, 0);
 	}
 
-	int maxZ = population[0]->GetCellCountZ() - 1;
-	int maxX = population[0]->GetCellCountX() - 1;
+	int maxZ = population[0]->GetTractCountZ() - 1;
+	int maxX = population[0]->GetTractCountX() - 1;
 	region.rect = SC4Rect_006FEAD0(0, 0, maxX, maxZ);
 	if (region.rect.x1 < region.rect.x0)
 		region.rect.x1 = region.rect.x0;

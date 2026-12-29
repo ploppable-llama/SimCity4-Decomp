@@ -14,7 +14,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void vfn_0x0c_007C6E30(); virtual void vfn_0x10_007C6E30();
-	virtual sModelInfo_007C6E30 *GetInfo();                      // +0x14
+	virtual sModelInfo_007C6E30 *GetCustomData();                      // +0x14
 };
 struct sPendingModel_007C6E30                                       // 48 bytes
 {
@@ -45,7 +45,7 @@ void cSC43DRender_007C6E30::ReleasePendingModels()
 		{
 			if (it->model)
 			{
-				sModelInfo_007C6E30 *info = it->model->GetInfo();
+				sModelInfo_007C6E30 *info = it->model->GetCustomData();
 				if (info)
 				{
 					info->flags &= ~0x18;

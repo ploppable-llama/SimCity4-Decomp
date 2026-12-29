@@ -160,7 +160,7 @@ public:
 	virtual void vfn_0x8c_00421880();
 	virtual void vfn_0x90_00421880();
 	virtual void vfn_0x94_00421880();
-	virtual cIGZNumberFormatter_00421880 *GetFormatter(int language);   // 0x98
+	virtual cIGZNumberFormatter_00421880 *GetLanguageUtility(int language);   // 0x98
 };
 class cISC4NeighborCity_00421880
 {
@@ -207,7 +207,7 @@ public:
 	virtual void vfn_0x10_00421880();
 	virtual void vfn_0x14_00421880();
 	virtual void vfn_0x18_00421880();
-	virtual cISC4NeighborCity_00421880 *GetNeighbor();   // 0x1c
+	virtual cISC4NeighborCity_00421880 *GetCityOnOtherSideOfConnection();   // 0x1c
 	virtual void vfn_0x20_00421880();
 	virtual void vfn_0x24_00421880();
 	virtual int GetAmount();   // 0x28
@@ -222,7 +222,7 @@ public:
 	virtual void vfn_0x4c_00421880();
 	virtual void vfn_0x50_00421880();
 	virtual void vfn_0x54_00421880();
-	virtual __int64 GetMonthlyCost();   // 0x58
+	virtual __int64 GetCost();   // 0x58
 };
 class cISC4AdviceSubject_00421880
 {
@@ -262,7 +262,7 @@ public:
 	virtual void vfn_0x58_00421880();
 	virtual void vfn_0x5c_00421880();
 	virtual void vfn_0x60_00421880();
-	virtual cISC4AdviceSubject_00421880 *GetSubject();   // 0x64
+	virtual cISC4AdviceSubject_00421880 *GetEventSubject();   // 0x64
 };
 class cISC4DetokenizerContext_00421880
 {
@@ -301,18 +301,18 @@ bool gNeighborDealAdviceDetokenizerFunction_00421880(cIGZString &token, cIGZStri
 	bool done = false;
 	cRZString name(token);
 	name.MakeLower();
-	cIGZNumberFormatter_00421880 *formatter = RZ_LM_00421880()->GetFormatter(0);
+	cIGZNumberFormatter_00421880 *formatter = RZ_LM_00421880()->GetLanguageUtility(0);
 	cRZAutoRefCount<cIGZUnknown> dealAdvice;
 	cISC4Advice_00421880 *advice = context->GetAdvice();
 	if (!advice || !advice->QueryInterface(0xea3848ba, dealAdvice.AsPPVoid()))
 		return false;
 	cRZAutoRefCount<cISC4NeighborDeal_00421880> deal;
-	cISC4AdviceSubject_00421880 *subject = advice->GetSubject();
+	cISC4AdviceSubject_00421880 *subject = advice->GetEventSubject();
 	if (!subject || !subject->GetTarget() || !subject->GetTarget()->QueryInterface(0x773fef1, deal.AsPPVoid()))
 		return false;
 	if (name.IsEqual(&DAT_00b20d5c_00421880, false))
 	{
-		cISC4NeighborCity_00421880 *neighbor = deal->GetNeighbor();
+		cISC4NeighborCity_00421880 *neighbor = deal->GetCityOnOtherSideOfConnection();
 		if (neighbor)
 		{
 			neighbor->GetName(out);
@@ -326,7 +326,7 @@ bool gNeighborDealAdviceDetokenizerFunction_00421880(cIGZString &token, cIGZStri
 	}
 	else if (name.IsEqual(&DAT_00b20d84_00421880, false))
 	{
-		SC4MakeMoneyString_00421880(deal->GetMonthlyCost(), out);
+		SC4MakeMoneyString_00421880(deal->GetCost(), out);
 		done = true;
 	}
 	return done;

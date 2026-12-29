@@ -14,15 +14,15 @@ class cIGZBuffer : public cIGZUnknown
 {
 public:
 	SLOT_008113E0(0x0c) SLOT4_008113E0(0x1) SLOT4_008113E0(0x2)
-	virtual const cRZRect &GetRect() const;                      // +0x30, no arguments (006046D0, 007B67A0)
+	virtual const cRZRect &GetBufferArea() const;                      // +0x30, no arguments (006046D0, 007B67A0)
 };
 class cIGZGraphicSystem2_008113E0 : public cIGZUnknown                       // interface 0xc47b747c; slot names from use
 {
 public:
 	SLOT_008113E0(0x0c) SLOT4_008113E0(0x1) SLOT4_008113E0(0x2) SLOT_008113E0(0x30)
-	virtual void DrawBuffer(cIGZBuffer *buffer, const cRZRect &source, const cRZRect &target);   // +0x34
+	virtual void RenderBufferToScreen(cIGZBuffer *buffer, const cRZRect &source, const cRZRect &target);   // +0x34
 	SLOT_008113E0(0x38) SLOT_008113E0(0x3c)
-	virtual void Present();                                      // +0x40
+	virtual void LazyFlush();                                      // +0x40
 };
 class cIGZWinMgr : public cIGZUnknown
 {
@@ -102,8 +102,8 @@ bool cSC4MadCowPlayerWin_008113E0::GZPaint()
 		}
 		if (graphicSystem && surface)
 		{
-			graphicSystem->DrawBuffer(surface, surface->GetRect(), area);
-			graphicSystem->Present();
+			graphicSystem->RenderBufferToScreen(surface, surface->GetBufferArea(), area);
+			graphicSystem->LazyFlush();
 		}
 		InvalidateSelf();
 	}

@@ -142,7 +142,7 @@ struct Inner_004CB900 { char pad_u1[0x30]; char f30[4]; char q[0x14]; Q1_004CB90
 void FUN_009afe69(Sv_004CB900 *, unsigned, int);
 struct M_004CB900 { int pad[2]; Inner_004CB900 *in; long H(Sv_004CB900 *, int *); };
 #pragma code_seg(".text$004CB900")
-unsigned char __fastcall FUN_004cb900(M_004CB900 *self, int _edx, Sv_004CB900 *st, int *m)
+unsigned char __fastcall DoWinProcMessage_004CB900(M_004CB900 *self, int _edx, Sv_004CB900 *st, int *m)
 {
     if (m[0] == (int)0xa2bf8ad5)
     {

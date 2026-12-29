@@ -278,7 +278,7 @@ void __fastcall FUN_00433d70(undefined4 *arg1);
 undefined4 __fastcall FUN_00433eb0(int arg1);
 undefined4 __fastcall FUN_00434080(int arg1);
 void __fastcall FUN_00434230(int arg1);
-undefined4 __fastcall FUN_00434360(int *arg1);
+undefined4 __fastcall ExitUDriveIt_00434360(int *arg1);
 uint FUN_00407fa0(...);
 uint FUN_00408480(...);
 uint FUN_004085d0(...);

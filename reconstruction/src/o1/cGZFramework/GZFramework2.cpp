@@ -374,11 +374,11 @@ public:
 	virtual cIGZSystemService *AsIGZSystemService() = 0;
 	virtual bool AddApplicationService(cIGZSystemService *service) = 0;
 	virtual const char *ModuleName() = 0;
-	virtual bool PreFrameworkInit() = 0;
-	virtual bool PostFrameworkInit() = 0;
+	virtual bool PreFrameWorkInit() = 0;
+	virtual bool PostFrameWorkInit() = 0;
 	virtual bool GZRun() = 0;
-	virtual bool PreFrameworkShutdown() = 0;
-	virtual cIGZFramework *Framework() = 0;
+	virtual bool PreFrameWorkShutdown() = 0;
+	virtual cIGZFramework *FrameWork() = 0;
 	virtual void AddDynamicLibrariesHere() = 0;
 	virtual void AddCOMDirectorsHere() = 0;
 	virtual void AddApplicationServicesHere() = 0;
@@ -748,7 +748,7 @@ bool cGZFramework::sShutdown()
 	mpFramework->state = (FrameworkState)9;
 	mpFramework->state = (FrameworkState)10;
 	mpFramework->HookPreAppShutdown();
-	app->PreFrameworkShutdown();
+	app->PreFrameWorkShutdown();
 	mpFramework->PreAppShutdown();
 	mpFramework->state = (FrameworkState)11;
 	mpFramework->AppShutdown();
@@ -910,7 +910,7 @@ bool cGZFramework::sInit(const cRZCmdLine &cmdLine, bool inMainLoop)
 	mpApp->AddCOMDirectorsHere();
 	mpApp->AddDynamicLibrariesHere();
 	mpFramework->state = (FrameworkState)1;
-	if (!mpApp->PreFrameworkInit())
+	if (!mpApp->PreFrameWorkInit())
 	{
 		com->RealShutdown();
 		mnReturnCode = -1;
@@ -933,7 +933,7 @@ bool cGZFramework::sInit(const cRZCmdLine &cmdLine, bool inMainLoop)
 	mpFramework->state = (FrameworkState)5;
 	mpFramework->PostAppInit();
 	mpFramework->state = (FrameworkState)6;
-	mpApp->PostFrameworkInit();
+	mpApp->PostFrameWorkInit();
 	mpFramework->HookPostAppInit();
 	return mnReturnCode == 0;
 }

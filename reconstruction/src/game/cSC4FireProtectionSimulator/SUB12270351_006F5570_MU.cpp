@@ -7,7 +7,7 @@ public:
 	virtual void vfn_0x00_006F5570(); virtual void vfn_0x04_006F5570(); virtual void vfn_0x08_006F5570(); virtual void vfn_0x0c_006F5570();
 	virtual void vfn_0x10_006F5570(); virtual void vfn_0x14_006F5570(); virtual void vfn_0x18_006F5570(); virtual void vfn_0x1c_006F5570();
 	virtual void vfn_0x20_006F5570(); virtual void vfn_0x24_006F5570();
-	virtual bool SetStationUnits_006F5570(cISC4Occupant_006F5570 *station, unsigned long units);   // +0x28
+	virtual bool ProtectionSetStationAvailabilityFlags_006F5570(cISC4Occupant_006F5570 *station, unsigned long units);   // +0x28
 };
 class cISC4ProtectionSimulator_006F5570
 {
@@ -56,7 +56,7 @@ bool cSC4ProtectionSimulator_006F5570::DispatchFromStation(cISC4Occupant_006F557
 	}
 	units &= ~bit;
 	unsigned long newID = firstID + unit;   // formed before the call, stored after it
-	SetStationUnits_006F5570(station, units);
+	ProtectionSetStationAvailabilityFlags_006F5570(station, units);
 	*unitID = newID;
 	return true;
 }

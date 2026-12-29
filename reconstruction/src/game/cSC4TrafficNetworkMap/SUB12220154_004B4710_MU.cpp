@@ -21,7 +21,7 @@ struct cISC4Occupant_004B4710
 struct cISC4OccupantFilter_004B4710
 {
 	virtual void vfn_0x00_004B4710(); virtual void vfn_0x04_004B4710(); virtual void vfn_0x08_004B4710();
-	virtual bool IsAccepted(cISC4OccupantShape_004B4710 *shape);   // +0x0c
+	virtual bool IsOccupantIncluded(cISC4OccupantShape_004B4710 *shape);   // +0x0c
 };
 struct sCellPoint_004B4710 { int x, z; };
 // One occupant in the list of a cell, 0x58 bytes, taken from a pool.
@@ -100,7 +100,7 @@ bool cSC4OccupantGrid_004B4710::Add(cISC4Occupant_004B4710 *occupant, bool remov
 		}
 		if (removeFromCell)
 			RemoveFromCell_004B4710(occupant, &bounds);
-		if (filter->IsAccepted(occupant->GetShape()))
+		if (filter->IsOccupantIncluded(occupant->GetShape()))
 		{
 			FUN_004b4300_004B4710(occupant);
 			FUN_004b44f0_004B4710(occupant);

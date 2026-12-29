@@ -10,7 +10,7 @@ struct cSC4DisasterInstance_Primary_0057F820 {
 };
 struct cISC4DisasterInstanceVolcano_0057F820 {
     virtual void vfn_0x0_0057F820(); virtual void vfn_0x4_0057F820(); virtual void vfn_0x8_0057F820(); virtual void vfn_0xc_0057F820();
-    virtual void vfn_0x10_0057F820(); virtual void vfn_0x14_0057F820(); virtual void vfn_0x18_0057F820(); virtual int GetPhase_0057F820();
+    virtual void vfn_0x10_0057F820(); virtual void vfn_0x14_0057F820(); virtual void vfn_0x18_0057F820(); virtual int GetState_0057F820();
     virtual bool SetState(int state);
 };
 struct cIGZMessageTarget2_Volcano_0057F820 {

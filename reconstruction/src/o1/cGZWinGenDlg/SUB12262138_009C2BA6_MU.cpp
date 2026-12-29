@@ -10,7 +10,7 @@ struct cIGZString
 {
 	virtual void s00_009C2BA6(); virtual void s04_009C2BA6(); virtual void s08_009C2BA6(); virtual void s0c_009C2BA6();
 	virtual void s10_009C2BA6(); virtual void s14_009C2BA6();
-	virtual const char *ToChar();
+	virtual const char *Data();
 	virtual uint32_t Strlen();
 };
 struct cIGZBuffer
@@ -110,7 +110,7 @@ bool cGZWinPanel_009C2BA6::GZPaint()
 	if (style == 0 && GetCaption()->Strlen())
 	{
 		cRZRect rc(0, (gPanelH_009C2BA6 - font->Height(0, 0)) / 2, GetW(), gPanelH_009C2BA6);
-		return font->DrawText(buf, &rc, GetCaption()->ToChar(), GetCaption()->Strlen(), 1, 0x8000000, 0x8000000, 0, 0);
+		return font->DrawText(buf, &rc, GetCaption()->Data(), GetCaption()->Strlen(), 1, 0x8000000, 0x8000000, 0, 0);
 	}
 	return true;
 }

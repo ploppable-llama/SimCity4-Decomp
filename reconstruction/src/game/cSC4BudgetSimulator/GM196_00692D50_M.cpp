@@ -9,7 +9,7 @@ void *__cdecl FUN_005fd840(unsigned n);
 struct G196Ct_00692D50 { void *Init_005fde50(unsigned id); };
 void __cdecl FUN_0090cf63(void *p);
 #pragma code_seg(".text$00692D50")
-void __stdcall G196F_00692D50(G196O_00692D50 *o, unsigned idx, float *val)
+void __stdcall ChangeBudgetItemLocalFunding_00692D50(G196O_00692D50 *o, unsigned idx, float *val)
 {
     G196Vec_00692D50 v;
     v.b = 0; v.e = 0; v.c = 0;

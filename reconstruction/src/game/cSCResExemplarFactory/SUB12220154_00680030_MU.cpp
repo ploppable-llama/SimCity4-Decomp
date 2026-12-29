@@ -115,45 +115,45 @@ public:
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8();
 	virtual void GetString(cIGZString *text);   // +0xdc
 	virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8();
-	virtual const bool *GetBool();   // +0xfc
+	virtual const bool *AsBool();   // +0xfc
 	virtual void vfn_0x100();
-	virtual const uint8_t *GetUint8();   // +0x104
+	virtual const uint8_t *AsUint8();   // +0x104
 	virtual void vfn_0x108();
-	virtual const int8_t *GetSint8();   // +0x10c
+	virtual const int8_t *AsSint8();   // +0x10c
 	virtual void vfn_0x110();
-	virtual const uint16_t *GetUint16();   // +0x114
+	virtual const uint16_t *AsUint16();   // +0x114
 	virtual void vfn_0x118();
-	virtual const int16_t *GetSint16();   // +0x11c
+	virtual const int16_t *AsSint16();   // +0x11c
 	virtual void vfn_0x120();
-	virtual const uint32_t *GetUint32();   // +0x124
+	virtual const uint32_t *AsUint32();   // +0x124
 	virtual void vfn_0x128();
-	virtual const int32_t *GetSint32();   // +0x12c
+	virtual const int32_t *AsSint32();   // +0x12c
 	virtual void vfn_0x130();
-	virtual const uint64_t *GetUint64();   // +0x134
+	virtual const uint64_t *AsUint64();   // +0x134
 	virtual void vfn_0x138();
-	virtual const int64_t *GetSint64();   // +0x13c
+	virtual const int64_t *AsSint64();   // +0x13c
 	virtual void vfn_0x140();
-	virtual const float *GetFloat32();   // +0x144
+	virtual const float *AsFloat32();   // +0x144
 	virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual const bool *GetBools();   // +0x174
+	virtual const bool *RefBool();   // +0x174
 	virtual void vfn_0x178();
-	virtual const uint8_t *GetUint8s();   // +0x17c
+	virtual const uint8_t *RefUint8();   // +0x17c
 	virtual void vfn_0x180();
-	virtual const int8_t *GetSint8s();   // +0x184
+	virtual const int8_t *RefSint8();   // +0x184
 	virtual void vfn_0x188();
-	virtual const uint16_t *GetUint16s();   // +0x18c
+	virtual const uint16_t *RefUint16();   // +0x18c
 	virtual void vfn_0x190();
-	virtual const int16_t *GetSint16s();   // +0x194
+	virtual const int16_t *RefSint16();   // +0x194
 	virtual void vfn_0x198();
-	virtual const uint32_t *GetUint32s();   // +0x19c
+	virtual const uint32_t *RefUint32();   // +0x19c
 	virtual void vfn_0x1a0();
-	virtual const int32_t *GetSint32s();   // +0x1a4
+	virtual const int32_t *RefSint32();   // +0x1a4
 	virtual void vfn_0x1a8();
-	virtual const uint64_t *GetUint64s();   // +0x1ac
+	virtual const uint64_t *RefUint64();   // +0x1ac
 	virtual void vfn_0x1b0();
-	virtual const int64_t *GetSint64s();   // +0x1b4
+	virtual const int64_t *RefSint64();   // +0x1b4
 	virtual void vfn_0x1b8();
-	virtual const float *GetFloat32s();   // +0x1bc
+	virtual const float *RefFloat32();   // +0x1bc
 };
 class cISCProperty
 {
@@ -303,49 +303,49 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 	switch (value->GetType())
 	{
 	case 1:
-		length = sprintf(buffer, "Bool:%d:{%s", count, *value->GetBool() ? "True" : "False");
+		length = sprintf(buffer, "Bool:%d:{%s", count, *value->AsBool() ? "True" : "False");
 		record.SetFieldUint8(buffer, length);
 		break;
 	case 2:
-		length = sprintf(buffer, "Uint8:%d:{0x%02x", count, *value->GetUint8());
+		length = sprintf(buffer, "Uint8:%d:{0x%02x", count, *value->AsUint8());
 		record.SetFieldUint8(buffer, length);
 		break;
 	case 3:
-		length = sprintf(buffer, "Sint8:%d:{0x%02x", count, *value->GetSint8());
+		length = sprintf(buffer, "Sint8:%d:{0x%02x", count, *value->AsSint8());
 		record.SetFieldUint8(buffer, length);
 		break;
 	case 4:
-		length = sprintf(buffer, "Uint16:%d:{0x%04x", count, *value->GetUint16());
+		length = sprintf(buffer, "Uint16:%d:{0x%04x", count, *value->AsUint16());
 		record.SetFieldUint8(buffer, length);
 		break;
 	case 5:
-		length = sprintf(buffer, "Sint16:%d:{0x%04x", count, *value->GetSint16());
+		length = sprintf(buffer, "Sint16:%d:{0x%04x", count, *value->AsSint16());
 		record.SetFieldUint8(buffer, length);
 		break;
 	case 6:
-		length = sprintf(buffer, "Uint32:%d:{0x%08x", count, *value->GetUint32());
+		length = sprintf(buffer, "Uint32:%d:{0x%08x", count, *value->AsUint32());
 		record.SetFieldUint8(buffer, length);
 		break;
 	case 7:
-		length = sprintf(buffer, "Sint32:%d:{0x%08x", count, *value->GetSint32());
+		length = sprintf(buffer, "Sint32:%d:{0x%08x", count, *value->AsSint32());
 		record.SetFieldUint8(buffer, length);
 		break;
 	case 8:
 	{
-		uint64_t number = *value->GetUint64();
+		uint64_t number = *value->AsUint64();
 		length = sprintf(buffer, "Uint64:%d:{0x%08x%08x", count, static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
 		record.SetFieldUint8(buffer, length);
 	}
 		break;
 	case 9:
 	{
-		uint64_t number = *value->GetUint64();
+		uint64_t number = *value->AsUint64();
 		length = sprintf(buffer, "Sint64:%d:{0x%08x%08x", count, static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
 		record.SetFieldUint8(buffer, length);
 	}
 		break;
 	case 10:
-		TrimTrailingZeros(text, sprintf(text, "%f", *value->GetFloat32()));
+		TrimTrailingZeros(text, sprintf(text, "%f", *value->AsFloat32()));
 		length = sprintf(buffer, "Float32:%d:{%s", count, text);
 		record.SetFieldUint8(buffer, length);
 		break;
@@ -357,10 +357,10 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				length = sprintf(buffer, "%s,", value->GetBools()[i] ? "True" : "False");
+				length = sprintf(buffer, "%s,", value->RefBool()[i] ? "True" : "False");
 				record.SetFieldUint8(buffer, length);
 			}
-			length = sprintf(buffer, "%s", value->GetBools()[i] ? "True" : "False");
+			length = sprintf(buffer, "%s", value->RefBool()[i] ? "True" : "False");
 			record.SetFieldUint8(buffer, length);
 		}
 		break;
@@ -372,10 +372,10 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				length = sprintf(buffer, "0x%02x,", value->GetUint8s()[i]);
+				length = sprintf(buffer, "0x%02x,", value->RefUint8()[i]);
 				record.SetFieldUint8(buffer, length);
 			}
-			length = sprintf(buffer, "0x%02x", value->GetUint8s()[i]);
+			length = sprintf(buffer, "0x%02x", value->RefUint8()[i]);
 			record.SetFieldUint8(buffer, length);
 		}
 		break;
@@ -387,10 +387,10 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				length = sprintf(buffer, "0x%02x,", value->GetSint8s()[i]);
+				length = sprintf(buffer, "0x%02x,", value->RefSint8()[i]);
 				record.SetFieldUint8(buffer, length);
 			}
-			length = sprintf(buffer, "0x%02x", value->GetSint8s()[i]);
+			length = sprintf(buffer, "0x%02x", value->RefSint8()[i]);
 			record.SetFieldUint8(buffer, length);
 		}
 		break;
@@ -402,10 +402,10 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				length = sprintf(buffer, "0x%04x,", value->GetUint16s()[i]);
+				length = sprintf(buffer, "0x%04x,", value->RefUint16()[i]);
 				record.SetFieldUint8(buffer, length);
 			}
-			length = sprintf(buffer, "0x%04x", value->GetUint16s()[i]);
+			length = sprintf(buffer, "0x%04x", value->RefUint16()[i]);
 			record.SetFieldUint8(buffer, length);
 		}
 		break;
@@ -417,10 +417,10 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				length = sprintf(buffer, "0x%04x,", value->GetSint16s()[i]);
+				length = sprintf(buffer, "0x%04x,", value->RefSint16()[i]);
 				record.SetFieldUint8(buffer, length);
 			}
-			length = sprintf(buffer, "0x%04x", value->GetSint16s()[i]);
+			length = sprintf(buffer, "0x%04x", value->RefSint16()[i]);
 			record.SetFieldUint8(buffer, length);
 		}
 		break;
@@ -432,10 +432,10 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				length = sprintf(buffer, "0x%08x,", value->GetUint32s()[i]);
+				length = sprintf(buffer, "0x%08x,", value->RefUint32()[i]);
 				record.SetFieldUint8(buffer, length);
 			}
-			length = sprintf(buffer, "0x%08x", value->GetUint32s()[i]);
+			length = sprintf(buffer, "0x%08x", value->RefUint32()[i]);
 			record.SetFieldUint8(buffer, length);
 		}
 		break;
@@ -447,10 +447,10 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				length = sprintf(buffer, "0x%08x,", value->GetSint32s()[i]);
+				length = sprintf(buffer, "0x%08x,", value->RefSint32()[i]);
 				record.SetFieldUint8(buffer, length);
 			}
-			length = sprintf(buffer, "0x%08x", value->GetSint32s()[i]);
+			length = sprintf(buffer, "0x%08x", value->RefSint32()[i]);
 			record.SetFieldUint8(buffer, length);
 		}
 		break;
@@ -462,11 +462,11 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				uint64_t number = value->GetUint64s()[i];
+				uint64_t number = value->RefUint64()[i];
 				length = sprintf(buffer, "%08x%08x,", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
 				record.SetFieldUint8(buffer, length);
 			}
-			uint64_t number = value->GetUint64s()[i];
+			uint64_t number = value->RefUint64()[i];
 			length = sprintf(buffer, "0x%08x%08x", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
 			record.SetFieldUint8(buffer, length);
 		}
@@ -479,11 +479,11 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				uint64_t number = value->GetSint64s()[i];
+				uint64_t number = value->RefSint64()[i];
 				length = sprintf(buffer, "%08x%08x,", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
 				record.SetFieldUint8(buffer, length);
 			}
-			uint64_t number = value->GetSint64s()[i];
+			uint64_t number = value->RefSint64()[i];
 			length = sprintf(buffer, "0x%08x%08x", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
 			record.SetFieldUint8(buffer, length);
 		}
@@ -496,11 +496,11 @@ static __declspec(noinline) bool WritePropertyText(cIGZPersistDBSerialRecord &re
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
-				TrimTrailingZeros(text, sprintf(text, "%f", value->GetFloat32s()[i]));
+				TrimTrailingZeros(text, sprintf(text, "%f", value->RefFloat32()[i]));
 				length = sprintf(buffer, "%s,", text);
 				record.SetFieldUint8(buffer, length);
 			}
-			TrimTrailingZeros(text, sprintf(text, "%f", value->GetFloat32s()[i]));
+			TrimTrailingZeros(text, sprintf(text, "%f", value->RefFloat32()[i]));
 			length = sprintf(buffer, "%s", text);
 			record.SetFieldUint8(buffer, length);
 		}

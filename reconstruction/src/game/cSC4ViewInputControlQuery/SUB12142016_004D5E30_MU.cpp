@@ -150,7 +150,7 @@ public:
 	V16 V8 V4 V2
 	virtual int GetDeveloperType(uint32_t profile, int wealth) = 0;   // +0x78
 	V8
-	virtual uint32_t *GetProfile(uint32_t buildingType) = 0;          // +0x9c
+	virtual uint32_t *GetBuildingProfile(uint32_t buildingType) = 0;          // +0x9c
 };
 
 class cISC4TrafficSimulator_004D5E30
@@ -432,7 +432,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					icon = 0x14416208;
 					if (lot)
 					{
-						uint32_t *profile = developer->GetProfile(lot->GetBuildingType(0));
+						uint32_t *profile = developer->GetBuildingProfile(lot->GetBuildingType(0));
 						switch (developer->GetDeveloperType(*profile, GetBuildingWealth_004D5E30(lot)))
 						{
 						case 0x1010: text.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0xca95f27e, true)); break;
@@ -447,7 +447,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					icon = 0x14416202;
 					if (lot)
 					{
-						uint32_t *profile = developer->GetProfile(lot->GetBuildingType(0));
+						uint32_t *profile = developer->GetBuildingProfile(lot->GetBuildingType(0));
 						switch (developer->GetDeveloperType(*profile, GetBuildingWealth_004D5E30(lot)))
 						{
 						case 0x3110: text.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0x8a95f2bf, true)); break;
@@ -464,7 +464,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					icon = 0x14416206;
 					if (lot)
 					{
-						uint32_t *profile = developer->GetProfile(lot->GetBuildingType(0));
+						uint32_t *profile = developer->GetBuildingProfile(lot->GetBuildingType(0));
 						switch (developer->GetDeveloperType(*profile, GetBuildingWealth_004D5E30(lot)))
 						{
 						case 0x4100: text.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0x4a95f2eb, true)); break;

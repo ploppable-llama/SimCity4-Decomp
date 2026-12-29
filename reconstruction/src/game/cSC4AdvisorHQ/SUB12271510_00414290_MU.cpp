@@ -227,7 +227,7 @@ public:
 	virtual void vfn_0x78_00414290(); virtual void vfn_0x7c_00414290(); virtual void vfn_0x80_00414290(); virtual void vfn_0x84_00414290(); virtual void vfn_0x88_00414290(); virtual void vfn_0x8c_00414290();
 	virtual void vfn_0x90_00414290(); virtual void vfn_0x94_00414290(); virtual void vfn_0x98_00414290(); virtual void vfn_0x9c_00414290(); virtual void vfn_0xa0_00414290(); virtual void vfn_0xa4_00414290();
 	virtual void vfn_0xa8_00414290(); virtual void vfn_0xac_00414290(); virtual void vfn_0xb0_00414290(); virtual void vfn_0xb4_00414290(); virtual void vfn_0xb8_00414290(); virtual void vfn_0xbc_00414290();
-	virtual void ReleaseOccupants(tOccupantList_00414290 &occupants);   // +0xc0
+	virtual void ReleaseOccupantList(tOccupantList_00414290 &occupants);   // +0xc0
 };
 class cISC4ResidentialSimulator_00414290
 {
@@ -257,7 +257,7 @@ class cISC4AdviceSubject_00414290 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00414290(); virtual void vfn_0x10_00414290(); virtual void vfn_0x14_00414290(); virtual void vfn_0x18_00414290();
-	virtual void SetTarget(cIGZUnknown *target);   // +0x1c
+	virtual void SetObject(cIGZUnknown *target);   // +0x1c
 };
 class cISC4AdvisorScript_00414290
 {
@@ -295,7 +295,7 @@ public:
 	{ \
 		BUILDING->QueryInterface(1, target.AsPPVoid()); \
 		GZCOM()->GetClassObject(0x6a26d049, 0x6a26d050, link.AsPPVoid()); \
-		link->SetTarget(target); \
+		link->SetObject(target); \
 	} \
 	script->SetLinkVariable(NAME, VALUE, link);
 
@@ -351,14 +351,14 @@ void cSC4AdvisorHQ_00414290::UpdateOccupantVariables()
 	cISC4Occupant_00414290 *lowestGraded;
 	float lowestGrade;
 
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetHospitalBuildings(buildings, kHospitals_00b2083c);
 	float count = (float)buildings.size();
 	float healthBuildingCount = count;
 	script->SetVariable("g_num_hospitals", count);
 	SET_WORST_BUILDINGS_00414290(GetHospitalQueryData_00414290, false, "l_hospital_funding_l", "l_hospital_grade_l")
 
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetHospitalBuildings(buildings, kClinics_00b20848);
 	count = (float)buildings.size();
 	healthBuildingCount += count;
@@ -372,7 +372,7 @@ void cSC4AdvisorHQ_00414290::UpdateOccupantVariables()
 		averageGrade = info.grade / healthBuildingCount * 100.0f;
 	script->SetVariable("ga_health_grade", averageGrade);
 
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kSchools_00b2080c_00414290);
 	count = (float)buildings.size();
 	script->SetVariable("g_num_schools", count);
@@ -383,7 +383,7 @@ void cSC4AdvisorHQ_00414290::UpdateOccupantVariables()
 		averageGrade = info.grade / count * 100.0f;
 	script->SetVariable("ga_school_grade", averageGrade);
 
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kMuseums_00b20824);
 	count = (float)buildings.size();
 	script->SetVariable("g_num_museums", count);
@@ -395,7 +395,7 @@ void cSC4AdvisorHQ_00414290::UpdateOccupantVariables()
 		averageGrade = info.grade / count * 100.0f;
 	script->SetVariable("ga_museum_grade", averageGrade);
 
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kLibraries_00b20830_00414290);
 	count = (float)buildings.size();
 	script->SetVariable("g_num_libraries", count);
@@ -410,19 +410,19 @@ void cSC4AdvisorHQ_00414290::UpdateOccupantVariables()
 	simulator->GetSchoolSystemTotals(info, kSchools_00b2080c_00414290);
 	script->SetVariable("g_education_coverage_p", (float)info.served / (simulator->GetPopulation() + 1.0f) * 100.0f);
 
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kSchools_00b2080c_00414290);
 	script->SetVariable("g_num_educational_buildings", buildings.size());
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kElementarySchools_00b207e8);
 	script->SetVariable("g_num_elem_schools", buildings.size());
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kHighSchools_00b207f4);
 	script->SetVariable("g_num_high_schools", buildings.size());
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 	simulator->GetSchoolBuildings(buildings, kColleges_00b20800);
 	script->SetVariable("g_num_colleges", buildings.size());
-	occupantManager->ReleaseOccupants(buildings);
+	occupantManager->ReleaseOccupantList(buildings);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

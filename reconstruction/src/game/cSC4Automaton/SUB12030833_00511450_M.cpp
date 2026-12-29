@@ -94,7 +94,7 @@ int FUN_00510e50(...);
 int FUN_00510f10(...);
 int FUN_00510fa0(...);
 void  FUN_00511040(int *param_1, int *arg2);
-uint __fastcall FUN_00511450(int *param_1, int _edx, int arg2);
+uint __fastcall HandleEnterState_00511450(int *param_1, int _edx, int arg2);
 int * __stdcall FUN_005117d0(int *param_1, int _edx, int *arg2);
 int FUN_00511900(...);
 int * __fastcall FUN_00511f00(int *param_1, int _edx, int *arg2);
@@ -201,7 +201,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 
 struct TC_00913a46_4 { int FUN_00913a46(int,int,int,int); };
-struct TS_00511450 { bool FUN_00511450(int arg2); };
+struct cSC4Automaton_00511450 { bool HandleEnterState(int arg2); };
 #define param_1 ((int *)this)
 struct V3_1412 {
     float x, y, z;
@@ -226,7 +226,7 @@ struct State1412 {
 #define SF(o,T) (*(T*)((char*)p + (o)))
 #define TF(o,T) (*(T*)((char*)this + (o)))
 #pragma code_seg(".text$00511450")
-bool TS_00511450::FUN_00511450(int arg2)
+bool cSC4Automaton_00511450::HandleEnterState(int arg2)
 {
     State1412* p = (State1412*)arg2;
     if (p != 0)

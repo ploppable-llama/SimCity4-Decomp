@@ -29,7 +29,7 @@ public:
 	virtual void vfn_0x30_007AB7C0(); virtual void vfn_0x34_007AB7C0(); virtual void vfn_0x38_007AB7C0(); virtual void vfn_0x3C_007AB7C0();
 	virtual void vfn_0x40_007AB7C0(); virtual void vfn_0x44_007AB7C0(); virtual void vfn_0x48_007AB7C0(); virtual void vfn_0x4C_007AB7C0();
 	virtual void vfn_0x50_007AB7C0(); virtual void vfn_0x54_007AB7C0(); virtual void vfn_0x58_007AB7C0(); virtual void vfn_0x5C_007AB7C0();
-	virtual void GetTileArea(cRZRect *area);   // +0x60
+	virtual void UpdateCityCache(cRZRect *area);   // +0x60
 };
 
 class cISC4Region_007AB7C0
@@ -53,7 +53,7 @@ public:
 	virtual void vfn_0x60_007AB7C0(); virtual void vfn_0x64_007AB7C0(); virtual void vfn_0x68_007AB7C0(); virtual void vfn_0x6C_007AB7C0();
 	virtual void vfn_0x70_007AB7C0(); virtual void vfn_0x74_007AB7C0(); virtual void vfn_0x78_007AB7C0(); virtual void vfn_0x7C_007AB7C0();
 	virtual void vfn_0x80_007AB7C0(); virtual void vfn_0x84_007AB7C0();
-	virtual cISC4Region_007AB7C0 *GetRegion();   // +0x88
+	virtual cISC4Region_007AB7C0 *GetNation();   // +0x88
 };
 
 extern cISC4App_007AB7C0 *DAT_00b43c94_007AB7C0;
@@ -103,7 +103,7 @@ public:
 void cSC4WinRegionScreen_007AB7C0::ComputeBaseLimits()
 {
 	cRZRect tiles;
-	DAT_00b43c94_007AB7C0->GetRegion()->GetCity(mCityIndex)->GetTileArea(&tiles);
+	DAT_00b43c94_007AB7C0->GetNation()->GetCity(mCityIndex)->UpdateCityCache(&tiles);
 	int width = tiles.Width() + 1;
 	int height = tiles.Height() + 1;
 

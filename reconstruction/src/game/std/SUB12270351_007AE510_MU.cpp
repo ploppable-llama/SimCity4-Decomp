@@ -28,13 +28,13 @@ public:
 	virtual bool Lock(unsigned int flags);                 // +0x18
 	virtual void Unlock(unsigned int flags);               // +0x1c
 	SLOT4_007AD400(2)
-	virtual const cRZRect *GetRect();                      // +0x30
+	virtual const cRZRect *GetBufferArea();                      // +0x30
 	SLOT_007AD400(34) SLOT_007AD400(38) SLOT_007AD400(3c) SLOT4_007AD400(4) SLOT_007AD400(50)
 	virtual unsigned int GetPixel(int x, int y);           // +0x54
 	virtual void SetPixel(int x, int y, unsigned int color);   // +0x58
 	SLOT_007AD400(5c) SLOT4_007AD400(6) SLOT4_007AD400(7) SLOT_007AD400(80) SLOT_007AD400(84)
-	virtual void *GetBits();                               // +0x88
-	virtual int GetStride();                               // +0x8c
+	virtual void *GetColorSurfaceBits();                               // +0x88
+	virtual int GetColorSurfaceStride();                               // +0x8c
 };
 class cIGZGraphicSystem
 {
@@ -71,8 +71,8 @@ static __declspec(noinline) void MoveMaskToAlpha_007AD400(cIGZBuffer *color, cIG
 	{
 		if (mask->Lock(0x800))
 		{
-			const cRZRect *first = mask->GetRect();   // both rectangles come from the mask
-			const cRZRect *second = mask->GetRect();
+			const cRZRect *first = mask->GetBufferArea();   // both rectangles come from the mask
+			const cRZRect *second = mask->GetBufferArea();
 			int width = std::min(first->Width(), second->Width());
 			int height = std::min(first->Height(), second->Height());
 			for (int y = 0; y < height; y++)
@@ -95,12 +95,12 @@ static __declspec(noinline) void CreateSpanList_007AD400(cIGZBuffer *image, int 
 	spans.clear();
 	if (image->Lock(0x800))
 	{
-		const cRZRect *rect = image->GetRect();
+		const cRZRect *rect = image->GetBufferArea();
 		int width = rect->Width();
 		int height = rect->Height();
 		for (int y = 0; y < height; ++y)
 		{
-			const unsigned long *row = reinterpret_cast<const unsigned long *>(static_cast<char *>(image->GetBits()) + image->GetStride() * y);
+			const unsigned long *row = reinterpret_cast<const unsigned long *>(static_cast<char *>(image->GetColorSurfaceBits()) + image->GetColorSurfaceStride() * y);
 			bool inSpan = false;
 			int start;
 			int x;
@@ -147,7 +147,7 @@ static __declspec(noinline) void CreateSpanList_007AD400(cIGZBuffer *image, int 
 // The alpha-weighted center of a 16-bit mask, the middle of the image when nothing is opaque.
 static __declspec(noinline) void GetOpaqueCenter_007AD400(cIGZBuffer *image, int *centerX, int *centerY)
 {
-	cRZRect rect = *image->GetRect();
+	cRZRect rect = *image->GetBufferArea();
 	__int64 sumX = 0;
 	__int64 sumY = 0;
 	__int64 sumAlpha = 0;
@@ -155,7 +155,7 @@ static __declspec(noinline) void GetOpaqueCenter_007AD400(cIGZBuffer *image, int
 	{
 		for (int y = 0; y < rect.bottom; ++y)
 		{
-			const unsigned short *row = reinterpret_cast<const unsigned short *>(static_cast<char *>(image->GetBits()) + image->GetStride() * y);
+			const unsigned short *row = reinterpret_cast<const unsigned short *>(static_cast<char *>(image->GetColorSurfaceBits()) + image->GetColorSurfaceStride() * y);
 			int rowX = 0;
 			int rowY = 0;
 			int rowAlpha = 0;
@@ -217,7 +217,7 @@ void cSpriteImageBuilder_007AD400::Build(cSpriteImage_007AD400 *sprite)
 	cIGZGraphicSystem *graphicSystem = mGraphicSystem;
 	if (graphicSystem->CreateBuffer(reinterpret_cast<cIGZBuffer **>(sprite->mComposite.AsPPVoid())))
 	{
-		const cRZRect *rect = sprite->mColor->GetRect();
+		const cRZRect *rect = sprite->mColor->GetBufferArea();
 		if (!sprite->mComposite->Init(rect->Width(), rect->Height(), cGZBufferFormat_007AD400(9, 32)))
 			sprite->mComposite = 0;
 	}

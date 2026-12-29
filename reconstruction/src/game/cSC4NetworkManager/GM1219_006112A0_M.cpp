@@ -327,10 +327,10 @@ undefined4 *  FUN_006105c0(...);
 undefined *  FUN_006107f0(int arg1);
 void __fastcall FUN_00610830(int *arg1);
 undefined4  FUN_0061087a(...);
-undefined4 __fastcall FUN_00610c10(int arg1);
+undefined4 __fastcall Init_00610C10(int arg1);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ uint  FUN_006110b0(undefined4 arg1, int *arg2);
 void __fastcall FUN_00611240(int *arg1, int _edx, int arg2);
-void __fastcall FUN_006112a0(int arg1, int _edx, int *arg2);
+void __fastcall UnregisterConstructionCrew_006112A0(int arg1, int _edx, int *arg2);
 /* WARNING: Removing unreachable block (ram,0x006117f5) */ void  FUN_00611530(int *arg1);
 undefined4 * __fastcall FUN_00611890(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_00611970(int arg1, int _edx, undefined4 *arg2, uint *arg3);
@@ -440,7 +440,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 int _memmove(...);
 #pragma code_seg(".text$006112A0")
 struct NM_2A0 { char pad_0xad[0x7c]; std::vector<V0 *> v; };
-void __fastcall FUN_006112a0(NM_2A0 *arg1, int _edx, V0 *arg2)
+void __fastcall UnregisterConstructionCrew_006112A0(NM_2A0 *arg1, int _edx, V0 *arg2)
 {
     std::vector<V0 *>::iterator it = std::find(arg1->v.begin(), arg1->v.end(), arg2);
     if (it == arg1->v.end())

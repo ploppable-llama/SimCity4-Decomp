@@ -91,6 +91,6 @@ R ?AddRef@cSC4LuaHost@@W7AEIXZ
 R ?Release@cSC4LuaHost@@W7AEIXZ
 R ?ToUint32@cSC4LuaHost@@WDI@AEHH@Z
 N ?NewUserData@cSCLua@@UAEPAXI@Z ?NewUserData@cSCLua@@UAEPAXI@Z$D
-N ?NewTable@cSCLua@@UAEXXZ ?NewTable@cSCLua@@UAEXXZ$D
-N ?PushGlobals@cSCLua@@UAEXXZ ?PushGlobals@cSCLua@@UAEXXZ$D
+N ?PushNewTable@cSCLua@@UAEXXZ ?NewTable@cSCLua@@UAEXXZ$D
+N ?GetGlobalTable@cSCLua@@UAEXXZ ?PushGlobals@cSCLua@@UAEXXZ$D
 N ?Call@cSCLua@@UAEXHH@Z ?Call@cSCLua@@UAEXHH@Z$D

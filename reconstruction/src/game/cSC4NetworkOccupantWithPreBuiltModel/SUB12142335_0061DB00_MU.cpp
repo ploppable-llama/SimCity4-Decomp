@@ -306,7 +306,7 @@ typedef struct _iobuf_0061DB00 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-int __fastcall FUN_0061b510_0061DB00(int *param_1);
+int __fastcall GetPathInfo_0061B510_0061DB00(int *param_1);
 void __fastcall FUN_0061b750_0061DB00(int param_1, int _edx, byte param_2);
 void __fastcall FUN_0061b7f0_0061DB00(int param_1, int _edx, char param_2);
 void __fastcall FUN_0061b880_0061DB00(int param_1, int _edx, int param_2);
@@ -325,7 +325,7 @@ uint __fastcall FUN_0061cc00_0061DB00(uint param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_0061d060_0061DB00(int *param_1, int _edx, int param_2, undefined4 *param_3);
 void __fastcall FUN_0061d120_0061DB00(int *param_1, int _edx, int *param_2, undefined4 param_3);
 void __fastcall FUN_0061d230_0061DB00(int *param_1);
-int __fastcall FUN_0061d380_0061DB00(int *param_1);
+int __fastcall GetPathInfo_0061D380_0061DB00(int *param_1);
 void __fastcall FUN_0061d540_0061DB00(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
 float10_0061DB00 __fastcall FUN_0061d790_0061DB00(int *param_1);
 void __fastcall FUN_0061d840_0061DB00(int *param_1, int _edx, float param_2);

@@ -7,14 +7,14 @@ float10 __fastcall FUN_006c2080(int arg1);
 undefined1 __fastcall FUN_006c2090(int arg1);
 void __fastcall FUN_006c20b0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_006c2100(int arg1);
-void __fastcall FUN_006c2130(int arg1, int _edx, char arg2);
+void __fastcall SetVerticesAreLocked_006C2130(int arg1, int _edx, char arg2);
 undefined4 __fastcall FUN_006c2160(int arg1);
-undefined4 __fastcall FUN_006c2180(int arg1);
+undefined4 __fastcall IsInDemolishableState_006C2180(int arg1);
 byte __fastcall FUN_006c21b0(int arg1);
-void __fastcall FUN_006c21c0(int arg1, int _edx, char arg2);
-int __fastcall FUN_006c21e0(int arg1);
-void __fastcall FUN_006c2200(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_006c2230(int arg1, int _edx, char arg2);
+void __fastcall SetHasPower_006C21C0(int arg1, int _edx, char arg2);
+int __fastcall GetPopulations_006C21E0(int arg1);
+void __fastcall SetBuildingType_006C2200(int arg1, int _edx, undefined4 arg2);
+void __fastcall SetHistorical_006C2230(int arg1, int _edx, char arg2);
 void __fastcall FUN_006c22d0(int arg1, int _edx, uint *arg2);
 int FUN_006c2340(...);
 int FUN_006c2450(...);
@@ -31,7 +31,7 @@ undefined4  FUN_006c3b00();
 undefined4 __fastcall FUN_006c3b80(int *arg1, int _edx, uint arg2, int *arg3);
 int FUN_006c3c00(...);
 bool  FUN_006c3c20(int arg1);
-undefined4  FUN_006c3c40();
+undefined4  GetSimulatorType_006C3C40();
 void __fastcall FUN_006c3cf0(int *arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4);
 void  FUN_006c3d30(int *arg1, undefined4 arg2);
 int FUN_006c3e70(...);
@@ -190,7 +190,7 @@ float10 __fastcall FUN_006c2080(int arg1)
 }
 
 #pragma code_seg(".text$006C2130")
-void __fastcall FUN_006c2130(int arg1, int _edx, char arg2)
+void __fastcall SetVerticesAreLocked_006C2130(int arg1, int _edx, char arg2)
 {
   if (arg2 != '\0') {
     *(byte *)(arg1 + 0x79) = *(byte *)(arg1 + 0x79) | 0x40;
@@ -201,7 +201,7 @@ void __fastcall FUN_006c2130(int arg1, int _edx, char arg2)
 }
 
 #pragma code_seg(".text$006C2180")
-undefined4 __fastcall FUN_006c2180(int arg1)
+undefined4 __fastcall IsInDemolishableState_006C2180(int arg1)
 {
   byte b1;
   
@@ -213,7 +213,7 @@ undefined4 __fastcall FUN_006c2180(int arg1)
 }
 
 #pragma code_seg(".text$006C21C0")
-void __fastcall FUN_006c21c0(int arg1, int _edx, char arg2)
+void __fastcall SetHasPower_006C21C0(int arg1, int _edx, char arg2)
 {
   if (arg2 != '\0') {
     *(byte *)(arg1 + 0x79) = *(byte *)(arg1 + 0x79) | 0x10;
@@ -224,13 +224,13 @@ void __fastcall FUN_006c21c0(int arg1, int _edx, char arg2)
 }
 
 #pragma code_seg(".text$006C21E0")
-int __fastcall FUN_006c21e0(int arg1)
+int __fastcall GetPopulations_006C21E0(int arg1)
 {
   return arg1 + 0x54;
 }
 
 #pragma code_seg(".text$006C2200")
-void __fastcall FUN_006c2200(int arg1, int _edx, undefined4 arg2)
+void __fastcall SetBuildingType_006C2200(int arg1, int _edx, undefined4 arg2)
 {
   *(undefined4 *)(arg1 + 0x3c) = arg2;
   *(undefined1 *)(arg1 + 0x82) = 0;
@@ -238,7 +238,7 @@ void __fastcall FUN_006c2200(int arg1, int _edx, undefined4 arg2)
 }
 
 #pragma code_seg(".text$006C2230")
-void __fastcall FUN_006c2230(int arg1, int _edx, char arg2)
+void __fastcall SetHistorical_006C2230(int arg1, int _edx, char arg2)
 {
   if (arg2 != '\0') {
     *(byte *)(arg1 + 0x79) = *(byte *)(arg1 + 0x79) | 0x20;
@@ -255,7 +255,7 @@ undefined4  FUN_006c3b00()
 }
 
 #pragma code_seg(".text$006C3C40")
-undefined4  FUN_006c3c40()
+undefined4  GetSimulatorType_006C3C40()
 {
   return 0x6818e5c9;
 }

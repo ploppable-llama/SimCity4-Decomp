@@ -43,7 +43,7 @@ struct cISC4LotConfiguration_0045D9D0
     virtual void vfn_0x30_0045D9D0(); virtual void vfn_0x34_0045D9D0(); virtual void vfn_0x38_0045D9D0(); virtual void vfn_0x3c_0045D9D0();
     virtual void vfn_0x40_0045D9D0(); virtual void vfn_0x44_0045D9D0(); virtual void vfn_0x48_0045D9D0(); virtual void vfn_0x4c_0045D9D0();
     virtual void vfn_0x50_0045D9D0(); virtual void vfn_0x54_0045D9D0(); virtual void vfn_0x58_0045D9D0();
-    virtual std::vector<cPropElement_0045D9D0> *GetElements();   // +0x5c
+    virtual std::vector<cPropElement_0045D9D0> *GetLotConfigurationObjectArray();   // +0x5c
 };
 
 struct cISC4Lot_0045D9D0
@@ -51,7 +51,7 @@ struct cISC4Lot_0045D9D0
     virtual void vfn_0x00_0045D9D0(); virtual void vfn_0x04_0045D9D0(); virtual void vfn_0x08_0045D9D0(); virtual void vfn_0x0c_0045D9D0();
     virtual void vfn_0x10_0045D9D0(); virtual void vfn_0x14_0045D9D0(); virtual void vfn_0x18_0045D9D0(); virtual void vfn_0x1c_0045D9D0();
     virtual void vfn_0x20_0045D9D0();
-    virtual cISC4LotConfiguration_0045D9D0 *GetConfiguration();  // +0x24
+    virtual cISC4LotConfiguration_0045D9D0 *GetLotConfiguration();  // +0x24
     virtual void vfn_0x28_0045D9D0(); virtual void vfn_0x2c_0045D9D0(); virtual void vfn_0x30_0045D9D0(); virtual void vfn_0x34_0045D9D0();
     virtual void GetBoundingRect(cLotBounds_0045D9D0 *out);      // +0x38
 };
@@ -127,7 +127,7 @@ struct cISC4PropManager_0045D9D0
     virtual void vfn_0x40_0045D9D0(); virtual void vfn_0x44_0045D9D0(); virtual void vfn_0x48_0045D9D0(); virtual void vfn_0x4c_0045D9D0();
     virtual void vfn_0x50_0045D9D0(); virtual void vfn_0x54_0045D9D0(); virtual void vfn_0x58_0045D9D0(); virtual void vfn_0x5c_0045D9D0();
     virtual void vfn_0x60_0045D9D0(); virtual void vfn_0x64_0045D9D0();
-    virtual cISC4PropOccupant_0045D9D0 *CreateProp(unsigned long id, cS3DVector3_0045D9D0 *pos, int orientation);  // +0x68
+    virtual cISC4PropOccupant_0045D9D0 *AddLotProp(unsigned long id, cS3DVector3_0045D9D0 *pos, int orientation);  // +0x68
 };
 
 struct cISC4FloraManager_0045D9D0
@@ -182,20 +182,20 @@ struct cISC4City_0045D9D0
     virtual cISC4OccupantManager_0045D9D0 *GetOccupantManager();  // +0x88
     virtual cISC4PropManager_0045D9D0 *GetPropManager();          // +0x8c
     virtual void vfn_0x90_0045D9D0();
-    virtual cISC4LotDeveloper_0045D9D0 *GetLotDeveloper();        // +0x94
+    virtual cISC4LotDeveloper_0045D9D0 *GetLotConfigurationManager();        // +0x94
     virtual void vfn_0x98_0045D9D0(); virtual void vfn_0x9c_0045D9D0();
     virtual void vfn_0xa0_0045D9D0(); virtual void vfn_0xa4_0045D9D0(); virtual void vfn_0xa8_0045D9D0(); virtual void vfn_0xac_0045D9D0();
     virtual void vfn_0xb0_0045D9D0(); virtual void vfn_0xb4_0045D9D0(); virtual void vfn_0xb8_0045D9D0(); virtual void vfn_0xbc_0045D9D0();
     virtual void vfn_0xc0_0045D9D0(); virtual void vfn_0xc4_0045D9D0(); virtual void vfn_0xc8_0045D9D0(); virtual void vfn_0xcc_0045D9D0();
     virtual void vfn_0xd0_0045D9D0(); virtual void vfn_0xd4_0045D9D0(); virtual void vfn_0xd8_0045D9D0(); virtual void vfn_0xdc_0045D9D0();
     virtual void vfn_0xe0_0045D9D0(); virtual void vfn_0xe4_0045D9D0(); virtual void vfn_0xe8_0045D9D0();
-    virtual cISC4FloraManager_0045D9D0 *GetFloraManager();        // +0xec
+    virtual cISC4FloraManager_0045D9D0 *GetFloraSimulator();        // +0xec
     virtual void vfn_0xf0_0045D9D0(); virtual void vfn_0xf4_0045D9D0(); virtual void vfn_0xf8_0045D9D0(); virtual void vfn_0xfc_0045D9D0();
     virtual void vfn_0x100_0045D9D0(); virtual void vfn_0x104_0045D9D0(); virtual void vfn_0x108_0045D9D0(); virtual void vfn_0x10c_0045D9D0();
     virtual void vfn_0x110_0045D9D0(); virtual void vfn_0x114_0045D9D0(); virtual void vfn_0x118_0045D9D0(); virtual void vfn_0x11c_0045D9D0();
     virtual void vfn_0x120_0045D9D0(); virtual void vfn_0x124_0045D9D0(); virtual void vfn_0x128_0045D9D0(); virtual void vfn_0x12c_0045D9D0();
     virtual void vfn_0x130_0045D9D0(); virtual void vfn_0x134_0045D9D0(); virtual void vfn_0x138_0045D9D0();
-    virtual cISC4LotPlacer_0045D9D0 *GetLotPlacer();               // +0x13c
+    virtual cISC4LotPlacer_0045D9D0 *GetLotDeveloper();               // +0x13c
 };
 extern cISC4City_0045D9D0 *DAT_00b43cec_0045D9D0;
 
@@ -213,9 +213,9 @@ void FUN_0045d9d0_0045D9D0()
 {
     cISC4LotManager_0045D9D0 *lotManager = DAT_00b43cec_0045D9D0->GetLotManager();
     cISC4OccupantManager_0045D9D0 *occupantManager = DAT_00b43cec_0045D9D0->GetOccupantManager();
-    cISC4FloraManager_0045D9D0 *floraManager = DAT_00b43cec_0045D9D0->GetFloraManager();
-    cISC4LotDeveloper_0045D9D0 *developer = DAT_00b43cec_0045D9D0->GetLotDeveloper();
-    cISC4LotPlacer_0045D9D0 *placer = DAT_00b43cec_0045D9D0->GetLotPlacer();
+    cISC4FloraManager_0045D9D0 *floraManager = DAT_00b43cec_0045D9D0->GetFloraSimulator();
+    cISC4LotDeveloper_0045D9D0 *developer = DAT_00b43cec_0045D9D0->GetLotConfigurationManager();
+    cISC4LotPlacer_0045D9D0 *placer = DAT_00b43cec_0045D9D0->GetLotDeveloper();
     cISC4PropManager_0045D9D0 *propManager = DAT_00b43cec_0045D9D0->GetPropManager();
     cRZRandom_0045D9D0 rnd_0045D9D0(0xffffffff);
     cLotListIterator_0045D9D0 *it = lotManager->GetLotIterator();
@@ -224,10 +224,10 @@ void FUN_0045d9d0_0045D9D0()
     while (it->HasMore())
     {
         cISC4Lot_0045D9D0 *lot = *it->cur++;
-        cISC4LotConfiguration_0045D9D0 *config = lot->GetConfiguration();
+        cISC4LotConfiguration_0045D9D0 *config = lot->GetLotConfiguration();
         if (!config)
             continue;
-        std::vector<cPropElement_0045D9D0> *elements = config->GetElements();
+        std::vector<cPropElement_0045D9D0> *elements = config->GetLotConfigurationObjectArray();
         std::vector<cPropElement_0045D9D0>::iterator end = elements->end();
         std::hash_set<unsigned long> ids_0045D9D0(100);
         ids_0045D9D0.resize(elements->size());
@@ -264,7 +264,7 @@ void FUN_0045d9d0_0045D9D0()
                     {
                         cISC4PropOccupant_0045D9D0 *prop;
                         if (e->type == 1)
-                            prop = propManager->CreateProp(id, &pos, orientation);
+                            prop = propManager->AddLotProp(id, &pos, orientation);
                         else if (e->type == 4)
                             prop = floraManager->CreateFlora(id, &pos, 0);
                         else

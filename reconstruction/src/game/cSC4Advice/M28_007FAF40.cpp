@@ -22,7 +22,7 @@ void  FUN_007fb110();
 void  FUN_007fb120();
 undefined4 __fastcall FUN_007fb130(int arg1, int _edx, int arg2, int *arg3);
 undefined4 __fastcall FUN_007fb180(int arg1, int _edx, uint arg2, uint arg3);
-undefined4 __fastcall FUN_007fb1d0(int arg1);
+undefined4 __fastcall GetEventSubject_007FB1D0(int arg1);
 undefined4 __fastcall FUN_007fb1e0(int *arg1);
 undefined4 __fastcall FUN_007fb310(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_007fb340(int arg1, int _edx, char arg2, float arg3);
@@ -75,7 +75,7 @@ int FUN_007f79b0(...);
 int FUN_007f7f60(...);
 int FUN_007fae90(...);
 int FUN_007feea0(...);
-int FUN_007ff110(...);
+int GetIndustrialSimulator_007FF110(...);
 int FUN_00800340(...);
 int FUN_00801710(...);
 int FUN_00801720(...);
@@ -190,7 +190,7 @@ undefined4 __fastcall FUN_007fb180(int arg1, int _edx, uint arg2, uint arg3)
 }
 
 #pragma code_seg(".text$007FB1D0")
-undefined4 __fastcall FUN_007fb1d0(int arg1)
+undefined4 __fastcall GetEventSubject_007FB1D0(int arg1)
 {
   return *(undefined4 *)(arg1 + 0xac);
 }

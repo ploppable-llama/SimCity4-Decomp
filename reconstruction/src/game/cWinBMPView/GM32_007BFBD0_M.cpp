@@ -9,7 +9,7 @@ struct G32 {
   V32 *vp; V32 *p;
   void F657730(int,int,int);
   int F5053E0(int,int,int,int,int,int,int);
-  unsigned F5ED580();
+  unsigned GetPropTimerBitfield();
   float F7AA3B0(int);
   bool F7BFBD0(int,int,int,int);
   void F49DA10(int,int,int*,int*);

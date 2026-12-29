@@ -73,9 +73,9 @@ public:
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C_007EFF40(); virtual void vfn_0x10_007EFF40(); virtual void vfn_0x14_007EFF40(); virtual void vfn_0x18_007EFF40();
-	virtual cISCPropertyHolder_007EFF40_007EFF40 *AsPropertyHolder();   // +0x1C
+	virtual cISCPropertyHolder_007EFF40_007EFF40 *AsISCPropertyHolder();   // +0x1C
 	virtual void vfn_0x20_007EFF40(); virtual void vfn_0x24_007EFF40(); virtual void vfn_0x28_007EFF40();
-	virtual void GetResourceKey(cGZPersistResourceKey_007EFF40_007EFF40 *key);   // +0x2C
+	virtual void GetKey(cGZPersistResourceKey_007EFF40_007EFF40 *key);   // +0x2C
 };
 class cIGZPersistResourceManager_007EFF40_007EFF40
 {
@@ -182,7 +182,7 @@ public:
 	virtual void vfn_0x30_007EFF40(); virtual void vfn_0x34_007EFF40(); virtual void vfn_0x38_007EFF40(); virtual void vfn_0x3C_007EFF40();
 	virtual void vfn_0x40_007EFF40(); virtual void vfn_0x44_007EFF40(); virtual void vfn_0x48_007EFF40(); virtual void vfn_0x4C_007EFF40();
 	virtual void vfn_0x50_007EFF40(); virtual void vfn_0x54_007EFF40(); virtual void vfn_0x58_007EFF40();
-	virtual void SetTransparentColor(uint32_t color);   // +0x5C
+	virtual void SetTransparency(uint32_t color);   // +0x5C
 };
 // an image, loaded from its key on construction
 class cSLBuffer_007EFF40_007EFF40
@@ -294,7 +294,7 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 		if ((buildingManager->GetBuildingInfo(*it)->flags & 7) == 0 && buildingManager->GetBuildingKey(*it, &key)
 			&& resourceManager->GetResource(&key, 0xa52160f5, (void **)&exemplar, 0, 0))
 		{
-			cISCPropertyHolder_007EFF40_007EFF40 *properties = exemplar->AsPropertyHolder();
+			cISCPropertyHolder_007EFF40_007EFF40 *properties = exemplar->AsISCPropertyHolder();
 			cISCProperty_007EFF40_007EFF40 *groupProperty = properties->GetProperty(0xaa1dd396);
 			if (groupProperty)
 			{
@@ -345,13 +345,13 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 								bool conditional = false;
 								bool enabled = true;
 								show = true;
-								exemplar->GetResourceKey(&buildingKey);
+								exemplar->GetKey(&buildingKey);
 								GetPropertyUint32_007EFF40_007EFF40(properties, 0x49cac341, cost);
 								GetPropertyBool_007EFF40_007EFF40(properties, 0xea3209f8, conditional);
 								GetPropertyUint32_007EFF40_007EFF40(properties, 0x8a2602b8, icon);
 								cGZPersistResourceKey_007EFF40_007EFF40 iconKey_007EFF40(0x856ddbac, 0x6a386d26, icon);
 								uint32_t uniqueBuilding;
-								if (GetPropertyUint32_007EFF40_007EFF40(exemplar->AsPropertyHolder(), 0xea2e078b, uniqueBuilding)
+								if (GetPropertyUint32_007EFF40_007EFF40(exemplar->AsISCPropertyHolder(), 0xea2e078b, uniqueBuilding)
 									&& conditionalBuildings->IsPlaced(uniqueBuilding))
 								{
 									description += "\n\n";
@@ -395,7 +395,7 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 									cIGZBuffer_007EFF40_007EFF40 *buffer = image.buffer;
 									if (buffer)
 									{
-										buffer->SetTransparentColor(MakeColor(0xff, 0, 0xff));
+										buffer->SetTransparency(MakeColor(0xff, 0, 0xff));
 										item->SetIcon(buffer);
 									}
 									uint32_t order = 0;

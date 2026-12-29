@@ -19,6 +19,8 @@
     ./sc4 submit <file.cpp> <VA> [VA ...] [--author NAME] [--model MODEL] [--fixes-bug WHAT] [--merge]
                  [--replaces-volatile WHY] [--with-caller VA] [--dry-run]
                                         file a match (or an improved near miss) under submissions/
+    ./sc4 names <command>               generated, weak and chosen names: status, show, list, worst, check, history (docs/semantic-names.md)
+    ./sc4 names evidence <command>      evidence for original names: show, worst, recheck, choose, stats, propose, dispute, record (docs/name-evidence.md)
     ./sc4 review <command>              structural review: next, record, status, list, progress, history (docs/structural-review.md)
     ./sc4 status                        headline progress numbers
     ./sc4 readme                        regenerate README.md and its charts
@@ -410,6 +412,16 @@ def cmd_review(a):
         return lint_estimate.main(list(a[1:]))
     import struct_notes
     return struct_notes.main(list(a))
+
+
+def cmd_names(a):
+    """How many names are generated, weak or chosen (tools/names.py): status | show | list | worst | check | classify | rules | history
+    Which names are the developers' own (tools/name_evidence.py): evidence <command>"""
+    if a[:1] == ['evidence']:
+        import name_evidence
+        return name_evidence.main(list(a[1:]))
+    import names
+    return names.main(list(a))
 
 
 def cmd_note(a):
@@ -1539,8 +1551,17 @@ def _cmd_submit(a):
         vas, kind = better, 'improved'
     hint = 'git add %s && git commit -m "%s %s" and open a pull request (one or many submissions per PR)' % (
         dst, kind, ' '.join(vas))
-    out({'submitted': dst, 'kind': kind, 'vas': vas, 'next': hint}, as_json,
-        'Filed %s (%s: %s)\nnext: %s' % (dst, kind, ' '.join(vas), hint))
+    # names of virtual methods that differ from the class tables: a hint only, never a reason to refuse
+    try:
+        import vnames
+        names = vnames.warnings(os.path.join(ROOT, dst))
+    except Exception:
+        names = []
+    text = 'Filed %s (%s: %s)' % (dst, kind, ' '.join(vas))
+    if names:
+        text += '\nwarning, method names (the submission is filed; bytes do not depend on names):\n  ' + '\n  '.join(names)
+    out(dict({'submitted': dst, 'kind': kind, 'vas': vas, 'next': hint}, **({'name_warnings': names} if names else {})), as_json,
+        text + '\nnext: ' + hint)
     return OK
 
 
@@ -2036,33 +2057,37 @@ def cmd_status(a):
     return OK
 
 
-def struct_row(limit=150):
-    """Today's row of work/struct_history.tsv (tools/struct_history.py). Never fails: on any trouble, or after
-    `limit` seconds, it warns and the table, and with it the README's structural figures, stay as they were."""
-    log = os.path.join(LOCAL, 'struct_history.log')          # a file: a pipe could be held open by a child process
+def history_row(tool, what, limit=150):
+    """Today's rows of work/struct_history.tsv (tools/struct_history.py) or work/names_history.tsv (tools/names.py). Never fails:
+    on any trouble, or after `limit` seconds, it warns and the table, and with it the README's figures, stay as they were."""
+    log = os.path.join(LOCAL, tool + '_update.log')          # a file: a pipe could be held open by a child process
     try:
         with open(log, 'w', encoding='utf-8') as f:
-            r = subprocess.run([PY, os.path.join(TOOLS, 'struct_history.py'), 'update'], cwd=ROOT, stdin=subprocess.DEVNULL,
+            r = subprocess.run([PY, os.path.join(TOOLS, tool + '.py'), 'update'], cwd=ROOT, stdin=subprocess.DEVNULL,
                                stdout=f, stderr=subprocess.STDOUT, timeout=limit)
         with open(log, encoding='utf-8', errors='replace') as f:
             text = f.read().strip()
         text = text.splitlines()[-1] if text else ''
-        print(text if r.returncode == 0 else 'WARNING: structural figures are the old ones: ' + text[-300:])
+        print(text if r.returncode == 0 else 'WARNING: %s are the old ones: %s' % (what, text[-300:]))
     except (OSError, subprocess.SubprocessError) as e:
-        print('WARNING: structural figures are the old ones: %s' % str(e)[-300:])
+        print('WARNING: %s are the old ones: %s' % (what, str(e)[-300:]))
 
 
 def cmd_readme(a):
     """One step for README.md and every progress graph: refresh the burndown data
     (work/burn/daily.tsv, the trend chart's source: integrated bytes by the day each
-    source file last changed) and the structural issues of today (work/struct_history.tsv), then
-    regenerate README.md plus docs/img/progress_*.svg and structure_*.svg."""
+    source file last changed) the structural issues of today (work/struct_history.tsv) and the names of today (work/names_history.tsv,
+    work/name_evidence_history.tsv), then
+    regenerate README.md plus docs/img/progress_*.svg, structure_*.svg and semantic_names.svg."""
     q = subprocess.run([PY, os.path.join(WORK, 'burn', 'mk.py')], cwd=ROOT, capture_output=True, text=True)
     if q.returncode != 0:
         print('burndown data not refreshed (work/burn/mk.py failed): ' + (q.stdout + q.stderr).strip()[-300:])
     else:
         print((q.stdout or '').strip().splitlines()[-1] if (q.stdout or '').strip() else '')
-    struct_row()
+    history_row('struct_history', 'structural figures')
+    history_row('names', 'figures about names')
+    if os.path.exists(os.path.join(TOOLS, 'name_evidence.py')):
+        history_row('name_evidence', 'figures about original names', 60)
     p = run([PY, os.path.join(TOOLS, 'mkreadme.py')] + a)
     print((p.stdout + p.stderr).strip())
     return OK if p.returncode == 0 else FAILED
@@ -2210,7 +2235,7 @@ def cmd_release(a):
 
 cmd_submit.__doc__ = _cmd_submit.__doc__
 
-COMMANDS = {'review': cmd_review, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
+COMMANDS = {'review': cmd_review, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
             'note': cmd_note, 'release': cmd_release, 'status-of': cmd_status_of,
             'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
             'integrate': cmd_integrate}

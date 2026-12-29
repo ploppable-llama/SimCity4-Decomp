@@ -5,7 +5,7 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 undefined4 __fastcall FUN_00447e60(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_00447ee0(int arg1, int _edx, char arg2);
-void __fastcall FUN_00447f40(int arg1, int _edx, int arg2, uint arg3);
+void __fastcall SetMinAndMaxTickTimeDeltas_00447F40(int arg1, int _edx, int arg2, uint arg3);
 void __fastcall FUN_00447f70(int *arg1);
 void __fastcall FUN_00447f90(int arg1, int _edx, char arg2, undefined4 arg3);
 undefined4 __fastcall FUN_00448010(int arg1);
@@ -41,7 +41,7 @@ int __fastcall FUN_0044b490(int arg1);
 /* WARNING: Removing unreachable block (ram,0x0044b64b) */ undefined4 __fastcall FUN_0044b620(int arg1);
 int FUN_0044b690(...);
 int FUN_0044b990(...);
-int FUN_0044bdb0(...);
+int SavePreferences_0044BDB0(...);
 int FUN_0044bf10(...);
 int FUN_00407fa0(...);
 int FUN_00449665(...);
@@ -146,7 +146,7 @@ int __fastcall FUN_0044aa00(int *arg1, int _edx, undefined4 arg2, uint arg3);
 /* WARNING: Removing unreachable block (ram,0x0044b64b) */ undefined4 __fastcall FUN_0044b620(int arg1);
 
 #pragma code_seg(".text$00447F40")
-void __fastcall FUN_00447f40(int arg1, int _edx, int arg2, uint arg3)
+void __fastcall SetMinAndMaxTickTimeDeltas_00447F40(int arg1, int _edx, int arg2, uint arg3)
 {
   *(int *)(arg1 + 0x50) = arg2;
   *(uint *)(arg1 + 0x54) = arg3;

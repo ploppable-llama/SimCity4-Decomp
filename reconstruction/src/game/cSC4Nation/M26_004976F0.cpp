@@ -6,8 +6,8 @@ typedef int code(...); typedef double float10;
 void __fastcall FUN_004974c0(undefined4 *arg1);
 undefined4  FUN_004974f0(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 int FUN_00497670(...);
-undefined *  FUN_004976f0();
-undefined *  FUN_00497700();
+undefined *  GetRegionDirectory_004976F0();
+undefined *  GetRegionDownloadDirectory_00497700();
 int FUN_00497780(...);
 int FUN_00497820(...);
 uint * __fastcall FUN_00497a00(int *arg1, int _edx, uint *arg2);
@@ -109,7 +109,7 @@ int FUN_0091b738(...);
 int FUN_0091bd31(...);
 int FUN_0091bd88(...);
 int FUN_0099a276(...);
-int FUN_0099a804(...);
+int Shutdown_0099A804(...);
 int FUN_0099af6e(...);
 int FUN_0099afa8(...);
 int FUN_0099b6a5(...);
@@ -168,13 +168,13 @@ undefined4 __fastcall FUN_0049c790(int *arg1, int _edx, int arg2);
 undefined1  FUN_0049c7b0();
 
 #pragma code_seg(".text$004976F0")
-undefined *  FUN_004976f0()
+undefined *  GetRegionDirectory_004976F0()
 {
   return &DAT_00b21708;
 }
 
 #pragma code_seg(".text$00497700")
-undefined *  FUN_00497700()
+undefined *  GetRegionDownloadDirectory_00497700()
 {
   return &DAT_00b2171c;
 }

@@ -37,9 +37,9 @@ struct cISC4SimGrid_0069D240 {
     V1 virtual void AddRef(); virtual void Release();
     virtual void Init();
     V1 V1
-    virtual void SetId(unsigned long id);
+    virtual void SetInstanceID(unsigned long id);
     V1 V1
-    virtual void SetMode(int m);
+    virtual void SetTractSize(int m);
 };
 struct BldGrid_0069D240 : GridA_0069D240, GridB_0069D240 {
     bool m8;
@@ -66,7 +66,7 @@ struct cISC4Demand_0069D240 {
     V1 virtual void AddRef(); virtual void Release();
     virtual void Init();
     V4 V4 V4 V1 V1
-    virtual void SetMax(float f);
+    virtual void SetSupplyValue(float f);
     virtual void SetValue(int v);
 };
 struct cSC4Demand_0069D240 {
@@ -197,15 +197,15 @@ bool cSC4BuildingDevelopmentSimulator_0069D240::Init()
             m48 = (cISC4SimGrid_0069D240*)new BldGrid_0069D240;
             m48->AddRef();
             m48->Init();
-            m48->SetMode(1);
-            m48->SetId(0x49d5b678);
+            m48->SetTractSize(1);
+            m48->SetInstanceID(0x49d5b678);
         }
         if (!m70)
         {
             m70 = (cISC4Demand_0069D240*)new cSC4Demand_0069D240;
             m70->AddRef();
             m70->Init();
-            m70->SetMax(100.0f);
+            m70->SetSupplyValue(100.0f);
             m70->SetValue(0);
         }
         else

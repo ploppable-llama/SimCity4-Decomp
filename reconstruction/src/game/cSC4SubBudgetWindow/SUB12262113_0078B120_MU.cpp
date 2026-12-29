@@ -19,8 +19,8 @@ public:
 	virtual cIGZWin* GetParentWin();   // 0x2c
 	virtual void vfn_0x30_0078B120();
 	virtual void vfn_0x34_0078B120();
-	virtual bool InsertChild(cIGZWin* child);   // 0x38
-	virtual bool RemoveChild(cIGZWin* child);   // 0x3c
+	virtual bool ChildAdd(cIGZWin* child);   // 0x38
+	virtual bool ChildRemove(cIGZWin* child);   // 0x3c
 	virtual void vfn_0x40_0078B120();
 	virtual void vfn_0x44_0078B120();
 	virtual void vfn_0x48_0078B120();
@@ -40,7 +40,7 @@ public:
 	virtual void vfn_0x80_0078B120();
 	virtual void vfn_0x84_0078B120();
 	virtual void vfn_0x88_0078B120();
-	virtual cIGZWin* GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90_0078B120();
 	virtual void vfn_0x94_0078B120();
 	virtual void vfn_0x98_0078B120();
@@ -49,7 +49,7 @@ public:
 	virtual void vfn_0xa4_0078B120();
 	virtual void vfn_0xa8_0078B120();
 	virtual void vfn_0xac_0078B120();
-	virtual uint32_t GetY();   // 0xb0
+	virtual uint32_t GetT();   // 0xb0
 	virtual void vfn_0xb4_0078B120();
 	virtual void vfn_0xb8_0078B120();
 	virtual void vfn_0xbc_0078B120();
@@ -61,7 +61,7 @@ public:
 	virtual void SetSize(uint32_t w, uint32_t h);   // 0xd4
 	virtual void vfn_0xd8_0078B120();
 	virtual void vfn_0xdc_0078B120();
-	virtual void MoveTo(int x, int y);   // 0xe0
+	virtual void GZWinMoveTo(int x, int y);   // 0xe0
 	virtual void vfn_0xe4_0078B120();
 	virtual void vfn_0xe8_0078B120();
 	virtual void vfn_0xec_0078B120();
@@ -69,7 +69,7 @@ public:
 	virtual void vfn_0xf4_0078B120();
 	virtual void vfn_0xf8_0078B120();
 	virtual void vfn_0xfc_0078B120();
-	virtual void SetBackgroundImage(uint32_t id);   // 0x100
+	virtual void SetID(uint32_t id);   // 0x100
 	virtual void vfn_0x104_0078B120();
 	virtual void vfn_0x108_0078B120();
 	virtual void vfn_0x10c_0078B120();
@@ -102,7 +102,7 @@ public:
 	virtual cIGZWin* AsIGZWin();   // 0x0c
 	virtual void vfn_0x10_0078B120();
 	virtual void vfn_0x14_0078B120();
-	virtual void SetStyle(uint32_t flag, bool on);   // 0x18
+	virtual void SetWinGenFlag(uint32_t flag, bool on);   // 0x18
 	virtual void vfn_0x1c_0078B120();
 	virtual void vfn_0x20_0078B120();
 	virtual void vfn_0x24_0078B120();
@@ -132,7 +132,7 @@ public:
 	virtual void vfn_0x1c_0078B120();
 	virtual void vfn_0x20_0078B120();
 	virtual void vfn_0x24_0078B120();
-	virtual bool IsOn();   // 0x28
+	virtual bool IsChecked();   // 0x28
 };
 class cIGZCOM
 {
@@ -171,7 +171,7 @@ public:
 	virtual void vfn_0x28_0078B120();
 	virtual void vfn_0x2c_0078B120();
 	virtual void vfn_0x30_0078B120();
-	virtual void SetOrdinanceEnabled(uint32_t id, bool on);   // 0x34
+	virtual void SetOrdinanceOn(uint32_t id, bool on);   // 0x34
 	virtual void vfn_0x38_0078B120();
 	virtual void vfn_0x3c_0078B120();
 	virtual void vfn_0x40_0078B120();
@@ -302,11 +302,11 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 		{
 			cSC4OrdinanceRowFlags_0078B120& flags = ordinanceFlags[i];
 			if (flags.enabled != flags.available)
-				sim->SetOrdinanceEnabled(ordinanceIDs[i], flags.enabled);
+				sim->SetOrdinanceOn(ordinanceIDs[i], flags.enabled);
 		}
 		if (panel)
 		{
-			w->RemoveChild(panel);
+			w->ChildRemove(panel);
 			panel = 0;
 		}
 		end_dialog_0078B120(w, 0x42b7c353);
@@ -316,7 +316,7 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 		RestoreDeals_0078B120();
 		if (panel)
 		{
-			w->RemoveChild(panel);
+			w->ChildRemove(panel);
 			panel = 0;
 		}
 		end_dialog_0078B120(w, 0x42b7c353);
@@ -324,7 +324,7 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 	case 0xce:
 		if (panel)
 		{
-			w->RemoveChild(panel);
+			w->ChildRemove(panel);
 			panel = 0;
 		}
 		end_dialog_0078B120(w, 0x42b7c353);
@@ -337,15 +337,15 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 		return true;
 	case 0x68:
 	case 0x384:
-		w->RemoveChild(panel);
+		w->ChildRemove(panel);
 		panel = 0;
 		break;
 	case 0x452:
 		if (incomeScroll + 9 < incomeRows)
 			incomeScroll += 2;
 		if (incomeScroll + 9 >= incomeRows)
-			w->GetChildWindowFromID(0x452)->SetFlag(1, false);
-		w->GetChildWindowFromID(0x451)->SetFlag(1, true);
+			w->GetChildWindowFromIDRecursive(0x452)->SetFlag(1, false);
+		w->GetChildWindowFromIDRecursive(0x451)->SetFlag(1, true);
 		if (budgetKind == 1)
 			updateOrdinanceBudget_0078B120(w);
 		else if (budgetKind == 2)
@@ -357,9 +357,9 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 		if (incomeScroll > 0)
 			incomeScroll -= 2;
 		if (incomeScroll == 0)
-			w->GetChildWindowFromID(0x451)->SetFlag(1, false);
+			w->GetChildWindowFromIDRecursive(0x451)->SetFlag(1, false);
 		if (incomeScroll + 9 < incomeRows)
-			w->GetChildWindowFromID(0x452)->SetFlag(1, true);
+			w->GetChildWindowFromIDRecursive(0x452)->SetFlag(1, true);
 		if (budgetKind == 1)
 			updateOrdinanceBudget_0078B120(w);
 		else if (budgetKind == 2)
@@ -375,9 +375,9 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 		if (expenseScroll > 0)
 			expenseScroll -= 2;
 		if (expenseScroll == 0)
-			w->GetChildWindowFromID(0x453)->SetFlag(1, false);
+			w->GetChildWindowFromIDRecursive(0x453)->SetFlag(1, false);
 		if (expenseScroll + 9 < expenseRows)
-			w->GetChildWindowFromID(0x454)->SetFlag(1, true);
+			w->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, true);
 		if (budgetKind == 1)
 			updateOrdinanceBudget_0078B120(w);
 		else if (budgetKind == 2)
@@ -391,8 +391,8 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 		if (expenseScroll + 9 < expenseRows)
 			expenseScroll += 2;
 		if (expenseScroll + 9 >= expenseRows)
-			w->GetChildWindowFromID(0x454)->SetFlag(1, false);
-		w->GetChildWindowFromID(0x453)->SetFlag(1, true);
+			w->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, false);
+		w->GetChildWindowFromIDRecursive(0x453)->SetFlag(1, true);
 		if (budgetKind == 1)
 			updateOrdinanceBudget_0078B120(w);
 		else if (budgetKind == 2)
@@ -433,9 +433,9 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 		{
 			uint32_t row = rowItems[id - 300];
 			cIGZWinBtn_0078B120* button;
-			if (w->GetChildWindowFromID(id)->QueryInterface(0x8810, (void**)&button))
+			if (w->GetChildWindowFromIDRecursive(id)->QueryInterface(0x8810, (void**)&button))
 			{
-				ordinanceFlags[row].enabled = button->IsOn();
+				ordinanceFlags[row].enabled = button->IsChecked();
 				button->Release();
 				button = 0;
 			}
@@ -445,55 +445,55 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 		{
 			if (panel)
 			{
-				w->RemoveChild(panel);
+				w->ChildRemove(panel);
 				panel = 0;
 			}
 			uint32_t row = rowItems[id - 500];
 			cIGZWinHolder_0078B120* rowWin;
-			if (w->GetChildWindowFromID(id + 0x100)->QueryInterface(0xc2afa76f, (void**)&rowWin))
+			if (w->GetChildWindowFromIDRecursive(id + 0x100)->QueryInterface(0xc2afa76f, (void**)&rowWin))
 			{
-				uint32_t y = rowWin->AsIGZWin()->GetY();
+				uint32_t y = rowWin->AsIGZWin()->GetT();
 				cISC4OrdinanceSimulator_0078B120* sim = DAT_00b43d90_0078B120;
 				cRZAutoRefCount<cIGZWinGen_0078B120> gen;
 				if (RZGetFramework_COM_0078B120()->GetClassObject(0x4386d516, 0x5386d516, gen.AsPPVoid()))
 				{
 					panel = gen->AsIGZWin();
-					gen->SetStyle(1, false);
-					gen->SetStyle(2, false);
-					gen->SetStyle(0x10000, false);
-					gen->SetStyle(0x20, false);
-					gen->SetStyle(0x40, false);
-					gen->SetStyle(0x1000, true);
-					gen->SetStyle(0x2000, true);
-					gen->SetStyle(0x4000, true);
+					gen->SetWinGenFlag(1, false);
+					gen->SetWinGenFlag(2, false);
+					gen->SetWinGenFlag(0x10000, false);
+					gen->SetWinGenFlag(0x20, false);
+					gen->SetWinGenFlag(0x40, false);
+					gen->SetWinGenFlag(0x1000, true);
+					gen->SetWinGenFlag(0x2000, true);
+					gen->SetWinGenFlag(0x4000, true);
 					panel->SetFlag(0x8000, false);
 					panel->SetFlag(0x10000, false);
 					panel->SetFlag(0x200000, false);
 					panel->SetFlag(0x800, true);
 					panel->vfn_0x5c();
 					panel->SetFlag(0x800, false);
-					panel->SetBackgroundImage(0x423278d);
-					w->InsertChild(panel);
+					panel->SetID(0x423278d);
+					w->ChildAdd(panel);
 					cRZAutoRefCount<cIGZWinGen_0078B120> gen2;
 					if (RZGetFramework_COM_0078B120()->GetClassObject(0x4386d516, 0x5386d516, gen2.AsPPVoid()))
 					{
 						innerPanel = gen2->AsIGZWin();
-						gen2->SetStyle(1, false);
-						gen2->SetStyle(2, false);
-						gen2->SetStyle(0x10000, false);
-						gen2->SetStyle(0x20, false);
-						gen2->SetStyle(0x40, false);
-						gen2->SetStyle(0x1000, true);
-						gen2->SetStyle(0x2000, false);
-						gen2->SetStyle(0x4000, true);
+						gen2->SetWinGenFlag(1, false);
+						gen2->SetWinGenFlag(2, false);
+						gen2->SetWinGenFlag(0x10000, false);
+						gen2->SetWinGenFlag(0x20, false);
+						gen2->SetWinGenFlag(0x40, false);
+						gen2->SetWinGenFlag(0x1000, true);
+						gen2->SetWinGenFlag(0x2000, false);
+						gen2->SetWinGenFlag(0x4000, true);
 						innerPanel->SetFlag(4, true);
 						innerPanel->SetFlag(0x8000, false);
 						innerPanel->SetFlag(0x100, true);
 						innerPanel->SetFlag(0x10000, true);
 						innerPanel->SetFlag(0x200000, true);
 						innerPanel->SetFlag(0x800, false);
-						innerPanel->SetBackgroundImage(0x423278f);
-						panel->InsertChild(innerPanel);
+						innerPanel->SetID(0x423278f);
+						panel->ChildAdd(innerPanel);
 					}
 					cSLBuffer_0078B120 caption(0x856ddbac, 0x46a006b0, 0x144161e4, 1, 0);
 					gen2->SetCaption(2, caption.data);
@@ -502,16 +502,16 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 					innerPanel->SetSize(panelW, 0x7d);
 					if (y > curY - 0x7d)
 						y = curY - 0x7d;
-					panel->MoveTo(0x1e, y);
-					innerPanel->MoveTo(0, 0);
+					panel->GZWinMoveTo(0x1e, y);
+					innerPanel->GZWinMoveTo(0, 0);
 					add_text_0078B120(innerPanel, 0xabce000, 10, 5, sim->GetOrdinanceByID(ordinanceIDs[row])->GetValueA(), 0, 0xea85d307, 0x44, 0x55, 0x66);
 					add_text_0078B120(innerPanel, 0xabce001, 0xf, 0x19, sim->GetOrdinanceByID(ordinanceIDs[row])->GetValueB(), 0x63, 0xea85d308, 0x44, 0x55, 0x66);
 					add_image_button2_0078B120(panel, 0x384, 0, 0, 0x14416242, 0, 0);
 					add_image_button2_0078B120(panel, 0x68, panelW - 0x1f, 0xb, 0x140155b4, 0, 0);
-					panel->GetChildWindowFromID(0x384)->SetSize(panelW, 0x7d);
-					panel->GetChildWindowFromID(0x484)->SetSize(panelW, 0x7d);
-					panel->GetChildWindowFromID(0x384)->vfn_0x158(w);
-					panel->GetChildWindowFromID(0x68)->vfn_0x158(w);
+					panel->GetChildWindowFromIDRecursive(0x384)->SetSize(panelW, 0x7d);
+					panel->GetChildWindowFromIDRecursive(0x484)->SetSize(panelW, 0x7d);
+					panel->GetChildWindowFromIDRecursive(0x384)->vfn_0x158(w);
+					panel->GetChildWindowFromIDRecursive(0x68)->vfn_0x158(w);
 				}
 				rowWin->Release();
 				rowWin = 0;

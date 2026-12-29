@@ -133,7 +133,7 @@ public:
 	virtual void vfn_0x00_004CD820(); virtual void vfn_0x04_004CD820(); virtual void vfn_0x08_004CD820(); virtual void vfn_0x0c_004CD820(); virtual void vfn_0x10_004CD820();
 	virtual void vfn_0x14_004CD820(); virtual void vfn_0x18_004CD820(); virtual void vfn_0x1c_004CD820(); virtual void vfn_0x20_004CD820(); virtual void vfn_0x24_004CD820();
 	virtual void vfn_0x28_004CD820(); virtual void vfn_0x2c_004CD820();
-	virtual int GetZone(int x, int z);                           // +0x30
+	virtual int GetZoneType(int x, int z);                           // +0x30
 };
 extern cISC4DemandSimulator_004CD820 *gDemandSimulator_004CD820;
 extern cISC4ZoneManager_004CD820 *gZoneManager_004CD820;
@@ -142,7 +142,7 @@ void DescribeDemand_004CD820(int x, int z, cRZString &description)
 {
 	cISC4DemandSimulator_004CD820 *simulator = gDemandSimulator_004CD820;
 	cRZString text;
-	switch (gZoneManager_004CD820->GetZone(x, z))
+	switch (gZoneManager_004CD820->GetZoneType(x, z))
 	{
 	case 4:
 	case 5:

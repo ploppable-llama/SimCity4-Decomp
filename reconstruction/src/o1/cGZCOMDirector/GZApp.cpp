@@ -76,7 +76,7 @@ class cGZCOMDirector : public cRZCOMDllDirector
 public:
 	cGZCOMDirector();
 	virtual uint32_t GetDirectorID() const;
-	virtual bool InitializeFramework();
+	virtual bool PreFrameWorkInit();
 };
 
 #pragma code_seg(".text$0087B0B9")
@@ -102,7 +102,7 @@ cGZCOMDirector::cGZCOMDirector()
 }
 
 #pragma code_seg(".text$0087B1FC")
-bool cGZCOMDirector::InitializeFramework()
+bool cGZCOMDirector::PreFrameWorkInit()
 {
 	framework = RZGetFramework();
 	return framework != 0;

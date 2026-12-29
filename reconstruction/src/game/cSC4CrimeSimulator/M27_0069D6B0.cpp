@@ -50,7 +50,7 @@ int FUN_0069ee50(...);
 int FUN_0069ef70(...);
 undefined4  FUN_0069f1a0();
 undefined4 __fastcall FUN_0069f1b0(int *arg1, int _edx, uint arg2, int *arg3);
-undefined4  FUN_0069f250();
+undefined4  GetSimulatorType_0069F250();
 int __fastcall FUN_0069f360(int arg1);
 undefined4 __fastcall FUN_0069f430(int arg1, int _edx, undefined1 *arg2, int *arg3, int *arg4);
 undefined4  FUN_0069f490(int *arg1);
@@ -70,7 +70,7 @@ undefined4 __fastcall FUN_0069fd40(int arg1, int _edx, uint arg2, undefined1 arg
 int FUN_0069fe90(...);
 int FUN_0069ff90(...);
 undefined4 __fastcall FUN_006a0050(int arg1);
-undefined4  FUN_006a0060();
+undefined4  GetRequesterSatisfactionId_006A0060();
 int FUN_006a02e0(...);
 int FUN_006a0440(...);
 int FUN_006a05a0(...);
@@ -81,7 +81,7 @@ int FUN_006a13e0(...);
 int FUN_006a1fd0(...);
 undefined4  FUN_006a2300();
 undefined4 __fastcall FUN_006a2310(int *arg1, int _edx, uint arg2, int *arg3);
-undefined4  FUN_006a2390();
+undefined4  GetSimulatorType_006A2390();
 void  FUN_006a23a0(int arg1, int arg2, int arg3);
 int FUN_00408480(...);
 int FUN_004089b0(...);
@@ -276,7 +276,7 @@ undefined4  FUN_0069f1a0()
 }
 
 #pragma code_seg(".text$0069F250")
-undefined4  FUN_0069f250()
+undefined4  GetSimulatorType_0069F250()
 {
   return 0x27567222;
 }
@@ -310,7 +310,7 @@ undefined4 __fastcall FUN_006a0050(int arg1)
 }
 
 #pragma code_seg(".text$006A0060")
-undefined4  FUN_006a0060()
+undefined4  GetRequesterSatisfactionId_006A0060()
 {
   return 0x49a1e996;
 }
@@ -322,7 +322,7 @@ undefined4  FUN_006a2300()
 }
 
 #pragma code_seg(".text$006A2390")
-undefined4  FUN_006a2390()
+undefined4  GetSimulatorType_006A2390()
 {
   return 0x279681d7;
 }

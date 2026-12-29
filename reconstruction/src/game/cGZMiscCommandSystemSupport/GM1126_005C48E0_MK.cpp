@@ -261,7 +261,7 @@ undefined4 __fastcall FUN_005c4240(int *arg1);
 undefined4 __fastcall FUN_005c45a0(int *arg1);
 undefined4 __fastcall FUN_005c4680(int arg1);
 void  FUN_005c4740(...);
-bool __fastcall FUN_005c48e0(int arg1);
+bool __fastcall Init_005C48E0(int arg1);
 struct T913 { void FUN_00913556(int, int); };
 struct TSP48 { void FUN_00562dd0(); void FUN_004495c0(); };
 undefined4 * __fastcall FUN_005c4db0(undefined4 *arg1);
@@ -436,7 +436,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$005C48E0")
-bool __fastcall FUN_005c48e0(int arg1)
+bool __fastcall Init_005C48E0(int arg1)
 {
     int *pi1;
     undefined3 u3;

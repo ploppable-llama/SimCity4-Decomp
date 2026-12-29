@@ -258,7 +258,7 @@ undefined4  FUN_004d7ac0_004D7ED0(undefined4 arg1, undefined4 arg2);
 undefined4 __fastcall FUN_004d7af0_004D7ED0(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_004d7b60_004D7ED0(int *arg1);
 undefined4  FUN_004d7baa_004D7ED0(...);
-undefined4 __fastcall FUN_004d7be0_004D7ED0(int arg1);
+undefined4 __fastcall Init_004D7BE0_004D7ED0(int arg1);
 undefined4  FUN_004d7cc0_004D7ED0(int *arg1);
 int * __fastcall FUN_004d7e50(int *arg1, int _edx, uint arg2, undefined1 arg3);
 undefined4 * __fastcall FUN_004d7ed0_004D7ED0(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3);

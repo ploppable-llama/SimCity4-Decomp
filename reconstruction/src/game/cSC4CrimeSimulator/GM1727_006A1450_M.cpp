@@ -261,7 +261,7 @@ void __fastcall FUN_006a1380(int *arg1, int _edx, uint arg2, undefined4 arg3);
 undefined4  FUN_006a13e0(...);
 void  FUN_006a1450(...);
 undefined4 __fastcall FUN_006a15b0(int arg1);
-undefined4 __fastcall FUN_006a1860(int arg1);
+undefined4 __fastcall Shutdown_006A1860(int arg1);
 bool __fastcall FUN_006a1960(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006a1fd0(int arg1);
 undefined4 __fastcall FUN_006a21c0(int arg1, int _edx, int *arg2);

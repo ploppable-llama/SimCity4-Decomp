@@ -25,7 +25,7 @@ struct cIGZVariant {
     virtual void vfn_0xc8_0069B910(); virtual void vfn_0xcc_0069B910(); virtual void vfn_0xd0_0069B910(); virtual void vfn_0xd4_0069B910(); virtual void vfn_0xd8_0069B910();
     virtual bool GetValString(cIGZString& out) const;   // slot 55 (+0xdc)
     virtual void vfn_0xe0_0069B910(); virtual void vfn_0xe4_0069B910(); virtual void vfn_0xe8_0069B910(); virtual void vfn_0xec_0069B910(); virtual void vfn_0xf0_0069B910(); virtual void vfn_0xf4_0069B910();
-    virtual bool GetValBool() const;   // slot 62 (+0xf8)
+    virtual bool AsBool() const;   // slot 62 (+0xf8)
     virtual void vfn_0xfc_0069B910(); virtual void vfn_0x100_0069B910(); virtual void vfn_0x104_0069B910(); virtual void vfn_0x108_0069B910(); virtual void vfn_0x10c_0069B910(); virtual void vfn_0x110_0069B910();
     virtual void vfn_0x114_0069B910(); virtual void vfn_0x118_0069B910(); virtual void vfn_0x11c_0069B910(); virtual void vfn_0x120_0069B910(); virtual void vfn_0x124_0069B910(); virtual void vfn_0x128_0069B910();
     virtual void vfn_0x12c_0069B910(); virtual void vfn_0x130_0069B910(); virtual void vfn_0x134_0069B910(); virtual void vfn_0x138_0069B910(); virtual void vfn_0x13c_0069B910(); virtual void vfn_0x140_0069B910();
@@ -36,7 +36,7 @@ struct cIGZVariant {
     virtual const uint32_t* RefUint32() const;   // slot 103 (+0x19c)
     virtual void vfn_0x1a0_0069B910(); virtual void vfn_0x1a4_0069B910(); virtual void vfn_0x1a8_0069B910(); virtual void vfn_0x1ac_0069B910(); virtual void vfn_0x1b0_0069B910(); virtual void vfn_0x1b4_0069B910();
     virtual void vfn_0x1b8_0069B910();
-    virtual const uint32_t* RefSint32() const;   // slot 111 (+0x1bc)
+    virtual const uint32_t* RefFloat32() const;   // slot 111 (+0x1bc)
 };
 struct cISCProperty_0069B910 {
     virtual void vfn_0x00_0069B910(); virtual void vfn_0x04_0069B910(); virtual void vfn_0x08_0069B910(); virtual void vfn_0x0c_0069B910(); virtual void vfn_0x10_0069B910();
@@ -171,7 +171,7 @@ void cSC4BuildingDevelopmentSimulator_0069B910::LoadBuildingProperties(cISCPrope
 	info.flag27812836 = false;
 	prop = holder->GetProperty(0x27812836);
 	if (prop)
-		info.flag27812836 = prop->GetPropertyValue()->GetValBool();
+		info.flag27812836 = prop->GetPropertyValue()->AsBool();
 
 	prop = holder->GetProperty(0x499afa38);
 	if (prop)
@@ -185,7 +185,7 @@ void cSC4BuildingDevelopmentSimulator_0069B910::LoadBuildingProperties(cISCPrope
 	if (prop) {
 		cIGZVariant* v = prop->GetPropertyValue();
 		uint32_t count = v->GetCount();
-		const uint32_t* data = v->RefSint32();
+		const uint32_t* data = v->RefFloat32();
 		for (uint32_t i = 0; i < count; i++)
 			info.size[i] = data[i];
 	}

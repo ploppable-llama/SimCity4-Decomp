@@ -207,7 +207,7 @@ public:
 	virtual void vfn_0x74_00785740();
 	virtual void vfn_0x78_00785740();
 	virtual void vfn_0x7c_00785740();
-	virtual void GetOccupants(uint32_t type, std::list<cRZAutoRefCount<cISCPropertyHolder_00785740> >& out);   // 0x80
+	virtual void GetLocallyFundedItemsByPurpose(uint32_t type, std::list<cRZAutoRefCount<cISCPropertyHolder_00785740> >& out);   // 0x80
 };
 class cISC4BudgetSimulator_00785740
 {
@@ -503,7 +503,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 	cISC4PoliceSimulator_00785740* policeSim = DAT_00b43d98_00785740;
 	cISC4FireProtectionSimulator_00785740* fireSim = DAT_00b43d78_00785740;
 	cISC4PowerSimulator_00785740* powerSim = DAT_00b43da0_00785740;
-	department->GetOccupants(occupantType, occupants);
+	department->GetLocallyFundedItemsByPurpose(occupantType, occupants);
 	occupantCount = occupants.size();
 	int maxRows = std::min<int>(occupantCount, 9);
 	int shown = 0;

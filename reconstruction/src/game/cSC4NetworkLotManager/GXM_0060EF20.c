@@ -259,7 +259,7 @@ undefined4 * __fastcall FUN_0060d130(undefined4 *param_1, int _edx, byte param_2
 void __fastcall FUN_0060d170(int param_1, int _edx, undefined4 *param_2, ushort *param_3);
 undefined4 * __fastcall FUN_0060d270(int param_1, int _edx, undefined4 *param_2, ushort *param_3);
 void __fastcall FUN_0060d410(int *param_1, int _edx, int *param_2);
-void  FUN_0060d5e0(undefined1 param_1, undefined1 param_2);
+void  RedevelopLot_0060D5E0(undefined1 param_1, undefined1 param_2);
 bool __fastcall FUN_0060d6b0(int param_1, int _edx, int *param_2);
 void __fastcall FUN_0060d8b0(int param_1, int _edx, int *param_2);
 uint  FUN_0060dac0(int *param_1);

@@ -30,7 +30,7 @@ public:
 	virtual unsigned AddRef();
 	virtual unsigned Release();
 	virtual void vfn_0x0c_006B1790(); virtual void vfn_0x10_006B1790();
-	virtual void SetModelID(unsigned id);          // +0x14
+	virtual void SetFloraType(unsigned id);          // +0x14
 	virtual void vfn_0x18_006B1790(); virtual void vfn_0x1c_006B1790(); virtual void vfn_0x20_006B1790(); virtual void vfn_0x24_006B1790();
 	virtual int GetState();                        // +0x28
 	virtual void SetState(int state);              // +0x2c
@@ -46,12 +46,12 @@ public:
 	virtual void vfn_0x0c_006B1790(); virtual void vfn_0x10_006B1790(); virtual void vfn_0x14_006B1790(); virtual void vfn_0x18_006B1790(); virtual void vfn_0x1c_006B1790();
 	virtual void vfn_0x20_006B1790(); virtual void vfn_0x24_006B1790(); virtual void vfn_0x28_006B1790(); virtual void vfn_0x2c_006B1790(); virtual void vfn_0x30_006B1790();
 	virtual void vfn_0x34_006B1790(); virtual void vfn_0x38_006B1790();
-	virtual void SetAttribute(unsigned id, bool on);   // +0x3c
+	virtual void PostOccupantMessage(unsigned id, bool on);   // +0x3c
 	virtual void vfn_0x40_006B1790(); virtual void vfn_0x44_006B1790(); virtual void vfn_0x48_006B1790(); virtual void vfn_0x4c_006B1790(); virtual void vfn_0x50_006B1790();
 	virtual void vfn_0x54_006B1790(); virtual void vfn_0x58_006B1790(); virtual void vfn_0x5c_006B1790(); virtual void vfn_0x60_006B1790(); virtual void vfn_0x64_006B1790();
 	virtual void vfn_0x68_006B1790(); virtual void vfn_0x6c_006B1790(); virtual void vfn_0x70_006B1790(); virtual void vfn_0x74_006B1790(); virtual void vfn_0x78_006B1790();
 	virtual void vfn_0x7c_006B1790();
-	virtual bool IsValid(int flag);                    // +0x80
+	virtual bool IsFlagSet(int flag);                    // +0x80
 };
 typedef std::list<cISC4Occupant_006B1790_006B1790 *, SC4Alloc_006B1790_006B1790<cISC4Occupant_006B1790_006B1790 *> > OccupantList_006B1790_006B1790;
 
@@ -80,13 +80,13 @@ bool cSC4FloraSimulator_006B1790_006B1790::KillFloraOccupant(cISC4Occupant_006B1
 	cRZAutoRefCount_006B1790_006B1790<cISC4FloraOccupant_006B1790_006B1790> flora;
 	if (!occupant->QueryInterface(0xc83dd057, (void **)&flora.p))
 		return false;
-	if (!occupant->IsValid(1))
+	if (!occupant->IsFlagSet(1))
 		return false;
 	if (flora->GetState() != 3) {
 		flora->SetState(3);
-		flora->SetModelID(0x29cff3cb);
+		flora->SetFloraType(0x29cff3cb);
 		flora->SetAge(GetStaticFloraData_006B1790(0x29cff3cb));
-		occupant->SetAttribute(0x99ef1145, false);
+		occupant->PostOccupantMessage(0x99ef1145, false);
 		occupant->AddRef();
 		killed.push_back(occupant);
 	}

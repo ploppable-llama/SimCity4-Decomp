@@ -161,7 +161,7 @@ public:
 	virtual uint32_t Release();
 	virtual void Start(int arg);                                            // +0x0c
 	V4
-	virtual void SetTransform(const cS3DTransform_0058F720 &transform);              // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_0058F720 &transform);              // +0x20
 };
 class cISC4VisualEffectCreator_0058F720
 {
@@ -220,7 +220,7 @@ bool sCreateEffect_0058F720(void *state, cIGZScriptValues_0058F720 *arguments, c
 			created = true;
 			cS3DTransform_0058F720 transform;
 			transform.SetPosition(position);
-			effect->SetTransform(transform);
+			effect->SetSourceTransform(transform);
 			effect->Start(0);
 		}
 	}

@@ -16,10 +16,10 @@ int FUN_006db5e0(...);
 int FUN_006dc2c0(...);
 void __fastcall FUN_006dc360(int arg1, int _edx, undefined2 *arg2);
 int FUN_006dc3d0(...);
-undefined4 __fastcall FUN_006dc680(int arg1);
-undefined4 __fastcall FUN_006dc690(int arg1);
-undefined4 __fastcall FUN_006dc6a0(int arg1);
-undefined4 __fastcall FUN_006dc6b0(int arg1);
+undefined4 __fastcall GetHistoryWarehouse_006DC680(int arg1);
+undefined4 __fastcall GetFireProtectionSimulator_006DC690(int arg1);
+undefined4 __fastcall GetFlammabilitySimulator_006DC6A0(int arg1);
+undefined4 __fastcall GetOrdinanceSimulator_006DC6B0(int arg1);
 void  FUN_006dc6d0();
 void  FUN_006dc6e0();
 void  FUN_006dc6f0();
@@ -63,25 +63,25 @@ void  FUN_006dc6f0();
 void  FUN_006dc700();
 
 #pragma code_seg(".text$006DC680")
-undefined4 __fastcall FUN_006dc680(int arg1)
+undefined4 __fastcall GetHistoryWarehouse_006DC680(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x128);
 }
 
 #pragma code_seg(".text$006DC690")
-undefined4 __fastcall FUN_006dc690(int arg1)
+undefined4 __fastcall GetFireProtectionSimulator_006DC690(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x174);
 }
 
 #pragma code_seg(".text$006DC6A0")
-undefined4 __fastcall FUN_006dc6a0(int arg1)
+undefined4 __fastcall GetFlammabilitySimulator_006DC6A0(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x178);
 }
 
 #pragma code_seg(".text$006DC6B0")
-undefined4 __fastcall FUN_006dc6b0(int arg1)
+undefined4 __fastcall GetOrdinanceSimulator_006DC6B0(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x18c);
 }

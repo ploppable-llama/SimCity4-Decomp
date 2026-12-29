@@ -1,7 +1,7 @@
 struct G94H_006AC710 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void *Get(); };
 bool __cdecl G94G_006AC710(void *h, unsigned id, unsigned *out);
 #pragma code_seg(".text$006AC710")
-bool __stdcall F006AC710(G94H_006AC710 *o, unsigned *pa, unsigned *pb, unsigned *pc)
+bool __stdcall GetDispatchesAtStation_006AC710(G94H_006AC710 *o, unsigned *pa, unsigned *pb, unsigned *pc)
 {
   void *h = o->Get();
   unsigned b, c;

@@ -17,7 +17,7 @@ struct Occ3FE0info_006E3FE0 { V4 V4 V1 virtual Sub3FE0_006E3FE0 *Find(unsigned i
 struct Occ3FE0_006E3FE0 { V4 V1 V1 virtual Occ3FE0info_006E3FE0 *Info(); };  // +0x18
 struct cSC4PollutionSimulator_006E3FE0 {
     V16 V16 V16 V4 V1
-    virtual bool GetCapacity_006E3FE0(unsigned int, Occ3FE0_006E3FE0 *, unsigned int *);   // +0xd4
+    virtual bool GetCurrentCapacity_006E3FE0(unsigned int, Occ3FE0_006E3FE0 *, unsigned int *);   // +0xd4
     void SetOccupantListUsedCapacity(std::list<Occ3FE0_006E3FE0 *> *occs, unsigned int type, unsigned int key,
                                      unsigned int amount, unsigned int *remaining, unsigned int count);
 };
@@ -34,7 +34,7 @@ void cSC4PollutionSimulator_006E3FE0::SetOccupantListUsedCapacity(std::list<Occ3
         Occ3FE0info_006E3FE0 *info = (*it)->Info();
         --count;
         unsigned int cap;
-        if (GetCapacity_006E3FE0(type, *it, &cap))
+        if (GetCurrentCapacity_006E3FE0(type, *it, &cap))
         {
             Sub3FE0_006E3FE0 *s = info->Find(key);
             if (s)

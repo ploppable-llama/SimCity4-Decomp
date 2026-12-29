@@ -89,9 +89,9 @@ struct Grp_510040_00510040 {
 struct cISC4Automaton_00510040 {
     V1 virtual int AddRef();
     V1 V1 V1
-    virtual Grp_510040_00510040 *GetGroups();
+    virtual Grp_510040_00510040 *AsOccupant();
     V16 V4 V4 V1
-    virtual bool IsDead(bool);
+    virtual bool CheckAutomataFlag(bool);
 };
 struct tAutomatonPtrHash_510040_00510040 {
     size_t operator()(cISC4Automaton_00510040 *p) const { return (size_t)p; }
@@ -116,7 +116,7 @@ bool cSC4AutomataManager_510040_00510040::GetInstancesOfGroup(unsigned long grou
         for (j = s.begin(); j != s.end(); ++j)
         {
             cISC4Automaton_00510040 *a = *j;
-            if (a && !a->IsDead(true) && a->GetGroups()->IsInGroup(group) && out.count(a) == 0)
+            if (a && !a->CheckAutomataFlag(true) && a->AsOccupant()->IsInGroup(group) && out.count(a) == 0)
             {
                 a->AddRef();
                 out.insert(a);
@@ -128,7 +128,7 @@ bool cSC4AutomataManager_510040_00510040::GetInstancesOfGroup(unsigned long grou
         for (std::list<cISC4Automaton_00510040 *>::iterator i = all.begin(); i != all.end(); ++i)
         {
             cISC4Automaton_00510040 *a = *i;
-            if (a && !a->IsDead(true) && a->GetGroups()->IsInGroup(group) && out.count(a) == 0)
+            if (a && !a->CheckAutomataFlag(true) && a->AsOccupant()->IsInGroup(group) && out.count(a) == 0)
             {
                 a->AddRef();
                 out.insert(a);

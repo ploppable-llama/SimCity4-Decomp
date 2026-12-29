@@ -112,14 +112,14 @@ struct Deal6CF_006CF3E0 {
   P1_006CF3E0(h0) P1_006CF3E0(h1) P1_006CF3E0(h2) P1_006CF3E0(h3)                 // 0x84..0x90
   virtual void SetFlag(int f, int on);       // 0x94
   Deal6CF_006CF3E0 *FUN_006cf270();
-  bool FUN_006cf3e0(Deal6CF_006CF3E0 **out, int flag);
+  bool Clone(Deal6CF_006CF3E0 **out, int flag);
   char pad_0x4[0x24 - 4];
   int fromX, fromY;    // +0x24
   int toX, toY;        // +0x2c
 };
 
 #pragma code_seg(".text$006CF3E0")
-bool Deal6CF_006CF3E0::FUN_006cf3e0(Deal6CF_006CF3E0 **out, int flag)
+bool Deal6CF_006CF3E0::Clone(Deal6CF_006CF3E0 **out, int flag)
 {
     void *mem = FUN_005e55e0_006CF3E0(0x80);
     Deal6CF_006CF3E0 *d = mem ? ((Deal6CF_006CF3E0 *)mem)->FUN_006cf270() : 0;

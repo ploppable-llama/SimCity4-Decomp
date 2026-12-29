@@ -95,7 +95,7 @@ class cISC4VisualEffect_005EE800
 public:
 	virtual void vfn_0x00_005EE800(); virtual void vfn_0x04_005EE800(); virtual void vfn_0x08_005EE800(); virtual void vfn_0x0c_005EE800();
 	virtual void vfn_0x10_005EE800(); virtual void vfn_0x14_005EE800(); virtual void vfn_0x18_005EE800();
-	virtual void SetSourceTransform(const cS3DTransform_005EE800 &transform);   // +0x1c, named as in 0x005ADD50
+	virtual void SetEffectTransform(const cS3DTransform_005EE800 &transform);   // +0x1c, named as in 0x005ADD50
 };
 
 // TODO(layout): the interfaces are base classes; here they are members at the offsets of the class's vtables
@@ -122,7 +122,7 @@ void cSC4PropOccupantVisualEffect_005EE800::UpdateVisualEffectTransform()
 		cS3DTransform_005EE800 transform;
 		transform.SetRotation(0.0f, -propBase.GetOrientation() * 1.5707964f, 0.0f);
 		transform.SetPosition(position);
-		effect->SetSourceTransform(transform);
+		effect->SetEffectTransform(transform);
 	}
 }
 #pragma code_seg()

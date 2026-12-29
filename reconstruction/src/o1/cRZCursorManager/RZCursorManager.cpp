@@ -272,8 +272,8 @@ public:
 	virtual bool SetCursorId(uint32_t id);
 	virtual bool PushAutoCursor(uint32_t id);
 	virtual bool PopAutoCursor();
-	virtual void ShowAll();
-	virtual void HideAll();
+	virtual void ShowCursor();
+	virtual void HideCursor();
 	virtual ~cRZCursorManager();
 
 	void set_current_cursor(cIGZCursorM *cur);   // 0x00891E44

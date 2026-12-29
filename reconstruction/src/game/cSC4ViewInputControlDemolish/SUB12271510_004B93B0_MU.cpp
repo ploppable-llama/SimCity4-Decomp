@@ -185,10 +185,10 @@ public:
 	virtual void vfn_0x80_004B93B0(); virtual void vfn_0x84_004B93B0(); virtual void vfn_0x88_004B93B0(); virtual void vfn_0x8C_004B93B0();
 	virtual void vfn_0x90_004B93B0(); virtual void vfn_0x94_004B93B0(); virtual void vfn_0x98_004B93B0(); virtual void vfn_0x9C_004B93B0();
 	virtual void vfn_0xA0_004B93B0();
-	virtual bool GetOccupantsByType(tOccupantList_004B93B0 &occupants, const tCell_004B93B0 *first, const tCell_004B93B0 *last, uint32_t type, int flags);   // +0xA4
+	virtual bool GetOccupantsByStandardCityCells(tOccupantList_004B93B0 &occupants, const tCell_004B93B0 *first, const tCell_004B93B0 *last, uint32_t type, int flags);   // +0xA4
 	virtual void vfn_0xA8_004B93B0(); virtual void vfn_0xAC_004B93B0(); virtual void vfn_0xB0_004B93B0(); virtual void vfn_0xB4_004B93B0();
 	virtual void vfn_0xB8_004B93B0(); virtual void vfn_0xBC_004B93B0();
-	virtual void ReleaseOccupants(tOccupantList_004B93B0 &occupants);   // +0xC0
+	virtual void ReleaseOccupantList(tOccupantList_004B93B0 &occupants);   // +0xC0
 };
 
 // One bit per cell.
@@ -252,7 +252,7 @@ public:
 	virtual void vfn_0x80_004B93B0(); virtual void vfn_0x84_004B93B0(); virtual void vfn_0x88_004B93B0(); virtual void vfn_0x8C_004B93B0();
 	virtual void vfn_0x90_004B93B0(); virtual void vfn_0x94_004B93B0(); virtual void vfn_0x98_004B93B0(); virtual void vfn_0x9C_004B93B0();
 	virtual void vfn_0xA0_004B93B0(); virtual void vfn_0xA4_004B93B0();
-	virtual void ShowCost(int cost, int flag);   // +0xA8, vfn name descriptive only
+	virtual void SetCostIndicator(int cost, int flag);   // +0xA8, vfn name descriptive only
 };
 extern cISC4View3DWin_004B93B0 *DAT_00b43dc4_004B93B0;
 
@@ -434,7 +434,7 @@ void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 				tOccupantList_004B93B0 occupants;
 				tCell_004B93B0 first = { mPickedCells.left, mPickedCells.top };
 				tCell_004B93B0 last = first;
-				if (mOccupantManager->GetOccupantsByType(occupants, &first, &last, 0xc772bf98, -1))
+				if (mOccupantManager->GetOccupantsByStandardCityCells(occupants, &first, &last, 0xc772bf98, -1))
 				{
 					for (tOccupantList_004B93B0::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it)
 					{
@@ -445,7 +445,7 @@ void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 							break;
 						}
 					}
-					mOccupantManager->ReleaseOccupants(occupants);
+					mOccupantManager->ReleaseOccupantList(occupants);
 				}
 			}
 		}
@@ -471,7 +471,7 @@ void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 		mCellView->SetOutlineColor(mBlockedOutlineColor);
 	}
 	mCellView->SetMarkedCells(*mRegion);
-	mView->ShowCost((int)mCost, 0);
+	mView->SetCostIndicator((int)mCost, 0);
 
 	if (oldCellCount != mRegion->GetCellCount())
 	{

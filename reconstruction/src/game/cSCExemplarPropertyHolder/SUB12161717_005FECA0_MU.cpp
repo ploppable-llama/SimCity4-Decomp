@@ -12,7 +12,7 @@ struct cIGZUnknownList_005FECA0_005FECA0 {
     virtual unsigned Release();                              // +0x8
     virtual void vfn_0xc_005FECA0(); virtual void vfn_0x10_005FECA0(); virtual void vfn_0x14_005FECA0();
     virtual void vfn_0x18_005FECA0(); virtual void vfn_0x1c_005FECA0(); virtual void vfn_0x20_005FECA0();
-    virtual bool Insert(cISCProperty_005FECA0_005FECA0* item);        // +0x24
+    virtual bool Push_Back(cISCProperty_005FECA0_005FECA0* item);        // +0x24
     virtual void vfn_0x28_005FECA0(); virtual void vfn_0x2c_005FECA0();
     virtual bool GetNext(unsigned riid, void** item);        // +0x30 TODO(layout): role guessed
 };
@@ -69,7 +69,7 @@ bool cSCExemplarPropertyHolder_005FECA0_005FECA0::GetPropertyList(cIGZUnknownLis
                             PropEntry_005FECA0_005FECA0* last = end;
                             PropEntry_005FECA0_005FECA0* it = __lower_bound_005FE940(begin, last, key, comp, 0);
                             if (it == last || it->id != id)
-                                list->Insert(prop);
+                                list->Push_Back(prop);
                             prop->Release();
                         }
                         while (parentList->GetNext(0x452160ec, (void**)&prop));

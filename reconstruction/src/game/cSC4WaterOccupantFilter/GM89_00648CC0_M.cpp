@@ -3,7 +3,7 @@ struct G89E_O_00648CC0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual
 struct G89E_F_00648CC0 { bool M(G89E_O_00648CC0 *o); };
 void __cdecl F005fd390_89E(void *o, unsigned iid, bool *out);
 #pragma code_seg(".text$00648CC0")
-bool __stdcall F00648CC0_89E(G89E_O_00648CC0 *o)
+bool __stdcall IsPropertyHolderIncluded_00648CC0(G89E_O_00648CC0 *o)
 {
     if (o->QI(0x88ed3303) != 0)
         return true;

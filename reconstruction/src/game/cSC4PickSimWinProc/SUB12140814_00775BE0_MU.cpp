@@ -29,7 +29,7 @@ public:
 	V8 V4
 	virtual bool IsChild(int id);                 // +0x60
 	V8 V2
-	virtual cIGZWin* GetChildWindowFromID(unsigned id); // +0x8c
+	virtual cIGZWin* GetChildWindowFromIDRecursive(unsigned id); // +0x8c
 	virtual int GetFocusID();                     // +0x90
 	virtual void SetFocusID(int id);              // +0x94
 	V2 V1
@@ -240,21 +240,21 @@ bool cSC4AdviceWinProc_00775BE0::DoWinProcMessage(int win, cGZMessage* msg)
 			mAdvisor->GetMessages(&mMessages);
 			mCount = mMessages.size();
 
-			cIGZWin* w = root->GetChildWindowFromID(0x8a9ff482);
+			cIGZWin* w = root->GetChildWindowFromIDRecursive(0x8a9ff482);
 			if (w)
 			{
 				cRZString s(*w->GetCaption());
 				SC4InsertNumberIntoString_00775BE0(*(RZStr_775BE0_00775BE0 *)&s, win, 0);
 				w->SetCaption(s);
 			}
-			w = root->GetChildWindowFromID(0x8a9ff484);
+			w = root->GetChildWindowFromIDRecursive(0x8a9ff484);
 			if (w)
 			{
 				cRZString s(*w->GetCaption());
 				SC4InsertNumberIntoString_00775BE0(*(RZStr_775BE0_00775BE0 *)&s, mCount - oldCount, 0);
 				w->SetCaption(s);
 			}
-			cIGZWin* list = root->GetChildWindowFromID(0x6a243d9f);
+			cIGZWin* list = root->GetChildWindowFromIDRecursive(0x6a243d9f);
 			list->Show(true, true);
 			int focus = parent->GetFocusID();
 			gWinMgr_00775BE0->BringToFront(list, 1);
@@ -273,7 +273,7 @@ bool cSC4AdviceWinProc_00775BE0::DoWinProcMessage(int win, cGZMessage* msg)
 	}
 	case 0xea57da77:
 	{
-		cIGZWin* list = mWin->GetMainWindow()->GetRoot()->GetChildWindowFromID(0x6a243d9f);
+		cIGZWin* list = mWin->GetMainWindow()->GetRoot()->GetChildWindowFromIDRecursive(0x6a243d9f);
 		GetSound_00775BE0()->Play(0xf, list, 0);
 		list->Show(true, false);
 		break;

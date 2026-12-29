@@ -171,10 +171,10 @@ public:
 	SLOT4_00438390(3) SLOT4_00438390(4) SLOT4_00438390(5) SLOT4_00438390(6) SLOT4_00438390(7) SLOT_00438390(80) SLOT_00438390(84) SLOT_00438390(88)
 	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);               // +0x8c
 	SLOT_00438390(90)
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **object);         // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);         // +0x94
 	SLOT_00438390(98) SLOT_00438390(9c) SLOT_00438390(a0)
-	virtual int GetH();                                                        // +0xa4
-	virtual int GetW();                                                        // +0xa8
+	virtual int GetW();                                                        // +0xa4
+	virtual int GetH();                                                        // +0xa8
 	SLOT_00438390(ac) SLOT4_00438390(b) SLOT4_00438390(c) SLOT4_00438390(d) SLOT4_00438390(e) SLOT4_00438390(f) SLOT4_00438390(10)
 	virtual void SetFlag(uint32_t flag, bool value);                           // +0x110
 };
@@ -198,8 +198,8 @@ public:
 	SLOT4_00438390(0) SLOT4_00438390(1) SLOT4_00438390(2) SLOT4_00438390(3) SLOT_00438390(40) SLOT_00438390(44) SLOT_00438390(48)
 	virtual int vfn_0x4c();                                                   // +0x4c
 	SLOT_00438390(50) SLOT_00438390(54)
-	virtual uint32_t GetImageID();                                             // +0x58
-	virtual const cRZString &GetImageName();                                   // +0x5c
+	virtual uint32_t GetBitmapID();                                             // +0x58
+	virtual const cRZString &GetBitmapFile();                                   // +0x5c
 };
 class cSC4MySimOccupant_00438390 : public cIGZUnknown
 {
@@ -255,18 +255,18 @@ bool cSC4MySimInputControlChangeHouse_00438390::Init(cSC4MySimOccupant_00438390 
 			cGZPersistResourceKey key(0, 0x96a006b0, 0x6a9455c9);
 			if (CreateWindowFromKey_00438390(key, view->AsWin(), 0x27df05be, 0x5386d516, window.AsPPVoid()))
 			{
-				windowWidth = window->AsWin()->GetW();
-				windowHalfHeight = window->AsWin()->GetH() / 2;
+				windowWidth = window->AsWin()->GetH();
+				windowHalfHeight = window->AsWin()->GetW() / 2;
 				window->AsWin()->SetFlag(0x200000, true);
 				pictureWindow = window->AsWin()->GetParentWin()->GetChildWindowFromIDRecursive(0x27df05bf);
 				pictureWindow->SetFlag(0x200000, true);
-				uint32_t imageID = occupant->sim.GetImageID();
+				uint32_t imageID = occupant->sim.GetBitmapID();
 				cSLBuffer_00438390 picture_00438390(false);
 				if (imageID)
 					picture_00438390.SetKey(0, 0x46a006b0, imageID);
 				else
 				{
-					cRZString name(occupant->sim.GetImageName());
+					cRZString name(occupant->sim.GetBitmapFile());
 					cRZString path;
 					gSC4App_00438390->GetMySimDirectory(path);
 					path += name;
@@ -276,20 +276,20 @@ bool cSC4MySimInputControlChangeHouse_00438390::Init(cSC4MySimOccupant_00438390 
 				if (picture_00438390.Load())
 				{
 					cRZAutoRefCount<cIGZWinImage_00438390> image;
-					if (window->AsWin()->GetChildAs(0xea9457ba, 0xc12cea13, image.AsPPVoid()))
+					if (window->AsWin()->GetChildAsRecursive(0xea9457ba, 0xc12cea13, image.AsPPVoid()))
 						image->SetImage(picture_00438390.buffer);
-					if (pictureWindow->GetChildAs(0xea9457bb, 0xc12cea13, image.AsPPVoid()))
+					if (pictureWindow->GetChildAsRecursive(0xea9457bb, 0xc12cea13, image.AsPPVoid()))
 						image->SetImage(picture_00438390.buffer);
 				}
 				cRZAutoRefCount<cIGZWinButton_00438390> button;
 				switch (mySim->sim.vfn_0x4c())
 				{
 				case 1:
-					if (window->AsWin()->GetChildAs(0xcbf33d81, 0x22ba0121, button.AsPPVoid()))
+					if (window->AsWin()->GetChildAsRecursive(0xcbf33d81, 0x22ba0121, button.AsPPVoid()))
 						button->vfn_0x118();
 					// (the original falls through)
 				case 2:
-					if (window->AsWin()->GetChildAs(0xcbf33d8c, 0x22ba0121, button.AsPPVoid()))
+					if (window->AsWin()->GetChildAsRecursive(0xcbf33d8c, 0x22ba0121, button.AsPPVoid()))
 						button->vfn_0x118();
 					break;
 				}

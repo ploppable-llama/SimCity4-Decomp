@@ -3,8 +3,8 @@ S ??_C@_05JDLPMPEA@Admin?$AA@ .rdata$00A86DE8
 S ??_C@_01HIHLOKLC@1?$AA@ .rdata$00ABB31C
 S ??_C@_0P@IIKFFOND@CookieData?$CF05u?$AA@ .rdata$00ACCDB0
 S ??_C@_06JCOMDNII@Binary?$AA@ .rdata$00ACCDC0
-N ?SetBinary@cRZIniFile@@UAE_NABVcRZString@@0PBXI@Z ?SetBinary@cRZIniFile@@UAE_NABVcRZString@@0PBXI@Z$F
-N ?SetString@cRZIniFile@@UAE_NABVcRZString@@00@Z ?SetString@cRZIniFile@@UAE_NABVcRZString@@00@Z$F
+N ?WriteBinaryEntry@cRZIniFile@@UAE_NABVcRZString@@0PBXI@Z ?SetBinary@cRZIniFile@@UAE_NABVcRZString@@0PBXI@Z$F
+N ?WriteEntry@cRZIniFile@@UAE_NABVcRZString@@00@Z ?SetString@cRZIniFile@@UAE_NABVcRZString@@00@Z$F
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 R ??0cIGZUnknown@@QAE@XZ

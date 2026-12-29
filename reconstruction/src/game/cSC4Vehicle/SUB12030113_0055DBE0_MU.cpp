@@ -16,13 +16,13 @@ struct Veh_0055DBE0 {
     MI_0055DBE0* m258;
     MI_0055DBE0* m25c;
     bool FUN_0050b400_0055DBE0(MI_0055DBE0*);
-    void FUN_0055dbe0(bool, bool);
+    void ShowHeadlights(bool, bool);
 };
 __forceinline void Rel_0055DBE0(IU5b_0055DBE0 *u) { u->Release(); }
 __forceinline void Clr_0055DBE0(MI_0055DBE0*& p) { MI_0055DBE0* t = p; if (t) { p = 0; t->Release(); } }
 __forceinline void Clr2_0055DBE0(MI_0055DBE0*& p) { if (p) { MI_0055DBE0 *t = p; p = 0; Rel_0055DBE0(t); } }
 #pragma code_seg(".text$0055DBE0")
-void Veh_0055DBE0::FUN_0055dbe0(bool on, bool fade)
+void Veh_0055DBE0::ShowHeadlights(bool on, bool fade)
 {
     bool has = m258 != 0;
     if (has == on)

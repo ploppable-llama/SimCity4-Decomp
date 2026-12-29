@@ -8,7 +8,7 @@
 struct MsgPt_004E0A70 { int pad; int x; int y; };
 struct Msg_004E0A70 { unsigned type; unsigned d4; int d8; MsgPt_004E0A70* dc; };
 struct IShow_004E0A70 { V4 V4 V4 virtual void Show(bool b); };
-struct IMsg2_004E0A70 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned t); V4 V1 virtual void SetData(unsigned d); };
+struct IMsg2_004E0A70 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned t); V4 V1 virtual void SetData1(unsigned d); };
 struct cRZMessage2Standard_004E0A70 : IMsg2_004E0A70 { cRZMessage2Standard_004E0A70* Ctor(); };
 void* __cdecl Msg2New_9133da_004E0A70(unsigned n);
 struct IMsgServ_004E0A70 { V1 V1 V1 virtual void Post(IMsg2_004E0A70* m); };
@@ -41,7 +41,7 @@ char cWinSC4App_004E0A70::DoMessage(Msg_004E0A70* m)
                     msg->AddRef();
                 }
                 msg->SetType(0x4348b111);
-                msg->SetData(m->d4);
+                msg->SetData1(m->d4);
                 s->Post(msg);
                 msg->Release();
             }

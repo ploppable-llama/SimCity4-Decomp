@@ -98,7 +98,7 @@ int FUN_005d9fd0_00660130(...);
 int FUN_005da6e0_00660130(...);
 int FUN_005e55e0_00660130(...);
 int FUN_005e5620_00660130(...);
-int FUN_005e9010_00660130(...);
+int PostOccupantMessage_005E9010_00660130(...);
 int FUN_005fafc0_00660130(...);
 int FUN_005fafd0_00660130(...);
 int FUN_005fb100_00660130(...);

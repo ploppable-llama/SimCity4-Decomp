@@ -242,7 +242,7 @@ typedef struct _iobuf_006CFBC0 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 undefined4 * __fastcall FUN_006cf2f0_006CFBC0(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall FUN_006cf3e0_006CFBC0(int arg1, int _edx, undefined4 *arg2);
+undefined4 __fastcall Clone_006CF3E0_006CFBC0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_006cf5c0_006CFBC0(undefined4 *arg1, int _edx, undefined4 arg2);
 void  FUN_006cf660_006CFBC0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3, int arg4);
 undefined4 __fastcall FUN_006cf780_006CFBC0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);

@@ -209,7 +209,7 @@ public:
 	virtual void vfn_0x164_008FB7FE();
 	virtual void vfn_0x168_008FB7FE();
 	virtual void vfn_0x16c_008FB7FE();
-	virtual void Redraw_008FB7FE();   // +0x170
+	virtual void InvalidateSelfAndParents_008FB7FE();   // +0x170
 	virtual void vfn_0x174_008FB7FE();
 	virtual void vfn_0x178_008FB7FE();
 	virtual void vfn_0x17c_008FB7FE();
@@ -444,7 +444,7 @@ bool cGZWinHTML_008FB7FE::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 			return true;
 		}
 		UpdateScrollBars_008FB7FE(true);
-		Redraw_008FB7FE();
+		InvalidateSelfAndParents_008FB7FE();
 	}
 	return true;
 }

@@ -21,7 +21,7 @@ public:
     virtual bool GetFloat32(float *value);              // +0x30
     virtual bool GetFloat64_0051B520(double *value);
     virtual bool GetRZString_0051B520(void *value);
-    virtual bool GetGZString_0051B520(void *value);
+    virtual bool GetGZStr_0051B520(void *value);
     virtual bool GetGZSerializable_0051B520(void *value);
     virtual bool GetVoid_0051B520(void *data, unsigned long size);
     virtual bool GetError();                            // +0x48

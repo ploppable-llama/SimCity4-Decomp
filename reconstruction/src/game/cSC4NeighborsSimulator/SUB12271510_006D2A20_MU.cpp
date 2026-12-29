@@ -88,8 +88,8 @@ class cIGZAllocatorService_006D2A20
 {
 public:
 	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20();
-	virtual void *Alloc(uint32_t size);   // +0x0C
-	virtual void Free(void *memory);   // +0x10
+	virtual void *Allocate(uint32_t size);   // +0x0C
+	virtual void Deallocate(void *memory);   // +0x10
 };
 struct AllocHold_006D2A20 { cIGZAllocatorService_006D2A20 *p; ~AllocHold_006D2A20(); };   // 0x00411870
 extern cIGZAllocatorService_006D2A20 *gListAllocService_006D2A20;                // 0x00B207E0
@@ -119,8 +119,8 @@ public:
 		}
 		return gListAllocService_006D2A20;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006D2A20()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006D2A20()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_006D2A20()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_006D2A20()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -315,7 +315,7 @@ public:
 	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
 	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20(); virtual void vfn_0x1C_006D2A20();
 	virtual void vfn_0x20_006D2A20(); virtual void vfn_0x24_006D2A20();
-	virtual void GetCapacity(int &used, int &total);   // +0x28
+	virtual void GetLandfillUsage(int &used, int &total);   // +0x28
 };
 class cISC4PollutionSimulator_006D2A20
 {
@@ -332,9 +332,9 @@ public:
 	virtual uint32_t GetMonthlyWasteToEnergyCapacity();   // +0x80
 	virtual void vfn_0x84_006D2A20();
 	virtual int64_t GetGarbageAbductedPrevMonth();   // +0x88
-	virtual int64_t GetGarbageProducedPrevMonth();   // +0x8C
+	virtual int64_t GetGarbageProducedLastMonth();   // +0x8C
 	virtual void vfn_0x90_006D2A20(); virtual void vfn_0x94_006D2A20();
-	virtual int64_t GetGarbageRecycledPrevMonth();   // +0x98
+	virtual int64_t GetGarbageRecycledLastMonth();   // +0x98
 };
 
 extern cISC4App_006D2A20 *gpApp_006D2A20;                              // 0x00B43C94
@@ -478,11 +478,11 @@ void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City_006D2A20 *c
 
 	int usedCapacity = 0;
 	int totalCapacity = 0;
-	gpLandfillDeveloper_006D2A20->GetCapacity(usedCapacity, totalCapacity);
+	gpLandfillDeveloper_006D2A20->GetLandfillUsage(usedCapacity, totalCapacity);
 	uint32_t freeCapacity = totalCapacity - usedCapacity;
 	cISC4PollutionSimulator_006D2A20 *pollutionSimulator = gpPollutionSimulator_006D2A20;
-	produced = (float)pollutionSimulator->GetGarbageRecycledPrevMonth() + pollutionSimulator->GetGarbageAbductedPrevMonth() + pollutionSimulator->GetMonthlyWasteToEnergyCapacity() + pollutionSimulator->GetMonthlyIncineratorCapacity() + freeCapacity / capacity;
-	consumed = (double)pollutionSimulator->GetGarbageProducedPrevMonth();
+	produced = (float)pollutionSimulator->GetGarbageRecycledLastMonth() + pollutionSimulator->GetGarbageAbductedPrevMonth() + pollutionSimulator->GetMonthlyWasteToEnergyCapacity() + pollutionSimulator->GetMonthlyIncineratorCapacity() + freeCapacity / capacity;
+	consumed = (double)pollutionSimulator->GetGarbageProducedLastMonth();
 	imported = regionalCity->GetImported(3);
 	exported = regionalCity->GetExported(3);
 	unitCost = 0.00001f;

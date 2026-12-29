@@ -34,8 +34,8 @@ public:
     virtual void vfn_0x18_00756D20();
     virtual void vfn_0x1C_00756D20();
     virtual void vfn_0x20_00756D20();
-    virtual int Height();                          // +0x24
-    virtual int Width();                           // +0x28
+    virtual int Width();                          // +0x24
+    virtual int Height();                           // +0x28
     virtual void vfn_0x2C_00756D20();
     virtual void vfn_0x30_00756D20();
     virtual void vfn_0x34_00756D20();
@@ -141,8 +141,8 @@ void cSTETerrainView3D_00756D20::SetColorOfWaterSurface()
     else
         alphaSlope = 1.0f;
 
-    int lastRow = gGlareMap_00756D20->Height() - 1;
-    int lastColumn = gGlareMap_00756D20->Width() - 1;
+    int lastRow = gGlareMap_00756D20->Width() - 1;
+    int lastColumn = gGlareMap_00756D20->Height() - 1;
     int u, v;
     for (int z = top; z <= bottom; z++)
     {

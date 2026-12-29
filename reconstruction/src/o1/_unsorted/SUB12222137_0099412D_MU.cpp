@@ -21,7 +21,7 @@ public:
 	virtual void vfn_0x6C_0099412D(); virtual void vfn_0x70_0099412D(); virtual void vfn_0x74_0099412D(); virtual void vfn_0x78_0099412D();
 	virtual void vfn_0x7C_0099412D(); virtual void vfn_0x80_0099412D(); virtual void vfn_0x84_0099412D(); virtual void vfn_0x88_0099412D();
 	virtual void vfn_0x8C_0099412D();
-	virtual cIGZWin *GetFocusWindow_0099412D();   // +0x90
+	virtual cIGZWin *GZGetFocus_0099412D();   // +0x90
 };
 
 class cIGZWinIMEComposition_0099412D
@@ -118,10 +118,10 @@ public:
 	virtual void vfn_0xC4_0099412D(); virtual void vfn_0xC8_0099412D(); virtual void vfn_0xCC_0099412D(); virtual void vfn_0xD0_0099412D();
 	virtual void vfn_0xD4_0099412D(); virtual void vfn_0xD8_0099412D(); virtual void vfn_0xDC_0099412D(); virtual void vfn_0xE0_0099412D();
 	virtual void vfn_0xE4_0099412D(); virtual void vfn_0xE8_0099412D(); virtual void vfn_0xEC_0099412D();
-	virtual void GetTextPosition(int32_t line, int32_t column, int32_t &x, int32_t &y);   // +0xF0
+	virtual void GetPositionFromLineAndColumn(int32_t line, int32_t column, int32_t &x, int32_t &y);   // +0xF0
 	virtual void vfn_0xF4_0099412D(); virtual void vfn_0xF8_0099412D(); virtual void vfn_0xFC_0099412D(); virtual void vfn_0x100_0099412D();
 	virtual void vfn_0x104_0099412D(); virtual void vfn_0x108_0099412D(); virtual void vfn_0x10C_0099412D(); virtual void vfn_0x110_0099412D();
-	virtual void GetCaretPosition(int32_t &line, int32_t &column);   // +0x114
+	virtual void GetInsertionLineAndColumn(int32_t &line, int32_t &column);   // +0x114
 	virtual void vfn_0x118_0099412D(); virtual void vfn_0x11C_0099412D(); virtual void vfn_0x120_0099412D(); virtual void vfn_0x124_0099412D();
 	virtual void vfn_0x128_0099412D(); virtual void vfn_0x12C_0099412D();
 	virtual void vfn_0x130_0099412D(uint32_t value);   // +0x130
@@ -214,9 +214,9 @@ void cGZWinIMEComposition_0099412D::SetWindowPosition()
 			if (targetFont)
 				SetFont_0099412D(targetFont);
 			int32_t line, column;
-			targetEdit->GetCaretPosition(line, column);
+			targetEdit->GetInsertionLineAndColumn(line, column);
 			int32_t x, y;
-			targetEdit->GetTextPosition(line, column, x, y);
+			targetEdit->GetPositionFromLineAndColumn(line, column, x, y);
 			if (x > targetWindow->GetW())
 				x = targetWindow->GetW();
 			if (y > targetWindow->GetH())

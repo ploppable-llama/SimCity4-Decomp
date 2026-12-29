@@ -85,7 +85,7 @@ public:
 	virtual void vfn_0x80_007BAD30();
 	virtual void vfn_0x84_007BAD30();
 	virtual void vfn_0x88_007BAD30();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 };
 class cIGZCanvasInput_007BAD30
 {
@@ -135,9 +135,9 @@ bool cSC4WinSnapshotAlbum_007BAD30::on_shutdown(int)
 		mbInitialized = false;
 		field_0x74.clear();
 		field_0x54.clear();
-		cRZAutoRefCount<cIGZWin> window(mWindow->GetChildWindowFromID(0x0a8cd3ff));
+		cRZAutoRefCount<cIGZWin> window(mWindow->GetChildWindowFromIDRecursive(0x0a8cd3ff));
 		DAT_00b43ce0_007BAD30->Pop(window);
-		window = mWindow->GetChildWindowFromID(0x0a8cd3ef);
+		window = mWindow->GetChildWindowFromIDRecursive(0x0a8cd3ef);
 		DAT_00b43ce0_007BAD30->Pop(window);
 		ReleaseAndClear_007BAD30(mWindow);
 		ReleaseAndClear_007BAD30(field_0x10);

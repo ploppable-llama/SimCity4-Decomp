@@ -583,7 +583,7 @@ public:
 	virtual bool DoWriteRecord_00971CC7(cGZPersistResourceKey const &key, void *data, uint32_t length);
 
 	// the packed file's own additions
-	virtual bool DoWriteRecord_2_00971CC7(cGZPersistResourceKey const &key, cIGZPersistDBRecord_00971CC7 **outPtr);
+	virtual bool DoOpenRecordForWrite_00971CC7(cGZPersistResourceKey const &key, cIGZPersistDBRecord_00971CC7 **outPtr);
 	virtual bool DoReadRecord_00971CC7(cGZPersistResourceKey const &key, cIGZString const &filename);
 	virtual bool DoWriteRecordFile_00971CC7(cGZPersistResourceKey const &key, cIGZString const &filename);
 	virtual bool GetModificationTime_00971CC7(uint32_t &creationTime, uint32_t &modificationTime);

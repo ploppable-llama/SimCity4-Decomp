@@ -66,7 +66,7 @@ struct cISCResExemplar_006FC0C0
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void vfn_0x0c_006FC0C0(); virtual void vfn_0x10_006FC0C0(); virtual void vfn_0x14_006FC0C0(); virtual void vfn_0x18_006FC0C0();
-	virtual cISCPropertyHolder_006FC0C0 *AsPropertyHolder();   // +0x1c
+	virtual cISCPropertyHolder_006FC0C0 *AsISCPropertyHolder();   // +0x1c
 };
 struct cIGZPersistResourceManager_006FC0C0
 {
@@ -127,7 +127,7 @@ void cSC4ResidentialSimulator_006FC0C0::ReadTunablePopulationValues(sTunablePopu
 	cGZPersistResourceKey key(0x6534284a, 0xe7e2c2db, 0x69189c84);
 	if (gResourceManager_006FC0C0->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
 	{
-		cISCPropertyHolder_006FC0C0 *holder = exemplar->AsPropertyHolder();
+		cISCPropertyHolder_006FC0C0 *holder = exemplar->AsISCPropertyHolder();
 		cSCPropertyHelp_006FC0C0::GetPropertyValue(holder, 0xc929c433, values->growthRate);
 		cSCPropertyHelp_006FC0C0::GetPropertyValue(holder, 0x0929c439, values->declineRate);
 		cSCPropertyHelp_006FC0C0::GetPropertyValue(holder, 0xc929c652, values->averageAge[0]);

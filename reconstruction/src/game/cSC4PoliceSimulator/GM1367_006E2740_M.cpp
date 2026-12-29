@@ -243,12 +243,12 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 undefined1  FUN_006e0220(int *arg1, uint *arg2, undefined4 *arg3, undefined4 *arg4);
 undefined4 __fastcall FUN_006e0310(int arg1);
-uint __fastcall FUN_006e04e0(int arg1, int _edx, int *arg2);
+uint __fastcall Read_006E04E0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e0610(int arg1);
 undefined4 __fastcall FUN_006e0780(int arg1);
 undefined1 __fastcall FUN_006e08d0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_006e0cb0(int arg1, int _edx, int *arg2, undefined4 *arg3);
-undefined4  FUN_006e0d50(int *arg1, undefined4 *arg2);
+undefined4  ProtectionGetStationEffect_006E0D50(int *arg1, undefined4 *arg2);
 void __fastcall FUN_006e0e70(int *arg1, int _edx, undefined4 arg2, int *arg3);
 void __fastcall FUN_006e1570(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e16e0(undefined4 *arg1);
@@ -260,7 +260,7 @@ undefined4 * __fastcall FUN_006e1f80(undefined4 *arg1);
 void __fastcall FUN_006e2110(int arg1);
 void __fastcall FUN_006e2570(int *arg1);
 undefined4  FUN_006e2720();
-unsigned char __fastcall FUN_006e2740(int arg1);
+unsigned char __fastcall Init_006E2740(int arg1);
 undefined4 __fastcall FUN_006e2920(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e2a80(int arg1);
 void __fastcall FUN_006e2b50(int arg1);
@@ -306,7 +306,7 @@ uint FUN_006f56a0();
 uint FUN_006f56f0();
 uint FUN_006f5920();
 uint FUN_006f5c30();
-uint FUN_006f62c0();
+uint DoMessage_006F62C0();
 uint FUN_006f64f0();
 uint FUN_006f65d0();
 uint FUN_006f6610();
@@ -356,7 +356,7 @@ struct V4 { virtual int s0(int,int,int,int); virtual int s1(int,int,int,int); vi
 #define VC3(o,n,a0,a1,a2) ((V3*)(o))->s##n((int)(a0),(int)(a1),(int)(a2))
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #pragma code_seg(".text$006E2740")
-unsigned char __fastcall FUN_006e2740(int arg1)
+unsigned char __fastcall Init_006E2740(int arg1)
 {
     int *pi1;
     int *pi2;

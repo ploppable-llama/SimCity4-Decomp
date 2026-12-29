@@ -157,8 +157,8 @@ public:
 	virtual bool Close();
 	virtual bool vfn_0x18_0091D91C(const cRZString &section, const cRZString &key, cRZString &value);
 	virtual bool vfn_0x1C_0091D91C(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t GetBinary_0091D91C(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary_0091D91C(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual uint32_t ReadBinaryEntry_0091D91C(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry_0091D91C(const cRZString &section, const cRZString &key, void *data, uint32_t size);
 	virtual bool WriteEntry_0091D91C(const cRZString &section, const cRZString &key, const cRZString &value);
 	virtual bool WriteNumber_0091D91C(const cRZString &section, const cRZString &key, int value);
 	virtual bool WriteBinaryEntry_0091D91C(const cRZString &section, const cRZString &key, const void *data, uint32_t size);

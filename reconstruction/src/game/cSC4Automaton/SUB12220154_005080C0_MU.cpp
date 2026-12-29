@@ -116,13 +116,13 @@ struct cSC4Automaton_005080C0 {
     virtual void vfn_0x00_005080C0(); virtual void vfn_0x04_005080C0(); virtual void vfn_0x08_005080C0(); virtual void vfn_0x0c_005080C0(); virtual void vfn_0x10_005080C0();
     virtual void vfn_0x14_005080C0(); virtual void vfn_0x18_005080C0(); virtual void vfn_0x1c_005080C0(); virtual void vfn_0x20_005080C0(); virtual void vfn_0x24_005080C0();
     virtual void vfn_0x28_005080C0(); virtual void vfn_0x2c_005080C0(); virtual void vfn_0x30_005080C0();
-    virtual void Finish(int reason);    // +0x34
+    virtual void Remove(int reason);    // +0x34
     virtual void vfn_0x38_005080C0(); virtual void vfn_0x3c_005080C0();
     virtual void MoveTo(const cS3DVector3_005080C0 *position, const cS3DVector3_005080C0 *direction);    // +0x40
     virtual void vfn_0x44_005080C0(); virtual void vfn_0x48_005080C0(); virtual void vfn_0x4c_005080C0(); virtual void vfn_0x50_005080C0(); virtual void vfn_0x54_005080C0();
     virtual void vfn_0x58_005080C0(); virtual void vfn_0x5c_005080C0(); virtual void vfn_0x60_005080C0(); virtual void vfn_0x64_005080C0(); virtual void vfn_0x68_005080C0();
     virtual void vfn_0x6c_005080C0(); virtual void vfn_0x70_005080C0(); virtual void vfn_0x74_005080C0(); virtual void vfn_0x78_005080C0();
-    virtual bool HasFlag_005080C0(unsigned flag);    // +0x7c
+    virtual bool CheckAutomataFlag_005080C0(unsigned flag);    // +0x7c
     virtual void vfn_0x80_005080C0(); virtual void vfn_0x84_005080C0(); virtual void vfn_0x88_005080C0(); virtual void vfn_0x8c_005080C0(); virtual void vfn_0x90_005080C0();
     virtual void vfn_0x94_005080C0(); virtual void vfn_0x98_005080C0(); virtual void vfn_0x9c_005080C0(); virtual void vfn_0xa0_005080C0(); virtual void vfn_0xa4_005080C0();
     virtual void vfn_0xa8_005080C0(); virtual void vfn_0xac_005080C0(); virtual void vfn_0xb0_005080C0(); virtual void vfn_0xb4_005080C0(); virtual void vfn_0xb8_005080C0();
@@ -139,7 +139,7 @@ struct cSC4Automaton_005080C0 {
     virtual void vfn_0x168_005080C0(); virtual void vfn_0x16c_005080C0(); virtual void vfn_0x170_005080C0(); virtual void vfn_0x174_005080C0();
     virtual void vfn_0x178_005080C0(); virtual void vfn_0x17c_005080C0(); virtual void vfn_0x180_005080C0(); virtual void vfn_0x184_005080C0();
     virtual void vfn_0x188_005080C0(); virtual void vfn_0x18c_005080C0();
-    virtual void OnMoved_005080C0(bool moved, bool turned);    // +0x190
+    virtual void FinishMove_005080C0(bool moved, bool turned);    // +0x190
     virtual void vfn_0x194_005080C0(); virtual void vfn_0x198_005080C0(); virtual void vfn_0x19c_005080C0();
     virtual void vfn_0x1a0_005080C0();
     virtual void vfn_0x1a4_005080C0(); virtual void vfn_0x1a8_005080C0();
@@ -182,7 +182,7 @@ void cSC4Automaton_005080C0::MoveTo(const cS3DVector3_005080C0 *position, const 
         if (position->x < 0.0f || position->z < 0.0f
             || position->x >= DAT_00b43cec_005080C0->SizeX() || position->z >= DAT_00b43cec_005080C0->SizeZ())
         {
-            Finish(0);
+            Remove(0);
             return;
         }
         mPosition = *position;
@@ -197,16 +197,16 @@ void cSC4Automaton_005080C0::MoveTo(const cS3DVector3_005080C0 *position, const 
                 model->SetTransform(&transform);
             }
         }
-        if (!HasFlag_005080C0(1) && (HasFlag_005080C0(0x400000) || HasFlag_005080C0(0x800000)))
+        if (!CheckAutomataFlag_005080C0(1) && (CheckAutomataFlag_005080C0(0x400000) || CheckAutomataFlag_005080C0(0x800000)))
         {
             LotManager_005080C0 *lots = DAT_00b43d08_005080C0;
             NetworkManager_005080C0 *networks = DAT_00b43cec_005080C0->GetNetworkManager();
             int cellX = FastFloor_005080C0(mPosition.x * 0.0625f);
             int cellZ = FastFloor_005080C0(mPosition.z * 0.0625f);
-            if (HasFlag_005080C0(0x400000) && lots->GetLotAt(cellX, cellZ, 0))
-                Finish(0);
-            else if (HasFlag_005080C0(0x800000) && networks->GetNetworkAt(cellX, cellZ))
-                Finish(0);
+            if (CheckAutomataFlag_005080C0(0x400000) && lots->GetLotAt(cellX, cellZ, 0))
+                Remove(0);
+            else if (CheckAutomataFlag_005080C0(0x800000) && networks->GetNetworkAt(cellX, cellZ))
+                Remove(0);
         }
         moved = true;
     }
@@ -215,7 +215,7 @@ void cSC4Automaton_005080C0::MoveTo(const cS3DVector3_005080C0 *position, const 
         vfn_0x1ac_005080C0();
         vfn_0x1a0_005080C0();
     }
-    OnMoved_005080C0(moved, turned);
+    FinishMove_005080C0(moved, turned);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

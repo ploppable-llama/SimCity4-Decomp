@@ -49,7 +49,7 @@ class cSC4UndergroundConnectionOccupantBase_00654340
 {
 public:
 	SLOT4_00654340(0) SLOT4_00654340(1) virtual void vfn_0x20_00654340(); virtual void vfn_0x24_00654340();
-	virtual void GetExtents_00654340(cS3DVector3_00654340 *min, cS3DVector3_00654340 *max); // +0x28
+	virtual void GetBoundingBox_00654340(cS3DVector3_00654340 *min, cS3DVector3_00654340 *max); // +0x28
 	char pad_0x04[0x190];                                        // TODO(layout): the other bases and members
 };
 class cS3DModelInstanceBase_00654340
@@ -70,7 +70,7 @@ public:
 #pragma code_seg(".text$00654340")
 void cSC4UndergroundConnectionOccupant_00654340::GetBoundingBox(cS3DBox3_00654340 *box)
 {
-	GetExtents_00654340(&box->min, &box->max);
+	GetBoundingBox_00654340(&box->min, &box->max);
 	cS3DTransform_00654340 toLocal_00654340(transform);
 	toLocal_00654340.position = -toLocal_00654340.position;
 	if (toLocal_00654340.flags & cS3DTransform_00654340::kHasRotation)

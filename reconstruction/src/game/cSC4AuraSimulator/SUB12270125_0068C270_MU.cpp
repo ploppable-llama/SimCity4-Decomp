@@ -8,9 +8,9 @@ public:
 	virtual void vfn_0x00_0068C270(); virtual void vfn_0x04_0068C270(); virtual void vfn_0x08_0068C270(); virtual void vfn_0x0C_0068C270();
 	virtual void vfn_0x10_0068C270(); virtual void vfn_0x14_0068C270(); virtual void vfn_0x18_0068C270(); virtual void vfn_0x1C_0068C270();
 	virtual void vfn_0x20_0068C270(); virtual void vfn_0x24_0068C270(); virtual void vfn_0x28_0068C270();
-	virtual int GetCellShift();    // +0x2C
-	virtual int GetCellCountX();   // +0x30
-	virtual int GetCellCountZ();   // +0x34
+	virtual int GetTractShift();    // +0x2C
+	virtual int GetTractCountX();   // +0x30
+	virtual int GetTractCountZ();   // +0x34
 	virtual void vfn_0x38_0068C270(); virtual void vfn_0x3C_0068C270(); virtual void vfn_0x40_0068C270(); virtual void vfn_0x44_0068C270();
 	virtual void vfn_0x48_0068C270(); virtual void vfn_0x4C_0068C270(); virtual void vfn_0x50_0068C270(); virtual void vfn_0x54_0068C270();
 	virtual void vfn_0x58_0068C270(); virtual void vfn_0x5C_0068C270();
@@ -25,13 +25,13 @@ typedef void (*CellFunction_0068C270)(short *targetCell, short sourceValue, int 
 // a finer source is averaged, a coarser one repeated
 void ApplyGridToGrid_0068C270_0068C270(cISC4SimGrid_0068C270<short> *target, cISC4SimGrid_0068C270<short> *source, CellFunction_0068C270 cellFunction_0068C270, int context)
 {
-	int targetShift = target->GetCellShift();
-	int targetCountX = target->GetCellCountX();
-	int targetCountZ = target->GetCellCountZ();
+	int targetShift = target->GetTractShift();
+	int targetCountX = target->GetTractCountX();
+	int targetCountZ = target->GetTractCountZ();
 	std::vector<std::vector<short> > *targetGrid = target->GetGrid();
-	int sourceShift = source->GetCellShift();
-	int sourceCountX = source->GetCellCountX();
-	int sourceCountZ = source->GetCellCountZ();
+	int sourceShift = source->GetTractShift();
+	int sourceCountX = source->GetTractCountX();
+	int sourceCountZ = source->GetTractCountZ();
 	const std::vector<std::vector<short> > *sourceGrid = source->GetGridConst();
 
 	if (targetShift == sourceShift)

@@ -32,16 +32,16 @@ private:
 };
 struct cISC4NetworkOccupant_00624210 : cIGZUnknown
 {
-	virtual void SetVertices(float (*vertices)[3]);                   // +0x0c
+	virtual void Init(float (*vertices)[3]);                   // +0x0c
 	virtual void vfn_0x10_00624210(); virtual void vfn_0x14_00624210(); virtual void vfn_0x18_00624210(); virtual void vfn_0x1c_00624210(); virtual void vfn_0x20_00624210(); virtual void vfn_0x24_00624210();
-	virtual void SetFlag(uint32_t flag);                              // +0x28
-	virtual void ClearFlag(uint32_t flag);                            // +0x2c
+	virtual void SetNetworkFlag(uint32_t flag);                              // +0x28
+	virtual void ClearNetworkFlag(uint32_t flag);                            // +0x2c
 	virtual void vfn_0x30_00624210(); virtual void vfn_0x34_00624210(); virtual void vfn_0x38_00624210(); virtual void vfn_0x3c_00624210(); virtual void vfn_0x40_00624210(); virtual void vfn_0x44_00624210();
 	virtual void vfn_0x48_00624210(); virtual void vfn_0x4c_00624210(); virtual void vfn_0x50_00624210(); virtual void vfn_0x54_00624210(); virtual void vfn_0x58_00624210(); virtual void vfn_0x5c_00624210();
 	virtual void vfn_0x60_00624210(); virtual void vfn_0x64_00624210(); virtual void vfn_0x68_00624210(); virtual void vfn_0x6c_00624210(); virtual void vfn_0x70_00624210(); virtual void vfn_0x74_00624210();
 	virtual void vfn_0x78_00624210(); virtual void vfn_0x7c_00624210(); virtual void vfn_0x80_00624210(); virtual void vfn_0x84_00624210(); virtual void vfn_0x88_00624210(); virtual void vfn_0x8c_00624210();
 	virtual void vfn_0x90_00624210();
-	virtual void SetNetworkValue(int network, uint32_t value);        // +0x94
+	virtual void SetEdgeTypesFlag(int network, uint32_t value);        // +0x94
 	virtual void vfn_0x98_00624210(); virtual void vfn_0x9c_00624210(); virtual void vfn_0xa0_00624210(); virtual void vfn_0xa4_00624210(); virtual void vfn_0xa8_00624210(); virtual void vfn_0xac_00624210();
 	virtual void vfn_0xb0_00624210(); virtual void vfn_0xb4_00624210(); virtual void vfn_0xb8_00624210(); virtual void vfn_0xbc_00624210(); virtual void vfn_0xc0_00624210(); virtual void vfn_0xc4_00624210();
 	virtual void vfn_0xc8_00624210(); virtual void vfn_0xcc_00624210(); virtual void vfn_0xd0_00624210(); virtual void vfn_0xd4_00624210(); virtual void vfn_0xd8_00624210(); virtual void vfn_0xdc_00624210();
@@ -155,35 +155,35 @@ void cSC4NetworkTool_00624210::CreateNetworkOccupant(tCellInfo_00624210 *cell, c
 	if (placing)
 	{
 		cell->occupant = *out;
-		occupant->SetFlag(cell->networkFlags);
+		occupant->SetNetworkFlag(cell->networkFlags);
 	}
 	else
 	{
-		occupant->SetFlag(cell->networkFlags & 0xc0000);
+		occupant->SetNetworkFlag(cell->networkFlags & 0xc0000);
 	}
-	occupant->SetVertices(vertices);
+	occupant->Init(vertices);
 	if (placing)
-		occupant->ClearFlag(0x80000000);
+		occupant->ClearNetworkFlag(0x80000000);
 	else
-		occupant->SetFlag(0x80000000);
+		occupant->SetNetworkFlag(0x80000000);
 	cRZAutoRefCount<cISC4PreBuiltModel_00624210> preBuilt;
 	if (occupant->QueryInterface(kPreBuiltModelType, preBuilt.AsPPVoid()))
 		preBuilt->Recompute();
 	if (type != kTunnelType)
 	{
-		occupant->SetFlag(0x4000);
+		occupant->SetNetworkFlag(0x4000);
 	}
 	else
 	{
-		occupant->SetFlag(0x10000000);
-		occupant->ClearFlag(0x4000);
+		occupant->SetNetworkFlag(0x10000000);
+		occupant->ClearNetworkFlag(0x4000);
 	}
 	if (placing)
 	{
 		for (int i = 0; i < 13; ++i)
 		{
 			if (cell->networkFlags & gNetworkFlags_00624210[i])
-				occupant->SetNetworkValue(i, cell->edgeFlags[i]);
+				occupant->SetEdgeTypesFlag(i, cell->edgeFlags[i]);
 		}
 		occupant->vfn_0x118(cell->b0x50);
 	}

@@ -147,7 +147,7 @@ public:
 	virtual void *GetFile_00890D3A() const;
 	virtual bool SetFile_00890D3A(void *file);
 	virtual bool Close();
-	virtual bool GetString_00890D3A(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
+	virtual bool ReadEntry_00890D3A(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
 private:
 	char data[0x3c - 4];
 };

@@ -55,7 +55,7 @@ class cIGZPersistDBSegment_005D43F0
 {
 public:
 	SLOT4_005D43F0(0) SLOT4_005D43F0(1) SLOT4_005D43F0(2) SLOT4_005D43F0(3) SLOT_005D43F0(40) SLOT_005D43F0(44) SLOT_005D43F0(48)
-	virtual bool TestForKey(const cGZPersistResourceKey &key);     // +0x4c
+	virtual bool TestForRecord(const cGZPersistResourceKey &key);     // +0x4c
 	SLOT4_005D43F0(5) SLOT_005D43F0(60) SLOT_005D43F0(64) SLOT_005D43F0(68)
 	virtual bool DeleteRecord(const cGZPersistResourceKey &key);   // +0x6c
 };
@@ -96,7 +96,7 @@ bool cSC4ObjectStore_005D43F0::AddObject(cIGZSerializable_005D43F0 *object, uint
 	if (group == groups.end())
 	{
 		cGZPersistResourceKey key(type, 0x299b2d1b, 0);
-		if (segmentOwner->GetDBSegment()->TestForKey(key))
+		if (segmentOwner->GetDBSegment()->TestForRecord(key))
 			segmentOwner->GetDBSegment()->DeleteRecord(key);
 		std::pair<tObjectGroupMap_005D43F0::iterator, bool> inserted = groups.insert(tObjectGroupMap_005D43F0::value_type(type, tObjectGroup_005D43F0()));
 		group = inserted.first;

@@ -40,7 +40,7 @@ void __fastcall FUN_004fae00(int *arg1, int _edx, undefined4 arg2, undefined4 ar
 void __fastcall FUN_004fae30(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 void __fastcall FUN_004fae60(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 int FUN_004faf80(...);
-void  FUN_004fb060(int *arg1);
+void  Write_004FB060(int *arg1);
 int FUN_004fb0b0(...);
 int FUN_004fb180(...);
 int FUN_004f7c50(...);
@@ -57,13 +57,13 @@ int FUN_004f9610(...);
 int FUN_004f9640(...);
 int FUN_004f9c10(...);
 int FUN_004f9d70(...);
-int FUN_005066b0(...);
+int Init_005066B0(...);
 int FUN_00508740(...);
-int FUN_0050ac00(...);
+int Write_0050AC00(...);
 int FUN_0050e3f0(...);
 int FUN_0050f790(...);
 int FUN_005101d0(...);
-int FUN_00511450(...);
+int HandleEnterState_00511450(...);
 int FUN_005140a0(...);
 int FUN_00523f60(...);
 int FUN_0053c6e0(...);
@@ -122,7 +122,7 @@ void __fastcall FUN_004fade0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_004fae00(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_004fae30(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 void __fastcall FUN_004fae60(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void  FUN_004fb060(int *arg1);
+void  Write_004FB060(int *arg1);
 
 #pragma code_seg(".text$004FA880")
 void  FUN_004fa880(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3)

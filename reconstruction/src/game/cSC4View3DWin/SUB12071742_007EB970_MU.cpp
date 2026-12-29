@@ -25,9 +25,9 @@ struct WinB970_007EB970 { V16 V16 V4 V1 virtual bool GetChild(unsigned, unsigned
 struct SimB970_007EB970 { V4 V1 V1 virtual int IsActive(); V4 V1 V1 virtual float GetA(); V1 virtual float GetB(); };
 struct AppB970_007EB970 { V16 V16 V16 V1 virtual SimB970_007EB970* GetSim(); };
 extern AppB970_007EB970* DAT_00b43cec_007EB970;
-struct View724_007EB970 { char pad_0xad[0x40c]; WinB970_007EB970* win; void FUN_007eb970(); };
+struct View724_007EB970 { char pad_0xad[0x40c]; WinB970_007EB970* win; void UpdateMissionStatusPanel(); };
 #pragma code_seg(".text$007EB970")
-void View724_007EB970::FUN_007eb970() {
+void View724_007EB970::UpdateMissionStatusPanel() {
     if (!win) return;
     StrB970_007EB970 s;
     ColB970_007EB970 color(0xff, 0xff, 0xff, 0xff);

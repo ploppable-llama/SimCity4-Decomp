@@ -245,7 +245,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 /* WARNING: Removing unreachable block (ram,0x006663fd) */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined1 __fastcall FUN_006663a0(int *param_1);
 undefined4 __fastcall FUN_00666967(undefined4 param_1, int param_2, undefined4 param_3, uint param_4, int param_5);
 undefined4  FUN_00666c25();
-undefined1 __fastcall FUN_00666d00(int *param_1, int _edx, uint param_2);
+undefined1 __fastcall doButtonPress_00666D00(int *param_1, int _edx, uint param_2);
 undefined1 __fastcall FUN_006677b0(int param_1, int _edx, undefined4 *param_2);
 undefined4 __fastcall FUN_00667860(int *param_1, int _edx, int param_2, undefined4 *param_3);
 void  FUN_006678c0();
@@ -259,7 +259,7 @@ undefined4 __fastcall FUN_00668480(int param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_00668530(int param_1);
 int * __fastcall FUN_006685d0(int *param_1, int _edx, int *param_2, int param_3, uint *param_4);
 void __fastcall FUN_006687e0(undefined4 *param_1);
-undefined1 __fastcall FUN_006689c0(int param_1);
+undefined1 __fastcall Shutdown_006689C0(int param_1);
 void __fastcall FUN_00668ab0(undefined4 *param_1);
 undefined4 * __fastcall FUN_00668b70(undefined4 *param_1, int _edx, byte param_2);
 undefined4 * __fastcall FUN_00668ba0(undefined4 *param_1);

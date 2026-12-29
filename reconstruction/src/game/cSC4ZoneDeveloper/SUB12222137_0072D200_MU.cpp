@@ -33,7 +33,7 @@ public:
 #define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
 	SLOTS16(slotA) SLOTS16(slotB) SLOTS16(slotC) SLOTS16(slotD) SLOTS16(slotE)
 	SLOTS4(slotF) SLOTS4(slotG)
-	virtual void slotH0(); virtual void slotH1();
+	virtual void CellWidthX(); virtual void CellWidthZ();
 	virtual int CellCountX();   // +0x174
 	virtual int CellCountZ();   // +0x178
 };

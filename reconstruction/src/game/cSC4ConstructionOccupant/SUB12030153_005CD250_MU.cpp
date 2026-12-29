@@ -9,8 +9,8 @@ public:
     virtual unsigned long AddRef();
     virtual unsigned long Release();
     virtual bool Flush();
-    virtual bool SetUint8(unsigned char v);
     virtual bool SetSint8(unsigned char v);
+    virtual bool SetUint8(unsigned char v);
     virtual bool SetSint16_005CD250(short v);
     virtual bool SetUint16(unsigned short v);
     virtual bool SetSint32_005CD250(long v);
@@ -19,8 +19,8 @@ public:
     virtual bool SetUint64_005CD250(unsigned __int64 v);
     virtual bool SetFloat32(float v);
     virtual bool SetFloat64_005CD250(double v);
-    virtual bool SetRZString_005CD250(void*);
-    virtual bool SetGZString_005CD250(void*);
+    virtual bool SetRZCharStr_005CD250(void*);
+    virtual bool SetGZStr_005CD250(void*);
     virtual bool SetGZSerializable_005CD250(void*);
     virtual bool SetVoid_005CD250(const void*, unsigned long);
     virtual bool GetError();
@@ -96,7 +96,7 @@ bool Occupant_005CD250::Write(cIGZOStream_005CD250 *s)
             WriteObject_005CD250(s, static_cast<ObjB_005CD250*>(*k));
 
         WriteObject_005CD250(s, static_cast<ObjB_005CD250*>(p130));
-        s->SetUint8(b134);
+        s->SetSint8(b134);
         s->SetUint32(u138);
         s->SetUint32(u13c);
         s->SetUint32(u140);
@@ -109,7 +109,7 @@ bool Occupant_005CD250::Write(cIGZOStream_005CD250 *s)
         s->SetUint32(u15c);
         s->SetUint32(u160);
         s->SetUint32(u164);
-        s->SetUint8(b168);
+        s->SetSint8(b168);
         s->SetFloat32(f16c);
         s->SetFloat32(f170);
         WriteBool_005CD250(s, b174);
@@ -117,7 +117,7 @@ bool Occupant_005CD250::Write(cIGZOStream_005CD250 *s)
         s->SetUint32(u17c);
         s->SetFloat32(f180);
         s->SetFloat32(f184);
-        s->SetSint8(b118);
+        s->SetUint8(b118);
 
         s->SetUint32(l188.size());
         std::list<Entry_005CD250>::iterator end = l188.end();

@@ -21,7 +21,7 @@ public:
 	V4_00564570(2) V4_00564570(3) V4_00564570(4) V4_00564570(5) V4_00564570(6) V4_00564570(7) V4_00564570(8) V4_00564570(9) V4_00564570(a) V4_00564570(b) V4_00564570(c) V4_00564570(d) V4_00564570(e) V4_00564570(f)
 	V4_00564570(10) V4_00564570(11) V4_00564570(12) V4_00564570(13) V4_00564570(14) V4_00564570(15) V4_00564570(16) V4_00564570(17) V4_00564570(18)
 	virtual void vfn_0x190_00564570(); virtual void vfn_0x194_00564570(); virtual void vfn_0x198_00564570();
-	virtual const uint32_t *GetUint32Array();       // +0x19c
+	virtual const uint32_t *RefUint32();       // +0x19c
 };
 
 class cISCProperty_00564570
@@ -178,9 +178,9 @@ void cSC4ViewInputControlPlayerDrive_00564570::ShowUI(uint32_t instance)
 						uint32_t count = ids->GetPropertyValue()->GetCount();
 						for (uint32_t i = 0; i < count; i++)
 						{
-							uint32_t id = ids->GetPropertyValue()->GetUint32Array()[i];
-							uint32_t image = images->GetPropertyValue()->GetUint32Array()[i];
-							uint32_t value = values->GetPropertyValue()->GetUint32Array()[i];
+							uint32_t id = ids->GetPropertyValue()->RefUint32()[i];
+							uint32_t image = images->GetPropertyValue()->RefUint32()[i];
+							uint32_t value = values->GetPropertyValue()->RefUint32()[i];
 							cRZAutoRefCount<cIGZWinBitmapPart_00564570> child;
 							if (GetWindow_00564570()->GetChildAs(id, 0x0bcbf1df, child.AsPPVoid()))
 							{

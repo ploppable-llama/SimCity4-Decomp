@@ -12,8 +12,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct cAllocatorHolder { cIGZAllocatorService *p; ~cAllocatorHolder(); };   // 0x411870
 extern cIGZAllocatorService *DAT_00b207e4;   // 0xB207E4
@@ -43,8 +43,8 @@ public:
 		}
 		return DAT_00b207e4;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -119,7 +119,7 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x3c
+	virtual void PositionToWorldCell(float x, float z, int *cellX, int *cellZ);   // +0x3c
 	void ClampCell(int *x, int *z);                      // 0x0049DEC0
 	bool GetOccupantsInTiles(OccupantList &occupants, const cTilePoint *minimum, const cTilePoint *maximum,
 		cISC4OccupantFilter *filter, uint32_t maxCount);

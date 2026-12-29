@@ -143,11 +143,11 @@ public:
 	virtual void s9();
 	virtual bool ClearEntries();                       // 10
 	virtual bool s11(cURL *u, int b);
-	virtual bool s12(int a, int b);
+	virtual bool GetCookieTextForURL(int a, int b);
 	virtual int GetEntries(sEntry94 *out, uint32_t *count);   // 13
 	virtual void s14();
-	virtual bool s15(cURL *u, sEntry94 *out, sEntry94 *p);
-	virtual bool s16(int a, sEntry94 *out, sEntry94 *p);
+	virtual bool GetCookieDataForURL_008F8947(cURL *u, sEntry94 *out, sEntry94 *p);
+	virtual bool GetCookieDataForURL_008F7240(int a, sEntry94 *out, sEntry94 *p);
 	virtual bool RemoveFile();                         // 17
 	virtual void s18();
 	virtual void s19();
@@ -240,7 +240,7 @@ int cB::GetEntries(sEntry94 *out, uint32_t *count)
 }
 
 #pragma code_seg(".text$008F8947")
-bool cB::s15(cURL *u, sEntry94 *out, sEntry94 *p)
+bool cB::GetCookieDataForURL_008F8947(cURL *u, sEntry94 *out, sEntry94 *p)
 {
 	cRZCriticalSectionHolder lock(cs);
 	if (FindEntry(u, &p, p))
@@ -252,17 +252,17 @@ bool cB::s15(cURL *u, sEntry94 *out, sEntry94 *p)
 }
 
 #pragma code_seg(".text$008F71FF")
-bool cB::s12(int a, int b)
+bool cB::GetCookieTextForURL(int a, int b)
 {
 	cURL url(a);
 	return s11(&url, b);
 }
 
 #pragma code_seg(".text$008F7240")
-bool cB::s16(int a, sEntry94 *out, sEntry94 *p)
+bool cB::GetCookieDataForURL_008F7240(int a, sEntry94 *out, sEntry94 *p)
 {
 	cURL url(a);
-	return s15(&url, out, p);
+	return GetCookieDataForURL_008F8947(&url, out, p);
 }
 
 #pragma code_seg(".text$008F6A7C")

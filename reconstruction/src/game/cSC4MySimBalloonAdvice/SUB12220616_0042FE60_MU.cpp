@@ -93,10 +93,10 @@ public:
 	virtual void vfn_0x30_0042FE60(); virtual void vfn_0x34_0042FE60(); virtual void vfn_0x38_0042FE60(); virtual void vfn_0x3c_0042FE60();
 	virtual void vfn_0x40_0042FE60(); virtual void vfn_0x44_0042FE60(); virtual void vfn_0x48_0042FE60(); virtual void vfn_0x4c_0042FE60();
 	virtual void vfn_0x50_0042FE60(); virtual void vfn_0x54_0042FE60(); virtual void vfn_0x58_0042FE60();
-	virtual void SetTransparentColor(uint32_t color);                        // +0x5c
+	virtual void SetTransparency(uint32_t color);                        // +0x5c
 	virtual void vfn_0x60_0042FE60(); virtual void vfn_0x64_0042FE60(); virtual void vfn_0x68_0042FE60(); virtual void vfn_0x6c_0042FE60();
 	virtual void vfn_0x70_0042FE60(); virtual void vfn_0x74_0042FE60();
-	virtual uint32_t MakeColor(uint32_t red, uint32_t green, uint32_t blue); // +0x78
+	virtual uint32_t ConvertRGBValueToNative(uint32_t red, uint32_t green, uint32_t blue); // +0x78
 };
 
 class cSLBuffer_0042FE60
@@ -185,7 +185,7 @@ bool cSC4MySimBalloonAdvice_0042FE60::Init(int id)
 				if (icon.Load() && icon.buffer)
 				{
 					cIGZBuffer *buffer = icon.buffer;
-					buffer->SetTransparentColor(buffer->MakeColor(0xff, 0, 0xff));
+					buffer->SetTransparency(buffer->ConvertRGBValueToNative(0xff, 0, 0xff));
 					mIcons.push_back(icon);
 				}
 			}

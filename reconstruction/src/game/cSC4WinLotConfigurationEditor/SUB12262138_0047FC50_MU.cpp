@@ -118,7 +118,7 @@ public:
 	virtual void vfn_0x6c_0047FC50();
 	virtual void vfn_0x70_0047FC50();
 	virtual void vfn_0x74_0047FC50();
-	virtual uint32_t MakeColor(int red, int green, int blue);   // 0x78
+	virtual uint32_t ConvertRGBValueToNative(int red, int green, int blue);   // 0x78
 };
 class cIGZCOM
 {
@@ -179,7 +179,7 @@ void cSC4WinLotConfigurationEditor_0047FC50::GetAllLotBaseTextureTypes(std::vect
 					{
 						// no texture: a red square
 						buffer->Init(32, 32, cGZBufferFormat_0047FC50(3, 16));
-						buffer->Fill(buffer->MakeColor(0xff, 0, 0), 0);
+						buffer->Fill(buffer->ConvertRGBValueToNative(0xff, 0, 0), 0);
 					}
 				}
 				mTextureBuffers.push_back(buffer);

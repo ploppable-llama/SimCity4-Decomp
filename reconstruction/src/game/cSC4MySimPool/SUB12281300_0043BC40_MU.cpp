@@ -224,7 +224,7 @@ public:
 	virtual void vfn_0x30() = 0;
 	virtual void vfn_0x34() = 0;
 	virtual void vfn_0x38() = 0;
-	virtual cGZBufferColorType_0043BC40 GetFormat() = 0;
+	virtual cGZBufferColorType_0043BC40 GetColorType() = 0;
 	virtual void vfn_0x40() = 0;
 	virtual void vfn_0x44() = 0;
 	virtual void vfn_0x48() = 0;
@@ -238,9 +238,9 @@ public:
 	virtual void vfn_0x68() = 0;
 	virtual void vfn_0x6c() = 0;
 	virtual void vfn_0x70() = 0;
-	virtual void Blit(cIGZBuffer *source, const cFaceRect_0043BC40 *sourceRect, const cFaceRect_0043BC40 *targetRect, int flags) = 0;
-	virtual unsigned int MakeColor(unsigned char red, unsigned char green, unsigned char blue) = 0;
-	virtual void SplitColor(unsigned int color, unsigned char *red, unsigned char *green, unsigned char *blue) = 0;
+	virtual void Blt(cIGZBuffer *source, const cFaceRect_0043BC40 *sourceRect, const cFaceRect_0043BC40 *targetRect, int flags) = 0;
+	virtual unsigned int ConvertRGBValueToNative(unsigned char red, unsigned char green, unsigned char blue) = 0;
+	virtual void ConvertNativeValueToRGB(unsigned int color, unsigned char *red, unsigned char *green, unsigned char *blue) = 0;
 };
 
 class cIGZGraphicsImageService_0043BC40
@@ -290,12 +290,12 @@ static __declspec(noinline) bool ConvertFacePicture_0043BC40(cIGZGraphicsImageSe
 	{
 		int height = targetRect.bottom - targetRect.top;
 		int width = targetRect.right - targetRect.left;
-		if (image->Init(width, height, picture->GetFormat()))
+		if (image->Init(width, height, picture->GetColorType()))
 		{
 			bool isBlank = true;
 			unsigned char firstRed, firstGreen, firstBlue;
 			unsigned int firstColor = picture->GetPixel(0, 0);
-			picture->SplitColor(firstColor, &firstRed, &firstGreen, &firstBlue);
+			picture->ConvertNativeValueToRGB(firstColor, &firstRed, &firstGreen, &firstBlue);
 			for (unsigned int x = 0; x < picture->Width(); ++x)
 			{
 				unsigned int y;
@@ -303,7 +303,7 @@ static __declspec(noinline) bool ConvertFacePicture_0043BC40(cIGZGraphicsImageSe
 				{
 					unsigned char red, green, blue;
 					unsigned int color = picture->GetPixel(x, y);
-					picture->SplitColor(color, &red, &green, &blue);
+					picture->ConvertNativeValueToRGB(color, &red, &green, &blue);
 					if (abs(red - firstRed) > 10 || abs(green - firstGreen) > 10 || abs(blue - firstBlue) > 10)
 					{
 						isBlank = false;
@@ -316,8 +316,8 @@ static __declspec(noinline) bool ConvertFacePicture_0043BC40(cIGZGraphicsImageSe
 			if (isBlank)
 				return false;
 
-			image->Blit(picture, &sourceRect, &targetRect, 0);
-			unsigned int transparent = image->MakeColor(255, 0, 255);
+			image->Blt(picture, &sourceRect, &targetRect, 0);
+			unsigned int transparent = image->ConvertRGBValueToNative(255, 0, 255);
 			image->SetPixel(0, 0, transparent);
 			image->SetPixel(1, 0, transparent);
 			image->SetPixel(0, 1, transparent);

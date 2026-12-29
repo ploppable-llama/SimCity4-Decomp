@@ -70,10 +70,10 @@ struct G696Net_00646D00 {
     void FUN_00646260_00646D00(G696S_00646D00 *, __int64, unsigned, float);
     void FUN_006468b0_00646D00(int);
     void FUN_00645370_00646D00();
-    char FUN_00646D00(int, int, int);
+    char OnMouseUpL(int, int, int);
 };
 #pragma code_seg(".text$00646D00")
-char G696Net_00646D00::FUN_00646D00(int a1, int a2, int a3)
+char G696Net_00646D00::OnMouseUpL(int a1, int a2, int a3)
 {
     if (!m1c)
     {

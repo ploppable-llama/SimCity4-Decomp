@@ -76,18 +76,18 @@ struct Emit_005B7C90 { V16 V4 V4 V4 V1 virtual float f74(); };
 __forceinline const float& fmaxr_005B7C90(const float& a, const float& b) { return a < b ? b : a; }
 __forceinline float fabsf970_005B7C90(float x) { return (float)fabs(x); }
 __forceinline bool farf_005B7C90(const float& a, float g) { return !(fabsf970_005B7C90(a - g) < 0.0001f); }
-struct Fx_005B7C90 {
+struct cSC4ParticlesEffect_005B7C90 {
     V16 virtual void f40(void* p);
     void FUN_005b2260_005B7C90(int m);
     bool FUN_005b74c0_005B7C90(int t);
     void FUN_005b7030_005B7C90(int v);
-    void FUN_005b7c90(char* nd);
+    void SetDescription(char* nd);
 };
 struct Z9_005B7C90 { int m[9]; __forceinline void Zero() { m[0]=0; m[1]=0; m[2]=0; m[3]=0; m[4]=0; m[5]=0; m[6]=0; m[7]=0; m[8]=0; } };
 struct V3i_005B7C90 { int x, y, z; __forceinline void Zero() { x = 0; y = 0; z = 0; } __forceinline void Set(const V3i_005B7C90& o) { x = o.x; y = o.y; z = o.z; } };
 struct Box_005B7C90 { V3i_005B7C90 a, b; __forceinline void Set(const Box_005B7C90& o) { b.Set(o.b); a.Set(o.a); } };
 #pragma code_seg(".text$005B7C90")
-void Fx_005B7C90::FUN_005b7c90(char* nd)
+void cSC4ParticlesEffect_005B7C90::SetDescription(char* nd)
 {
     int a_3;
     char* old = F_005B7C90(char*, 0x24);

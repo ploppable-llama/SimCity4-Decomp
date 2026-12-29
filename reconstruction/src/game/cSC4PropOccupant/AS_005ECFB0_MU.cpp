@@ -167,9 +167,9 @@ struct Clock_005ECFB0 { VS16 VS16 virtual float Rate(); };
 extern Clock_005ECFB0* DAT_00b43d5c_005ECFB0;
 struct Alloc8_005ECFB0 { int idx; void* heap; Obj_005ECFB0* buf[8]; Obj_005ECFB0** FUN_005eccc0(unsigned); };
 void __cdecl FUN_005e5620_005ECFB0(void*);
-struct Prop_005ECFB0 { void* vt; Sub4_005ECFB0 sub; bool FUN_005ecfb0(Msg_005ECFB0*); };
+struct Prop_005ECFB0 { void* vt; Sub4_005ECFB0 sub; bool DoMessage(Msg_005ECFB0*); };
 #pragma code_seg(".text$005ECFB0")
-bool Prop_005ECFB0::FUN_005ecfb0(Msg_005ECFB0* msg)
+bool Prop_005ECFB0::DoMessage(Msg_005ECFB0* msg)
 {
     if (msg->Type() != 0x86ad10ee)
     {

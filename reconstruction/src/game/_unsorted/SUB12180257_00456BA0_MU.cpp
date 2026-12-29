@@ -161,7 +161,7 @@ public:
 	virtual void vfn_0x3c_00456BA0(); virtual void vfn_0x40_00456BA0(); virtual void vfn_0x44_00456BA0(); virtual void vfn_0x48_00456BA0();
 	virtual void vfn_0x4c_00456BA0(); virtual void vfn_0x50_00456BA0(); virtual void vfn_0x54_00456BA0(); virtual void vfn_0x58_00456BA0();
 	virtual void vfn_0x5c_00456BA0(); virtual void vfn_0x60_00456BA0(); virtual void vfn_0x64_00456BA0();
-	virtual bool RegisterSegment(cIGZPersistDBSegment_00456BA0 *segment);   // +0x68
+	virtual bool RegisterDBSegment(cIGZPersistDBSegment_00456BA0 *segment);   // +0x68
 };
 
 class cIGZFrameWork_00456BA0
@@ -277,7 +277,7 @@ void LoadPluginSegment_00456BA0(cIGZString *segmentId, cIGZString *spec, cSC4App
 					framework->GetSystemService(0x56b906e, 0x656b8efc, (void **)&resourceManager.p);
 				if (segment->Open(true, false))
 				{
-					resourceManager->RegisterSegment(segment);
+					resourceManager->RegisterDBSegment(segment);
 					loaded = true;
 				}
 				else if (isDirectory || isFile)

@@ -101,7 +101,7 @@ struct Simulator_007EA6E0 {
 struct cISC4Simulator_007EA6E0 {
 	virtual void vfn_0x00_007EA6E0(); virtual void vfn_0x04_007EA6E0(); virtual void vfn_0x08_007EA6E0(); virtual void vfn_0x0c_007EA6E0();
 	virtual void vfn_0x10_007EA6E0();
-	virtual void GetStartDate(cIGZDate_007EA6E0 &out);
+	virtual void GetSimStartDate(cIGZDate_007EA6E0 &out);
 };
 extern cISC4Simulator_007EA6E0 *DAT_00b43d5c_007EA6E0;
 struct TextWin_007EA6E0 {
@@ -125,7 +125,7 @@ void cSC4View3DWin_007EA6E0::UpdateSimulationClock()
 		cIGZDate_007EA6E0 *simDate = simulator->GetSimDate();
 		cRZString text;
 		cGZDate_007EA6E0 start;
-		DAT_00b43d5c_007EA6E0->GetStartDate(start);
+		DAT_00b43d5c_007EA6E0->GetSimStartDate(start);
 		int years = simDate->Year() - start.Year();
 		while (years > 10000)
 			years -= 10000;

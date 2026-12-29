@@ -55,7 +55,7 @@ public:
 	SLOT4_007C7E20(0x8) SLOT4_007C7E20(0x9) SLOT4_007C7E20(0xa) SLOT4_007C7E20(0xb) SLOT4_007C7E20(0xc) SLOT4_007C7E20(0xd) SLOT4_007C7E20(0xe) SLOT_007C7E20(0xf0)
 	virtual bool PickTerrain_007C7E20(const cS3DVector3_007C7E20 &origin, const cS3DVector3_007C7E20 &direction, cS3DVector3_007C7E20 &hit, bool extend, int options);   // +0xf4
 	SLOT_007C7E20(0xf8)
-	virtual bool PickTerrainAround(const cS3DVector3_007C7E20 &origin, const cS3DVector3_007C7E20 &direction, cS3DVector3_007C7E20 &hit, int options);         // +0xfc
+	virtual bool PickTerrainAlways(const cS3DVector3_007C7E20 &origin, const cS3DVector3_007C7E20 &direction, cS3DVector3_007C7E20 &hit, int options);         // +0xfc
 
 	char pad_0x004[0x19c - 0x4];
 	cTerrain_007C7E20 *mTerrain;               // +0x19c
@@ -63,7 +63,7 @@ public:
 
 // Every use of origin and direction as a whole vector works on a copy of the parameter (the copies share one stack slot in the binary).
 #pragma code_seg(".text$007C7E20")
-bool cSC43DRender_007C7E20::PickTerrainAround(const cS3DVector3_007C7E20 &origin, const cS3DVector3_007C7E20 &direction, cS3DVector3_007C7E20 &hit, int options)
+bool cSC43DRender_007C7E20::PickTerrainAlways(const cS3DVector3_007C7E20 &origin, const cS3DVector3_007C7E20 &direction, cS3DVector3_007C7E20 &hit, int options)
 {
 	if (!mTerrain)
 		return false;

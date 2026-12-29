@@ -45,8 +45,8 @@ public:
 	virtual void vfn_0x7c();
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
-	virtual void *GetBits();   // +0x88
-	virtual uint32_t GetPitch();   // +0x8C
+	virtual void *GetColorSurfaceBits();   // +0x88
+	virtual uint32_t GetColorSurfaceStride();   // +0x8C
 };
 
 uint32_t __cdecl Blend4444_00986760(uint32_t color, uint32_t pixel, uint32_t alpha);   // 0x00985470
@@ -63,11 +63,11 @@ bool FillRectBlended_00986760(uint32_t color, float alpha, cIGZBuffer *surface, 
 	if (surface->GetPixelFormat(&format)->bitsPerPixel == 16)
 	{
 		int width = area->right - area->left;
-		uint32_t pitch = surface->GetPitch() >> 1;
+		uint32_t pitch = surface->GetColorSurfaceStride() >> 1;
 		uint32_t skip = pitch - width;
 		int weight = RoundToInt(alpha * 32.0f);
 		surface->GetPixelFormat(&format);
-		uint16_t *pixel = (uint16_t *)surface->GetBits() + (area->top * pitch + area->left);
+		uint16_t *pixel = (uint16_t *)surface->GetColorSurfaceBits() + (area->top * pitch + area->left);
 		uint16_t *rowEnd = pixel + width;
 		uint16_t *end = pixel + (area->bottom - area->top) * pitch;
 		if (format.type == 7)
@@ -113,11 +113,11 @@ bool FillRectBlended_00986760(uint32_t color, float alpha, cIGZBuffer *surface, 
 	else if (surface->GetPixelFormat(&format)->bitsPerPixel == 32)
 	{
 		int width = area->right - area->left;
-		uint32_t pitch = surface->GetPitch() >> 2;
+		uint32_t pitch = surface->GetColorSurfaceStride() >> 2;
 		uint32_t skip = pitch - width;
 		int weight = RoundToInt(alpha * 32.0f);
 		surface->GetPixelFormat(&format);
-		uint32_t *pixel = (uint32_t *)surface->GetBits() + (area->top * pitch + area->left);
+		uint32_t *pixel = (uint32_t *)surface->GetColorSurfaceBits() + (area->top * pitch + area->left);
 		uint32_t *rowEnd = pixel + width;
 		uint32_t *end = pixel + (area->bottom - area->top) * pitch;
 		if (format.type == 9)

@@ -354,7 +354,7 @@ struct F118Rect { int l, t, r, b; };
 class cIGZWinProcFilterW32 : public cIGZUnknown
 {
 public:
-	virtual LRESULT ProcessMessage(HWND h, UINT msg, WPARAM wp, LPARAM lp, bool *handled) = 0;
+	virtual LRESULT FilterMessage(HWND h, UINT msg, WPARAM wp, LPARAM lp, bool *handled) = 0;
 };
 class cIGZVariant;
 

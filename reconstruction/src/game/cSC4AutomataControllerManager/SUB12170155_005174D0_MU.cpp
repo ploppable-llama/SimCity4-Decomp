@@ -12,7 +12,7 @@ public:
     virtual bool Flush();
     virtual bool SetSint8_005174D0(char value);
     virtual bool SetUint8_005174D0(unsigned char value);
-    virtual bool SetUint16(unsigned short value);       // +0x18
+    virtual bool SetSint16(unsigned short value);       // +0x18
     virtual bool SetUint8b(unsigned char value);        // +0x1c
     virtual bool SetSint32_005174D0(long value);
     virtual bool SetUint32(unsigned long value);        // +0x24
@@ -20,8 +20,8 @@ public:
     virtual bool SetUint64_005174D0(unsigned __int64 value);
     virtual bool SetFloat32(float value);               // +0x30
     virtual bool SetFloat64_005174D0(double value);
-    virtual bool SetRZString_005174D0(const void *value);
-    virtual bool SetGZString_005174D0(const void *value);
+    virtual bool SetRZCharStr_005174D0(const void *value);
+    virtual bool SetGZStr_005174D0(const void *value);
     virtual bool SetGZSerializable_005174D0(const void *value);
     virtual bool SetVoid_005174D0(const void *data, unsigned long size);
     virtual bool GetError();                            // +0x48
@@ -82,9 +82,9 @@ int cSC4AutomataControllerManager_005174D0::Write(cIGZOStream_005174D0 &stream)
     stream.SetUint8b(1);
     WriteGZSerializable_005174D0(stream, simulator);
     stream.SetFloat32(rate0);
-    stream.SetUint16(count0);
+    stream.SetSint16(count0);
     stream.SetFloat32(rate1);
-    stream.SetUint16(count1);
+    stream.SetSint16(count1);
 
     unsigned long count = 0;
     AutomatonMap_005174D0::iterator it;

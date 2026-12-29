@@ -6,7 +6,7 @@ public:
     virtual void vfn_0x08_005D7B90();
     virtual void vfn_0x0c_005D7B90();
     virtual void vfn_0x10_005D7B90();
-    virtual const char *Data();
+    virtual const char *ToChar();
     virtual void vfn_0x18_005D7B90();
     virtual int Strlen();
 };
@@ -50,7 +50,7 @@ public:
     virtual void vfn_0x88_005D7B90();
     virtual void vfn_0x8c_005D7B90();
     virtual void vfn_0x90_005D7B90();
-    virtual int GetHeight(const char *text, int length);
+    virtual int CharHeight(const char *text, int length);
     virtual void vfn_0x98_005D7B90();
     virtual void vfn_0x9c_005D7B90();
     virtual void vfn_0xa0_005D7B90();
@@ -61,7 +61,7 @@ public:
     virtual void vfn_0xb4_005D7B90();
     virtual void vfn_0xb8_005D7B90();
     virtual void vfn_0xbc_005D7B90();
-    virtual int GetWidth(const char *text, int length);
+    virtual int GetStringWidth(const char *text, int length);
 };
 
 int __cdecl G140Z_Pow2_0080A700_005D7B90(int v);
@@ -75,8 +75,8 @@ public:
 void G140Z_Mgr_005D7B90::CalcStringTextureSize_005D7B90(cIGZString *str, cIGZFont_005D7B90 *font, int *width, int *height)
 {
     int length = str->Strlen();
-    int textWidth = font->GetWidth(str->Data(), length);
-    int textHeight = font->GetHeight(str->Data(), length);
+    int textWidth = font->GetStringWidth(str->ToChar(), length);
+    int textHeight = font->CharHeight(str->ToChar(), length);
     *width = G140Z_Pow2_0080A700_005D7B90(textWidth + 2);
     *height = G140Z_Pow2_0080A700_005D7B90(textHeight + 2);
 }

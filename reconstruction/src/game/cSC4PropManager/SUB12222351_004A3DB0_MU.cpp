@@ -90,10 +90,10 @@ public:
 	V4_004A3DB0(e) V4_004A3DB0(f)
 	V4_004A3DB0(10) V4_004A3DB0(11) V4_004A3DB0(12) V4_004A3DB0(13) V4_004A3DB0(14) V4_004A3DB0(15) V4_004A3DB0(16) V4_004A3DB0(17) V4_004A3DB0(18)
 	virtual void vfn_0x190_004A3DB0(); virtual void vfn_0x194_004A3DB0(); virtual void vfn_0x198_004A3DB0();
-	virtual const uint32_t *GetUint32Array();       // +0x19c
+	virtual const uint32_t *RefUint32();       // +0x19c
 	V4_004A3DB0(1a)
 	virtual void vfn_0x1b0_004A3DB0(); virtual void vfn_0x1b4_004A3DB0(); virtual void vfn_0x1b8_004A3DB0();
-	virtual const float *GetFloat32Array();         // +0x1bc
+	virtual const float *RefFloat32();         // +0x1bc
 };
 
 class cISCProperty_004A3DB0
@@ -144,7 +144,7 @@ void __stdcall LoadPropProperties_004A3DB0(cISCPropertyHolder_004A3DB0 *properti
 	{
 		cIGZVariant *value = sizeProperty->GetPropertyValue();
 		uint32_t count = value->GetCount();
-		const float *size = value->GetFloat32Array();
+		const float *size = value->RefFloat32();
 		for (uint32_t i = 0; i < count; i++)
 			info.size[i] = size[i];
 	}
@@ -189,7 +189,7 @@ void __stdcall LoadPropProperties_004A3DB0(cISCPropertyHolder_004A3DB0 *properti
 	{
 		cIGZVariant *value = familyProperty->GetPropertyValue();
 		uint32_t count = value->GetCount();
-		const uint32_t *families = value->GetUint32Array();
+		const uint32_t *families = value->RefUint32();
 		for (uint32_t i = 0; i < count; i++)
 		{
 			uint32_t family = families[i];

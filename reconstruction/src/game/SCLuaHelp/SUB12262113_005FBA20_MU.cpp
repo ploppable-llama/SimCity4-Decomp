@@ -85,7 +85,7 @@ public:
 	virtual void vfn_0x1c_005FBA20(); virtual void vfn_0x20_005FBA20(); virtual void vfn_0x24_005FBA20(); virtual void vfn_0x28_005FBA20();
 	virtual void vfn_0x2c_005FBA20(); virtual void vfn_0x30_005FBA20(); virtual void vfn_0x34_005FBA20(); virtual void vfn_0x38_005FBA20();
 	virtual void vfn_0x3c_005FBA20(); virtual void vfn_0x40_005FBA20(); virtual void vfn_0x44_005FBA20();
-	virtual void GetResourceKeyList(cIGZPersistResourceKeyList_005FBA20 **list, uint32_t type);   // 0x48
+	virtual void GetAvailableResourceListForType(cIGZPersistResourceKeyList_005FBA20 **list, uint32_t type);   // 0x48
 };
 
 class cIGZFramework
@@ -172,7 +172,7 @@ int LoadPackageScripts_005FBA20(cIGZLua_005FBA20 *lua, uint32_t group, int first
 	lua->PushNumber(group);
 	lua->SetGlobal("current_resource_group_id_ca636e36");
 	cRZAutoRefCount<cIGZPersistResourceKeyList_005FBA20> keys;
-	manager->GetResourceKeyList(&keys.p, 0xca63e2a3);
+	manager->GetAvailableResourceListForType(&keys.p, 0xca63e2a3);
 	std::map<int, int> packages;
 	for (int i = 0, count = keys->Size(); i < count; i++)
 	{

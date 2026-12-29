@@ -17,10 +17,10 @@ struct Val { V1 V1 V1 virtual int f0c(); virtual unsigned f10(); V16 V16 V16 V4 
 struct View { V64 V4 virtual void f110(unsigned, int);
   char pad_u1[0xd8]; Val m_dc; char pad_u2[0x10]; int m_f0;
   char FUN_0099bc31(); void FUN_00687960(); char FUN_0099c2c3();
-  char FUN_00688b50();
+  char Init();
 };
 #pragma code_seg(".text$00688B50")
-char View::FUN_00688b50()
+char View::Init()
 {
   RZ s;
   s.b = 0;

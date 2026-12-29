@@ -31,7 +31,7 @@ struct cGZWin : FillOn_009BFF6E<cGZWinSlot144_009BFF6E, 7>
 class cIGZWinTextEdit_009BFF6E : public Fill<17>
 {
 public:
-	virtual void SetTextColor_009BFF6E(uint32_t index) = 0;   // slot 17 (takes 0 to 5 here)
+	virtual void ClearFontColor_009BFF6E(uint32_t index) = 0;   // slot 17 (takes 0 to 5 here)
 };
 struct cIGZWinTextEditSlot77_009BFF6E : FillOn_009BFF6E<cIGZWinTextEdit_009BFF6E, 59>
 {
@@ -83,7 +83,7 @@ public:
 	virtual bool GetPeriod_009BFF6E(uint32_t *out);
 	virtual bool SetInterval_009BFF6E(uint32_t interval);
 	virtual bool GetInterval_009BFF6E(uint32_t *out);
-	virtual bool Start(uint32_t interval, cIGZUnknown *userObj);
+	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObj);
 	virtual bool StartOneShot_009BFF6E(uint32_t delay, cIGZUnknown *userObj);
 	virtual bool Stop_009BFF6E();
 	virtual bool IsRunning_009BFF6E();
@@ -189,12 +189,12 @@ bool cGZWinTextEdit_009BFF6E::InitDefaults(uint32_t flags)
 	selLine = 0;
 	highlightColor = 0xFF000000;
 	SetFillColor(0xFF, 0xFF, 0xFF);
-	SetTextColor_009BFF6E(0);
-	SetTextColor_009BFF6E(1);
-	SetTextColor_009BFF6E(2);
-	SetTextColor_009BFF6E(3);
-	SetTextColor_009BFF6E(4);
-	SetTextColor_009BFF6E(5);
+	ClearFontColor_009BFF6E(0);
+	ClearFontColor_009BFF6E(1);
+	ClearFontColor_009BFF6E(2);
+	ClearFontColor_009BFF6E(3);
+	ClearFontColor_009BFF6E(4);
+	ClearFontColor_009BFF6E(5);
 	keyTimer.SetMode(4);
 	repeatDelay = 1000;
 	repeatInterval = 500;

@@ -11,8 +11,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_0042A700 {
 	virtual void vfn_0x00_0042A700(); virtual void vfn_0x04_0042A700(); virtual void vfn_0x08_0042A700();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_0042A700 { cIGZAllocatorService_0042A700 *p; ~AllocHold_0042A700(); };   // 0x411870
 extern cIGZAllocatorService_0042A700 *gOccupantAllocService_0042A700;   // 0xB207E4
@@ -42,8 +42,8 @@ public:
 		}
 		return gOccupantAllocService_0042A700;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0042A700()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0042A700()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_0042A700()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_0042A700()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -60,7 +60,7 @@ struct cISC4OccupantManager_0042A700
 	virtual void vfn_0x0_0042A700(); virtual void vfn_0x4_0042A700(); virtual void vfn_0x8_0042A700(); virtual void vfn_0xc_0042A700(); virtual void vfn_0x10_0042A700(); virtual void vfn_0x14_0042A700(); virtual void vfn_0x18_0042A700(); virtual void vfn_0x1c_0042A700(); virtual void vfn_0x20_0042A700(); virtual void vfn_0x24_0042A700(); virtual void vfn_0x28_0042A700(); virtual void vfn_0x2c_0042A700(); virtual void vfn_0x30_0042A700(); virtual void vfn_0x34_0042A700(); virtual void vfn_0x38_0042A700(); virtual void vfn_0x3c_0042A700(); virtual void vfn_0x40_0042A700(); virtual void vfn_0x44_0042A700(); virtual void vfn_0x48_0042A700(); virtual void vfn_0x4c_0042A700(); virtual void vfn_0x50_0042A700(); virtual void vfn_0x54_0042A700(); virtual void vfn_0x58_0042A700(); virtual void vfn_0x5c_0042A700(); virtual void vfn_0x60_0042A700(); virtual void vfn_0x64_0042A700(); virtual void vfn_0x68_0042A700(); virtual void vfn_0x6c_0042A700(); virtual void vfn_0x70_0042A700(); virtual void vfn_0x74_0042A700(); virtual void vfn_0x78_0042A700(); virtual void vfn_0x7c_0042A700(); virtual void vfn_0x80(); virtual void vfn_0x84_0042A700(); virtual void vfn_0x88_0042A700(); virtual void vfn_0x8c_0042A700(); virtual void vfn_0x90_0042A700(); virtual void vfn_0x94_0042A700();
 	virtual bool GetOccupants(OccupantList_0042A700 *out, const int *from, const int *to, cIGZUnknown *filter, int flags);   // slot 38
 	virtual void vfn_0x9c_0042A700(); virtual void vfn_0xa0_0042A700(); virtual void vfn_0xa4_0042A700(); virtual void vfn_0xa8_0042A700(); virtual void vfn_0xac_0042A700(); virtual void vfn_0xb0_0042A700(); virtual void vfn_0xb4_0042A700(); virtual void vfn_0xb8_0042A700(); virtual void vfn_0xbc_0042A700();
-	virtual void ReleaseOccupants(OccupantList_0042A700 *occupants);   // slot 48
+	virtual void ReleaseOccupantList(OccupantList_0042A700 *occupants);   // slot 48
 };
 struct cISC4City_0042A700 { virtual void vfn_0x0_0042A700(); virtual void vfn_0x4_0042A700(); virtual void vfn_0x8_0042A700(); virtual void vfn_0xc_0042A700(); virtual void vfn_0x10_0042A700(); virtual void vfn_0x14_0042A700(); virtual void vfn_0x18_0042A700(); virtual void vfn_0x1c_0042A700(); virtual void vfn_0x20_0042A700(); virtual void vfn_0x24_0042A700(); virtual void vfn_0x28_0042A700(); virtual void vfn_0x2c_0042A700(); virtual void vfn_0x30_0042A700(); virtual void vfn_0x34_0042A700(); virtual void vfn_0x38_0042A700(); virtual void vfn_0x3c_0042A700(); virtual void vfn_0x40_0042A700(); virtual void vfn_0x44_0042A700(); virtual void vfn_0x48_0042A700(); virtual void vfn_0x4c_0042A700(); virtual void vfn_0x50_0042A700(); virtual void vfn_0x54_0042A700(); virtual void vfn_0x58_0042A700(); virtual void vfn_0x5c_0042A700(); virtual void vfn_0x60_0042A700(); virtual void vfn_0x64_0042A700(); virtual void vfn_0x68_0042A700(); virtual void vfn_0x6c_0042A700(); virtual void vfn_0x70_0042A700(); virtual void vfn_0x74_0042A700(); virtual void vfn_0x78_0042A700(); virtual void vfn_0x7c_0042A700(); virtual void vfn_0x80(); virtual void vfn_0x84_0042A700(); virtual cISC4OccupantManager_0042A700 *GetOccupantManager(); };
 struct cSimPart8c_0042A700 : cIGZUnknown { virtual struct cSimWindow_0042A700 *GetWindow(); };
@@ -177,7 +177,7 @@ bool cSC4MySim_0042A700::FindNewResidence()
 			else
 				continue;   // the original releases the candidate separately on this path (0x0042A871)
 		}
-		manager->ReleaseOccupants(&occupants);
+		manager->ReleaseOccupantList(&occupants);
 	}
 	if (!residence)
 	{

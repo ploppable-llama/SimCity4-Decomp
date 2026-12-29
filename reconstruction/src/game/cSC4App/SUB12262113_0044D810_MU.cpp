@@ -158,7 +158,7 @@ public:
 	virtual void vfn_0x0C_0044D810(); virtual void vfn_0x10_0044D810(); virtual void vfn_0x14_0044D810(); virtual void vfn_0x18_0044D810(); virtual void vfn_0x1C_0044D810(); virtual void vfn_0x20_0044D810();
 	virtual void vfn_0x24_0044D810(); virtual void vfn_0x28_0044D810(); virtual void vfn_0x2C_0044D810(); virtual void vfn_0x30_0044D810(); virtual void vfn_0x34_0044D810(); virtual void vfn_0x38_0044D810();
 	virtual void vfn_0x3C_0044D810(); virtual void vfn_0x40_0044D810(); virtual void vfn_0x44_0044D810();
-	virtual uint32_t GetAvailableResourceList(cIGZPersistKeyList_0044D810 **list, uint32_t type);   // +0x48
+	virtual uint32_t GetAvailableResourceListForType(cIGZPersistKeyList_0044D810 **list, uint32_t type);   // +0x48
 };
 extern cIGZPersistResourceManager_0044D810 *gResourceManager_0044D810;   // 0x00B43CA8
 
@@ -331,7 +331,7 @@ public:
 	virtual void vfn_0xCC_0044D810(); virtual void vfn_0xD0_0044D810();
 	virtual void GetDataDirectory_0044D810(cRZString &directory, bool create);   // +0xD4
 	virtual void vfn_0xD8_0044D810();
-	virtual void GetFontDirectory_0044D810(cRZString &directory);   // +0xDC
+	virtual void GetPluginDirectory_0044D810(cRZString &directory);   // +0xDC
 };
 class cSC4AppBase00_0044D810 : public cIGZUnknown
 {
@@ -409,7 +409,7 @@ void cSC4App_0044D810::SetupWinCtrlMgr()
 		}
 
 		// the font styles come from FontStyle.ini, or from the copy in the game's resources
-		GetFontDirectory_0044D810(stylePath);
+		GetPluginDirectory_0044D810(stylePath);
 		stylePath += "FontStyle.ini";
 		if (!RZFileExists_0044D810(stylePath))
 		{
@@ -573,7 +573,7 @@ void cSC4App_0044D810::SetupWinCtrlMgr()
 	cIGZPersistResourceManager_0044D810 *resourceManager = gResourceManager_0044D810;
 	cIGZCursorSet_0044D810 *cursorSet = RZGetCursorManager_0044D810()->GetCursorSet();
 	cRZAutoRefCount<cIGZPersistKeyList_0044D810> cursorKeys;
-	uint32_t count = resourceManager->GetAvailableResourceList(&cursorKeys.p, 0xAA5C3144);
+	uint32_t count = resourceManager->GetAvailableResourceListForType(&cursorKeys.p, 0xAA5C3144);
 	for (uint32_t i = 0; i < count; i++)
 	{
 		const cGZPersistResourceKey *key = cursorKeys->GetKey(i);

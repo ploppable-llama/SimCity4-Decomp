@@ -45,7 +45,7 @@ struct cISC4LotConfiguration_00709BA0
     virtual void vfn_0x54_00709BA0();
     virtual void vfn_0x58_00709BA0();
     virtual void vfn_0x5c_00709BA0();
-    virtual struct LotConfigInfo_00709BA0 *GetInfo();
+    virtual struct LotConfigInfo_00709BA0 *GetPrimaryBuildingConfigurationObject();
 };
 
 struct LotConfigInfo_00709BA0
@@ -77,12 +77,12 @@ struct cISC4BuildingDevelopmentSimulator_00709BA0
     virtual void vfn_0x2c_00709BA0();
     virtual void vfn_0x30_00709BA0();
     virtual void vfn_0x34_00709BA0();
-    virtual void GetOccupantGroups(unsigned long id, OccupantGroups_00709BA0 *groups);
+    virtual void GetBuildingKeyFromType(unsigned long id, OccupantGroups_00709BA0 *groups);
     virtual void vfn_0x3c_00709BA0();
     virtual void vfn_0x40_00709BA0();
     virtual void vfn_0x44_00709BA0();
     virtual void vfn_0x48_00709BA0();
-    virtual void GetBuildingsInFamily(IdSet_00709BA0 *out, unsigned long family);
+    virtual void GetBuildingTypesByFamily(IdSet_00709BA0 *out, unsigned long family);
 };
 
 struct cISC4ZoneDeveloper_00709BA0
@@ -327,7 +327,7 @@ int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *r
     highSize = high;
     lowSize = low;
 
-    LotConfigInfo_00709BA0 *info = chosenLotConfig->GetInfo();
+    LotConfigInfo_00709BA0 *info = chosenLotConfig->GetPrimaryBuildingConfigurationObject();
     IdSet_00709BA0 good;
     IdSet_00709BA0::iterator hit;
     IdSet_00709BA0 fallback;
@@ -335,7 +335,7 @@ int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *r
     {
         unsigned long family = *fit;
         IdSet_00709BA0 buildings;
-        buildingSim->GetBuildingsInFamily(&buildings, family);
+        buildingSim->GetBuildingTypesByFamily(&buildings, family);
         for (hit = buildings.begin(); hit != buildings.end(); ++hit)
         {
             unsigned long building = *hit;
@@ -345,7 +345,7 @@ int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *r
                 groups.a = 0;
                 groups.b = 0;
                 groups.c = 0;
-                buildingSim->GetOccupantGroups(building, &groups);
+                buildingSim->GetBuildingKeyFromType(building, &groups);
                 if (!IsInOccupantGroup_00709BA0(&groups, group))
                 {
                     statsHolder->stats->rejectedByGroup++;

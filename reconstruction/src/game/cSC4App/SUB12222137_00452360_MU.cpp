@@ -157,7 +157,7 @@ class cIGZGraphicSystem : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_00452360(); virtual void vfn_0x10_00452360(); virtual void vfn_0x14_00452360(); virtual void vfn_0x18_00452360();
 	virtual void vfn_0x1C_00452360(); virtual void vfn_0x20_00452360(); virtual void vfn_0x24_00452360();
-	virtual void GetDisplayMode(sDisplayMode_00452360 &mode);   // +0x28
+	virtual void GetScreenMetrics(sDisplayMode_00452360 &mode);   // +0x28
 	virtual void vfn_0x2C_00452360(); virtual void vfn_0x30_00452360(); virtual void vfn_0x34_00452360(); virtual void vfn_0x38_00452360();
 	virtual void vfn_0x3C_00452360(); virtual void vfn_0x40_00452360(); virtual void vfn_0x44_00452360(); virtual void vfn_0x48_00452360();
 	virtual void vfn_0x4C_00452360(); virtual void vfn_0x50_00452360(); virtual void vfn_0x54_00452360(); virtual void vfn_0x58_00452360();
@@ -169,7 +169,7 @@ public:
 	virtual void vfn_0xAC_00452360(); virtual void vfn_0xB0_00452360(); virtual void vfn_0xB4_00452360(); virtual void vfn_0xB8_00452360();
 	virtual void vfn_0xBC_00452360(); virtual void vfn_0xC0_00452360(); virtual void vfn_0xC4_00452360(); virtual void vfn_0xC8_00452360();
 	virtual void vfn_0xCC_00452360(); virtual void vfn_0xD0_00452360();
-	virtual void SetWindowMode(const sDisplayMode_00452360 &mode);   // +0xD4
+	virtual void PreInitSetDesiredGameResolution(const sDisplayMode_00452360 &mode);   // +0xD4
 };
 class cIGZCursorService_00452360 : public cIGZUnknown
 {
@@ -301,7 +301,7 @@ public:
 	virtual void vfn_0xDC_00452360(); virtual void vfn_0xE0_00452360(); virtual void vfn_0xE4_00452360(); virtual void vfn_0xE8_00452360();
 	virtual void vfn_0xEC_00452360(); virtual void vfn_0xF0_00452360(); virtual void vfn_0xF4_00452360(); virtual void vfn_0xF8_00452360();
 	virtual void vfn_0xFC_00452360(); virtual void vfn_0x100_00452360();
-	virtual void GetCrashReportDirectory_00452360(cRZString &directory);   // +0x104
+	virtual void GetExceptionReportsDirectory_00452360(cRZString &directory);   // +0x104
 };
 class cSC4AppBase10_00452360 { public: virtual void vfn_0x00_00452360(); };
 class cSC4AppBase14_00452360 { public: virtual void vfn_0x00_00452360(); private: char pad_0x04[0x14]; };
@@ -380,7 +380,7 @@ bool cSC4App_00452360::PreFrameWorkInit()
 	SC4GetUserDirectory_00452360(mUserDirectory, true);
 
 	cRZString crashReportDirectory;
-	GetCrashReportDirectory_00452360(crashReportDirectory);
+	GetExceptionReportsDirectory_00452360(crashReportDirectory);
 	mCrashReporter.SetDirectory(crashReportDirectory);
 	mCrashReporter.AddTarget(this);
 	mpDrawOptions = new cSC4DrawOptions_00452360;
@@ -454,8 +454,8 @@ bool cSC4App_00452360::PreFrameWorkInit()
 	}
 
 	sDisplayMode_00452360 displayMode;
-	graphicSystem->GetDisplayMode(displayMode);
-	graphicSystem->SetWindowMode(sDisplayMode_00452360(1024, 768, displayMode.depth));
+	graphicSystem->GetScreenMetrics(displayMode);
+	graphicSystem->PreInitSetDesiredGameResolution(sDisplayMode_00452360(1024, 768, displayMode.depth));
 
 	cIGZInstallationInfo_00452360 *installationInfo = RZGetInstallationInfo_00452360();
 	if (installationInfo)

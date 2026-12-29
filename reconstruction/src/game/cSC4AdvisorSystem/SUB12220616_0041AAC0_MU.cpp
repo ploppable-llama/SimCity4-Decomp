@@ -15,7 +15,7 @@ struct cIGZMessage2_0041AAC0 {
   V4 virtual cIGZStringArg_0041AAC0* Get3c();
 };
 struct cRZMessage2Standard_0041AAC0 {
-  V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetId(uint); V4 V1 virtual void SetData(int);
+  V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(uint); V4 V1 virtual void SetData1(int);
   cRZMessage2Standard_0041AAC0* Construct();
 };
 void* __cdecl AllocateMessage_0041AAC0(uint);
@@ -54,7 +54,7 @@ struct cRZDate_0041AAC0 {
   int InterfaceYear();   // 0x00912964, cGZDate_0041AAC0::Year on the cIGZDate part
 };
 struct cGZDate_0041AAC0 { char p[8]; cRZDate_0041AAC0 d; void Construct(); void Destruct(); };
-struct cIGZMessageServer2_0041AAC0 { V4 virtual void Post(cRZMessage2Standard_0041AAC0*, int); };
+struct cIGZMessageServer2_0041AAC0 { V4 virtual void MessagePost(cRZMessage2Standard_0041AAC0*, int); };
 extern cIGZMessageServer2_0041AAC0* DAT_00b43ccc_0041AAC0;
 struct cISC4City_0041AAC0 { V16 V4 V1 V1 virtual char B58(); };
 extern cISC4City_0041AAC0* DAT_00b43cec_0041AAC0;
@@ -150,9 +150,9 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                     holder.Set(created);
                 }
                 cRZMessage2Standard_0041AAC0* message = holder.p;
-                message->SetId(0xea917750);
-                message->SetData(show != 0);
-                DAT_00b43ccc_0041AAC0->Post(message, 0);
+                message->SetType(0xea917750);
+                message->SetData1(show != 0);
+                DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                 message->Release();
             }
             else
@@ -172,9 +172,9 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                     }
                     holder.Set(created);
                     cRZMessage2Standard_0041AAC0* message = holder.p;
-                    message->SetId(0x4a91dd6e);
-                    message->SetData(RZHexToULong_0041AAC0(value.ToChar()));
-                    DAT_00b43ccc_0041AAC0->Post(message, 0);
+                    message->SetType(0x4a91dd6e);
+                    message->SetData1(RZHexToULong_0041AAC0(value.ToChar()));
+                    DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                     message->Release();
                 }
                 else
@@ -194,9 +194,9 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                         }
                         holder.Set(created);
                         cRZMessage2Standard_0041AAC0* message = holder.p;
-                        message->SetId(0x4a92ecef);
-                        message->SetData(RZHexToULong_0041AAC0(value.ToChar()));
-                        DAT_00b43ccc_0041AAC0->Post(message, 0);
+                        message->SetType(0x4a92ecef);
+                        message->SetData1(RZHexToULong_0041AAC0(value.ToChar()));
+                        DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                         message->Release();
                     }
                     else
@@ -216,8 +216,8 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                             }
                             holder.Set(created);
                             cRZMessage2Standard_0041AAC0* message = holder.p;
-                            message->SetId(0x8a917759);
-                            DAT_00b43ccc_0041AAC0->Post(message, 0);
+                            message->SetType(0x8a917759);
+                            DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                             message->Release();
                         }
                         else

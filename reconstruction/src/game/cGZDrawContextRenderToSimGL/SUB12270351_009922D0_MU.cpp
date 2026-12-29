@@ -34,8 +34,8 @@ public:
 	virtual char GetTransparency(uint32_t *color);   // +0x68
 	virtual void vfn_0x6c_009922D0(); virtual void vfn_0x70_009922D0(); virtual void vfn_0x74_009922D0(); virtual void vfn_0x78_009922D0();
 	virtual void vfn_0x7c_009922D0(); virtual void vfn_0x80_009922D0(); virtual void vfn_0x84_009922D0();
-	virtual char *GetBits();   // +0x88
-	virtual int GetPitch();   // +0x8c
+	virtual char *GetColorSurfaceBits();   // +0x88
+	virtual int GetColorSurfaceStride();   // +0x8c
 };
 
 class cIGZGDriver : public cIGZUnknown
@@ -47,7 +47,7 @@ public:
 	virtual void vfn_0x3c_009922D0(); virtual void vfn_0x40_009922D0(); virtual void vfn_0x44_009922D0(); virtual void vfn_0x48_009922D0();
 	virtual void vfn_0x4c_009922D0(); virtual void vfn_0x50_009922D0(); virtual void vfn_0x54_009922D0(); virtual void vfn_0x58_009922D0();
 	virtual void vfn_0x5c_009922D0(); virtual void vfn_0x60_009922D0(); virtual void vfn_0x64_009922D0();
-	virtual void SetRowLength(int index, int pixels);   // +0x68
+	virtual void PixelStore(int index, int pixels);   // +0x68
 	virtual void vfn_0x6c_009922D0(); virtual void vfn_0x70_009922D0(); virtual void vfn_0x74_009922D0(); virtual void vfn_0x78_009922D0();
 	virtual void vfn_0x7c_009922D0(); virtual void vfn_0x80_009922D0(); virtual void vfn_0x84_009922D0(); virtual void vfn_0x88_009922D0();
 	virtual void vfn_0x8c_009922D0(); virtual void vfn_0x90_009922D0(); virtual void vfn_0x94_009922D0(); virtual void vfn_0x98_009922D0();
@@ -59,17 +59,17 @@ public:
 	virtual void vfn_0xec_009922D0(); virtual void vfn_0xf0_009922D0(); virtual void vfn_0xf4_009922D0(); virtual void vfn_0xf8_009922D0();
 	virtual void vfn_0xfc_009922D0(); virtual void vfn_0x100_009922D0(); virtual void vfn_0x104_009922D0(); virtual void vfn_0x108_009922D0();
 	virtual void vfn_0x10c_009922D0(); virtual void vfn_0x110_009922D0();
-	virtual void DrawPixels(int x, int y, int width, int height, int sourceWidth, int sourceHeight, int format, int type,
+	virtual void StretchBlt(int x, int y, int width, int height, int sourceWidth, int sourceHeight, int format, int type,
 		const char *source, char transparency, uint32_t *color);   // +0x114
 	virtual void vfn_0x118_009922D0();
-	virtual void DrawPixelsModulated(int x, int y, int width, int height, int sourceWidth, int sourceHeight, int format, int type,
+	virtual void StretchBltAlpha(int x, int y, int width, int height, int sourceWidth, int sourceHeight, int format, int type,
 		const char *source, char transparency, uint32_t *color, uint32_t modulate);   // +0x11c
 	virtual void vfn_0x120_009922D0();
-	virtual void DrawPixelsBlended(int x, int y, int width, int height, int sourceWidth, int sourceHeight, int format, int type,
+	virtual void StretchBltAlphaModulate(int x, int y, int width, int height, int sourceWidth, int sourceHeight, int format, int type,
 		const char *source, char transparency, uint32_t *color, uint32_t modulate);   // +0x124
 	virtual void vfn_0x128_009922D0(); virtual void vfn_0x12c_009922D0(); virtual void vfn_0x130_009922D0(); virtual void vfn_0x134_009922D0();
 	virtual void vfn_0x138_009922D0(); virtual void vfn_0x13c_009922D0(); virtual void vfn_0x140_009922D0(); virtual void vfn_0x144_009922D0();
-	virtual void SetOption(uint32_t id, bool *value);   // +0x148
+	virtual void Punt(uint32_t id, bool *value);   // +0x148
 };
 
 class cGZDrawContextRenderToHardware_009922D0
@@ -170,8 +170,8 @@ int cGZDrawContextRenderToSimGL_009922D0::Draw(int operation, const float *data,
 		if (!source->Lock(0x800))
 			return 3;
 		int bpp = source->GetBytesPerPixel();
-		int pitch = source->GetPitch();
-		driver->SetRowLength(0, pitch / bpp);
+		int pitch = source->GetColorSurfaceStride();
+		driver->PixelStore(0, pitch / bpp);
 		if (tiled)
 		{
 			int offX = (int)x;
@@ -198,47 +198,47 @@ int cGZDrawContextRenderToSimGL_009922D0::Draw(int operation, const float *data,
 					int sy = tile.top + cy0;
 					int w = cx1 - cx0;
 					int h = cy1 - cy0;
-					const char *bits = source->GetBits() + sy * pitch + sx * bpp;
+					const char *bits = source->GetColorSurfaceBits() + sy * pitch + sx * bpp;
 					if (!modulated)
-						driver->DrawPixels(dx, dy, w, h, w, h, format, type, bits, transparency, &color);
+						driver->StretchBlt(dx, dy, w, h, w, h, format, type, bits, transparency, &color);
 					else if (alphaBlend && opaque)
 					{
 						if (!field_0xd6 && modulate == -1)
 						{
 							bool state = true;
-							driver->SetOption(0x6c4236e7, &state);
-							driver->DrawPixels(dx, dy, w, h, w, h, format, type, bits, transparency, &color);
+							driver->Punt(0x6c4236e7, &state);
+							driver->StretchBlt(dx, dy, w, h, w, h, format, type, bits, transparency, &color);
 							state = false;
-							driver->SetOption(0x6c4236e7, &state);
+							driver->Punt(0x6c4236e7, &state);
 						}
 						else
-							driver->DrawPixelsBlended(dx, dy, w, h, w, h, format, type, bits, transparency, &color, modulate);
+							driver->StretchBltAlphaModulate(dx, dy, w, h, w, h, format, type, bits, transparency, &color, modulate);
 					}
 					else
-						driver->DrawPixelsModulated(dx, dy, w, h, w, h, format, type, bits, transparency, &color, modulate);
+						driver->StretchBltAlpha(dx, dy, w, h, w, h, format, type, bits, transparency, &color, modulate);
 				}
 			}
 		}
 		else
 		{
-			const char *bits = source->GetBits() + v0 * pitch + u0 * bpp;
+			const char *bits = source->GetColorSurfaceBits() + v0 * pitch + u0 * bpp;
 			if (!modulated)
-				driver->DrawPixels(x0, y0, x1 - x0, y1 - y0, u1 - u0, v1 - v0, format, type, bits, transparency, &color);
+				driver->StretchBlt(x0, y0, x1 - x0, y1 - y0, u1 - u0, v1 - v0, format, type, bits, transparency, &color);
 			else if (alphaBlend && opaque)
 			{
 				if (!field_0xd6 && modulate == -1)
 				{
 					bool state = true;
-					driver->SetOption(0x6c4236e7, &state);
-					driver->DrawPixels(x0, y0, x1 - x0, y1 - y0, u1 - u0, v1 - v0, format, type, bits, transparency, &color);
+					driver->Punt(0x6c4236e7, &state);
+					driver->StretchBlt(x0, y0, x1 - x0, y1 - y0, u1 - u0, v1 - v0, format, type, bits, transparency, &color);
 					state = false;
-					driver->SetOption(0x6c4236e7, &state);
+					driver->Punt(0x6c4236e7, &state);
 				}
 				else
-					driver->DrawPixelsBlended(x0, y0, x1 - x0, y1 - y0, u1 - u0, v1 - v0, format, type, bits, transparency, &color, modulate);
+					driver->StretchBltAlphaModulate(x0, y0, x1 - x0, y1 - y0, u1 - u0, v1 - v0, format, type, bits, transparency, &color, modulate);
 			}
 			else
-				driver->DrawPixelsModulated(x0, y0, x1 - x0, y1 - y0, u1 - u0, v1 - v0, format, type, bits, transparency, &color, modulate);
+				driver->StretchBltAlpha(x0, y0, x1 - x0, y1 - y0, u1 - u0, v1 - v0, format, type, bits, transparency, &color, modulate);
 		}
 		source->Unlock(0x800);
 		drawn = true;

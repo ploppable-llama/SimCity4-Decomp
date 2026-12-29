@@ -243,7 +243,7 @@ class cIGZCursor : public cIGZUnknown
 public:
 	virtual void Unused03() = 0;
 	virtual void Unused04() = 0;
-	virtual void Show(bool show) = 0;   // slot 5
+	virtual void SetCursor(bool show) = 0;   // slot 5
 };
 
 class cIGZCursorManager : public cIGZUnknown
@@ -325,10 +325,10 @@ class cIGZBuffer;
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	virtual void CreateSurface(cIGZWinSurface **surface) = 0;   // slot 3
+	virtual void CreateBuffer(cIGZWinSurface **surface) = 0;   // slot 3
 	virtual void Unused04() = 0; virtual void Unused05() = 0;
 	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual cIGZBuffer *GetScreenBuffer() = 0;   // slot 8
+	virtual cIGZBuffer *ActiveDrawBuffer() = 0;   // slot 8
 	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
 	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
 	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
@@ -338,9 +338,9 @@ public:
 	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
 	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
 	virtual void Unused33() = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
 	virtual void Unused35() = 0;
-	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
+	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
 };
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
@@ -429,8 +429,8 @@ public:
 	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
 	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
 	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
-	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
+	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
 };
 
 class cIGZWin : public cIGZUnknown
@@ -919,8 +919,8 @@ public:
 	virtual bool GetGutters_009C55F3(uint8_t *x, uint8_t *y) = 0;
 	virtual bool SetOutlineColors_009C55F3(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 31
 	virtual bool GetOutlineColors_009C55F3(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d) = 0;
-	virtual bool SetOutlineColorIdx_009C55F3(int32_t index, const uint32_t *color) = 0;
-	virtual bool GetOutlineColorIdx_009C55F3(int32_t index, uint32_t *color) = 0;
+	virtual bool SetOutlineColor_009C55F3(int32_t index, const uint32_t *color) = 0;
+	virtual bool GetOutlineColor_009C55F3(int32_t index, uint32_t *color) = 0;
 };
 
 class cGZWinSpinner_009C55F3 : public cGZWin, public cIGZWinSpinner_009C55F3
@@ -972,8 +972,8 @@ public:
 	virtual bool GetGutters_009C55F3(uint8_t *x, uint8_t *y);
 	virtual bool SetOutlineColors_009C55F3(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 	virtual bool GetOutlineColors_009C55F3(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d);
-	virtual bool SetOutlineColorIdx_009C55F3(int32_t index, const uint32_t *color);
-	virtual bool GetOutlineColorIdx_009C55F3(int32_t index, uint32_t *color);
+	virtual bool SetOutlineColor_009C55F3(int32_t index, const uint32_t *color);
+	virtual bool GetOutlineColor_009C55F3(int32_t index, uint32_t *color);
 	bool CalcMousePos_009C55F3(int32_t *pos, int32_t x, int32_t z);   // 0x009C4840
 	bool SetCaptionFromValue_009C55F3();   // 0x009C4B19
 	void RequeryArea_009C55F3();           // 0x009C4BBC

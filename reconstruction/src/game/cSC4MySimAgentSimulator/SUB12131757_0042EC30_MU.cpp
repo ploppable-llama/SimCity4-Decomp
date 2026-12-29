@@ -81,7 +81,7 @@ struct cISC4City2_0042EC30 : cIGZUnknown2_0042EC30 {
 #define V64 V16 V16 V16 V16
 struct cISC4City_0042EC30 : cIGZUnknown2_0042EC30 {
     V64 V4 V4 V4 V1 V1
-    virtual cISC4MySimPool_0042EC30* GetMySimPool();
+    virtual cISC4MySimPool_0042EC30* GetAdvisorSystem();
 };
 struct cIGZMessageServer2_0042EC30 : cIGZUnknown2_0042EC30 {
     virtual void v0c_0042EC30(); virtual void v10_0042EC30();
@@ -118,7 +118,7 @@ bool cSC4MySimAgentSimulator_0042EC30::Init()
         mInit = true;
         if (!mCity)
             mCity = gCity_0042EC30;
-        AutoRef_0042EC30<cISC4MySimPool_0042EC30> pool(mCity->GetMySimPool());
+        AutoRef_0042EC30<cISC4MySimPool_0042EC30> pool(mCity->GetAdvisorSystem());
         if (pool)
         {
             OccMap_0042EC30* sims = pool->GetMySims();

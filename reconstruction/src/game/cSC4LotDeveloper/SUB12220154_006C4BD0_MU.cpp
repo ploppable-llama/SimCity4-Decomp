@@ -11,10 +11,10 @@ extern cRZRandom_006C4BD0 gRandom_006C4BD0;   // 0xB49AF0
 struct cISC4Occupant_006C4BD0
 {
 	virtual void vfn_0x00_006C4BD0(); virtual void vfn_0x04_006C4BD0(); virtual void vfn_0x08_006C4BD0();
-	virtual bool IsValid();   // +0x0c
+	virtual bool Init();   // +0x0c
 	virtual void vfn_0x10_006C4BD0(); virtual void vfn_0x14_006C4BD0(); virtual void vfn_0x18_006C4BD0(); virtual void vfn_0x1c_006C4BD0(); virtual void vfn_0x20_006C4BD0();
 	virtual void SetPosition(const cS3DVector3_006C4BD0 &position);   // +0x24
-	virtual void GetBounds(cS3DVector3_006C4BD0 *low, cS3DVector3_006C4BD0 *high);   // +0x28
+	virtual void GetBoundingBox(cS3DVector3_006C4BD0 *low, cS3DVector3_006C4BD0 *high);   // +0x28
 	virtual void vfn_0x2c_006C4BD0(); virtual void vfn_0x30_006C4BD0(); virtual void vfn_0x34_006C4BD0(); virtual void vfn_0x38_006C4BD0(); virtual void vfn_0x3c_006C4BD0(); virtual void vfn_0x40_006C4BD0(); virtual void vfn_0x44_006C4BD0(); virtual void vfn_0x48_006C4BD0(); virtual void vfn_0x4c_006C4BD0(); virtual void vfn_0x50_006C4BD0(); virtual void vfn_0x54_006C4BD0(); virtual void vfn_0x58_006C4BD0(); virtual void vfn_0x5c_006C4BD0(); virtual void vfn_0x60_006C4BD0(); virtual void vfn_0x64_006C4BD0(); virtual void vfn_0x68_006C4BD0(); virtual void vfn_0x6c_006C4BD0(); virtual void vfn_0x70_006C4BD0();
 	virtual void SetFlag(uint32_t flag);   // +0x74
 };
@@ -93,13 +93,13 @@ void __stdcall AddLotRubbleProps_006C4BD0(void *lot, const cS3DVector3_006C4BD0 
 			cISC4PropOccupant_006C4BD0 *prop;
 			if (PropManager_006C4BD0()->CreateProp(type, &prop))
 			{
-				if (prop->AsOccupant()->IsValid())
+				if (prop->AsOccupant()->Init())
 				{
 					prop->AsOccupant()->SetFlag(0x40);
 					prop->SetOrientation(orientation);
 					prop->AsOccupant()->SetPosition(position);
 					cS3DVector3_006C4BD0 boundsLow, boundsHigh;
-					prop->AsOccupant()->GetBounds(&boundsLow, &boundsHigh);
+					prop->AsOccupant()->GetBoundingBox(&boundsLow, &boundsHigh);
 					if (boundsLow.x < low.x)
 						position.x += low.x - boundsLow.x;
 					else if (boundsHigh.x > high.x)

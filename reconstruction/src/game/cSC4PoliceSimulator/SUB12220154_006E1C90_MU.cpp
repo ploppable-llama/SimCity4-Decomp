@@ -84,8 +84,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006E1C90 {
 	virtual void vfn_0x00_006E1C90(); virtual void vfn_0x04_006E1C90(); virtual void vfn_0x08_006E1C90();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_006E1C90 { cIGZAllocatorService_006E1C90 *p; ~AllocHold_006E1C90(); };   // 0x411870
 extern cIGZAllocatorService_006E1C90 *gListAllocService_006E1C90;   // 0xB207E4
@@ -115,8 +115,8 @@ public:
 		}
 		return gListAllocService_006E1C90;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006E1C90()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006E1C90()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_006E1C90()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_006E1C90()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -169,7 +169,7 @@ class cISC4App_006E1C90
 public:
 	SLOT4_006E1C90(0) SLOT4_006E1C90(1) SLOT4_006E1C90(2) SLOT4_006E1C90(3) SLOT4_006E1C90(4) SLOT4_006E1C90(5) SLOT4_006E1C90(6) SLOT4_006E1C90(7) SLOT4_006E1C90(8) SLOT4_006E1C90(9) SLOT4_006E1C90(a)
 	SLOT_006E1C90(b0) SLOT_006E1C90(b4) SLOT_006E1C90(b8)
-	virtual cISC4SituationManager_006E1C90 *GetSituationManager();       // +0xbc
+	virtual cISC4SituationManager_006E1C90 *GetLuaInterpreter();       // +0xbc
 };
 extern cISC4App_006E1C90 *gSC4App_006E1C90;                            // 0x00B43CEC
 extern const char *kJailbreakSituation_006E1C90;              // 0x00B0D3F4, "jailbreak"
@@ -193,7 +193,7 @@ bool cSC4PoliceSimulator_006E1C90::EndJailbreak(cISC4Occupant_006E1C90 *jail)
 {
 	if (jail && IsJail_006E1C90(jail))
 	{
-		cISC4SituationManager_006E1C90 *situations = gSC4App_006E1C90->GetSituationManager();
+		cISC4SituationManager_006E1C90 *situations = gSC4App_006E1C90->GetLuaInterpreter();
 		if (situations)
 			situations->EndSituation(kJailbreakSituation_006E1C90, jail);
 		tOccupantList_006E1C90::iterator it = jailbreaks.begin();

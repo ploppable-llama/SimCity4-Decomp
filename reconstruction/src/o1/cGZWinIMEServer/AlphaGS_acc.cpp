@@ -29,10 +29,10 @@ public:
 	uint32_t Get84();
 	void Refresh9935B6();
 	void SetFlag29(bool b);
-	bool Call9935D9(int unused);
+	bool SetCompositionActive(int unused);
 	void *Addr34();
 	bool GetB8C();
-	bool Call9935EE(int unused);
+	bool SetCandidateListActive(int unused);
 	void *Addr64();
 	char pad_0x4[8 - 4];
 	SubIf8 sub8;
@@ -61,7 +61,7 @@ void GZCls99::SetFlag29(bool b)
 		flag29 = b;
 }
 #pragma code_seg(".text$009935D9")
-bool GZCls99::Call9935D9(int unused)
+bool GZCls99::SetCompositionActive(int unused)
 {
 	Slot10();
 	return true;
@@ -71,7 +71,7 @@ void *GZCls99::Addr34() { return (char *)this + 0x34; }
 #pragma code_seg(".text$009935E7")
 bool GZCls99::GetB8C() { return b8c; }
 #pragma code_seg(".text$009935EE")
-bool GZCls99::Call9935EE(int unused)
+bool GZCls99::SetCandidateListActive(int unused)
 {
 	Slot14();
 	return true;

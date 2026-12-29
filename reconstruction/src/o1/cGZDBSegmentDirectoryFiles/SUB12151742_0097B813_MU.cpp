@@ -1,6 +1,6 @@
 // flags: o1
 // NM 0097BC17 cDirFiles_0097B813::OpenRecordInternal_0097B813: orig 597 B, ours 594 B, loose distance 4; orig keeps a lea eax,[ebp-0x54] after the out-of-line string-temp ctor (cl reuses the ctor's returned this)
-// NM 0097B813 cDirFiles_0097B813::V28 (directory scan, register file names): orig 460 B, ours 445 B, loose distance 64; this kept in ebx vs esi, frame 0x3a4 vs 0x3a0
+// NM 0097B813 cDirFiles_0097B813::BuildKeyList (directory scan, register file names): orig 460 B, ours 445 B, loose distance 64; this kept in ebx vs esi, frame 0x3a4 vs 0x3a0
 // NM 0097B9DF cDirFiles_0097B813::V29_0097B813(name, added): orig 417 B, ours 425 B, loose distance 64; iterator passed by value to EraseNode_0097B813 needs a user copy ctor (push/mov pattern), string temp slots differ
 // d13 near misses on cDirFiles_0097B813 (cGZDBSegmentDirectoryFiles); class model from dec/d6_dirfiles_nm.cpp, extended here.
 // cGZDBSegmentDirectoryFiles (class id 0xA079CE1B, interface 0x856C8CF7;
@@ -412,7 +412,7 @@ protected:
 class cIDirFiles_0097B813 : public cIGZUnknown
 {
 public:
-	virtual cIGZPersistDBSegment_0097B813 *AsIGZPersistDBSegment_0097B813() = 0;
+	virtual cIGZPersistDBSegment_0097B813 *AsIDBSegment_0097B813() = 0;
 	virtual bool Init() = 0;
 	virtual bool Shutdown() = 0;
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
@@ -513,7 +513,7 @@ public:
 	virtual uint32_t Release();
 	virtual void FinalRelease_0097B813();
 	virtual ~cDirFiles_0097B813();
-	virtual cIGZPersistDBSegment_0097B813 *AsIGZPersistDBSegment_0097B813();
+	virtual cIGZPersistDBSegment_0097B813 *AsIDBSegment_0097B813();
 	virtual uint32_t GroupId_0097B813() const;
 	virtual bool GetRESIDtoExtensionMap_0097B813(cIGZPersistRESIDtoExtensionMap_0097B813 **ppMap);
 	virtual uint32_t DoReadRecord_0097B813(cGZPersistResourceKey const &key, void *data, uint32_t &length);
@@ -548,7 +548,7 @@ public:
 	virtual bool V25_0097B813();                 // 0x0097A926
 	virtual bool DoOpenRecordForWrite_0097B813(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097B813 **outPtr);
 	virtual bool OpenRecordInternal_0097B813(cGZPersistResourceKey const &key, cIGZPersistDBRecord_0097B813 **outPtr, uint32_t mode);
-	virtual bool V28();                 // 0x0097B813
+	virtual bool BuildKeyList();                 // 0x0097B813
 	virtual bool V29_0097B813(cIGZString *name, bool added);   // 0x0097B9DF
 	virtual bool getFileNameFromKey_0097B813(cGZPersistResourceKey const *key, cIGZString *name, cIGZString *ext);
 	virtual bool createFileNameFromKey_0097B813(cGZPersistResourceKey const *key, cIGZString *name, cIGZString *ext);
@@ -594,7 +594,7 @@ struct cStrTmp13_0097B813
 inline const cRZString &AsRZ13_0097B813(const cStrTmp13_0097B813 &t) { return *(const cRZString *)&t; }
 #pragma code_seg()
 
-// V28 helpers
+// BuildKeyList helpers
 bool __cdecl PathExists13_0097B813(const cRZString *p);   // 0x0091B6CA
 void __cdecl RZSplitFileName_0097B813(const char *src, char *drive, char *dir, char *name, char *ext);   // 0x00917BCB
 struct tRecDataBox_0097B813 { tRecData_0097B813 d; ~tRecDataBox_0097B813(); };   // dtor 0x0097A1E5 (out of line)
@@ -606,7 +606,7 @@ struct tRecPairTmp_0097B813
 };
 // 0x97B813: scan the directory and register every file name in the open-record map
 #pragma code_seg(".text$0097B813")
-bool cDirFiles_0097B813::V28()
+bool cDirFiles_0097B813::BuildKeyList()
 {
 	cGZPersistResourceKey key = { 0, 0, 0 };
 	cRZString stem;

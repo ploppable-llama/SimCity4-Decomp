@@ -14,15 +14,15 @@ struct A517_00517060 { V4 V2 virtual R517_00517060* GetR(); };
 struct Y517_00517060;
 struct X517_00517060 { V2 V1 virtual bool Test(A517_00517060* a); char pad_0xad[0x2c]; std::list<Y517_00517060*> l30; };
 struct M517_00517060 { V4 V4 V2 virtual std::list<X517_00517060*>* GetList(); virtual void* Get(unsigned id); };
-struct TS_00517060_00517060 {
+struct cSC4AutomataControllerManager_00517060 {
     V4 V2 virtual void Add(A517_00517060* a, Y517_00517060* y, int z);
     char pad_0xad[0x40];
     M517_00517060* m44;
     void F5163d0_00517060(void* r, A517_00517060* a, int z);   // 0x5163D0
-    bool FUN_00517060(A517_00517060* a);
+    bool AddControllers(A517_00517060* a);
 };
 #pragma code_seg(".text$00517060")
-bool TS_00517060_00517060::FUN_00517060(A517_00517060* a)
+bool cSC4AutomataControllerManager_00517060::AddControllers(A517_00517060* a)
 {
     if (a)
     {

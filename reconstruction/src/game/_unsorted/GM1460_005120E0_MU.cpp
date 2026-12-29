@@ -21,7 +21,7 @@ int FUN_00510e50_005120E0(...);
 int FUN_00510f10_005120E0(...);
 int FUN_00510fa0_005120E0(...);
 void  FUN_00511040_005120E0(int *arg1, int *arg2);
-uint __fastcall FUN_00511450_005120E0(int *arg1, int _edx, int arg2);
+uint __fastcall HandleEnterState_00511450_005120E0(int *arg1, int _edx, int arg2);
 int * __fastcall FUN_005117d0_005120E0(int *arg1, int _edx, int *arg2);
 int FUN_00511900_005120E0(...);
 int * __fastcall FUN_00511f00_005120E0(int *arg1, int _edx, int *arg2);

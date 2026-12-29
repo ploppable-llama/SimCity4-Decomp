@@ -375,7 +375,7 @@ bool cGZWinListBox::GZPaint()
 						line.push_back(0);
 						int32_t red, green, blue;
 						sscanf(line.c_str(), "#%02x%02x%02x", &red, &green, &blue);
-						color = MakeColor(red, green, blue);
+						color = MakeFillColor(red, green, blue);
 						line.Assign(line.Mid(7, (uint32_t)-1));
 					}
 					else

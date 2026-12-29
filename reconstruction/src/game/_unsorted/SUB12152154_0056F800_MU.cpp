@@ -12,7 +12,7 @@ struct cISC4Automaton_0056F800_0056F800 {
     virtual unsigned AddRef();
     virtual unsigned Release();
     V1 V1
-    virtual Props_0056F800_0056F800 *GetProps();
+    virtual Props_0056F800_0056F800 *AsOccupant();
     V16 V16 V16 V4 V4 V4 V1
     virtual Type_0056F800_0056F800 *GetType();
 };
@@ -76,8 +76,8 @@ bool cSC4WatercraftManager_0056F800_0056F800::RemoveAutomaton(cISC4Automaton_005
                 }
             }
         }
-        if (a->GetProps()->HasProperty(0x4416) || a->GetProps()->HasProperty(0x4411)
-            || a->GetProps()->HasProperty(0x440f) || a->GetProps()->HasProperty(0x440a))
+        if (a->AsOccupant()->HasProperty(0x4416) || a->AsOccupant()->HasProperty(0x4411)
+            || a->AsOccupant()->HasProperty(0x440f) || a->AsOccupant()->HasProperty(0x440a))
         {
             for (AutoMap_0056F800_0056F800::iterator it = boats.begin(); it != boats.end(); ++it)
             {
@@ -88,7 +88,7 @@ bool cSC4WatercraftManager_0056F800_0056F800::RemoveAutomaton(cISC4Automaton_005
                 }
             }
         }
-        if (a->GetProps()->HasProperty(0x4418))
+        if (a->AsOccupant()->HasProperty(0x4418))
         {
             for (std::vector<AutoRef_0056F800_0056F800>::iterator v = others.begin(); v != others.end(); ++v)
             {

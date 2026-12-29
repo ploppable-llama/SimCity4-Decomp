@@ -60,13 +60,13 @@ public:
 	virtual float GetOpacity_00555C70();   // +0x80
 	virtual void SetOpacity(float opacity, float step);   // +0x84
 	virtual void vfn_0x88_00555C70(); virtual void vfn_0x8C_00555C70(); virtual void vfn_0x90_00555C70(); virtual void vfn_0x94_00555C70();
-	virtual float GetSpeed_00555C70();   // +0x98
+	virtual float GetActualSpeed_00555C70();   // +0x98
 	virtual void vfn_0x9C_00555C70(); virtual void vfn_0xA0_00555C70(); virtual void vfn_0xA4_00555C70(); virtual void vfn_0xA8_00555C70();
 	virtual void vfn_0xAC_00555C70(); virtual void vfn_0xB0_00555C70(); virtual void vfn_0xB4_00555C70(); virtual void vfn_0xB8_00555C70();
 	virtual void vfn_0xBC_00555C70(); virtual void vfn_0xC0_00555C70(); virtual void vfn_0xC4_00555C70(); virtual void vfn_0xC8_00555C70();
 	virtual void vfn_0xCC_00555C70(); virtual void vfn_0xD0_00555C70(); virtual void vfn_0xD4_00555C70(); virtual void vfn_0xD8_00555C70();
 	virtual void vfn_0xDC_00555C70(); virtual void vfn_0xE0_00555C70();
-	virtual tDriveState_00555C70 *GetDriveState_00555C70(int kind);   // +0xE4
+	virtual tDriveState_00555C70 *FindState_00555C70(int kind);   // +0xE4
 	virtual void vfn_0xE8_00555C70(); virtual void vfn_0xEC_00555C70(); virtual void vfn_0xF0_00555C70(); virtual void vfn_0xF4_00555C70();
 	virtual void vfn_0xF8_00555C70(); virtual void vfn_0xFC_00555C70(); virtual void vfn_0x100_00555C70(); virtual void vfn_0x104_00555C70();
 	virtual void vfn_0x108_00555C70(); virtual void vfn_0x10C_00555C70(); virtual void vfn_0x110_00555C70(); virtual void vfn_0x114_00555C70();
@@ -99,9 +99,9 @@ public:
 	virtual void vfn_0x2A0_00555C70(); virtual void vfn_0x2A4_00555C70(); virtual void vfn_0x2A8_00555C70(); virtual void vfn_0x2AC_00555C70();
 	virtual void vfn_0x2B0_00555C70(); virtual void vfn_0x2B4_00555C70(); virtual void vfn_0x2B8_00555C70(); virtual void vfn_0x2BC_00555C70();
 	virtual void vfn_0x2C0_00555C70(); virtual void vfn_0x2C4_00555C70();
-	virtual void SetFrontHitch(const cS3DVector3_00555C70 &position);   // +0x2C8
+	virtual void SetPathPos(const cS3DVector3_00555C70 &position);   // +0x2C8
 	virtual void vfn_0x2CC_00555C70();
-	virtual void SetHitchDirection(const cS3DVector3_00555C70 &direction);   // +0x2D0
+	virtual void SetPrevOrient(const cS3DVector3_00555C70 &direction);   // +0x2D0
 	
 	char pad_0x04[0x58 - 0x04];
 	cS3DVector3_00555C70 direction;                     // +0x058
@@ -122,7 +122,7 @@ void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 	float opacity = GetOpacity_00555C70();
 	cISC4NetworkManager_00555C70 *networkManager = gNetworkManager_00555C70;
 	cSC4Vehicle_00555C70 *leader = this;
-	tDriveState_00555C70 *state = GetDriveState_00555C70(0x10);
+	tDriveState_00555C70 *state = FindState_00555C70(0x10);
 
 	for (std::vector<cSC4Vehicle_00555C70 *>::iterator it = followers.begin(); it != followers.end(); ++it)
 	{
@@ -162,7 +162,7 @@ void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 				pull.Scale(kUnitLength_00555C70 / length);
 			else
 				pull = carDirection;
-			rear += (pull + carDirection) * 0.5f * GetSpeed_00555C70();
+			rear += (pull + carDirection) * 0.5f * GetActualSpeed_00555C70();
 		}
 
 		cS3DVector3_00555C70 newDirection = front - rear;
@@ -174,8 +174,8 @@ void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 		// named: the binary reads the car's vtable only after this value is complete
 		cS3DVector3_00555C70 center = front - newDirection * radius;
 		car->MoveTo(center, newDirection);
-		car->SetFrontHitch(front);
-		car->SetHitchDirection(newDirection);
+		car->SetPathPos(front);
+		car->SetPrevOrient(newDirection);
 		leader = car;
 	}
 }

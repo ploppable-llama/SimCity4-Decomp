@@ -44,14 +44,14 @@ struct VSe : Fill<5> { virtual void s5(int, int) = 0; };
 struct Obj
 {
 	bool f99A70F(int, int, int, IQI **);
-	bool f99A804();
+	bool Shutdown_0099A804();
 	bool IsInitD();
 	void f99A61A();
 	bool ShutdownD();
 };
 
 #pragma code_seg(".text$0099A804")
-bool Obj::f99A804()
+bool Obj::Shutdown_0099A804()
 {
 	if (IsInitD())
 	{

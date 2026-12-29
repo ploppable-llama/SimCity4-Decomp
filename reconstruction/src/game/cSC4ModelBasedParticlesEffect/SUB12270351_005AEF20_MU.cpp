@@ -40,7 +40,7 @@ public:
 	virtual void Start(int mode);                               // +0x0c
 	virtual void Stop_005AEF20(int mode);                                // +0x10
 	SLOT_005AEF20(14) SLOT_005AEF20(18) SLOT_005AEF20(1c) SLOT_005AEF20(20) SLOT_005AEF20(24) SLOT_005AEF20(28) SLOT_005AEF20(2c) SLOT_005AEF20(30)
-	virtual void SetIntParams(uint8_t id, const int *values, int count);   // +0x34
+	virtual void SetVoidParams(uint8_t id, const int *values, int count);   // +0x34
 };
 
 class cISC4EffectsManager_005AEF20 : public cIGZUnknown
@@ -158,7 +158,7 @@ tModelParticle_005AEF20 *cSC4ModelBasedParticlesEffect_005AEF20::CreateParticle(
 				reinterpret_cast<cISC4VisualEffect_005AEF20 **>(particle->effect.AsPPVoid())))
 		{
 			if (mHasEffectParam)
-				particle->effect->SetIntParams(0xd, &mEffectParam, 1);
+				particle->effect->SetVoidParams(0xd, &mEffectParam, 1);
 			particle->effect->Start(mStartMode);
 		}
 	}

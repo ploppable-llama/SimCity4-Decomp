@@ -16,7 +16,7 @@ struct cISCPropertyHolder_007215C0;
 struct cISC4Lot_007215C0
 {
 	virtual void vfn_0x00_007215C0(); virtual void vfn_0x04_007215C0(); virtual void vfn_0x08_007215C0();
-	virtual cISCPropertyHolder_007215C0 *GetProperties();      // +0x0c
+	virtual cISCPropertyHolder_007215C0 *AsPropertyHolder();      // +0x0c
 };
 struct cISC4LotManager_007215C0
 {
@@ -120,7 +120,7 @@ bool cSC4TrafficSimulator_007215C0::DoDailySimulation()
 				if (lot)
 				{
 					uint8_t roll = random->Uniform(100);
-					WriteUint8_007215C0(lot->GetProperties(), 0x4a611773, roll);
+					WriteUint8_007215C0(lot->AsPropertyHolder(), 0x4a611773, roll);
 				}
 			}
 			++currentIndex;

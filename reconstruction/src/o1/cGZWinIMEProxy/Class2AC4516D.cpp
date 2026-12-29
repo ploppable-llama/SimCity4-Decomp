@@ -54,15 +54,15 @@ typedef cRZSysServPtrGame<cIGZService000005A4, 0x5A4, 0xA417445E> Svc5;
 
 struct Obj
 {
-	bool fn993B21();
-	bool fn993C1A();
+	bool Init();
+	bool Shutdown_00993C1A();
 	void fn993E26();
 	void fn993E5F();
-	bool fn993A13();
+	bool Shutdown_00993A13();
 };
 
 #pragma code_seg(".text$00993B21")
-bool Obj::fn993B21()
+bool Obj::Init()
 {
 	if (FLD(uint8_t, 0x2c))
 		return true;
@@ -101,7 +101,7 @@ typedef cRZAutoRefCount<cIGZPersistDBSegment> DBRef;
 #define VM(o) (*(cAutoRefV *)((char *)this + (o)))
 
 #pragma code_seg(".text$00993C1A")
-bool Obj::fn993C1A()
+bool Obj::Shutdown_00993C1A()
 {
 	if (FLD(uint8_t, 0x2c))
 	{
@@ -157,7 +157,7 @@ void Obj::fn993E5F()
 }
 
 #pragma code_seg(".text$00993A13")
-bool Obj::fn993A13()
+bool Obj::Shutdown_00993A13()
 {
 	if (FLD(uint8_t, 0x28))
 	{

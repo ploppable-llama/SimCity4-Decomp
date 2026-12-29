@@ -49,7 +49,7 @@ class cISC4VisualEffect_00594120 : public cIGZUnknown
 public:
 	virtual void Start(int transition);               // +0x0c
 	SLOT4_00594120(0x1)
-	virtual void SetTransform(const cS3DTransform_00594120 &transform);   // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_00594120 &transform);   // +0x20
 };
 class cISC4EffectsManager_00594120
 {
@@ -163,7 +163,7 @@ bool cSC4EffectsManager_00594120::DoMessage(cIGZMessage2_00594120 *message)
 				cS3DVector3_00594120 position = SurfacePointTo3D_00594120(messagePosition);
 				cS3DTransform_00594120 transform;
 				transform.SetPosition(position.x, position.y + 4.0f, position.z);
-				effect->SetTransform(transform);
+				effect->SetSourceTransform(transform);
 				effect->Start(0);
 			}
 		}

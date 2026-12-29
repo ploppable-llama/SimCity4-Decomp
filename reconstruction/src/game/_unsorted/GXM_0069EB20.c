@@ -258,7 +258,7 @@ undefined4 __fastcall FUN_0069d240(int **param_1);
 undefined4 __fastcall FUN_0069d7c0(int param_1);
 bool __fastcall FUN_0069d920(int param_1, int _edx, int *param_2);
 /* WARNING: Removing unreachable block (ram,0x0069dba0) */ void __fastcall FUN_0069daa0(int param_1, int _edx, int *param_2);
-undefined4 __fastcall FUN_0069dc10(int param_1);
+undefined4 __fastcall Init_0069DC10(int param_1);
 void  FUN_0069de20(int *param_1);
 void __fastcall FUN_0069e010(int param_1);
 undefined4  FUN_0069e1a0(int *param_1);

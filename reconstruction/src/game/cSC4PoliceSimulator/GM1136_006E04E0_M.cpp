@@ -173,7 +173,7 @@ struct Prot94 { char Read_006f5920(S94 *s); };
 void FUN_005d9730(S94 *s, unsigned id, void *p, int z);
 long FUN_005db3c0(S94 *s, void *p);
 #pragma code_seg(".text$006E04E0")
-bool __fastcall FUN_006e04e0(char *t, int _edx, S94 *s)
+bool __fastcall Read_006E04E0(char *t, int _edx, S94 *s)
 {
     unsigned short ver;
     s->rdver(&ver);

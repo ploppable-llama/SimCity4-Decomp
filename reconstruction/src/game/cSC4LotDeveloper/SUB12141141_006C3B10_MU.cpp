@@ -88,7 +88,7 @@ typedef std::list<cRZAutoRefCount<cISC4Lot> > LotList;
 class cISC4LotManager { public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual int GetLots(LotList *result, int left, int top, int right, int bottom, int);   // +0x1c
+	virtual int GetLotsInCellRect(LotList *result, int left, int top, int right, int bottom, int);   // +0x1c
 };
 class cISC4City { public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -175,7 +175,7 @@ public:
 void cSim::UpdateRegion(const cRZRect &region)
 {
 	LotList lots;
-	if (mLotManager->GetLots(&lots, region.left, region.top, region.right, region.bottom, 1))
+	if (mLotManager->GetLotsInCellRect(&lots, region.left, region.top, region.right, region.bottom, 1))
 	{
 		for (LotList::iterator it = lots.begin(); it != lots.end(); ++it)
 		{
@@ -263,7 +263,7 @@ struct Lot_006C3B10 {
   virtual int GetParcel();
 };
 struct UnitEntry_006C3B10 { int pad0; int pad4; Lot_006C3B10* first; };
-struct LotOwner_006C3B10 { V4 V1 virtual UnitEntry_006C3B10*** GetLots(); };
+struct LotOwner_006C3B10 { V4 V1 virtual UnitEntry_006C3B10*** GetLotsInCellRect(); };
 struct BldgDb_006C3B10 { V16 V16 V4 V1 V1 V1 virtual int* GetInfo(int); V16 V1 V1 virtual char IsActive(); };
 struct Profile_006C3B10 { int a; char pad[0x3c]; void Init(); void Done_006C3B10(); __forceinline Profile_006C3B10() { Init(); } __forceinline ~Profile_006C3B10() { Done_006C3B10(); } };
 extern char DAT_00b49ae9_006C3B10;
@@ -421,7 +421,7 @@ char LotDeveloper_006C3B10::UpdateLot(Lot_006C3B10* lot)
     LotOwner_006C3B10* t = lot->GetUnit();
     if (!(t == 0))
     {
-        if (lot == (**t->GetLots())->first && mb9)
+        if (lot == (**t->GetLotsInCellRect())->first && mb9)
         {
             OnUnitA_006C3B10(&t);
         }
@@ -430,7 +430,7 @@ char LotDeveloper_006C3B10::UpdateLot(Lot_006C3B10* lot)
     if (t != 0)
     {
         LotOwner_006C3B10* c_14 = t;
-        if (lot != (**c_14->GetLots())->first)
+        if (lot != (**c_14->GetLotsInCellRect())->first)
         {
             goto ret;
         }

@@ -272,7 +272,7 @@ void __fastcall FUN_0050e390(int *param_1, int _edx, undefined4 param_2);
 uint __fastcall FUN_0050e3f0(int *param_1, int _edx, undefined4 *param_2);
 undefined4 * __fastcall FUN_0050e4d0(int *param_1, int _edx, int *param_2);
 void __fastcall FUN_0050e620(int *param_1, int _edx, int param_2, int *param_3);
-uint __fastcall FUN_0050e8b0(int *param_1);
+uint __fastcall LoadModels_0050E8B0(int *param_1);
 void __fastcall FUN_0050ec10(int *param_1);
 undefined4 __fastcall FUN_0050ef50(int *param_1, int _edx, int param_2, int param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_0050f0a0(int *param_1);

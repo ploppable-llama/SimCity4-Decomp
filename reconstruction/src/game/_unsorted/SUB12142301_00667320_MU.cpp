@@ -53,7 +53,7 @@ public:
     virtual int GetH();                                 // 0xa8
     V4 V4 V4                                            // 0xac
     virtual bool SetArea(int l, int t, int r, int b);   // 0xdc
-    virtual bool MoveTo(int x, int y);                  // 0xe0
+    virtual bool GZWinMoveTo(int x, int y);                  // 0xe0
     V4 V4 V1 V1 V1                                      // 0xe4
     virtual bool SetFlag(unsigned int flag, bool on);   // 0x110
     V16 V16 V4 V1 V1 V1                                 // 0x114
@@ -71,7 +71,7 @@ struct cIGZWinText_00667320 {
     virtual int Release();                              // 0x08
     virtual cIGZWin* AsIGZWin();                        // 0x0c
     V1 V1 V1
-    virtual void SetTextStyle(int a, int b);            // 0x1c
+    virtual void SetWinTextFlag(int a, int b);            // 0x1c
 };
 
 struct cSCPropertyHolder_00667320 {
@@ -124,7 +124,7 @@ bool cSCEditValueDlg_00667320::Init()
     createButton_00667320_00667320(btn, 0x2001, 0x22dec92d, 0x26c10a3b, okText_00667320);
     y -= btn->AsIGZWin()->GetH();
     x -= btn->AsIGZWin()->GetW();
-    btn->AsIGZWin()->MoveTo(x, y);
+    btn->AsIGZWin()->GZWinMoveTo(x, y);
     ChildAdd(btn->AsIGZWin());
     btn->Release();
     btn = 0;
@@ -132,7 +132,7 @@ bool cSCEditValueDlg_00667320::Init()
     cRZString cancelText_00667320((const char*)0xaad96c);
     createButton_00667320_00667320(btn, 0x2007, 0x22dec92d, 0x26c10a3c, cancelText_00667320);
     x -= btn->AsIGZWin()->GetW() + 5;
-    btn->AsIGZWin()->MoveTo(x, y);
+    btn->AsIGZWin()->GZWinMoveTo(x, y);
     ChildAdd(btn->AsIGZWin());
     btn->Release();
     btn = 0;
@@ -141,7 +141,7 @@ bool cSCEditValueDlg_00667320::Init()
         cRZString addText_00667320((const char*)0xaad960);
         createButton_00667320_00667320(btn, 0x2010, 0x22dec92d, 0x27c32aa4, addText_00667320);
         x -= btn->AsIGZWin()->GetW() + 5;
-        btn->AsIGZWin()->MoveTo(x, y);
+        btn->AsIGZWin()->GZWinMoveTo(x, y);
         ChildAdd(btn->AsIGZWin());
         btn->Release();
         btn = 0;
@@ -149,7 +149,7 @@ bool cSCEditValueDlg_00667320::Init()
         cRZString removeText_00667320((const char*)0xaad950);
         createButton_00667320_00667320(btn, 0x2011, 0x22dec92d, 0xc7c32aa9, removeText_00667320);
         x -= btn->AsIGZWin()->GetW() + 5;
-        btn->AsIGZWin()->MoveTo(x, y);
+        btn->AsIGZWin()->GZWinMoveTo(x, y);
         ChildAdd(btn->AsIGZWin());
         btn->Release();
         btn = 0;
@@ -162,7 +162,7 @@ bool cSCEditValueDlg_00667320::Init()
     createLabel_00667320_00667320(label, helpText, style, 0);
     cIGZWin* labelWin = label->AsIGZWin();
     labelWin->SetArea(5, y, x, GetH() - 5);
-    label->SetTextStyle(4, 1);
+    label->SetWinTextFlag(4, 1);
     ChildAdd(label->AsIGZWin());
     label->Release();
     label = 0;

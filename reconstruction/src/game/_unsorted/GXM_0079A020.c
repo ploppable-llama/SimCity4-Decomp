@@ -279,7 +279,7 @@ undefined1 __fastcall FUN_0079c5c0(int *param_1, int _edx, int param_2, int para
 undefined4 * __fastcall FUN_0079c6a0(undefined4 *param_1);
 void  FUN_0079c730();
 undefined4 * __fastcall FUN_0079c780(undefined4 *param_1, int _edx, byte param_2);
-undefined4 __fastcall FUN_0079c800(int param_1);
+undefined4 __fastcall Init_0079C800(int param_1);
 void __fastcall FUN_0079c9d0(int *param_1, int _edx, void *param_2, void *param_3);
 uint FUN_00407fa0();
 uint FUN_00408c20();

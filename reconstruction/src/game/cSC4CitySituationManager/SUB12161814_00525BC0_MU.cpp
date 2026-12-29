@@ -11,9 +11,9 @@ typedef std::set<IU_52_00525BC0*> USet_52_00525BC0;
 struct IMgr_52_00525BC0 { V4 V4 V1 V1 virtual USet_52_00525BC0* GetMap(); };
 struct IApp_52_00525BC0 { V4 V1 V1 V1 virtual IMgr_52_00525BC0* GetSub(int); };
 extern IApp_52_00525BC0* DAT_00b43d34_00525BC0;
-struct M_52_00525BC0 { bool FUN_00525bc0(IU_52_00525BC0* p); };
+struct M_52_00525BC0 { bool IsSituationAvailable(IU_52_00525BC0* p); };
 #pragma code_seg(".text$00525BC0")
-bool M_52_00525BC0::FUN_00525bc0(IU_52_00525BC0* p)
+bool M_52_00525BC0::IsSituationAvailable(IU_52_00525BC0* p)
 {
     bool result = false;
     IU_52_00525BC0* sit = 0;

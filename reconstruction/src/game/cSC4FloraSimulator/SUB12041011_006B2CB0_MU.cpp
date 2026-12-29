@@ -6,7 +6,7 @@
 struct cIGZUnknown { virtual bool QueryInterface(unsigned iid, void **out); virtual void AddRef(); virtual void Release(); };
 struct cIGZFramework { virtual void s0_006B2CB0(); virtual void s1(); virtual void s2(); virtual void s3_006B2CB0(); virtual void s4_006B2CB0();
     virtual int Create(unsigned clsid, unsigned iid, void *out); };
-struct cIGZAllocatorService_006B2CB0 { virtual void s0_006B2CB0(); virtual void s1(); virtual void s2(); virtual void *Alloc(int n); virtual void Free(void *p); };
+struct cIGZAllocatorService_006B2CB0 { virtual void s0_006B2CB0(); virtual void s1(); virtual void s2(); virtual void *Allocate(int n); virtual void Deallocate(void *p); };
 struct AllocHold_006B2CB0 { cIGZAllocatorService_006B2CB0 *p; ~AllocHold_006B2CB0(); };
 cIGZFramework *__cdecl RZGetFramework();
 extern cIGZAllocatorService_006B2CB0 *g_alloc_006B2CB0;
@@ -34,9 +34,9 @@ public:
 	}
 	T *allocate(size_type n, const void * = 0) {
 		Init();
-		return (T *)g_alloc_006B2CB0->Alloc(n * sizeof(T));
+		return (T *)g_alloc_006B2CB0->Allocate(n * sizeof(T));
 	}
-	void deallocate(T *p, size_type) { Init(); g_alloc_006B2CB0->Free(p); }
+	void deallocate(T *p, size_type) { Init(); g_alloc_006B2CB0->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -49,7 +49,7 @@ struct cISC4Occupant_006B2CB0 : cIGZUnknown {
     virtual void o10_006B2CB0(); virtual void o11_006B2CB0(); virtual void o12_006B2CB0(); virtual void o13_006B2CB0(); virtual void o14_006B2CB0(); virtual void o15_006B2CB0(); virtual void o16_006B2CB0(); virtual void o17_006B2CB0(); virtual void o18_006B2CB0(); virtual void o19_006B2CB0();
     virtual void o20_006B2CB0(); virtual void o21_006B2CB0(); virtual void o22_006B2CB0(); virtual void o23_006B2CB0(); virtual void o24_006B2CB0(); virtual void o25_006B2CB0(); virtual void o26_006B2CB0(); virtual void o27_006B2CB0(); virtual void o28_006B2CB0(); virtual void o29_006B2CB0();
     virtual void o30_006B2CB0(); virtual void o31_006B2CB0();
-    virtual bool IsType(int t);
+    virtual bool IsFlagSet(int t);
 };
 typedef std::list<cISC4Occupant_006B2CB0 *, GZAlloc_006B2CB0<cISC4Occupant_006B2CB0 *> > OccList_006B2CB0;
 struct CellPoint_006B2CB0 { int x, z; };
@@ -113,7 +113,7 @@ void Flora_006B2CB0::Update()
                 for (OccList_006B2CB0::iterator it = occs.begin(); it != occs.end(); ++it)
                 {
                     cISC4Occupant_006B2CB0 *o = *it;
-                    if (o->IsType(1))
+                    if (o->IsFlagSet(1))
                     {
                         cIGZUnknown *p;
                         if (o->QueryInterface(0xc83dd057, (void **)&p))

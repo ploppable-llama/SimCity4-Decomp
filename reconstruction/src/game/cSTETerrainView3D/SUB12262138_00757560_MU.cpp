@@ -10,7 +10,7 @@ public:
 	virtual void vfn_0x14_00757560() = 0; virtual void vfn_0x18_00757560() = 0; virtual void vfn_0x1c_00757560() = 0; virtual void vfn_0x20_00757560() = 0;
 	virtual uint32_t GetData1_00757560() = 0;   // +0x24
 	virtual void vfn_0x28_00757560() = 0; virtual void vfn_0x2c_00757560() = 0; virtual void vfn_0x30_00757560() = 0; virtual void vfn_0x34_00757560() = 0;
-	virtual uint32_t GetData3() = 0;   // +0x38
+	virtual uint32_t GetData2() = 0;   // +0x38
 };
 void __cdecl GetMessageCellRect_00757560(cIGZMessage2Standard_00757560 *message, tCellRect_00757560 *rect);   // 0x007523F0
 
@@ -86,7 +86,7 @@ bool cSTETerrainView3D_00757560::DoMessage(cIGZMessage2Standard_00757560 *messag
 	{
 		SetLightingUpdateRect_00757560(0);
 		AddDirtyRect_00757560(0);
-		uint32_t value = message->GetData3();
+		uint32_t value = message->GetData2();
 		field_0x44 = *reinterpret_cast<float *>(&value);
 		break;
 	}

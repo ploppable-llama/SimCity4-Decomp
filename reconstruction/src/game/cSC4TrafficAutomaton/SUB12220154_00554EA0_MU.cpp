@@ -12,8 +12,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00554EA0 {
 	virtual void vfn_0x00_00554EA0(); virtual void vfn_0x04_00554EA0(); virtual void vfn_0x08_00554EA0();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00554EA0 { cIGZAllocatorService_00554EA0 *p; ~AllocHold_00554EA0(); };   // 0x411870
 extern cIGZAllocatorService_00554EA0 *gListAllocService_00554EA0;   // 0xB207DC
@@ -43,8 +43,8 @@ public:
 		}
 		return gListAllocService_00554EA0;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00554EA0()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00554EA0()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00554EA0()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00554EA0()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -59,7 +59,7 @@ struct cISC4NeighborConnection_00554EA0
 {
 	virtual void vfn_0x00_00554EA0(); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual void vfn_0x0c_00554EA0(); virtual void vfn_0x10_00554EA0(); virtual void vfn_0x14();
-	virtual void GetEdgeCell(int *x, int *z);   // +0x18
+	virtual void GetConnectionCell(int *x, int *z);   // +0x18
 };
 typedef std::list<cRZAutoRefCount<cISC4NeighborConnection_00554EA0>, ListAlloc_00554EA0<cRZAutoRefCount<cISC4NeighborConnection_00554EA0> > > ConnectionList_00554EA0;
 struct cISC4PathFinder_00554EA0
@@ -68,14 +68,14 @@ struct cISC4PathFinder_00554EA0
 	virtual void vfn_0x0c_00554EA0(); virtual void vfn_0x10_00554EA0();
 	virtual void vfn_0x14(int value);
 	virtual void vfn_0x18_00554EA0(); virtual void vfn_0x1c_00554EA0();
-	virtual void SetRoute(Route_00554EA0 *route);        // +0x20
+	virtual void SetRouteInfo(Route_00554EA0 *route);        // +0x20
 	virtual void vfn_0x24(int value);
 	virtual void vfn_0x28_00554EA0(); virtual void vfn_0x2c_00554EA0(); virtual void vfn_0x30_00554EA0();
 	virtual void vfn_0x34(int a, int b);
 	virtual void vfn_0x38_00554EA0(); virtual void vfn_0x3c_00554EA0(); virtual void vfn_0x40_00554EA0(); virtual void vfn_0x44_00554EA0();
 	virtual void vfn_0x48(int value);
-	virtual void SetStart(CellRect_00554EA0 area);       // +0x4c
-	virtual void SetGoal(CellRect_00554EA0 area);        // +0x50
+	virtual void SetStartRect(CellRect_00554EA0 area);       // +0x4c
+	virtual void SetEndRect(CellRect_00554EA0 area);        // +0x50
 	virtual void vfn_0x54_00554EA0();
 	virtual void Reset();                       // +0x58
 	virtual int FindPath();                     // +0x5c
@@ -162,7 +162,7 @@ cISC4NeighborConnection_00554EA0 *cSC4TrafficAutomaton_00554EA0::FindBestNeighbo
 	{
 		cISC4NeighborConnection_00554EA0 *connection = *it;
 		CellRect_00554EA0 goal;
-		connection->GetEdgeCell(&goal.left, &goal.top);
+		connection->GetConnectionCell(&goal.left, &goal.top);
 		if (goal.left < 0)
 			goal.left = 0;
 		else if (goal.left >= cellCountX)
@@ -173,13 +173,13 @@ cISC4NeighborConnection_00554EA0 *cSC4TrafficAutomaton_00554EA0::FindBestNeighbo
 			goal.top = cellCountZ - 1;
 		goal.right = goal.left;
 		goal.bottom = goal.top;
-		pathFinder->SetStart(start);
+		pathFinder->SetStartRect(start);
 		pathFinder->vfn_0x34(2, 1);
 		pathFinder->vfn_0x48(0);
 		pathFinder->vfn_0x14(1);
 		pathFinder->vfn_0x24(3);
-		pathFinder->SetRoute(&route);
-		pathFinder->SetGoal(goal);
+		pathFinder->SetRouteInfo(&route);
+		pathFinder->SetEndRect(goal);
 		if (pathFinder->FindPath() == 1)
 		{
 			int length = route.size();

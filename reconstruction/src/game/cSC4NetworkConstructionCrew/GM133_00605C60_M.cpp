@@ -66,7 +66,7 @@ public:
 	virtual void vfn_0xe0();
 	virtual void vfn_0xe4();
 	virtual void vfn_0xe8();
-	virtual void GetCell(int *x, int *z);   // +0xec
+	virtual void GetOccupiedCell(int *x, int *z);   // +0xec
 };
 typedef std::list<cISC4NetworkOccupant *> tOccupantList;
 
@@ -103,7 +103,7 @@ tOccupantList::iterator cSC4NetworkConstructionCrew::FindOccupant(tOccupantList 
 	for (tOccupantList::iterator it = occupants->begin(); it != last; ++it)
 	{
 		int cellX, cellZ;
-		(*it)->GetCell(&cellX, &cellZ);
+		(*it)->GetOccupiedCell(&cellX, &cellZ);
 		if (x == cellX && z == cellZ)
 			return it;
 	}

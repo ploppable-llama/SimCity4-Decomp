@@ -16,7 +16,7 @@ public:
 	virtual void vfn_0x2c_006CEE40(); virtual void vfn_0x30_006CEE40(); virtual void vfn_0x34_006CEE40(); virtual void vfn_0x38_006CEE40();
 	virtual void vfn_0x3c_006CEE40(); virtual void vfn_0x40_006CEE40(); virtual void vfn_0x44_006CEE40(); virtual void vfn_0x48_006CEE40();
 	virtual void vfn_0x4c_006CEE40(); virtual void vfn_0x50_006CEE40(); virtual void vfn_0x54_006CEE40();
-	virtual bool HasNetworkType(int networkType);   // +0x58
+	virtual bool IsOfType(int networkType);   // +0x58
 };
 class cISC4Occupant_006CEE40
 {
@@ -80,25 +80,25 @@ void cSC4NeighborsSimulator_006CEE40::DeleteOccupantConnection(cISC4Occupant_006
 		cRZAutoRefCount<cISC4NetworkOccupant_006CEE40> network;
 		if (occupant->QueryInterface(0xa821ef94, (void **)&network.p))
 		{
-			if (network->HasNetworkType(4))
+			if (network->IsOfType(4))
 				connectionType = 5;
-			if (network->HasNetworkType(11))
+			if (network->IsOfType(11))
 				connectionType = 10;
-			if (network->HasNetworkType(0))
+			if (network->IsOfType(0))
 				connectionType = 2;
-			if (network->HasNetworkType(6))
+			if (network->IsOfType(6))
 				connectionType = 8;
-			if (network->HasNetworkType(12))
+			if (network->IsOfType(12))
 				connectionType = 12;
-			if (network->HasNetworkType(2))
+			if (network->IsOfType(2))
 				connectionType = 3;
-			if (network->HasNetworkType(7))
+			if (network->IsOfType(7))
 				connectionType = 6;
-			if (network->HasNetworkType(8))
+			if (network->IsOfType(8))
 				connectionType = 7;
-			if (network->HasNetworkType(9))
+			if (network->IsOfType(9))
 				connectionType = 11;
-			if (network->HasNetworkType(1))
+			if (network->IsOfType(1))
 				connectionType = 1;
 		}
 	}

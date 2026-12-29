@@ -147,7 +147,7 @@ struct cIGZWinKnob_00566000 {
 struct cIGZWinText_00566000 {
     V1 V1
     virtual void Release();
-    virtual cIGZWinTextWindow_00566000* asWin();
+    virtual cIGZWinTextWindow_00566000* AsIGZWin();
 };
 struct cIndicatorControl_00566000 {
     V1 V1
@@ -360,7 +360,7 @@ void cVehicleDashboard_00566000::Update()
                     {
                         cRZString s;
                         FormatString_00566000(&s, "%.0f", (double)a);
-                        caption->asWin()->setCaption(&s);
+                        caption->AsIGZWin()->setCaption(&s);
                     }
                     gauge->SetMinValue(0.0f);
                     gauge->SetMaxValue(100.0f);
@@ -409,13 +409,13 @@ void cVehicleDashboard_00566000::Update()
                     cRZString s;
                     __int64 funds = gCity_00566000->GetBudgetSimulator()->GetTotalFunds();
                     FormatMoney_00566000(funds, &s);
-                    caption->asWin()->setCaption(&s);
+                    caption->AsIGZWin()->setCaption(&s);
                 }
                 if (mWindow->GetChildAsRecursive(0x8c3923ae, 0x212cdc1f, caption.AsPPVoid()))
                 {
                     cRZString s;
                     FormatString_00566000(&s, "%d", vehicle->field_0x144 - vehicle->field_0x178);
-                    caption->asWin()->setCaption(&s);
+                    caption->AsIGZWin()->setCaption(&s);
                     if (mWindow->GetChildAsRecursive(0x6c3a0a6f, 0x8810, indicator.AsPPVoid()))
                     {
                         indicator->f9(vehicle->field_0x1ff);

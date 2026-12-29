@@ -321,13 +321,13 @@ public:
 	cRZIniFile_008F9E2B(const cRZString &path);      // 0x0091CEE3
 	virtual ~cRZIniFile_008F9E2B();                  // 0x0091CDE3
 	virtual void v1_008F9E2B(); virtual void v2_008F9E2B(); virtual void v3(); virtual void v4(); virtual void v5_008F9E2B();
-	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
 	virtual void v7_008F9E2B();
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void *data, uint32_t size);   // 0x0091C84F
-	virtual bool SetString_008F9E2B(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void *data, uint32_t size);   // 0x0091C84F
+	virtual bool WriteEntry_008F9E2B(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
 	virtual void v11_008F9E2B();
-	virtual bool SetBinary_008F9E2B(const cRZString &section, const cRZString &key, const void *data, uint32_t size);   // 0x0091C722
+	virtual bool WriteBinaryEntry_008F9E2B(const cRZString &section, const cRZString &key, const void *data, uint32_t size);   // 0x0091C722
 private:
 	uint8_t data[0x3c - 4];
 };
@@ -374,14 +374,14 @@ bool cJar_008F9E2B::Load()
         char *buf = new char[size];
         std::string packed;
         cRZString val;
-        bool binary = ini_008F9E2B.GetString(cRZString("Admin"), cRZString("Binary"), val);
+        bool binary = ini_008F9E2B.ReadEntry(cRZString("Admin"), cRZString("Binary"), val);
         unsigned i = 0;
         do
         {
             RZStringSprintf_008F9E2B(&key, "CookieData%05u", i);
             if (binary)
             {
-                unsigned n = ini_008F9E2B.GetBinary(section, key, buf, size);
+                unsigned n = ini_008F9E2B.ReadBinaryEntry(section, key, buf, size);
                 if (n == 0)
                 {
                     break;
@@ -392,7 +392,7 @@ bool cJar_008F9E2B::Load()
             }
             else
             {
-                if (!ini_008F9E2B.GetString(section, key, val))
+                if (!ini_008F9E2B.ReadEntry(section, key, val))
                 {
                     break;
                 }

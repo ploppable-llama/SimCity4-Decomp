@@ -168,7 +168,7 @@ public:
 	V4 V4 V4 V4 V1
 	virtual bool CheckAutomataFlag(int flag);                                             // +0x7c
 	V16 V4 V4 V1
-	virtual void *GetDriveState(int kind);                                            // +0xe4
+	virtual void *FindState(int kind);                                            // +0xe4
 	V1
 	virtual int GetBehavior();                                                     // +0xec
 	V4 V1 V1 V1
@@ -232,7 +232,7 @@ bool cSC4Train_00557BF0::DoAnimationTick(int tick, float elapsed)
 	else
 		secondsStanding = 0.0f;
 
-	if (GetDriveState(0x10) && overspeedTime != 0.0f)
+	if (FindState(0x10) && overspeedTime != 0.0f)
 	{
 		const cSC4OccupantTemplate_00557BF0 *vehicleTemplate = GetAutomataGroup();
 		if (vehicleTemplate)

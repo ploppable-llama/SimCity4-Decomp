@@ -48,7 +48,7 @@ int FUN_00655f10(...);
 void __fastcall FUN_00656150(int *arg1);
 void  FUN_00657730();
 void __fastcall FUN_00657740(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, undefined4 arg5);
-undefined1 __fastcall FUN_00657770(int arg1);
+undefined1 __fastcall Init_00657770(int arg1);
 float10 __fastcall FUN_00657790(int arg1, int _edx, float arg2);
 undefined4  FUN_006577d0();
 undefined4  FUN_006577e0();
@@ -58,7 +58,7 @@ undefined4 __fastcall FUN_00657af0(int arg1);
 void __fastcall FUN_00657be0(int arg1);
 void __fastcall FUN_00657da0(int arg1);
 int FUN_00657fd0(...);
-void __fastcall FUN_00658040(int arg1, int _edx, float arg2);
+void __fastcall InsertRangeConstraintsForCell_00658040(int arg1, int _edx, float arg2);
 int FUN_00658220(...);
 undefined4 __fastcall FUN_00658250(undefined4 arg1, int _edx, byte arg2);
 int FUN_00658290(...);
@@ -96,7 +96,7 @@ int FUN_005e89c0(...);
 int FUN_005e8c40(...);
 int FUN_005e8c90(...);
 int FUN_005e8cd0(...);
-int FUN_005e9010(...);
+int PostOccupantMessage_005E9010(...);
 int FUN_005e9220(...);
 int FUN_005fd390(...);
 int FUN_005ffb40(...);
@@ -229,7 +229,7 @@ void __fastcall FUN_00657860(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_00657af0(int arg1);
 void __fastcall FUN_00657be0(int arg1);
 void __fastcall FUN_00657da0(int arg1);
-void __fastcall FUN_00658040(int arg1, int _edx, float arg2);
+void __fastcall InsertRangeConstraintsForCell_00658040(int arg1, int _edx, float arg2);
 undefined4 __fastcall FUN_00658250(undefined4 arg1, int _edx, byte arg2);
 void  FUN_006583f0(undefined4 *arg1);
 void __fastcall FUN_00659410(int arg1);
@@ -313,7 +313,7 @@ undefined4  FUN_00654e70()
 }
 
 #pragma code_seg(".text$00657770")
-undefined1 __fastcall FUN_00657770(int arg1)
+undefined1 __fastcall Init_00657770(int arg1)
 {
   if (*(char *)(arg1 + 0x368) == '\0') {
     *(undefined1 *)(arg1 + 0x368) = 1;

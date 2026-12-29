@@ -325,10 +325,10 @@ undefined4 *  FUN_006105c0(...);
 undefined *  FUN_006107f0(int arg1);
 void __fastcall FUN_00610830(int *arg1);
 undefined4  FUN_0061087a(...);
-bool __fastcall FUN_00610c10(int arg1);
+bool __fastcall Init_00610C10(int arg1);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ uint  FUN_006110b0(undefined4 arg1, int *arg2);
 void __fastcall FUN_00611240(int *arg1, int _edx, int arg2);
-void __fastcall FUN_006112a0(int arg1, int _edx, int *arg2);
+void __fastcall UnregisterConstructionCrew_006112A0(int arg1, int _edx, int *arg2);
 /* WARNING: Removing unreachable block (ram,0x006117f5) */ void  FUN_00611530(int *arg1);
 undefined4 * __fastcall FUN_00611890(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_00611970(int arg1, int _edx, undefined4 *arg2, uint *arg3);
@@ -441,7 +441,7 @@ struct T62c { uint FUN_0062c5f0(int); };
 #define FUN_006503c0() FUN_006503c0(i4)
 #define FUN_00653d60() FUN_00653d60(i4)
 #pragma code_seg(".text$00610C10")
-bool __fastcall FUN_00610c10(int arg1)
+bool __fastcall Init_00610C10(int arg1)
 {
     int *pi1;
     char c2;

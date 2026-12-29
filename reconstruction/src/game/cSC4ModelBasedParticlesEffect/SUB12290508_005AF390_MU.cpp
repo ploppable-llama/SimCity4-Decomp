@@ -129,9 +129,9 @@ public:
 	virtual void Start(int mode);                               // +0x0c
 	virtual void Stop(int mode);                                // +0x10
 	SLOT(14) SLOT(18) SLOT(1c)
-	virtual void SetTransform(const cS3DTransform_005AF390 &transform);  // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_005AF390 &transform);  // +0x20
 	SLOT(24) SLOT(28) SLOT(2c) SLOT(30)
-	virtual void SetIntParams(unsigned char id, const int *values, int count);   // +0x34
+	virtual void SetVoidParams(unsigned char id, const int *values, int count);   // +0x34
 };
 
 class cISC4EffectsManager_005AF390 : public cIGZUnknown
@@ -229,9 +229,9 @@ void cSC4ModelBasedParticlesEffect_005AF390::DestroyParticle(tModelParticle_005A
 		{
 			cS3DTransform_005AF390 particleTransform;
 			particleTransform.SetPosition(particle->position);
-			deathEffect->SetTransform(mTransform * particleTransform);
+			deathEffect->SetSourceTransform(mTransform * particleTransform);
 			if (mHasEffectParam)
-				deathEffect->SetIntParams(0xd, &mEffectParam, 1);
+				deathEffect->SetVoidParams(0xd, &mEffectParam, 1);
 			deathEffect->Start(0);
 		}
 		FreeParticle_005AF390(particle);

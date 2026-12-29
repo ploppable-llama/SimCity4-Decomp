@@ -82,7 +82,7 @@ int FUN_0090cf63(...);
 int FUN_0090f574(...);
 int FUN_00919e96(...);
 int FUN_0091ac34(...);
-int FUN_0099a804(...);
+int Shutdown_0099A804(...);
 int FUN_0099af6e(...);
 int FUN_0099b6a5(...);
 int FUN_0099bc31(...);

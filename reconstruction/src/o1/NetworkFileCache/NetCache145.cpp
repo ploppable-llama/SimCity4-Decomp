@@ -83,7 +83,7 @@ public:
 	cRZIniFile(const cRZString &path);      // 0x0091CEE3
 	virtual ~cRZIniFile();                  // 0x0091CDE3
 	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-	virtual bool SetString(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
+	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
 	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // 0x0091D91C
 private:
 	uint8_t data[0x3c - 4];
@@ -199,10 +199,10 @@ public:
 	virtual bool HasData(const cRZString &key);         // slot 13  0x008FD145
 	virtual bool HasName(const cRZString &key);         // slot 14  0x008FD1B4
 	virtual void V15();
-	virtual bool V16(int key, cBrowserStr *out);
+	virtual bool GetCachedDataAsFile(int key, cBrowserStr *out);
 	virtual bool GetEntryPtr(const cRZString &key, sCacheEntry **out);   // slot 17  0x008FC5B3
 	virtual bool Lookup(const cRZString &key, sCacheEntry *out);         // slot 18  0x008FD227
-	virtual bool V19(int key);
+	virtual bool ForceCachedDataIntoFile(int key);
 	virtual int GetA18(const cRZString *key);
 	virtual int GetA24(const cRZString *key);
 	virtual void V22(); virtual void V23(); virtual void V24(); virtual void V25();
@@ -219,7 +219,7 @@ public:
 	tCacheMap map;        // +0x34
 	int defA, defB, defTtl;   // +0x48, +0x4c, +0x50
 	unsigned c54, c58;
-	bool V15x(int key, sCacheBuf **out);   // 0x008FD3F6 (slot 15)
+	bool GetCachedDataAsData(int key, sCacheBuf **out);   // 0x008FD3F6 (slot 15)
 	bool Drop(const cRZString &key);        // 0x008FD69C
 	cNetCache();                            // 0x008FD389
 	bool ScanDir();                         // 0x008FC6E0
@@ -258,7 +258,7 @@ void cNetCache::PurgeExpired()
 }
 
 #pragma code_seg(".text$008FD5B0")
-bool cNetCache::V16(int key, cBrowserStr *out)
+bool cNetCache::GetCachedDataAsFile(int key, cBrowserStr *out)
 {
 	c54++;
 	if (++c58 > 0x28)
@@ -372,7 +372,7 @@ bool cNetCache::FlushIndexX()
 		{
 			RZStringSprintf(&key, "CacheEntry%05u", i);
 			RZStringSprintf(&value, "%s,%s,%u,%u,%u,%d,%d,%d", p.first.c_str(), e.name.c_str(), e.a18, e.a1c, e.a20, e.a24, e.a28, e.a2c);
-			ini.SetString(section, key, value);
+			ini.WriteEntry(section, key, value);
 			i++;
 		}
 	}
@@ -380,7 +380,7 @@ bool cNetCache::FlushIndexX()
 }
 
 #pragma code_seg(".text$008FD3F6")
-bool cNetCache::V15x(int key, sCacheBuf **out)
+bool cNetCache::GetCachedDataAsData(int key, sCacheBuf **out)
 {
 	bool ok = false;
 	c54++;

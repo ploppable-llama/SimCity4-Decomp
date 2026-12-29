@@ -55,7 +55,7 @@ public:
 class cIGZGraphicSystem2_00991440 : public cIGZUnknown
 {
 public:
-	virtual cIGZTextureManager_00991440 *GetManager() = 0;   // +0x0C
+	virtual cIGZTextureManager_00991440 *GetGDriver() = 0;   // +0x0C
 };
 
 cIGZUnknown *RZGetFrameworkService_00991440();   // 0x00913C1A
@@ -119,7 +119,7 @@ bool cGfxSys_00991440::CreateTextures(uint32_t arg)
 	cRZAutoRefCount<cIGZGraphicSystem2_00991440> service;
 	if (framework->QueryInterface(0xC47B747C, service.AsPPVoid()))
 	{
-		cIGZTextureManager_00991440 *manager = service->GetManager();
+		cIGZTextureManager_00991440 *manager = service->GetGDriver();
 		uint32_t count = grid.GetCount();
 		if (textures.empty())
 		{

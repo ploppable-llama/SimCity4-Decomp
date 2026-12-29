@@ -262,7 +262,7 @@ int  FUN_006489b0();
 undefined4 * __fastcall FUN_006489f0(undefined4 *param_1, int _edx, byte param_2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined1  FUN_00648a90();
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4 __fastcall FUN_00648c40(int *param_1, int _edx, int *param_2);
-undefined4  FUN_00648cc0(int *param_1);
+undefined4  IsPropertyHolderIncluded_00648CC0(int *param_1);
 void __fastcall FUN_00648d10(int param_1, int _edx, int *param_2, undefined4 param_3, float *param_4);
 undefined4 * __fastcall FUN_00648ec0(undefined4 *param_1);
 undefined1  FUN_00648f70(undefined4 param_1, int *param_2);

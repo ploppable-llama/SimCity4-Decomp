@@ -24,8 +24,8 @@ public:
 	virtual bool QueryInterface(unsigned long iid, void **object);
 	virtual unsigned long AddRef();
 	virtual unsigned long Release();
-	virtual TrafficTripList_00711610 *GetTrips();                                    // +0x0c
-	virtual void UpdateTrips();                                             // +0x10
+	virtual TrafficTripList_00711610 *GetTripDataList();                                    // +0x0c
+	virtual void UpdateTrafficVolume();                                             // +0x10
 	virtual SC4Rect_00711610<long> GetRect();                                        // +0x14
 };
 
@@ -83,10 +83,10 @@ bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder_007116
 		return false;
 
 	cISC4TrafficSource_00711610 *source = lot->AsTrafficSource();
-	TrafficTripList_00711610 *trips = source->GetTrips();
+	TrafficTripList_00711610 *trips = source->GetTripDataList();
 	if (trips->empty())
 	{
-		source->UpdateTrips();
+		source->UpdateTrafficVolume();
 		if (trips->empty())
 			return false;
 	}

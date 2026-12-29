@@ -20,7 +20,7 @@ struct VS3o : Fill<3> { virtual void *s3() = 0; };
 struct Obj
 {
 	Obj *f99B485(uint32_t);
-	void f99B4B8(int, int, int, int);
+	void SetArea(int, int, int, int);
 	bool f99B50F(uint32_t, bool);
 	bool f99B5BF(uint32_t, bool);
 	Obj *f99B6A5();
@@ -46,7 +46,7 @@ Obj *Obj::f99B485(uint32_t flags)
 	return this;
 }
 #pragma code_seg(".text$0099B4B8")
-void Obj::f99B4B8(int l, int t, int r, int b)
+void Obj::SetArea(int l, int t, int r, int b)
 {
 	bool ch;
 	if (r - l == ((VS41 *)this)->s41() && b - t == ((VS42 *)this)->s42())

@@ -370,10 +370,10 @@ undefined4 * __fastcall FUN_006bddf0(undefined4 *arg1);
 undefined4 __fastcall FUN_006bded0(undefined4 arg1, int _edx, byte arg2);
 undefined4  FUN_006bdef0(...);
 void __fastcall FUN_006be110(int arg1);
-undefined4 __fastcall FUN_006be3b0(int arg1);
+undefined4 __fastcall Init_006BE3B0(int arg1);
 undefined4 __fastcall FUN_006bf190(int *arg1, int _edx, int arg2, int *arg3);
 undefined4 __fastcall FUN_006bf390(int *arg1, int _edx, int arg2, int *arg3);
-char __fastcall FUN_006bf490(int *arg1);
+char __fastcall Init_006BF490(int *arg1);
 void __fastcall FUN_006bf5c0(int arg1, int _edx, float arg2);
 void __fastcall FUN_006bf6a0(int *arg1);
 void __fastcall FUN_006bf800(int *arg1, int _edx, int arg2);
@@ -387,7 +387,7 @@ undefined4 __fastcall FUN_006bfce0(undefined4 arg1);
 void __fastcall FUN_006bfd20(int *arg1);
 int __fastcall FUN_006bfea0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006bff70(int arg1, int _edx, undefined4 arg2);
-char __fastcall FUN_006c0080(int arg1, int _edx, int *arg2);
+char __fastcall Write_006C0080(int arg1, int _edx, int *arg2);
 undefined2 __fastcall FUN_006c05a0(int *arg1, int _edx, undefined4 arg2, char arg3);
 uint __fastcall FUN_006c0640(int *arg1, int _edx, undefined4 arg2, char arg3);
 undefined4 * __fastcall FUN_006c0800(undefined4 *arg1);
@@ -502,7 +502,7 @@ struct VF17_6BF { virtual void a0(); virtual void a1(); virtual void a2(); virtu
 struct R913_6BF { unsigned char FUN_00913a06(unsigned); };
 extern R913_6BF g_b49120_6BF;
 #pragma code_seg(".text$006BF490")
-char __fastcall FUN_006bf490(int *arg1)
+char __fastcall Init_006BF490(int *arg1)
 {
   int *pi2;
   int *pi4;

@@ -9,7 +9,7 @@ struct G32 {
   V32 *vp; V32 *p;
   void F657730(int,int,int);
   int F5053E0(int,int,int,int,int,int,int);
-  unsigned F5ED580();
+  unsigned GetPropTimerBitfield();
   float F7AA3B0(int);
   bool F7BFBD0(int,int,int,int);
   void F49DA10(int,int,int*,int*);
@@ -22,5 +22,5 @@ struct W32 { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
  virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void Cb40(); int f; bool F5E5E50(); };
 struct L32 { N32 *h; L32 *F4F5A00(int); };
 #pragma code_seg(".text$006E5070")
-int F6E5070() { return DAT_00B49B9C; }
+int GetMaxWaterPollutionLevelForUI_006E5070() { return DAT_00B49B9C; }
 #pragma code_seg()

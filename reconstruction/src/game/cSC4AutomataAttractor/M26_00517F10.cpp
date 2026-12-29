@@ -3,8 +3,8 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-bool __fastcall FUN_00517ed0(int arg1);
-int __fastcall FUN_00517f10(int *arg1);
+bool __fastcall IsFull_00517ED0(int arg1);
+int __fastcall Release_00517F10(int *arg1);
 void __fastcall FUN_00517f40(int arg1, int _edx, int *arg2);
 int FUN_005180e0(...);
 int FUN_005181f0(...);
@@ -93,7 +93,7 @@ extern undefined PTR_PTR_00a8298c;
 extern undefined PTR_thunk_FUN_00514f60_00a95e48;
 extern undefined PTR_thunk_FUN_00514f60_00a95f00;
 
-bool __fastcall FUN_00517ed0(int arg1);
+bool __fastcall IsFull_00517ED0(int arg1);
 void __fastcall FUN_00517f40(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_00518230(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_00518270(int arg1, int _edx, int *arg2);
@@ -114,7 +114,7 @@ void __fastcall FUN_00519340(int *arg1);
 void  FUN_0051a6f0();
 
 #pragma code_seg(".text$00517F10")
-int __fastcall FUN_00517f10(int *arg1)
+int __fastcall Release_00517F10(int *arg1)
 {
   int i1;
   

@@ -27,10 +27,10 @@ struct T658_00658040
     float f36c;
     Cell658_00658040 *FUN_00633220_00658040(int a);
     void FUN_006360c0_00658040(int a);
-    void FUN_00658040(int a);
+    void InsertRangeConstraintsForCell(int a);
 };
 #pragma code_seg(".text$00658040")
-void T658_00658040::FUN_00658040(int a)
+void T658_00658040::InsertRangeConstraintsForCell(int a)
 {
     Cell658_00658040 *c = FUN_00633220_00658040(a);
     if (!c)

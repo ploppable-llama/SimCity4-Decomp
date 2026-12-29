@@ -12,7 +12,7 @@ struct cGZDrawContext_0082CC60 {
     virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
     virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
     virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
-    virtual void vfn_0xb0(); virtual void DrawPrims(int type, const float* verts, int count);
+    virtual void vfn_0xb0(); virtual void DrawNoTransform(int type, const float* verts, int count);
     void DrawEllipses(const float* rects, int count);
 };
 #pragma code_seg(".text$0082CC60")
@@ -50,7 +50,7 @@ void cGZDrawContext_0082CC60::DrawEllipses(const float* rects, int count)
         out[30] = cx + rx; out[31] = cy;
         out += 32;
     }
-    DrawPrims(2, v.begin(), v.size() / 2);
+    DrawNoTransform(2, v.begin(), v.size() / 2);
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6

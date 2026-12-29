@@ -12,7 +12,7 @@ struct cGZMessage
     virtual void v40_0071DC90(); virtual void v44_0071DC90(); virtual void v48_0071DC90(); virtual void v4c_0071DC90(); virtual void v50_0071DC90(); virtual void v54_0071DC90(); virtual void v58_0071DC90(); virtual void v5c_0071DC90();
     virtual void v60_0071DC90(); virtual void v64_0071DC90(); virtual void v68_0071DC90(); virtual void v6c_0071DC90(); virtual void v70_0071DC90(); virtual void v74_0071DC90(); virtual void v78_0071DC90(); virtual void v7c_0071DC90();
     virtual void v80_0071DC90();
-    virtual void SetVoid2(void *);
+    virtual void SetIGZUnknown(void *);
 };
 struct cRZMessage2Standard_0071DC90 : cGZMessage
 {
@@ -23,7 +23,7 @@ struct cRZMessage2Standard_0071DC90 : cGZMessage
 struct cIGZMessageServer_0071DC90
 {
     virtual void v00_0071DC90(); virtual void v04_0071DC90(); virtual void v08_0071DC90(); virtual void v0c_0071DC90();
-    virtual void MessageSend(cGZMessage *, int);
+    virtual void MessagePost(cGZMessage *, int);
 };
 struct TimeArg_0071DC90 { __int64 deadline; };
 __int64 ReadTimeStamp_0071DC90();
@@ -110,8 +110,8 @@ bool Sim_0071DC90::Run(TimeArg_0071DC90 *arg)
                 m->AddRef();
                 m->SetType(0x2c06ba82);
                 m->SetVoid1(this);
-                m->SetVoid2(this);
-                server->MessageSend(m, 0);
+                m->SetIGZUnknown(this);
+                server->MessagePost(m, 0);
                 m->Release();
                 return true;
             }

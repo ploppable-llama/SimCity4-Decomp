@@ -315,7 +315,7 @@ uint FUN_005e55e0();
 uint FUN_005e5620();
 uint FUN_005e8c40();
 uint FUN_005e8d60();
-uint FUN_005e9010();
+uint PostOccupantMessage_005E9010();
 uint FUN_005e9220();
 uint FUN_005fd990();
 uint FUN_005ff280();

@@ -55,7 +55,7 @@ undefined4 * __fastcall FUN_00748e90(undefined4 *arg1, int _edx, undefined4 *arg
 undefined4 * __fastcall FUN_00749040(undefined4 *arg1, int _edx, undefined4 *arg2);
 int FUN_007490b0(...);
 uint __fastcall FUN_00749130(int arg1, int _edx, uint arg2, int *arg3);
-void __fastcall FUN_00749540(int arg1);
+void __fastcall DoPostCityInit_00749540(int arg1);
 int FUN_00749660(...);
 int FUN_00749850(...);
 int FUN_00749a00(...);
@@ -182,7 +182,7 @@ void __fastcall FUN_00748c90(int *arg1, int _edx, int *arg2, int arg3);
 undefined4 * __fastcall FUN_00748e90(undefined4 *arg1, int _edx, undefined4 *arg2);
 undefined4 * __fastcall FUN_00749040(undefined4 *arg1, int _edx, undefined4 *arg2);
 uint __fastcall FUN_00749130(int arg1, int _edx, uint arg2, int *arg3);
-void __fastcall FUN_00749540(int arg1);
+void __fastcall DoPostCityInit_00749540(int arg1);
 
 // The part of the water simulation grid that 00744DE0 and 00747720 use (names inferred, offsets from the binary).
 struct sWaterCell { float level; char pad_0x04[0x20]; };

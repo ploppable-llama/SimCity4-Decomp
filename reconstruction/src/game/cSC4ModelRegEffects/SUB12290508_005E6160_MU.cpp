@@ -187,11 +187,11 @@ public:
 	virtual uint32_t Release();
 	virtual void Start(int mode);                              // +0x0c
 	virtual void Stop(int mode);                               // +0x10
-	virtual bool IsRunning();                                  // +0x14
+	virtual bool IsStarted();                                  // +0x14
 	SLOT(0x18) SLOT(0x1c)
-	virtual void SetTransform(const cS3DTransform_005E6160 &transform); // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_005E6160 &transform); // +0x20
 	SLOT(0x24) SLOT(0x28)
-	virtual void SetParameter(int id, const cS3DVector3_005E6160 *values, int count);   // +0x2c
+	virtual void SetVectorParams(int id, const cS3DVector3_005E6160 *values, int count);   // +0x2c
 };
 // the interface with the ID 0xA818EDD8 of an animated model; the reference count lies in a virtual base
 class cIS3DModelInstanceAnimated_005E6160 : public virtual cIUnknownBase_005E6160
@@ -251,7 +251,7 @@ bool cSC4ModelRegEffects_005E6160::UpdateTransforms()
 		std::map<cRZString, tModelEffect_005E6160>::iterator it = mEffects.begin();
 		while (it != mEffects.end())   // while loop as in 005E7580 and 005E75F0
 		{
-			if (it->second.effect && it->second.effect->IsRunning())
+			if (it->second.effect && it->second.effect->IsStarted())
 			{
 				cS3DTransform_005E6160 local;
 				if (it->second.track)
@@ -264,7 +264,7 @@ bool cSC4ModelRegEffects_005E6160::UpdateTransforms()
 					}
 				}
 				cS3DTransform_005E6160 world(modelTransform * local);
-				it->second.effect->SetTransform(world);
+				it->second.effect->SetSourceTransform(world);
 			}
 			++it;
 		}

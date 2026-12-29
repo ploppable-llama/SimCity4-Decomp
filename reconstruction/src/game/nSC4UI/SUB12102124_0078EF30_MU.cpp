@@ -35,7 +35,7 @@ struct cIGZPersistResourceManager_0078EF30 : cIGZUnknown {
     virtual void v10_0078EF30(); virtual void v14_0078EF30(); virtual void v18_0078EF30(); virtual void v1c_0078EF30(); virtual void v20_0078EF30();
     virtual void v24_0078EF30(); virtual void v28_0078EF30(); virtual void v2c_0078EF30(); virtual void v30_0078EF30(); virtual void v34_0078EF30();
     virtual void v38_0078EF30(); virtual void v3c_0078EF30(); virtual void v40_0078EF30();
-    virtual int GetKeyList(cIGZPersistResourceKeyList_0078EF30** out, const KeyFilter_0078EF30* f); // 0x44
+    virtual int GetAvailableResourceList(cIGZPersistResourceKeyList_0078EF30** out, const KeyFilter_0078EF30* f); // 0x44
 };
 struct OrderPair_0078EF30 { uint32_t order; Item_0078EF30* item; };
 struct OrderNode_0078EF30;
@@ -63,7 +63,7 @@ void FUN_0078ef30_0078EF30(OrderMap_0078EF30* out, ArSource_0078EF30* src, uint3
         f.a = 0;
         f.vt = PTR_FUN_00a8d440_0078EF30;
         f.type = 0x6534284a;
-        if (rm->GetKeyList(&list, &f)) {
+        if (rm->GetAvailableResourceList(&list, &f)) {
             uint32_t n = list->Size();
             for (uint32_t i = 0; i < n; i++) {
                 AutoRef_0078EF30<Ex_0078EF30> ex;

@@ -147,7 +147,7 @@ public:
 	virtual void vfn_0x98_00793810();
 	virtual void vfn_0x9c_00793810();
 	virtual void vfn_0xa0_00793810();
-	virtual int GetWidth();   // 0xa4
+	virtual int GetW();   // 0xa4
 };
 class cIGZWinHTML_00793810_00793810 : public cIGZUnknown
 {
@@ -191,7 +191,7 @@ void cSC4WinAdviceList_00793810_00793810::RebuildHTML(bool keepScrollPosition)
 	long scrollX, scrollY;
 	if (keepScrollPosition)
 		htmlWindow->GetScrollPosition(&scrollX, &scrollY);
-	int width = htmlWindow->AsGZWin()->GetWidth() - 0x3d;
+	int width = htmlWindow->AsGZWin()->GetW() - 0x3d;
 	cRZString nextCell;
 	nextCell.Sprintf("</TD><TD WIDTH=\"%d\">", width);
 	cRZString unused;   // allocated and freed in the original, never read

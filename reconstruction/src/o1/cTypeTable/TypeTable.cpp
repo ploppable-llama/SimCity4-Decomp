@@ -1,7 +1,7 @@
 // flags: o1
 // A reference-counted type-table object (inferred name cSndTypeTable; vtable
 // 0x00AD2790, size 0x38): a hash table of id -> value at +0xC and a name at +0x24.
-// (f182: replacement copy of src/o1/TypeTable.cpp adding Slot10, 0x00939C7B.)
+// (f182: replacement copy of src/o1/TypeTable.cpp adding SetFilename, 0x00939C7B.)
 #include <string>
 #include "gzcom.h"
 #include "cIGZString.h"
@@ -114,7 +114,7 @@ public:
 	virtual bool SetInfo(unsigned a, unsigned b);
 	virtual bool Store(unsigned key, unsigned val);
 	virtual ~cTypeTable() {}
-	virtual void Slot10(void *p);
+	virtual void SetFilename(void *p);
 protected:
 	int32_t refCount;
 	uint32_t f8;
@@ -182,7 +182,7 @@ bool cTypeTable::Store(unsigned key, unsigned val)
 }
 
 #pragma code_seg(".text$00939C7B")
-void cTypeTable::Slot10(void *p)
+void cTypeTable::SetFilename(void *p)
 {
 	cRZString &n = *(cRZString *)&name;
 	n.Copy(*(cIGZString *)p);

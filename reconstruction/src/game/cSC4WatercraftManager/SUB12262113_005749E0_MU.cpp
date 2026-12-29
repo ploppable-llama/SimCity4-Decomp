@@ -18,9 +18,9 @@ class cIGZIStream_005749E0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_005749E0(); virtual void vfn_0x10_005749E0(); virtual void vfn_0x14_005749E0();
-	virtual bool GetInt16(int16_t &value);       // +0x18
+	virtual bool GetSint16(int16_t &value);       // +0x18
 	virtual bool GetUint16(uint16_t &value);     // +0x1c
-	virtual bool GetInt32(int32_t &value);       // +0x20
+	virtual bool GetSint32(int32_t &value);       // +0x20
 	virtual void vfn_0x24_005749E0(); virtual void vfn_0x28_005749E0(); virtual void vfn_0x2c_005749E0();
 	virtual void vfn_0x30_005749E0(); virtual void vfn_0x34_005749E0(); virtual void vfn_0x38_005749E0(); virtual void vfn_0x3c_005749E0();
 	virtual void vfn_0x40_005749E0(); virtual void vfn_0x44_005749E0();
@@ -134,7 +134,7 @@ bool cSC4WatercraftManager_005749E0::Read(cIGZIStream_005749E0 *stream)
 		int32_t count = 0;
 		mPending.clear();
 		mVehicles.clear();
-		stream->GetInt32(count);
+		stream->GetSint32(count);
 		for (int i = 0; i < count; ++i)
 		{
 			cISC4Occupant_005749E0 *vehicle = 0;
@@ -144,7 +144,7 @@ bool cSC4WatercraftManager_005749E0::Read(cIGZIStream_005749E0 *stream)
 			mVehicles.insert(OccupantMap_005749E0::value_type(vehicle, occupant));
 		}
 		mWaterOccupants.clear();
-		stream->GetInt32(count);
+		stream->GetSint32(count);
 		for (int i = 0; i < count; ++i)
 		{
 			cISC4Occupant_005749E0 *occupant = 0;
@@ -152,7 +152,7 @@ bool cSC4WatercraftManager_005749E0::Read(cIGZIStream_005749E0 *stream)
 			mWaterOccupants.insert(OccupantMap_005749E0::value_type(occupant, cOccupantRef_005749E0()));
 		}
 		mWatercraft.clear();
-		stream->GetInt32(count);
+		stream->GetSint32(count);
 		for (int i = 0; i < count; ++i)
 		{
 			cISC4Occupant_005749E0 *vehicle = 0;
@@ -163,7 +163,7 @@ bool cSC4WatercraftManager_005749E0::Read(cIGZIStream_005749E0 *stream)
 			info.occupant = occupant;
 			int32_t legCount = 0;
 			info.path.clear();
-			stream->GetInt32(legCount);
+			stream->GetSint32(legCount);
 			for (int j = 0; j < legCount; ++j)
 			{
 				cPathLeg_005749E0 leg;
@@ -174,7 +174,7 @@ bool cSC4WatercraftManager_005749E0::Read(cIGZIStream_005749E0 *stream)
 				ReadObject_005749E0(stream, 0xe818fced, reinterpret_cast<void **>(&object), 0);
 				leg.to = object;
 				int32_t direction = -1;
-				stream->GetInt32(direction);
+				stream->GetSint32(direction);
 				switch (direction)
 				{
 					case 0:
@@ -189,8 +189,8 @@ bool cSC4WatercraftManager_005749E0::Read(cIGZIStream_005749E0 *stream)
 				stream->GetUint16(leg.endX);
 				stream->GetUint16(leg.endZ);
 				ReadBool_005749E0(stream, &leg.reversed);
-				stream->GetInt16(leg.firstIndex);
-				stream->GetInt16(leg.lastIndex);
+				stream->GetSint16(leg.firstIndex);
+				stream->GetSint16(leg.lastIndex);
 				ReadBytes_005749E0(stream, &leg.xSteps);
 				ReadBytes_005749E0(stream, &leg.zSteps);
 				cPathEntry_005749E0 entry;

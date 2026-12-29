@@ -274,7 +274,7 @@ void __fastcall FUN_0049bdd0(int *param_1);
 void __fastcall FUN_0049c3a0(int param_1);
 void __fastcall FUN_0049c480(int param_1);
 void __fastcall FUN_0049c610(int param_1);
-undefined4 __fastcall FUN_0049c8b0(int param_1);
+undefined4 __fastcall Shutdown_0049C8B0(int param_1);
 uint FUN_00407fa0();
 uint FUN_004081d0();
 uint FUN_00408420();

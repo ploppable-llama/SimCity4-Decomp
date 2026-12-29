@@ -37,7 +37,7 @@ struct Xf_0052E300 {
 struct Snd_0052E300 { V16 V16 V16 V4 V4 V4 V1 virtual void Play(u32_0052E300 id); };
 __forceinline void relAnim_0052E300(Anim_0052E300** p) { Anim_0052E300* x = *p; if (x) { *p = 0; x->Release(); } }
 struct cSC4CitySituationManager_0052E300 {
-    V4 V4 V4 V1 virtual float GetTime_0052E300();
+    V4 V4 V4 V1 virtual float GetCurrentTimeLimitSeconds_0052E300();
     char pad_0x4[0x9f4 - 4];
     void* m9f4;
     Item_0052E300** m9f8;
@@ -146,7 +146,7 @@ IVec_0052E300 v(DAT_00b227e0_0052E300, DAT_00b227e0_0052E300, DAT_00b227e0_0052E
     if (m9f4 && !busy)
     {
         {
-            float t = GetTime_0052E300();
+            float t = GetCurrentTimeLimitSeconds_0052E300();
             if (!ma99 && t >= 30.0f && t - 30.0f <= ma8c)
             {
                 ma4c->Play(0x6c32871f);

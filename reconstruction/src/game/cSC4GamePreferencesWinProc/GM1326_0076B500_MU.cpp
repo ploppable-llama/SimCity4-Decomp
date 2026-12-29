@@ -10,7 +10,7 @@ int FUN_0076a840_0076B500(...);
 int FUN_0076a9d0_0076B500(...);
 int FUN_0076ab30_0076B500(...);
 int __fastcall FUN_0076b500_0076B500(int *arg1);
-undefined4 __fastcall FUN_0076b540_0076B500(int arg1, int _edx, int *arg2, int *arg3);
+undefined4 __fastcall DoWinProcMessage_0076B540_0076B500(int arg1, int _edx, int *arg2, int *arg3);
 undefined4  FUN_0076b5d0_0076B500(undefined4 arg1, undefined4 arg2, int *arg3, undefined4 arg4);
 int FUN_0076b5f0_0076B500(...);
 undefined4 __fastcall FUN_0076b620_0076B500(int arg1);

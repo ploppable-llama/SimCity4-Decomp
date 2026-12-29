@@ -22,7 +22,7 @@ struct cISC4Automaton_0050C990_0050C990 {
     virtual int Release();
     V1
     virtual void Shutdown();
-    virtual Grp_0050C990_0050C990 *GetGroups();
+    virtual Grp_0050C990_0050C990 *AsOccupant();
     V16 V4 V4 V1 V1 V1
     virtual void SetFlag33(int, unsigned);
     V16 V16 V16 V4 V1 V1 V1
@@ -68,7 +68,7 @@ bool cSC4AutomataManager_0050C990_0050C990::RemoveAutomaton(cISC4Automaton_0050C
                 DAT_00b21b98_0050C990->Notify(a);
             for (GMap_0050C990_0050C990::const_iterator it = groups.begin(); it != groups.end(); ++it)
             {
-                if (a->GetGroups()->IsInGroup((*it).first))
+                if (a->AsOccupant()->IsInGroup((*it).first))
                 {
                     ASet_0050C990_0050C990 &s = const_cast<ASet_0050C990_0050C990 &>((*it).second);
                     if (s.count(a) > 0)

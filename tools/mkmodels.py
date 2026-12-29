@@ -29,8 +29,8 @@ UPGRADES = [
     ('cIGZWinSurface', 'virtual void Unused08() = 0; virtual void Unused09() = 0; virtual void Unused10() = 0;',
      'virtual void Unused08() = 0; virtual uint32_t GetWidth() = 0; virtual uint32_t GetHeight() = 0;   /* slots 9-10 */'),
     # (GZWinF2b tests the result and matches: the slot returns bool)
-    ('cIGZGraphicSystem', 'virtual void CreateSurface(cIGZWinSurface **surface) = 0;   // slot 3',
-     'virtual bool CreateSurface(cIGZWinSurface **surface) = 0;   // slot 3'),
+    ('cIGZGraphicSystem', 'virtual void CreateBuffer(cIGZWinSurface **surface) = 0;   // slot 3',
+     'virtual bool CreateBuffer(cIGZWinSurface **surface) = 0;   // slot 3'),
     ('cRZRect', 'char Contains(int32_t x, int32_t y) const;   // 0x00664C60',
      'char Contains(int32_t x, int32_t y) const;   // 0x00664C60\n'
      '\tchar ContainsInclusive(int32_t x, int32_t y) const;   // 0x0043FDE0'),
@@ -46,7 +46,7 @@ UPGRADES = [
      '\tvirtual cIGZKeyboard *GetKeyboard() = 0;   // slot 38\n'
      '\tvirtual void Unused39() = 0;\n'
      '\tvirtual void Unused40() = 0;\n'
-     '\tvirtual int32_t Call41(cIGZWin *win) = 0;   // slot 41\n'),
+     '\tvirtual int32_t DoModalWin(cIGZWin *win) = 0;   // slot 41\n'),
     # (d16: surface fills - 0x9D0888 matched with slot 18; cGZWinLabel::Layout
     # fills its label surface through slot 20)
     ('cIGZWinSurface', 'virtual void Unused17() = 0; virtual void Unused18() = 0; virtual void Unused19() = 0;\n'

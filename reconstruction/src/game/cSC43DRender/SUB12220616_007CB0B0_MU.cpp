@@ -49,8 +49,8 @@ class cISC4City_007CB0B0
 {
 public:
 	virtual void vfn_0x00_007CB0B0(); virtual void vfn_0x04_007CB0B0(); virtual void vfn_0x08_007CB0B0(); virtual void vfn_0x0c_007CB0B0(); virtual void vfn_0x10_007CB0B0(); virtual void vfn_0x14_007CB0B0(); virtual void vfn_0x18_007CB0B0(); virtual void vfn_0x1c_007CB0B0(); virtual void vfn_0x20_007CB0B0(); virtual void vfn_0x24_007CB0B0(); virtual void vfn_0x28_007CB0B0(); virtual void vfn_0x2c_007CB0B0(); virtual void vfn_0x30_007CB0B0(); virtual void vfn_0x34_007CB0B0(); virtual void vfn_0x38_007CB0B0(); virtual void vfn_0x3c_007CB0B0(); virtual void vfn_0x40_007CB0B0(); virtual void vfn_0x44_007CB0B0(); virtual void vfn_0x48_007CB0B0(); virtual void vfn_0x4c_007CB0B0(); virtual void vfn_0x50_007CB0B0(); virtual void vfn_0x54_007CB0B0(); virtual void vfn_0x58_007CB0B0(); virtual void vfn_0x5c_007CB0B0(); virtual void vfn_0x60_007CB0B0(); virtual void vfn_0x64_007CB0B0(); virtual void vfn_0x68_007CB0B0(); virtual void vfn_0x6c_007CB0B0(); virtual void vfn_0x70_007CB0B0(); virtual void vfn_0x74_007CB0B0(); virtual void vfn_0x78_007CB0B0(); virtual void vfn_0x7c_007CB0B0(); virtual void vfn_0x80_007CB0B0(); virtual void vfn_0x84_007CB0B0(); virtual void vfn_0x88_007CB0B0(); virtual void vfn_0x8c_007CB0B0(); virtual void vfn_0x90_007CB0B0(); virtual void vfn_0x94_007CB0B0(); virtual void vfn_0x98_007CB0B0(); virtual void vfn_0x9c_007CB0B0(); virtual void vfn_0xa0_007CB0B0(); virtual void vfn_0xa4_007CB0B0(); virtual void vfn_0xa8_007CB0B0(); virtual void vfn_0xac_007CB0B0(); virtual void vfn_0xb0_007CB0B0(); virtual void vfn_0xb4_007CB0B0(); virtual void vfn_0xb8_007CB0B0(); virtual void vfn_0xbc_007CB0B0(); virtual void vfn_0xc0_007CB0B0(); virtual void vfn_0xc4_007CB0B0(); virtual void vfn_0xc8_007CB0B0(); virtual void vfn_0xcc_007CB0B0(); virtual void vfn_0xd0_007CB0B0(); virtual void vfn_0xd4_007CB0B0(); virtual void vfn_0xd8_007CB0B0(); virtual void vfn_0xdc_007CB0B0(); virtual void vfn_0xe0_007CB0B0(); virtual void vfn_0xe4_007CB0B0(); virtual void vfn_0xe8_007CB0B0(); virtual void vfn_0xec_007CB0B0(); virtual void vfn_0xf0_007CB0B0(); virtual void vfn_0xf4_007CB0B0(); virtual void vfn_0xf8_007CB0B0(); virtual void vfn_0xfc_007CB0B0(); virtual void vfn_0x100_007CB0B0(); virtual void vfn_0x104_007CB0B0(); virtual void vfn_0x108_007CB0B0(); virtual void vfn_0x10c_007CB0B0(); virtual void vfn_0x110_007CB0B0(); virtual void vfn_0x114_007CB0B0(); virtual void vfn_0x118_007CB0B0(); virtual void vfn_0x11c_007CB0B0(); virtual void vfn_0x120_007CB0B0(); virtual void vfn_0x124_007CB0B0(); virtual void vfn_0x128_007CB0B0(); virtual void vfn_0x12c_007CB0B0(); virtual void vfn_0x130_007CB0B0(); virtual void vfn_0x134_007CB0B0(); virtual void vfn_0x138_007CB0B0(); virtual void vfn_0x13c_007CB0B0(); virtual void vfn_0x140_007CB0B0(); virtual void vfn_0x144_007CB0B0(); virtual void vfn_0x148_007CB0B0(); virtual void vfn_0x14c_007CB0B0(); virtual void vfn_0x150_007CB0B0(); virtual void vfn_0x154_007CB0B0(); virtual void vfn_0x158_007CB0B0(); virtual void vfn_0x15c_007CB0B0(); virtual void vfn_0x160_007CB0B0();
-	virtual float GetWorldWidth();                       // +0x164
-	virtual float GetWorldDepth();                       // +0x168
+	virtual float SizeX();                       // +0x164
+	virtual float SizeZ();                       // +0x168
 };
 struct cCursorLimits_007CB0B0 { char pad_0x000[0x15c]; int maxDetail; };
 struct cTerrainView_007CB0B0 { char pad_0x000[0x3dc]; bool hidden; };
@@ -64,11 +64,11 @@ class cISC43DRender_007CB0B0
 {
 public:
 	virtual void vfn_0x00_007CB0B0(); virtual void vfn_0x04_007CB0B0(); virtual void vfn_0x08_007CB0B0(); virtual void vfn_0x0c_007CB0B0(); virtual void vfn_0x10_007CB0B0(); virtual void vfn_0x14_007CB0B0(); virtual void vfn_0x18_007CB0B0(); virtual void vfn_0x1c_007CB0B0(); virtual void vfn_0x20_007CB0B0(); virtual void vfn_0x24_007CB0B0(); virtual void vfn_0x28_007CB0B0(); virtual void vfn_0x2c_007CB0B0(); virtual void vfn_0x30_007CB0B0(); virtual void vfn_0x34_007CB0B0(); virtual void vfn_0x38_007CB0B0(); virtual void vfn_0x3c_007CB0B0(); virtual void vfn_0x40_007CB0B0(); virtual void vfn_0x44_007CB0B0(); virtual void vfn_0x48_007CB0B0(); virtual void vfn_0x4c_007CB0B0();
-	virtual void Redraw_007CB0B0();                               // +0x50
+	virtual void ForceFullRedraw_007CB0B0();                               // +0x50
 	virtual void vfn_0x54_007CB0B0(); virtual void vfn_0x58_007CB0B0(); virtual void vfn_0x5c_007CB0B0(); virtual void vfn_0x60_007CB0B0(); virtual void vfn_0x64_007CB0B0(); virtual void vfn_0x68_007CB0B0(); virtual void vfn_0x6c_007CB0B0(); virtual void vfn_0x70_007CB0B0(); virtual void vfn_0x74_007CB0B0(); virtual void vfn_0x78_007CB0B0(); virtual void vfn_0x7c_007CB0B0(); virtual void vfn_0x80_007CB0B0(); virtual void vfn_0x84_007CB0B0(); virtual void vfn_0x88_007CB0B0(); virtual void vfn_0x8c_007CB0B0(); virtual void vfn_0x90_007CB0B0(); virtual void vfn_0x94_007CB0B0(); virtual void vfn_0x98_007CB0B0(); virtual void vfn_0x9c_007CB0B0(); virtual void vfn_0xa0_007CB0B0(); virtual void vfn_0xa4_007CB0B0(); virtual void vfn_0xa8_007CB0B0(); virtual void vfn_0xac_007CB0B0(); virtual void vfn_0xb0_007CB0B0(); virtual void vfn_0xb4_007CB0B0(); virtual void vfn_0xb8_007CB0B0(); virtual void vfn_0xbc_007CB0B0(); virtual void vfn_0xc0_007CB0B0(); virtual void vfn_0xc4_007CB0B0(); virtual void vfn_0xc8_007CB0B0(); virtual void vfn_0xcc_007CB0B0(); virtual void vfn_0xd0_007CB0B0(); virtual void vfn_0xd4_007CB0B0();
-	virtual void SetCursor(cIGZUnknown *cursor, bool visible);   // +0xd8
+	virtual void SetBackgroundPicture(cIGZUnknown *cursor, bool visible);   // +0xd8
 	virtual void vfn_0xdc_007CB0B0(); virtual void vfn_0xe0_007CB0B0();
-	virtual void EnableHighlight_007CB0B0(bool enable);           // +0xe4
+	virtual void SetBackingStoreEnabled_007CB0B0(bool enable);           // +0xe4
 };
 class cIGZMessageTarget2_007CB0B0 : public cIGZUnknown
 {
@@ -124,8 +124,8 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2_007CB0B0 *message)
 			cISC4City_007CB0B0 *city = gCity_007CB0B0;
 			if (city)
 			{
-				worldWidth = city->GetWorldWidth();
-				worldDepth = city->GetWorldDepth();
+				worldWidth = city->SizeX();
+				worldDepth = city->SizeZ();
 				viewport->width = worldWidth;
 				viewport->depth = worldDepth;
 			}
@@ -155,18 +155,18 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2_007CB0B0 *message)
 		}
 		break;
 	case 0xa6b79621:
-		Redraw_007CB0B0();
+		ForceFullRedraw_007CB0B0();
 		break;
 	case 0x6acb92a9:
-		Redraw_007CB0B0();
+		ForceFullRedraw_007CB0B0();
 		break;
 	case 0x8acaa95f:
 		if (cursor && cursorShape)
 		{
 			cRZAutoRefCount<cIGZUnknown> oldCursor_007CB0B0(cursor);
 			bool wasVisible = cursorVisible;
-			SetCursor(0, false);
-			SetCursor(oldCursor_007CB0B0, wasVisible);
+			SetBackgroundPicture(0, false);
+			SetBackgroundPicture(oldCursor_007CB0B0, wasVisible);
 		}
 		break;
 	case 0x870bc918:
@@ -218,7 +218,7 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2_007CB0B0 *message)
 		break;
 	case 0xc9f775bb:
 		highlight = highlightAllowed && !settings->terrain->hidden;
-		EnableHighlight_007CB0B0(viewState->detail < settings->limits->maxDetail);
+		SetBackingStoreEnabled_007CB0B0(viewState->detail < settings->limits->maxDetail);
 		break;
 	case 0xc53d10aa:
 		Resize();

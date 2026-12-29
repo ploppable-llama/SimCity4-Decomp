@@ -16,8 +16,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006B1EA0 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_006B1EA0 { cIGZAllocatorService_006B1EA0 *p; ~AllocHold_006B1EA0(); };   // 0x411870
 extern cIGZAllocatorService_006B1EA0 *DAT_00b207e4_006B1EA0;   // 0xB207E4
@@ -47,8 +47,8 @@ public:
 		}
 		return DAT_00b207e4_006B1EA0;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -76,15 +76,15 @@ public:
 	virtual class cISC4Occupant_006B1EA0 *AsOccupant();
 	virtual uint32_t GetFloraType();
 	virtual void SetFloraType(uint32_t type);
-	virtual int GetAge();
+	virtual int GetBirthDate();
 	virtual void SetBirthDate(uint32_t date);
 	virtual void vfn_0x20();
-	virtual void SetAge(int age);
+	virtual void SetLastSeedingDate(int age);
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual void SetVariant(int variant);
-	virtual void SetStaticData(cStaticFloraData_006B1EA0 *data);
+	virtual void SetOrientation(int variant);
+	virtual void SetStaticFloraData(cStaticFloraData_006B1EA0 *data);
 };
 
 class cISC4Occupant_006B1EA0
@@ -101,7 +101,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void SetPosition(const cS3DVector3_006B1EA0 *position);
 	virtual void GetBoundingBox(cS3DVector3_006B1EA0 *low, cS3DVector3_006B1EA0 *high);
-	virtual void GetCellRect(cCellRect_006B1EA0 *cells);
+	virtual void GetBoundingCityCells(cCellRect_006B1EA0 *cells);
 };
 
 class cSC4FloraOccupant_006B1EA0 : public cISC4FloraOccupant_006B1EA0, public cISC4Occupant_006B1EA0
@@ -168,7 +168,7 @@ public:
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
-	virtual uint32_t GetSimDate();
+	virtual uint32_t GetSimDateNumber();
 };
 class cISTETerrain_006B1EA0
 {
@@ -361,7 +361,7 @@ cISC4Occupant_006B1EA0 *cSC4FloraSimulator_006B1EA0::AddNewFloraOccupant(uint32_
 	flora = new cSC4FloraOccupant_006B1EA0;
 	static_cast<cISC4FloraOccupant_006B1EA0 *>(flora)->AddRef();
 	flora->SetFloraType(type);
-	flora->SetVariant(mRandom.RandomSint32RangeUniform(0, 4));
+	flora->SetOrientation(mRandom.RandomSint32RangeUniform(0, 4));
 	if (location.fY <= 0.0f)
 	{
 		float seaLevel = mTerrain->GetSeaLevel();
@@ -374,10 +374,10 @@ cISC4Occupant_006B1EA0 *cSC4FloraSimulator_006B1EA0::AddNewFloraOccupant(uint32_
 	{
 		std::map<uint32_t, cStaticFloraData_006B1EA0 *>::iterator entry = DAT_00b49050_006B1EA0.find(type);
 		if (entry != DAT_00b49050_006B1EA0.end())
-			flora->SetStaticData(entry->second);
+			flora->SetStaticFloraData(entry->second);
 		flora->SetPosition(position);
-		flora->SetBirthDate(mSimulator->GetSimDate());
-		flora->SetAge(flora->GetAge());
+		flora->SetBirthDate(mSimulator->GetSimDateNumber());
+		flora->SetLastSeedingDate(flora->GetBirthDate());
 		flora->Init();
 		if (InsertFloraOccupant(flora))
 		{
@@ -385,7 +385,7 @@ cISC4Occupant_006B1EA0 *cSC4FloraSimulator_006B1EA0::AddNewFloraOccupant(uint32_
 			if (result)
 			{
 				cCellRect_006B1EA0 cells;
-				result->GetCellRect(&cells);
+				result->GetBoundingCityCells(&cells);
 			}
 		}
 	}

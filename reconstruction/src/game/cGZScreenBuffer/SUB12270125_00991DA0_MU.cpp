@@ -38,7 +38,7 @@ public:
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	virtual bool CreateDrawContext_00991DA0(cIGZDrawContext_00991DA0 **context);   // 0x0c
+	virtual bool CreateBuffer_00991DA0(cIGZDrawContext_00991DA0 **context);   // 0x0c
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 

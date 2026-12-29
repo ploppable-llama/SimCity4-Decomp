@@ -12,8 +12,8 @@ public:
     virtual void* GetUserData_0056FA70();
     virtual bool SetSint16(short);
     virtual bool SetUint16(ushort);
-    virtual bool SetUint32(uint);
-    virtual bool SetSint32_0056FA70(int);
+    virtual bool SetSint32(uint);
+    virtual bool SetUint32_0056FA70(int);
     virtual bool SetUint64_0056FA70(void*);
     virtual bool SetSint64_0056FA70(void*);
     virtual bool SetFloat32_0056FA70(float);
@@ -47,21 +47,21 @@ int cSC4WatercraftManager_0056FA70::Write(cIGZOStream_0056FA70* s)
 {
     s->SetUint16(6);
     if (WriteBase_0056FA70(s)) {
-        s->SetUint32(map1.size());
+        s->SetSint32(map1.size());
         for (UMap_0056FA70::iterator it = map1.begin(); it != map1.end(); ++it) {
             uint k = (*it).first;
             uint v = (*it).second;
             WriteKey_0056FA70(s, k);
             WriteKey_0056FA70(s, v);
         }
-        s->SetUint32(set2.size());
+        s->SetSint32(set2.size());
         for (USet_0056FA70::const_iterator it2 = set2.begin(); it2 != set2.end(); ++it2)
             WriteKey_0056FA70(s, *it2);
-        s->SetUint32(groups.size());
+        s->SetSint32(groups.size());
         for (GroupMap_0056FA70::iterator g = groups.begin(); g != groups.end(); ++g) {
             WriteKey_0056FA70(s, (*g).first);
             WriteKey_0056FA70(s, (*g).second.val);
-            s->SetUint32((*g).second.ents.size());
+            s->SetSint32((*g).second.ents.size());
             for (std::vector<Ent_0056FA70>::iterator e = (*g).second.ents.begin(); e != (*g).second.ents.end(); ++e) {
                 WriteKey_0056FA70(s, e->a);
                 WriteKey_0056FA70(s, e->b);
@@ -70,7 +70,7 @@ int cSC4WatercraftManager_0056FA70::Write(cIGZOStream_0056FA70* s)
                 case 0: v = 0; break;
                 case 1: v = 1; break;
                 }
-                s->SetUint32(v);
+                s->SetSint32(v);
                 s->SetUint16(e->w10);
                 s->SetUint16(e->w12);
                 s->SetUint16(e->w14);

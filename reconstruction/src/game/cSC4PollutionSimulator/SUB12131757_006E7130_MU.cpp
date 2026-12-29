@@ -62,12 +62,12 @@ struct cISC4SimGrid_006E7130 {
     V1 virtual void AddRef(); virtual void Release();
     virtual void Init();
     V1 V1
-    virtual void SetId(unsigned long id);
+    virtual void SetInstanceID(unsigned long id);
     V1 V1
-    virtual void SetMode(int m);
+    virtual void SetTractSize(int m);
     V1 V1
-    virtual int GetHeight();
-    virtual int GetWidth();
+    virtual int GetTractCountX();
+    virtual int GetTractCountZ();
 };
 struct cRect_006E7130 { long l, t, r, b;
     cRect_006E7130(long a, long b_, long c, long d) : l(a), t(b_), r(c), b(d) {} };
@@ -207,8 +207,8 @@ bool cSC4PollutionSimulator_006E7130::Init()
                 m40[i] = (cISC4SimGrid_006E7130*)new PollGrid_006E7130;
                 m40[i]->AddRef();
                 m40[i]->Init();
-                m40[i]->SetMode(2);
-                m40[i]->SetId(i + 0x89d5bbf0);
+                m40[i]->SetTractSize(2);
+                m40[i]->SetInstanceID(i + 0x89d5bbf0);
             }
             if (!m50[i])
             {
@@ -216,10 +216,10 @@ bool cSC4PollutionSimulator_006E7130::Init()
                 m50[i]->AddRef();
                 m50[i]->Init();
                 if (i == 2)
-                    m50[2]->SetMode(1);
+                    m50[2]->SetTractSize(1);
                 else
-                    m50[i]->SetMode(2);
-                m50[i]->SetId(i + 0x49d5bc40);
+                    m50[i]->SetTractSize(2);
+                m50[i]->SetInstanceID(i + 0x49d5bc40);
             }
         }
         m100 = 0;
@@ -257,9 +257,9 @@ bool cSC4PollutionSimulator_006E7130::Init()
         m130 = 0;
         m120 = 0;
         mfc = m74.size();
-        m1d4 = (m40[0]->GetWidth() * m40[0]->GetHeight()) / (gB49b90_006E7130 >> 1);
+        m1d4 = (m40[0]->GetTractCountZ() * m40[0]->GetTractCountX()) / (gB49b90_006E7130 >> 1);
         m1d8.SetShuffle(false);
-        m1d8.SetRect(cRect_006E7130(0, 0, m40[0]->GetHeight() - 1, m40[0]->GetWidth() - 1));
+        m1d8.SetRect(cRect_006E7130(0, 0, m40[0]->GetTractCountX() - 1, m40[0]->GetTractCountZ() - 1));
         m1d8.Reset(true);
         long x, z;
         m1d8.GetNext(&x, &z);

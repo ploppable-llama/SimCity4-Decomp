@@ -3,7 +3,7 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-float10 __fastcall FUN_005fd640(int arg1);
+float10 __fastcall AsFloat64_005FD640(int arg1);
 void  FUN_005fd650();
 int FUN_005fd690(...);
 void  FUN_005fd6b0();
@@ -16,7 +16,7 @@ void  FUN_005fd8f0();
 int * __fastcall FUN_005fd920(int *arg1);
 bool __fastcall FUN_005fd990(int arg1, int _edx, int *arg2);
 int FUN_005fd9f0(...);
-void __fastcall FUN_005fda50(int arg1, int _edx, code *arg2, undefined4 arg3);
+void __fastcall EnumProperties_005FDA50(int arg1, int _edx, code *arg2, undefined4 arg3);
 void __fastcall FUN_005fda80(int arg1, int _edx, code *arg2, code *arg3, undefined4 arg4);
 int FUN_005fdcf0(...);
 int FUN_005fdd40(...);

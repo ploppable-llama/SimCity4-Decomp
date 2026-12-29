@@ -41,7 +41,7 @@ int FUN_0066a940(...);
 uint  FUN_0066a9e0(int arg1, undefined4 arg2);
 int FUN_0066aa00(...);
 int FUN_0066b110(...);
-uint __fastcall FUN_0066b160(int *arg1, int _edx, int arg2, undefined4 arg3);
+uint __fastcall GZOnCommand_0066B160(int *arg1, int _edx, int arg2, undefined4 arg3);
 int FUN_0066b190(...);
 void __fastcall FUN_0066b1d0(int *arg1);
 void __fastcall FUN_0066b220(int arg1, int _edx, int *arg2);

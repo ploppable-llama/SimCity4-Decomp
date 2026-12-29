@@ -16,12 +16,12 @@ struct cISC4NetworkOccupant_006258C0
 {
 	virtual void vfn_0x00_006258C0(); virtual void vfn_0x04_006258C0(); virtual void vfn_0x08_006258C0(); virtual void vfn_0x0c_006258C0(); virtual void vfn_0x10_006258C0();
 	virtual void vfn_0x14_006258C0(); virtual void vfn_0x18_006258C0(); virtual void vfn_0x1c_006258C0();
-	virtual bool HasFlag(uint32_t flag);                              // +0x20
+	virtual bool HasNetworkFlag(uint32_t flag);                              // +0x20
 	virtual void vfn_0x24_006258C0();
-	virtual void SetFlag(uint32_t flag);                              // +0x28
-	virtual void ClearFlag(uint32_t flag);                            // +0x2c
+	virtual void SetNetworkFlag(uint32_t flag);                              // +0x28
+	virtual void ClearNetworkFlag(uint32_t flag);                            // +0x2c
 	virtual void vfn_0x30_006258C0();
-	virtual bool GetPieceIds(uint32_t *first, uint32_t *second);      // +0x34
+	virtual bool GetConnectionNodeEdgeTypes(uint32_t *first, uint32_t *second);      // +0x34
 	virtual void vfn_0x38_006258C0();
 	virtual int vfn_0x3c();
 	virtual void vfn_0x40_006258C0(); virtual void vfn_0x44_006258C0(); virtual void vfn_0x48_006258C0(); virtual void vfn_0x4c_006258C0();
@@ -29,10 +29,10 @@ struct cISC4NetworkOccupant_006258C0
 	virtual void vfn_0x54(); virtual void vfn_0x58_006258C0(); virtual void vfn_0x5c_006258C0(); virtual void vfn_0x60_006258C0(); virtual void vfn_0x64_006258C0();
 	virtual uint8_t vfn_0x68();
 	virtual void vfn_0x6c_006258C0(); virtual void vfn_0x70_006258C0(); virtual void vfn_0x74_006258C0();
-	virtual void SetPiece(uint32_t pieceId, uint8_t rotation);            // +0x78
+	virtual void SetQuadDraw(uint32_t pieceId, uint8_t rotation);            // +0x78
 	virtual void vfn_0x7c_006258C0(); virtual void vfn_0x80_006258C0(); virtual void vfn_0x84_006258C0(); virtual void vfn_0x88_006258C0(); virtual void vfn_0x8c_006258C0();
 	virtual void vfn_0x90_006258C0();
-	virtual void SetNetworkValue(int network, uint32_t value);        // +0x94
+	virtual void SetEdgeTypesFlag(int network, uint32_t value);        // +0x94
 	virtual void vfn_0x98_006258C0(); virtual void vfn_0x9c_006258C0(); virtual void vfn_0xa0_006258C0(); virtual void vfn_0xa4_006258C0(); virtual void vfn_0xa8_006258C0();
 	virtual void vfn_0xac_006258C0(); virtual void vfn_0xb0_006258C0(); virtual void vfn_0xb4_006258C0(); virtual void vfn_0xb8_006258C0(); virtual void vfn_0xbc_006258C0();
 	virtual int vfn_0xc0();
@@ -201,7 +201,7 @@ void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolved
 			{
 				cISC4NetworkOccupant_006258C0 *occupant = info->occupant;
 				info->b0x51 = true;
-				if (occupant && occupant->HasFlag(0x200000))
+				if (occupant && occupant->HasNetworkFlag(0x200000))
 				{
 					uint32_t value = 0;
 					bool released = false;
@@ -211,7 +211,7 @@ void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolved
 						if (info->networkFlags & gNetworkFlags_006258C0[network])
 						{
 							value = info->edgeFlags[network];
-							occupant->SetNetworkValue(network, value);
+							occupant->SetEdgeTypesFlag(network, value);
 							cGZPersistResourceKey key;
 							key.type = 0x6534284a;
 							key.group = gNetworkTypes_006258C0[network].resourceGroup;
@@ -226,11 +226,11 @@ void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolved
 						}
 					}
 					uint32_t firstId, secondId;
-					bool same = occupant->GetPieceIds(&firstId, &secondId) && value == secondId;
-					occupant->SetPiece(cell->pieceId, occupant->vfn_0x3c() ? occupant->vfn_0x68() : cell->rotation);
-					occupant->SetFlag(0x8000000);
-					occupant->ClearFlag(0x2000000);
-					occupant->ClearFlag(0x4000000);
+					bool same = occupant->GetConnectionNodeEdgeTypes(&firstId, &secondId) && value == secondId;
+					occupant->SetQuadDraw(cell->pieceId, occupant->vfn_0x3c() ? occupant->vfn_0x68() : cell->rotation);
+					occupant->SetNetworkFlag(0x8000000);
+					occupant->ClearNetworkFlag(0x2000000);
+					occupant->ClearNetworkFlag(0x4000000);
 					if (!occupant->vfn_0x3c())
 					{
 						if (released)
@@ -243,7 +243,7 @@ void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolved
 					OccupantManager_006258C0()->vfn_0x50(occupant->vfn_0xc0(), 0);
 					occupant->vfn_0x50(same);
 				}
-				else if (occupant && occupant->HasFlag(0x400000))
+				else if (occupant && occupant->HasNetworkFlag(0x400000))
 				{
 					if (info->HasNetwork(10))
 					{

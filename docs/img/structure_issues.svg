@@ -42,9 +42,9 @@
 <circle cx='698.1' cy='161.4' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-26: 80,143 issues in 24,426 functions</title></circle>
 <circle cx='725.4' cy='146.1' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-27: 89,230 issues in 25,779 functions</title></circle>
 <circle cx='752.7' cy='144.6' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-28: 90,090 issues in 25,924 functions</title></circle>
-<circle cx='780.0' cy='144.1' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-29: 90,401 issues in 25,968 functions</title></circle>
+<circle cx='780.0' cy='144.1' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-29: 90,402 issues in 25,968 functions</title></circle>
 <circle cx='780.0' cy='144.1' r='4' fill='#3b8eea'/>
-<text x='770.0' y='181.4' fill='#8b949e' text-anchor='end' font-weight='600'>90,401 counted</text>
+<text x='770.0' y='181.4' fill='#8b949e' text-anchor='end' font-weight='600'>90,402 counted</text>
 <path d='M752.7 86.5 V68.5 M746.7 86.5 h12 M746.7 68.5 h12' stroke='#e07b39' stroke-width='2' fill='none'/>
 <path d='M752.7 73.0 l6 6 l-6 6 l-6 -6 Z' fill='#e07b39'><title>2026-12-28: about 129,000, of which 39,000 estimated (35,000-45,000)</title></path>
 <text x='738.7' y='83.0' fill='#8b949e' text-anchor='end' font-weight='600'>about 129,000 in all (estimate)</text>

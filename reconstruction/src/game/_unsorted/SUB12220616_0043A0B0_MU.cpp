@@ -194,10 +194,10 @@ class cIGZWin
 {
 public:
 	SLOT4_0043A0B0(0) SLOT4_0043A0B0(1) SLOT4_0043A0B0(2) SLOT4_0043A0B0(3) SLOT4_0043A0B0(4) SLOT4_0043A0B0(5) SLOT4_0043A0B0(6) SLOT4_0043A0B0(7) SLOT4_0043A0B0(8) SLOT4_0043A0B0(9) SLOT4_0043A0B0(a) SLOT4_0043A0B0(b) SLOT4_0043A0B0(c) SLOT4_0043A0B0(d)
-	virtual void MoveTo(int x, int y);               // +0xe0
+	virtual void GZWinMoveTo(int x, int y);               // +0xe0
 	SLOT_0043A0B0(e4) SLOT_0043A0B0(e8) SLOT_0043A0B0(ec) SLOT4_0043A0B0(f) SLOT4_0043A0B0(10) SLOT_0043A0B0(110)
-	virtual void Show();                             // +0x114
-	virtual void Hide();                             // +0x118
+	virtual void ShowWindow();                             // +0x114
+	virtual void HideWindow();                             // +0x118
 };
 class cIGZWinOwner_0043A0B0                                   // window implementation with an embedded cIGZWin
 {
@@ -386,9 +386,9 @@ bool cSC4ViewInputControl_0043A0B0::OnMouseMove(int x, int y, uint32_t modifiers
 			ready = lot->vfn_0x84() == 3;
 		if (ready)
 		{
-			invalidCursor->Hide();
-			validCursor->AsWin()->MoveTo(x - cursorOffsetX, y - cursorOffsetY);
-			validCursor->AsWin()->Show();
+			invalidCursor->HideWindow();
+			validCursor->AsWin()->GZWinMoveTo(x - cursorOffsetX, y - cursorOffsetY);
+			validCursor->AsWin()->ShowWindow();
 			if (highlighted)
 			{
 				highlighted->AsOccupant()->SetHighlight(oldHighlight, 0);
@@ -440,15 +440,15 @@ bool cSC4ViewInputControl_0043A0B0::OnMouseMove(int x, int y, uint32_t modifiers
 			text.Sprintf("%s\n%s", firstText.c_str(), secondText.c_str());
 			callout->SetText(text);
 			callout->PointAt(cRZPoint(x + 1, y));
-			callout->AsWin()->Show();
+			callout->AsWin()->ShowWindow();
 			return true;
 		}
 	}
-	validCursor->AsWin()->Hide();
-	invalidCursor->MoveTo(x - cursorOffsetX, y - cursorOffsetY);
-	invalidCursor->Show();
+	validCursor->AsWin()->HideWindow();
+	invalidCursor->GZWinMoveTo(x - cursorOffsetX, y - cursorOffsetY);
+	invalidCursor->ShowWindow();
 	if (callout)
-		callout->AsWin()->Hide();
+		callout->AsWin()->HideWindow();
 	if (highlighted)
 	{
 		highlighted->AsOccupant()->SetHighlight(oldHighlight, 0);

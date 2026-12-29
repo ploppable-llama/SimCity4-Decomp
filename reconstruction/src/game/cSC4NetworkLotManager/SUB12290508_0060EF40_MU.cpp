@@ -54,8 +54,8 @@ public:
 	virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148();
 	virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160();
 	virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual int GetCellCountX();                         // +0x174
-	virtual int GetCellCountZ();                         // +0x178
+	virtual int CellCountX();                         // +0x174
+	virtual int CellCountZ();                         // +0x178
 };
 extern cISC4City_0060EF40 *DAT_00b43cec_0060EF40;
 extern const int kSideStepX_00AA7858_0060EF40[4];
@@ -101,7 +101,7 @@ void cSC4NetworkLotManager_0060EF40::UpdateGroup(int x, int z)
 	tCellSet_0060EF40 other;
 	std::vector<int> zoneTypeCounts(16);
 	std::vector<int> wealthCounts(4);
-	cSC4CellRect_0060EF40 city(0, 0, DAT_00b43cec_0060EF40->GetCellCountX(), DAT_00b43cec_0060EF40->GetCellCountZ());
+	cSC4CellRect_0060EF40 city(0, 0, DAT_00b43cec_0060EF40->CellCountX(), DAT_00b43cec_0060EF40->CellCountZ());
 	cISC4NetworkOccupant_0060EF40 *firstTile = network->FindNetworkTile(x, z, 0x40, true);
 	if (!firstTile)
 		return;

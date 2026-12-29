@@ -352,7 +352,7 @@ uint FUN_0081e7d0(...);
 uint FUN_008215d0(...);
 uint FUN_00821630(...);
 uint FUN_008216c0(...);
-uint FUN_008216d0(...);
+uint GetMonopolyUse_008216D0(...);
 uint FUN_00821c60(...);
 uint FUN_00823660(...);
 uint FUN_00823860(...);

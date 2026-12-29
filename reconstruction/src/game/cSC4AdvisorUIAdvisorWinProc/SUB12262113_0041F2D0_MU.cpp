@@ -110,7 +110,7 @@ public:
 	virtual void vfn_0x20_0041F2D0();
 	virtual void vfn_0x24_0041F2D0();
 	virtual void vfn_0x28_0041F2D0();
-	virtual cIGZWin *GetMainWindow();   // 0x2c
+	virtual cIGZWin *GetParentWin();   // 0x2c
 	virtual void vfn_0x30_0041F2D0();
 	virtual void vfn_0x34_0041F2D0();
 	virtual void vfn_0x38_0041F2D0();
@@ -134,9 +134,9 @@ public:
 	virtual void vfn_0x80_0041F2D0();
 	virtual void vfn_0x84_0041F2D0();
 	virtual void vfn_0x88_0041F2D0();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90_0041F2D0();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **ppv);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **ppv);   // 0x94
 	virtual void vfn_0x98_0041F2D0();
 	virtual void vfn_0x9c_0041F2D0();
 	virtual void vfn_0xa0_0041F2D0();
@@ -184,9 +184,9 @@ public:
 	virtual void vfn_0x0c_0041F2D0();
 	virtual void vfn_0x10_0041F2D0();
 	virtual void vfn_0x14_0041F2D0();
-	virtual const cIGZString *GetTitle();   // 0x18
+	virtual const cIGZString *GetName();   // 0x18
 	virtual void vfn_0x1c_0041F2D0();
-	virtual const cIGZString *GetName();   // 0x20
+	virtual const cIGZString *GetPersonalName();   // 0x20
 };
 class cISC4AdvisorSystem_0041F2D0
 {
@@ -318,8 +318,8 @@ void cSC4AdvisorUIAdvisorWinProc_0041F2D0::SetIndividualAdvisorWindow(int id)
 	if (index < 7)
 	{
 		cISC4AdvisorSystem_0041F2D0 *system = DAT_00b43cec_0041F2D0->GetAdvisorSystem();
-		cIGZWin *main = mainWindow->AsIGZWin()->GetMainWindow();
-		cIGZWin *window = main->GetChildWindowFromID(0x6a15c767);
+		cIGZWin *main = mainWindow->AsIGZWin()->GetParentWin();
+		cIGZWin *window = main->GetChildWindowFromIDRecursive(0x6a15c767);
 		ClearMessages_0041F2D0();
 		advisor = system->GetAdvisor(id);
 		advisorID = id;
@@ -328,25 +328,25 @@ void cSC4AdvisorUIAdvisorWinProc_0041F2D0::SetIndividualAdvisorWindow(int id)
 			window->SetFlag(1, false);
 		if (largeWindow)
 		{
-			window = main->GetChildWindowFromID(0x2a1d96b1);
+			window = main->GetChildWindowFromIDRecursive(0x2a1d96b1);
 			windowMode = 2;
 			if (!textCtrl)
-				window->GetChildAs(0x100101, 0xca1492a2, textCtrl.AsPPVoid());
+				window->GetChildAsRecursive(0x100101, 0xca1492a2, textCtrl.AsPPVoid());
 			SetAdvisorButton_0041F2D0(advisorID, 0xaa1d97df);
 		}
 		else
 		{
-			window = main->GetChildWindowFromID(0xaa15ef06);
+			window = main->GetChildWindowFromIDRecursive(0xaa15ef06);
 			windowMode = 1;
 			if (!textCtrl)
-				window->GetChildAs(0x100100, 0xca1492a2, textCtrl.AsPPVoid());
+				window->GetChildAsRecursive(0x100100, 0xca1492a2, textCtrl.AsPPVoid());
 			SetAdvisorButton_0041F2D0(id, 0xea15efc7);
 		}
 		if (window)
 			window->SetFlag(1, true);
-		cRZString caption(cRZString(*advisor->GetTitle()) + " - " + cRZString(*advisor->GetName()));
-		main->GetChildWindowFromID(0x2a15f5e8)->SetCaption(caption);
-		main->GetChildWindowFromID(0xea1d980d)->SetCaption(caption);
+		cRZString caption(cRZString(*advisor->GetName()) + " - " + cRZString(*advisor->GetPersonalName()));
+		main->GetChildWindowFromIDRecursive(0x2a15f5e8)->SetCaption(caption);
+		main->GetChildWindowFromIDRecursive(0xea1d980d)->SetCaption(caption);
 		window->SetCaption(caption);
 		CollectMessages_0041F2D0(advisor);
 		updateBodyTextCtrl_0041F2D0();

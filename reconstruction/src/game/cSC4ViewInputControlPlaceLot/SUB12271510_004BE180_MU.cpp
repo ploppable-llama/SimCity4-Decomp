@@ -103,7 +103,7 @@ class cISC4OccupantManager_004BE180
 {
 public:
 	VFN4_004BE180(0x00) VFN4_004BE180(0x01) VFN4_004BE180(0x02) VFN4_004BE180(0x03) VFN4_004BE180(0x04) VFN4_004BE180(0x05)
-	virtual void UpdateOccupant(cISC4Occupant_004BE180 *occupant, int flag);   // +0x60
+	virtual void MoveOccupant(cISC4Occupant_004BE180 *occupant, int flag);   // +0x60
 };
 extern cISC4OccupantManager_004BE180 *DAT_00b43d0c_004BE180;
 extern cISC4PropManager_004BE180 *DAT_00b43d10_004BE180;
@@ -174,7 +174,7 @@ void cSC4ViewInputControlPlaceObject_004BE180::ShowPreview(const cS3DVector3_004
 				mObject->SetOrientation(objectOrientation);
 				objectOccupant->PostOccupantMessage(0x99ef1145, 0);
 			}
-			render->UpdateOccupant(objectOccupant, 1);
+			render->MoveOccupant(objectOccupant, 1);
 		}
 	}
 	else if (objectOccupant->IsFlagSet(1))
@@ -243,7 +243,7 @@ void cSC4ViewInputControlPlaceObject_004BE180::ShowPreview(const cS3DVector3_004
 					object->SetOrientation(orientation);
 					occupant->PostOccupantMessage(0x99ef1145, 0);
 				}
-				render->UpdateOccupant(occupant, 1);
+				render->MoveOccupant(occupant, 1);
 			}
 		}
 		else if (occupant->IsFlagSet(1))

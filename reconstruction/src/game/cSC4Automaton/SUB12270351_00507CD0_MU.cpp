@@ -41,7 +41,7 @@ struct cSC4AutomatonBase_00507CD0_00507CD0
     virtual void vfn_0xd0_00507CD0();
     virtual void vfn_0xd4_00507CD0();
     virtual void vfn_0xd8_00507CD0(); virtual void vfn_0xdc_00507CD0(); virtual void vfn_0xe0_00507CD0();
-    virtual AutomatonController_00507CD0_00507CD0 *GetController_00507CD0(int kind);
+    virtual AutomatonController_00507CD0_00507CD0 *FindState_00507CD0(int kind);
     char pad_0x04[0x34];
 };
 struct cIGZMessageTarget2_00507CD0 { virtual bool DoMessage(cIGZMessage2_00507CD0 *message); };
@@ -59,7 +59,7 @@ bool cSC4Automaton_00507CD0_00507CD0::DoMessage(cIGZMessage2_00507CD0 *message)
         unsigned state = standard->GetData2();
         if (state >= 2 && state <= 3)
         {
-            AutomatonController_00507CD0_00507CD0 *controller = GetController_00507CD0(0x34);
+            AutomatonController_00507CD0_00507CD0 *controller = FindState_00507CD0(0x34);
             if (controller != 0)
             {
                 cIGZUnknown *sender = standard->GetVoid1();

@@ -182,7 +182,7 @@ class cISC4EffectsManager_0062D450
 public:
 	virtual void vfn_0x00_0062D450(); virtual void vfn_0x04_0062D450(); virtual void vfn_0x08_0062D450(); virtual void vfn_0x0c_0062D450(); virtual void vfn_0x10_0062D450(); virtual void vfn_0x14_0062D450();
 	virtual void vfn_0x18_0062D450();
-	virtual bool GetEffect(const char *name, void **effect);           // +0x1c
+	virtual bool CreateVisualEffect(const char *name, void **effect);           // +0x1c
 };
 
 class cISTETerrain_0062D450
@@ -213,7 +213,7 @@ public:
 	virtual void vfn_0x14_0062D450(); virtual void vfn_0x18_0062D450(); virtual void vfn_0x1c_0062D450(); virtual void vfn_0x20_0062D450(); virtual void vfn_0x24_0062D450(); virtual void vfn_0x28_0062D450();
 	virtual void vfn_0x2c_0062D450(); virtual void vfn_0x30_0062D450(); virtual void vfn_0x34_0062D450(); virtual void vfn_0x38_0062D450(); virtual void vfn_0x3c_0062D450(); virtual void vfn_0x40_0062D450();
 	virtual void vfn_0x44_0062D450(); virtual void vfn_0x48_0062D450(); virtual void vfn_0x4c_0062D450();
-	virtual uint32_t GetCost();                                        // +0x50
+	virtual uint32_t GetCostOfSolution();                                        // +0x50
 	bool PlaceIntersection(int cellX, int cellZ, uint32_t ruleID, bool build);   // 0x0062CD50
 	void CompleteIntersections();
 
@@ -263,7 +263,7 @@ public:
 	virtual void vfn_0x00_0062D450(); virtual void vfn_0x04_0062D450(); virtual void vfn_0x08_0062D450(); virtual void vfn_0x0c_0062D450(); virtual void vfn_0x10_0062D450(); virtual void vfn_0x14_0062D450();
 	virtual __int64 GetTotalFunds();                                   // +0x18
 	virtual void vfn_0x1c_0062D450();
-	virtual void Spend(__int64 amount);                                // +0x20
+	virtual void WithdrawFunds(__int64 amount);                                // +0x20
 };
 class cISC4City_0062D450
 {
@@ -321,14 +321,14 @@ void cSC4NetworkTool_0062D450::CompleteIntersections()
 				continue;
 			if (tool_0062D450->PlaceIntersection(cellX, cellZ, rule.id, false))
 			{
-				__int64 cost = tool_0062D450->GetCost();
+				__int64 cost = tool_0062D450->GetCostOfSolution();
 				cISC4BudgetSimulator_0062D450 *budget = DAT_00b43cec_0062D450->GetBudgetSimulator();
 				if (budget->GetTotalFunds() >= cost)
 				{
 					cRZAutoRefCount<cISC4Effect_0062D450> effect;
 					if (!rule.effectName.empty())
 					{
-						DAT_00b43d1c_0062D450->GetEffect(rule.effectName.c_str(), effect.AsPPVoid());
+						DAT_00b43d1c_0062D450->CreateVisualEffect(rule.effectName.c_str(), effect.AsPPVoid());
 						if (effect)
 						{
 							cS3DTransform_0062D450 transform;
@@ -355,7 +355,7 @@ void cSC4NetworkTool_0062D450::CompleteIntersections()
 					if (AskPlayer_0062D450(title, text, 0, 0))
 					{
 						tool_0062D450->PlaceIntersection(cellX, cellZ, rule.id, true);
-						budget->Spend(cost);
+						budget->WithdrawFunds(cost);
 						cRZAutoRefCount<cISC4AudioManager_0062D450> audio_0062D450(DAT_00b43cb8_0062D450);
 						if (audio_0062D450)
 							audio_0062D450->PlaySound(1, 0xea5ec59f, 0, 0, 0);

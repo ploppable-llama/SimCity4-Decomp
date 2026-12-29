@@ -29,10 +29,10 @@ struct G7Main_004B8AB0 {
     char pad_0xad0[4]; char done; char pad_0xad5[7]; int id0, id1; char pad_0xad14[8]; G7O1_004B8AB0* o1c; char pad_0xad20[8];
     G7Ref_004B8AB0 *r28, *r2c, *r30, *r34, *r38, *r3c, *r40; char pad_0xad44[0x4c];
     G7Obj50_004B8AB0* o90; int pad94; G7Q_004B8AB0 q98, qa8, qb8, qc8;
-    bool FUN_004b8ab0();
+    bool Init();
 };
 #pragma code_seg(".text$004B8AB0")
-bool G7Main_004B8AB0::FUN_004b8ab0()
+bool G7Main_004B8AB0::Init()
 {
     if (!done) {
         id0 = 0x46ddb5f1;

@@ -13,8 +13,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006EE110 {
 	virtual void vfn_0x00_006EE110(); virtual void vfn_0x04_006EE110(); virtual void vfn_0x08_006EE110();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_006EE110 { cIGZAllocatorService_006EE110 *p; ~AllocHold_006EE110(); };   // 0x411870
 extern cIGZAllocatorService_006EE110 *gPowerListAllocService_006EE110;   // 0xB20D58
@@ -44,8 +44,8 @@ public:
 		}
 		return gPowerListAllocService_006EE110;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006EE110()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006EE110()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_006EE110()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_006EE110()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -64,7 +64,7 @@ public:
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C_006EE110(); virtual void vfn_0x10_006EE110(); virtual void vfn_0x14_006EE110(); virtual void vfn_0x18_006EE110();
 	virtual void vfn_0x1C_006EE110(); virtual void vfn_0x20_006EE110(); virtual void vfn_0x24_006EE110();
-	virtual void GetBounds(cVector3_006EE110 *minimum, cVector3_006EE110 *maximum);   // +0x28
+	virtual void GetBoundingBox(cVector3_006EE110 *minimum, cVector3_006EE110 *maximum);   // +0x28
 };
 class cISC4PowerConsumer_006EE110
 {
@@ -133,8 +133,8 @@ public:
 	virtual void vfn_0x150_006EE110(); virtual void vfn_0x154_006EE110(); virtual void vfn_0x158_006EE110(); virtual void vfn_0x15C_006EE110();
 	virtual void vfn_0x160_006EE110(); virtual void vfn_0x164_006EE110(); virtual void vfn_0x168_006EE110(); virtual void vfn_0x16C_006EE110();
 	virtual void vfn_0x170_006EE110();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
 
 struct cCellRect_006EE110
@@ -230,7 +230,7 @@ class cISC4PowerSimulator_006EE110
 public:
 	virtual void vfn_0x00_006EE110(); virtual void vfn_0x04_006EE110(); virtual void vfn_0x08_006EE110(); virtual void vfn_0x0C_006EE110();
 	virtual void vfn_0x10_006EE110();
-	virtual void GetCellForPosition_006EE110(float x, float z, int &cellX, int &cellZ);   // +0x14
+	virtual void PositionToCell_006EE110(float x, float z, int &cellX, int &cellZ);   // +0x14
 	virtual void vfn_0x18_006EE110(); virtual void vfn_0x1C_006EE110(); virtual void vfn_0x20_006EE110(); virtual void vfn_0x24_006EE110();
 	virtual void vfn_0x28_006EE110(); virtual void vfn_0x2C_006EE110(); virtual void vfn_0x30_006EE110(); virtual void vfn_0x34_006EE110();
 	virtual void vfn_0x38_006EE110(); virtual void vfn_0x3C_006EE110(); virtual void vfn_0x40_006EE110(); virtual void vfn_0x44_006EE110();
@@ -255,7 +255,7 @@ private:
 	// same index arithmetic as the test in 0x006EDB40
 	bool IsCellInCurrentGrid_006EE110(int x, int z)
 	{
-		int index = (mCity->GetCellCountX() / 32) * z + ((uint32_t)x >> 5);
+		int index = (mCity->CellCountX() / 32) * z + ((uint32_t)x >> 5);
 		return (mCurrentGrid[index] & (1 << (x & 31))) != 0;
 	}
 
@@ -289,19 +289,19 @@ private:
 #pragma code_seg(".text$006EE110")
 void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 {
-	ClearCellBits_006EE110(mCurrentGrid, mCity->GetCellCountX());
-	mCurrentGrid[(mCity->GetCellCountX() / 32) * z + (x >> 5)] |= 1 << (x & 31);
+	ClearCellBits_006EE110(mCurrentGrid, mCity->CellCountX());
+	mCurrentGrid[(mCity->CellCountX() / 32) * z + (x >> 5)] |= 1 << (x & 31);
 
 	int minZ = z;
 	int maxZ = z + 1;
-	FloodFillCellBits_006EE110(mCurrentGrid, mWireCells, mCity->GetCellCountX(), 600, &minZ, &maxZ);
+	FloodFillCellBits_006EE110(mCurrentGrid, mWireCells, mCity->CellCountX(), 600, &minZ, &maxZ);
 	if (minZ > maxZ)
 	{
 		minZ = z;
 		maxZ = z + 1;
 	}
-	if (maxZ >= mCity->GetCellCountZ())
-		maxZ = mCity->GetCellCountZ() - 1;
+	if (maxZ >= mCity->CellCountZ())
+		maxZ = mCity->CellCountZ() - 1;
 
 	uint32_t produced = 0;
 	for (std::list<cPowerPlantEntry_006EE110>::iterator it = mPlants.begin(), end = mPlants.end(); it != end; ++it)
@@ -310,12 +310,12 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 		{
 			cISC4Occupant_006EE110 *plant = (*it).plant;
 			cVector3_006EE110 minimum, maximum;
-			plant->GetBounds(&minimum, &maximum);
+			plant->GetBoundingBox(&minimum, &maximum);
 			int left, top, right, bottom;
-			GetCellForPosition_006EE110(minimum.x, minimum.z, left, top);
-			GetCellForPosition_006EE110(maximum.x, maximum.z, right, bottom);
+			PositionToCell_006EE110(minimum.x, minimum.z, left, top);
+			PositionToCell_006EE110(maximum.x, maximum.z, right, bottom);
 			cCellRect_006EE110 rect(left, top, right, bottom);
-			if (TestCellBits_006EE110(mCurrentGrid, mCity->GetCellCountX(), &rect))
+			if (TestCellBits_006EE110(mCurrentGrid, mCity->CellCountX(), &rect))
 			{
 				produced += GetCurrentPowerProduced_006EE110(plant);
 				(*it).state = 1;
@@ -362,7 +362,7 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	// the grid is served in random order, in tiles_006EE110 of 8 x 8 cells
 	cCellRect_006EE110 tileArea;
 	tileArea.left = 0;
-	tileArea.right = (uint32_t)mCity->GetCellCountX() / 8 - 1;
+	tileArea.right = (uint32_t)mCity->CellCountX() / 8 - 1;
 	tileArea.top = (uint32_t)minZ / 8;
 	tileArea.bottom = (uint32_t)maxZ / 8;
 	cRandomCellIterator_006EE110 tiles_006EE110(tileArea, false);
@@ -371,7 +371,7 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	while (tiles_006EE110.GetNext(&tileX, &tileZ))
 	{
 		cCellRect_006EE110 tile_006EE110(tileX * 8, tileZ * 8, tileX * 8 + 7, tileZ * 8 + 7);
-		if (TestCellBits_006EE110(mCurrentGrid, mCity->GetCellCountX(), &tile_006EE110))
+		if (TestCellBits_006EE110(mCurrentGrid, mCity->CellCountX(), &tile_006EE110))
 		{
 			uint32_t consumption = 0;
 			int cellCount = 0;
@@ -394,7 +394,7 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 			mCellDemand += consumption;
 			if (served)
 			{
-				CopyCellBits_006EE110(mPoweredCells, mCurrentGrid, mCity->GetCellCountX(), &tile_006EE110);
+				CopyCellBits_006EE110(mPoweredCells, mCurrentGrid, mCity->CellCountX(), &tile_006EE110);
 				mPoweredCellCount += cellCount;
 				available -= consumption;
 			}

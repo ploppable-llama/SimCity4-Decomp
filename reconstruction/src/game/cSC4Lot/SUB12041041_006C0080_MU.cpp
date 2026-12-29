@@ -21,10 +21,10 @@ struct G696Lot_006C0080 {
     int m68, m6c, m70; char p74;
     unsigned char m75, m76, m77, m78, m79, m7a, m7b, m7c, m7d, m7e, m7f;
     std::list<G696Trip_006C0080> m80; unsigned char m84;
-    char FUN_006C0080(G696St_006C0080 *s);
+    char Write(G696St_006C0080 *s);
 };
 #pragma code_seg(".text$006C0080")
-char G696Lot_006C0080::FUN_006C0080(G696St_006C0080 *s)
+char G696Lot_006C0080::Write(G696St_006C0080 *s)
 {
     s->f1c(8);
     G696C_006C0080 *c = m30;

@@ -110,7 +110,7 @@ public:
 	virtual void vfn_0x5c_007778D0(); virtual void vfn_0x60_007778D0(); virtual void vfn_0x64_007778D0(); virtual void vfn_0x68_007778D0();
 	virtual void vfn_0x6c_007778D0(); virtual void vfn_0x70_007778D0(); virtual void vfn_0x74_007778D0(); virtual void vfn_0x78_007778D0();
 	virtual void vfn_0x7c_007778D0(); virtual void vfn_0x80_007778D0(); virtual void vfn_0x84_007778D0(); virtual void vfn_0x88_007778D0();
-	virtual int GetHeight();   // +0x8C
+	virtual int GetLineHeight();   // +0x8C
 };
 class cIGZFontSystem_007778D0
 {
@@ -133,7 +133,7 @@ public:
 	virtual void vfn_0x50_007778D0(); virtual void vfn_0x54_007778D0(); virtual void vfn_0x58_007778D0(); virtual void vfn_0x5c_007778D0();
 	virtual void vfn_0x60_007778D0(); virtual void vfn_0x64_007778D0(); virtual void vfn_0x68_007778D0(); virtual void vfn_0x6c_007778D0();
 	virtual void vfn_0x70_007778D0(); virtual void vfn_0x74_007778D0();
-	virtual int GetColor(int red, int green, int blue);   // +0x78
+	virtual int ConvertRGBValueToNative(int red, int green, int blue);   // +0x78
 };
 class cIGZGraphicSystem
 {
@@ -241,7 +241,7 @@ void cTextTicker_007778D0::Init()
 	textFont = GetFontSystem_007778D0()->GetFont(0x4a9c7970);
 	if (titleFont && textFont)
 	{
-		lineHeight = titleFont->GetHeight() * 2 + textFont->GetHeight() + margin + 0xf;
+		lineHeight = titleFont->GetLineHeight() * 2 + textFont->GetLineHeight() + margin + 0xf;
 		cIGZGraphicSystem *graphicSystem = gGraphicSystem_007778D0;
 		if (!graphicSystem->CreateBuffer(buffer.AsPtr()))
 		{
@@ -255,15 +255,15 @@ void cTextTicker_007778D0::Init()
 		}
 		if (alternateColors)
 		{
-			colors[0] = buffer->GetColor(0xff, 0, 0);
-			colors[3] = buffer->GetColor(0xff, 0xff, 0xff);
+			colors[0] = buffer->ConvertRGBValueToNative(0xff, 0, 0);
+			colors[3] = buffer->ConvertRGBValueToNative(0xff, 0xff, 0xff);
 		}
 		else
 		{
-			colors[0] = buffer->GetColor(0xff, 0xff, 0xff);
-			colors[1] = buffer->GetColor(0x8a, 0x96, 0xbe);
-			colors[2] = buffer->GetColor(0x76, 0x81, 0xa3);
-			colors[3] = buffer->GetColor(0xbb, 0xcc, 0xcc);
+			colors[0] = buffer->ConvertRGBValueToNative(0xff, 0xff, 0xff);
+			colors[1] = buffer->ConvertRGBValueToNative(0x8a, 0x96, 0xbe);
+			colors[2] = buffer->ConvertRGBValueToNative(0x76, 0x81, 0xa3);
+			colors[3] = buffer->ConvertRGBValueToNative(0xbb, 0xcc, 0xcc);
 		}
 		{
 			cTextureResource_007778D0 resource(0x856ddbac, 0x6a1eed2c, 0x4a2805ff, true, 0);

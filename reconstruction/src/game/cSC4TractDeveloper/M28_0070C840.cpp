@@ -9,7 +9,7 @@ int FUN_0070ad20(...);
 void  FUN_0070af20(int arg1);
 /* WARNING: Removing unreachable block (ram,0x0070afd0) */ /* WARNING: Removing unreachable block (ram,0x0070afd2) */ /* WARNING: Removing unreachable block (ram,0x0070b050) */ /* WARNING: Removing unreachable block (ram,0x0070b052) */ void __fastcall FUN_0070af60(int arg1);
 int FUN_0070b130(...);
-int FUN_0070b210(...);
+int Shutdown_0070B210(...);
 int FUN_0070bd30(...);
 int FUN_0070bda0(...);
 void  FUN_0070be40(int arg1);
@@ -23,8 +23,8 @@ int FUN_0070c540(...);
 int FUN_0070c6a0(...);
 int FUN_0070c750(...);
 int __fastcall FUN_0070c840(int arg1);
-bool __fastcall FUN_0070c850(int arg1);
-void __fastcall FUN_0070c860(int arg1, int _edx, char arg2);
+bool __fastcall IsUsingAllStylesAtOnce_0070C850(int arg1);
+void __fastcall UseAllStylesAtOnce_0070C860(int arg1, int _edx, char arg2);
 void  FUN_0070c890();
 void  FUN_0070c8a0();
 void  FUN_0070c8b0();
@@ -43,7 +43,7 @@ undefined4  FUN_0070d7d0();
 undefined4 __fastcall FUN_0070d7e0(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_0070da40(int arg1);
 undefined4 __fastcall FUN_0070ddd0(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
-void  FUN_0070df70(undefined4 arg1, undefined4 arg2);
+void  SetMaxTripCapacity_0070DF70(undefined4 arg1, undefined4 arg2);
 uint  FUN_0070df90(int *arg1);
 uint  FUN_0070dff0(int *arg1, int arg2);
 uint  FUN_0070e050(int *arg1, int arg2);
@@ -139,7 +139,7 @@ undefined4  FUN_0070d780(short arg1, short arg2, short arg3, short arg4);
 undefined4 __fastcall FUN_0070d7e0(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_0070da40(int arg1);
 undefined4 __fastcall FUN_0070ddd0(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
-void  FUN_0070df70(undefined4 arg1, undefined4 arg2);
+void  SetMaxTripCapacity_0070DF70(undefined4 arg1, undefined4 arg2);
 uint  FUN_0070df90(int *arg1);
 uint  FUN_0070dff0(int *arg1, int arg2);
 uint  FUN_0070e050(int *arg1, int arg2);
@@ -163,13 +163,13 @@ int __fastcall FUN_0070c840(int arg1)
 }
 
 #pragma code_seg(".text$0070C850")
-bool __fastcall FUN_0070c850(int arg1)
+bool __fastcall IsUsingAllStylesAtOnce_0070C850(int arg1)
 {
   return *(char *)(arg1 + 300) == '\0';
 }
 
 #pragma code_seg(".text$0070C860")
-void __fastcall FUN_0070c860(int arg1, int _edx, char arg2)
+void __fastcall UseAllStylesAtOnce_0070C860(int arg1, int _edx, char arg2)
 {
   *(bool *)(arg1 + 300) = arg2 == '\0';
   return;

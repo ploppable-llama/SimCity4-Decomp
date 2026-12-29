@@ -283,7 +283,7 @@ public:
 	virtual void vfn_0x24_007A79B0();
 	virtual void vfn_0x28_007A79B0();
 	virtual void vfn_0x2c_007A79B0();
-	virtual const cRZRect *GetArea();   // 0x30
+	virtual const cRZRect *GetBufferArea();   // 0x30
 	virtual void vfn_0x34_007A79B0();
 	virtual void vfn_0x38_007A79B0();
 	virtual void vfn_0x3c_007A79B0();
@@ -300,13 +300,13 @@ public:
 	virtual void vfn_0x68_007A79B0();
 	virtual void vfn_0x6c_007A79B0();
 	virtual void vfn_0x70_007A79B0();
-	virtual bool Blit(cIGZBuffer *image, const cRZRect *source, const cRZRect *target, const cRZRect *clip);   // 0x74
-	virtual uint32_t GetColor(uint32_t red, uint32_t green, uint32_t blue);   // 0x78
+	virtual bool Blt(cIGZBuffer *image, const cRZRect *source, const cRZRect *target, const cRZRect *clip);   // 0x74
+	virtual uint32_t ConvertRGBValueToNative(uint32_t red, uint32_t green, uint32_t blue);   // 0x78
 	virtual void vfn_0x7c_007A79B0();
 	virtual void vfn_0x80_007A79B0();
 	virtual void vfn_0x84_007A79B0();
-	virtual void *GetBits();   // 0x88
-	virtual uint32_t GetPitch();   // 0x8c
+	virtual void *GetColorSurfaceBits();   // 0x88
+	virtual uint32_t GetColorSurfaceStride();   // 0x8c
 };
 struct tSurfaceInfo_007A79B0
 {
@@ -436,7 +436,7 @@ bool cSC4WinMiniMap_007A79B0::GZPaint()
 				cIGZBuffer *image = mMapImage;
 				uint8_t *row = surface.bits + mCanvasArea.top * surface.pitch;
 				CopyMapImage_007A79B0(row + mCanvasArea.left * 2, surface.pitch,
-					image->GetBits(), image->GetPitch(), mCanvasArea.Width(), mCanvasArea.Height());
+					image->GetColorSurfaceBits(), image->GetColorSurfaceStride(), mCanvasArea.Width(), mCanvasArea.Height());
 				mMapImage->Unlock(0x8040);
 			}
 		}
@@ -444,7 +444,7 @@ bool cSC4WinMiniMap_007A79B0::GZPaint()
 		{
 			if (mMapImage->Lock(0x8010))
 			{
-				mBuffer->Blit(mMapImage, mMapImage->GetArea(),
+				mBuffer->Blt(mMapImage, mMapImage->GetBufferArea(),
 					&cRZRect(mArea.left, mArea.top, mArea.left + mMapSize, mArea.top + mMapSize), &mArea);
 				mMapImage->Unlock(0x8010);
 			}
@@ -503,7 +503,7 @@ bool cSC4WinMiniMap_007A79B0::GZPaint()
 			corners[i].y = (float)(mArea.top + FloorToInt_007A79B0((z + 0.5f) * scale));
 		}
 
-		uint32_t color = mBuffer->GetColor(0xff, 0xff, 0xff);
+		uint32_t color = mBuffer->ConvertRGBValueToNative(0xff, 0xff, 0xff);
 		int32_t next = 1;
 		for (i = 0; i < 4; i++, next++)
 			DrawLineClipped_007A79B0(mBuffer, (int)corners[i].x, (int)corners[i].y, (int)corners[next & 3].x,

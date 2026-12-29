@@ -2,7 +2,7 @@
 // buffer, which is then uploaded by a call of the same function.
 // The driver is cIGZGDriver: slots +0xf0 and +0xf4 are CreateTexture and LoadTextureLevel (OpenGL body 0x0087C870, 10 arguments).
 // The pitch is read into a local first, as in integrated 0082A2F0 and 0080A7C0. In both siblings the pitch has several uses, here it has
-// one use: with GetPitch() inside the sum twelve rows differ (rel 0.028).
+// one use: with GetColorSurfaceStride() inside the sum twelve rows differ (rel 0.028).
 // A flag set by a chain of && and tested once with '!' is also in integrated 00494390 and 004B8790; without it the
 // upload block comes before the conversion block (rel 0.287).
 #include <algorithm>
@@ -26,10 +26,10 @@ public:
 	virtual bool Lock(uint32_t flags);                           // +0x18
 	virtual bool Unlock(uint32_t flags);                         // +0x1c
 	SLOT_006046D0(20)
-	virtual int GetWidth();                                      // +0x24
-	virtual int GetHeight();                                     // +0x28
+	virtual int Width();                                      // +0x24
+	virtual int Height();                                     // +0x28
 	SLOT_006046D0(2c)
-	virtual const cRZRect &GetRect();                            // +0x30
+	virtual const cRZRect &GetBufferArea();                            // +0x30
 	SLOT_006046D0(34) SLOT_006046D0(38) SLOT_006046D0(3c)
 	virtual int GetBitsPerPixel();                               // +0x40
 	SLOT_006046D0(44)
@@ -37,8 +37,8 @@ public:
 	SLOT_006046D0(4c) SLOT4_006046D0(5) SLOT4_006046D0(6) SLOT_006046D0(70)
 	virtual bool Blt(cIGZBuffer *source, const cRZRect &sourceArea, const cRZRect &targetArea, int);   // +0x74
 	SLOT_006046D0(78) SLOT_006046D0(7c) SLOT_006046D0(80) SLOT_006046D0(84)
-	virtual uint8_t *GetPixels();                                // +0x88
-	virtual int GetPitch();                                      // +0x8c
+	virtual uint8_t *GetColorSurfaceBits();                                // +0x88
+	virtual int GetColorSurfaceStride();                                      // +0x8c
 };
 class cIGZGDriver : public cIGZUnknown
 {
@@ -68,9 +68,9 @@ bool __cdecl FUN_006046d0_006046D0(cIGZBuffer *image, cIGZGDriver *driver, uint3
 {
 	if (image->Lock(0x8040))
 	{
-		uint8_t *pixels = image->GetPixels();
-		int imageWidth = image->GetWidth();
-		int imageHeight = image->GetHeight();
+		uint8_t *pixels = image->GetColorSurfaceBits();
+		int imageWidth = image->Width();
+		int imageHeight = image->Height();
 		int bitsPerPixel = image->GetBitsPerPixel();
 		int format = alpha ? 4 : 1;
 		int width = imageWidth;
@@ -96,7 +96,7 @@ bool __cdecl FUN_006046d0_006046D0(cIGZBuffer *image, cIGZGDriver *driver, uint3
 					if (square->Lock(0x8010))
 					{
 						square->Clear(0, 0);
-						square->Blt(image, image->GetRect(), image->GetRect(), 0);
+						square->Blt(image, image->GetBufferArea(), image->GetBufferArea(), 0);
 						square->Unlock(0x8010);
 					}
 					result = FUN_006046d0_006046D0(square, driver, texture, alpha, 0, textureWidth, textureHeight);
@@ -113,7 +113,7 @@ bool __cdecl FUN_006046d0_006046D0(cIGZBuffer *image, cIGZGDriver *driver, uint3
 		*texture = driver->CreateTexture(format, size, size, 1, 2);
 		if (area)
 		{
-			int pitch = image->GetPitch();
+			int pitch = image->GetColorSurfaceStride();
 			pixels += area->top * pitch + area->left * 4;
 		}
 		driver->LoadTextureLevel(*texture, 0, 0, 0, width, height, 3, 1, imageWidth, pixels);

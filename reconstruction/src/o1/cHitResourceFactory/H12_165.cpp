@@ -283,10 +283,10 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);        // 0x00975436
 	virtual uint32_t AddRef();                                     // 0x00968B60
 	virtual uint32_t Release();                                    // 0x0093FF38
-	virtual bool Slot3(cISrc *src, uint32_t iid, void **out, uint32_t a, uint32_t b);
+	virtual bool CreateInstance(cISrc *src, uint32_t iid, void **out, uint32_t a, uint32_t b);
 	virtual bool Slot4(uint32_t key, uint32_t iid, void **out, uint32_t a, uint32_t b);
 	virtual void Slot5();                                          // 0x0093877E
-	virtual bool Slot6(cIGZUnknown *a, cIGZUnknown *b);
+	virtual bool Write(cIGZUnknown *a, cIGZUnknown *b);
 	virtual void Slot7();                                          // 0x0093FF1B
 	virtual void Slot8();                                          // 0x0093FF03
 	virtual void Slot9();                                          // 0x0093FEEB
@@ -350,7 +350,7 @@ struct cH12Loader
 
 
 #pragma code_seg(".text$00940041")
-bool cH12Fac::Slot6(cIGZUnknown *a, cIGZUnknown *b)
+bool cH12Fac::Write(cIGZUnknown *a, cIGZUnknown *b)
 {
 	cH12Ref<cIGZUnknown> p;
 	if (b->QueryInterface(0xC51B11CB, (void **)&p.p))
@@ -363,7 +363,7 @@ bool cH12Fac::Slot6(cIGZUnknown *a, cIGZUnknown *b)
 }
 
 #pragma code_seg(".text$009400B2")
-bool cH12Fac::Slot3(cISrc *src, uint32_t iid, void **out, uint32_t a, uint32_t b)
+bool cH12Fac::CreateInstance(cISrc *src, uint32_t iid, void **out, uint32_t a, uint32_t b)
 {
 	cKey3 key;
 	cH12Ref<cIMap> map;

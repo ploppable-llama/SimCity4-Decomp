@@ -27,7 +27,7 @@ class cISC4NeighborConnection_007153C0
 {
 public:
 	SLOT4_007153C0(0) SLOT4_007153C0(1) SLOT_007153C0(20)
-	virtual cISC4RegionalCity_007153C0 *GetNeighborCity();       // +0x24
+	virtual cISC4RegionalCity_007153C0 *GetCityOnOtherSideOfConnection();       // +0x24
 };
 class cISC4NetworkManager_007153C0
 {
@@ -72,7 +72,7 @@ void cSC4TrafficSimulator_007153C0::AddNeighborConnection(int network, int x, in
 				GetPropertyValue_007153C0(occupant->AsPropertyHolder(), 0xca947077, cost);
 			if (trafficConnection->commuteCost < cost)
 				trafficConnection->commuteCost = cost;
-			cISC4RegionalCity_007153C0 *city = connection->GetNeighborCity();
+			cISC4RegionalCity_007153C0 *city = connection->GetCityOnOtherSideOfConnection();
 			if (city && city->GetEstablished())
 			{
 				unsigned long cityX, cityZ;

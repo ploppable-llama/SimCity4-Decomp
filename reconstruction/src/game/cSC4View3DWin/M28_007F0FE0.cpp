@@ -10,13 +10,13 @@ int *  FUN_007f06b0(undefined4 arg1, undefined4 arg2, undefined4 arg3, int arg4,
 int  FUN_007f09b0(int arg1, int arg2, int arg3);
 int  FUN_007f0a10(int arg1, int arg2, int arg3);
 int FUN_007f0a70(...);
-undefined4 __fastcall FUN_007f0fe0(int arg1);
+undefined4 __fastcall GetModelMaker_007F0FE0(int arg1);
 void __fastcall FUN_007f0ff0(int *arg1, int _edx, undefined4 arg2);
-int __fastcall FUN_007f1010(int arg1);
-void __fastcall FUN_007f1020(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_007f1040(int arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_007f1060(int arg1);
-undefined4 __fastcall FUN_007f1080(int arg1);
+int __fastcall GetCoverageHelper_007F1010(int arg1);
+void __fastcall SetLastSelectedBuilding_007F1020(int arg1, int _edx, undefined4 arg2);
+void __fastcall SetLastSelectedLot_007F1040(int arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall GetLastSelectedBuilding_007F1060(int arg1);
+undefined4 __fastcall GetLastSelectedLot_007F1080(int arg1);
 void  FUN_007f10a0();
 void  FUN_007f10b0();
 void  FUN_007f10c0();
@@ -170,19 +170,19 @@ void __fastcall FUN_007f7f60(int arg1, int _edx, char arg2, undefined4 *arg3, un
 void  FUN_007f8170(float *arg1, float *arg2);
 
 #pragma code_seg(".text$007F0FE0")
-undefined4 __fastcall FUN_007f0fe0(int arg1)
+undefined4 __fastcall GetModelMaker_007F0FE0(int arg1)
 {
   return *(undefined4 *)(arg1 + 0xf8);
 }
 
 #pragma code_seg(".text$007F1010")
-int __fastcall FUN_007f1010(int arg1)
+int __fastcall GetCoverageHelper_007F1010(int arg1)
 {
   return arg1 + 0x3e4;
 }
 
 #pragma code_seg(".text$007F1020")
-void __fastcall FUN_007f1020(int arg1, int _edx, undefined4 arg2)
+void __fastcall SetLastSelectedBuilding_007F1020(int arg1, int _edx, undefined4 arg2)
 {
   *(undefined4 *)(arg1 + 0x43c) = arg2;
   *(undefined1 *)(arg1 + 0x444) = 1;
@@ -190,7 +190,7 @@ void __fastcall FUN_007f1020(int arg1, int _edx, undefined4 arg2)
 }
 
 #pragma code_seg(".text$007F1040")
-void __fastcall FUN_007f1040(int arg1, int _edx, undefined4 arg2)
+void __fastcall SetLastSelectedLot_007F1040(int arg1, int _edx, undefined4 arg2)
 {
   *(undefined4 *)(arg1 + 0x440) = arg2;
   *(undefined1 *)(arg1 + 0x445) = 1;
@@ -198,7 +198,7 @@ void __fastcall FUN_007f1040(int arg1, int _edx, undefined4 arg2)
 }
 
 #pragma code_seg(".text$007F1060")
-undefined4 __fastcall FUN_007f1060(int arg1)
+undefined4 __fastcall GetLastSelectedBuilding_007F1060(int arg1)
 {
   if (*(char *)(arg1 + 0x444) != '\0') {
     return *(undefined4 *)(arg1 + 0x43c);
@@ -207,7 +207,7 @@ undefined4 __fastcall FUN_007f1060(int arg1)
 }
 
 #pragma code_seg(".text$007F1080")
-undefined4 __fastcall FUN_007f1080(int arg1)
+undefined4 __fastcall GetLastSelectedLot_007F1080(int arg1)
 {
   if (*(char *)(arg1 + 0x445) != '\0') {
     return *(undefined4 *)(arg1 + 0x440);

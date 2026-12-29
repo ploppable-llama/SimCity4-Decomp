@@ -110,19 +110,19 @@ public:
 	V16
 	virtual void MoveTo(const cS3DVector3_005588D0 *position, const cS3DVector3_005588D0 *direction);        // +0x40
 	V1 V4 V4 V4
-	virtual void SetFlag(int flag, int on);                                     // +0x78
-	virtual bool HasFlag_005588D0(int flag);                                             // +0x7c
+	virtual void SetAutomataFlag(int flag, int on);                                     // +0x78
+	virtual bool CheckAutomataFlag_005588D0(int flag);                                             // +0x7c
 	V64 V16 V16 V1 V1 V1
 	virtual bool StartTrip(cISC4NetworkOccupant_005588D0 *tile, uint32_t pathKey, bool fromStart);   // +0x20c
 	V1
-	virtual bool AdvanceAlongPath_005588D0(float distance, const cS3DVector3_005588D0 &from, cS3DVector3_005588D0 &to, int &segment,
+	virtual bool InterpolateAlongPath_005588D0(float distance, const cS3DVector3_005588D0 &from, cS3DVector3_005588D0 &to, int &segment,
 		cPathPoints_005588D0 *path, float &remaining);                                   // +0x214
 	V16 V1
-	virtual float GetMaximumStep_005588D0();                                             // +0x25c
+	virtual float GetSafeDistance_005588D0();                                             // +0x25c
 	V16 V4 V1 V1
-	virtual cAccidentCreator_005588D0 *GetAccidentCreator_005588D0();                             // +0x2b8
+	virtual cAccidentCreator_005588D0 *GetTrafficAutomataManager_005588D0();                             // +0x2b8
 	V4 V1 V1 V1
-	virtual void GetRearPosition_005588D0(const cS3DVector3_005588D0 &front, cS3DVector3_005588D0 &rear, float length, cS3DVector3_005588D0 &rearDirection);   // +0x2d8
+	virtual void FindBackPosition_005588D0(const cS3DVector3_005588D0 &front, cS3DVector3_005588D0 &rear, float length, cS3DVector3_005588D0 &rearDirection);   // +0x2d8
 };
 class cSC4Vehicle_005588D0 : public cSC4AutomatonBase_005588D0, public cISC4Occupant_005588D0
 {
@@ -160,7 +160,7 @@ bool cSC4Train_005588D0::StartTrip(cISC4NetworkOccupant_005588D0 *tile, uint32_t
 	if (DAT_00b43da8_005588D0->CheckRailAccident(x, z))
 	{
 		// a statement of its own: the binary calls the getter before it pushes any argument
-		cAccidentCreator_005588D0 *creator = GetAccidentCreator_005588D0();
+		cAccidentCreator_005588D0 *creator = GetTrafficAutomataManager_005588D0();
 		creator->CreateAccident(AsOccupant_005588D0(), 2, 20000);
 		cIGZMessageServer2_005588D0 *server = DAT_00b43ccc_005588D0;
 		if (server)
@@ -173,15 +173,15 @@ bool cSC4Train_005588D0::StartTrip(cISC4NetworkOccupant_005588D0 *tile, uint32_t
 		}
 	}
 	bool result = cSC4Vehicle_005588D0::StartTrip(tile, pathKey, fromStart);
-	if (result && path && !HasFlag_005588D0(0x2000))
+	if (result && path && !CheckAutomataFlag_005588D0(0x2000))
 	{
 		if (fromStart)
 		{
 			if (distance > 0.0f)
 			{
-				distance = Min_005588D0(distance, GetMaximumStep_005588D0());
+				distance = Min_005588D0(distance, GetSafeDistance_005588D0());
 				cS3DVector3_005588D0 start = path->front();
-				AdvanceAlongPath_005588D0(distance, start, front, segment, path, distance);
+				InterpolateAlongPath_005588D0(distance, start, front, segment, path, distance);
 			}
 			else
 				pathInfo->SnapPointToPath(front, path);
@@ -191,7 +191,7 @@ bool cSC4Train_005588D0::StartTrip(cISC4NetworkOccupant_005588D0 *tile, uint32_t
 			segment = path->size() - 2;
 			front = (*path)[path->size() - 1];
 		}
-		GetRearPosition_005588D0(front, rear, length, rearDirection);
+		FindBackPosition_005588D0(front, rear, length, rearDirection);
 		cS3DVector3_005588D0 along;
 		if (rear.HasNaN())
 		{
@@ -214,7 +214,7 @@ bool cSC4Train_005588D0::StartTrip(cISC4NetworkOccupant_005588D0 *tile, uint32_t
 		else
 			MoveTo(&destination, 0);
 		heading = along;
-		SetFlag(0x20, 0);
+		SetAutomataFlag(0x20, 0);
 	}
 	return result;
 }

@@ -74,7 +74,7 @@ public:
 	virtual void vfn_0x54_00519360() = 0;
 	virtual void vfn_0x58_00519360() = 0;
 	virtual void vfn_0x5c_00519360() = 0;
-	virtual void Update(const tControllerTime_00519360 &now, const tControllerTime_00519360 &elapsed) = 0;   // +0x60
+	virtual void CheckTimeOfDay(const tControllerTime_00519360 &now, const tControllerTime_00519360 &elapsed) = 0;   // +0x60
 	virtual void vfn_0x64() = 0;
 	virtual void vfn_0x68() = 0;
 	virtual void vfn_0x6c_00519360() = 0;
@@ -99,7 +99,7 @@ public:
 	virtual void vfn_0x0c_00519360() = 0;
 	virtual void vfn_0x10_00519360() = 0;
 	virtual void vfn_0x14_00519360() = 0;
-	virtual cISC4OccupantType_00519360 *GetOccupantType() = 0;   // +0x18
+	virtual cISC4OccupantType_00519360 *AsPropertyHolder() = 0;   // +0x18
 };
 
 struct cAutomataGroup_00519360
@@ -236,7 +236,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 		time.Add(1.0f);
 		for (controllerIt = controllers.begin(); controllerIt != controllers.end(); ++controllerIt)
 			for (ControllerList_00519360::iterator c = controllerIt->second.begin(); c != controllerIt->second.end(); ++c)
-				(*c)->Update(time, time - lastTime);
+				(*c)->CheckTimeOfDay(time, time - lastTime);
 		break;
 
 	case 0x26d31ec1:
@@ -270,7 +270,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 				cellIt->second.relevant = false;
 			network->Release();
 		}
-		if (!occupant->GetOccupantType()->IsType(0x029244db))
+		if (!occupant->AsPropertyHolder()->IsType(0x029244db))
 			RemoveControllers_00519360(occupant);
 		break;
 	}
@@ -278,7 +278,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 	case 0x99ef1142:
 	{
 		cISC4Occupant_00519360 *occupant = static_cast<cISC4Occupant_00519360 *>(message->GetVoid1());
-		if (!occupant->GetOccupantType()->IsType(0x029244db))
+		if (!occupant->AsPropertyHolder()->IsType(0x029244db))
 			AddControllers_00519360(occupant);
 		break;
 	}
@@ -327,7 +327,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 	{
 		uint32_t groupId = message->GetData4();
 		cISC4Occupant_00519360 *occupant = static_cast<cISC4Occupant_00519360 *>(message->GetVoid1());
-		if (!occupant->GetOccupantType()->IsType(0x029244db))
+		if (!occupant->AsPropertyHolder()->IsType(0x029244db))
 		{
 			cAutomataGroup_00519360 *group = groups->GetGroup(groupId);
 			if (group)

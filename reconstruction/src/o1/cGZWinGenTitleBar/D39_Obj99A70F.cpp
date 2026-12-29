@@ -43,7 +43,7 @@ struct VSe : Fill<5> { virtual void s5(int, int) = 0; };
 struct Obj
 { char pad_0x0[0x48]; int f_0x48; 
 	bool f99A70F(int, int, int, IQI **);
-	bool f99A804();
+	bool Shutdown_0099A804();
 	bool IsInitD();
 	void f99A61A();
 	bool ShutdownD();

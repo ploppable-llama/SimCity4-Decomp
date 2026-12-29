@@ -270,7 +270,7 @@ void __fastcall FUN_00543c70(int param_1);
 void __fastcall FUN_00543d60(int param_1);
 /* WARNING: Removing unreachable block (ram,0x00543e56) */ char __fastcall FUN_00543df0(int param_1, int _edx, int *param_2);
 void __fastcall FUN_00543f60(int *param_1, int _edx, undefined4 param_2);
-undefined4 __fastcall FUN_00544060(int *param_1, int _edx, float param_2);
+undefined4 __fastcall DoArrestTick_00544060(int *param_1, int _edx, float param_2);
 uint FUN_00408a70();
 uint FUN_0045d4f0();
 uint FUN_00462f00();

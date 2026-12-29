@@ -115,21 +115,21 @@ class cSC4Vehicle_0055D5A0
 {
 public:
 	V16
-	virtual void SetPosition_0055D5A0(const cS3DVector3_0055D5A0 &position, const cS3DVector3_0055D5A0 &direction);   // +0x40
+	virtual void MoveTo_0055D5A0(const cS3DVector3_0055D5A0 &position, const cS3DVector3_0055D5A0 &direction);   // +0x40
 	V4 V4 V4 V1
-	virtual void SetFlag(int flag, int on);                      // +0x78
+	virtual void SetAutomataFlag(int flag, int on);                      // +0x78
 	V1 V1
 	virtual void SetOpacity_0055D5A0(float opacity, float step);          // +0x84
 	V16 V4 V1 V1 V1
-	virtual void *GetDriveState_0055D5A0(int kind);                       // +0xe4
+	virtual void *FindState_0055D5A0(int kind);                       // +0xe4
 	V64 V4 V4 V4 V1 V1
 	virtual uint32_t GetPathKey_0055D5A0();                               // +0x220
 	V4 V4 V1 V1 V1
 	virtual int GetTrafficType_0055D5A0();                                // +0x250
 	V1
-	virtual bool IsCounted_0055D5A0();                                    // +0x258
+	virtual bool GetDetectCollisions_0055D5A0();                                    // +0x258
 	V4 V1 V1
-	virtual void AdjustToLane_0055D5A0(cS3DVector3_0055D5A0 &point);               // +0x274
+	virtual void OffsetPathPoint_0055D5A0(cS3DVector3_0055D5A0 &point);               // +0x274
 
 	void SetPath(cISC4NetworkOccupant_0055D5A0 *newOccupant, uint32_t newPathKey, const cPathPoints_0055D5A0 *newPath, bool keepPosition);
 
@@ -170,19 +170,19 @@ void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant_0055D5A0 *newOccupant, u
 		cS3DVector3_0055D5A0 direction;
 		segment = 0;
 		if (keepPosition)
-			SetFlag(4, 0);
+			SetAutomataFlag(4, 0);
 		else
 		{
 			position = (*newPath)[0];
-			AdjustToLane_0055D5A0(position);
+			OffsetPathPoint_0055D5A0(position);
 			next = (*path)[1];
-			AdjustToLane_0055D5A0(next);
+			OffsetPathPoint_0055D5A0(next);
 			front = position;
 			cS3DVector3_0055D5A0 step = next - position;
 			step *= DAT_00b0a0e8_0055D5A0 / step.Length();
 			direction = step;
 			position = front - direction * length * 0.5f;
-			SetPosition_0055D5A0(position, direction);
+			MoveTo_0055D5A0(position, direction);
 		}
 	}
 	else
@@ -202,13 +202,13 @@ void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant_0055D5A0 *newOccupant, u
 		if (now && !before)
 		{
 			SetOpacity_0055D5A0(0.0f, 0.8f);
-			if (GetDriveState_0055D5A0(0x10))
+			if (FindState_0055D5A0(0x10))
 				GetSoundPlayer_0055D5A0()->Play(0xe);
 		}
 		else if (before)
 		{
 			SetOpacity_0055D5A0(1.0f, 0.1f);
-			if (GetDriveState_0055D5A0(0x10))
+			if (FindState_0055D5A0(0x10))
 				GetSoundPlayer_0055D5A0()->Stop(0xe);
 		}
 	}
@@ -220,7 +220,7 @@ void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant_0055D5A0 *newOccupant, u
 		if (occupant)
 		{
 			manager->AddVehicle(this, occupant);
-			if (IsCounted_0055D5A0())
+			if (GetDetectCollisions_0055D5A0())
 				counter.Set(GetTrafficType_0055D5A0());
 		}
 	}

@@ -108,7 +108,7 @@ struct FloraData_006B12D0 {
 struct FloraSim_006B12D0 {
     V4 V1 V1 virtual char Insert(FloraData_006B12D0*);
     void FUN_006b0220_006B12D0(FloraData_006B12D0*);
-    char FUN_006b12d0(unsigned id, Ex_006B12D0* ex);
+    char AddStaticFloraData(unsigned id, Ex_006B12D0* ex);
 };
 extern "C" Reg_006B12D0* DAT_00b43ca8_006B12D0;
 void* FUN_005e55e0_006B12D0(unsigned);
@@ -118,7 +118,7 @@ char FUN_005ff510_006B12D0(Holder_006B12D0*, unsigned, UVec_006B12D0*);
 char FUN_005fd4b0_006B12D0(Holder_006B12D0*, unsigned, void*);
 void FUN_0090cf63_006B12D0(void*);
 #pragma code_seg(".text$006B12D0")
-char FloraSim_006B12D0::FUN_006b12d0(unsigned id, Ex_006B12D0* ex)
+char FloraSim_006B12D0::AddStaticFloraData(unsigned id, Ex_006B12D0* ex)
 {
     char result = 0;
     if (ex) ex->AddRef();

@@ -53,11 +53,11 @@ struct Obj
 	bool f99933C();
 	bool f9993D7();
 	bool f9993F7(int);
-	bool f99944B();
+	bool Shutdown_0099944B();
 	bool IsInitD();
 	bool ShutdownD();
 	bool SetD(IQI *);
-	bool f9994BF(int);
+	bool AutoSize(int);
 	bool f998F1D(int *, int *);
 	void f9cd7b6(int);
 	bool f999542(IQI **);
@@ -142,7 +142,7 @@ bool Obj::f9993F7(int a)
 	return true;
 }
 #pragma code_seg(".text$0099944B")
-bool Obj::f99944B()
+bool Obj::Shutdown_0099944B()
 {
 	if (IsInitD())
 	{
@@ -157,7 +157,7 @@ bool Obj::f99944B()
 	return true;
 }
 #pragma code_seg(".text$009994BF")
-bool Obj::f9994BF(int a)
+bool Obj::AutoSize(int a)
 {
 	if (FLD(void *, 0x20))
 	{

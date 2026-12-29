@@ -307,7 +307,7 @@ void __fastcall FUN_0049bdd0(int *arg1);
 void __fastcall FUN_0049c3a0(int arg1);
 void __fastcall FUN_0049c480(int arg1);
 void __fastcall FUN_0049c610(int arg1);
-bool __fastcall FUN_0049c8b0(int arg1);
+bool __fastcall Shutdown_0049C8B0(int arg1);
 uint FUN_00407fa0(...);
 uint FUN_004081d0(...);
 uint FUN_00408420(...);
@@ -498,7 +498,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #pragma code_seg(".text$0049C8B0")
 struct VIC49 { void rc(); char sd(); };
 struct CV49 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(unsigned char); };
-bool __fastcall FUN_0049c8b0(int arg1)
+bool __fastcall Shutdown_0049C8B0(int arg1)
 {
   int *pi1;
   if (*(char *)(arg1 + 4) != '\0') {

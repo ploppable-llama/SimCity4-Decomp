@@ -271,7 +271,7 @@ void __fastcall FUN_005b4b90(int arg1);
 void __fastcall FUN_005b6c40(int arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_005b7580(int arg1, int _edx, undefined1 *arg2);
 undefined4 *  FUN_005b7c20(...);
-void __fastcall FUN_005b7c90(int *arg1, int _edx, int arg2);
+void __fastcall SetDescription_005B7C90(int *arg1, int _edx, int arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_005b8290(int arg1, int _edx, char *arg2);
 undefined4 __fastcall FUN_005b8540(int *arg1, int _edx, float arg2, int arg3);
 void __fastcall FUN_005b87b0(int *arg1, int _edx, float arg2);

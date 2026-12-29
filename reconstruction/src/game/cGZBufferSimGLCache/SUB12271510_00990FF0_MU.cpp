@@ -50,7 +50,7 @@ public:
 class cIGZGraphicSystem2_00990FF0 : public cIGZUnknown
 {
 public:
-	virtual cIGZTextureManager_00990FF0 *GetManager() = 0;   // +0x0C
+	virtual cIGZTextureManager_00990FF0 *GetGDriver() = 0;   // +0x0C
 };
 
 cIGZUnknown *RZGetFrameworkService_00990FF0();   // 0x00913C1A
@@ -135,7 +135,7 @@ bool cGZBufferSimGLCache_00990FF0::Refresh(uint32_t arg)
 		int32_t bytesPerPixel = buffer->GetBytesPerPixel();
 		if (framework->QueryInterface(0xC47B747C, service.AsPPVoid()))
 		{
-			cIGZTextureManager_00990FF0 *manager = service->GetManager();
+			cIGZTextureManager_00990FF0 *manager = service->GetGDriver();
 			if (buffer->HasTransparency())
 			{
 				int32_t count = grid.GetCount();

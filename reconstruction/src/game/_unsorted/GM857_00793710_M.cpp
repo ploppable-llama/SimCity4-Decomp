@@ -242,7 +242,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 undefined1  FUN_0078d140(int *arg1);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ bool __fastcall FUN_0078d2b0(int arg1, int _edx, undefined4 arg2);
-undefined1  FUN_0078d330(undefined1 arg1, undefined4 arg2);
+undefined1  LoadDocument_0078D330(undefined1 arg1, undefined4 arg2);
 undefined4  FUN_0078d670(undefined4 arg1, undefined4 arg2, int *arg3, undefined4 *arg4);
 int *  FUN_0078d720(int *arg1, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_0078d7a0(undefined4 arg1, undefined4 arg2, int *arg3);
@@ -262,11 +262,11 @@ void  FUN_0078ef30(undefined4 arg1, int *arg2, undefined4 arg3, undefined4 arg4,
 int *  FUN_0078f100(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4  FUN_0078f250(undefined4 arg1, int arg2, int arg3, int arg4, int arg5, undefined4 arg6, undefined4 arg7);
 undefined4  FUN_0078f3c0(int *arg1);
-void __fastcall FUN_0078f550(int arg1);
+void __fastcall SetPreferenceOptions_0078F550(int arg1);
 void __fastcall FUN_0078ff40(int *arg1);
 void __fastcall FUN_00791360(undefined4 *arg1);
 undefined4 __fastcall FUN_007913a0(int arg1);
-undefined4 __fastcall FUN_00791490(int arg1, int _edx, int arg2);
+undefined4 __fastcall ShowDialog_00791490(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_00793080(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_00793150(int arg1);
 undefined4 * __fastcall FUN_007932b0(undefined4 *arg1);

@@ -12,15 +12,15 @@ struct cISC4Occupant_00494390 {
     V1
     virtual void Release();
     V4 V4
-    virtual void GetBounds(Bounds_00494390* b);
+    virtual void GetBoundingCityCells(Bounds_00494390* b);
     V4
     virtual void* GetHilight();
     V1 V1 V1
-    virtual struct cModel_00494390* GetModel();
+    virtual struct cModel_00494390* GetOrCreatePlaceableObject();
     V1
     virtual char GetKind();
     V4 V4 V1
-    virtual bool HasFlag(int f);
+    virtual bool IsFlagSet(int f);
 };
 struct cModel_00494390 {
     V1
@@ -74,13 +74,13 @@ bool cSC4ModelMaker_00494390::AddModels(cISC4Occupant_00494390* o, int a, int b,
 {
     bool result = false;
     Bounds_00494390 r;
-    o->GetBounds(&r);
+    o->GetBoundingCityCells(&r);
     bool in = r.x1 >= minX && r.x0 <= maxX && r.y1 >= minY && r.y0 <= maxY;
     if (!in)
         return false;
     int maskA = 1 << a;
     int maskB = 1 << b;
-    cModel_00494390* model = o->GetModel();
+    cModel_00494390* model = o->GetOrCreatePlaceableObject();
     if (model)
         model->AddRef();
     switch (type)
@@ -176,7 +176,7 @@ bool cSC4ModelMaker_00494390::AddModels(cISC4Occupant_00494390* o, int a, int b,
         break;
     }
     }
-    if (visible && o->HasFlag(4) && m58->Test(o))
+    if (visible && o->IsFlagSet(4) && m58->Test(o))
     {
         if (!mDisableHiding && m60->Test(type))
             DoTerrainHidingForOccupantCells_00494390(o, type, 1);

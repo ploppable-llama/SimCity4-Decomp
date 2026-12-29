@@ -25,13 +25,13 @@ struct Sign_005F73A0 {
     Vec3_005F73A0 ve0; Vec3_005F73A0 vec; Vec3_005F73A0 vf8; Vec3_005F73A0 v104; char pad_0x110[0x540 - 0x110];
     Binding_005F73A0* bindings[10]; char pad_0x568[0x574 - 0x568]; RS_005F73A0 rs;
     void FUN_005ec940_005F73A0();
-    unsigned char FUN_005f73a0();
+    unsigned char Init();
 };
 struct A05_005F73A0 { virtual void a0_005F73A0(); };
 struct XB5_005F73A0 { virtual void x0(); };
 struct Full_005F73A0 : A05_005F73A0, Sub8_005F73A0, XB5_005F73A0, Sign_005F73A0 { void FUN_005f5ef0(); void FUN_005f5fb0(); };
 #pragma code_seg(".text$005F73A0")
-unsigned char Sign_005F73A0::FUN_005f73a0()
+unsigned char Sign_005F73A0::Init()
 {
     if (s5() != 0)
     {

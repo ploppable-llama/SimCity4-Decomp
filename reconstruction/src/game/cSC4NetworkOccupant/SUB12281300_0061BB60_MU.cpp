@@ -70,7 +70,7 @@ public:
     virtual void vfn_0x1c();
     virtual void vfn_0x20();
     virtual void vfn_0x24();
-    virtual void SetFlag(unsigned int flag);
+    virtual void SetNetworkFlag(unsigned int flag);
 
     void UpdateLighting(cISC4Lighting_0061BB60* lighting);
 
@@ -112,7 +112,7 @@ void cSC4NetworkOccupant_0061BB60::UpdateLighting(cISC4Lighting_0061BB60* lighti
             triangles[i].vertices[2].SetColor(color[0], color[1], color[2]);
         }
     }
-    SetFlag(0x8000);
+    SetNetworkFlag(0x8000);
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6

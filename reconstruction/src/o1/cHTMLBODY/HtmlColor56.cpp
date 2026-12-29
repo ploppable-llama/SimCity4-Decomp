@@ -88,7 +88,7 @@ public:
 	virtual void G24(); virtual void G25(); virtual void G26(); virtual void G27();
 	virtual void G28(); virtual void G29(); virtual void G30(); virtual void G31();
 	virtual void G32(); virtual void G33();
-	virtual unsigned MakeColor(unsigned r, unsigned g, unsigned b);
+	virtual unsigned ConvertRGBValueToNative(unsigned r, unsigned g, unsigned b);
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
@@ -130,7 +130,7 @@ void cHtmlColorItemA::SetColor44(const cRZString &name)
 	GColor c;
 	*(unsigned *)&c = 0xFF000000;
 	ParseHtmlColor(name, (unsigned *)&c);
-	((cHtmlColorItemC *)this)->color44 = RZGetGraphicSystem()->MakeColor(*(unsigned *)&c.r, *(unsigned *)&c.g, *(unsigned *)&c.b);
+	((cHtmlColorItemC *)this)->color44 = RZGetGraphicSystem()->ConvertRGBValueToNative(*(unsigned *)&c.r, *(unsigned *)&c.g, *(unsigned *)&c.b);
 	((cHtmlColorItemC *)this)->flag48 = true;
 }
 
@@ -140,7 +140,7 @@ void cHtmlColorItemB::SetColor34(const cRZString &name)
 	GColor c;
 	*(unsigned *)&c = 0xFF000000;
 	ParseHtmlColor(name, (unsigned *)&c);
-	color34 = RZGetGraphicSystem()->MakeColor(*(unsigned *)&c.r, *(unsigned *)&c.g, *(unsigned *)&c.b);
+	color34 = RZGetGraphicSystem()->ConvertRGBValueToNative(*(unsigned *)&c.r, *(unsigned *)&c.g, *(unsigned *)&c.b);
 	flag38 = true;
 }
 #pragma code_seg()

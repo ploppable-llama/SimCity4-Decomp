@@ -8,7 +8,7 @@ struct cISC4App_00576280 {
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
     virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
     virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8();
-    virtual cISC4Registry_00576280* GetRegistry();
+    virtual cISC4Registry_00576280* GetLuaInterpreter();
 };
 extern cISC4App_00576280* gApp_00576280;
 struct cSC4ItemOwner_00576280 {
@@ -19,7 +19,7 @@ struct cSC4ItemOwner_00576280 {
 
 void cSC4ItemOwner_00576280::ReleaseAll()
 {
-    cISC4Registry_00576280* r = gApp_00576280->GetRegistry();
+    cISC4Registry_00576280* r = gApp_00576280->GetLuaInterpreter();
     std::vector<cISC4Item_00576280*>::iterator it = items.begin(), end = items.end();
     for (; it != end; ++it) {
         if (r) r->Remove(*it);

@@ -248,7 +248,7 @@ void __fastcall FUN_006921b0(int param_1);
 void __fastcall FUN_00692210(int param_1);
 undefined4 __fastcall FUN_00692ba0(int param_1);
 void __fastcall FUN_00692c70(int param_1, int _edx, undefined4 *param_2);
-void  FUN_00692d50(int *param_1, uint param_2, float *param_3);
+void  ChangeBudgetItemLocalFunding_00692D50(int *param_1, uint param_2, float *param_3);
 undefined4 * __fastcall FUN_00692e20(undefined4 *param_1, int _edx, undefined4 *param_2);
 undefined4 *  FUN_00692e80(undefined4 *param_1, undefined4 *param_2, undefined4 *param_3);
 undefined4 *  FUN_00692f30(undefined4 *param_1, int param_2, undefined4 *param_3);

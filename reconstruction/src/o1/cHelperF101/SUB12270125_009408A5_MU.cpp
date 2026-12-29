@@ -115,7 +115,7 @@ public:
 	virtual void vfn_0xd0_009408A5() = 0;
 	virtual void vfn_0xd4_009408A5() = 0;
 	virtual void vfn_0xd8_009408A5() = 0;
-	virtual bool Seek(uint32_t pos) = 0;   // +0xDC
+	virtual bool SeekAbsolute(uint32_t pos) = 0;   // +0xDC
 };
 
 struct cHelperF101_009408A5
@@ -133,7 +133,7 @@ bool cHelperF101_009408A5::ReadObj(cIGZUnknown *stream, uint32_t arg)
 		return false;
 	if (!static_cast<cIStreamF101_009408A5 *>(stream)->ReadU32(&type))
 		return false;
-	if (!sized->Seek(0))
+	if (!sized->SeekAbsolute(0))
 		return false;
 
 	cRZAutoRefCount<cIF101A_009408A5> object;   // its operator= is 0x0094909A

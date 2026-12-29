@@ -35,7 +35,7 @@ struct cTract_007068E0
 	cRZRect area;                                // +0x38
 };
 struct cISC4Demand_007068E0 { V4 V1 V1 V1 virtual int GetKind(); };                                      // +0x1c
-struct cISC4LotConfiguration_007068E0 { V4 V1 V1 V1 virtual void GetDimensions(int *width, int *depth); };   // +0x1c
+struct cISC4LotConfiguration_007068E0 { V4 V1 V1 V1 virtual void GetSize(int *width, int *depth); };   // +0x1c
 struct cSC4MessageSender_007068E0 { V4 V1 V1 V1 virtual void Post(int, LotRefList_007068E0 *lots, int, int, int, int, int, int); };   // +0x1c
 struct cISC4LotManager_007068E0
 {
@@ -84,7 +84,7 @@ bool cSC4TractDeveloper_007068E0::PerformAggregation(cTract_007068E0 *tract, cIS
 	if (kind >= 5 && kind <= 8)
 	{
 		int width, depth;
-		configuration->GetDimensions(&width, &depth);
+		configuration->GetSize(&width, &depth);
 		if (width == depth)
 			facing = -1;
 	}

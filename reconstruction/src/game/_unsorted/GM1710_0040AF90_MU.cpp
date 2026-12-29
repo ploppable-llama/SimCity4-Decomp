@@ -132,7 +132,7 @@ public:
 	virtual void S59_0040AF90() = 0; virtual void S60_0040AF90() = 0; virtual void S61_0040AF90() = 0; virtual void S62_0040AF90() = 0;
 	virtual void S63_0040AF90() = 0; virtual void S64_0040AF90() = 0; virtual void S65_0040AF90() = 0; virtual void S66_0040AF90() = 0;
 	virtual void S67_0040AF90() = 0; virtual void S68_0040AF90() = 0;
-	virtual void PushString_0040AF90(cIGZString *s, int ref) = 0;   // +0x114
+	virtual void PushUserData_0040AF90(cIGZString *s, int ref) = 0;   // +0x114
 	virtual void S70_0040AF90() = 0; virtual void S71_0040AF90() = 0; virtual void S72_0040AF90() = 0;
 	virtual bool S73(int index) = 0;                       // +0x124
 };

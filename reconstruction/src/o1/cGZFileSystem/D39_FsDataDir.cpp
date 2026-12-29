@@ -145,7 +145,7 @@ public:
 	virtual void *GetFile() const;
 	virtual bool SetFile(void *file);
 	virtual bool Close();
-	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
 private:
 	char data[0x3c - 4];
 };
@@ -214,7 +214,7 @@ const char *cGZFileSystem::DataDirectory()
 		cRZString base(AppDirectory());
 		cRZString path(base + cRZString(AppName()) + ".ini");
 		cRZIniFile ini(path);
-		ini.GetString("Directories", "Data", dataDir);
+		ini.ReadEntry("Directories", "Data", dataDir);
 		if (dataDir.empty())
 			dataDir = base;
 		else

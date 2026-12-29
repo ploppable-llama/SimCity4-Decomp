@@ -314,7 +314,7 @@ public:
 	virtual bool m17(uint32_t a, uint32_t b, uint32_t c, uint32_t id);            // 17 0x00922D8A
 	virtual bool m18(uint32_t a, uint32_t id);                                    // 18 0x00922CA6
 	virtual bool m19(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e); // 19 0x00922E09
-	virtual bool m20(uint32_t a, uint32_t b, uint32_t id);                        // 20 0x00922D19
+	virtual bool SetClipboardText(uint32_t a, uint32_t b, uint32_t id);                        // 20 0x00922D19
 
 	uint8_t pad4[0x20 - 4];
 	bool inited;            // +0x20
@@ -884,7 +884,7 @@ bool cMgr78::m18(uint32_t a, uint32_t id)
 }
 
 #pragma code_seg(".text$00922D19")
-bool cMgr78::m20(uint32_t a, uint32_t b, uint32_t id)
+bool cMgr78::SetClipboardText(uint32_t a, uint32_t b, uint32_t id)
 {
 	cRZCriticalSectionHolder h(CS());
 	if (id == 0xFFFFFFFF)

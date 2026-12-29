@@ -78,11 +78,11 @@ class cSC4TrafficAutomaton_00550B60
 {
 public:
 	V16
-	virtual void SetPosition_00550B60(const cS3DVector3_00550B60 &position, const cS3DVector3_00550B60 &direction);   // +0x40
+	virtual void MoveTo_00550B60(const cS3DVector3_00550B60 &position, const cS3DVector3_00550B60 &direction);   // +0x40
 	V4 V4 V4 V1 V1
-	virtual bool HasFlag_00550B60(int flag);                                             // +0x7c
+	virtual bool CheckAutomataFlag_00550B60(int flag);                                             // +0x7c
 	V64 V16 V4 V4 V1 V1
-	virtual bool GetAttractionVector_00550B60(cS3DVector3_00550B60 &vector);                      // +0x1e8
+	virtual bool GetChaseVector_00550B60(cS3DVector3_00550B60 &vector);                      // +0x1e8
 	V4 V4 V1
 	virtual void SetPath(cISC4NetworkOccupant_00550B60 *occupant, unsigned int pathKey, const cPathPoints_00550B60 *path, bool keepPosition);   // +0x210
 	V16 V16 V4 V1 V1
@@ -123,12 +123,12 @@ bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 		return false;
 	int travelType = trafficManager->GetTravelType(this);
 	unsigned char edge = 0xff;
-	if (GetAttractionVector_00550B60(attraction))
+	if (GetChaseVector_00550B60(attraction))
 	{
 		attraction.Normalize();
 		GetNearestEdge_00550B60(occupant, attraction, edge, 1);
 	}
-	else if (!HasFlag_00550B60(0x4000) && field_0x98 && attraction.Length() > 1e-05f)
+	else if (!CheckAutomataFlag_00550B60(0x4000) && field_0x98 && attraction.Length() > 1e-05f)
 	{
 		attraction.Normalize();
 		GetNearestEdge_00550B60(occupant, attraction, edge, 1);
@@ -155,7 +155,7 @@ bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 	}
 	else
 		newDirection = direction;
-	SetPosition_00550B60(newPosition, newDirection);
+	MoveTo_00550B60(newPosition, newDirection);
 	return true;
 }
 #pragma code_seg()

@@ -32,12 +32,12 @@ struct Auto_0050AC00 {
     int x198, x19c, x1a0, x1a4, x1a8, x1ac, x1b0, x1b4; char pad_0xad7[4];
     int x1bc;
     char FUN_005e8cd0_0050AC00(S*);
-    char FUN_0050ac00(S*);
+    char Write(S*);
 };
 void FUN_005da580_0050AC00(S*, void*);
 char FUN_005d99a0_0050AC00(S*, void*);
 void FUN_005da0a0_0050AC00(S*, void*);
-char Auto_0050AC00::FUN_0050ac00(S* s)
+char Auto_0050AC00::Write(S* s)
 {
     s->s7(8);
     char r = FUN_005e8cd0_0050AC00(s);

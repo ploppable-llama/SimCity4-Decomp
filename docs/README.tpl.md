@@ -30,6 +30,8 @@ toolchain, and the progress data that the numbers below come from.
 
 <!-- progress:structure -->
 
+<!-- progress:names -->
+
 ### Where the work is
 
 <!-- progress:todo -->

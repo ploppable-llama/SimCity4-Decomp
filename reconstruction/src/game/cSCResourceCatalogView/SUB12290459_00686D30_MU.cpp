@@ -144,7 +144,7 @@ public:
 	virtual void vfn_0x19C(); virtual void vfn_0x1A0(); virtual void vfn_0x1A4();
 	virtual void SetFillColorNative(uint32_t color);   // +0x1A8
 	virtual void vfn_0x1AC();
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);   // +0x1B0
+	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);   // +0x1B0
 };
 class cIGZWinMgr
 {
@@ -159,7 +159,7 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual void vfn_0x90();
-	virtual bool SetFocus(cIGZWin *win);   // +0x94
+	virtual bool GZSetFocus(cIGZWin *win);   // +0x94
 };
 class cGZWin : public cIGZWin
 {
@@ -252,13 +252,13 @@ public:
 	virtual void vfn_0x18();
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);   // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void SetGridFlag(uint32_t flag);   // +0x30
+	virtual void ClearFlag(uint32_t flag);   // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40();
-	virtual void SetGridColor(uint32_t color, uint32_t index);   // +0x44
+	virtual void SetDefaultFontColor(uint32_t color, uint32_t index);   // +0x44
 	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual bool SetSize(int32_t columns, int32_t rows, bool redraw);   // +0x78
+	virtual bool ActLikeAListbox(int32_t columns, int32_t rows, bool redraw);   // +0x78
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8();
@@ -323,15 +323,15 @@ private:
 #pragma code_seg(".text$00686D30")
 bool cSCResourceCatalogView_00686D30::Init()
 {
-	const uint32_t textColor = MakeColor(0, 0, 0);
-	const uint32_t selectionColor = MakeColor(0, 0, 0x80);
-	const uint32_t selectedTextColor = MakeColor(0xff, 0xff, 0xff);
-	const uint32_t backColor = MakeColor(0xf0, 0xf0, 0xf0);
-	const uint32_t titleColor = MakeColor(0, 0, 0);
+	const uint32_t textColor = MakeFillColor(0, 0, 0);
+	const uint32_t selectionColor = MakeFillColor(0, 0, 0x80);
+	const uint32_t selectedTextColor = MakeFillColor(0xff, 0xff, 0xff);
+	const uint32_t backColor = MakeFillColor(0xf0, 0xf0, 0xf0);
+	const uint32_t titleColor = MakeFillColor(0, 0, 0);
 	const int32_t listWidth = std::min(200, GetW() / 3);
 	if (!IsInitialized())
 	{
-		SetFillColorNative(MakeColor(0xf0, 0xf0, 0xf0));
+		SetFillColorNative(MakeFillColor(0xf0, 0xf0, 0xf0));
 		SetFlag(0x800, false);
 		SetFlag(0x10000, true);
 		cGZWin::Init();
@@ -450,16 +450,16 @@ bool cSCResourceCatalogView_00686D30::Init()
 		{
 			mGrid = new cGZWinGrid_00686D30(0x19bff);
 			mGrid->AddRef();
-			mGrid->SetSize(1, 1, false);
+			mGrid->ActLikeAListbox(1, 1, false);
 			mGrid->SetRowHeight(0xf);
 			mGrid->SetArea(5, y, listWidth + 5, GetH() - 5);
 			mGrid->SetColumnWidth(0, 1, listWidth - 6);
-			mGrid->SetGridFlag(2);
-			mGrid->SetGridFlag(0x400);
+			mGrid->ClearFlag(2);
+			mGrid->ClearFlag(0x400);
 			mGrid->AsIGZWin()->SetID(0x4c9303f);
-			mGrid->SetGridColor(textColor, 0);
-			mGrid->SetGridColor(selectedTextColor, 4);
-			mGrid->SetGridColor(selectionColor, 5);
+			mGrid->SetDefaultFontColor(textColor, 0);
+			mGrid->SetDefaultFontColor(selectedTextColor, 4);
+			mGrid->SetDefaultFontColor(selectionColor, 5);
 			mGrid->AsIGZWin()->SetFillColorNative(backColor);
 			ChildAdd(mGrid->AsIGZWin());
 		}
@@ -479,7 +479,7 @@ bool cSCResourceCatalogView_00686D30::Init()
 		label = 0;
 		UpdateKeyList(cGZPersistResourceKey());
 		if (mGrid)
-			winMgr->SetFocus(mGrid->AsIGZWin());
+			winMgr->GZSetFocus(mGrid->AsIGZWin());
 	}
 	return true;
 }

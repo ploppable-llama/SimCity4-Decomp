@@ -26,7 +26,7 @@ public:
 	virtual bool GetUint16(uint16_t &value);     // +0x1c
 	virtual bool GetSint32(int32_t &value);       // +0x20
 	virtual bool GetUint32(uint32_t &value);     // +0x24
-	virtual bool GetInt64(__int64 &value);       // +0x28
+	virtual bool GetSint64(__int64 &value);       // +0x28
 	virtual void vfn_0x2c_00721990();
 	virtual bool GetFloat32(float &value);       // +0x30
 	virtual bool GetFloat64(double &value);      // +0x34
@@ -494,7 +494,7 @@ bool cSC4TrafficSimulator_00721990::Read(cIGZIStream_00721990 *stream)
 	}
 	ReadObject_00721990(stream, 0x223e2b67, &mRouteOverlay, 0);
 	ReadObject_00721990(stream, 0x223e2b67, &mPathOverlay, 0);
-	stream->GetInt64(field_0x778);
+	stream->GetSint64(field_0x778);
 	stream->GetFloat32(field_0x780);
 	if (version > 0x28)
 	{

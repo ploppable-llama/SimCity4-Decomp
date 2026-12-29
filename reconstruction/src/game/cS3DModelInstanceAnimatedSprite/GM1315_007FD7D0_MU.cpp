@@ -58,8 +58,8 @@ void __fastcall FUN_007ff080_007FD7D0(int arg1, int _edx, undefined4 arg2, undef
 void __fastcall FUN_007ff0b0_007FD7D0(int arg1);
 int __fastcall FUN_007ff0e0_007FD7D0(int arg1);
 void __fastcall FUN_007ff0f0_007FD7D0(int arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_007ff110_007FD7D0(int arg1);
-undefined4 __fastcall FUN_007ff120_007FD7D0(int arg1);
+undefined4 __fastcall GetIndustrialSimulator_007FF110_007FD7D0(int arg1);
+undefined4 __fastcall GetFloraSimulator_007FF120_007FD7D0(int arg1);
 int FUN_007ff130_007FD7D0(...);
 void __fastcall FUN_007ff150_007FD7D0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_007ff190_007FD7D0(int arg1);

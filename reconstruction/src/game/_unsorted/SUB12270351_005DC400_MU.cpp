@@ -107,7 +107,7 @@ public:
 	virtual void vfn_0x40_005DC400(); virtual void vfn_0x44_005DC400(); virtual void vfn_0x48_005DC400(); virtual void vfn_0x4c_005DC400();
 	virtual void vfn_0x50_005DC400(); virtual void vfn_0x54_005DC400(); virtual void vfn_0x58_005DC400(); virtual void vfn_0x5c_005DC400();
 	virtual void vfn_0x60_005DC400(); virtual void vfn_0x64_005DC400(); virtual void vfn_0x68_005DC400();
-	virtual uint32_t GetCityID();             // +0x6c
+	virtual uint32_t GetCitySerialNumber();             // +0x6c
 };
 
 class cRZFile
@@ -263,7 +263,7 @@ void SC4CreateSavePathForCity_005DC400(const cIGZString &directory, const cIGZSt
 			cISC4RegionalCity_005DC400 *city = NULL;
 			if (SC4LoadRegionalCity_005DC400(*path, &city))
 			{
-				if (city->GetCityID() == cityID || city->GetCityID() == 0)
+				if (city->GetCitySerialNumber() == cityID || city->GetCitySerialNumber() == 0)
 				{
 					city->Shutdown();
 					city->Release();

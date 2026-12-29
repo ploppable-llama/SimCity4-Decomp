@@ -148,19 +148,19 @@ public:
 	virtual int Width();                                         // +0x24
 	virtual uint32_t Height();                                   // +0x28
 	SLOT(0x2c)
-	virtual const cRZRect &GetArea();                            // +0x30
+	virtual const cRZRect &GetBufferArea();                            // +0x30
 	SLOT(0x34) SLOT(0x38) SLOT(0x3c) SLOT(0x40) SLOT(0x44)
 	virtual void Fill(uint32_t color, int);                      // +0x48
 	SLOT(0x4c) SLOT(0x50)
 	virtual uint32_t GetPixel(int x, int y);                     // +0x54
 	virtual void SetPixel(int x, int y, uint32_t color);         // +0x58
 	SLOT(0x5c) SLOT4(0x6) SLOT(0x70)
-	virtual void Blit(cIGZBuffer *image, const cRZRect &from, const cRZRect &to, int);   // +0x74
-	virtual uint32_t MakeColor(unsigned char red, unsigned char green, unsigned char blue);    // +0x78
-	virtual void SplitColor(uint32_t color, unsigned char &red, unsigned char &green, unsigned char &blue);   // +0x7c
+	virtual void Blt(cIGZBuffer *image, const cRZRect &from, const cRZRect &to, int);   // +0x74
+	virtual uint32_t ConvertRGBValueToNative(unsigned char red, unsigned char green, unsigned char blue);    // +0x78
+	virtual void ConvertNativeValueToRGB(uint32_t color, unsigned char &red, unsigned char &green, unsigned char &blue);   // +0x7c
 	SLOT(0x80) SLOT(0x84)
-	virtual unsigned char *GetPixels();                          // +0x88
-	virtual int GetPitch();                                      // +0x8c
+	virtual unsigned char *GetColorSurfaceBits();                          // +0x88
+	virtual int GetColorSurfaceStride();                                      // +0x8c
 };
 typedef std::vector<uint32_t> cSpanList;
 struct cCityMarker                                               // 12 bytes
@@ -307,7 +307,7 @@ __forceinline void BlendChannel(uint32_t &channel, uint32_t inverseAlpha, uint32
 #pragma code_seg(".text$007B3670")
 static __declspec(noinline) void SmoothEdges(cIGZBuffer *image, cSpanList &spans)
 {
-	cRZRect area = image->GetArea();
+	cRZRect area = image->GetBufferArea();
 	int width = area.Width();
 	int height = area.Height();
 	if (width <= 0 || height <= 0)
@@ -319,12 +319,12 @@ static __declspec(noinline) void SmoothEdges(cIGZBuffer *image, cSpanList &spans
 	std::fill(emptyRow.begin(), emptyRow.end(), 0);
 	for (int y = 0; y < height; y++)
 	{
-		uint32_t *row = reinterpret_cast<uint32_t *>(image->GetPixels() + image->GetPitch() * y);
+		uint32_t *row = reinterpret_cast<uint32_t *>(image->GetColorSurfaceBits() + image->GetColorSurfaceStride() * y);
 		uint32_t *below;
 		if (y >= height - 1)
 			below = &emptyRow[0];
 		else
-			below = reinterpret_cast<uint32_t *>(image->GetPixels() + image->GetPitch() * (y + 1));
+			below = reinterpret_cast<uint32_t *>(image->GetColorSurfaceBits() + image->GetColorSurfaceStride() * (y + 1));
 		int state = 0;   // 0 clear, 1 half transparent, 2 opaque
 		int x;
 		for (x = 0; x < width; x++)
@@ -394,15 +394,15 @@ static __declspec(noinline) void CopyAndTint(cIGZBuffer *source, cIGZBuffer *tar
 		return;
 	if (source->Lock(0x800))
 	{
-		const cRZRect &sourceArea = source->GetArea();
-		const cRZRect &targetArea = source->GetArea();
+		const cRZRect &sourceArea = source->GetBufferArea();
+		const cRZRect &targetArea = source->GetBufferArea();
 		int width = std::min(sourceArea.Width(), targetArea.Width());
 		int height = std::min(sourceArea.Height(), targetArea.Height());
 		for (int y = 0; y < height; y++)
-			memcpy(target->GetPixels() + target->GetPitch() * y, source->GetPixels() + source->GetPitch() * y, width * 4);
+			memcpy(target->GetColorSurfaceBits() + target->GetColorSurfaceStride() * y, source->GetColorSurfaceBits() + source->GetColorSurfaceStride() * y, width * 4);
 		if (spans && !spans->empty())
 		{
-			source->GetArea();
+			source->GetBufferArea();
 			int red = (color >> 16) & 0xff;
 			int green = (color >> 8) & 0xff;
 			int blue = color & 0xff;
@@ -412,7 +412,7 @@ static __declspec(noinline) void CopyAndTint(cIGZBuffer *source, cIGZBuffer *tar
 			{
 				uint32_t start = *span++;
 				uint32_t end = *span++;
-				uint32_t *row = reinterpret_cast<uint32_t *>(target->GetPixels() + target->GetPitch() * (start >> 16));
+				uint32_t *row = reinterpret_cast<uint32_t *>(target->GetColorSurfaceBits() + target->GetColorSurfaceStride() * (start >> 16));
 				for (int x = start & 0xffff, lastX = end & 0xffff; x < lastX; x++)
 				{
 					unsigned char alpha = static_cast<unsigned char>(*span++) >> 1;
@@ -438,8 +438,8 @@ static __declspec(noinline) void CopyAndTint(cIGZBuffer *source, cIGZBuffer *tar
 #pragma code_seg(".text$007B2A30")
 static __declspec(noinline) void DrawTile(cIGZBuffer *target, cIGZBuffer *image, const cRZRect &from, const cRZRect &to, const cSpanList &spans)
 {
-	cRZRect imageArea = image->GetArea();
-	cRZRect targetArea = target->GetArea();
+	cRZRect imageArea = image->GetBufferArea();
+	cRZRect targetArea = target->GetBufferArea();
 	cRZRect source = from;
 	cRZRect dest = to;
 	int delta = imageArea.left - source.left;
@@ -505,12 +505,12 @@ static __declspec(noinline) void DrawTile(cIGZBuffer *target, cIGZBuffer *image,
 			++span;
 			if (y >= source.top && y < source.bottom && right > left)
 			{
-				const uint32_t *row = reinterpret_cast<const uint32_t *>(image->GetPixels() + image->GetPitch() * y);
+				const uint32_t *row = reinterpret_cast<const uint32_t *>(image->GetColorSurfaceBits() + image->GetColorSurfaceStride() * y);
 				int toY = y - source.top + dest.top;
 				int offsetX = dest.left - source.left;
 				if (row[left] >= 0xff000000)
 				{
-					target->Blit(image, cRZRect(left, y, right, y + 1), cRZRect(left + offsetX, toY, right + offsetX, toY + 1), 0);
+					target->Blt(image, cRZRect(left, y, right, y + 1), cRZRect(left + offsetX, toY, right + offsetX, toY + 1), 0);
 				}
 				else
 				{
@@ -521,7 +521,7 @@ static __declspec(noinline) void DrawTile(cIGZBuffer *target, cIGZBuffer *image,
 						if (alpha > 0)
 						{
 							unsigned char oldRed, oldGreen, oldBlue;
-							target->SplitColor(target->GetPixel(toX, toY), oldRed, oldGreen, oldBlue);
+							target->ConvertNativeValueToRGB(target->GetPixel(toX, toY), oldRed, oldGreen, oldBlue);
 							uint32_t rest = 0xff - alpha;
 							uint32_t red = static_cast<unsigned char>(pixel >> 16) + ((oldRed * rest + 0x80) >> 8);
 							uint32_t green = static_cast<unsigned char>(pixel >> 8) + ((oldGreen * rest + 0x80) >> 8);
@@ -532,7 +532,7 @@ static __declspec(noinline) void DrawTile(cIGZBuffer *target, cIGZBuffer *image,
 								green = 0xff;
 							if (blue > 0xff)
 								blue = 0xff;
-							target->SetPixel(toX, toY, target->MakeColor(red, green, blue));
+							target->SetPixel(toX, toY, target->ConvertRGBValueToNative(red, green, blue));
 						}
 					}
 				}
@@ -549,7 +549,7 @@ static __declspec(noinline) void DrawOutline(cIGZBuffer *target, const cRZRect &
 {
 	if (!spans.empty())
 	{
-		cRZRect targetArea = target->GetArea();
+		cRZRect targetArea = target->GetBufferArea();
 		cRZRect clip = to;
 		int offsetX = clip.left;
 		int offsetY = clip.top;
@@ -595,11 +595,11 @@ static __declspec(noinline) void DrawOutline(cIGZBuffer *target, const cRZRect &
 						if (alpha > 0)
 						{
 							unsigned char newRed, newGreen, newBlue;
-							target->SplitColor(target->GetPixel(x, y), newRed, newGreen, newBlue);
+							target->ConvertNativeValueToRGB(target->GetPixel(x, y), newRed, newGreen, newBlue);
 							newRed += ((red - newRed) * alpha + 0x80) >> 8;
 							newGreen += ((green - newGreen) * alpha + 0x80) >> 8;
 							newBlue += ((blue - newBlue) * alpha + 0x80) >> 8;
-							target->SetPixel(x, y, target->MakeColor(newRed, newGreen, newBlue));
+							target->SetPixel(x, y, target->ConvertRGBValueToNative(newRed, newGreen, newBlue));
 						}
 					}
 				}
@@ -714,9 +714,9 @@ inline void HideTutorialMayor(cISC4RegionalCity *city, cIGZString &mayorName)
 void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 {
 	if (background)
-		BlitArea(target, background, background->GetArea(), target->GetArea(), -(originX + x), -(originY + y), 0);
+		BlitArea(target, background, background->GetBufferArea(), target->GetBufferArea(), -(originX + x), -(originY + y), 0);
 	else
-		target->Fill(target->MakeColor(0, 0, 0), 0);
+		target->Fill(target->ConvertRGBValueToNative(0, 0, 0), 0);
 	for (uint32_t i = 0; i < tiles.size(); i++)
 	{
 		cRegionTile *tile = tiles[i];
@@ -726,8 +726,8 @@ void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 		tileY += originY - y;
 		cIGZBuffer *image = tile->image;
 		cRZRect to(tileX, tileY, image->Width() + tileX, image->Height() + tileY);
-		cRZRect area = tile->image->GetArea();
-		if (area.SetIntersection(area, target->GetArea()) && tile->composedImage)
+		cRZRect area = tile->image->GetBufferArea();
+		if (area.SetIntersection(area, target->GetBufferArea()) && tile->composedImage)
 		{
 			if (!tile->composed)
 			{
@@ -738,7 +738,7 @@ void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 				tile->composed = true;
 			}
 			cIGZBuffer *composed = tile->composedImage;
-			DrawTile(target, composed, composed->GetArea(), to, tile->edgeSpans);
+			DrawTile(target, composed, composed->GetBufferArea(), to, tile->edgeSpans);
 		}
 	}
 	for (uint32_t i = 0; i < tiles.size(); i++)
@@ -748,9 +748,9 @@ void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 		CenterPoint(*tile, tileX, tileY);
 		tileX += originX - x;
 		tileY += originY - y;
-		cRZRect area = tile->image->GetArea();
+		cRZRect area = tile->image->GetBufferArea();
 		area.MoveTo(tileX, tileY);
-		if (area.SetIntersection(area, target->GetArea()))
+		if (area.SetIntersection(area, target->GetBufferArea()))
 		{
 			cISC4RegionalCity **city = DAT_00b43c94->GetNation()->GetRegion(region)->GetCity(tile->cityX, tile->cityZ);
 			if (city)
@@ -764,14 +764,14 @@ void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 					// (signed arithmetic: the binary halves the first constant as a signed number, 0x7B450B)
 					cIGZFont *nameFont = fonts->SystemFont((int)0x8a8cc984 - tile->size * 2);
 					cIGZFont *mayorFont = fonts->SystemFont((int)0x8a8cc985 - tile->size * 2);
-					target->MakeColor(0x3c, 0x53, 0x8c);
-					uint32_t color = target->MakeColor(0xde, 0xe8, 0xe3);
+					target->ConvertRGBValueToNative(0x3c, 0x53, 0x8c);
+					uint32_t color = target->ConvertRGBValueToNative(0xde, 0xe8, 0xe3);
 					cRZString cityName;
 					cRZString mayorName;
 					(*city)->GetCityName(cityName);
 					(*city)->GetMayorName(mayorName);
 					HideTutorialMayor(*city, mayorName);
-					const cRZRect &imageArea = tile->image->GetArea();
+					const cRZRect &imageArea = tile->image->GetBufferArea();
 					int maximumWidth = imageArea.Width() * 4 / 3;
 					cRZRect textArea(0, 0, maximumWidth, nameFont->GetLineHeight());
 					uint32_t style = fonts->DefaultText(0x5377be31);
@@ -794,7 +794,7 @@ void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 					canvas->vfn_0x58(1);
 					for (std::vector<cCityMarker>::iterator marker = tile->markers.begin(), end = tile->markers.end(); marker != end; ++marker)
 					{
-						cRZRect from = marker->image->GetArea();
+						cRZRect from = marker->image->GetBufferArea();
 						cRZRect to = from;
 						to.Offset(marker->x - from.Width() / 2 - x, marker->y - from.Height() / 2 - y);
 						canvas->Blt(marker->image, from, to);
@@ -840,7 +840,7 @@ void cSC4WinRegionView::RedrawTile(cRegionTile *tile)
 	CenterPoint(*tile, x, y);
 	x += originX;
 	y += originY;
-	cRZRect area = tile->image->GetArea();
+	cRZRect area = tile->image->GetBufferArea();
 	area.MoveTo(x, y);
 	tileCache->InvalidateRect(&area);
 	gp3DRender->ForceFullRedraw();

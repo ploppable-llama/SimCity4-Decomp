@@ -10,7 +10,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual float GetVertexAltitude(int vertex);
+	virtual float GetAltitude(int vertex);
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
@@ -86,7 +86,7 @@ bool cSC4NetworkTool_00638770::FindTunnelEnd(TunnelSpan_00638770 *span)
 		int lastLeft = lastVertex + nearCorner[side];
 		int lastRight = lastVertex + farCorner[side];
 		float previousHeight = height;
-		height = (terrain->GetVertexAltitude(lastRight) + terrain->GetVertexAltitude(firstLeft) + terrain->GetVertexAltitude(firstRight) + terrain->GetVertexAltitude(lastLeft)) * 0.25f;
+		height = (terrain->GetAltitude(lastRight) + terrain->GetAltitude(firstLeft) + terrain->GetAltitude(firstRight) + terrain->GetAltitude(lastLeft)) * 0.25f;
 		if (height < previousHeight)
 		{
 			float drop = (float)fabs(height - span->startAltitude);
@@ -130,7 +130,7 @@ void cSC4NetworkTool_00638770::IdentifyTunnelCells(int *stepCount)
 	int secondVertex = secondCell.z * vertexStride + secondCell.x;
 	secondNear = secondVertex + nearCorner[dir];
 	secondFar = secondVertex + farCorner[dir];
-	float altitude = (terrain->GetVertexAltitude(firstNear) + terrain->GetVertexAltitude(firstFar) + terrain->GetVertexAltitude(secondNear) + terrain->GetVertexAltitude(secondFar)) * 0.25f;
+	float altitude = (terrain->GetAltitude(firstNear) + terrain->GetAltitude(firstFar) + terrain->GetAltitude(secondNear) + terrain->GetAltitude(secondFar)) * 0.25f;
 	for (i++; i < *stepCount; i++)
 	{
 		if (IsFreeStep(i) && IsFreeStep(i - 1) && (i < 2 || IsFreeStep(i - 2)) && i < tunnelLimit)
@@ -144,7 +144,7 @@ void cSC4NetworkTool_00638770::IdentifyTunnelCells(int *stepCount)
 			secondNear = secondVertex + nearCorner[dir];
 			secondFar = secondVertex + farCorner[dir];
 			float previousAltitude = altitude;
-			altitude = (terrain->GetVertexAltitude(firstNear) + terrain->GetVertexAltitude(firstFar) + terrain->GetVertexAltitude(secondNear) + terrain->GetVertexAltitude(secondFar)) * 0.25f;
+			altitude = (terrain->GetAltitude(firstNear) + terrain->GetAltitude(firstFar) + terrain->GetAltitude(secondNear) + terrain->GetAltitude(secondFar)) * 0.25f;
 			if (altitude - previousAltitude > maxStepHeight && i > 1)
 			{
 				TunnelSpan_00638770 span;

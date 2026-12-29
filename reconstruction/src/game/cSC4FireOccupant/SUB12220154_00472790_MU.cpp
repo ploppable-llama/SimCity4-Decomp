@@ -54,7 +54,7 @@ struct MeshSection_00472790 { VertexBuffer_00472790 *vertices; const unsigned sh
 struct cIMesh_00472790 { virtual void vfn_0x00_00472790(); virtual void AddRef(); virtual void Release(); virtual unsigned int GetSectionCount(); virtual MeshSection_00472790 *GetSection(unsigned int index); };
 struct cIModelPart_00472790 { virtual bool QueryInterface(unsigned int iid, void **out); V4 V4 virtual void GetTransform(PartTransform_00472790 *transform); };
 struct cIModelParts_00472790 { virtual void vfn_0x00_00472790(); virtual void AddRef(); virtual void Release(); virtual unsigned int GetCount(); virtual void GetParts(cIModelPart_00472790 **parts, unsigned int *count); };
-struct cISC4Occupant_00472790 { V1 virtual void AddRef(); virtual void Release(); V16 virtual cIModelParts_00472790 *GetParts(); };
+struct cISC4Occupant_00472790 { V1 virtual void AddRef(); virtual void Release(); V16 virtual cIModelParts_00472790 *GetPlaceableObject(); };
 class cRZRandom_00472790 {
 public:
     cRZRandom_00472790(int seed);                         // 0x913A5C
@@ -76,7 +76,7 @@ public:
 // that 'placements' does not escape through it (0x471CF0 is not claimed by this file and this body is not byte-verified: rel 0.618).
 inline bool FUN_00471cf0_00472790(unsigned int count, cISC4Occupant_00472790 *occupant, std::vector<FlamePlacement_00472790> *placements)
 {
-    cIModelParts_00472790 *parts = occupant->GetParts();
+    cIModelParts_00472790 *parts = occupant->GetPlaceableObject();
     if (!parts)
         return false;
     parts->AddRef();

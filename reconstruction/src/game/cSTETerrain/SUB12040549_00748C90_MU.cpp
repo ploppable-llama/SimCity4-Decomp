@@ -121,7 +121,7 @@ extern Rect74_00748C90 g74_rect_00748C90;
 extern int g74_b0d67c_00748C90;
 struct Vert74_00748C90 { char pad_u1[0x22]; unsigned short flags; };
 struct cSTETerrain_00748C90 {
-  V16 V16 V16 V1 V1 virtual void LockVertex_00748C90(int, int); V16 V1 virtual void Invalidate(bool, bool, Rect74_00748C90 *, bool);
+  V16 V16 V16 V1 V1 virtual void LockVertex_00748C90(int, int); V16 V1 virtual void RedisplayTerrain(bool, bool, Rect74_00748C90 *, bool);
   char pad_u2[0x24]; int maxX; int maxZ; char pad_0x30[8]; unsigned width; char pad_0x3c[0x30]; Vert74_00748C90 *verts;
   void SmoothenMarkedRegion_00748C90(Rect74_00748C90 *, int, bool);
   void UpdateRegion_00748C90(Rect74_00748C90 *, bool);

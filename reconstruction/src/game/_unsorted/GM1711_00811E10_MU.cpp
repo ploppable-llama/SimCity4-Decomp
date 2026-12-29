@@ -73,7 +73,7 @@ int FUN_006da8d0_00811E10(...);
 int FUN_006db4a0_00811E10(...);
 int FUN_0080be50_00811E10(...);
 int FUN_0080c320_00811E10(...);
-int FUN_0080c9d0_00811E10(...);
+int Shutdown_0080C9D0_00811E10(...);
 int FUN_0080cab0_00811E10(...);
 int FUN_0080cc50_00811E10(...);
 int FUN_0080cd50_00811E10(...);

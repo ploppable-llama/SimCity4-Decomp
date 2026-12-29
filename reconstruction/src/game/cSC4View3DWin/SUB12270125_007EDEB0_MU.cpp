@@ -229,10 +229,10 @@ public:
 	virtual bool Init(uint32_t width, uint32_t height, sBufferFormat_007EDEB0 format);   // 0x0c
 	virtual void vfn_0x10_007EDEB0(); virtual void vfn_0x14_007EDEB0(); virtual void vfn_0x18_007EDEB0(); virtual void vfn_0x1c_007EDEB0(); virtual void vfn_0x20_007EDEB0(); virtual void vfn_0x24_007EDEB0();
 	virtual void vfn_0x28_007EDEB0(); virtual void vfn_0x2c();
-	virtual cGZRect_007EDEB0 *GetArea();   // 0x30
+	virtual cGZRect_007EDEB0 *GetBufferArea();   // 0x30
 	virtual void vfn_0x34_007EDEB0(); virtual void vfn_0x38_007EDEB0(); virtual void vfn_0x3c_007EDEB0(); virtual void vfn_0x40_007EDEB0(); virtual void vfn_0x44_007EDEB0(); virtual void vfn_0x48_007EDEB0();
 	virtual void vfn_0x4c_007EDEB0(); virtual void vfn_0x50_007EDEB0(); virtual void vfn_0x54_007EDEB0(); virtual void vfn_0x58();
-	virtual void SetTransparentColor(uint32_t color);   // 0x5c
+	virtual void SetTransparency(uint32_t color);   // 0x5c
 };
 // button: 0x8810
 class cIGZWinBtn_007EDEB0 : public cIGZUnknown
@@ -432,7 +432,7 @@ void cSC4View3DWin_007EDEB0::AddGUI()
 			cSLImage_007EDEB0 picture_007EDEB0(cGZPersistResourceKey(0x856ddbac, 0x46a006b0, 0x53244588), 1, false);
 			cIGZBuffer *image = picture_007EDEB0.image;
 			if (image)
-				image->SetTransparentColor(MakeFillColor_007EDEB0(0xff, 0, 0xff));
+				image->SetTransparency(MakeFillColor_007EDEB0(0xff, 0, 0xff));
 			button->SetStyle(2, image, 0);
 			button->SetBtnFlag(0x20, true);
 			button->AsIGZWin()->SetFlag(4, true);
@@ -626,7 +626,7 @@ void cSC4View3DWin_007EDEB0::AddGUI()
 	if (GraphicSystem_007EDEB0()->CreateBuffer(bitmap.AsPPVoid()))
 	{
 		bitmap->Init(0x80, 0x20, sBufferFormat_007EDEB0(1, 0));
-		cGZRect_007EDEB0 area = *bitmap->GetArea();
+		cGZRect_007EDEB0 area = *bitmap->GetBufferArea();
 		area.MoveTo(0, 0);
 		bitmapWindow->SetBMP(bitmap);
 		bitmapWindow->SetImageArea(&area);

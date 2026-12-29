@@ -48,7 +48,7 @@ int FUN_00735100(...);
 int FUN_00735250(...);
 int FUN_00735260(...);
 undefined1  FUN_00735290();
-void __fastcall FUN_007352a0(int arg1, int _edx, int *arg2);
+void __fastcall GetStatsString_007352A0(int arg1, int _edx, int *arg2);
 int FUN_007352d0(...);
 void  FUN_00735350(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void  FUN_00735380(float *arg1, int *arg2);
@@ -198,7 +198,7 @@ undefined4 __fastcall FUN_00734ad0(undefined4 arg1, int _edx, byte arg2)
 }
 
 #pragma code_seg(".text$007352A0")
-void __fastcall FUN_007352a0(int arg1, int _edx, int *arg2)
+void __fastcall GetStatsString_007352A0(int arg1, int _edx, int *arg2)
 {
   (**(code **)(*arg2 + 0x6c))
             (arg2,"%d decals, %d shadows",*(undefined4 *)(arg1 + 0xd8),

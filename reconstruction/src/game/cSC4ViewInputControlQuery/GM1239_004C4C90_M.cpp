@@ -221,7 +221,7 @@ public:
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual bool PickTerrain(int x, int y, cS3DVector3 &position, bool flag);   // +0x90
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
-	virtual void SetCursor(uint32_t cursor);   // +0xA4
+	virtual void ClearCursorText(uint32_t cursor);   // +0xA4
 };
 
 class cSC4ViewInputControlQuery;
@@ -393,7 +393,7 @@ bool cSC4ViewInputControlQuery::OnMouseMove(int x, int y, uint32_t modifiers)
 
 		if (changed)
 		{
-			window->SetCursor(0x2a456cb1);
+			window->ClearCursorText(0x2a456cb1);
 			view->GetRenderer()->Invalidate();
 		}
 		if (!toolTipDisabled)

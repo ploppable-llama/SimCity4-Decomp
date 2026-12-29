@@ -49,16 +49,16 @@ class cISC4NetworkOccupantBase_006597E0 : public cIGZUnknown
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void SetFlag(uint32_t flag);   // +0x28
+	virtual void SetNetworkFlag(uint32_t flag);   // +0x28
 	virtual void vfn_0x2c(uint32_t flag);   // +0x2c
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void SetPiece(uint32_t pieceId, uint8_t rotation);   // +0x78
+	virtual void SetQuadDraw(uint32_t pieceId, uint8_t rotation);   // +0x78
 	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();
-	virtual void SetEdgeFlags(int network, uint32_t flags);   // +0x94
+	virtual void SetEdgeTypesFlag(int network, uint32_t flags);   // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
-	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual class cNetworkModel_006597E0 *GetModel(); virtual void vfn_0xc4();
+	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual class cNetworkModel_006597E0 *AsOccupant(); virtual void vfn_0xc4();
 	virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
 	virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4();
 	virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
@@ -90,7 +90,7 @@ class cISTETerrain_006597E0
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual float GetVertexHeight(int vertex);   // +0x30
+	virtual float GetAltitude(int vertex);   // +0x30
 };
 
 struct tPlacementBuffer_006597E0 { char data[0x30]; };
@@ -150,7 +150,7 @@ void cSC4UndergroundNetworkTool_006597E0::PreviewCell(tCellInfo_006597E0 *info, 
 		for (int i = 0; i < 4; i++)
 		{
 			int corner = info->cornerHeights[i];
-			float height = terrain->GetVertexHeight(corner);
+			float height = terrain->GetAltitude(corner);
 			heights[i] = height;
 			buried.heights[i] = height - undergroundDepth;
 		}
@@ -160,7 +160,7 @@ void cSC4UndergroundNetworkTool_006597E0::PreviewCell(tCellInfo_006597E0 *info, 
 		{
 			if (CreateNewUndergroundOccupant(&buried, cell, &occupant, &existing))
 			{
-				occupant->GetModel()->vfn_0x7c(1);
+				occupant->AsOccupant()->vfn_0x7c(1);
 				occupant->vfn_0x16c(1);
 				if (!existing && occupantManager)
 					info->field_0x54 = occupantManager->InsertOccupant(occupant, insertOptions);

@@ -28,7 +28,7 @@ struct O { char pad_u1[0x50]; int x50, x54, x58, x5c; char q[0x14]; std::list<Tr
 void FUN_005d9730_006AE830(St_006AE830 *, unsigned, int *, int);
 void *FUN_0090cf54_006AE830(int);
 #pragma code_seg(".text$006AE830")
-bool __fastcall FUN_006ae830_006AE830(O *self, int _edx, St_006AE830 *st)
+bool __fastcall Read_006AE830_006AE830(O *self, int _edx, St_006AE830 *st)
 {
   short ver;
   int n; Tri_006AE830 t;

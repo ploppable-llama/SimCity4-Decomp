@@ -260,7 +260,7 @@ void __fastcall FUN_007e7270(int *arg1, int _edx);
 /* WARNING: Removing unreachable block (ram,0x007e75ee) */ void __fastcall FUN_007e75b0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_007e77f0(int arg1);
 undefined4 __fastcall FUN_007e7c80(int arg1);
-void __fastcall FUN_007e7f90(int arg1);
+void __fastcall KillKeyboardScrolling_007E7F90(int arg1);
 undefined4 __fastcall FUN_007e7fb0(int arg1, int _edx, int *arg2);
 void  FUN_007e8090(...);
 undefined4 __fastcall FUN_007e8170(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
@@ -273,7 +273,7 @@ void  FUN_007e9360(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3, int arg
 undefined4 __fastcall FUN_007e9460(int *arg1, int _edx, int arg2, int arg3, int arg4);
 undefined4 __fastcall FUN_007e96e0(int arg1);
 void __fastcall FUN_007e9780(int *arg1);
-int __fastcall FUN_007e97f0(undefined4 *arg1);
+int __fastcall Release_007E97F0(undefined4 *arg1);
 void __fastcall FUN_007e98c0(int *arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_007e9900(int *arg1);
 void __fastcall FUN_007e9db0(int *arg1, int _edx, int arg2);

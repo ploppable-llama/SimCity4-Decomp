@@ -38,7 +38,7 @@ public:
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	virtual bool CreateDrawContext(cIGZDrawContext_00991EC0 **context);   // 0x0c
+	virtual bool CreateBuffer(cIGZDrawContext_00991EC0 **context);   // 0x0c
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
@@ -234,7 +234,7 @@ bool cGfxScreenBuffer_00991EC0::Init(int32_t width, int32_t height, bool unused,
 
 	if (!drawContext)
 	{
-		if (graphicSystem->CreateDrawContext(&drawContext))
+		if (graphicSystem->CreateBuffer(&drawContext))
 		{
 			if (drawContext->Init(4, 4, format.type, format.flags))
 			{

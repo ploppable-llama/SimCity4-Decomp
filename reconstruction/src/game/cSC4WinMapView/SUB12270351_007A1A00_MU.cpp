@@ -71,8 +71,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_007A1A00 {
 	virtual void vfn_0x00_007A1A00(); virtual void vfn_0x04_007A1A00(); virtual void vfn_0x08_007A1A00();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_007A1A00 { cIGZAllocatorService_007A1A00 *p; ~AllocHold_007A1A00(); };   // 0x411870
 extern cIGZAllocatorService_007A1A00 *DAT_00b207e4_007A1A00;   // 0xB207E4
@@ -102,8 +102,8 @@ public:
 		}
 		return DAT_00b207e4_007A1A00;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_007A1A00()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_007A1A00()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_007A1A00()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_007A1A00()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -238,7 +238,7 @@ struct OccupantTypeFilter_007A1A00 : cSC4OccupantFilter_007A1A00   // vtables 0x
 	uint32_t type;
 };
 struct cISC4OccupantManager_007A1A00 {
-	V16 V16 virtual bool GetOccupant(cISC4Occupant_007A1A00 **occupant, int cellX, int cellZ, OccupantTypeFilter_007A1A00 *filter);
+	V16 V16 virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant_007A1A00 **occupant, int cellX, int cellZ, OccupantTypeFilter_007A1A00 *filter);
 	V4 V4 V4 V1 V1 V1 virtual void vfn_0xc0(OccupantList_007A1A00 &);
 };
 struct ZoneColumn_007A1A00 { char *begin; char *end; char *capacity; };
@@ -382,7 +382,7 @@ bool cSC4WinMapView_007A1A00::UpdateHighlights()
 					if (zones[cellZ] == 0xe)
 					{
 						cRZAutoRefCount<cISC4Occupant_007A1A00> occupant;
-						occupantManager->GetOccupant(&occupant.p, cellX, cellZ, filter);
+						occupantManager->GetFirstOccupantByStandardCityCell(&occupant.p, cellX, cellZ, filter);
 						if (occupant)
 							AddHighlight_007A1A00(occupant, 0);
 					}

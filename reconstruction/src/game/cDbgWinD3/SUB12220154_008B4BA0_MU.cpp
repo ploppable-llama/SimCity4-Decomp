@@ -116,7 +116,7 @@ void SetStackTop_008B4BA0(sScriptState_008B4BA0 *state, int stackIndex);        
 struct cSCLua_008B4BA0
 {
 	virtual void vfn_0x00_008B4BA0(); virtual void vfn_0x04_008B4BA0(); virtual void vfn_0x08_008B4BA0(); virtual void vfn_0x0c_008B4BA0();
-	virtual sScriptState_008B4BA0 *GetState();   // +0x10
+	virtual sScriptState_008B4BA0 *GetContext();   // +0x10
 };
 struct cLuaDebugManager_008B4BA0
 {
@@ -217,7 +217,7 @@ inline void cLuaDebugManager_008B4BA0::GetTypeName(int type, cRZString &name)
 }
 inline int cLuaDebugManager_008B4BA0::GetVariables(cSCLua_008B4BA0 *lua, int callLevel, uint32_t kinds, VariableList_008B4BA0 &variables, bool withValues)
 {
-	sScriptState_008B4BA0 *state = lua->GetState();
+	sScriptState_008B4BA0 *state = lua->GetContext();
 	variables.clear();
 	if (kinds & 1)
 	{

@@ -390,7 +390,7 @@ void __fastcall FUN_00433d70(undefined4 *arg1);
 undefined4 __fastcall FUN_00433eb0(int arg1);
 undefined4 __fastcall FUN_00434080(int arg1);
 void __fastcall FUN_00434230(int arg1);
-char __fastcall FUN_00434360(int *arg1);
+char __fastcall ExitUDriveIt_00434360(int *arg1);
 uint FUN_00407fa0(...);
 uint FUN_00408480(...);
 uint FUN_004085d0(...);
@@ -514,7 +514,7 @@ struct TC_00432ee0_0 { int FUN_00432ee0(); };
 struct QI434 { virtual char QI(int, int*); };
 inline int Take434(int *c) { int t = c[0x10]; c[0x11] = t; c[0x10] = -1; return t; }
 #pragma code_seg(".text$00434360")
-char __fastcall FUN_00434360(int *arg1)
+char __fastcall ExitUDriveIt_00434360(int *arg1)
 {
     {
         int i1;

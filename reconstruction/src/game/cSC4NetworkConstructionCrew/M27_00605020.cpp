@@ -15,7 +15,7 @@ int FUN_006053f0(...);
 int FUN_00605450(...);
 int FUN_00605530(...);
 void  FUN_00605620();
-undefined1  FUN_00605640();
+undefined1  StaticShutdown_00605640();
 int  FUN_00605660(int *arg1);
 int  FUN_006056d0(int *arg1);
 void  FUN_00605740(int *arg1, int arg2);
@@ -224,7 +224,7 @@ undefined4 __fastcall FUN_00605020(undefined4 arg1, int _edx, byte arg2)
 }
 
 #pragma code_seg(".text$00605640")
-undefined1  FUN_00605640()
+undefined1  StaticShutdown_00605640()
 {
   if (DAT_00b43e60 != '\0') {
     DAT_00b43e60 = '\0';

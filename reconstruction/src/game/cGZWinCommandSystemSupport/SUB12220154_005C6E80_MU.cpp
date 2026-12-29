@@ -109,7 +109,7 @@ class cIGZOStream_005C6E80
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual void vfn_0x0c_005C6E80(); virtual void vfn_0x10_005C6E80(); virtual void vfn_0x14_005C6E80(); virtual void vfn_0x18_005C6E80(); virtual void vfn_0x1c_005C6E80(); virtual void vfn_0x20_005C6E80(); virtual void vfn_0x24_005C6E80(); virtual void vfn_0x28_005C6E80(); virtual void vfn_0x2c_005C6E80(); virtual void vfn_0x30_005C6E80(); virtual void vfn_0x34_005C6E80(); virtual void vfn_0x38_005C6E80(); virtual void vfn_0x3c_005C6E80(); virtual void vfn_0x40_005C6E80(); virtual void vfn_0x44_005C6E80();
-	virtual bool IsError();                                     // +0x48
+	virtual bool GetError();                                     // +0x48
 };
 void *RZGameAlloc_005C6E80(size_t size);                                 // 0x005E55E0
 class cLogFileStream_005C6E80 : public cIGZOStream_005C6E80                       // 0x18 bytes
@@ -171,7 +171,7 @@ bool SC4CreateGZLog_005C6E80(const cRZString &path, const cRZString &categories,
 		cIGZOStream_005C6E80 *stream = new cLogFileStream_005C6E80(path, 1, 0, !append, shared);
 		if (stream)
 			stream->AddRef();
-		if (!stream->IsError())
+		if (!stream->GetError())
 		{
 			cIGZLog_005C6E80 *log = 0;
 			if (logSystem->CreateLog(categories.c_str(), stream, 0, &log))

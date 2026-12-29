@@ -31,14 +31,14 @@ int FUN_00644530(...);
 int FUN_00644710(...);
 int FUN_00644b20(...);
 undefined4 __fastcall FUN_00644f40(int *arg1, int _edx, uint arg2, int *arg3);
-undefined1 __fastcall FUN_00644fc0(int arg1);
+undefined1 __fastcall IsActive_00644FC0(int arg1);
 uint  FUN_00645090(int *arg1, int *arg2);
 int FUN_00645130(...);
 int *  FUN_00645180(int *arg1, int *arg2, int *arg3);
 int FUN_00645240(...);
 void __fastcall FUN_00645310(int arg1);
 void __fastcall FUN_00645340(int arg1);
-void __fastcall FUN_006457c0(int arg1, int _edx, undefined4 arg2);
+void __fastcall AttachToView_006457C0(int arg1, int _edx, undefined4 arg2);
 int FUN_00645a60(...);
 int FUN_00645be0(...);
 int FUN_00645ca0(...);
@@ -64,7 +64,7 @@ int FUN_006473d0(...);
 int FUN_006473e0(...);
 undefined4 __fastcall FUN_006474f0(int arg1);
 void __fastcall FUN_00647530(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_00647570(int arg1);
+undefined4 __fastcall GetVehicleManager_00647570(int arg1);
 int FUN_006476f0(...);
 int FUN_00647790(...);
 int FUN_006477f0(...);
@@ -223,13 +223,13 @@ void __fastcall FUN_00647e60(undefined4 arg1, int _edx, int *arg2);
 int __fastcall FUN_00648000(int arg1);
 
 #pragma code_seg(".text$00644FC0")
-undefined1 __fastcall FUN_00644fc0(int arg1)
+undefined1 __fastcall IsActive_00644FC0(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x25);
 }
 
 #pragma code_seg(".text$006457C0")
-void __fastcall FUN_006457c0(int arg1, int _edx, undefined4 arg2)
+void __fastcall AttachToView_006457C0(int arg1, int _edx, undefined4 arg2)
 {
   FUN_00645570();
   *(undefined4 *)(arg1 + 0x1c) = arg2;
@@ -243,7 +243,7 @@ undefined4  FUN_006472d0()
 }
 
 #pragma code_seg(".text$00647570")
-undefined4 __fastcall FUN_00647570(int arg1)
+undefined4 __fastcall GetVehicleManager_00647570(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x1d0);
 }

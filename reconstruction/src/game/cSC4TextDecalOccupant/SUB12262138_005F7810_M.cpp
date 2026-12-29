@@ -56,7 +56,7 @@ class cISTETerrain { public: V4 V4 V4 V1 virtual float GetAltitude(float x, floa
 struct cSC4ViewInfo { int pad_0x00[6]; long zoom; };
 class cISC4View { public: V4 V4 V1 V1 virtual cSC4ViewInfo *GetInfo(); };                    // +0x28
 class cISC4Occupant;
-class cISC4OccupantManager { public: V16 V4 V4 virtual void UpdateOccupant(cISC4Occupant *occupant, int); };   // +0x60
+class cISC4OccupantManager { public: V16 V4 V4 virtual void MoveOccupant(cISC4Occupant *occupant, int); };   // +0x60
 extern cISTETerrain *gTerrain;
 extern cISC4View *gView;
 extern cISC4OccupantManager *gOccupantManager;
@@ -133,7 +133,7 @@ void cSC4TextDecalOccupant::UpdateDecal()
 			shadows->SetDecalColor(shadowId, color);
 			shadows->SetDecalFlags(shadowId, flags);
 		}
-		gOccupantManager->UpdateOccupant(this, 0);
+		gOccupantManager->MoveOccupant(this, 0);
 	}
 }
 #pragma code_seg()

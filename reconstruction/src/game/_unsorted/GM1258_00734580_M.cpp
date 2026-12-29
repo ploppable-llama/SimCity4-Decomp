@@ -49,7 +49,7 @@ int FUN_00735100(...);
 int FUN_00735250(...);
 int FUN_00735260(...);
 undefined1  FUN_00735290();
-void __fastcall FUN_007352a0(int arg1, int _edx, int *arg2);
+void __fastcall GetStatsString_007352A0(int arg1, int _edx, int *arg2);
 int FUN_007352d0(...);
 void  FUN_00735350(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void  FUN_00735380(float *arg1, int *arg2);

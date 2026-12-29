@@ -9,7 +9,7 @@ extern float DAT_00b21c84_00551480;
 
 struct cISC4Automaton_00551480 {
     V4 V4 V4 V1 virtual void vfn_0x34(bool);
-    V16 V1 virtual bool HasFlag(uint32_t flag);   // 0x7c
+    V16 V1 virtual bool CheckAutomataFlag(uint32_t flag);   // 0x7c
     V1 virtual void vfn_0x84(int, float);
     V16 V4 V1 V1 V1 virtual int vfn_0xe4(int);
     V16 V4 V4 V1 V1 V1 virtual bool vfn_0x154();
@@ -45,7 +45,7 @@ void cSC4TrafficAutomaton_00551480::FUN_00551480(uint32_t cell, int depth)
     if (cell == 0)
     {
         cell = vfn_0x224_00551480();
-        if (HasFlag(0x2000))
+        if (CheckAutomataFlag(0x2000))
         {
             int cellX, cellZ;
             DAT_00b43cec_00551480->vfn_0x17c(x, z, &cellX, &cellZ);
@@ -60,8 +60,8 @@ void cSC4TrafficAutomaton_00551480::FUN_00551480(uint32_t cell, int depth)
     for (std::list<cSC4TrafficAutomaton_00551480 *>::iterator it = pathCell->automata.begin(); it != pathCell->automata.end(); ++it)
     {
         cSC4TrafficAutomaton_00551480 *other = *it;
-        if (other != this && !other->HasFlag(0x40) && other->HasFlag(2) && !other->vfn_0x154()
-            && !other->vfn_0xe4(0x10) && !other->HasFlag(0x200000))
+        if (other != this && !other->CheckAutomataFlag(0x40) && other->CheckAutomataFlag(2) && !other->vfn_0x154()
+            && !other->vfn_0xe4(0x10) && !other->CheckAutomataFlag(0x200000))
         {
             if (other->vfn_0x1c() == vfn_0x1c())
             {

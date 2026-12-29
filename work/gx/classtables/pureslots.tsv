@@ -1,4 +1,4 @@
-vftable	slot	method	mac_name
+vftable	slot	method	mac_name	fix
 00A80700	0		
 00A80700	1		
 00A80700	2		
@@ -406,15 +406,15 @@ vftable	slot	method	mac_name
 00A86878	47		cISC4App::GetLuaInterpreter() const
 00A86878	48		
 00A86878	49		cISC4App::GetTutorialRegistry()
-00A86878	50		cISC4App::GetCDAppDirectory(cIGZString&)
-00A86878	51		cISC4App::GetDataDirectory(cIGZString&, long)
-00A86878	52		cISC4App::GetCDDataDirectory(cIGZString&, long)
-00A86878	53		cISC4App::GetPluginDirectory(cIGZString&)
-00A86878	54		cISC4App::GetCDPluginDirectory(cIGZString&)
-00A86878	55		cISC4App::GetSkuSpecificDirectory(cIGZString&)
-00A86878	56		cISC4App::GetUserDataDirectory(cIGZString&)
-00A86878	57		
-00A86878	58		
+00A86878	50	cISC4App::IsRunFirstTimeAfterInstall()		gzcom; was cISC4App::GetCDAppDirectory(cIGZString&)
+00A86878	51	cISC4App::GetAppDirectory(cIGZString&)		gzcom; was cISC4App::GetDataDirectory(cIGZString&, long)
+00A86878	52	cISC4App::GetCDAppDirectory(cIGZString&)		gzcom; was cISC4App::GetCDDataDirectory(cIGZString&, long)
+00A86878	53	cISC4App::GetDataDirectory(cIGZString&, int)		gzcom; was cISC4App::GetPluginDirectory(cIGZString&)
+00A86878	54	cISC4App::GetCDDataDirectory(cIGZString&, int)		gzcom; was cISC4App::GetCDPluginDirectory(cIGZString&)
+00A86878	55	cISC4App::GetPluginDirectory(cIGZString&)		gzcom; was cISC4App::GetSkuSpecificDirectory(cIGZString&)
+00A86878	56	cISC4App::GetCDPluginDirectory(cIGZString&)		gzcom; was cISC4App::GetUserDataDirectory(cIGZString&)
+00A86878	57	cISC4App::GetSkuSpecificDirectory(cIGZString&)		gzcom; was blank
+00A86878	58	cISC4App::GetUserDataDirectory(cIGZString&)		gzcom; was blank
 00A86878	59		cISC4App::GetUserPluginDirectory(cIGZString&)
 00A86878	60		cISC4App::GetRegionsDirectory(cIGZString&)
 00A86878	61		cISC4App::GetMySimDirectory(cIGZString&)
@@ -599,9 +599,9 @@ vftable	slot	method	mac_name
 00A8CB38	0	cISC4GameDataRegistry::QueryInterface	cISC4GameDataRegistry::QueryInterface(unsigned long, void**)
 00A8CB38	1	cISC4GameDataRegistry::AddRef	cISC4GameDataRegistry::AddRef()
 00A8CB38	2	cISC4GameDataRegistry::Release	cISC4GameDataRegistry::Release()
-00A8CB38	3	cISC4GameDataRegistry::AddChildEntry	cISC4GameDataRegistry::AddChildEntry(cIGZUnknown*, char const*, unsigned long, long, void*)
+00A8CB38	3	cISC4GameDataRegistry::AddChildEntry	cISC4GameDataRegistry::AddChildEntry(void*, char const*, bool (*)(void*, cIGZCommandParameterSet*, cIGZCommandParameterSet, cISC4GameDataRegistry*), unsigned long, long, void*)	order; was cISC4GameDataRegistry::AddChildEntry(cIGZUnknown*, char const*, unsigned long, long, void*)
 00A8CB38	4	cISC4GameDataRegistry::AddChildEntry_2	cISC4GameDataRegistry::AddChildEntry(void*, char const*, bool (*)(void*, cIGZVariant&, bool, cISC4GameDataRegistry*), unsigned long, long, void*)
-00A8CB38	5	cISC4GameDataRegistry::AddChildEntry_3	cISC4GameDataRegistry::AddChildEntry(void*, char const*, bool (*)(void*, cIGZCommandParameterSet*, cIGZCommandParameterSet, cISC4GameDataRegistry*), unsigned long, long, void*)
+00A8CB38	5	cISC4GameDataRegistry::AddChildEntry_3	cISC4GameDataRegistry::AddChildEntry(cIGZUnknown*, char const*, unsigned long, long, void*)	order; was cISC4GameDataRegistry::AddChildEntry(void*, char const*, bool (*)(void*, cIGZCommandParameterSet*, cIGZCommandParameterSet, cISC4GameDataRegistry*), unsigned long, long, void*)
 00A8CB38	6	cISC4GameDataRegistry::RemoveChildEntry	cISC4GameDataRegistry::RemoveChildEntry(cIGZUnknown*)
 00A8CB38	7	cISC4GameDataRegistry::RemoveChildEntry_2	cISC4GameDataRegistry::RemoveChildEntry(void*)
 00A8CB38	8	cISC4GameDataRegistry::GetEntryID	cISC4GameDataRegistry::GetEntryID(cIGZUnknown*) const
@@ -934,11 +934,11 @@ vftable	slot	method	mac_name
 00A9EFB4	2		cISC4EffectMaps::Release()
 00A9EFB4	3		cISC4EffectMaps::Init()
 00A9EFB4	4		cISC4EffectMaps::Shutdown()
-00A9EFB4	5		cISC4EffectMaps::HasVisualEffect(char const*) const
+00A9EFB4	5			misfit; was cISC4EffectMaps::HasVisualEffect(char const*) const
 00A9EFB4	6		cISC4EffectMaps::CreateVisualEffect(char const*, cISC4VisualEffect**)
 00A9EFB4	7		cISC4EffectMaps::CreateVisualEffect(unsigned long, unsigned long, cISC4VisualEffect**)
-00A9EFB4	8		cISC4EffectMaps::GetStatsString(cRZString&)
-00A9EFB4	9		cISC4EffectMaps::GetEffectMaps()
+00A9EFB4	8			misfit; was cISC4EffectMaps::GetStatsString(cRZString&)
+00A9EFB4	9			misfit; was cISC4EffectMaps::GetEffectMaps()
 00A9F040	0		cSC4EffectsCollection::QueryInterface(unsigned long, void**)
 00A9F040	1		cSC4EffectsCollection::AddRef()
 00A9F040	2		cSC4EffectsCollection::Release()
@@ -1768,13 +1768,13 @@ vftable	slot	method	mac_name
 00AB2348	26		cISC4PoliceSimulator::GetTotalDispatchCount()
 00AB2348	27		cISC4PoliceSimulator::ResetUnjailedCriminals()
 00AB2348	28		cISC4PoliceSimulator::GetJailCapacity()
-00AB2348	29		cISC4PoliceSimulator::GetJailPopulation()
-00AB2348	30		cISC4PoliceSimulator::GetCriminalCount()
-00AB2348	31		
+00AB2348	29	cISC4PoliceSimulator::GetJailCapacity()		gzcom; was cISC4PoliceSimulator::GetJailPopulation()
+00AB2348	30	cISC4PoliceSimulator::GetJailPopulation()		gzcom; was cISC4PoliceSimulator::GetCriminalCount()
+00AB2348	31	cISC4PoliceSimulator::GetCriminalCount()		gzcom; was blank
 00AB2348	32		cISC4PoliceSimulator::GetJails(ilist<cISC4Occupant*>&)
-00AB2348	33		cISC4PoliceSimulator::GetArrestCount()
-00AB2348	34		cISC4PoliceSimulator::GetJailCount()
-00AB2348	35		cISC4PoliceSimulator::GetJailCapacity(cISC4Occupant*)
+00AB2348	33	cISC4PoliceSimulator::IsJail(cISC4Occupant*)		gzcom; was cISC4PoliceSimulator::GetArrestCount()
+00AB2348	34	cISC4PoliceSimulator::GetArrestCount()		gzcom; was cISC4PoliceSimulator::GetJailCount()
+00AB2348	35	cISC4PoliceSimulator::GetJailCount()		gzcom; was cISC4PoliceSimulator::GetJailCapacity(cISC4Occupant*)
 00AB2348	36		cISC4PoliceSimulator::GetJailedPercentage()
 00AB2348	37		cISC4PoliceSimulator::GetJailCurrentUpkeepCost(cISC4Occupant*)
 00AB2348	38		cISC4PoliceSimulator::ProcessMonthlyCrimeStats()
@@ -1851,7 +1851,7 @@ vftable	slot	method	mac_name
 00AB2E68	18		cISC4Simulator::IsAnyPaused() const
 00AB2E68	19		cISC4Simulator::AddAgent(cIGZMessageTarget2*, long, cIGZString const&, unsigned long)
 00AB2E68	20		cISC4Simulator::RemoveAgent(cIGZMessageTarget2*)
-00AB2E68	21		cISC4Simulator::RemoveAllAgents()
+00AB2E68	21	cISC4Simulator::RemoveAgent(cIGZMessageTarget2*, eAgentType)		gzcom; was cISC4Simulator::RemoveAllAgents()
 00AB2E68	22		cISC4Simulator::RemoveAllAgents(long)
 00AB2E68	23		
 00AB2E68	24		
@@ -1901,7 +1901,7 @@ vftable	slot	method	mac_name
 00AB3930	6		
 00AB3930	7		
 00AB3930	8		
-00AB3930	9		cISTEOverlayManager::AddShadow(cS3DTextureBinding const*, int, cS3DVector3 const*, cS3DVector2 const*, cS3DBoundingBox const&, cS3DTransform const&)
+00AB3930	9			misfit; was cISTEOverlayManager::AddShadow(cS3DTextureBinding const*, int, cS3DVector3 const*, cS3DVector2 const*, cS3DBoundingBox const&, cS3DTransform const&)
 00AB3930	10		
 00AB3930	11		
 00AB3930	12		
@@ -1932,8 +1932,8 @@ vftable	slot	method	mac_name
 00AB3BE8	9		00AB3BE8::GetVertIndex(int, int) const
 00AB3BE8	10		00AB3BE8::GetVertex(int, int&, int&) const
 00AB3BE8	11		00AB3BE8::LocationIsInBounds(float, float) const
-00AB3BE8	12		00AB3BE8::GetAltitude(float, float) const
-00AB3BE8	13		00AB3BE8::GetAltitude(int) const
+00AB3BE8	12		00AB3BE8::GetAltitude(int) const	order; was 00AB3BE8::GetAltitude(float, float) const
+00AB3BE8	13		00AB3BE8::GetAltitude(float, float) const	order; was 00AB3BE8::GetAltitude(int) const
 00AB3BE8	14		00AB3BE8::GetAltitudeAtVertex(int, int) const
 00AB3BE8	15		00AB3BE8::GetAltitudes(SC4Rect<int> const&, float*, int, int)
 00AB3BE8	16		00AB3BE8::GetWaterDepths(SC4Rect<int> const&, float*, int, int)
@@ -1950,8 +1950,8 @@ vftable	slot	method	mac_name
 00AB3BE8	27		00AB3BE8::GetLerpedNormal(float, float, cS3DVector3&)
 00AB3BE8	28		00AB3BE8::GetVertexNormal(unsigned int, unsigned int, cS3DVector3&)
 00AB3BE8	29		00AB3BE8::GetSeaLevel() const
-00AB3BE8	30		00AB3BE8::GetWaterLevel(int) const
-00AB3BE8	31		00AB3BE8::GetWaterLevel(float, float) const
+00AB3BE8	30		00AB3BE8::GetWaterLevel(float, float) const	order; was 00AB3BE8::GetWaterLevel(int) const
+00AB3BE8	31		00AB3BE8::GetWaterLevel(int) const	order; was 00AB3BE8::GetWaterLevel(float, float) const
 00AB3BE8	32		00AB3BE8::GetLerpedWaterLevel(float, float) const
 00AB3BE8	33		00AB3BE8::GetWaterDepthAtVertex(int, int) const
 00AB3BE8	34		00AB3BE8::CellHasWater(unsigned int, unsigned int) const
@@ -1964,11 +1964,11 @@ vftable	slot	method	mac_name
 00AB4380	1		cISTETerrainView::AddRef()
 00AB4380	2		cISTETerrainView::Release()
 00AB4380	3		cISTETerrainView::Pick(cS3DVector3 const&, cS3DVector3 const&, SC4DrawContext*, float*, bool)
-00AB4380	4		cISTETerrainView::MarkSelected(std::vector<SC4Point<int>, std::allocator<SC4Point<int> > >&, cISTETerrain::eHilightColorType, bool)
-00AB4380	5		cISTETerrainView::MarkSelected(SC4Rect<int>&, cISTETerrain::eHilightColorType, bool)
+00AB4380	4		cISTETerrainView::MarkSelected(SC4Point<int> const&, cGZPersistResourceKey const&, unsigned char, bool, unsigned long, cGDCombiner::tOp, bool)	order; was cISTETerrainView::MarkSelected(std::vector<SC4Point<int>, std::allocator<SC4Point<int> > >&, cISTETerrain::eHilightColorType, bool)
+00AB4380	5		cISTETerrainView::MarkSelected(SC4Point<int> const&, cGZPersistResourceKey const&, unsigned char, bool, cISTETerrain::eHilightColorType, unsigned char, bool)	order; was cISTETerrainView::MarkSelected(SC4Rect<int>&, cISTETerrain::eHilightColorType, bool)
 00AB4380	6		cISTETerrainView::MarkSelected(SC4Point<int> const&, cISTETerrain::eHilightColorType, bool)
-00AB4380	7		cISTETerrainView::MarkSelected(SC4Point<int> const&, cGZPersistResourceKey const&, unsigned char, bool, cISTETerrain::eHilightColorType, unsigned char, bool)
-00AB4380	8		cISTETerrainView::MarkSelected(SC4Point<int> const&, cGZPersistResourceKey const&, unsigned char, bool, unsigned long, cGDCombiner::tOp, bool)
+00AB4380	7		cISTETerrainView::MarkSelected(SC4Rect<int>&, cISTETerrain::eHilightColorType, bool)	order; was cISTETerrainView::MarkSelected(SC4Point<int> const&, cGZPersistResourceKey const&, unsigned char, bool, cISTETerrain::eHilightColorType, unsigned char, bool)
+00AB4380	8		cISTETerrainView::MarkSelected(std::vector<SC4Point<int>, std::allocator<SC4Point<int> > >&, cISTETerrain::eHilightColorType, bool)	order; was cISTETerrainView::MarkSelected(SC4Point<int> const&, cGZPersistResourceKey const&, unsigned char, bool, unsigned long, cGDCombiner::tOp, bool)
 00AB4380	9		cISTETerrainView::ClearCurrentSelections()
 00AB4380	10		cISTETerrainView::SetAutomaticCellCursorUpdateStatus(bool)
 00AB4380	11		cISTETerrainView::IsWaterGlareEnabled() const
@@ -2508,8 +2508,8 @@ vftable	slot	method	mac_name
 00AC2B18	32		cIGZSnd::SetSoundPriority(long)
 00AC2B18	33		cIGZSnd::SetName(cIGZString const&)
 00AC2B18	34		cIGZSnd::GetName(cIGZString&) const
-00AC2B18	35		cIGZSnd::SetSoundFile(cIGZString const&, cIGZSnd::SndStreamingType)
-00AC2B18	36		cIGZSnd::SetSoundFile(char const*, unsigned long, cIGZSnd::SndStreamingType)
+00AC2B18	35		cIGZSnd::SetSoundFile(char const*, unsigned long, cIGZSnd::SndStreamingType)	order; was cIGZSnd::SetSoundFile(cIGZString const&, cIGZSnd::SndStreamingType)
+00AC2B18	36		cIGZSnd::SetSoundFile(cIGZString const&, cIGZSnd::SndStreamingType)	order; was cIGZSnd::SetSoundFile(char const*, unsigned long, cIGZSnd::SndStreamingType)
 00AC2BAC	0		
 00AC2BAC	1		
 00AC2BAC	2		
@@ -2995,9 +2995,9 @@ vftable	slot	method	mac_name
 00ACC1F8	9		00ACC1F8::GetCurrentStation(unsigned long&)
 00ACC1F8	10		00ACC1F8::GetCurrentStation(char*)
 00ACC1F8	11		00ACC1F8::GetStation(unsigned long)
-00ACC1F8	12		00ACC1F8::SetStation(unsigned long)
-00ACC1F8	13		00ACC1F8::GetStation(char const*)
-00ACC1F8	14		00ACC1F8::SetStation(char const*, cIGZRadio::FadeOptions const*)
+00ACC1F8	12	cIGZRadio::GetStation(unsigned int)		gzcom; was 00ACC1F8::SetStation(unsigned long)
+00ACC1F8	13	cIGZRadio::SetStation(const char*, intptr_t*)		gzcom; was 00ACC1F8::GetStation(char const*)
+00ACC1F8	14	cIGZRadio::SetStation(unsigned int)		gzcom; was 00ACC1F8::SetStation(char const*, cIGZRadio::FadeOptions const*)
 00ACC1F8	15		00ACC1F8::GetVolume()
 00ACC1F8	16		00ACC1F8::SetVolume(long)
 00ACC1F8	17		00ACC1F8::GetStationCount()
@@ -3153,11 +3153,11 @@ vftable	slot	method	mac_name
 00ACEB48	0		00ACEB48::QueryInterface(unsigned long, void**)
 00ACEB48	1		00ACEB48::AddRef()
 00ACEB48	2		00ACEB48::Release()
-00ACEB48	3		00ACEB48::Set(unsigned long, unsigned long)
-00ACEB48	4		00ACEB48::Set(unsigned long, unsigned long, unsigned long)
+00ACEB48	3		00ACEB48::Set(char const*, unsigned long, unsigned long)	order; was 00ACEB48::Set(unsigned long, unsigned long)
+00ACEB48	4		00ACEB48::Set(unsigned long)	order; was 00ACEB48::Set(unsigned long, unsigned long, unsigned long)
 00ACEB48	5		00ACEB48::Set(cRZTime const&)
-00ACEB48	6		00ACEB48::Set(unsigned long)
-00ACEB48	7		00ACEB48::Set(char const*, unsigned long, unsigned long)
+00ACEB48	6		00ACEB48::Set(unsigned long, unsigned long, unsigned long)	order; was 00ACEB48::Set(unsigned long)
+00ACEB48	7		00ACEB48::Set(unsigned long, unsigned long)	order; was 00ACEB48::Set(char const*, unsigned long, unsigned long)
 00ACEB48	8		00ACEB48::Copy(cIGZDate const&)
 00ACEB48	9		00ACEB48::Clone(cIGZDate**)
 00ACEB48	10		00ACEB48::Between(cIGZDate const&, cIGZDate const&) const
@@ -3166,8 +3166,8 @@ vftable	slot	method	mac_name
 00ACEB48	13		00ACEB48::Year() const
 00ACEB48	14		00ACEB48::DayOfYear() const
 00ACEB48	15		00ACEB48::DayOfMonth() const
-00ACEB48	16		00ACEB48::FirstDayOfMonth() const
-00ACEB48	17		00ACEB48::FirstDayOfMonth(unsigned long) const
+00ACEB48	16		00ACEB48::FirstDayOfMonth(unsigned long) const	order; was 00ACEB48::FirstDayOfMonth() const
+00ACEB48	17		00ACEB48::FirstDayOfMonth() const	order; was 00ACEB48::FirstDayOfMonth(unsigned long) const
 00ACEB48	18		00ACEB48::Hash() const
 00ACEB48	19		00ACEB48::IsValid() const
 00ACEB48	20		00ACEB48::Leap() const
@@ -3184,8 +3184,8 @@ vftable	slot	method	mac_name
 00ACEB48	31		00ACEB48::operator==(cIGZDate const&) const
 00ACEB48	32		00ACEB48::operator!=(cIGZDate const&) const
 00ACEB48	33		00ACEB48::operator-(cIGZDate const&) const
-00ACEB48	34		00ACEB48::operator+(cIGZDate const&) const
-00ACEB48	35		00ACEB48::operator-(long) const
+00ACEB48	34	cIGZDate::operator-(const cIGZDate&)		gzcom; was 00ACEB48::operator+(cIGZDate const&) const
+00ACEB48	35	cIGZDate::operator+(int)		gzcom; was 00ACEB48::operator-(long) const
 00ACEB48	36		00ACEB48::operator+(long) const
 00ACEB48	37		00ACEB48::operator++()
 00ACEB48	38		00ACEB48::operator--()
@@ -3692,7 +3692,7 @@ vftable	slot	method	mac_name
 00AD7EE8	52		00AD7EE8::GetSize()
 00AD7EE8	53		00AD7EE8::SetSize(unsigned long)
 00AD7EE8	54		00AD7EE8::GetPosition()
-00AD7EE8	62		00AD7EE8::SetVoid(void const*, unsigned long)
+00AD7EE8	62			misfit; was 00AD7EE8::SetVoid(void const*, unsigned long)
 00AD8488	0	cIGZDBSegmentPackedFile::QueryInterface	cIGZDBSegmentPackedFile::QueryInterface(unsigned long, void**)
 00AD8488	1	cIGZDBSegmentPackedFile::AddRef	cIGZDBSegmentPackedFile::AddRef()
 00AD8488	2	cIGZDBSegmentPackedFile::Release	cIGZDBSegmentPackedFile::Release()
@@ -3886,7 +3886,7 @@ vftable	slot	method	mac_name
 00AD8FC8	1		cIGZPersistDBSegmentDirectoryFiles::AddRef()
 00AD8FC8	2		cIGZPersistDBSegmentDirectoryFiles::Release()
 00AD8FC8	3		cIGZPersistDBSegmentDirectoryFiles::AsIDBSegment()
-00AD8FC8	4		cIGZPersistDBSegmentDirectoryFiles::Init()
+00AD8FC8	4	cIGZPersistDBSegmentDirectoryFiles::Init(unsigned int, const cIGZString&, bool)		gzcom; was cIGZPersistDBSegmentDirectoryFiles::Init()
 00AD8FC8	5		cIGZPersistDBSegmentDirectoryFiles::Shutdown()
 00AD8FC8	6		
 00AD8FC8	7		
@@ -4028,8 +4028,8 @@ vftable	slot	method	mac_name
 00ADAC70	0		00ADAC70::QueryInterface(unsigned long, void**)
 00ADAC70	1		00ADAC70::AddRef()
 00ADAC70	2		00ADAC70::Release()
-00ADAC70	3		00ADAC70::Init(cRZRect const&)
-00ADAC70	4		00ADAC70::Init(unsigned long, unsigned long, unsigned long)
+00ADAC70	3		00ADAC70::Init(unsigned long, unsigned long, unsigned long)	order; was 00ADAC70::Init(cRZRect const&)
+00ADAC70	4		00ADAC70::Init(cRZRect const&)	order; was 00ADAC70::Init(unsigned long, unsigned long, unsigned long)
 00ADAC70	5		00ADAC70::IsInitialized() const
 00ADAC70	6		00ADAC70::Shutdown()
 00ADAC70	7		00ADAC70::Uninitialize()
@@ -4260,10 +4260,10 @@ vftable	slot	method	mac_name
 00ADB6A8	18		cIGZWinIMEComposition::GetTextGutterY()
 00ADB6A8	19		cIGZWinIMEComposition::SetTextGutterY(unsigned long)
 00ADB6A8	20		cIGZWinIMEComposition::ResizeWindowForExactLineHeights()
-00ADB6A8	21		cIGZWinIMEComposition::GetText()
+00ADB6A8	21			misfit; was cIGZWinIMEComposition::GetText()
 00ADB6A8	22		cIGZWinIMEComposition::GetTextLength()
-00ADB6A8	23		cIGZWinIMEComposition::GetText(cIGZString&)
-00ADB6A8	24		cIGZWinIMEComposition::GetText(char*, unsigned long&)
+00ADB6A8	23			misfit; was cIGZWinIMEComposition::GetText(cIGZString&)
+00ADB6A8	24			misfit; was cIGZWinIMEComposition::GetText(char*, unsigned long&)
 00ADB6A8	25		cIGZWinIMEComposition::SetCompositionFlag(long)
 00ADB6A8	26		cIGZWinIMEComposition::SetCompositionFlags(long)
 00ADB6A8	27		cIGZWinIMEComposition::ClearCompositionFlag(long)
@@ -4297,8 +4297,8 @@ vftable	slot	method	mac_name
 00ADC078	6		00ADC078::SetSystemFont(long, cIGZFont*)
 00ADC078	7		00ADC078::SystemBMP(long)
 00ADC078	8		00ADC078::SetSystemBMP(long, cIGZBuffer*)
-00ADC078	9		00ADC078::CreateButton(unsigned long, unsigned long, cIGZString const&, cIGZBuffer*, cRZRect const*, unsigned long)
-00ADC078	10		00ADC078::CreateButton(unsigned long, cIGZString const&, cIGZBuffer*, cRZRect const*, unsigned long)
+00ADC078	9		00ADC078::CreateButton(unsigned long, cIGZString const&, cIGZBuffer*, cRZRect const*, unsigned long)	order; was 00ADC078::CreateButton(unsigned long, unsigned long, cIGZString const&, cIGZBuffer*, cRZRect const*, unsigned long)
+00ADC078	10		00ADC078::CreateButton(unsigned long, unsigned long, cIGZString const&, cIGZBuffer*, cRZRect const*, unsigned long)	order; was 00ADC078::CreateButton(unsigned long, cIGZString const&, cIGZBuffer*, cRZRect const*, unsigned long)
 00ADC078	11		00ADC078::CreateToggleButton(unsigned long, cIGZString const&, cIGZBuffer*, cRZRect const*, unsigned long)
 00ADC078	12		00ADC078::CreateRadioCheck(unsigned long, cIGZString const&, cIGZBuffer*, cRZRect const*, unsigned long)
 00ADC078	13		00ADC078::CreateLabel(unsigned long, cIGZString const&)
@@ -4349,9 +4349,9 @@ vftable	slot	method	mac_name
 00ADC2B0	9		cIGZWinGen::GetWinProcAs(unsigned long, void**) const
 00ADC2B0	10		cIGZWinGen::GetUserArea(cRZRect&) const
 00ADC2B0	11		cIGZWinGen::SetUserArea(cRZRect const&)
-00ADC2B0	12		cIGZWinGen::SetBackgroundBitmap(cIGZWinGen::BGBltType, cIGZBuffer*)
-00ADC2B0	13		cIGZWinGen::GetBackgroundBitmap(cIGZWinGen::BGBltType&, cIGZBuffer*&) const
-00ADC2B0	14		cIGZWinGen::SetBackgroundBitmap(cIGZBuffer*)
+00ADC2B0	12	cIGZWinGen::SetBackgroundBitmap(cIGZBuffer*)		gzcom; was cIGZWinGen::SetBackgroundBitmap(cIGZWinGen::BGBltType, cIGZBuffer*)
+00ADC2B0	13	cIGZWinGen::SetBackgroundBitmap(unsigned int, cIGZBuffer*)		gzcom; was cIGZWinGen::GetBackgroundBitmap(cIGZWinGen::BGBltType&, cIGZBuffer*&) const
+00ADC2B0	14	cIGZWinGen::GetBackgroundBitmap(cIGZBuffer**)		gzcom; was cIGZWinGen::SetBackgroundBitmap(cIGZBuffer*)
 00ADC2B0	15		cIGZWinGen::GetBackgroundBitmap(cIGZBuffer**) const
 00ADC2B0	16		cIGZWinGen::SetBackgroundBlitType(cIGZWinGen::BGBltType)
 00ADC2B0	17		cIGZWinGen::GetBackgroundBlitType(cIGZWinGen::BGBltType&) const
@@ -4362,10 +4362,10 @@ vftable	slot	method	mac_name
 00ADC2B0	22		
 00ADC2B0	23		cIGZWinGen::GetUserData(unsigned long, unsigned long&) const
 00ADC2B0	24		cIGZWinGen::RemoveUserData(unsigned long)
-00ADC2B0	25		cIGZWinGen::SetGutters(unsigned char, unsigned char)
-00ADC2B0	26		cIGZWinGen::GetGutters(long&, long&)
-00ADC2B0	27		cIGZWinGen::SetGutters(signed char, signed char, signed char, signed char)
-00ADC2B0	28		cIGZWinGen::GetGutters(long&, long&, long&, long&) const
+00ADC2B0	25	cIGZWinGen::SetGutters(signed char, signed char, signed char, signed char)		gzcom; was cIGZWinGen::SetGutters(unsigned char, unsigned char)
+00ADC2B0	26	cIGZWinGen::SetGutters(unsigned char, unsigned char)		gzcom; was cIGZWinGen::GetGutters(long&, long&)
+00ADC2B0	27	cIGZWinGen::GetGutters(int&, int&, unsigned int&, unsigned int&)		gzcom; was cIGZWinGen::SetGutters(signed char, signed char, signed char, signed char)
+00ADC2B0	28	cIGZWinGen::GetGutters(int&, int&)		gzcom; was cIGZWinGen::GetGutters(long&, long&, long&, long&) const
 00ADC2B0	29		cIGZWinGen::AddColorBar(long, long, long, cRZRect const&)
 00ADC2B0	30		cIGZWinGen::AddDividerH(long, long)
 00ADC2B0	31		cIGZWinGen::RemoveColorBar(long)
@@ -4621,16 +4621,16 @@ vftable	slot	method	mac_name
 00ADDA20	20		cIGZWinBtn::SetFontStyle(unsigned long)
 00ADDA20	21		cIGZWinBtn::GetFontStyle(unsigned long&)
 00ADDA20	22		cIGZWinBtn::SetFontColor(long, unsigned long)
-00ADDA20	23		cIGZWinBtn::GetFontColor(long, unsigned long&) const
-00ADDA20	24		cIGZWinBtn::SetFontColor(long, cRZColor)
+00ADDA20	23	cIGZWinBtn::SetFontColor(int, unsigned int)		gzcom; was cIGZWinBtn::GetFontColor(long, unsigned long&) const
+00ADDA20	24	cIGZWinBtn::GetFontColor(int, cRZColor&)		gzcom; was cIGZWinBtn::SetFontColor(long, cRZColor)
 00ADDA20	25		cIGZWinBtn::GetFontColor(long, cRZColor&) const
 00ADDA20	26		cIGZWinBtn::ClearFontColor(long)
 00ADDA20	27		cIGZWinBtn::SetCaptionStyle(long)
 00ADDA20	28		cIGZWinBtn::GetCaptionStyle(long&) const
-00ADDA20	29		cIGZWinBtn::SetGutters(unsigned char, unsigned char)
-00ADDA20	30		cIGZWinBtn::GetGutters(long&, long&) const
-00ADDA20	31		cIGZWinBtn::SetGutters(unsigned char, unsigned char, unsigned char, unsigned char)
-00ADDA20	32		cIGZWinBtn::GetGutters(long&, long&, long&, long&) const
+00ADDA20	29	cIGZWinBtn::SetGutters(unsigned char, unsigned char, unsigned char, unsigned char)		gzcom; was cIGZWinBtn::SetGutters(unsigned char, unsigned char)
+00ADDA20	30	cIGZWinBtn::SetGutters(unsigned char, unsigned char)		gzcom; was cIGZWinBtn::GetGutters(long&, long&) const
+00ADDA20	31	cIGZWinBtn::GetGutters(int&, int&, int&, int&)		gzcom; was cIGZWinBtn::SetGutters(unsigned char, unsigned char, unsigned char, unsigned char)
+00ADDA20	32	cIGZWinBtn::GetGutters(int&, int&)		gzcom; was cIGZWinBtn::GetGutters(long&, long&, long&, long&) const
 00ADDA20	33		cIGZWinBtn::FitSizeToContent()
 00ADDA20	34		cIGZWinBtn::GetMinMaxInfo(cRZRect&)
 00ADDA20	35		cIGZWinBtn::SetTipText(cIGZString const&)
@@ -4670,8 +4670,8 @@ vftable	slot	method	mac_name
 00ADDE50	18		00ADDE50::SetBarWidthPercentage(float)
 00ADDE50	19		00ADDE50::InsertData(float, unsigned long, unsigned long)
 00ADDE50	20		00ADDE50::RemoveData(unsigned long, unsigned long)
-00ADDE50	21		00ADDE50::SetData(float, unsigned long, unsigned long)
-00ADDE50	22		00ADDE50::SetData(std::vector<float, std::allocator<float> >&, unsigned long)
+00ADDE50	21		00ADDE50::SetData(std::vector<float, std::allocator<float> >&, unsigned long)	order; was 00ADDE50::SetData(float, unsigned long, unsigned long)
+00ADDE50	22		00ADDE50::SetData(float, unsigned long, unsigned long)	order; was 00ADDE50::SetData(std::vector<float, std::allocator<float> >&, unsigned long)
 00ADDE50	23		00ADDE50::AppendData(std::vector<float, std::allocator<float> >&, unsigned long)
 00ADDE50	24		00ADDE50::GetLeftOfBar(unsigned long, unsigned long)
 00ADDE50	25		00ADDE50::GetRightOfBar(unsigned long, unsigned long)
@@ -4704,12 +4704,12 @@ vftable	slot	method	mac_name
 00ADDEF0	12		00ADDEF0::SetSeriesInfo(ScatterGraphSeriesInfo&, unsigned long)
 00ADDEF0	13		00ADDEF0::InsertSeriesInfo(ScatterGraphSeriesInfo&, unsigned long)
 00ADDEF0	14		00ADDEF0::RemoveSeriesInfo(unsigned long)
-00ADDEF0	15		00ADDEF0::InsertData(cRZ2DPointFloat32 const&, unsigned long, unsigned long)
-00ADDEF0	16		00ADDEF0::InsertData(float, float, unsigned long, unsigned long)
+00ADDEF0	15		00ADDEF0::InsertData(float, float, unsigned long, unsigned long)	order; was 00ADDEF0::InsertData(cRZ2DPointFloat32 const&, unsigned long, unsigned long)
+00ADDEF0	16		00ADDEF0::InsertData(cRZ2DPointFloat32 const&, unsigned long, unsigned long)	order; was 00ADDEF0::InsertData(float, float, unsigned long, unsigned long)
 00ADDEF0	17		00ADDEF0::RemoveData(unsigned long, unsigned long)
-00ADDEF0	18		00ADDEF0::SetData(cRZ2DPointFloat32 const&, unsigned long, unsigned long)
+00ADDEF0	18		00ADDEF0::SetData(std::vector<cRZ2DPointFloat32, std::allocator<cRZ2DPointFloat32> > const&, unsigned long)	order; was 00ADDEF0::SetData(cRZ2DPointFloat32 const&, unsigned long, unsigned long)
 00ADDEF0	19		00ADDEF0::SetData(float, float, unsigned long, unsigned long)
-00ADDEF0	20		00ADDEF0::SetData(std::vector<cRZ2DPointFloat32, std::allocator<cRZ2DPointFloat32> > const&, unsigned long)
+00ADDEF0	20		00ADDEF0::SetData(cRZ2DPointFloat32 const&, unsigned long, unsigned long)	order; was 00ADDEF0::SetData(std::vector<cRZ2DPointFloat32, std::allocator<cRZ2DPointFloat32> > const&, unsigned long)
 00ADDEF0	21		00ADDEF0::AppendData(std::vector<cRZ2DPointFloat32, std::allocator<cRZ2DPointFloat32> > const&, unsigned long)
 00ADDEF0	22		00ADDEF0::GetAutomaticGraphAreaRect(cRZRect&)
 00ADDEF0	23		00ADDEF0::GetAutomaticAxisMinValue(Axis, float&)
@@ -4718,7 +4718,7 @@ vftable	slot	method	mac_name
 00ADDEF0	26		00ADDEF0::GetLowestAxisValue(Axis)
 00ADDEF0	27		
 00ADDEF0	28		
-00ADDEF0	29		00ADDEF0::CompleteRedraw(cIGZBuffer*)
+00ADDEF0	29			misfit; was 00ADDEF0::CompleteRedraw(cIGZBuffer*)
 00ADDEF0	30		
 00ADDEF0	31		
 00ADDEF0	32		
@@ -4830,14 +4830,14 @@ vftable	slot	method	mac_name
 00ADE0F0	19		00ADE0F0::RemoveCategoryNames()
 00ADE0F0	20		00ADE0F0::InsertData(float, unsigned long, unsigned long)
 00ADE0F0	21		00ADE0F0::RemoveData(unsigned long, unsigned long)
-00ADE0F0	22		00ADE0F0::SetData(float, unsigned long, unsigned long)
-00ADE0F0	23		00ADE0F0::SetData(std::vector<float, std::allocator<float> >&, unsigned long)
+00ADE0F0	22		00ADE0F0::SetData(std::vector<float, std::allocator<float> >&, unsigned long)	order; was 00ADE0F0::SetData(float, unsigned long, unsigned long)
+00ADE0F0	23		00ADE0F0::SetData(float, unsigned long, unsigned long)	order; was 00ADE0F0::SetData(std::vector<float, std::allocator<float> >&, unsigned long)
 00ADE0F0	24		00ADE0F0::AppendData(std::vector<float, std::allocator<float> >&, unsigned long)
 00ADE0F0	25		00ADE0F0::GetHighestAxisValue(Axis)
 00ADE0F0	26		00ADE0F0::GetLowestAxisValue(Axis)
 00ADE0F0	27		
 00ADE0F0	28		
-00ADE0F0	29		00ADE0F0::CompleteRedraw(cIGZBuffer*)
+00ADE0F0	29			misfit; was 00ADE0F0::CompleteRedraw(cIGZBuffer*)
 00ADE0F0	30		
 00ADE0F0	31		
 00ADE0F0	32		
@@ -4899,13 +4899,13 @@ vftable	slot	method	mac_name
 00ADF900	41		cIGZWinTextEdit::GetTextGutterY()
 00ADF900	42		cIGZWinTextEdit::SetTextGutterY(unsigned long)
 00ADF900	43		cIGZWinTextEdit::ResizeWindowForExactLineHeights()
-00ADF900	44		cIGZWinTextEdit::GetText()
+00ADF900	44	cIGZWinTextEdit::GetText(char*, unsigned int*)		gzcom; was cIGZWinTextEdit::GetText()
 00ADF900	45		cIGZWinTextEdit::GetTextLength()
-00ADF900	46		cIGZWinTextEdit::GetText(cIGZString&)
-00ADF900	47		cIGZWinTextEdit::GetText(char*, unsigned long&)
-00ADF900	48		
+00ADF900	46	cIGZWinTextEdit::GetText()		gzcom; was cIGZWinTextEdit::GetText(cIGZString&)
+00ADF900	47	cIGZWinTextEdit::GetTextLength()		gzcom; was cIGZWinTextEdit::GetText(char*, unsigned long&)
+00ADF900	48	cIGZWinTextEdit::SetText(const cIGZString&, bool)		gzcom; was blank
 00ADF900	49		cIGZWinTextEdit::SetText(char const*, unsigned long, bool)
-00ADF900	50		cIGZWinTextEdit::SetText(cIGZString const&, bool)
+00ADF900	50	cIGZWinTextEdit::InsertText(char*, unsigned int, unsigned int, unsigned int)		gzcom; was cIGZWinTextEdit::SetText(cIGZString const&, bool)
 00ADF900	51		cIGZWinTextEdit::InsertText(char const*, unsigned long, unsigned long)
 00ADF900	52		cIGZWinTextEdit::RemoveChar(unsigned long, bool, cIGZString*)
 00ADF900	53		
@@ -4958,9 +4958,9 @@ vftable	slot	method	mac_name
 00ADFE40	10		00ADFE40::ClearTextColor()
 00ADFE40	11		00ADFE40::SetTextColor(cIGZWinText::tFontColorIdx, unsigned long)
 00ADFE40	12		00ADFE40::GetTextColor(cIGZWinText::tFontColorIdx, unsigned long&) const
-00ADFE40	13		00ADFE40::SetTextColor(cIGZWinText::tFontColorIdx, cRZColor)
-00ADFE40	14		00ADFE40::GetTextColor(cIGZWinText::tFontColorIdx, cRZColor&) const
-00ADFE40	15		00ADFE40::ClearTextColor(cIGZWinText::tFontColorIdx)
+00ADFE40	13	cIGZWinText::GetTextColor(unsigned int&)		gzcom; was 00ADFE40::SetTextColor(cIGZWinText::tFontColorIdx, cRZColor)
+00ADFE40	14	cIGZWinText::ClearTextColor(unsigned int)		gzcom; was 00ADFE40::GetTextColor(cIGZWinText::tFontColorIdx, cRZColor&) const
+00ADFE40	15	cIGZWinText::ClearTextColor()		gzcom; was 00ADFE40::ClearTextColor(cIGZWinText::tFontColorIdx)
 00ADFE40	16		00ADFE40::SetBackgroundOpaque(bool)
 00ADFE40	17		00ADFE40::IsBackgroundOpaque()
 00ADFE40	18		00ADFE40::SetFont(cIGZFont*)
@@ -5053,8 +5053,8 @@ vftable	slot	method	mac_name
 00AE0B00	20		cIGZWinSpinner::SetFontStyle(unsigned long)
 00AE0B00	21		cIGZWinSpinner::GetFontStyle(unsigned long&)
 00AE0B00	22		cIGZWinSpinner::SetFontColor(cIGZWinSpinner::tFontColorIdx, unsigned long)
-00AE0B00	23		cIGZWinSpinner::GetFontColor(cIGZWinSpinner::tFontColorIdx, unsigned long&) const
-00AE0B00	24		cIGZWinSpinner::SetFontColor(cIGZWinSpinner::tFontColorIdx, cRZColor)
+00AE0B00	23	cIGZWinSpinner::SetFontColor(tFontColorIdx, cRZColor)		gzcom; was cIGZWinSpinner::GetFontColor(cIGZWinSpinner::tFontColorIdx, unsigned long&) const
+00AE0B00	24	cIGZWinSpinner::GetFontColor(tFontColorIdx, unsigned int&)		gzcom; was cIGZWinSpinner::SetFontColor(cIGZWinSpinner::tFontColorIdx, cRZColor)
 00AE0B00	25		cIGZWinSpinner::GetFontColor(cIGZWinSpinner::tFontColorIdx, cRZColor&) const
 00AE0B00	26		cIGZWinSpinner::ClearFontColor(cIGZWinSpinner::tFontColorIdx)
 00AE0B00	27		cIGZWinSpinner::SetTextAlignment(cIGZWinSpinner::tTextAlignment)
@@ -5078,7 +5078,7 @@ vftable	slot	method	mac_name
 00AE0E80	10		cIGZWinLineInput::IsFilled() const
 00AE0E80	11		cIGZWinLineInput::SetOutlineType(cIGZWinLineInput::tOutlineType)
 00AE0E80	12		cIGZWinLineInput::GetOutlineType(cIGZWinLineInput::tOutlineType&) const
-00AE0E80	13		cIGZWinLineInput::SetOutlineColor(cIGZWinLineInput::tOutlineColorIdx, unsigned long)
+00AE0E80	13			misfit; was cIGZWinLineInput::SetOutlineColor(cIGZWinLineInput::tOutlineColorIdx, unsigned long)
 00AE0E80	14		cIGZWinLineInput::GetOutlineColor(cIGZWinLineInput::tOutlineColorIdx, unsigned long&) const
 00AE0E80	15		cIGZWinLineInput::SetOutline(bool)
 00AE0E80	16		cIGZWinLineInput::SetOutlineColor(unsigned long)
@@ -5431,8 +5431,8 @@ vftable	slot	method	mac_name
 00AE37B4	0		cIGZWinTextTicker::QueryInterface(unsigned long, void**)
 00AE37B4	1		cIGZWinTextTicker::AddRef()
 00AE37B4	2		cIGZWinTextTicker::Release()
-00AE37B4	3		cIGZWinTextTicker::AddMessage(cIGZString*, unsigned long, unsigned long, unsigned long, void (*)(unsigned long, void*), void*)
-00AE37B4	4		cIGZWinTextTicker::AddMessage(cIGZString*, unsigned long, unsigned long, unsigned long, cGZMessage const*)
+00AE37B4	3		cIGZWinTextTicker::AddMessage(cIGZString*, unsigned long, unsigned long, unsigned long, cGZMessage const*)	order; was cIGZWinTextTicker::AddMessage(cIGZString*, unsigned long, unsigned long, unsigned long, void (*)(unsigned long, void*), void*)
+00AE37B4	4		cIGZWinTextTicker::AddMessage(cIGZString*, unsigned long, unsigned long, unsigned long, void (*)(unsigned long, void*), void*)	order; was cIGZWinTextTicker::AddMessage(cIGZString*, unsigned long, unsigned long, unsigned long, cGZMessage const*)
 00AE37B4	5		cIGZWinTextTicker::RemoveMessage(unsigned long)
 00AE37B4	6		cIGZWinTextTicker::ClearQueue()
 00AE37B4	7		cIGZWinTextTicker::SetFont(cIGZFont*)
@@ -5476,8 +5476,8 @@ vftable	slot	method	mac_name
 00AE4020	4		00AE4020::SetOrientation(long)
 00AE4020	5		00AE4020::GetOrientation(long&) const
 00AE4020	6		00AE4020::SetValue(long, bool)
-00AE4020	7		00AE4020::GetValue() const
-00AE4020	8		00AE4020::GetValue(long&) const
+00AE4020	7		00AE4020::GetValue(long&) const	order; was 00AE4020::GetValue() const
+00AE4020	8		00AE4020::GetValue() const	order; was 00AE4020::GetValue(long&) const
 00AE4020	9		00AE4020::SetMinimumValue(long)
 00AE4020	10		00AE4020::GetMinimumValue(long&) const
 00AE4020	11		00AE4020::SetMaximumValue(long)
@@ -5513,10 +5513,10 @@ vftable	slot	method	mac_name
 00AE47E8	9		00AE47E8::GZWinMsgPost(unsigned long, unsigned long, unsigned long)
 00AE47E8	10		00AE47E8::GZWinMsgPost_Mouse(unsigned long, long, long, unsigned long)
 00AE47E8	11		00AE47E8::GZWinMsgPost_Keyboard(unsigned long, unsigned long, unsigned long)
-00AE47E8	12		00AE47E8::SendMessageToTarget(cIGZWin*, cGZMessage&)
-00AE47E8	13		00AE47E8::SendMessageToTarget(cIGZWin*, unsigned long, unsigned long, unsigned long, unsigned long)
-00AE47E8	14		00AE47E8::PostMessageToTarget(cIGZWin*, cGZMessage const&)
-00AE47E8	15		00AE47E8::PostMessageToTarget(cIGZWin*, unsigned long, unsigned long, unsigned long, unsigned long)
+00AE47E8	12		00AE47E8::SendMessageToTarget(cIGZWin*, unsigned long, unsigned long, unsigned long, unsigned long)	order; was 00AE47E8::SendMessageToTarget(cIGZWin*, cGZMessage&)
+00AE47E8	13		00AE47E8::SendMessageToTarget(cIGZWin*, cGZMessage&)	order; was 00AE47E8::SendMessageToTarget(cIGZWin*, unsigned long, unsigned long, unsigned long, unsigned long)
+00AE47E8	14		00AE47E8::PostMessageToTarget(cIGZWin*, unsigned long, unsigned long, unsigned long, unsigned long)	order; was 00AE47E8::PostMessageToTarget(cIGZWin*, cGZMessage const&)
+00AE47E8	15		00AE47E8::PostMessageToTarget(cIGZWin*, cGZMessage const&)	order; was 00AE47E8::PostMessageToTarget(cIGZWin*, unsigned long, unsigned long, unsigned long, unsigned long)
 00AE47E8	16		00AE47E8::ProcessPostedMessages()
 00AE47E8	17		00AE47E8::ProcessMouseMessage(cGZMessage&)
 00AE47E8	18		00AE47E8::ProcessKeyboardMessage(cGZMessage&)

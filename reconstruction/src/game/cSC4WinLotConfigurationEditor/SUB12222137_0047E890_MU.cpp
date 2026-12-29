@@ -22,7 +22,7 @@ class cSC4WinLotConfigurationEditor_0047E890
 public:
     V4_0047E890(0) V4_0047E890(1) V4_0047E890(2) V4_0047E890(3) V4_0047E890(4) V4_0047E890(5) V4_0047E890(6) V4_0047E890(7) V4_0047E890(8) V4_0047E890(9) V4_0047E890(a) V4_0047E890(b) V4_0047E890(c) V4_0047E890(d) V4_0047E890(e) V4_0047E890(f)
     V4_0047E890(10) V4_0047E890(11) V4_0047E890(12) V4_0047E890(13) V4_0047E890(14) V4_0047E890(15) V4_0047E890(16)
-    virtual void Refresh_0047E890();
+    virtual void InvalidateSelfAndParents_0047E890();
     void ToggleFence(const LotFence_0047E890 &fence);
 private:
     void UpdateFences_0047E890();                           // 0x0047E060
@@ -40,13 +40,13 @@ void cSC4WinLotConfigurationEditor_0047E890::ToggleFence(const LotFence_0047E890
         {
             mLot->mFences.erase(mLot->mFences.begin() + i);
             UpdateFences_0047E890();
-            Refresh_0047E890();
+            InvalidateSelfAndParents_0047E890();
             return;
         }
     }
     lot->mFences.push_back(fence);
     UpdateFences_0047E890();
-    Refresh_0047E890();
+    InvalidateSelfAndParents_0047E890();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

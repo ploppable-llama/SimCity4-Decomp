@@ -36,7 +36,7 @@ uint __fastcall FUN_007527d0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00752820(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4, undefined4 *arg5);
 void __fastcall FUN_00752870(int arg1, int _edx, undefined4 arg2, uint arg3, uint arg4);
 void __fastcall FUN_00752940(int arg1, int _edx, undefined4 arg2, uint arg3, uint arg4, undefined4 *arg5, float arg6, char arg7);
-undefined1  FUN_00752ae0();
+undefined1  GetDisplayGridFlag_00752AE0();
 void __fastcall FUN_00752af0(int arg1, int _edx, int arg2, int arg3);
 bool  FUN_00752cd0(int *arg1);
 void __fastcall FUN_00752d10(undefined4 *arg1, int _edx, undefined4 *arg2);
@@ -250,7 +250,7 @@ undefined4  FUN_007523e0()
 }
 
 #pragma code_seg(".text$00752AE0")
-undefined1  FUN_00752ae0()
+undefined1  GetDisplayGridFlag_00752AE0()
 {
   return DAT_00b4c741;
 }

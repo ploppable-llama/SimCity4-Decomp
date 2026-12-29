@@ -34,7 +34,7 @@ public:
 	virtual void vfn_0x18_00508D70(); virtual void vfn_0x1c_00508D70(); virtual void vfn_0x20_00508D70(); virtual void vfn_0x24_00508D70(); virtual void vfn_0x28_00508D70(); virtual void vfn_0x2c_00508D70();
 	virtual void vfn_0x30_00508D70(); virtual void vfn_0x34_00508D70(); virtual void vfn_0x38_00508D70(); virtual void vfn_0x3c_00508D70(); virtual void vfn_0x40_00508D70(); virtual void vfn_0x44_00508D70();
 	virtual void vfn_0x48_00508D70(); virtual void vfn_0x4c_00508D70(); virtual void vfn_0x50_00508D70(); virtual void vfn_0x54_00508D70(); virtual void vfn_0x58_00508D70(); virtual void vfn_0x5c_00508D70();
-	virtual void RemoveOccupant(cSC4AutomatonOccupantPart_00508D70 *occupant, int unknown);   // +0x60
+	virtual void MoveOccupant(cSC4AutomatonOccupantPart_00508D70 *occupant, int unknown);   // +0x60
 };
 extern cSC4OccupantManager_00508D70 *DAT_00b43d0c_00508D70;   // 0x00B43D0C
 
@@ -61,7 +61,7 @@ public:
 	virtual void vfn_0x158_00508D70(); virtual void vfn_0x15c_00508D70(); virtual void vfn_0x160_00508D70(); virtual void vfn_0x164_00508D70(); virtual void vfn_0x168_00508D70(); virtual void vfn_0x16c_00508D70();
 	virtual void vfn_0x170_00508D70(); virtual void vfn_0x174_00508D70(); virtual void vfn_0x178_00508D70(); virtual void vfn_0x17c_00508D70(); virtual void vfn_0x180_00508D70(); virtual void vfn_0x184_00508D70();
 	virtual void vfn_0x188_00508D70(); virtual void vfn_0x18c_00508D70(); virtual void vfn_0x190_00508D70(); virtual void vfn_0x194_00508D70();
-	virtual void NotifyCallbacks_00508D70(int event, int data);   // +0x198
+	virtual void SendCallbackMessage_00508D70(int event, int data);   // +0x198
 };
 
 class cSC4Automaton_00508D70 : public cAutomatonPart_00508D70, public cSC4AutomatonOccupantPart_00508D70
@@ -89,10 +89,10 @@ bool cSC4Automaton_00508D70::DoCollideTick(float dt)
 		static_cast<cAutomatonControllerBase_00508D70 *>(controllers.front())->Update(controllerState);
 	}
 	if (flags & 1)
-		DAT_00b43d0c_00508D70->RemoveOccupant(this, 0);
+		DAT_00b43d0c_00508D70->MoveOccupant(this, 0);
 	if (collideTime > 100.0f)
 	{
-		NotifyCallbacks_00508D70(9, 0);
+		SendCallbackMessage_00508D70(9, 0);
 		collideTime = 0.0f;
 	}
 	return true;

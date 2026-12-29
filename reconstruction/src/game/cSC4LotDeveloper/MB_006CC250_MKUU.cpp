@@ -21,10 +21,10 @@ struct Dev_006CC250_006CC250 {
     void FUN_006c42d0_006CC250_006CC250(Lot_006CC250_006CC250* l);
     void FUN_006c9fb0_006CC250_006CC250(Lot_006CC250_006CC250* l);
     void FUN_006c4bd0_006CC250_006CC250(Lot_006CC250_006CC250* l, float* a, float* b, char f);
-    void FUN_006cc250(Lot_006CC250_006CC250* lot, char flag);
+    void ExplodeLot(Lot_006CC250_006CC250* lot, char flag);
 };
 #pragma code_seg(".text$006CC250")
-void Dev_006CC250_006CC250::FUN_006cc250(Lot_006CC250_006CC250* lot, char flag)
+void Dev_006CC250_006CC250::ExplodeLot(Lot_006CC250_006CC250* lot, char flag)
 {
     if (lot->State() == 5 || lot->State() == 6) return;
     float size = 0;

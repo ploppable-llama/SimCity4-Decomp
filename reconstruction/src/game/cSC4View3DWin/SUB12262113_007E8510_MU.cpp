@@ -57,7 +57,7 @@ public:
 	virtual void vfn_0x68_007E8510();
 	virtual void vfn_0x6c_007E8510();
 	virtual void vfn_0x70_007E8510();
-	virtual void Blit(cISGLBuffer_007E8510_007E8510 *source, const cRZRect_007E8510_007E8510 *from, const cRZRect_007E8510_007E8510 *to, int unknown);   // 0x74
+	virtual void Blt(cISGLBuffer_007E8510_007E8510 *source, const cRZRect_007E8510_007E8510 *from, const cRZRect_007E8510_007E8510 *to, int unknown);   // 0x74
 };
 class cIGZGraphicSystem_007E8510_007E8510 : public cIGZUnknown
 {
@@ -125,7 +125,7 @@ public:
 	virtual void vfn_0xc0_007E8510();
 	virtual void vfn_0xc4_007E8510();
 	virtual void vfn_0xc8_007E8510();
-	virtual cISC4MayorRating_007E8510_007E8510 *GetMayorRating();   // 0xcc
+	virtual cISC4MayorRating_007E8510_007E8510 *GetAuraSimulator();   // 0xcc
 };
 class cIGZWin_007E8510_007E8510 : public cIGZUnknown
 {
@@ -164,7 +164,7 @@ public:
 	virtual void vfn_0x88_007E8510();
 	virtual void vfn_0x8c_007E8510();
 	virtual void vfn_0x90_007E8510();
-	virtual bool GetChildAs(uint32_t id, uint32_t riid, void **child);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t riid, void **child);   // 0x94
 	virtual void vfn_0x98_007E8510();
 	virtual void vfn_0x9c_007E8510();
 	virtual void vfn_0xa0_007E8510();
@@ -178,12 +178,12 @@ public:
 	virtual void vfn_0xc0_007E8510();
 	virtual void vfn_0xc4_007E8510();
 	virtual void vfn_0xc8_007E8510();
-	virtual void SetWidth(int width);   // 0xcc
+	virtual void SetW(int width);   // 0xcc
 	virtual void vfn_0xd0_007E8510();
 	virtual void vfn_0xd4_007E8510();
 	virtual void vfn_0xd8_007E8510();
 	virtual void vfn_0xdc_007E8510();
-	virtual void SetPosition(int x, int y);   // 0xe0
+	virtual void GZWinMoveTo(int x, int y);   // 0xe0
 	virtual void vfn_0xe4_007E8510();
 	virtual void vfn_0xe8_007E8510();
 	virtual void vfn_0xec_007E8510();
@@ -219,13 +219,13 @@ public:
 	virtual void vfn_0x164_007E8510();
 	virtual void vfn_0x168_007E8510();
 	virtual void vfn_0x16c_007E8510();
-	virtual void Redraw();   // 0x170
+	virtual void InvalidateSelfAndParents();   // 0x170
 };
 // the toolbar window (0x5386d516) and a picture on it (0xc12cea13)
 class cIGZWinGen_007E8510_007E8510 : public cIGZUnknown
 {
 public:
-	virtual cIGZWin_007E8510_007E8510 *AsGZWin();   // 0x0c
+	virtual cIGZWin_007E8510_007E8510 *AsIGZWin();   // 0x0c
 };
 class cIGZWinBMP_007E8510_007E8510 : public cIGZUnknown
 {
@@ -272,7 +272,7 @@ void cSC4View3DWin_007E8510_007E8510::UpdateMayorRatingBar()
 	if (DAT_00b43c9c_007E8510->CreateBuffer(&image.p)
 		&& image->Init(bar.buffer->Width(), bar.buffer->Height(), cGZBufferColorType_007E8510_007E8510(1, 0)))
 	{
-		__int64 rating = (__int64)DAT_00b43cec_007E8510->GetMayorRating()->GetRating() + 100;
+		__int64 rating = (__int64)DAT_00b43cec_007E8510->GetAuraSimulator()->GetRating() + 100;
 		if (rating < 0)
 			rating = 0;
 		else if (rating > 200)
@@ -290,15 +290,15 @@ void cSC4View3DWin_007E8510_007E8510::UpdateMayorRatingBar()
 		{
 			to.top = y;
 			to.bottom = y + 1;
-			image->Blit(bar.buffer, &from, &to, 0);
+			image->Blt(bar.buffer, &from, &to, 0);
 		}
 
 		cRZAutoRefCount<cIGZWinBMP_007E8510_007E8510> picture;
 		cRZAutoRefCount<cIGZWinGen_007E8510_007E8510> toolbar;
-		if (GetChildAs(0xe9889775, 0x5386d516, toolbar.AsPPVoid())
-			&& toolbar->AsGZWin()->GetChildAs(0x8a517556, 0xc12cea13, picture.AsPPVoid()))
+		if (GetChildAsRecursive(0xe9889775, 0x5386d516, toolbar.AsPPVoid())
+			&& toolbar->AsIGZWin()->GetChildAsRecursive(0x8a517556, 0xc12cea13, picture.AsPPVoid()))
 			picture->SetImage(image);
-		picture->AsGZWin()->Redraw();
+		picture->AsGZWin()->InvalidateSelfAndParents();
 
 		int change = row - ratingRow;
 		if (change < -3)
@@ -308,17 +308,17 @@ void cSC4View3DWin_007E8510_007E8510::UpdateMayorRatingBar()
 
 		if (change == 0)
 		{
-			if (GetChildAs(0xe9889775, 0x5386d516, toolbar.AsPPVoid()))
+			if (GetChildAsRecursive(0xe9889775, 0x5386d516, toolbar.AsPPVoid()))
 			{
-				if (toolbar->AsGZWin()->GetChildAs(0xca5a415e, 0xc12cea13, picture.AsPPVoid()))
+				if (toolbar->AsIGZWin()->GetChildAsRecursive(0xca5a415e, 0xc12cea13, picture.AsPPVoid()))
 				{
-					picture->AsGZWin()->SetWidth(1);
-					picture->AsGZWin()->SetPosition(ratingArrowX, ratingArrowY);
+					picture->AsGZWin()->SetW(1);
+					picture->AsGZWin()->GZWinMoveTo(ratingArrowX, ratingArrowY);
 					picture->AsGZWin()->HideWindow();
 				}
-				if (toolbar->AsGZWin()->GetChildAs(0x6a5a4156, 0xc12cea13, picture.AsPPVoid()))
+				if (toolbar->AsIGZWin()->GetChildAsRecursive(0x6a5a4156, 0xc12cea13, picture.AsPPVoid()))
 				{
-					picture->AsGZWin()->SetWidth(1);
+					picture->AsGZWin()->SetW(1);
 					picture->AsGZWin()->HideWindow();
 				}
 			}
@@ -326,34 +326,34 @@ void cSC4View3DWin_007E8510_007E8510::UpdateMayorRatingBar()
 		else if (change < 0)
 		{
 			change = -change;
-			if (GetChildAs(0xe9889775, 0x5386d516, toolbar.AsPPVoid()))
+			if (GetChildAsRecursive(0xe9889775, 0x5386d516, toolbar.AsPPVoid()))
 			{
-				if (toolbar->AsGZWin()->GetChildAs(0xca5a415e, 0xc12cea13, picture.AsPPVoid()))
+				if (toolbar->AsIGZWin()->GetChildAsRecursive(0xca5a415e, 0xc12cea13, picture.AsPPVoid()))
 				{
-					picture->AsGZWin()->SetWidth(change * 7);
-					picture->AsGZWin()->SetPosition(ratingArrowX + (3 - change) * 7, ratingArrowY);
+					picture->AsGZWin()->SetW(change * 7);
+					picture->AsGZWin()->GZWinMoveTo(ratingArrowX + (3 - change) * 7, ratingArrowY);
 					picture->AsGZWin()->ShowWindow();
 				}
-				if (toolbar->AsGZWin()->GetChildAs(0x6a5a4156, 0xc12cea13, picture.AsPPVoid()))
+				if (toolbar->AsIGZWin()->GetChildAsRecursive(0x6a5a4156, 0xc12cea13, picture.AsPPVoid()))
 				{
-					picture->AsGZWin()->SetWidth(1);
+					picture->AsGZWin()->SetW(1);
 					picture->AsGZWin()->HideWindow();
 				}
 			}
 		}
 		else
 		{
-			if (GetChildAs(0xe9889775, 0x5386d516, toolbar.AsPPVoid()))
+			if (GetChildAsRecursive(0xe9889775, 0x5386d516, toolbar.AsPPVoid()))
 			{
-				if (toolbar->AsGZWin()->GetChildAs(0x6a5a4156, 0xc12cea13, picture.AsPPVoid()))
+				if (toolbar->AsIGZWin()->GetChildAsRecursive(0x6a5a4156, 0xc12cea13, picture.AsPPVoid()))
 				{
-					picture->AsGZWin()->SetWidth(change * 7);
+					picture->AsGZWin()->SetW(change * 7);
 					picture->AsGZWin()->ShowWindow();
 				}
-				if (toolbar->AsGZWin()->GetChildAs(0xca5a415e, 0xc12cea13, picture.AsPPVoid()))
+				if (toolbar->AsIGZWin()->GetChildAsRecursive(0xca5a415e, 0xc12cea13, picture.AsPPVoid()))
 				{
-					picture->AsGZWin()->SetWidth(1);
-					picture->AsGZWin()->SetPosition(ratingArrowX, ratingArrowY);
+					picture->AsGZWin()->SetW(1);
+					picture->AsGZWin()->GZWinMoveTo(ratingArrowX, ratingArrowY);
 					picture->AsGZWin()->HideWindow();
 				}
 			}

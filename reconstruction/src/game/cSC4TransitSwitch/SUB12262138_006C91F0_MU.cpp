@@ -101,7 +101,7 @@ public:
     virtual void vfn_0xa0_006C91F0(); virtual void vfn_0xa4_006C91F0(); virtual void vfn_0xa8_006C91F0(); virtual void vfn_0xac_006C91F0();
     virtual void vfn_0xb0_006C91F0(); virtual void vfn_0xb4_006C91F0(); virtual void vfn_0xb8_006C91F0(); virtual void vfn_0xbc_006C91F0();
     virtual void vfn_0xc0_006C91F0();
-    virtual bool GetOccupants(OccupantList_006C91F0 *out);         // +0xc4
+    virtual bool GetLotOccupants(OccupantList_006C91F0 *out);         // +0xc4
 };
 class cISTETerrain_006C91F0
 {
@@ -121,7 +121,7 @@ public:
     virtual void vfn_0x30_006C91F0(); virtual void vfn_0x34_006C91F0(); virtual void vfn_0x38_006C91F0(); virtual void vfn_0x3c_006C91F0();
     virtual void vfn_0x40_006C91F0(); virtual void vfn_0x44_006C91F0(); virtual void vfn_0x48_006C91F0(); virtual void vfn_0x4c_006C91F0();
     virtual void vfn_0x50_006C91F0(); virtual void vfn_0x54_006C91F0(); virtual void vfn_0x58_006C91F0(); virtual void vfn_0x5c_006C91F0();
-    virtual void UpdateOccupant(cISC4Occupant_006C91F0 *o, int flags);   // +0x60
+    virtual void MoveOccupant(cISC4Occupant_006C91F0 *o, int flags);   // +0x60
 };
 class cIRouteInfo_006C91F0
 {
@@ -182,7 +182,7 @@ extern "C" double __cdecl fabs(double);
 bool cSC4TransitSwitch_006C91F0::UpdateLotOccupants(cISC4Lot_006C91F0 *lot)
 {
     OccupantList_006C91F0 list;
-    lot->GetOccupants(&list);
+    lot->GetLotOccupants(&list);
     for (OccupantList_006C91F0::iterator it = list.begin(); it != list.end(); ++it) {
         cISC4Occupant_006C91F0 *occupant = *it;
         unsigned type = occupant->GetType();
@@ -203,7 +203,7 @@ bool cSC4TransitSwitch_006C91F0::UpdateLotOccupants(cISC4Lot_006C91F0 *lot)
             if ((float)fabs(pos.y - target.y) > 0.1f) {
                 pos.y = target.y;
                 occupant->SetPosition(&pos);
-                occupantManager->UpdateOccupant(occupant, 1);
+                occupantManager->MoveOccupant(occupant, 1);
                 if (type == 0x278128a0) {
                     unsigned id = 0;
                     cIRouteInfo_006C91F0 *route = GetRouteInfo_006C91F0(occupant);

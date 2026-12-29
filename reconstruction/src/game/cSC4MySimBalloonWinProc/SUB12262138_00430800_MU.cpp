@@ -31,7 +31,7 @@ public:
 	virtual uint32_t Width();   // 0x24
 	virtual uint32_t Height();   // 0x28
 	virtual void vfn_0x2c_00430800();
-	virtual const tArea_00430800 &GetArea();   // 0x30
+	virtual const tArea_00430800 &GetBufferArea();   // 0x30
 	virtual void vfn_0x34_00430800();
 	virtual void vfn_0x38_00430800();
 	virtual void vfn_0x3c_00430800();
@@ -48,7 +48,7 @@ public:
 	virtual void vfn_0x68_00430800();
 	virtual void vfn_0x6c_00430800();
 	virtual void vfn_0x70_00430800();
-	virtual void Blit(cIGZBuffer *source, const cRZRect &sourceArea, const cRZRect &area, int option);   // 0x74
+	virtual void Blt(cIGZBuffer *source, const cRZRect &sourceArea, const cRZRect &area, int option);   // 0x74
 };
 class cIGZWin : public cIGZUnknown
 {
@@ -181,19 +181,19 @@ void cSC4MySimBalloonWinProc_00430800::DrawBalloon()
 			buffer->Lock(0x8010);
 			tPoint_00430800 origin((buffer->Width() - balloon->Width()) / 2, buffer->Height() - balloon->Height());
 			tArea_00430800 source, area;
-			source = balloon->GetArea();
+			source = balloon->GetBufferArea();
 			area = source;
 			area.Offset(origin);
-			buffer->Blit(balloon, source, area, 0);
+			buffer->Blt(balloon, source, area, 0);
 			int count = images.size();
 			for (int i = 1; i < count; i++)
 			{
 				cIGZBuffer *icon = images[i];
 				tPoint_00430800 position((balloon->Width() - icon->Width()) / 2 + origin.x, (balloon->Height() - icon->Height()) / 2 + origin.y);
-				source = icon->GetArea();
+				source = icon->GetBufferArea();
 				area = source;
 				area.Offset(position);
-				buffer->Blit(icon, source, area, 0);
+				buffer->Blt(icon, source, area, 0);
 			}
 			buffer->Unlock(0x8010);
 			needsRedraw = false;

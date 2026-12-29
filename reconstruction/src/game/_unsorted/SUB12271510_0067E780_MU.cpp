@@ -126,25 +126,25 @@ public:
 	virtual void vfn_0x9c_0067E780(); virtual void vfn_0xa0_0067E780(); virtual void vfn_0xa4_0067E780(); virtual void vfn_0xa8_0067E780(); virtual void vfn_0xac_0067E780(); virtual void vfn_0xb0_0067E780(); virtual void vfn_0xb4_0067E780(); virtual void vfn_0xb8_0067E780(); virtual void vfn_0xbc_0067E780(); virtual void vfn_0xc0_0067E780(); virtual void vfn_0xc4_0067E780(); virtual void vfn_0xc8_0067E780(); virtual void vfn_0xcc_0067E780(); virtual void vfn_0xd0_0067E780(); virtual void vfn_0xd4_0067E780(); virtual void vfn_0xd8_0067E780(); virtual void vfn_0xdc_0067E780();
 	virtual void SetString(const cIGZString &value);   // +0xe0
 	virtual void vfn_0xe4_0067E780(); virtual void vfn_0xe8_0067E780(); virtual void vfn_0xec_0067E780(); virtual void vfn_0xf0_0067E780(); virtual void vfn_0xf4_0067E780(); virtual void vfn_0xf8_0067E780(); virtual void vfn_0xfc_0067E780(); virtual void vfn_0x100_0067E780(); virtual void vfn_0x104_0067E780(); virtual void vfn_0x108_0067E780(); virtual void vfn_0x10c_0067E780(); virtual void vfn_0x110_0067E780(); virtual void vfn_0x114_0067E780(); virtual void vfn_0x118_0067E780(); virtual void vfn_0x11c_0067E780(); virtual void vfn_0x120_0067E780(); virtual void vfn_0x124_0067E780(); virtual void vfn_0x128_0067E780(); virtual void vfn_0x12c_0067E780(); virtual void vfn_0x130_0067E780(); virtual void vfn_0x134_0067E780(); virtual void vfn_0x138_0067E780(); virtual void vfn_0x13c_0067E780(); virtual void vfn_0x140_0067E780(); virtual void vfn_0x144_0067E780(); virtual void vfn_0x148_0067E780(); virtual void vfn_0x14c_0067E780(); virtual void vfn_0x150_0067E780(); virtual void vfn_0x154_0067E780(); virtual void vfn_0x158_0067E780(); virtual void vfn_0x15c_0067E780(); virtual void vfn_0x160_0067E780(); virtual void vfn_0x164_0067E780(); virtual void vfn_0x168_0067E780(); virtual void vfn_0x16c_0067E780();
-	virtual void SetBools(const bool *values, uint32_t count);   // +0x170
+	virtual void RefBool(const bool *values, uint32_t count);   // +0x170
 	virtual void vfn_0x174_0067E780();
-	virtual void SetUint8s(const uint8_t *values, uint32_t count);   // +0x178
+	virtual void RefUint8(const uint8_t *values, uint32_t count);   // +0x178
 	virtual void vfn_0x17c_0067E780();
-	virtual void SetSint8s(const int8_t *values, uint32_t count);   // +0x180
+	virtual void RefSint8(const int8_t *values, uint32_t count);   // +0x180
 	virtual void vfn_0x184_0067E780();
-	virtual void SetUint16s(const uint16_t *values, uint32_t count);   // +0x188
+	virtual void RefUint16(const uint16_t *values, uint32_t count);   // +0x188
 	virtual void vfn_0x18c_0067E780();
-	virtual void SetSint16s(const int16_t *values, uint32_t count);   // +0x190
+	virtual void RefSint16(const int16_t *values, uint32_t count);   // +0x190
 	virtual void vfn_0x194_0067E780();
-	virtual void SetUint32s(const uint32_t *values, uint32_t count);   // +0x198
+	virtual void RefUint32(const uint32_t *values, uint32_t count);   // +0x198
 	virtual void vfn_0x19c_0067E780();
-	virtual void SetSint32s(const int32_t *values, uint32_t count);   // +0x1a0
+	virtual void RefSint32(const int32_t *values, uint32_t count);   // +0x1a0
 	virtual void vfn_0x1a4_0067E780();
-	virtual void SetUint64s(const uint64_t *values, uint32_t count);   // +0x1a8
+	virtual void RefUint64(const uint64_t *values, uint32_t count);   // +0x1a8
 	virtual void vfn_0x1ac_0067E780();
-	virtual void SetSint64s(const int64_t *values, uint32_t count);   // +0x1b0
+	virtual void RefSint64(const int64_t *values, uint32_t count);   // +0x1b0
 	virtual void vfn_0x1b4_0067E780();
-	virtual void SetFloat32s(const float *values, uint32_t count);   // +0x1b8
+	virtual void RefFloat32(const float *values, uint32_t count);   // +0x1b8
 };
 struct cIGZPersistDBSerialRecord_0067E780;
 // whole text of a text record, with the current read position
@@ -263,7 +263,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 					values[i] = rest.BeginsWith("true", 4);
 					rest.SplitTokenDelimited(',');
 				}
-				value.SetBools(values, count);
+				value.RefBool(values, count);
 				delete[] values;
 				break;
 			}
@@ -276,7 +276,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 					values[i] = static_cast<uint8_t>(ParseNumber_0067E780(rest.c_str()));
 					rest.SplitTokenDelimited(',');
 				}
-				value.SetUint8s(values, count);
+				value.RefUint8(values, count);
 				delete[] values;
 				break;
 			}
@@ -289,7 +289,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 					values[i] = static_cast<int8_t>(ParseNumber_0067E780(rest.c_str()));
 					rest.SplitTokenDelimited(',');
 				}
-				value.SetSint8s(values, count);
+				value.RefSint8(values, count);
 				delete[] values;
 				break;
 			}
@@ -302,7 +302,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 					values[i] = static_cast<uint16_t>(ParseNumber_0067E780(rest.c_str()));
 					rest.SplitTokenDelimited(',');
 				}
-				value.SetUint16s(values, count);
+				value.RefUint16(values, count);
 				delete[] values;
 				break;
 			}
@@ -315,7 +315,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 					values[i] = static_cast<int16_t>(ParseNumber_0067E780(rest.c_str()));
 					rest.SplitTokenDelimited(',');
 				}
-				value.SetSint16s(values, count);
+				value.RefSint16(values, count);
 				delete[] values;
 				break;
 			}
@@ -328,7 +328,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 					values[i] = ParseNumber_0067E780(rest.c_str());
 					rest.SplitTokenDelimited(',');
 				}
-				value.SetUint32s(values, count);
+				value.RefUint32(values, count);
 				delete[] values;
 				break;
 			}
@@ -341,7 +341,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 					values[i] = static_cast<int32_t>(ParseNumber_0067E780(rest.c_str()));
 					rest.SplitTokenDelimited(',');
 				}
-				value.SetSint32s(values, count);
+				value.RefSint32(values, count);
 				delete[] values;
 				break;
 			}
@@ -354,7 +354,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 					values[i] = ParseNumber64_0067E780(rest.c_str());
 					rest.SplitTokenDelimited(',');
 				}
-				value.SetUint64s(values, count);
+				value.RefUint64(values, count);
 				delete[] values;
 				break;
 			}
@@ -367,7 +367,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 					values[i] = static_cast<int64_t>(ParseNumber64_0067E780(rest.c_str()));
 					rest.SplitTokenDelimited(',');
 				}
-				value.SetSint64s(values, count);
+				value.RefSint64(values, count);
 				delete[] values;
 				break;
 			}
@@ -386,7 +386,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 				rest.LTrim();
 				rest.SplitTokenDelimited('}', item);
 				values[i] = static_cast<float>(RZStringToDouble_0067E780(item.c_str()));
-				value.SetFloat32s(values, count);
+				value.RefFloat32(values, count);
 				delete[] values;
 				break;
 			}

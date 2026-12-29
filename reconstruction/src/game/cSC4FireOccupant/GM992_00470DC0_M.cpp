@@ -361,7 +361,7 @@ uint __fastcall FUN_004700a0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00470210(int arg1);
 void __fastcall FUN_00470230(int arg1);
 void __fastcall FUN_00470ca0(int arg1);
-char __fastcall FUN_00470dc0(int *arg1);
+char __fastcall Shutdown_00470DC0(int *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ int __fastcall FUN_00470ec0(int arg1, int _edx, float arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
 uint FUN_00407fa0(...);
 uint FUN_004089b0(...);
@@ -467,7 +467,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 int _memmove(...);
 #pragma code_seg(".text$00470DC0")
 struct Occ470 { char Shutdown(); };
-char __fastcall FUN_00470dc0(int *arg1)
+char __fastcall Shutdown_00470DC0(int *arg1)
 {
 
   undefined4 *_Src;

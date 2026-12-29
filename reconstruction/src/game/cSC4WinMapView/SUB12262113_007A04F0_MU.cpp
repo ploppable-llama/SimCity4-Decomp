@@ -37,17 +37,17 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	V32
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // +0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // +0x8c
 	V4 V1
 	virtual int GetW();   // +0xa4
 	virtual int GetH();   // +0xa8
 	V8 V2 V1
 	virtual void SetArea(const cRZRect_007A04F0_007A04F0 *area);   // +0xd8
 	V8 V4
-	virtual bool IsVisible(bool b);   // +0x10c
-	virtual void ShowWindow(bool show, bool invalidate);   // +0x110
+	virtual bool GetFlag(bool b);   // +0x10c
+	virtual void SetFlag(bool show, bool invalidate);   // +0x110
 	V16 V4 V2 V1
-	virtual void BringToFront();   // +0x170
+	virtual void InvalidateSelfAndParents();   // +0x170
 };
 
 class cIGZWinText_007A04F0_007A04F0
@@ -59,7 +59,7 @@ public:
 	V1
 	virtual void SetCaption(const cIGZString &caption);   // +0x10
 	V16 V2 V1
-	virtual void GetMargins(char *x, char *y);   // +0x60
+	virtual void GetGutters(char *x, char *y);   // +0x60
 };
 
 class cIColorMaker_007A04F0_007A04F0
@@ -83,7 +83,7 @@ class cIGZFont_007A04F0_007A04F0
 {
 public:
 	V32 V8 V4 V2
-	virtual void MeasureText(const char *text, uint32_t length, cRZRect_007A04F0_007A04F0 *area, int a, int b);   // +0xb8
+	virtual void CalculateTextArea(const char *text, uint32_t length, cRZRect_007A04F0_007A04F0 *area, int a, int b);   // +0xb8
 };
 
 class cIGZFontManager_007A04F0_007A04F0
@@ -104,7 +104,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	V4
-	virtual cISCPropertyHolder_007A04F0_007A04F0 *AsPropertyHolder();   // +0x1c
+	virtual cISCPropertyHolder_007A04F0_007A04F0 *AsISCPropertyHolder();   // +0x1c
 };
 
 struct cGZPersistResourceKey_007A04F0_007A04F0
@@ -159,12 +159,12 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 		nsGZWinUtils_SetWindowVisible_007A04F0(legendWin, 0x8a909e10 + j, false, false);
 		nsGZWinUtils_SetWindowVisible_007A04F0(legendWin, 0x8a909e00 + j, false, false);
 	}
-	GetMainWindow()->GetChildWindowFromID(0x8a909e00)->BringToFront();
+	GetMainWindow()->GetChildWindowFromIDRecursive(0x8a909e00)->InvalidateSelfAndParents();
 
 	if (mode == 0)
 	{
 		cRZAutoRefCount<cIGZWinText_007A04F0_007A04F0> title;
-		cIGZWin *win = GetMainWindow()->GetChildWindowFromID(0x8a909d6a);
+		cIGZWin *win = GetMainWindow()->GetChildWindowFromIDRecursive(0x8a909d6a);
 		if (win->QueryInterface(0x212cdc1f, title.AsPPVoid()))
 		{
 			cSC4LocaleString_007A04F0_007A04F0 caption(0x6a231eaa, 0x2a5e854f, true);
@@ -182,7 +182,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 		key.instance = mode;
 		if (DAT_00b43ca8_007A04F0_007A04F0->GetResource(&key, 0xa52160f5, (void **)&exemplar.p, 0, 0))
 		{
-			cISCPropertyHolder_007A04F0_007A04F0 *props = exemplar->AsPropertyHolder();
+			cISCPropertyHolder_007A04F0_007A04F0 *props = exemplar->AsISCPropertyHolder();
 			Uint32Vector_007A04F0_007A04F0 colors;
 			Uint32Vector_007A04F0_007A04F0 captions;
 			uint32_t titleId = 0x2a5e854f;
@@ -191,7 +191,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 			GetPropertyUint32_007A04F0_007A04F0(props, 0x4a0b47f4, titleId);
 
 			cRZAutoRefCount<cIGZWinText_007A04F0_007A04F0> title;
-			cIGZWin *win = GetMainWindow()->GetChildWindowFromID(0x8a909d6a);
+			cIGZWin *win = GetMainWindow()->GetChildWindowFromIDRecursive(0x8a909d6a);
 			if (win->QueryInterface(0x212cdc1f, title.AsPPVoid()))
 			{
 				cSC4LocaleString_007A04F0_007A04F0 caption(0x6a231eaa, titleId, true);
@@ -208,7 +208,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 				{
 					if (colors[i] != 0)
 					{
-						cIGZWin *swatchWin = GetMainWindow()->GetChildWindowFromID(0x8a909e10 + i);
+						cIGZWin *swatchWin = GetMainWindow()->GetChildWindowFromIDRecursive(0x8a909e10 + i);
 						if (swatchWin->QueryInterface(0xc2afa76f, swatch.AsPPVoid()))
 						{
 							cRZRect_007A04F0_007A04F0 area;
@@ -216,7 +216,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 							area.y0 = top + 0x3d;
 							area.x1 = swatchWin->GetW() + 0x173;
 							area.y1 = swatchWin->GetH() + top + 0x3d;
-							swatchWin->ShowWindow(true, true);
+							swatchWin->SetFlag(true, true);
 							swatchWin->SetArea(&area);
 							uint32_t b = colors[i] & 0xff;
 							uint32_t g = (colors[i] >> 8) & 0xff;
@@ -225,24 +225,24 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 						}
 						if (i <= captions.size())
 						{
-							cIGZWin *labelWin = GetMainWindow()->GetChildWindowFromID(0x8a909e00 + i);
+							cIGZWin *labelWin = GetMainWindow()->GetChildWindowFromIDRecursive(0x8a909e00 + i);
 							if (labelWin->QueryInterface(0x212cdc1f, label.AsPPVoid()))
 							{
 								char marginX, marginY;
-								label->GetMargins(&marginX, &marginY);
+								label->GetGutters(&marginX, &marginY);
 								cRZRect_007A04F0_007A04F0 area;
 								area.x0 = 0x116;
 								area.y0 = top + 0x18;
 								area.x1 = labelWin->GetW() + 0x116;
 								area.y1 = labelWin->GetH() + top + 0x18;
 								cSC4LocaleString_007A04F0_007A04F0 caption(0x6a231eaa, captions[i], true);
-								labelWin->ShowWindow(true, true);
+								labelWin->SetFlag(true, true);
 								labelWin->SetArea(&area);
 								label->SetCaption(caption);
 								area.x1 -= marginX * 2;
 								area.y1 -= marginY * 2;
 								caption.Trim();
-								font->MeasureText(caption.ToChar(), caption.size(), &area, 1, 1);
+								font->CalculateTextArea(caption.ToChar(), caption.size(), &area, 1, 1);
 								top += (uint32_t)(area.y1 - area.y0 + 17) / 18 * 18;
 							}
 						}
@@ -253,7 +253,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 		if (mode == 0x4a0b6803)
 		{
 			legendVisible = true;
-			if (GetMainWindow()->GetChildWindowFromID(0xaa32bcd4)->IsVisible(true))
+			if (GetMainWindow()->GetChildWindowFromIDRecursive(0xaa32bcd4)->GetFlag(true))
 				nsGZWinUtils_SetWindowVisible_007A04F0(GetMainWindow(), 0x8a2871c4, true, false);
 		}
 		else

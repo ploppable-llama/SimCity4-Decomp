@@ -49,7 +49,7 @@ public:
 	virtual void SetPosition(const cS3DVector3_005CC020 *pos);   // +0x24
 	virtual void vfn_0x28_005CC020(); virtual void vfn_0x2c_005CC020(); virtual void vfn_0x30_005CC020(); virtual void vfn_0x34_005CC020();
 	virtual void vfn_0x38_005CC020();
-	virtual void SetPropertyFlag(uint32_t id, int value);   // +0x3c
+	virtual void PostOccupantMessage(uint32_t id, int value);   // +0x3c
 };
 
 class cSC4PropModel_005CC020
@@ -68,7 +68,7 @@ public:
 	virtual void vfn_0x30_005CC020(); virtual void vfn_0x34_005CC020(); virtual void vfn_0x38_005CC020(); virtual void vfn_0x3c_005CC020();
 	virtual void vfn_0x40_005CC020(); virtual void vfn_0x44_005CC020(); virtual void vfn_0x48_005CC020(); virtual void vfn_0x4c_005CC020();
 	virtual void vfn_0x50_005CC020(); virtual void vfn_0x54_005CC020(); virtual void vfn_0x58_005CC020(); virtual void vfn_0x5c_005CC020();
-	virtual void OccupantMoved(cISC4Occupant_005CC020 *occupant, int flags);   // +0x60
+	virtual void MoveOccupant(cISC4Occupant_005CC020 *occupant, int flags);   // +0x60
 };
 extern cISC4OccupantManager_005CC020 *DAT_00b43d0c_005CC020;
 extern float DAT_00b0a7cc_005CC020;   // 1.0f: plank offset above the scaffold height
@@ -193,8 +193,8 @@ void cSC4ConstructionOccupant_005CC020::SetScaffoldHeight(float height)
 		model->AsOccupant()->GetPosition(&pos);
 		pos.y = height;
 		model->AsOccupant()->SetPosition(&pos);
-		manager->OccupantMoved(model->AsOccupant(), 0);
-		model->AsOccupant()->SetPropertyFlag(0x99ef1146, 0);
+		manager->MoveOccupant(model->AsOccupant(), 0);
+		model->AsOccupant()->PostOccupantMessage(0x99ef1146, 0);
 	}
 	for (std::list<ScaffoldEffect_005CC020>::iterator it = effects.begin(), last = effects.end(); it != last; ++it)
 	{

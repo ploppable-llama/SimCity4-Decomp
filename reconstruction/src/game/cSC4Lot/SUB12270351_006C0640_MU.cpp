@@ -20,7 +20,7 @@ public:
 	virtual void vfn_0x64_006C0640();	virtual void vfn_0x68_006C0640();	virtual void vfn_0x6c_006C0640();	virtual void vfn_0x70_006C0640();	virtual void vfn_0x74_006C0640();
 	virtual void vfn_0x78_006C0640();	virtual void vfn_0x7c_006C0640();	virtual void vfn_0x80_006C0640();	virtual void vfn_0x84_006C0640();	virtual void vfn_0x88_006C0640();
 	virtual void vfn_0x8c_006C0640();	virtual void vfn_0x90_006C0640();	virtual void vfn_0x94_006C0640();	virtual void vfn_0x98_006C0640();
-	virtual tBuildingInfo_006C0640 *GetBuildingInfo(uint32_t buildingType);   // +0x9c
+	virtual tBuildingInfo_006C0640 *GetBuildingProfile(uint32_t buildingType);   // +0x9c
 };
 extern cISC4BuildingDevelopmentSimulator_006C0640 *gBuildingDevelopmentSimulator_006C0640;   // 0x00B43D68
 inline int RoundToInt_006C0640(float value)
@@ -63,7 +63,7 @@ unsigned short cSC4Lot_006C0640::GetAvailableCapacity(uint32_t type, bool includ
 	}
 	// the binary loads the global before the GetBuildingType_006C0640 call: a local, as in the matched 0x004C9520
 	cISC4BuildingDevelopmentSimulator_006C0640 *simulator = gBuildingDevelopmentSimulator_006C0640;
-	tBuildingInfo_006C0640 *info = simulator->GetBuildingInfo(GetBuildingType_006C0640(1));
+	tBuildingInfo_006C0640 *info = simulator->GetBuildingProfile(GetBuildingType_006C0640(1));
 	std::vector<tTypeCountMap_006C0640> &types = info->capacities;
 	for (uint32_t i = 0, count = types.size(); i < count; ++i)
 	{

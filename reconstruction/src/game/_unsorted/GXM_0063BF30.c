@@ -346,7 +346,7 @@ uint FUN_0063c0b0();
 uint FUN_0063c1c0();
 uint FUN_0063c600();
 uint FUN_00644710();
-uint FUN_00647570();
+uint GetVehicleManager_00647570();
 uint FUN_00647830();
 uint FUN_00647a20();
 uint FUN_00647b40();

@@ -434,7 +434,7 @@ undefined1 __fastcall FUN_0079c5c0(int *arg1, int _edx, int arg2, int arg3);
 undefined4 * __fastcall FUN_0079c6a0(undefined4 *arg1);
 void  FUN_0079c730(...);
 undefined4 * __fastcall FUN_0079c780(undefined4 *arg1, int _edx, byte arg2);
-char __fastcall FUN_0079c800(int arg1);
+char __fastcall Init_0079C800(int arg1);
 void __fastcall FUN_0079c9d0(int *arg1, int _edx, void *arg2, void *arg3);
 uint FUN_00407fa0(...);
 uint FUN_00408c20(...);
@@ -517,7 +517,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct SLB79C { int a; int v; char pad_0xad[0x28]; void Ctor(uint p0, uint p1, uint p2, int p3, int p4); void Dtor(); };
 #pragma code_seg(".text$0079C800")
-char __fastcall FUN_0079c800(int arg1)
+char __fastcall Init_0079C800(int arg1)
 {
 
   undefined4 u1;

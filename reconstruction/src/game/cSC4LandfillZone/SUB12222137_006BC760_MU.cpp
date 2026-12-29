@@ -37,12 +37,12 @@ public:
 	virtual void vfn_0x20_006BC760();
 	virtual void SetPosition(const cS3DVector3_006BC760 *position);   // +0x24
 	virtual void vfn_0x28_006BC760(); virtual void vfn_0x2c_006BC760();
-	virtual void SetVisibility(int mode);                    // +0x30
+	virtual void SetRemovalFlags(int mode);                    // +0x30
 	virtual void vfn_0x34_006BC760(); virtual void vfn_0x38_006BC760(); virtual void vfn_0x3c_006BC760(); virtual void vfn_0x40_006BC760();
 	virtual void vfn_0x44_006BC760(); virtual void vfn_0x48_006BC760(); virtual void vfn_0x4c_006BC760(); virtual void vfn_0x50_006BC760();
 	virtual void vfn_0x54_006BC760(); virtual void vfn_0x58_006BC760(); virtual void vfn_0x5c_006BC760(); virtual void vfn_0x60_006BC760();
 	virtual void vfn_0x64_006BC760(); virtual void vfn_0x68_006BC760(); virtual void vfn_0x6c_006BC760(); virtual void vfn_0x70_006BC760();
-	virtual void SetOccupantFlags(int flags);                // +0x74
+	virtual void SetFlag(int flags);                // +0x74
 	char pad_0x04[0x1c - 4];
 };
 class cIPropertyOwner_006BC760
@@ -79,7 +79,7 @@ public:
 	virtual void vfn_0x54_006BC760(); virtual void vfn_0x58_006BC760(); virtual void vfn_0x5c_006BC760(); virtual void vfn_0x60_006BC760();
 	virtual void vfn_0x64_006BC760(); virtual void vfn_0x68_006BC760(); virtual void vfn_0x6c_006BC760(); virtual void vfn_0x70_006BC760();
 	virtual void vfn_0x74_006BC760(); virtual void vfn_0x78_006BC760(); virtual void vfn_0x7c_006BC760(); virtual void vfn_0x80_006BC760();
-	virtual bool GetOccupantByType(cIGZUnknown **occupant, int cellX, int cellZ, uint32_t type);   // +0x84
+	virtual bool GetFirstOccupantByStandardCityCell(cIGZUnknown **occupant, int cellX, int cellZ, uint32_t type);   // +0x84
 };
 class cISC4LotManager_006BC760 : public cIGZUnknown
 {
@@ -125,7 +125,7 @@ public:
 	virtual void vfn_0x15c_006BC760(); virtual void vfn_0x160_006BC760(); virtual void vfn_0x164_006BC760(); virtual void vfn_0x168_006BC760();
 	virtual void vfn_0x16c_006BC760(); virtual void vfn_0x170_006BC760(); virtual void vfn_0x174_006BC760(); virtual void vfn_0x178_006BC760();
 	virtual void vfn_0x17c_006BC760(); virtual void vfn_0x180_006BC760();
-	virtual void CellToPosition(int cellX, int cellZ, float *x, float *z);   // +0x184
+	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z);   // +0x184
 };
 class cISTETerrain_006BC760 : public cIGZUnknown
 {
@@ -158,7 +158,7 @@ bool cSC4LandfillZone_006BC760::CreateLandfillOccupant(int cellX, int cellZ, int
 	if (texture == gEmptyLandfillTexture_006BC760)
 	{
 		cIGZUnknown *existing = 0;
-		if (occupantManager->GetOccupantByType(&existing, cellX, cellZ, 0x497f6d9d))
+		if (occupantManager->GetFirstOccupantByStandardCityCell(&existing, cellX, cellZ, 0x497f6d9d))
 		{
 			existing->Release();
 			result = true;
@@ -182,22 +182,22 @@ bool cSC4LandfillZone_006BC760::CreateLandfillOccupant(int cellX, int cellZ, int
 			occupant = new cSC4LandfillOccupant_006BC760(texture, rotation);
 			occupant->AddRef();
 			occupant->SetPropertyHolder(exemplar);
-			occupant->SetOccupantFlags(4);
+			occupant->SetFlag(4);
 			if (gEmptyLandfillTexture_006BC760 != texture)
 			{
-				occupant->SetVisibility(2);
+				occupant->SetRemovalFlags(2);
 				lotManager->SetCellFilled(cellX, cellZ, 1);
 				occupant->isEmpty = false;
 			}
 			else
 			{
-				occupant->SetVisibility(1);
+				occupant->SetRemovalFlags(1);
 				lotManager->SetCellFilled(cellX, cellZ, 0);
 				occupant->isEmpty = true;
 				MarkCellEmpty_006BC760(cellX, cellZ);
 			}
 			cS3DVector3_006BC760 position;
-			city->CellToPosition(cellX, cellZ, &position.x, &position.z);
+			city->CellCenterToPosition(cellX, cellZ, &position.x, &position.z);
 			position.y = terrain->GetAltitude(position.x, position.z);
 			occupant->SetPosition(&position);
 			occupant->Init();

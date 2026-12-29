@@ -12,8 +12,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00503B50 {
 	virtual void vfn_0x00_00503B50(); virtual void vfn_0x04_00503B50(); virtual void vfn_0x08_00503B50();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00503B50 { cIGZAllocatorService_00503B50 *p; ~AllocHold_00503B50(); };   // 0x411870
 extern cIGZAllocatorService_00503B50 *DAT_00b207e4_00503B50;   // 0xB207E4
@@ -43,8 +43,8 @@ public:
 		}
 		return DAT_00b207e4_00503B50;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00503B50()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00503B50()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00503B50()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00503B50()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -85,7 +85,7 @@ public:
 	virtual void vfn_0x94_00503B50(); virtual void vfn_0x98_00503B50(); virtual void vfn_0x9c_00503B50(); virtual void vfn_0xa0_00503B50(); virtual void vfn_0xa4_00503B50();
 	virtual void vfn_0xa8_00503B50(); virtual void vfn_0xac_00503B50(); virtual void vfn_0xb0_00503B50(); virtual void vfn_0xb4_00503B50(); virtual void vfn_0xb8_00503B50();
 	virtual void vfn_0xbc_00503B50();
-	virtual void ReleaseOccupants(OccupantList_00503B50 *occupants);   // +0xc0
+	virtual void ReleaseOccupantList(OccupantList_00503B50 *occupants);   // +0xc0
 };
 class cISC4City_00503B50
 {
@@ -125,7 +125,7 @@ bool cSC4Airplane_00503B50::VisitFirstOccupant(const cS3DVector3_00503B50 *posit
 		count = occupants.size();
 		if (count > 0)
 			occupants.front()->vfn_0x20(argument);
-		manager_00503B50->ReleaseOccupants(&occupants);
+		manager_00503B50->ReleaseOccupantList(&occupants);
 	}
 	return count > 0;
 }

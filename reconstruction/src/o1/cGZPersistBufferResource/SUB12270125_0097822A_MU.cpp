@@ -16,8 +16,8 @@ public:
 	virtual void vfn_0x60_0097822A();	virtual void vfn_0x64_0097822A();	virtual void vfn_0x68_0097822A();	virtual void vfn_0x6c_0097822A();
 	virtual void vfn_0x70_0097822A();	virtual void vfn_0x74_0097822A();	virtual void vfn_0x78_0097822A();	virtual void vfn_0x7c_0097822A();
 	virtual void vfn_0x80_0097822A();	virtual void vfn_0x84_0097822A();
-	virtual uint8_t *GetBits();   // +0x88
-	virtual int32_t GetPitch();   // +0x8c
+	virtual uint8_t *GetColorSurfaceBits();   // +0x88
+	virtual int32_t GetColorSurfaceStride();   // +0x8c
 };
 
 struct cBitmapInfoHeader_0097822A
@@ -60,8 +60,8 @@ bool cBitmapConverter_0097822A::ConvertRows24To16Dithered(const cBitmapInfoHeade
 	uint32_t width = info->width;
 	uint32_t height = info->height;
 	uint32_t srcPitch = (width * 3 + 3) & ~3;
-	uint32_t pitch = static_cast<uint32_t>(mpBuffer->GetPitch()) >> 1;
-	uint16_t *dst = reinterpret_cast<uint16_t *>(mpBuffer->GetBits());
+	uint32_t pitch = static_cast<uint32_t>(mpBuffer->GetColorSurfaceStride()) >> 1;
+	uint16_t *dst = reinterpret_cast<uint16_t *>(mpBuffer->GetColorSurfaceBits());
 	mErrors.resize(width * 2 + 4);
 	MemSet32_0097822A(mErrors.begin(), 0, width * 2 + 4);
 	uint32_t *errors = mErrors.begin() + 1;

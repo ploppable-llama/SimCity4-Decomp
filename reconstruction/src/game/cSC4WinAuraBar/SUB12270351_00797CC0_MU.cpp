@@ -15,7 +15,7 @@ public:
     virtual bool Lock(unsigned int flags);    // +0x18
     virtual void Unlock(unsigned int flags);    // +0x1c
     virtual void vfn_0x20_00797CC0(); virtual void vfn_0x24_00797CC0(); virtual void vfn_0x28_00797CC0(); virtual void vfn_0x2c_00797CC0();
-    virtual const cRZRect *GetRect();    // +0x30
+    virtual const cRZRect *GetBufferArea();    // +0x30
     virtual void vfn_0x34_00797CC0(); virtual void vfn_0x38_00797CC0(); virtual void vfn_0x3c_00797CC0(); virtual void vfn_0x40_00797CC0(); virtual void vfn_0x44_00797CC0();
     virtual void Fill(unsigned int color, const cRZRect *area);    // +0x48
 };
@@ -70,7 +70,7 @@ bool cSC4WinAuraBar_00797CC0::GZPaint()
     {
         if (mBufferToDrawTo->Lock(0x8010))
         {
-            const cRZRect *image = mImage->GetRect();
+            const cRZRect *image = mImage->GetBufferArea();
             cRZRect source = mArea;
             source.left = (image->Width() - mArea.Width()) >> 1;
             source.top = (int)((image->Height() - 1) * mFraction + 0.5);

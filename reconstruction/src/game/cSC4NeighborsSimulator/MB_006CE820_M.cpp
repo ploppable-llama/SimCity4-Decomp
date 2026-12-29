@@ -398,7 +398,7 @@ void __fastcall FUN_006cb260(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006cb4d0(int *arg1, int _edx, undefined4 *arg2);
 uint __fastcall FUN_006cb9a0(int *arg1);
 void __fastcall FUN_006cc1d0(int arg1, int _edx, int *arg2);
-/* WARNING: Removing unreachable block (ram,0x006cc464) */ void __fastcall FUN_006cc250(int *arg1, int _edx, int *arg2);
+/* WARNING: Removing unreachable block (ram,0x006cc464) */ void __fastcall ExplodeLot_006CC250(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006cce30(int *arg1, int _edx, uint arg2, undefined4 arg3);
 int __fastcall FUN_006cd010(int arg1, int _edx, int *arg2);
 uint __fastcall FUN_006cd120(int arg1, int _edx, int *arg2);

@@ -498,7 +498,7 @@ struct cSubA
 {
 	virtual void a0();
 	bool F9A7();
-	void F127(int a, int b, int c, int d);
+	void SetGutters(int a, int b, int c, int d);
 };
 struct cSubB { virtual void b0(); };
 struct IfOut
@@ -601,25 +601,25 @@ struct cSubS : SV, cSlow
 {
 	void FAD0E(int w, int h);
 	bool FADE4(int y);
-	void FB5E5(sPt *out);
+	void GetDocumentSize(sPt *out);
 	bool FAEA0(IfObjP *obj, cRZRect *r);
 	bool FAF21(IfObjP *obj, cRZRect *r);
 };
 struct cHW : cPre, cSubA, cSubB, cHWm
 {
 	bool QI(uint32_t iid, void **ppv);
-	void F62A(unsigned char a, unsigned char b, unsigned char c);
+	void SetFillColor(unsigned char a, unsigned char b, unsigned char c);
 	void F776(bool a);
 	void F88A();
 	bool F9F4(uint32_t id, int arg);
-	bool FAAA8(int a, int b, int c);
-	bool FAB08(int a, int b, int c);
-	bool FAB8B(int a, int b, int c);
+	bool GZOnMouseDownL(int a, int b, int c);
+	bool GZOnMouseUpL(int a, int b, int c);
+	bool GZOnMouseMove(int a, int b, int c);
 	bool FAC01();
 	bool FAFA2(bool a, bool b);
 	bool FB31A();
 	void F66F(void *p);
-	void FAC82(int a, int b, int c, int d);
+	void SetArea(int a, int b, int c, int d);
 	void F559();   // 0x008FA559
 	void F6F3(bool a, bool b);   // 0x008FA6F3
 	bool F57D(int a, int b, int c);   // 0x008FA57D
@@ -650,7 +650,7 @@ bool cHW::QI(uint32_t iid, void **ppv)
 }
 
 #pragma code_seg(".text$008FA62A")
-void cHW::F62A(unsigned char a, unsigned char b, unsigned char c)
+void cHW::SetFillColor(unsigned char a, unsigned char b, unsigned char c)
 {
 	((cGZWinS *)this)->SetFillColorRGBCall(a, b, c);
 	i11c = colorcall(a, b, c);
@@ -724,7 +724,7 @@ cSysSrv::cSysSrv()
 
 
 #pragma code_seg(".text$008FAAA8")
-bool cHW::FAAA8(int a, int b, int c)
+bool cHW::GZOnMouseDownL(int a, int b, int c)
 {
 	IfOut *out;
 	cRZAutoRefCount<cIGZPersistCacheStrategy> hold((cIGZPersistCacheStrategy *)this);
@@ -735,7 +735,7 @@ bool cHW::FAAA8(int a, int b, int c)
 }
 
 #pragma code_seg(".text$008FAB08")
-bool cHW::FAB08(int a, int b, int c)
+bool cHW::GZOnMouseUpL(int a, int b, int c)
 {
 	IfOut *out;
 	cRZAutoRefCount<cIGZPersistCacheStrategy> hold((cIGZPersistCacheStrategy *)this);
@@ -756,7 +756,7 @@ bool cHW::FAB08(int a, int b, int c)
 }
 
 #pragma code_seg(".text$008FAB8B")
-bool cHW::FAB8B(int a, int b, int c)
+bool cHW::GZOnMouseMove(int a, int b, int c)
 {
 	IfOut *out;
 	cRZCriticalSectionHolder lock(*(cRZCriticalSection *)cs14c);
@@ -771,7 +771,7 @@ bool cHW::FAB8B(int a, int b, int c)
 }
 
 #pragma code_seg(".text$008FAC82")
-void cHW::FAC82(int a, int b, int c, int d)
+void cHW::SetArea(int a, int b, int c, int d)
 {
 	sz old;
 	old.w = fb0 - fa8;
@@ -788,7 +788,7 @@ void cHW::FAC82(int a, int b, int c, int d)
 }
 
 #pragma code_seg(".text$008FB127")
-void cSubA::F127(int a, int b, int c, int d)
+void cSubA::SetGutters(int a, int b, int c, int d)
 {
 	*(int *)((char *)this + 0xac) = a;
 	*(int *)((char *)this + 0xb0) = b;
@@ -865,7 +865,7 @@ bool cHW::FB31A()
 }
 
 #pragma code_seg(".text$008FB5E5")
-void cSubS::FB5E5(sPt *out)
+void cSubS::GetDocumentSize(sPt *out)
 {
 	sDims *d = m70->dims();
 	if (d)

@@ -13,8 +13,8 @@ void __fastcall FUN_004fb780(int *arg1);
 undefined4 __fastcall FUN_004fb9f0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_004fba20(...);
 int FUN_004fbb40(...);
-void __fastcall FUN_004fbbf0(int arg1);
-void __fastcall FUN_004fbc00(int arg1);
+void __fastcall Pause_004FBBF0(int arg1);
+void __fastcall Resume_004FBC00(int arg1);
 int FUN_004fbcf0(...);
 void __fastcall FUN_004fbd30(int arg1, int _edx, int arg2, uint arg3, undefined4 *arg4);
 int FUN_004fc6b0(...);
@@ -26,7 +26,7 @@ void __fastcall FUN_004fcca0(int *arg1);
 void __fastcall FUN_004fcef0(int arg1, int _edx, int arg2);
 void __fastcall FUN_004fcfc0(int *arg1, int _edx, int arg2);
 int FUN_004fcfe0(...);
-void __fastcall FUN_004fd2a0(int arg1, int _edx, undefined2 arg2);
+void __fastcall SetCallNumber_004FD2A0(int arg1, int _edx, undefined2 arg2);
 int FUN_004fd2c0(...);
 bool __fastcall FUN_004fd380(int arg1, int _edx, int *arg2);
 int FUN_004fd420(...);
@@ -51,7 +51,7 @@ int FUN_004fa880(...);
 int FUN_004fa8b0(...);
 int FUN_004fa960(...);
 int FUN_004fac60(...);
-int FUN_004fb060(...);
+int Write_004FB060(...);
 int FUN_004fb0b0(...);
 int FUN_004fb270(...);
 int FUN_004fb8d0(...);
@@ -124,21 +124,21 @@ void __fastcall FUN_004fdf90(float *arg1, int _edx, float arg2, float arg3);
 void __fastcall FUN_004fdff0(int arg1);
 
 #pragma code_seg(".text$004FBBF0")
-void __fastcall FUN_004fbbf0(int arg1)
+void __fastcall Pause_004FBBF0(int arg1)
 {
   *(undefined1 *)(arg1 + 0x4d) = 1;
   return;
 }
 
 #pragma code_seg(".text$004FBC00")
-void __fastcall FUN_004fbc00(int arg1)
+void __fastcall Resume_004FBC00(int arg1)
 {
   *(undefined1 *)(arg1 + 0x4d) = 0;
   return;
 }
 
 #pragma code_seg(".text$004FD2A0")
-void __fastcall FUN_004fd2a0(int arg1, int _edx, undefined2 arg2)
+void __fastcall SetCallNumber_004FD2A0(int arg1, int _edx, undefined2 arg2)
 {
   *(undefined2 *)(arg1 + 0x330) = arg2;
   return;

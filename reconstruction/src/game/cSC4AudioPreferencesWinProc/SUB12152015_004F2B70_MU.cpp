@@ -36,7 +36,7 @@ struct cISC4App_004F2B70 {
     virtual void vfn_0xb0_004F2B70(); virtual void vfn_0xb4_004F2B70(); virtual void vfn_0xb8_004F2B70(); virtual void vfn_0xbc_004F2B70();
     virtual void vfn_0xc0_004F2B70(); virtual void vfn_0xc4_004F2B70(); virtual void vfn_0xc8_004F2B70(); virtual void vfn_0xcc_004F2B70();
     virtual void vfn_0xd0_004F2B70();
-    virtual bool GetDirectory(cIGZString& out, int which);   // +0xd4
+    virtual bool GetDataDirectory(cIGZString& out, int which);   // +0xd4
 };
 extern cISC4App_004F2B70* DAT_00b43c94_004F2B70;
 struct tSoundEntry_004F2B70 {
@@ -57,7 +57,7 @@ void StaticInit887_004F2B70();
 void StaticInit887_004F2B70()
 {
     cRZString dir;
-    DAT_00b43c94_004F2B70->GetDirectory(dir, -1);
+    DAT_00b43c94_004F2B70->GetDataDirectory(dir, -1);
     DAT_00b21ab8_004F2B70.enabled = 1;
     DAT_00b21ab8_004F2B70.group = 0x2a5e5855;
     DAT_00b21ab8_004F2B70.instance = 0x2a5fc8dd;

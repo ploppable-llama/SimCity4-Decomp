@@ -46,14 +46,14 @@ public:
 	S1 S1
 	virtual cISC4Occupant_00566A70 *AsOccupant();                                      // +0x14
 	S16 S4 S4 S1
-	virtual bool HasFlag(unsigned int flag);                                  // +0x7c
+	virtual bool CheckAutomataFlag(unsigned int flag);                                  // +0x7c
 	S4 S4 S4
-	virtual void StartKeyEffect(const tKeyEffect_00566A70 &effect, int restart, bool playSound);   // +0xb0
-	virtual void StopKeyEffect(const tKeyEffect_00566A70 &effect, int restart);       // +0xb4
+	virtual void StartNamedEffects(const tKeyEffect_00566A70 &effect, int restart, bool playSound);   // +0xb0
+	virtual void StopNamedEffects(const tKeyEffect_00566A70 &effect, int restart);       // +0xb4
 	S1
-	virtual void PlayKeyEffect(const tKeyEffect_00566A70 &effect, int restart, bool playSound);    // +0xbc
+	virtual void RecreateNamedEffects(const tKeyEffect_00566A70 &effect, int restart, bool playSound);    // +0xbc
 	S4 S4 S1
-	virtual cDriveState_00566A70 *GetState(int size);                                  // +0xe4
+	virtual cDriveState_00566A70 *FindState(int size);                                  // +0xe4
 	S4 S4 S1
 	virtual cAutomatonTemplate_00566A70 *GetTemplate();                                // +0x10c
 };
@@ -75,7 +75,7 @@ class cISC4City_00566A70
 {
 public:
 	S16 S16 S4 S4 S4 S1 S1 S1
-	virtual cISC4VisualEffectManager_00566A70 *GetVisualEffectManager();               // +0xbc
+	virtual cISC4VisualEffectManager_00566A70 *GetAutomataControllerManager();               // +0xbc
 };
 extern cISC4City_00566A70 *gCity_00B43CEC_00566A70;
 
@@ -92,9 +92,9 @@ public:
 bool cSC4ViewInputControlPlayerDrive_00566A70::DoKeyEffect(int key, bool keyDown)
 {
 	bool handled = false;
-	if (driven && !driven->HasFlag(0x8000000) && !driven->HasFlag(1))
+	if (driven && !driven->CheckAutomataFlag(0x8000000) && !driven->CheckAutomataFlag(1))
 	{
-		cDriveState_00566A70 *state = driven->GetState(0x10);
+		cDriveState_00566A70 *state = driven->FindState(0x10);
 		cAutomatonTemplate_00566A70 *automatonTemplate = driven->GetTemplate();
 		tKeyEffect_00566A70 effect;
 		if (state && automatonTemplate && automatonTemplate->GetKeyEffect(key, effect))
@@ -118,15 +118,15 @@ bool cSC4ViewInputControlPlayerDrive_00566A70::DoKeyEffect(int key, bool keyDown
 				{
 					int restart = (effect.flags >> 2) & 1;
 					if (playOnce)
-						driven->PlayKeyEffect(effect, restart, true);
+						driven->RecreateNamedEffects(effect, restart, true);
 					else if (on)
-						driven->StartKeyEffect(effect, restart, true);
+						driven->StartNamedEffects(effect, restart, true);
 					else
-						driven->StopKeyEffect(effect, restart);
+						driven->StopNamedEffects(effect, restart);
 				}
 				if (effect.flags & tKeyEffect_00566A70::kVisualEffect)
 				{
-					cISC4VisualEffectManager_00566A70 *manager = gCity_00B43CEC_00566A70->GetVisualEffectManager();
+					cISC4VisualEffectManager_00566A70 *manager = gCity_00B43CEC_00566A70->GetAutomataControllerManager();
 					if (manager)
 					{
 						cISC4VisualEffect_00566A70 *visual = manager->FindEffect(driven->AsOccupant(), effect.visualEffect);

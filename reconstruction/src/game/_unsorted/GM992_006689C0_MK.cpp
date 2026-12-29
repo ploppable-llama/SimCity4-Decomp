@@ -399,7 +399,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 /* WARNING: Removing unreachable block (ram,0x006663fd) */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined1 __fastcall FUN_006663a0(int *arg1);
 undefined4 __fastcall FUN_00666967(undefined4 arg1, int arg2, undefined4 arg3, uint arg4, int arg5);
 undefined4  FUN_00666c25(...);
-undefined1 __fastcall FUN_00666d00(int *arg1, int _edx, uint arg2);
+undefined1 __fastcall doButtonPress_00666D00(int *arg1, int _edx, uint arg2);
 undefined1 __fastcall FUN_006677b0(int arg1, int _edx, undefined4 *arg2);
 undefined4 __fastcall FUN_00667860(int *arg1, int _edx, int arg2, undefined4 *arg3);
 void  FUN_006678c0(...);
@@ -413,7 +413,7 @@ undefined4 __fastcall FUN_00668480(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00668530(int arg1);
 int * __fastcall FUN_006685d0(int *arg1, int _edx, int *arg2, int arg3, uint *arg4);
 void __fastcall FUN_006687e0(undefined4 *arg1);
-undefined1 __fastcall FUN_006689c0(int arg1);
+undefined1 __fastcall Shutdown_006689C0(int arg1);
 void __fastcall FUN_00668ab0(undefined4 *arg1);
 undefined4 * __fastcall FUN_00668b70(undefined4 *arg1, int _edx, byte arg2);
 undefined4 * __fastcall FUN_00668ba0(undefined4 *arg1);
@@ -544,7 +544,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct T6689 { int *head; int size; void E667fc0(int); void E6679b0(int); };
 struct L6689 { void D473ec0(); };
 struct P6689 { int *p; void D4495c0(); };
-undefined1 __fastcall FUN_006689c0(int arg1)
+undefined1 __fastcall Shutdown_006689C0(int arg1)
 {
     int *pi2;
     undefined1 u4;

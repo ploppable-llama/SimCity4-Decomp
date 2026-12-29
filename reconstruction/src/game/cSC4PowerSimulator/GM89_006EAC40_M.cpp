@@ -3,10 +3,10 @@ struct G89L_G_006EAC40 { virtual void d0(); virtual void d1(); virtual void d2()
 struct G89L_D_006EAC40 {
     char pad_0xad[0x18];
     G89L_G_006EAC40 *g;
-    void P2C(float x, float y, int *cx, int *cy);
+    void PositionToCell(float x, float y, int *cx, int *cy);
 };
 #pragma code_seg(".text$006EAC40")
-void G89L_D_006EAC40::P2C(float x, float y, int *cx, int *cy)
+void G89L_D_006EAC40::PositionToCell(float x, float y, int *cx, int *cy)
 {
     *cx = (int)(DAT_00a81228 / g->W() * x);
     *cy = (int)(DAT_00a81228 / g->H() * y);

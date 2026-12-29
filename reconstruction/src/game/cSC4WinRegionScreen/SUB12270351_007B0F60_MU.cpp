@@ -9,7 +9,7 @@ struct IWin760_007B0F60 : IUnk760_007B0F60 {
 	virtual void v3(); virtual void v4(); virtual void v5_007B0F60(); virtual void v6_007B0F60(); virtual void v7_007B0F60();
 	virtual void v8_007B0F60(); virtual void v9_007B0F60(); virtual void v10_007B0F60(); virtual void v11_007B0F60(); virtual void v12_007B0F60();
 	virtual void v13_007B0F60(); virtual void v14_007B0F60(); virtual void v15_007B0F60();
-	virtual bool RemoveChild(IWin760_007B0F60*);   // +0x40
+	virtual bool ChildDelete(IWin760_007B0F60*);   // +0x40
 };
 struct IMsgServ760_007B0F60 : IUnk760_007B0F60 {
 	virtual void v3(); virtual void v4(); virtual void v5_007B0F60(); virtual void v6_007B0F60(); virtual void v7_007B0F60(); virtual void v8_007B0F60();
@@ -123,12 +123,12 @@ bool cSC4WinRegionScreen_007B0F60::Shutdown()
 		UnregisterMsg_007B0F60(0x8bb5bb46);
 		if (mBackdrop)
 		{
-			RemoveChild(mBackdrop);
+			ChildDelete(mBackdrop);
 			mBackdrop = 0;
 		}
 		if (mRegionView)
 		{
-			RemoveChild(mRegionView);
+			ChildDelete(mRegionView);
 			mRegionView = 0;
 		}
 		mNotifications.RemoveNotifications(this, 0);

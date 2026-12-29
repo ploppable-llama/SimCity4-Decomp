@@ -125,9 +125,9 @@ public:
 	SLOT_009A3B67(0x4c) SLOT_009A3B67(0x50) SLOT_009A3B67(0x54) SLOT_009A3B67(0x58) SLOT_009A3B67(0x5c) SLOT_009A3B67(0x60) SLOT_009A3B67(0x64) SLOT_009A3B67(0x68)
 	SLOT_009A3B67(0x6c) SLOT_009A3B67(0x70) SLOT_009A3B67(0x74) SLOT_009A3B67(0x78) SLOT_009A3B67(0x7c) SLOT_009A3B67(0x80) SLOT_009A3B67(0x84) SLOT_009A3B67(0x88)
 	SLOT_009A3B67(0x8c) SLOT_009A3B67(0x90) SLOT_009A3B67(0x94) SLOT_009A3B67(0x98) SLOT_009A3B67(0x9c) SLOT_009A3B67(0xa0) SLOT_009A3B67(0xa4)
-	virtual uint32_t CountCharsInWidth(const char *text, uint32_t length, int32_t maxWidth, int32_t *width) = 0;   // +0xa8
+	virtual uint32_t CalculateCharsToFitInWidth(const char *text, uint32_t length, int32_t maxWidth, int32_t *width) = 0;   // +0xa8
 	SLOT_009A3B67(0xac) SLOT_009A3B67(0xb0) SLOT_009A3B67(0xb4) SLOT_009A3B67(0xb8)
-	virtual void MeasureText(const char *text, uint32_t length, cRZRect *out) = 0;   // +0xbc
+	virtual void TextArea(const char *text, uint32_t length, cRZRect *out) = 0;   // +0xbc
 #undef SLOT
 };
 
@@ -138,7 +138,7 @@ void __cdecl FitStringIntoWidth_009A3B67(cRZString &str, int32_t maxWidth, cIGZF
 {
 	if (font && !str.empty())
 	{
-		uint32_t fitting = font->CountCharsInWidth(str.data(), str.size(), maxWidth, 0);
+		uint32_t fitting = font->CalculateCharsToFitInWidth(str.data(), str.size(), maxWidth, 0);
 		if (fitting == 0)
 			str.erase();
 		else if (fitting != str.size())
@@ -152,14 +152,14 @@ void __cdecl FitStringIntoWidth_009A3B67(cRZString &str, int32_t maxWidth, cIGZF
 				ellipsis = gEllipsis_009A3B67;
 			cRZRect area;
 			if (ellipsis.size())
-				font->MeasureText(ellipsis.data(), ellipsis.size(), &area);
+				font->TextArea(ellipsis.data(), ellipsis.size(), &area);
 			else
 				area.Clear();
 			if (area.Width() >= maxWidth)
 				str.erase();
 			else
 			{
-				fitting = font->CountCharsInWidth(str.data(), str.size(), maxWidth - area.Width(), 0);
+				fitting = font->CalculateCharsToFitInWidth(str.data(), str.size(), maxWidth - area.Width(), 0);
 				str.erase(fitting);
 				str.RTrim();
 				str.append(ellipsis);

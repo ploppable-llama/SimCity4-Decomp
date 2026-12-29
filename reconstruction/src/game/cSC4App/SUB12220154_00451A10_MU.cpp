@@ -109,7 +109,7 @@ public:
 	SLOT4_00451A10(0x9) SLOT4_00451A10(0xa) SLOT4_00451A10(0xb) SLOT4_00451A10(0xc) SLOT4_00451A10(0xd) SLOT4_00451A10(0xe) SLOT4_00451A10(0xf) SLOT4_00451A10(0x10)
 #undef SLOT4
 #undef SLOT
-	virtual bool AddDynamicLibrary_00451A10(const cRZString &path, uint32_t flags);   // +0x110
+	virtual bool AddDynamicLibraryByPath_00451A10(const cRZString &path, uint32_t flags);   // +0x110
 	bool AddDynamicLibraryByName(cIGZString *name, cRZString *directory, uint32_t flags);
 };
 #pragma code_seg(".text$00451A10")
@@ -131,7 +131,7 @@ bool cSC4App_00451A10::AddDynamicLibraryByName(cIGZString *name, cRZString *dire
 		file += kLibraryExtension_00451A10;
 	}
 	cRZString fullPath_00451A10(path + file);
-	return AddDynamicLibrary_00451A10(fullPath_00451A10, flags);
+	return AddDynamicLibraryByPath_00451A10(fullPath_00451A10, flags);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

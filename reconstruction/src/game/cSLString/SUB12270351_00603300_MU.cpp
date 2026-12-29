@@ -19,7 +19,7 @@ public:
 class cIGZPersistResourceManager_00603300_00603300 {
 public:
     virtual void vfn_0x00_00603300_00603300(); virtual void vfn_0x04_00603300_00603300(); virtual void vfn_0x08_00603300_00603300(); virtual void vfn_0x0C_00603300_00603300();
-    virtual bool GetResource(const cGZPersistResourceKey &key, unsigned int iid, void **out, int flags, void *segment);   // +0x10
+    virtual bool GetPrivateResource(const cGZPersistResourceKey &key, unsigned int iid, void **out, int flags, void *segment);   // +0x10
 };
 class cIGZLanguageManager_00603300_00603300 {
 public:
@@ -60,11 +60,11 @@ bool cSLString_00603300_00603300::Load(bool convert, char encoding)
             cRZAutoRefCount<cIGZStringResource_00603300_00603300> resource;
             int language = RZGetLanguageManager_00603300()->GetCurrentLanguage();
             cGZPersistResourceKey localKey_00603300(key.type, key.group + language, key.instance);
-            loaded = resourceManager->GetResource(localKey_00603300, 0x89b7dc8, resource.AsPPVoid(), 0, 0);
+            loaded = resourceManager->GetPrivateResource(localKey_00603300, 0x89b7dc8, resource.AsPPVoid(), 0, 0);
             if (!loaded && language)
             {
                 localKey_00603300.group = key.group;
-                loaded = resourceManager->GetResource(localKey_00603300, 0x89b7dc8, resource.AsPPVoid(), 0, 0);
+                loaded = resourceManager->GetPrivateResource(localKey_00603300, 0x89b7dc8, resource.AsPPVoid(), 0, 0);
             }
             if (loaded)
             {

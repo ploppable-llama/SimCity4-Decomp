@@ -49,7 +49,7 @@ int FUN_004321b0(...);
 int FUN_00432d40(...);
 int FUN_0046b4a0(...);
 int FUN_004fa960(...);
-int FUN_004fb060(...);
+int Write_004FB060(...);
 int FUN_004fb0b0(...);
 int FUN_004fc8e0(...);
 int FUN_00504e70(...);

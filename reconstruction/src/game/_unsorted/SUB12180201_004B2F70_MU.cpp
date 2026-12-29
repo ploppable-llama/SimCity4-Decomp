@@ -88,7 +88,7 @@ public:
 	virtual void vfn_0x10_004B2F70(); virtual void vfn_0x14_004B2F70(); virtual void vfn_0x18_004B2F70(); virtual void vfn_0x1c_004B2F70();
 	virtual void vfn_0x20_004B2F70(); virtual void vfn_0x24_004B2F70(); virtual void vfn_0x28_004B2F70(); virtual void vfn_0x2c_004B2F70();
 	virtual void vfn_0x30_004B2F70();
-	virtual NetworkTile_004B2F70 *GetTile_004B2F70(int x, int y);
+	virtual NetworkTile_004B2F70 *GetTileInfoAtCell_004B2F70(int x, int y);
 
 	void TickIntersections(float elapsed);
 	void RebuildTiles_004B2F70();                                                        // 0x004B2830
@@ -130,7 +130,7 @@ void cSC4TrafficNetworkMap_004B2F70::TickIntersections(float elapsed)
 	}
 	for (int y = minY; y <= maxY; y++) {
 		for (int x = minX; x <= maxX; x++) {
-			for (NetworkTile_004B2F70 *tile = GetTile_004B2F70(x, y); tile; tile = tile->next) {
+			for (NetworkTile_004B2F70 *tile = GetTileInfoAtCell_004B2F70(x, y); tile; tile = tile->next) {
 				uint32_004B2F70 occupant = (uint32_004B2F70)tile->occupant;
 				if (occupant) {
 					std::hash_map<uint32_004B2F70, OccupantTraffic_004B2F70>::iterator it = traffic.find(occupant);
@@ -150,7 +150,7 @@ void cSC4TrafficNetworkMap_004B2F70::TickIntersections(float elapsed)
 			if (++scanY >= height)
 				scanY = 0;
 		}
-		NetworkTile_004B2F70 *tile = GetTile_004B2F70(scanX, scanY);
+		NetworkTile_004B2F70 *tile = GetTileInfoAtCell_004B2F70(scanX, scanY);
 		if (tile) {
 			for (; tile; tile = tile->next) {
 				uint32_004B2F70 occupant = (uint32_004B2F70)tile->occupant;

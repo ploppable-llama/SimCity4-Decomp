@@ -243,7 +243,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void __fastcall FUN_006f61f0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_006f6250(int *arg1, int _edx, int *arg2);
-char __fastcall FUN_006f62c0(int *arg1, int _edx, int *arg2);
+char __fastcall DoMessage_006F62C0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006f64f0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006f65d0(undefined4 *arg1);
 void __fastcall FUN_006f6610(int *arg1, int _edx, int *arg2);
@@ -252,7 +252,7 @@ undefined4 * __fastcall FUN_006f6a00(undefined4 *arg1, int _edx, byte arg2);
 void __fastcall FUN_006f6a70(int *arg1);
 float10  FUN_006f6fc0(undefined4 arg1, undefined4 *arg2, int *arg3, float arg4);
 void __fastcall FUN_006f7d00(int arg1);
-uint __fastcall FUN_006f7d70(uint3 arg1, int _edx, int *arg2);
+uint __fastcall GetAutoBudget_006F7D70(uint3 arg1, int _edx, int *arg2);
 void __fastcall FUN_006f7e00(int arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 undefined4 __fastcall FUN_006f7e80(int arg1, int _edx, int *arg2, int arg3);
 uint  FUN_006f7ff0(undefined4 arg1, uint arg2, uint arg3, int arg4);
@@ -261,7 +261,7 @@ void __fastcall FUN_006f8290(int arg1, int _edx, int *arg2, undefined4 arg3, und
 void __fastcall FUN_006f8360(int arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4, char arg5);
 undefined4 __fastcall FUN_006f84c0(int arg1, int _edx, int arg2);
 undefined4  FUN_006f8570(int arg1);
-byte  FUN_006f88b0(char arg1);
+byte  GetAverageNewAgeByWealth_006F88B0(char arg1);
 undefined4 __fastcall FUN_006f8c40(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_006f91c0(int arg1, int _edx, int *arg2, int arg3);
 void __fastcall FUN_006f9670(int *arg1, int _edx, float *arg2);
@@ -335,7 +335,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct TC_006f61f0_0 { int FUN_006f61f0(); };
 struct PS6 { void FUN_006f5c30(); void FUN_006f5a40(int); void FUN_006f61f0(int); };
 #pragma code_seg(".text$006F62C0")
-char __fastcall FUN_006f62c0(int *arg1, int _edx, int *arg2)
+char __fastcall DoMessage_006F62C0(int *arg1, int _edx, int *arg2)
 {
     int *pi6;
     int i3;

@@ -20,18 +20,18 @@ public:
 	virtual bool Lock(unsigned int flags);                 // +0x18
 	virtual void Unlock(unsigned int flags);               // +0x1c
 	SLOT4_00776C30(2)
-	virtual const cRZRect *GetRect();                      // +0x30
+	virtual const cRZRect *GetBufferArea();                      // +0x30
 	SLOT_00776C30(34) SLOT_00776C30(38) SLOT_00776C30(3c) SLOT_00776C30(40) SLOT_00776C30(44)
 	virtual void Fill(unsigned int color, const cRZRect *rect);   // +0x48
 	SLOT_00776C30(4c) SLOT_00776C30(50)
 	virtual unsigned int GetPixel(int x, int y);           // +0x54
 	virtual void SetPixel(int x, int y, unsigned int color);   // +0x58
 	SLOT_00776C30(5c) SLOT4_00776C30(6) SLOT_00776C30(70) SLOT_00776C30(74)
-	virtual unsigned int MakeColor(unsigned char red, unsigned char green, unsigned char blue);   // +0x78
-	virtual void SplitColor(unsigned int color, unsigned char *red, unsigned char *green, unsigned char *blue);   // +0x7c
+	virtual unsigned int ConvertRGBValueToNative(unsigned char red, unsigned char green, unsigned char blue);   // +0x78
+	virtual void ConvertNativeValueToRGB(unsigned int color, unsigned char *red, unsigned char *green, unsigned char *blue);   // +0x7c
 	SLOT_00776C30(80) SLOT_00776C30(84)
-	virtual void *GetBits();                               // +0x88
-	virtual int GetStride();                               // +0x8c
+	virtual void *GetColorSurfaceBits();                               // +0x88
+	virtual int GetColorSurfaceStride();                               // +0x8c
 };
 class cIGZFont_00776C30
 {
@@ -75,8 +75,8 @@ void RZDrawBltTiled_00776C30(cIGZBuffer *dest, cIGZBuffer *source, const cRZRect
 // Draws source over dest: every source pixel is premultiplied, the low byte of the mask pixel is its opacity.
 static __declspec(noinline) void DrawWithMask_00776C30(cIGZBuffer *dest, cIGZBuffer *source, cIGZBuffer *mask, const cRZRect &sourceRect, const cRZRect &destRect)
 {
-	cRZRect sourceBounds = *source->GetRect();
-	cRZRect destBounds = *dest->GetRect();
+	cRZRect sourceBounds = *source->GetBufferArea();
+	cRZRect destBounds = *dest->GetBufferArea();
 	cRZRect from = sourceRect;
 	cRZRect to = destRect;
 
@@ -137,8 +137,8 @@ static __declspec(noinline) void DrawWithMask_00776C30(cIGZBuffer *dest, cIGZBuf
 			{
 				for (int y = from.top; y < from.bottom; ++y)
 				{
-					const unsigned int *sourceRow = reinterpret_cast<const unsigned int *>(static_cast<char *>(source->GetBits()) + source->GetStride() * y);
-					const unsigned int *maskRow = reinterpret_cast<const unsigned int *>(static_cast<char *>(mask->GetBits()) + mask->GetStride() * y);
+					const unsigned int *sourceRow = reinterpret_cast<const unsigned int *>(static_cast<char *>(source->GetColorSurfaceBits()) + source->GetColorSurfaceStride() * y);
+					const unsigned int *maskRow = reinterpret_cast<const unsigned int *>(static_cast<char *>(mask->GetColorSurfaceBits()) + mask->GetColorSurfaceStride() * y);
 					int destY = y + to.top - from.top;
 					int offsetX = to.left - from.left;   // kept in its own slot, 0x776DAE
 					for (int x = from.left; x < from.right; ++x)
@@ -149,12 +149,12 @@ static __declspec(noinline) void DrawWithMask_00776C30(cIGZBuffer *dest, cIGZBuf
 						{
 							int destX = x + offsetX;
 							unsigned char red, green, blue;
-							dest->SplitColor(dest->GetPixel(destX, destY), &red, &green, &blue);
+							dest->ConvertNativeValueToRGB(dest->GetPixel(destX, destY), &red, &green, &blue);
 							unsigned int rest = 255 - opacity;
 							red = static_cast<unsigned char>(((red * rest + 128) >> 8) + (color >> 16));
 							green = static_cast<unsigned char>(((green * rest + 128) >> 8) + (color >> 8));
 							blue = static_cast<unsigned char>(((blue * rest + 128) >> 8) + color);
-							dest->SetPixel(destX, destY, dest->MakeColor(red, green, blue));
+							dest->SetPixel(destX, destY, dest->ConvertRGBValueToNative(red, green, blue));
 						}
 					}
 				}
@@ -210,16 +210,16 @@ void cLoadingScreen_00776C30::Draw()
 		}
 		if (mCanvas->Lock(0x8010))
 		{
-			mBackground->GetRect();
-			RZDrawBltTiled_00776C30(mCanvas, mBackground, mBackground->GetRect(), mCanvas->GetRect(), 0, 0, 0);
+			mBackground->GetBufferArea();
+			RZDrawBltTiled_00776C30(mCanvas, mBackground, mBackground->GetBufferArea(), mCanvas->GetBufferArea(), 0, 0, 0);
 			mCanvas->Unlock(0x8010);
 		}
-		const cRZRect *imageRect = mImage->GetRect();
+		const cRZRect *imageRect = mImage->GetBufferArea();
 		cRZRect centered = *imageRect;
 		int moveX = (mArea.right - imageRect->right + imageRect->left) / 2 - centered.left;
 		int moveY = (mArea.bottom - imageRect->bottom + imageRect->top - 60) / 2 - centered.top;
 		centered.Offset(moveX, moveY);
-		DrawWithMask_00776C30(mCanvas, mImage, mImageMask, *mImage->GetRect(), centered);
+		DrawWithMask_00776C30(mCanvas, mImage, mImageMask, *mImage->GetBufferArea(), centered);
 		if (mTextFont->LockSurfaceForFontUse(mCanvas))
 		{
 			int y = mTextArea.top;
@@ -236,7 +236,7 @@ void cLoadingScreen_00776C30::Draw()
 			}
 			mTextFont->UnlockSurfaceForFontUse(mCanvas);
 		}
-		services.mDisplay->Blit(mCanvas, mCanvas->GetRect(), &mArea);
+		services.mDisplay->Blit(mCanvas, mCanvas->GetBufferArea(), &mArea);
 		services.mDevice->Flip();
 	}
 }

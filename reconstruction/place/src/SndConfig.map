@@ -1,6 +1,6 @@
 # COMDATs of src/o1/cHitIniFile/SndConfig.cpp placed at their original addresses (tools/check.py)
 S ?EnumEntries@cSndConfig@@WDM@AE_NABVcRZString@@P6AXPAV2@1PAX@Z2@Z .text$0093637E
-S ?GetString@cSndConfig@@WDM@AE_NABVcRZString@@0AAV2@@Z .text$00936386
+S ?ReadEntry@cSndConfig@@WDM@AE_NABVcRZString@@0AAV2@@Z .text$00936386
 S ??_GcSndConfig@@UAEPAXI@Z .text$009364DE
 S ??_C@_01IHBHIGKO@?0?$AA@ .rdata$00A99F14
 S ??_7cIGZSoundConfig@@6B@ .rdata$00AD2374
@@ -66,4 +66,4 @@ R ??4cRZString@@QAEAAV0@ABV0@@Z
 R ??0?$map@IVcRZString@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@3@@_STL@@QAE@XZ
 R ??A?$map@IVcRZString@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@3@@_STL@@QAEAAVcRZString@@ABI@Z
 R ??_C@_01ICJEACDI@?$DL?$AA@
-N ?GetString@cRZIniFile@@UAE_NABVcRZString@@0AAV2@@Z ?GetString@cRZIniFile@@UAE_NABVcRZString@@0AAV2@@Z$F
+N ?ReadEntry@cRZIniFile@@UAE_NABVcRZString@@0AAV2@@Z ?GetString@cRZIniFile@@UAE_NABVcRZString@@0AAV2@@Z$F

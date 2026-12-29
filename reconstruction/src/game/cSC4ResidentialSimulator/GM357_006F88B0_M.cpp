@@ -6,7 +6,7 @@ struct Svc_006F88B0 { virtual void s0(); virtual void s1(); virtual void s2(); v
 extern Svc_006F88B0 *DAT_00b43ca8;
 void FUN_005fd3c0(void *, unsigned, unsigned char *);
 #pragma code_seg(".text$006F88B0")
-unsigned char __stdcall G357_006F88B0(char w)
+unsigned char __stdcall GetAverageNewAgeByWealth_006F88B0(char w)
 {
     unsigned char a[3];
     unsigned id[3];

@@ -143,9 +143,9 @@ class cIGZGDriver
 public:
 	SLOT4_007CF780(0x0) SLOT4_007CF780(0x1) SLOT4_007CF780(0x2) SLOT4_007CF780(0x3) SLOT4_007CF780(0x4) SLOT4_007CF780(0x5) SLOT4_007CF780(0x6) SLOT4_007CF780(0x7)
 	SLOT4_007CF780(0x8) SLOT4_007CF780(0x9) SLOT4_007CF780(0xa) SLOT4_007CF780(0xb) SLOT4_007CF780(0xc) SLOT4_007CF780(0xd) SLOT4_007CF780(0xe) SLOT4_007CF780(0xf)
-	virtual void GetDriverInfo(cDriverInfo_007CF780 *info);                               // +0x100
+	virtual void GetVideoModeInfo(cDriverInfo_007CF780 *info);                               // +0x100
 	SLOT_007CF780(0x104) SLOT_007CF780(0x108) SLOT_007CF780(0x10c) SLOT4_007CF780(0x11) SLOT4_007CF780(0x12) SLOT_007CF780(0x130)
-	virtual const char *GetDescription();                                        // +0x134
+	virtual const char *GetDriverInfo();                                        // +0x134
 };
 
 class cIGZDriverOwner_007CF780 : public cIGZUnknown // interface 0xc47b747c
@@ -158,9 +158,9 @@ class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
 	SLOT_007CF780(0x0c) SLOT4_007CF780(0x1) SLOT_007CF780(0x20) SLOT_007CF780(0x24)
-	virtual void GetDisplayMode(cDisplayMode_007CF780 *mode);                             // +0x28
+	virtual void GetScreenMetrics(cDisplayMode_007CF780 *mode);                             // +0x28
 	SLOT_007CF780(0x2c) SLOT4_007CF780(0x3) SLOT4_007CF780(0x4) SLOT_007CF780(0x50) SLOT_007CF780(0x54) SLOT_007CF780(0x58)
-	virtual uint32_t GetVideoMemory(int kind);                                   // +0x5c
+	virtual uint32_t VideoMemoryTotal(int kind);                                   // +0x5c
 };
 cIGZGraphicSystem *RZGetGraphicSystem();                                             // 0x00913C1A
 
@@ -262,7 +262,7 @@ void cSC4ConfigRuleManager_007CF780::GatherInformation()
 	values[0] = (float)version.GetProcessorSpeed();
 
 	cDisplayMode_007CF780 mode;
-	graphicSystem->GetDisplayMode(&mode);
+	graphicSystem->GetScreenMetrics(&mode);
 	values[3] = (float)mode.width;
 	values[4] = (float)mode.height;
 	values[5] = (float)mode.depth;
@@ -271,13 +271,13 @@ void cSC4ConfigRuleManager_007CF780::GatherInformation()
 	version.GetPhysicalMemoryMB(&totalMemory, &availableMemory);
 	values[1] = (float)totalMemory;
 	values[2] = (float)availableMemory;
-	values[6] = (float)(graphicSystem->GetVideoMemory(2) >> 20);
-	values[7] = (float)(graphicSystem->GetVideoMemory(0) >> 20);
+	values[6] = (float)(graphicSystem->VideoMemoryTotal(2) >> 20);
+	values[7] = (float)(graphicSystem->VideoMemoryTotal(0) >> 20);
 
 	cDriverOwnerPtr_007CF780 driverOwner_007CF780(QueryDriverOwner_007CF780(graphicSystem));
 	cIGZGDriver *driver = driverOwner_007CF780->GetDriver();
 	cDriverInfo_007CF780 info;
-	driver->GetDriverInfo(&info);
+	driver->GetVideoModeInfo(&info);
 	values[8] = (float)info.textureMemory;
 	flags.set(6, SupportsMultitexture_007CF780(driver));
 	flags.set(0, info.bFlag_0x30 && !options->IsSet(0));
@@ -285,7 +285,7 @@ void cSC4ConfigRuleManager_007CF780::GatherInformation()
 	flags.set(2, info.bFlag_0x20);
 	flags.set(5, IsLowMemorySystem_007CF780());
 
-	cRZString description(driver->GetDescription());
+	cRZString description(driver->GetDriverInfo());
 	NextToken_007CF780(description, "\n");
 	strings[6] = NextToken_007CF780(description, "\n");
 	strings[7] = NextToken_007CF780(description, "\n");

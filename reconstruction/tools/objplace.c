@@ -178,14 +178,17 @@ static long find_symbol(const char *name)
 	IMAGE_FILE_HEADER *fh = (IMAGE_FILE_HEADER *)g_obj;
 	IMAGE_SYMBOL *sym = (IMAGE_SYMBOL *)(g_obj + fh->PointerToSymbolTable);
 	DWORD strtab = fh->PointerToSymbolTable + fh->NumberOfSymbols * IMAGE_SIZEOF_SYMBOL;
+	DWORD old_len = *(DWORD *)(g_obj + strtab);
 	DWORD i;
 	char shortname[9];
 
 	for (i = 0; i < fh->NumberOfSymbols; i += 1 + sym[i].NumberOfAuxSymbols) {
 		const char *n;
-		if (sym[i].N.Name.Short == 0)
+		if (sym[i].N.Name.Short == 0) {
+			if (sym[i].N.Name.Long >= old_len)
+				continue;       /* renamed already */
 			n = (const char *)g_obj + strtab + sym[i].N.Name.Long;
-		else {
+		} else {
 			memcpy(shortname, sym[i].N.ShortName, 8);
 			shortname[8] = 0;
 			n = shortname;
@@ -306,8 +309,8 @@ static int section_of(const char *name)
 		int k = atoi(hash + 1), j;
 		char buf[9];
 		for (j = 0; j < fh->NumberOfSections; j++) {
-			if (len <= 8 && strlen(section_name(&secs[j], buf)) == len &&
-			    strncmp(buf, name, len) == 0 && --k == 0)
+			const char *n = full_name(&secs[j], buf);
+			if (strlen(n) == len && strncmp(n, name, len) == 0 && --k == 0)
 				return j + 1;
 		}
 		return 0;
@@ -629,12 +632,15 @@ static int place(int argc, char **argv)
 		IMAGE_SYMBOL *sym = (IMAGE_SYMBOL *)(g_obj + fh->PointerToSymbolTable);
 		DWORD k;
 		strtab = fh->PointerToSymbolTable + fh->NumberOfSymbols * IMAGE_SIZEOF_SYMBOL;
+		old_len = *(DWORD *)(g_obj + strtab);
 		for (k = 0; k < fh->NumberOfSymbols; k += 1 + sym[k].NumberOfAuxSymbols) {
 			const char *n;
 			char shortname[9];
 			IMAGE_SECTION_HEADER *sec;
 			if (sym[k].SectionNumber <= 0 || sym[k].StorageClass != IMAGE_SYM_CLASS_EXTERNAL)
 				continue;
+			if (sym[k].N.Name.Short == 0 && sym[k].N.Name.Long >= old_len)
+				continue;       /* renamed already */
 			sec = &secs[sym[k].SectionNumber - 1];
 			/* unplaced: still a COMDAT and not renamed (placed ones get a long $ name),
 			   or a COMDAT riding along in another function's .text$ section */

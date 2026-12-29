@@ -12,8 +12,8 @@ cIGZFramework *RZGetFramework();                                      // 0x00879
 struct cIGZAllocatorService_006522F0
 {
 	virtual void vfn_0x00_006522F0(); virtual void vfn_0x04_006522F0(); virtual void vfn_0x08_006522F0();
-	virtual void *Alloc(uint32_t size);                               // +0x0c
-	virtual void Free(void *memory);                                  // +0x10
+	virtual void *Allocate(uint32_t size);                               // +0x0c
+	virtual void Deallocate(void *memory);                                  // +0x10
 };
 struct AllocatorServiceHolder_006522F0 { cIGZAllocatorService_006522F0 *service; ~AllocatorServiceHolder_006522F0(); };   // 0x00411870
 extern cIGZAllocatorService_006522F0 *gListAllocatorService_006522F0;                   // 0x00B207E4
@@ -42,8 +42,8 @@ public:
 		}
 		return gListAllocatorService_006522F0;
 	}
-	T *allocate(size_type count, const void * = 0) { return (T *)Service_006522F0()->Alloc(count * sizeof(T)); }
-	void deallocate(T *memory, size_type) { Service_006522F0()->Free(memory); }
+	T *allocate(size_type count, const void * = 0) { return (T *)Service_006522F0()->Allocate(count * sizeof(T)); }
+	void deallocate(T *memory, size_type) { Service_006522F0()->Deallocate(memory); }
 	void construct(T *memory, const T &value) { new (memory) T(value); }
 	void destroy(T *memory) { memory->~T(); }
 };
@@ -73,10 +73,10 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void vfn_0x0c_006522F0();
-	virtual int GetConnectionCount();                                 // +0x10
+	virtual int GetNumberOfConnections();                                 // +0x10
 	virtual void GetConnectionPath(int index, tCellPath_006522F0 &path);       // +0x14
-	virtual void UpdateConnections(bool redraw);                      // +0x18
-	virtual cISC4PowerPole_006522F0 *GetConnectedPole(int index);              // +0x1c
+	virtual void BreakAllConnectionsAtDestination(bool redraw);                      // +0x18
+	virtual cISC4PowerPole_006522F0 *GetConnectionOccupant(int index);              // +0x1c
 	virtual void vfn_0x20_006522F0(); virtual void vfn_0x24_006522F0(); virtual void vfn_0x28_006522F0(); virtual void vfn_0x2c_006522F0(); virtual void vfn_0x30_006522F0(); virtual void vfn_0x34_006522F0();
 	virtual void vfn_0x38_006522F0(); virtual void vfn_0x3c_006522F0();
 	virtual void GetPathToPole(cISC4PowerPole_006522F0 *other, tCellPath_006522F0 &path);   // +0x40
@@ -163,7 +163,7 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect_006522F0 area, uint3
 			DAT_00b43d0c_006522F0->PositionToCell(position.x, position.z, &cellX, &cellZ);
 			if (cellX >= area.left && cellX <= area.right && cellZ >= area.top && cellZ <= area.bottom)
 			{
-				int count = pole->GetConnectionCount();
+				int count = pole->GetNumberOfConnections();
 				for (int i = 0; i < count; ++i)
 				{
 					tCellPath_006522F0 path;
@@ -184,7 +184,7 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect_006522F0 area, uint3
 							end = 0;
 							step = -1;
 						}
-						ReplaceWire_006522F0(area, start, end, step, path, pole, pole->GetConnectedPole(i));
+						ReplaceWire_006522F0(area, start, end, step, path, pole, pole->GetConnectionOccupant(i));
 					}
 				}
 				poles.push_back(pole);
@@ -282,7 +282,7 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect_006522F0 area, uint3
 	for (std::list<cSC4PowerPoleOccupant_006522F0 *>::iterator it = poles.begin(); it != poles.end(); ++it)
 	{
 		cSC4PowerPoleOccupant_006522F0 *pole = *it;
-		pole->UpdateConnections(true);
+		pole->BreakAllConnectionsAtDestination(true);
 		occupantManager->UpdateOccupant(pole->AsOccupant(), 1, 0);
 		pole->Release();
 	}

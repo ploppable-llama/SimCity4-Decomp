@@ -28,16 +28,16 @@ public:
 	virtual void vfn_0x00_004BB410();
 	virtual void vfn_0x04_004BB410();
 	virtual void vfn_0x08_004BB410();
-	virtual void Stop(int mode);   // 0x0c
-	virtual void Start(int mode);   // 0x10
-	virtual bool IsRunning();   // 0x14
+	virtual void Start(int mode);   // 0x0c
+	virtual void Stop(int mode);   // 0x10
+	virtual bool IsStarted();   // 0x14
 	virtual void vfn_0x18_004BB410();
 	virtual void vfn_0x1c_004BB410();
-	virtual void SetTransform(const cS3DTransform_004BB410 &transform);   // 0x20
+	virtual void SetSourceTransform(const cS3DTransform_004BB410 &transform);   // 0x20
 	virtual void vfn_0x24_004BB410();
 	virtual void vfn_0x28_004BB410();
-	virtual void SetVectorParameter(int parameter, const cS3DVector3_004BB410 *values, int count);   // 0x2c
-	virtual void SetFloatParameter(int parameter, const float *values, int count);   // 0x30
+	virtual void SetVectorParams(int parameter, const cS3DVector3_004BB410 *values, int count);   // 0x2c
+	virtual void SetFloatParams(int parameter, const float *values, int count);   // 0x30
 };
 class cISC4View3DWin_004BB410
 {
@@ -92,7 +92,7 @@ public:
 	virtual void vfn_0x14_004BB410();
 	virtual void vfn_0x18_004BB410();
 	virtual void vfn_0x1c_004BB410();
-	virtual void OnActivate_004BB410(int parameter);   // 0x20
+	virtual void SetCursor_004BB410(int parameter);   // 0x20
 	bool OnMouseDownL(int x, int y, uint32_t modifiers);
 private:
 	void PlayTriggerEffect_004BB410(const cS3DTransform_004BB410 &transform);   // 0x004BB360
@@ -132,36 +132,36 @@ bool cSC4ViewInputControlEffect_004BB410::OnMouseDownL(int x, int y, uint32_t mo
 		mbPlaced = true;
 		if (mEffect_0x9c)
 		{
-			mEffect_0x9c->SetTransform(mTransform);
-			mEffect_0x9c->Stop(0);
+			mEffect_0x9c->SetSourceTransform(mTransform);
+			mEffect_0x9c->Start(0);
 		}
 		if (mEffect_0xa0)
-			mEffect_0xa0->Start(0);
+			mEffect_0xa0->Stop(0);
 		if (mEffect_0x98)
 		{
-			mEffect_0x98->SetTransform(mTransform);
-			if (mEffect_0x98->IsRunning())
-				mEffect_0x98->Start(0);
-			mEffect_0x98->Stop(0);
+			mEffect_0x98->SetSourceTransform(mTransform);
+			if (mEffect_0x98->IsStarted())
+				mEffect_0x98->Stop(0);
+			mEffect_0x98->Start(0);
 		}
-		mbEffectFinished = mEffect_0x94 && !mEffect_0x94->IsRunning();
+		mbEffectFinished = mEffect_0x94 && !mEffect_0x94->IsStarted();
 		if (!mbEffectFinished)
 		{
 			float strength = 1.0f;
 			if (mEffect_0x94)
 			{
-				mEffect_0x94->SetFloatParameter(11, &strength, 1);
-				mEffect_0x94->SetVectorParameter(10, &mPosition, 1);
+				mEffect_0x94->SetFloatParams(11, &strength, 1);
+				mEffect_0x94->SetVectorParams(10, &mPosition, 1);
 			}
 			if (mEffect_0x90)
 			{
-				mEffect_0x90->SetFloatParameter(11, &strength, 1);
-				mEffect_0x90->SetVectorParameter(10, &mPosition, 1);
+				mEffect_0x90->SetFloatParams(11, &strength, 1);
+				mEffect_0x90->SetVectorParams(10, &mPosition, 1);
 			}
 		}
 		mbActive = true;
 		SetCapture_004BB410();
-		OnActivate_004BB410(mParameter);
+		SetCursor_004BB410(mParameter);
 	}
 	return true;
 }

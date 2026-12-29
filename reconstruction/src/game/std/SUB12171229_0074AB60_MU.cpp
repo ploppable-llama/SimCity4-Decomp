@@ -77,7 +77,7 @@ extern int DAT_00ab3ba4[8];
 
 struct cSTETerrainBase {
     V16 V16 V16 V2
-    virtual void SetHeight(int cell, float h);   // 0xC8
+    virtual void SetAltitude(int cell, float h);   // 0xC8
     V16 V1
     virtual void RedisplayTerrain(int a, int b, void *r, int c);   // 0x110
 };
@@ -129,17 +129,17 @@ void cSTETerrain::RaiseShoreRun(cShoreRecVec *edges)
 		if (cells[edge.cell].h > limit)
 		{
 			height += offset;
-			SetHeight(edge.cell, height);
+			SetAltitude(edge.cell, height);
 		}
 		else
 		{
 			height -= offset;
-			SetHeight(edge.cell, height);
+			SetAltitude(edge.cell, height);
 		}
 		for (int j = 0; j < 5; j++)
 		{
 			float neighbourHeight = (float)g_rng4.Uniform(-8.0, 8.0) + height;
-			SetHeight(edge.nb[j], neighbourHeight);
+			SetAltitude(edge.nb[j], neighbourHeight);
 		}
 	}
 }

@@ -50,7 +50,7 @@ void FUN_0090f574_00562AC0(RStr_00562AC0*, const char*, ...);
 struct K_00562AC0 { int a, b, c; };
 struct VK_00562AC0 { K_00562AC0 *b, *e, *c; bool empty() const { return b == e; } K_00562AC0 &front() { return *b; } K_00562AC0 *begin() { return b; } K_00562AC0 *end() { return e; } };
 struct cSC4Vehicle_00562AC0 {
-  RStr_00562AC0* FUN_00553cf0_00562AC0();
+  RStr_00562AC0* GetDebugExtraText_00553CF0_00562AC0();
   RStr_00562AC0* GetDebugExtraText();
   __forceinline K_00562AC0* Front_00562AC0() { return F_00562AC0(K_00562AC0*,0xc0); }
 };
@@ -61,7 +61,7 @@ RStr_00562AC0* cSC4Vehicle_00562AC0::GetDebugExtraText()
   K_00562AC0 k;
   k.a = 0; k.b = 0; k.c = 0;
   if (!F_00562AC0(VK_00562AC0,0xc0).empty()) k = F_00562AC0(VK_00562AC0,0xc0).front();
-  RStr_00562AC0* r = FUN_00553cf0_00562AC0();
+  RStr_00562AC0* r = GetDebugExtraText_00553CF0_00562AC0();
   SStr_00562AC0* src = r ? &r->s : 0;
   char al;
   if (src != &text.s)

@@ -25,7 +25,7 @@ struct cRZString : SStr_007F5CF0 {
 struct Entry_007F5CF0 { uint id; uint prio; cRZString s1; cRZString s2; uint x; Entry_007F5CF0() {} Entry_007F5CF0(const Entry_007F5CF0& o); };
 typedef std::list<Entry_007F5CF0> EList_007F5CF0;
 struct cSC4View3DWin_007F5CF0 {
-  V4 V4 V1 V4 V16 V1  V1 V1 V4 V1 V1 V1 virtual void RemoveCursorText_007F5CF0(uint);
+  V4 V4 V1 V4 V16 V1  V1 V1 V4 V1 V1 V1 virtual void ClearCursorText_007F5CF0(uint);
   char pad_0xad[0x3d8];
   EList_007F5CF0 texts;
   void FUN_007e8e40_007F5CF0();
@@ -72,7 +72,7 @@ void cSC4View3DWin_007F5CF0::SetCursorText(uint id, uint prio, cIGZString* s1, c
     }
     else
     {
-        RemoveCursorText_007F5CF0(id);
+        ClearCursorText_007F5CF0(id);
         FUN_007e8e40_007F5CF0();
         return;
     }

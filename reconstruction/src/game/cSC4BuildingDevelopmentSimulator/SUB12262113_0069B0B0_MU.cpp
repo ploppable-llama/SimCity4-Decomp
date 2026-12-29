@@ -87,7 +87,7 @@ struct cIGZDate_0069B0B0
 	virtual void vfn_0x5c_0069B0B0();
 	virtual void vfn_0x60_0069B0B0();
 	virtual void vfn_0x64_0069B0B0();
-	virtual long GetDate();
+	virtual long DayNumber();
 };
 struct cISC4Simulator_0069B0B0
 {
@@ -98,7 +98,7 @@ struct cISC4Simulator_0069B0B0
 	virtual void vfn_0x10_0069B0B0();
 	virtual void vfn_0x14_0069B0B0();
 	virtual void vfn_0x18_0069B0B0();
-	virtual cIGZDate_0069B0B0 *GetDate();
+	virtual cIGZDate_0069B0B0 *GetSimDate();
 };
 struct cSC4DevelopItem_0069B0B0
 {
@@ -252,7 +252,7 @@ void cSC4BuildingDevelopmentSimulator_0069B0B0::Develop()
 							bool flag = false;
 							if (mLotDeveloper->Develop(&request, &lots, &flag) > 0)
 							{
-								long date = DAT_00b43d5c_0069B0B0->GetDate()->GetDate();
+								long date = DAT_00b43d5c_0069B0B0->GetSimDate()->DayNumber();
 								mDevelopDates[id] = date;
 							}
 						}

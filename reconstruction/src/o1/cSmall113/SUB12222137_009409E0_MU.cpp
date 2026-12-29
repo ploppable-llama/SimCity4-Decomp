@@ -114,7 +114,7 @@ public:
 	virtual bool GetFloat32(float &value) = 0;     // +0x30
 	virtual void vfn_0x34_009409E0() = 0;
 	virtual void vfn_0x38_009409E0() = 0;
-	virtual bool GetGZString(cIGZString &value) = 0;   // +0x3C
+	virtual bool GetGZStr(cIGZString &value) = 0;   // +0x3C
 };
 
 class cISndPropertyMap_009409E0 : public cIGZUnknown
@@ -160,7 +160,7 @@ bool cSndPropertyMapSerializer_009409E0::Load(cIGZIStream_009409E0 *stream, cISn
 		case 0x0B8BEA18:
 			{
 				cRZString text;
-				if (!stream->GetGZString(text))
+				if (!stream->GetGZStr(text))
 					return false;
 				map->SetValue(key, cSndStringValue_009409E0(text));
 			}

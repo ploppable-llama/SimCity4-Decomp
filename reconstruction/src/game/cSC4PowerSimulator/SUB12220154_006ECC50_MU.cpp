@@ -28,11 +28,11 @@ struct cISC4Occupant_006ECC50
 	virtual void AddRef();
 	virtual void Release();
 	virtual void vfn_0x0c_006ECC50(); virtual void vfn_0x10_006ECC50(); virtual void vfn_0x14_006ECC50();
-	virtual cISCPropertyHolder_006ECC50 *GetProperties();      // +0x18
+	virtual cISCPropertyHolder_006ECC50 *AsPropertyHolder();      // +0x18
 	virtual uint32_t GetType();                       // +0x1c
 	virtual void vfn_0x20_006ECC50(); virtual void vfn_0x24_006ECC50();
 	virtual void GetBoundingBox(cS3DVector3_006ECC50 *minimum, cS3DVector3_006ECC50 *maximum);   // +0x28
-	virtual void GetCells(tCellRect_006ECC50 *out);            // +0x2c
+	virtual void GetBoundingCityCells(tCellRect_006ECC50 *out);            // +0x2c
 };
 struct cIPowerLineOccupant_006ECC50                            // interface 0xA8C86142
 {
@@ -56,7 +56,7 @@ struct cISC4NetworkOccupant_006ECC50                           // interface 0xA8
 	virtual void vfn_0x00_006ECC50(); virtual void vfn_0x04_006ECC50();
 	virtual void Release();
 	virtual void vfn_0x0c_006ECC50(); virtual void vfn_0x10_006ECC50(); virtual void vfn_0x14_006ECC50(); virtual void vfn_0x18(); virtual void vfn_0x1c_006ECC50();
-	virtual bool HasFlag(uint32_t flag);              // +0x20
+	virtual bool HasNetworkFlag(uint32_t flag);              // +0x20
 	virtual void vfn_0x24_006ECC50(); virtual void vfn_0x28_006ECC50(); virtual void vfn_0x2c_006ECC50(); virtual void vfn_0x30_006ECC50(); virtual void vfn_0x34();
 	virtual void vfn_0x38_006ECC50(); virtual void vfn_0x3c_006ECC50(); virtual void vfn_0x40_006ECC50(); virtual void vfn_0x44_006ECC50(); virtual void vfn_0x48();
 	virtual void vfn_0x4c_006ECC50(); virtual void vfn_0x50_006ECC50(); virtual void vfn_0x54_006ECC50(); virtual void vfn_0x58(); virtual void vfn_0x5c_006ECC50();
@@ -67,7 +67,7 @@ struct cISC4NetworkOccupant_006ECC50                           // interface 0xA8
 	virtual void vfn_0xb0_006ECC50(); virtual void vfn_0xb4_006ECC50(); virtual void vfn_0xb8_006ECC50(); virtual void vfn_0xbc_006ECC50(); virtual void vfn_0xc0_006ECC50();
 	virtual void vfn_0xc4_006ECC50(); virtual void vfn_0xc8_006ECC50(); virtual void vfn_0xcc_006ECC50(); virtual void vfn_0xd0(); virtual void vfn_0xd4_006ECC50();
 	virtual void vfn_0xd8_006ECC50(); virtual void vfn_0xdc_006ECC50(); virtual void vfn_0xe0_006ECC50(); virtual void vfn_0xe4_006ECC50(); virtual void vfn_0xe8_006ECC50();
-	virtual void GetCell(int *x, int *z);             // +0xec
+	virtual void GetOccupiedCell(int *x, int *z);             // +0xec
 };
 struct cISC4BuildingOccupant_006ECC50                          // interface 0x87DDA3A9
 {
@@ -105,8 +105,8 @@ struct cISC4LineItem_006ECC50
 {
 	virtual void vfn_0x00_006ECC50(); virtual void vfn_0x04_006ECC50(); virtual void vfn_0x08_006ECC50(); virtual void vfn_0x0c_006ECC50(); virtual void vfn_0x10_006ECC50();
 	virtual void vfn_0x14_006ECC50(); virtual void vfn_0x18(); virtual void vfn_0x1c_006ECC50();
-	virtual __int64 GetCount();                       // +0x20
-	virtual void SetCount(__int64 count);             // +0x24
+	virtual __int64 GetSecondaryInfoField();                       // +0x20
+	virtual void SetSecondaryInfoField(__int64 count);             // +0x24
 	virtual void vfn_0x28_006ECC50(); virtual void vfn_0x2c_006ECC50(); virtual void vfn_0x30_006ECC50(); virtual void vfn_0x34(); virtual void vfn_0x38_006ECC50();
 	virtual void vfn_0x3c_006ECC50(); virtual void vfn_0x40_006ECC50(); virtual void vfn_0x44_006ECC50();
 	virtual void vfn_0x48(int a, int b);
@@ -117,7 +117,7 @@ struct cISC4DepartmentBudget_006ECC50
 	virtual void vfn_0x14_006ECC50(); virtual void vfn_0x18(); virtual void vfn_0x1c_006ECC50(); virtual void vfn_0x20_006ECC50(); virtual void vfn_0x24_006ECC50();
 	virtual void vfn_0x28_006ECC50(); virtual void vfn_0x2c_006ECC50(); virtual void vfn_0x30_006ECC50(); virtual void vfn_0x34(); virtual void vfn_0x38_006ECC50();
 	virtual void vfn_0x3c_006ECC50(); virtual void vfn_0x40_006ECC50(); virtual void vfn_0x44_006ECC50();
-	virtual cISC4LineItem_006ECC50 *AddLineItem(uint32_t id, int a);   // +0x48
+	virtual cISC4LineItem_006ECC50 *CreateLineItemForBuildingType(uint32_t id, int a);   // +0x48
 	virtual void vfn_0x4c_006ECC50();
 	virtual cISC4LineItem_006ECC50 *GetLineItem(uint32_t id);  // +0x50
 	virtual void vfn_0x54_006ECC50();
@@ -147,7 +147,7 @@ struct cISC4BudgetSimulator_006ECC50
 	virtual void vfn_0x9c_006ECC50(); virtual void vfn_0xa0_006ECC50(); virtual void vfn_0xa4_006ECC50(); virtual void vfn_0xa8_006ECC50(); virtual void vfn_0xac_006ECC50();
 	virtual void vfn_0xb0_006ECC50(); virtual void vfn_0xb4_006ECC50(); virtual void vfn_0xb8_006ECC50(); virtual void vfn_0xbc_006ECC50(); virtual void vfn_0xc0_006ECC50();
 	virtual void vfn_0xc4_006ECC50(); virtual void vfn_0xc8_006ECC50();
-	virtual bool GetCost(cISCPropertyHolder_006ECC50 *properties, uint32_t propertyId, tMonthlyCost_006ECC50 *out);   // +0xcc
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006ECC50 *properties, uint32_t propertyId, tMonthlyCost_006ECC50 *out);   // +0xcc
 	virtual void vfn_0xd0(cISCPropertyHolder_006ECC50 *properties, uint32_t purposeId, uint32_t lineItemId);
 };
 struct cISC4Lot_006ECC50
@@ -248,7 +248,7 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant_006ECC50 *occ
 				MarkCells_006ECC50(&cells);
 				powerLines.push_back(line);
 				++powerLineCount;
-				cISCPropertyHolder_006ECC50 *properties = occupant->GetProperties();
+				cISCPropertyHolder_006ECC50 *properties = occupant->AsPropertyHolder();
 				__int64 cost = 0;
 				ReadInt64_006ECC50(properties, 0x09132de8, &cost);
 				totalLineCost += cost;
@@ -280,10 +280,10 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant_006ECC50 *occ
 		cISC4NetworkOccupant_006ECC50 *network = 0;
 		if (occupant->QueryInterface(0xa821ef94, (void **)&network))
 		{
-			if (!network->HasFlag(0x80000000) && network->HasFlag(0x40000))
+			if (!network->HasNetworkFlag(0x80000000) && network->HasNetworkFlag(0x40000))
 			{
 				int x, z;
-				network->GetCell(&x, &z);
+				network->GetOccupiedCell(&x, &z);
 				cells.SetCell(x, z);
 				MarkCells_006ECC50(&cells);
 				dirty = true;
@@ -294,13 +294,13 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant_006ECC50 *occ
 	else if (type == 0x278128a0)
 	{
 		cS3DBoundingBox_006ECC50 box;
-		cISCPropertyHolder_006ECC50 *properties = occupant->GetProperties();
+		cISCPropertyHolder_006ECC50 *properties = occupant->AsPropertyHolder();
 		occupant->GetBoundingBox(&box.minimum, &box.maximum);
 		float centerZ = (box.minimum.z + box.maximum.z) * 0.5f;
 		float centerX = (box.minimum.x + box.maximum.x) * 0.5f;
 		int x = (int)(centerX / terrain->GetCellSizeX());
 		int z = (int)(centerZ / terrain->GetCellSizeZ());
-		occupant->GetCells(&cells);
+		occupant->GetBoundingCityCells(&cells);
 		ExpandCells_006ECC50(&cells);
 		MarkCells_006ECC50(&cells);
 
@@ -342,7 +342,7 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant_006ECC50 *occ
 				tMonthlyCost_006ECC50 cost;
 				cISC4BudgetSimulator_006ECC50 *budget = gBudgetSimulator_006ECC50;
 				cISC4BuildingOccupant_006ECC50 *building;
-				if (budget->GetCost(properties, 0xca58e540, &cost) && occupant->QueryInterface(0x87dda3a9, (void **)&building))
+				if (budget->GetBudgetItemForPurpose(properties, 0xca58e540, &cost) && occupant->QueryInterface(0x87dda3a9, (void **)&building))
 				{
 					cISC4DepartmentBudget_006ECC50 *department = budget->GetDepartment(cost.departmentId);
 					if (cost.lineItemId == 0)
@@ -355,11 +355,11 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant_006ECC50 *occ
 						cISC4LineItem_006ECC50 *item = department->GetLineItem(cost.lineItemId);
 						if (!item)
 						{
-							item = department->AddLineItem(cost.lineItemId, 1);
+							item = department->CreateLineItemForBuildingType(cost.lineItemId, 1);
 							item->vfn_0x48(2, 1);
 						}
 						department->vfn_0x58(properties, 0xca58e540);
-						item->SetCount(item->GetCount() + 1);
+						item->SetSecondaryInfoField(item->GetSecondaryInfoField() + 1);
 						WriteInt64_006ECC50(properties, 0x2a58d350, cost.cost);
 					}
 					building->Release();

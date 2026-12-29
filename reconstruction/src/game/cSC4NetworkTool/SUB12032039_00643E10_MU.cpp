@@ -59,7 +59,7 @@ class cISTETerrain
 public:
 	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c)
 	SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c)
-	virtual float GetVertexAltitude(uint32_t vertex);            // +0x30
+	virtual float GetAltitude(uint32_t vertex);            // +0x30
 };
 // where a network piece needs supports
 struct tSupportStructure
@@ -197,7 +197,7 @@ void cSC4NetworkTool::AddSupportPylon(cISC4NetworkOccupant *occupant, tSupportWa
 	long offset = occupant->GetRotation() * 8;
 	for (int i = 0; i < 4; ++i)
 	{
-		float altitude = terrain->GetVertexAltitude(cell.cornerVertices[i]);
+		float altitude = terrain->GetAltitude(cell.cornerVertices[i]);
 		if (altitude < lowest)
 			lowest = altitude;
 	}
@@ -241,12 +241,12 @@ void cSC4NetworkTool::AddSupportStructures(cISC4NetworkOccupant *occupant, cSC4N
 		wall.corner[0] = isFlipped ? kFlippedSideCorner[rotation][support.sides[i + 1]] : kSideCorner[rotation][support.sides[i]];
 		if (wall.corner[0] != 4)
 		{
-			wall.ground[0] = terrain->GetVertexAltitude(cell.cornerVertices[wall.corner[0]]);
+			wall.ground[0] = terrain->GetAltitude(cell.cornerVertices[wall.corner[0]]);
 			altitude = cell.cornerAltitudes[wall.corner[0]];
 		}
 		else
 		{
-			wall.ground[0] = (terrain->GetVertexAltitude(cell.cornerVertices[0]) + terrain->GetVertexAltitude(cell.cornerVertices[1]) + terrain->GetVertexAltitude(cell.cornerVertices[2]) + terrain->GetVertexAltitude(cell.cornerVertices[3])) * 0.25f;
+			wall.ground[0] = (terrain->GetAltitude(cell.cornerVertices[0]) + terrain->GetAltitude(cell.cornerVertices[1]) + terrain->GetAltitude(cell.cornerVertices[2]) + terrain->GetAltitude(cell.cornerVertices[3])) * 0.25f;
 			altitude = cell.GetCenterAltitude();
 		}
 		float height0 = altitude - wall.ground[0];
@@ -255,12 +255,12 @@ void cSC4NetworkTool::AddSupportStructures(cISC4NetworkOccupant *occupant, cSC4N
 		wall.corner[1] = isFlipped ? kFlippedSideCorner[rotation][support.sides[i]] : kSideCorner[rotation][support.sides[i + 1]];
 		if (wall.corner[1] != 4)
 		{
-			wall.ground[1] = terrain->GetVertexAltitude(cell.cornerVertices[wall.corner[1]]);
+			wall.ground[1] = terrain->GetAltitude(cell.cornerVertices[wall.corner[1]]);
 			altitude = cell.cornerAltitudes[wall.corner[1]];
 		}
 		else
 		{
-			wall.ground[1] = (terrain->GetVertexAltitude(cell.cornerVertices[0]) + terrain->GetVertexAltitude(cell.cornerVertices[1]) + terrain->GetVertexAltitude(cell.cornerVertices[2]) + terrain->GetVertexAltitude(cell.cornerVertices[3])) * 0.25f;
+			wall.ground[1] = (terrain->GetAltitude(cell.cornerVertices[0]) + terrain->GetAltitude(cell.cornerVertices[1]) + terrain->GetAltitude(cell.cornerVertices[2]) + terrain->GetAltitude(cell.cornerVertices[3])) * 0.25f;
 			altitude = cell.GetCenterAltitude();
 		}
 		float height1 = altitude - wall.ground[1];

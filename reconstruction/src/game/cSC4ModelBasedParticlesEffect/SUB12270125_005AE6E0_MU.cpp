@@ -264,10 +264,10 @@ public:
 	virtual uint32_t Release();
 	virtual void Start(int mode);                               // +0x0c
 	virtual void Stop_005AE6E0(int mode);                                // +0x10
-	virtual bool IsRunning();                                   // +0x14
+	virtual bool IsStarted();                                   // +0x14
 	virtual void vfn_0x18_005AE6E0();
-	virtual void SetTranslation(const cS3DTransform_005AE6E0 &transform);   // +0x1c
-	virtual void SetTransform(const cS3DTransform_005AE6E0 &transform);     // +0x20
+	virtual void SetEffectTransform(const cS3DTransform_005AE6E0 &transform);   // +0x1c
+	virtual void SetSourceTransform(const cS3DTransform_005AE6E0 &transform);     // +0x20
 	virtual void vfn_0x24_005AE6E0(); virtual void vfn_0x28_005AE6E0(); virtual void vfn_0x2c_005AE6E0();
 	virtual void SetFloatParams(int id, const float *values, int count);   // +0x30
 };
@@ -420,7 +420,7 @@ void cSC4ModelBasedParticlesEffect_005AE6E0::UpdateActiveParticles()
 	{
 		tModelParticle_005AE6E0 *particle = *it;
 		cS3DVector3_005AE6E0 position(particle->position);
-		if (particle->effect && particle->effect->IsRunning())
+		if (particle->effect && particle->effect->IsStarted())
 		{
 			float age = particle->age / particle->lifeTime;
 			float size = EvaluateCurve_005AE6E0(mDescription->sizeCurve, age) * particle->size * 0.02;
@@ -433,9 +433,9 @@ void cSC4ModelBasedParticlesEffect_005AE6E0::UpdateActiveParticles()
 				effect->SetFloatParams(3, &alpha, 1);
 			}
 			if (mDescription->HasFlag(3))
-				effect->SetTranslation(cS3DTransform_005AE6E0(transform.position));
+				effect->SetEffectTransform(cS3DTransform_005AE6E0(transform.position));
 			else
-				effect->SetTransform(transform);
+				effect->SetSourceTransform(transform);
 		}
 		else
 		{

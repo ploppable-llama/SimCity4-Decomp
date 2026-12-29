@@ -65,7 +65,7 @@ private:
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct cIGZWinText_00795A00 { V4 V4 V4 V1 virtual int GetValue(); };          // +0x34
-struct cIGZWinBtn_00795A00 { V4 V4 V1 V1 virtual bool IsOn(); };              // +0x28
+struct cIGZWinBtn_00795A00 { V4 V4 V1 V1 virtual bool IsChecked(); };              // +0x28
 struct cIGZWinX_00795A00 { V64 V4 V4 V1 virtual const cIGZString *GetCaption(); };  // +0x124
 struct cIGZWinField_00795A00 { V4 V1 virtual cIGZWinX_00795A00 *GetWin(); };           // +0x14
 struct cSC4WinAnimationRecorder_00795A00 {
@@ -99,7 +99,7 @@ bool cSC4WinAnimationRecorder_00795A00::SaveSettings()
 	}
 	if (deleteBitmaps) {
 		key = "Delete bitmaps when finished";
-		ini_00795A00.SetInt(section, key, deleteBitmaps->IsOn() ? 1 : 0);
+		ini_00795A00.SetInt(section, key, deleteBitmaps->IsChecked() ? 1 : 0);
 	}
 	key = "Run";
 	ini_00795A00.SetInt(section, key, run);

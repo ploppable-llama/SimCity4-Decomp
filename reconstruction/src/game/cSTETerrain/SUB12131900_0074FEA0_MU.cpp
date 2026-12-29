@@ -82,12 +82,12 @@ struct cSTETerrain_0074FEA0 {
     char pad_0xa8[0xe0 - 0xa8]; void* xe0; char pad_0xe4[0xfc - 0xe4];
     IBase_0074FEA0* xfc; IBase_0074FEA0* x100; IBase_0074FEA0* x104; char pad_0x108[0x118 - 0x108];
     VecV_0074FEA0 x118; VecV_0074FEA0 x124; GridIter_0074FEA0 x130; BVV_0074FEA0 x190;
-    unsigned char FUN_0074fea0();
+    unsigned char Init();
     void FUN_00741970_0074FEA0();
     char FUN_00748130_0074FEA0();
 };
 #pragma code_seg(".text$0074FEA0")
-unsigned char cSTETerrain_0074FEA0::FUN_0074fea0()
+unsigned char cSTETerrain_0074FEA0::Init()
 {
     if (!DAT_00b4bc3c_0074FEA0)
     {

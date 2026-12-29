@@ -393,7 +393,7 @@ public:
 	virtual bool EnableCompressionByGroup(uint32_t group, bool flag) = 0;
 	virtual bool GetRecordCompressed(const cGZPersistResourceKey &key) = 0;
 	virtual void Slot33() = 0;
-	virtual uint32_t GetCompressedRecordSize(const cGZPersistResourceKey &key) = 0;
+	virtual uint32_t GetCompressedRecordLength(const cGZPersistResourceKey &key) = 0;
 	virtual void Slot35() = 0;
 	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize) = 0;
 	virtual void Slot37() = 0;
@@ -431,7 +431,7 @@ public:
 	virtual uint32_t GetRecordPosition(const cGZPersistResourceKey &key);
 	virtual bool EnableCompressionByGroup(uint32_t group, bool flag);
 	virtual bool GetRecordCompressed(const cGZPersistResourceKey &key);
-	virtual uint32_t GetCompressedRecordSize(const cGZPersistResourceKey &key);
+	virtual uint32_t GetCompressedRecordLength(const cGZPersistResourceKey &key);
 	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize);
 	virtual bool GetFreeSpaceMetrics(uint32_t &holeCount, uint32_t &totalHoleSize);
 
@@ -693,7 +693,7 @@ bool cGZDBSegmentPackedFile::FreeSpace(uint32_t holeStart, uint32_t holeSize)
 
 // (name not known: the record's raw size if it is stored compressed, else -1)
 #pragma code_seg(".text$0096FFE3")
-uint32_t cGZDBSegmentPackedFile::GetCompressedRecordSize(const cGZPersistResourceKey &key)
+uint32_t cGZDBSegmentPackedFile::GetCompressedRecordLength(const cGZPersistResourceKey &key)
 {
 	cRZCriticalSectionHolder lock(criticalSection);
 	uint32_t result = (uint32_t)-1;

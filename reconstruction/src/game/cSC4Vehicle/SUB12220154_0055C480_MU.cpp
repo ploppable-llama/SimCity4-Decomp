@@ -49,7 +49,7 @@ public:
 	virtual void vfn_0x168_0055C480(); virtual void vfn_0x16c_0055C480(); virtual void vfn_0x170_0055C480(); virtual void vfn_0x174_0055C480();
 	virtual void vfn_0x178_0055C480();
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17C
-	virtual void CellToPosition(int cellX, int cellZ, float *x, float *z);   // +0x180
+	virtual void CellCornerToPosition(int cellX, int cellZ, float *x, float *z);   // +0x180
 };
 extern cISC4City_0055C480 *gCity_0055C480;   // 0xB43CEC
 class cSC4Vehicle_0055C480
@@ -81,8 +81,8 @@ void cSC4Vehicle_0055C480::RestrictPlayerDrivePosition(const cS3DVector3_0055C48
 		{
 			cRZRect rect;
 			lot->GetBoundingRect(&rect);
-			city->CellToPosition(rect.left, rect.top, &low.x, &low.z);
-			city->CellToPosition(rect.right + 1, rect.bottom + 1, &high.x, &high.z);
+			city->CellCornerToPosition(rect.left, rect.top, &low.x, &low.z);
+			city->CellCornerToPosition(rect.right + 1, rect.bottom + 1, &high.x, &high.z);
 			float nearest = 3.4028235e38f;
 			Check2DIntersection_0055C480(low.x, low.z, high.x, low.z, from, length, to, nearest);
 			Check2DIntersection_0055C480(high.x, low.z, high.x, high.z, from, length, to, nearest);

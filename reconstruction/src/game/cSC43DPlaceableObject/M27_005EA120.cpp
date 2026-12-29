@@ -35,8 +35,8 @@ uint __fastcall FUN_005ebc00(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_005ebc60(int arg1, int _edx, int arg2);
 void __fastcall FUN_005ebcd0(int *arg1);
 int FUN_005ebd20(...);
-void __fastcall FUN_005ebd60(int arg1, int _edx, int arg2);
-void __fastcall FUN_005ebd90(int arg1, int _edx, int arg2);
+void __fastcall SetZoomLevelsCreatedFor_005EBD60(int arg1, int _edx, int arg2);
+void __fastcall SetRotationsCreatedFor_005EBD90(int arg1, int _edx, int arg2);
 void  FUN_005ebdb0();
 void  FUN_005ebdf0();
 undefined4 __fastcall FUN_005ebe80(int arg1, int _edx, int *arg2);
@@ -66,7 +66,7 @@ int __fastcall FUN_005ec8c0(int arg1, int _edx, uint arg2);
 undefined4  FUN_005ec930();
 undefined4 __fastcall FUN_005ec940(int *arg1);
 int FUN_005ec960(...);
-int __fastcall FUN_005ec9d0(int arg1);
+int __fastcall GetOrientation_005EC9D0(int arg1);
 undefined4 __fastcall FUN_005ec9e0(int arg1, int _edx, int arg2);
 void __fastcall FUN_005eca10(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall FUN_005eca50(int *arg1, int _edx, byte arg2, char arg3);
@@ -97,7 +97,7 @@ int FUN_005da1a0(...);
 int FUN_005da580(...);
 int FUN_005e55e0(...);
 int FUN_005e5620(...);
-int FUN_005e89b0(...);
+int AddRef_005E89B0(...);
 int FUN_005e89c0(...);
 int FUN_005e8c90(...);
 int FUN_005e8cd0(...);
@@ -243,14 +243,14 @@ void __fastcall FUN_005ebc60(int arg1, int _edx, int arg2)
 }
 
 #pragma code_seg(".text$005EBD60")
-void __fastcall FUN_005ebd60(int arg1, int _edx, int arg2)
+void __fastcall SetZoomLevelsCreatedFor_005EBD60(int arg1, int _edx, int arg2)
 {
   *(uint *)(arg1 + 0x2c) = *(uint *)(arg1 + 0x2c) & 0xffffff83 | arg2 << 2;
   return;
 }
 
 #pragma code_seg(".text$005EBD90")
-void __fastcall FUN_005ebd90(int arg1, int _edx, int arg2)
+void __fastcall SetRotationsCreatedFor_005EBD90(int arg1, int _edx, int arg2)
 {
   *(uint *)(arg1 + 0x2c) = *(uint *)(arg1 + 0x2c) & 0xfffff87f | arg2 << 7;
   return;
@@ -263,7 +263,7 @@ undefined4  FUN_005ec930()
 }
 
 #pragma code_seg(".text$005EC9D0")
-int __fastcall FUN_005ec9d0(int arg1)
+int __fastcall GetOrientation_005EC9D0(int arg1)
 {
   return (int)*(char *)(arg1 + 0x61);
 }

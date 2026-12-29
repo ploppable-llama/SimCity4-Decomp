@@ -121,7 +121,7 @@ class cISC4App_00530AF0
 {
 public:
 	V16 V16 V4 V4 V4 V1 V1 V1
-	virtual cEffectManager_00530AF0 *GetEffectManager();                 // +0xbc
+	virtual cEffectManager_00530AF0 *GetLuaInterpreter();                 // +0xbc
 };
 extern cISC4App_00530AF0 *DAT_00b43cec_00530AF0;
 class cAutomataSoundManager_00530AF0
@@ -146,7 +146,7 @@ public:
 	V16 V16 V16 V4 V1
 	virtual int GetBehavior_00530AF0();                                  // +0xec
 	V16 V16 V4 V1 V1 V1
-	virtual void AttachModel_00530AF0(int model, void **instance);       // +0x18c
+	virtual void LoadAuxiliaryModel_00530AF0(int model, void **instance);       // +0x18c
 	bool DetachModel_00530AF0(cS3DModelInstance_00530AF0 *instance);              // 0x50B400
 	void ShowEmergencyLights(bool on);
 	char pad_0x004[0x2d0 - 4];
@@ -159,7 +159,7 @@ void cSC4EmergencyVehicle_00530AF0::ShowEmergencyLights(bool on)
 	bool lit = mLights != 0;
 	if (lit != on)
 	{
-		cEffectManager_00530AF0 *effects = DAT_00b43cec_00530AF0->GetEffectManager();
+		cEffectManager_00530AF0 *effects = DAT_00b43cec_00530AF0->GetLuaInterpreter();
 		if (mPulloverEffect)
 		{
 			mPulloverEffect->SetTarget(0);
@@ -173,7 +173,7 @@ void cSC4EmergencyVehicle_00530AF0::ShowEmergencyLights(bool on)
 				cRZString name("automata_pullover");
 				mPulloverEffect = effects->StartEffect(AsOccupant_00530AF0(), name, 0);
 			}
-			AttachModel_00530AF0(2, mLights.AsPPVoid());
+			LoadAuxiliaryModel_00530AF0(2, mLights.AsPPVoid());
 		}
 		else
 		{

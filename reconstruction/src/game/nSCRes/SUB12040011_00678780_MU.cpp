@@ -24,7 +24,7 @@ extern char DAT_00b024f4_00678780[];
 void __cdecl FUN_0067a660_00678780(std::vector<int> *v, std::vector<G196Str_00678780_00678780> *a, int n);
 void __cdecl FUN_0067b3b0_00678780(std::vector<int> *dst, G196Str_00678780_00678780 *src);
 #pragma code_seg(".text$00678780")
-void __stdcall G196F_00678780_00678780(std::vector<G196Str_00678780_00678780> *a, G196Obj_00678780_00678780 *o)
+void __stdcall Parse_00678780(std::vector<G196Str_00678780_00678780> *a, G196Obj_00678780_00678780 *o)
 {
     if (o->def) {
         G196E_00678780_00678780 ex;

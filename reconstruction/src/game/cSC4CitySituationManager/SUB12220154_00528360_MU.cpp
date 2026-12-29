@@ -12,8 +12,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00528360 {
 	virtual void vfn_0x00_00528360(); virtual void vfn_0x04_00528360(); virtual void vfn_0x08_00528360();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00528360 { cIGZAllocatorService_00528360 *p; ~AllocHold_00528360(); };   // 0x411870
 extern cIGZAllocatorService_00528360 *gListAllocService_00528360;   // 0xB207E4
@@ -43,8 +43,8 @@ public:
 		}
 		return gListAllocService_00528360;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00528360()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00528360()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00528360()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00528360()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -81,7 +81,7 @@ struct cISC4OccupantManager_00528360
 	virtual void GetOccupants(OccupantList_00528360 *list, Vec3_00528360 *lo, Vec3_00528360 *hi, cSC4OccupantFilterByGroupAndDistance_00528360 *filter, int maxCount);   // +0x90
 	virtual void vfn_0x94_00528360(); virtual void vfn_0x98_00528360(); virtual void vfn_0x9c_00528360();
 	virtual void vfn_0xa0_00528360(); virtual void vfn_0xa4_00528360(); virtual void vfn_0xa8_00528360(); virtual void vfn_0xac_00528360(); virtual void vfn_0xb0_00528360(); virtual void vfn_0xb4_00528360(); virtual void vfn_0xb8_00528360(); virtual void vfn_0xbc_00528360();
-	virtual void ReleaseOccupants(OccupantList_00528360 *list);   // +0xc0
+	virtual void ReleaseOccupantList(OccupantList_00528360 *list);   // +0xc0
 };
 struct cSC4View_00528360 { void GetViewFrustumBoundingBox(Vec3_00528360 *lo, Vec3_00528360 *hi); };   // 0x7F7A00
 extern cSC4View_00528360 *gView_00528360;                          // 0xB43DD8
@@ -124,7 +124,7 @@ cISC4Occupant_00528360 *cSC4CitySituationManager_00528360::FindOccupantByGroup(u
 		if (!occupants.empty())
 		{
 			result = ChooseRandomOccupant_00528360(&occupants);
-			manager_00528360->ReleaseOccupants(&occupants);
+			manager_00528360->ReleaseOccupantList(&occupants);
 		}
 	}
 	return result;

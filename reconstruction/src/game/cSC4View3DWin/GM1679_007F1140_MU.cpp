@@ -407,7 +407,7 @@ void __fastcall FUN_007eac70_007F1140(int arg1);
 void __fastcall FUN_007eaeb0_007F1140(int *arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4, int *arg5);
 /* WARNING: Heritage AFTER dead removal. Example location: s0xffffff9c : 0x007eb4e2 */ /* WARNING: Restarted to delay deadcode elimination for space: stack */ uint __fastcall FUN_007eb320_007F1140(int arg1);
 void __fastcall FUN_007eb8a0_007F1140(int arg1, int _edx, uint arg2);
-void __fastcall FUN_007eb970_007F1140(int arg1);
+void __fastcall UpdateMissionStatusPanel_007EB970_007F1140(int arg1);
 /* WARNING: Removing unreachable block (ram,0x007ebcbf) */ void __fastcall FUN_007ebb20_007F1140(int arg1);
 undefined4 __fastcall FUN_007ebd70_007F1140(int *arg1, int _edx, int *arg2, int *arg3);
 undefined4 __fastcall FUN_007ebea0_007F1140(int arg1, int _edx, int *arg2);

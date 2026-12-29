@@ -40,7 +40,7 @@ class cHW
 public:
 	virtual void s0();
 	bool Shutdown();
-	bool F4EE(int a, int b, int c, int delta);
+	bool GZOnMouseWheel(int a, int b, int c, int delta);
 };
 
 #pragma code_seg(".text$008FA329")
@@ -67,7 +67,7 @@ bool cHW::Shutdown()
 }
 
 #pragma code_seg(".text$008FA4EE")
-bool cHW::F4EE(int a, int b, int c, int delta)
+bool cHW::GZOnMouseWheel(int a, int b, int c, int delta)
 {
 	if (!((cGZWinLineInput *)this)->IsMouseCaptured())
 	{

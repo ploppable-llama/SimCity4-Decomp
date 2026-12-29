@@ -12,7 +12,7 @@ struct cGZWinIMEBase_0099425F
 	virtual void vfn_0x18_0099425F();
 	virtual void vfn_0x1c_0099425F();
 	virtual void vfn_0x20_0099425F();
-	virtual void SetTextColor_0099425F(int which, uint32_t color);
+	virtual void SetCompositionFontColor_0099425F(int which, uint32_t color);
 	int pad_0x04;
 };
 struct cGZWinDrawColors_0099425F
@@ -125,7 +125,7 @@ struct cGZWinDrawColors_0099425F
 	virtual void vfn_0x1a4_0099425F();
 	virtual void SetBackgroundColor_0099425F(uint32_t color);
 	virtual void vfn_0x1ac_0099425F();
-	virtual uint32_t MakeColor(int r, int g, int b);
+	virtual uint32_t MakeFillColor(int r, int g, int b);
 	char pad_0x0c[0xd4];
 };
 struct cGZWinColorTable_0099425F
@@ -172,19 +172,19 @@ struct cGZWinIMEComposition_0099425F : cGZWinIMEBase_0099425F, cGZWinDrawColors_
 void cGZWinIMEComposition_0099425F::SetWindowColors()
 {
 	uint32_t color;
-	SetTextColor_0099425F(0, MakeColor(0, 0, 0));
-	SetTextColor_0099425F(1, MakeColor(0xff, 0xff, 0xff));
-	SetTextColor_0099425F(2, MakeColor(0, 0, 0));
-	SetTextColor_0099425F(3, MakeColor(0xff, 0xff, 0xff));
-	SetTextColor_0099425F(4, MakeColor(0, 0, 0));
-	SetTextColor_0099425F(5, MakeColor(0xff, 0xff, 0xff));
-	SetTextColor_0099425F(6, MakeColor(0xff, 0, 0));
-	SetTextColor_0099425F(7, MakeColor(0x80, 0x80, 0x80));
-	textColor = MakeColor(0xff, 0xff, 0xff);
-	backColor = MakeColor(0, 0, 0);
-	backColor2 = MakeColor(0, 0, 0);
-	selColor = MakeColor(0xc0, 0, 0);
-	SetBackgroundColor_0099425F(MakeColor(0xff, 0xff, 0xff));
+	SetCompositionFontColor_0099425F(0, MakeFillColor(0, 0, 0));
+	SetCompositionFontColor_0099425F(1, MakeFillColor(0xff, 0xff, 0xff));
+	SetCompositionFontColor_0099425F(2, MakeFillColor(0, 0, 0));
+	SetCompositionFontColor_0099425F(3, MakeFillColor(0xff, 0xff, 0xff));
+	SetCompositionFontColor_0099425F(4, MakeFillColor(0, 0, 0));
+	SetCompositionFontColor_0099425F(5, MakeFillColor(0xff, 0xff, 0xff));
+	SetCompositionFontColor_0099425F(6, MakeFillColor(0xff, 0, 0));
+	SetCompositionFontColor_0099425F(7, MakeFillColor(0x80, 0x80, 0x80));
+	textColor = MakeFillColor(0xff, 0xff, 0xff);
+	backColor = MakeFillColor(0, 0, 0);
+	backColor2 = MakeFillColor(0, 0, 0);
+	selColor = MakeFillColor(0xc0, 0, 0);
+	SetBackgroundColor_0099425F(MakeFillColor(0xff, 0xff, 0xff));
 	if (colors)
 	{
 		colors->GetTableColor(0, &color);

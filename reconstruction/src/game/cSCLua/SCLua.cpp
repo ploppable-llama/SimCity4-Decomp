@@ -53,15 +53,15 @@ class cLuaHost;
 class cSCLua : public cIGZUnknown
 {
 public:
-	virtual cLuaHost * GetHost();   // slot 3
+	virtual cLuaHost * GetLua();   // slot 3
 	virtual void V04();   // slot 4
 	virtual void V05();   // slot 5
 	virtual void SetAux(int v);   // slot 6
-	virtual bool Attach(cLuaHost *host, lua_State *state, int t);   // slot 7
-	virtual bool Detach();   // slot 8
-	virtual void Yield(int n);   // slot 9
+	virtual bool OnCreate(cLuaHost *host, lua_State *state, int t);   // slot 7
+	virtual bool OnDestroy();   // slot 8
+	virtual void Pause(int n);   // slot 9
 	virtual void V10();   // slot 10
-	virtual bool IsAttached();   // slot 11
+	virtual bool IsValid();   // slot 11
 	virtual bool V12();   // slot 12
 	virtual int V13();   // slot 13
 	virtual int GetTop();   // slot 14
@@ -71,8 +71,8 @@ public:
 	virtual void Insert(int idx);   // slot 18
 	virtual void Pop(int n);   // slot 19
 	virtual void Replace(int idx);   // slot 20
-	virtual void XMove(lua_State *to, int n);   // slot 21
-	virtual bool CheckStack(int n);   // slot 22
+	virtual void Move(lua_State *to, int n);   // slot 21
+	virtual bool GrowStack(int n);   // slot 22
 	virtual int Type(int idx);   // slot 23
 	virtual const char * TypeName(int tp);   // slot 24
 	virtual bool IsNumber(int idx);   // slot 25
@@ -89,8 +89,8 @@ public:
 	virtual bool Equal(int a, int b);   // slot 36
 	virtual bool RawEqual(int a, int b);   // slot 37
 	virtual bool LessThan(int a, int b);   // slot 38
-	virtual int ToSint32(int idx);   // slot 39
-	virtual int ToUint32(int idx);   // slot 40
+	virtual int ToUint32(int idx);   // slot 39
+	virtual int ToSint32(int idx);   // slot 40
 	virtual double ToNumber(int idx);   // slot 41
 	virtual bool ToBoolean(int idx);   // slot 42
 	virtual const char * ToString(int idx);   // slot 43
@@ -106,19 +106,19 @@ public:
 	virtual void PushBoolean(bool b);   // slot 53
 	virtual void PushLightUserData(void *p);   // slot 54
 	virtual void * NewUserData(size_t sz);   // slot 55
-	virtual void NewTable();   // slot 56
+	virtual void PushNewTable();   // slot 56
 	virtual void GetTable(int idx);   // slot 57
 	virtual void RawGet(int idx);   // slot 58
 	virtual void RawGetI(int idx, int n);   // slot 59
-	virtual void GetFenv(int idx);   // slot 60
-	virtual int GetMetatable(int idx);   // slot 61
-	virtual void PushRegistry();   // slot 62
-	virtual void PushGlobals();   // slot 63
+	virtual void GetFunctionEnvironment(int idx);   // slot 60
+	virtual int GetMetaTable(int idx);   // slot 61
+	virtual void GetRegistryTable();   // slot 62
+	virtual void GetGlobalTable();   // slot 63
 	virtual void SetTable(int idx);   // slot 64
 	virtual void RawSet(int idx);   // slot 65
 	virtual void RawSetI(int idx, int n);   // slot 66
-	virtual void SetFenv(int idx);   // slot 67
-	virtual void SetMetatable(int idx);   // slot 68
+	virtual void SetFunctionEnvironment(int idx);   // slot 67
+	virtual void SetMetaTable(int idx);   // slot 68
 	virtual void Call(int nargs, int nresults);   // slot 69
 	virtual int CallProtected(int nargs, int nresults, int errfunc, bool reset);   // slot 70
 	virtual int DoFile(const char *name);   // slot 71
@@ -132,7 +132,7 @@ public:
 	virtual int Next(int idx);   // slot 79
 	virtual void Concat(int n);   // slot 80
 	virtual void Register(lua_CFunction fn, const char *name);   // slot 81
-	virtual int UpvalueIndex(int n);   // slot 82
+	virtual int GetUpValueIndex(int n);   // slot 82
 	virtual int Ref();   // slot 83
 	virtual void GetRef(int ref);   // slot 84
 	virtual void Unref(int ref);   // slot 85
@@ -203,7 +203,7 @@ class cISCLua : public cIGZUnknown
 public:
 	virtual bool Open(int n) = 0;   // slot 3
 	virtual bool Close() = 0;   // slot 4
-	virtual cLuaAux *AsLuaAux() = 0;   // slot 5
+	virtual cLuaAux *AsIGZLua5() = 0;   // slot 5
 	virtual int GetTop() = 0;   // slot 6
 	virtual void SetTop(int idx) = 0;   // slot 7
 	virtual void PushValue(int idx) = 0;   // slot 8
@@ -219,8 +219,8 @@ public:
 	virtual bool IsBoolean(int idx) = 0;   // slot 18
 	virtual bool Equal(int a, int b) = 0;   // slot 19
 	virtual bool LessThan(int a, int b) = 0;   // slot 20
-	virtual int ToSint32(int idx) = 0;   // slot 21
-	virtual int ToUint32(int idx) = 0;   // slot 22
+	virtual int ToUint32(int idx) = 0;   // slot 21
+	virtual int ToSint32(int idx) = 0;   // slot 22
 	virtual double ToNumber(int idx) = 0;   // slot 23
 	virtual const char *ToString(int idx) = 0;   // slot 24
 	virtual size_t Strlen(int idx) = 0;   // slot 25
@@ -239,10 +239,10 @@ public:
 	virtual void GetTable(int idx) = 0;   // slot 38
 	virtual void RawGet(int idx) = 0;   // slot 39
 	virtual void RawGetI(int idx, int n) = 0;   // slot 40
-	virtual void PushGlobalTable() = 0;   // slot 41
+	virtual void GetGlobals() = 0;   // slot 41
 	virtual void V89(int a, const char *b) = 0;   // slot 42
 	virtual void GetRef(int ref) = 0;   // slot 43
-	virtual void PushNewTable() = 0;   // slot 44
+	virtual void NewTable() = 0;   // slot 44
 	virtual void SetGlobal(const char *name) = 0;   // slot 45
 	virtual void SetTable(int idx) = 0;   // slot 46
 	virtual void RawSet(int idx) = 0;   // slot 47
@@ -250,7 +250,7 @@ public:
 	virtual void V90(int a, const char *b) = 0;   // slot 49
 	virtual int vfn_0xC8(int a) = 0;   // slot 50
 	virtual int vfn_0xCC(int a, int b) = 0;   // slot 51
-	virtual void CallFunction(int nargs, int nresults) = 0;   // slot 52
+	virtual void RawCall(int nargs, int nresults) = 0;   // slot 52
 	virtual int DoFile(const char *name) = 0;   // slot 53
 	virtual int DoString(const char *str) = 0;   // slot 54
 	virtual int DoBuffer(const char *buf, size_t sz, const char *name) = 0;   // slot 55
@@ -294,7 +294,7 @@ public:
 	virtual uint32_t AddRef();   // 0x00424B60
 	virtual uint32_t Release();   // 0x00424B70
 	virtual cSCLua *AsSCLua();
-	virtual cLuaAux *AsLuaAux();
+	virtual cLuaAux *AsIGZLua5();
 	virtual bool Open(int n);
 	virtual bool Close();
 	virtual int GetTop();
@@ -312,8 +312,8 @@ public:
 	virtual int V88(int a);
 	virtual bool Equal(int a, int b);
 	virtual bool LessThan(int a, int b);
-	virtual int ToSint32(int idx);
 	virtual int ToUint32(int idx);
+	virtual int ToSint32(int idx);
 	virtual double ToNumber(int idx);
 	virtual const char *ToString(int idx);
 	virtual size_t Strlen(int idx);
@@ -332,16 +332,16 @@ public:
 	virtual void GetTable(int idx);
 	virtual void RawGet(int idx);
 	virtual void RawGetI(int idx, int n);
-	virtual void PushGlobalTable();
+	virtual void GetGlobals();
 	virtual void V89(int a, const char *b);
 	virtual void GetRef(int ref);
-	virtual void PushNewTable();
+	virtual void NewTable();
 	virtual void SetGlobal(const char *name);
 	virtual void SetTable(int idx);
 	virtual void RawSet(int idx);
 	virtual void RawSetI(int idx, int n);
 	virtual void V90(int a, const char *b);
-	virtual void CallFunction(int nargs, int nresults);
+	virtual void RawCall(int nargs, int nresults);
 	virtual int DoFile(const char *name);
 	virtual int DoString(const char *str);
 	virtual int DoBuffer(const char *buf, size_t sz, const char *name);
@@ -417,7 +417,7 @@ cSCLua *cSC4LuaHost::AsSCLua()
 }
 
 #pragma code_seg(".text$00880A50")
-cLuaAux *cSC4LuaHost::AsLuaAux()
+cLuaAux *cSC4LuaHost::AsIGZLua5()
 {
 	return this;
 }

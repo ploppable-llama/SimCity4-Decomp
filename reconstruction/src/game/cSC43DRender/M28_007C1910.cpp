@@ -46,7 +46,7 @@ undefined4 __fastcall FUN_007c2c70(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007c2cd0(int arg1);
 undefined4 __fastcall FUN_007c2ce0(int *arg1);
 int FUN_007c2d50(...);
-void __fastcall FUN_007c2db0(int arg1, int _edx, int *arg2);
+void __fastcall GetStatsString2_007C2DB0(int arg1, int _edx, int *arg2);
 void  FUN_007c2e10();
 void __fastcall FUN_007c2e50(undefined4 *arg1, int _edx, undefined4 arg2, undefined1 arg3, undefined1 arg4, undefined4 *arg5, undefined4 *arg6);
 int FUN_007c2eb0(...);
@@ -100,7 +100,7 @@ int FUN_007f8390(...);
 int FUN_007f83f0(...);
 int FUN_007ff070(...);
 int FUN_007ff080(...);
-int FUN_007ff120(...);
+int GetFloraSimulator_007FF120(...);
 int FUN_007ff3c0(...);
 int FUN_00800340(...);
 int FUN_0090bc54(...);
@@ -240,7 +240,7 @@ undefined1 __fastcall FUN_007c2c30(int arg1)
 }
 
 #pragma code_seg(".text$007C2DB0")
-void __fastcall FUN_007c2db0(int arg1, int _edx, int *arg2)
+void __fastcall GetStatsString2_007C2DB0(int arg1, int _edx, int *arg2)
 {
   (**(code **)(*arg2 + 0x6c))
             (arg2,"QGT:%u MST:%u MTC:%u, MC1:%u MDC:%u AIT:%u AMT:%u ART:%u TPT%u MPT:%u",

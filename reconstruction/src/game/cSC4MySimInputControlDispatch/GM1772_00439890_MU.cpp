@@ -252,9 +252,9 @@ class cISC4Occupant_00439C90 : public cIGZUnknown
 public:
     virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual int GetHighlightType();
+    virtual int GetType();
     V4(2) V4(3) V4(4)
-    virtual cIGZUnknown *GetOwner();
+    virtual cIGZUnknown *GetOrCreatePlaceableObject();
 };
 class cISC4ModelInstance_00439C90
 {
@@ -358,7 +358,7 @@ bool cSC4MySimInputControlDispatch_00439C90::OnMouseMove(int x, int y, uint32_t 
             }
             else if (reinterpret_cast<cSC4MySimInputControlDispatch *>(this)->PickOccupant(x, y, reinterpret_cast<cISC4PylonOccupant **>(&occupant.p)))
             {
-                if (occupant->GetHighlightType())
+                if (occupant->GetType())
                 {
                     SetHoverOccupant(occupant);
                     SetCursor(0x13b138d0);

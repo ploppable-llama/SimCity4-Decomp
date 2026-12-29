@@ -122,7 +122,7 @@ public:
 	virtual bool HasData(const cRZString &key);         // slot 13  0x008FD145
 	virtual bool HasName(const cRZString &key);         // slot 14  0x008FD1B4
 	virtual void V15();
-	virtual void V16();
+	virtual void GetCachedDataAsFile();
 	virtual bool GetEntryPtr(const cRZString &key, sCacheEntry **out);   // slot 17  0x008FC5B3
 	virtual bool Lookup(const cRZString &key, sCacheEntry *out);         // slot 18  0x008FD227
 

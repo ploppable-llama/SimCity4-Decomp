@@ -175,7 +175,7 @@ public:
 	virtual void vfn_0x7c_0076D3D0();
 	virtual void vfn_0x80_0076D3D0();
 	virtual void vfn_0x84_0076D3D0();
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);   // 0x88
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue);   // 0x88
 };
 class cIGZWin
 {
@@ -787,7 +787,7 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 		mpGraph->SetArea(area);
 		mpWindow->ChildAdd(mpGraph);
 
-		uint32_t textColor = RZGetGraphicSystem()->MakeColor(0x3f, 0x49, 0x67);
+		uint32_t textColor = RZGetGraphicSystem()->ConvertRGBValueToNative(0x3f, 0x49, 0x67);
 		cIGZFont_0076D3D0* titleFont = RZGetFontSystem_0076D3D0()->GetFont(0xe9c86b5f);
 		cIGZFont_0076D3D0* labelFont = RZGetFontSystem_0076D3D0()->GetFont(0xe9c86b6e);
 		mpGraph->SetTitleFont(titleFont, textColor);
@@ -795,12 +795,12 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 		mpGraph->SetLabelFont(1, labelFont, textColor);
 		mpGraph->SetAxisTitleFont(0, labelFont, textColor);
 		mpGraph->SetAxisTitleFont(1, labelFont, textColor);
-		uint32_t gridColor = RZGetGraphicSystem()->MakeColor(0xaa, 0xbb, 0xc3);
+		uint32_t gridColor = RZGetGraphicSystem()->ConvertRGBValueToNative(0xaa, 0xbb, 0xc3);
 		mpGraph->axes_0x10(0);
-		mpGraph->SetBackgroundColor(RZGetGraphicSystem()->MakeColor(0xda, 0xe0, 0xe5));
+		mpGraph->SetBackgroundColor(RZGetGraphicSystem()->ConvertRGBValueToNative(0xda, 0xe0, 0xe5));
 		mpGraph->axes_0x20(1, 1);
-		mpGraph->axes_0x24(RZGetGraphicSystem()->MakeColor(0xae, 0xbf, 0xc0));
-		mpGraph->axes_0x28(RZGetGraphicSystem()->MakeColor(0xef, 0xf3, 0xf7));
+		mpGraph->axes_0x24(RZGetGraphicSystem()->ConvertRGBValueToNative(0xae, 0xbf, 0xc0));
+		mpGraph->axes_0x28(RZGetGraphicSystem()->ConvertRGBValueToNative(0xef, 0xf3, 0xf7));
 		mpGraph->SetBorderColor(gridColor);
 		mpGraph->SetGridColor(gridColor);
 		mpGraph->axes_0x78(0, 1);
@@ -895,7 +895,7 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 					box->field_0x24 = true;
 					box->borderWidth = 1;
 					box->borderColor = gridColor;
-					box->fillColor = RZGetGraphicSystem()->MakeColor(series.red, series.green, series.blue);
+					box->fillColor = RZGetGraphicSystem()->ConvertRGBValueToNative(series.red, series.green, series.blue);
 					text->text = series.name;
 					text->area.left = box->area.right + 4;
 					text->area.right = area.Width() - 4;
@@ -906,7 +906,7 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 					text->field_0x30 = false;
 					text->field_0x38 = false;
 					text->SetFont(legendFont, 0x80000000);
-					text->color = RZGetGraphicSystem()->MakeColor(0x3f, 0x49, 0x67);
+					text->color = RZGetGraphicSystem()->ConvertRGBValueToNative(0x3f, 0x49, 0x67);
 					y += text->area.Height() + 4;
 				}
 				mMaximum = -FLT_MAX;
@@ -990,7 +990,7 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 					green = 0xbb;
 					blue = 0xc3;
 				}
-				graph->SetFillColor(RZGetGraphicSystem()->MakeColor(red, green, blue), line);
+				graph->SetFillColor(RZGetGraphicSystem()->ConvertRGBValueToNative(red, green, blue), line);
 				if (lineColors && line * 3 < lineColors->GetPropertyValue()->GetCount())
 				{
 					red = lineColors->GetPropertyValue()->RefUint8()[line * 3];
@@ -1003,7 +1003,7 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 					green = 0x71;
 					blue = 0x76;
 				}
-				graph->SetLineColor(RZGetGraphicSystem()->MakeColor(red, green, blue), line);
+				graph->SetLineColor(RZGetGraphicSystem()->ConvertRGBValueToNative(red, green, blue), line);
 			}
 			mMaximum = -FLT_MAX;
 			mMinimum = FLT_MAX;

@@ -80,7 +80,7 @@ struct TS_00666D00_00666D00 : Win {
     char pad_0x4[0xd8 - 4];
     IEdit_00666D00* prop;
     IEdit_00666D00* editor;
-    char FUN_00666d00(uint id);
+    char doButtonPress(uint id);
     char FUN_00667320_00666D00();
     char FUN_0099bc31_00666D00();
     char FUN_0099c2c3_00666D00();
@@ -109,7 +109,7 @@ struct TS_00666D00_00666D00 : Win {
     break; }
 
 #pragma code_seg(".text$00666D00")
-char TS_00666D00_00666D00::FUN_00666d00(uint id)
+char TS_00666D00_00666D00::doButtonPress(uint id)
 {
     switch (id) {
     case 0x26c10a3c:

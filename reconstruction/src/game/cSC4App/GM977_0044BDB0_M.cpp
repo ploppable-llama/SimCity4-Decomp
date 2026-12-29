@@ -18,9 +18,9 @@ void __cdecl FUN_0090ffb1(void*, int, unsigned);
 void* __cdecl FUN_0090cf54(unsigned);
 void __cdecl FUN_0090cf63(void*);
 char __cdecl FUN_0091a1a6(RZS*);
-struct App { VS16 VS4 VS4 VS4 VS1 VS1 VS1 virtual void GetPath(RZS*); char pad_u3[0x3a0]; Prefs* m3a4; void FUN_0044bdb0(); };
+struct App { VS16 VS4 VS4 VS4 VS1 VS1 VS1 virtual void GetPath(RZS*); char pad_u3[0x3a0]; Prefs* m3a4; void SavePreferences(); };
 #pragma code_seg(".text$0044BDB0")
-void App::FUN_0044bdb0()
+void App::SavePreferences()
 {
     PF* pf;
     void* m = FUN_005e55e0(0x1c8);

@@ -258,7 +258,7 @@ undefined4 __fastcall FUN_00522860(int param_1, int _edx, int param_2, int param
 char __fastcall FUN_00522f30(int *param_1);
 /* WARNING: Removing unreachable block (ram,0x005239de) */ char __fastcall FUN_00523500(int *param_1);
 undefined1 __fastcall FUN_00523b10(int param_1);
-undefined4 __fastcall FUN_00523c80(int param_1);
+undefined4 __fastcall Init_00523C80(int param_1);
 undefined4 * __fastcall FUN_00523f60(undefined4 *param_1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_00523ff0(float *param_1, float *param_2);
 undefined4 * __fastcall FUN_00524360(undefined4 *param_1);
@@ -278,7 +278,7 @@ void __fastcall FUN_00525430(int param_1, int _edx, undefined4 param_2, int para
 undefined4  FUN_00525550(undefined4 param_1, undefined4 param_2, undefined4 param_3, int *param_4);
 undefined4 __fastcall FUN_005256e0(int param_1);
 void __fastcall FUN_00525800(int param_1, int _edx, int *param_2);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ char  FUN_00525bc0(undefined4 *param_1);
+/* WARNING: Restarted to delay deadcode elimination for space: stack */ char  IsSituationAvailable_00525BC0(undefined4 *param_1);
 char  FUN_00525cb0();
 uint FUN_00408420();
 uint FUN_00408a70();

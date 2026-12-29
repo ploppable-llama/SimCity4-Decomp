@@ -80,7 +80,7 @@ public:
 	virtual void GetLocation(int &x, int &z);       // +0x54
 	virtual void vfn_0x58_0070FEF0(); virtual void vfn_0x5c_0070FEF0(); virtual void vfn_0x60_0070FEF0(); virtual void vfn_0x64_0070FEF0();
 	virtual void vfn_0x68_0070FEF0(); virtual void vfn_0x6c_0070FEF0();
-	virtual bool IsActive();                        // +0x70
+	virtual bool HasRoadAccess();                        // +0x70
 	virtual void vfn_0x74_0070FEF0(); virtual void vfn_0x78_0070FEF0();
 	virtual int GetType();                          // +0x7c
 	virtual void vfn_0x80_0070FEF0(); virtual void vfn_0x84_0070FEF0(); virtual void vfn_0x88_0070FEF0(); virtual void vfn_0x8c_0070FEF0();
@@ -90,7 +90,7 @@ public:
 	virtual void vfn_0xc0_0070FEF0(); virtual void vfn_0xc4_0070FEF0(); virtual void vfn_0xc8_0070FEF0(); virtual void vfn_0xcc_0070FEF0();
 	virtual void vfn_0xd0_0070FEF0(); virtual void vfn_0xd4_0070FEF0(); virtual void vfn_0xd8_0070FEF0(); virtual void vfn_0xdc_0070FEF0();
 	virtual void vfn_0xe0_0070FEF0(); virtual void vfn_0xe4_0070FEF0(); virtual void vfn_0xe8_0070FEF0();
-	virtual cISC4Lot_0070FEF0 *GetParentLot();               // +0xec
+	virtual cISC4Lot_0070FEF0 *GetTravelDesignate();               // +0xec
 };
 class cISC4LotManager_0070FEF0
 {
@@ -184,10 +184,10 @@ bool cSC4TrafficSimulator_0070FEF0::SpreadLotValues(const cDeadline_0070FEF0 &li
 		currentX = x;
 		currentZ = z;
 		int type = lot->GetType();
-		if ((type == 9 || type == 8) && !lot->IsActive())
+		if ((type == 9 || type == 8) && !lot->HasRoadAccess())
 		{
 			uint8_t value = 0;
-			cISC4Lot_0070FEF0 *parent = lot->GetParentLot();
+			cISC4Lot_0070FEF0 *parent = lot->GetTravelDesignate();
 			if (parent)
 			{
 				int parentX, parentZ;
@@ -211,7 +211,7 @@ bool cSC4TrafficSimulator_0070FEF0::SpreadLotValues(const cDeadline_0070FEF0 &li
 						cISC4Lot_0070FEF0 *other = lotManager->GetLot(otherX, otherZ, false);
 						if (other && other->GetType() == type)
 						{
-							if (other == lot || !other->IsActive())
+							if (other == lot || !other->HasRoadAccess())
 								continue;
 							value = grid[otherX][otherZ];
 							break;

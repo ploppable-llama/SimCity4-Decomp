@@ -28,7 +28,7 @@ public:
 	virtual void vfn_0xc8_007D6320(); virtual void vfn_0xcc_007D6320(); virtual void vfn_0xd0_007D6320(); virtual void vfn_0xd4_007D6320(); virtual void vfn_0xd8_007D6320();
 	virtual void vfn_0xdc_007D6320(); virtual void vfn_0xe0_007D6320(); virtual void vfn_0xe4_007D6320(); virtual void vfn_0xe8_007D6320(); virtual void vfn_0xec_007D6320();
 	virtual void vfn_0xf0_007D6320(); virtual void vfn_0xf4_007D6320(); virtual void vfn_0xf8_007D6320(); virtual void vfn_0xfc_007D6320();
-	virtual void GetDeviceInfo(sDeviceInfo_007D6320 *info);        // +0x100, name inferred
+	virtual void GetVideoModeInfo(sDeviceInfo_007D6320 *info);        // +0x100, name inferred
 };
 // the game's vector takes the resize value by reference (0x007D5EB0)
 template <class T> class cGameVector_007D6320 : public std::vector<T>
@@ -99,7 +99,7 @@ void SC4DrawContext_007D6320::Init()
 	if (!mInitialized)
 	{
 		sDeviceInfo_007D6320 info;
-		mDriver->GetDeviceInfo(&info);
+		mDriver->GetVideoModeInfo(&info);
 		field_0x78 = info.field_0x29;
 		field_0x79 = info.field_0x2a;
 		mStageCount = info.textureStageCount;

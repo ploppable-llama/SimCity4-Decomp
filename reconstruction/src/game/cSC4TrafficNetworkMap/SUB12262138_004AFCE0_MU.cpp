@@ -23,7 +23,7 @@ class cISC4City_004AFCE0
 public:
 	VFN4_004AFCE0(0x0) VFN4_004AFCE0(0x1) VFN4_004AFCE0(0x2) VFN4_004AFCE0(0x3) VFN4_004AFCE0(0x4) VFN4_004AFCE0(0x5) VFN4_004AFCE0(0x6) VFN4_004AFCE0(0x7)
 	virtual void vfn_0x80_004AFCE0();
-	virtual void *GetOccupantManager();                   // +0x84
+	virtual void *GetLotManager();                   // +0x84
 };
 extern cISC4City_004AFCE0 *DAT_00b43cec_004AFCE0;   // 0xB43CEC
 
@@ -55,7 +55,7 @@ void cSC4TrafficNetworkMap_004AFCE0::UpdateRoadNeighborInfo(cISC4Occupant_004AFC
 
 	cCellRect_004AFCE0 cells;
 	occupant->AsNetworkOccupant()->GetCells(cells);
-	if (DAT_00b43cec_004AFCE0->GetOccupantManager())
+	if (DAT_00b43cec_004AFCE0->GetLotManager())
 	{
 		bool found;
 		int x, z;

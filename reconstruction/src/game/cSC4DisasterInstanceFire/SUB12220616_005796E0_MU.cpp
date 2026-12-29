@@ -20,7 +20,7 @@ struct cISC4Occupant_005796E0
 {
 	virtual void vfn_0x00_005796E0(); virtual void vfn_0x04_005796E0(); virtual void vfn_0x08_005796E0(); virtual void vfn_0x0c_005796E0(); virtual void vfn_0x10_005796E0();
 	virtual void vfn_0x14_005796E0();
-	virtual void *GetProperties();                    // +0x18
+	virtual void *AsPropertyHolder();                    // +0x18
 	virtual uint32_t GetType();                       // +0x1c
 	virtual void GetPosition(cS3DVector3_005796E0 *out);       // +0x20
 };
@@ -37,7 +37,7 @@ struct cISC4EffectsManager_005796E0
 {
 	virtual void vfn_0x00_005796E0(); virtual void vfn_0x04_005796E0(); virtual void vfn_0x08_005796E0(); virtual void vfn_0x0c_005796E0(); virtual void vfn_0x10_005796E0();
 	virtual void vfn_0x14_005796E0(); virtual void vfn_0x18();
-	virtual bool CreateEffect(const char *name, cISC4Effect_005796E0 **out);   // +0x1c
+	virtual bool CreateVisualEffect(const char *name, cISC4Effect_005796E0 **out);   // +0x1c
 };
 struct cBurnedOccupantList_005796E0                            // TODO(layout): sub-object of the fire instance at +8
 {
@@ -51,7 +51,7 @@ struct cISC4Lot_005796E0
 	virtual void vfn_0x00_005796E0(); virtual void vfn_0x04_005796E0(); virtual void vfn_0x08_005796E0(); virtual void vfn_0x0c_005796E0(); virtual void vfn_0x10_005796E0();
 	virtual void vfn_0x14_005796E0(); virtual void vfn_0x18(); virtual void vfn_0x1c_005796E0(); virtual void vfn_0x20_005796E0(); virtual void vfn_0x24_005796E0();
 	virtual void vfn_0x28_005796E0(); virtual void vfn_0x2c_005796E0(); virtual void vfn_0x30_005796E0(); virtual void vfn_0x34_005796E0();
-	virtual void GetBounds(tCellRect_005796E0 *out);           // +0x38
+	virtual void GetBoundingRect(tCellRect_005796E0 *out);           // +0x38
 };
 struct cISC4LotManager_005796E0
 {
@@ -158,7 +158,7 @@ void cSC4DisasterInstanceFire_005796E0::ToastOccupant(cISC4Occupant_005796E0 *oc
     if (effectName)
     {
         cISC4Effect_005796E0 *effect = 0;
-        DAT_00b43d1c_005796E0->CreateEffect(effectName, &effect);
+        DAT_00b43d1c_005796E0->CreateVisualEffect(effectName, &effect);
         if (effect)
         {
             if (effect->AttachTo(occupant))
@@ -172,7 +172,7 @@ void cSC4DisasterInstanceFire_005796E0::ToastOccupant(cISC4Occupant_005796E0 *oc
         }
     }
     bool keepBurned = false;
-    FUN_005fd390_005796E0(occupant->GetProperties(), 0x69dbebe1, &keepBurned);
+    FUN_005fd390_005796E0(occupant->AsPropertyHolder(), 0x69dbebe1, &keepBurned);
     if (keepBurned)
     {
         burnedOccupants.Add(occupant);
@@ -183,7 +183,7 @@ void cSC4DisasterInstanceFire_005796E0::ToastOccupant(cISC4Occupant_005796E0 *oc
         cS3DVector3_005796E0 position(DAT_00b22b50_005796E0, DAT_00b22b50_005796E0, DAT_00b22b50_005796E0);
         occupant->GetPosition(&position);
         cISC4Effect_005796E0 *effect = 0;
-        if (DAT_00b43d1c_005796E0->CreateEffect("fire_flora_scorch", &effect))
+        if (DAT_00b43d1c_005796E0->CreateVisualEffect("fire_flora_scorch", &effect))
         {
             tEffectTransform_005796E0 transform;
             transform.rotation[0][0] = 1.0f;
@@ -212,7 +212,7 @@ void cSC4DisasterInstanceFire_005796E0::ToastOccupant(cISC4Occupant_005796E0 *oc
     {
         if (type == 0x278128a0 || type == 0xa823821e)
         {
-            void *properties = occupant->GetProperties();
+            void *properties = occupant->AsPropertyHolder();
             uint32_t flags = 0;
             FUN_005fd480_005796E0(properties, 0x6a43150f, &flags);
             bool burnsLot = true;
@@ -224,7 +224,7 @@ void cSC4DisasterInstanceFire_005796E0::ToastOccupant(cISC4Occupant_005796E0 *oc
             if (burnsLot && (lot = DAT_00b43d08_005796E0->GetOccupantLot(occupant)) != 0)
             {
                 tCellRect_005796E0 bounds;
-                lot->GetBounds(&bounds);
+                lot->GetBoundingRect(&bounds);
                 cSC4CellRegion_005796E0 region(&bounds, 1);
                 cS3DVector3_005796E0 result;
                 DAT_00b43d00_005796E0->vfn_0x18(1, &region, 0, flags ? flags | 0x300 : 0x300, 0, 0, &result, 0, 0, 0, 0);

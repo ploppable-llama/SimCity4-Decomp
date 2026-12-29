@@ -1,0 +1,22 @@
+# How often a name in each situation is right. Written by `python tools/name_evidence.py measure --write`; docs/name-evidence.md
+situation	right	cases	classes	low	high
+interface header only	12	12	12	100	100
+one Mac pairing and header	178	180	62	96	100
+both Mac pairings	442	451	114	96	100
+archive pair	661	682	274	94	99
+unique text or constant	61	64	31	88	100
+similar body	209	220	50	92	98
+calls or slot order, class fits neighbours	19	20	7	90	100
+Mac pairing and Lua name	39	42	6	84	100
+similar body, class fits neighbours	19	21	4	0	100
+weak Mac pairing, class does not fit neighbours	16	18	3	87	100
+archive pair, other name proposed	35	42	18	55	100
+calls or slot order	119	151	48	70	86
+archive, by position only	8	12	6	48	100
+contradicted by the executable	2	3	3	0	100
+archive pair of a later round	50	82	39	41	81
+pops 4 bytes more than the arguments	4	12	11	9	58
+weak Mac pairing, other name proposed	10	34	14	7	56
+arguments do not fit	4	32	17	0	41
+interface header, other name proposed	0	1	1	0	0
+unique text or constant, something against	0	1	1	0	0

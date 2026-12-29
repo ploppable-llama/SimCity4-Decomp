@@ -151,10 +151,10 @@ struct G57_0066B160 {
  virtual void d149();
  virtual void d150();
  virtual bool V(int a);
- bool Q0066B160(unsigned id, int a);
+ bool GZOnCommand(unsigned id, int a);
 };
 #pragma code_seg(".text$0066B160")
-bool G57_0066B160::Q0066B160(unsigned id, int a)
+bool G57_0066B160::GZOnCommand(unsigned id, int a)
 {
  bool r = false;
  if (id == 0x287259f6) r = V(a);

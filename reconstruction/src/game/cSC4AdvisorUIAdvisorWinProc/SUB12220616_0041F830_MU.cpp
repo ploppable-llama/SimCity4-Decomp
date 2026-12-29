@@ -17,7 +17,7 @@ class cIGZWin : public cIGZUnknown                    // slot names are guesses
 public:
 	virtual cIGZWin *AsIGZWin() = 0;                  // +0x0c
 	SLOT4_0041F830(0x1) SLOT_0041F830(0x20) SLOT_0041F830(0x24) SLOT_0041F830(0x28)
-	virtual cIGZWin *GetMainWindow() = 0;             // +0x2c
+	virtual cIGZWin *GetParentWin() = 0;             // +0x2c
 	SLOT4_0041F830(0x3) SLOT4_0041F830(0x4) SLOT4_0041F830(0x5) SLOT4_0041F830(0x6) SLOT4_0041F830(0x7) SLOT_0041F830(0x80) SLOT_0041F830(0x84) SLOT_0041F830(0x88)
 	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id) = 0;   // +0x8c
 	SLOT4_0041F830(0x9) SLOT4_0041F830(0xa) SLOT4_0041F830(0xb) SLOT4_0041F830(0xc) SLOT4_0041F830(0xd) SLOT4_0041F830(0xe) SLOT4_0041F830(0xf) SLOT4_0041F830(0x10) SLOT4_0041F830(0x11) SLOT4_0041F830(0x12) SLOT4_0041F830(0x13) SLOT4_0041F830(0x14) SLOT_0041F830(0x150) SLOT_0041F830(0x154)
@@ -63,7 +63,7 @@ bool cSC4AdvisorUIAdvisorWinProc_0041F830::DoWinProcMessage(cIGZWin *window, cGZ
 			cIGZWin *target = mainWindow->AsIGZWin();
 			cRZString text;
 			SetVisible_0041F830(true);
-			cIGZWin *root = target->GetMainWindow();
+			cIGZWin *root = target->GetParentWin();
 			root->GetChildWindowFromIDRecursive(0xca19dd28)->SetNotificationTarget(target);
 			root->GetChildWindowFromIDRecursive(0x2a84b45a)->SetNotificationTarget(target);
 			root->GetChildWindowFromIDRecursive(0x8a15efe6)->SetNotificationTarget(target);

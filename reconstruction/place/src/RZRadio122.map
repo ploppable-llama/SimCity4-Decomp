@@ -47,7 +47,7 @@ R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z
-R ?SetMessageServer@cRZRadio@@UAEXPAVcMsgServer@@@Z
+R ?SetSoundSystem@cRZRadio@@UAEXPAVcMsgServer@@@Z
 R ?GetRadioSound@cRZRadio@@UAEPAVcRadioSound@@XZ
 R ?GetVolume@cRZRadio@@UAEHXZ
 R ?SetOnDemandState@cRZRadio@@UAEX_N@Z

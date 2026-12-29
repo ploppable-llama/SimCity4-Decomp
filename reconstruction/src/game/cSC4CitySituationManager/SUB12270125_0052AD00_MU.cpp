@@ -14,8 +14,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_0052AD00 {
 	virtual void vfn_0x00_0052AD00(); virtual void vfn_0x04_0052AD00(); virtual void vfn_0x08_0052AD00();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_0052AD00 { cIGZAllocatorService_0052AD00 *p; ~AllocHold_0052AD00(); };   // 0x411870
 extern cIGZAllocatorService_0052AD00 *gAllocatorService_0052AD00;   // 0xB207E4
@@ -45,8 +45,8 @@ public:
 		}
 		return gAllocatorService_0052AD00;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0052AD00()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0052AD00()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_0052AD00()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_0052AD00()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -142,7 +142,7 @@ public:
 	virtual bool GetOccupants(OccupantList_0052AD00 *list, const cS3DVector3_0052AD00 *low, const cS3DVector3_0052AD00 *high, cSC4OccupantFilterByGroupAndDistance_0052AD00 *filter, int maxCount);   // +0x90
 	virtual void vfn_0x94_0052AD00(); virtual void vfn_0x98_0052AD00(); virtual void vfn_0x9c_0052AD00(); virtual void vfn_0xa0_0052AD00(); virtual void vfn_0xa4_0052AD00(); virtual void vfn_0xa8_0052AD00();
 	virtual void vfn_0xac_0052AD00(); virtual void vfn_0xb0_0052AD00(); virtual void vfn_0xb4_0052AD00(); virtual void vfn_0xb8_0052AD00(); virtual void vfn_0xbc_0052AD00();
-	virtual void ReleaseOccupants(OccupantList_0052AD00 *list);   // +0xC0
+	virtual void ReleaseOccupantList(OccupantList_0052AD00 *list);   // +0xC0
 };
 class cISC4VehicleManager_0052AD00
 {
@@ -248,7 +248,7 @@ cISC4Occupant_0052AD00 *cSC4CitySituationManager_0052AD00::FindTarget(bool notif
 					}
 					result = ChooseRandomOccupant_0052AD00(&occupants);
 				}
-				manager_0052AD00->ReleaseOccupants(&occupants);
+				manager_0052AD00->ReleaseOccupantList(&occupants);
 			}
 			break;
 		}

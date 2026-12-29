@@ -10,8 +10,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00493D60 {
 	virtual void vfn_0x00_00493D60(); virtual void vfn_0x04_00493D60(); virtual void vfn_0x08_00493D60();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00493D60 { cIGZAllocatorService_00493D60 *p; ~AllocHold_00493D60(); };   // 0x411870
 extern cIGZAllocatorService_00493D60 *gOccupantAllocService_00493D60;   // 0xB207E4
@@ -41,8 +41,8 @@ public:
 		}
 		return gOccupantAllocService_00493D60;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00493D60()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00493D60()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00493D60()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00493D60()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -58,9 +58,9 @@ struct cISC4Occupant_00493D60
 	virtual void vfn_0xc_00493D60(); virtual void vfn_0x10_00493D60(); virtual void vfn_0x14_00493D60(); virtual void vfn_0x18_00493D60();
 	virtual uint32_t GetType();   // slot 7
 	virtual void vfn_0x20_00493D60(); virtual void vfn_0x24_00493D60(); virtual void vfn_0x28_00493D60(); virtual void vfn_0x2c_00493D60(); virtual void vfn_0x30_00493D60(); virtual void vfn_0x34_00493D60(); virtual void vfn_0x38_00493D60(); virtual void vfn_0x3c_00493D60(); virtual void vfn_0x40_00493D60(); virtual void vfn_0x44_00493D60(); virtual void vfn_0x48_00493D60();
-	virtual void *GetModel();   // slot 19
+	virtual void *GetPlaceableObject();   // slot 19
 };
-struct cISC4Lot_00493D60 { virtual void vfn_0x0_00493D60(); virtual void vfn_0x4_00493D60(); virtual void vfn_0x8_00493D60(); virtual void vfn_0xc_00493D60(); virtual void vfn_0x10_00493D60(); virtual void vfn_0x14_00493D60(); virtual void vfn_0x18_00493D60(); virtual void vfn_0x1c_00493D60(); virtual void vfn_0x20_00493D60(); virtual void vfn_0x24_00493D60(); virtual void vfn_0x28_00493D60(); virtual void vfn_0x2c_00493D60(); virtual void vfn_0x30_00493D60(); virtual void vfn_0x34_00493D60(); virtual void GetCellRect(CellRect_00493D60 *rect); };
+struct cISC4Lot_00493D60 { virtual void vfn_0x0_00493D60(); virtual void vfn_0x4_00493D60(); virtual void vfn_0x8_00493D60(); virtual void vfn_0xc_00493D60(); virtual void vfn_0x10_00493D60(); virtual void vfn_0x14_00493D60(); virtual void vfn_0x18_00493D60(); virtual void vfn_0x1c_00493D60(); virtual void vfn_0x20_00493D60(); virtual void vfn_0x24_00493D60(); virtual void vfn_0x28_00493D60(); virtual void vfn_0x2c_00493D60(); virtual void vfn_0x30_00493D60(); virtual void vfn_0x34_00493D60(); virtual void GetBoundingRect(CellRect_00493D60 *rect); };
 typedef std::list<cISC4Occupant_00493D60 *, OccupantAlloc_00493D60<cISC4Occupant_00493D60 *> > OccupantList_00493D60;
 struct cISC4OccupantManager_00493D60
 {
@@ -80,7 +80,7 @@ void cSC4ModelMaker_00493D60::UpdateLotModels(cISC4Lot_00493D60 *lot, int second
 {
 	OccupantList_00493D60 occupants;
 	CellRect_00493D60 rect;
-	lot->GetCellRect(&rect);
+	lot->GetBoundingRect(&rect);
 	CellPoint_00493D60 from, to;
 	from.x = rect.x0;
 	from.z = rect.z0;
@@ -91,7 +91,7 @@ void cSC4ModelMaker_00493D60::UpdateLotModels(cISC4Lot_00493D60 *lot, int second
 	for (OccupantList_00493D60::iterator it = occupants.begin(); it != end; ++it)
 	{
 		cISC4Occupant_00493D60 *occupant = *it;
-		if (occupant->GetModel())
+		if (occupant->GetPlaceableObject())
 			UpdateModel_00493D60(occupant, occupant->GetType(), first, second);
 		occupant->Release();
 	}

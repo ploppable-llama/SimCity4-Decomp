@@ -90,7 +90,7 @@ void __fastcall FUN_00555a30(int *arg1);
 void __fastcall FUN_00555b10(int *arg1, int _edx, int arg2);
 undefined1 __fastcall FUN_00555b50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 uint __fastcall FUN_00556260(int arg1, int _edx, undefined4 arg2);
-undefined1 __fastcall FUN_005562a0(int arg1, int _edx, int *arg2);
+undefined1 __fastcall Write_005562A0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00556380(int arg1, int _edx, undefined4 arg2);
 /* WARNING: Removing unreachable block (ram,0x00556437) */ undefined1 __fastcall FUN_005563c0(int arg1);
 int FUN_00556db0(...);
@@ -106,12 +106,12 @@ void  FUN_00557290(int arg1);
 int FUN_005572d0(...);
 void __fastcall FUN_00557320(int *arg1, int _edx, int *arg2, undefined4 arg3, int arg4, undefined4 arg5);
 void __fastcall FUN_005573c0(undefined4 arg1, int _edx, undefined4 arg2);
-undefined1 __fastcall FUN_00557530(int *arg1, int _edx, int arg2);
+undefined1 __fastcall HandleEnterState_00557530(int *arg1, int _edx, int arg2);
 void __fastcall FUN_00557620(int arg1, int _edx, int arg2);
 void __fastcall FUN_005577f0(int *arg1, int _edx, uint arg2);
 int FUN_00557830(...);
 char __fastcall FUN_00557930(int arg1, int _edx, int *arg2);
-int FUN_00557a20(...);
+int Init_00557A20(...);
 void __fastcall FUN_00558d20(int *arg1, int _edx, uint arg2);
 uint __fastcall FUN_00558dc0(int arg1, int _edx, undefined4 arg2);
 int FUN_00558e00(...);
@@ -128,7 +128,7 @@ int FUN_00505ab0(...);
 int FUN_0050aaf0(...);
 int FUN_0050ba50(...);
 int FUN_0050f140(...);
-int FUN_00511450(...);
+int HandleEnterState_00511450(...);
 int FUN_005140a0(...);
 int FUN_0051ca60(...);
 int FUN_00532430(...);
@@ -215,7 +215,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct T5562 { char FUN_0055f640(int*); };
 #pragma code_seg(".text$005562A0")
-undefined1 __fastcall FUN_005562a0(int arg1, int _edx, int *arg2)
+undefined1 __fastcall Write_005562A0(int arg1, int _edx, int *arg2)
 {
     // KEEP-WORSE
     VC1(arg2,7,2);

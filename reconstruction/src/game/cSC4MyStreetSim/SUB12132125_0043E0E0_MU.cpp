@@ -311,7 +311,7 @@ class cISC4PlumbingSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual bool HasWater(cISC4Occupant *occupant);   // +0x24
+	virtual bool IsBuildingWatered(cISC4Occupant *occupant);   // +0x24
 };
 class cISC4SimGridU8 : public cIGZUnknown
 {
@@ -392,7 +392,7 @@ public:
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual cISC4Demand *GetDemand(uint32_t kind);   // +0x80
+	virtual cISC4Demand *GetDeveloper(uint32_t kind);   // +0x80
 };
 class cISC4TrafficSimulator : public cIGZUnknown
 {
@@ -625,7 +625,7 @@ void cSC4MySim::UpdateJobTitle()
 		mHome->GetName(*mHomeBuildingName);
 		SetTableNumber("home_has_road", mLua, mHomeLot->HasRoadAccess() ? 1 : 0);
 		SetTableNumber("home_has_power", mLua, power->IsOccupantPowered(mHome->AsOccupant()) ? 1 : 0);
-		SetTableNumber("home_has_water", mLua, plumbing->HasWater(mHome->AsOccupant()) ? 1 : 0);
+		SetTableNumber("home_has_water", mLua, plumbing->IsBuildingWatered(mHome->AsOccupant()) ? 1 : 0);
 		SetTableNumber("local_crime", mLua, gpCrimeSimulator->GetCrimeGrid()->GetValue(mCellX, mCellZ));
 		SetTableNumber("home_police_coverage", mLua, police->GetPolicePowerGrid()->GetAverage(bounds.left, bounds.top,
 			bounds.right - bounds.left + 1, bounds.bottom - bounds.top + 1));
@@ -642,13 +642,13 @@ void cSC4MySim::UpdateJobTitle()
 		switch (mWealth)
 		{
 		case 1:
-			demand = gpBuildingDevelopmentSimulator->GetDemand(0x1010);
+			demand = gpBuildingDevelopmentSimulator->GetDeveloper(0x1010);
 			break;
 		case 2:
-			demand = gpBuildingDevelopmentSimulator->GetDemand(0x1020);
+			demand = gpBuildingDevelopmentSimulator->GetDeveloper(0x1020);
 			break;
 		case 3:
-			demand = gpBuildingDevelopmentSimulator->GetDemand(0x1030);
+			demand = gpBuildingDevelopmentSimulator->GetDeveloper(0x1030);
 			break;
 		}
 		if (demand)
@@ -772,7 +772,7 @@ void cSC4MySim::UpdateJobTitle()
 		if (travel->state == 5)
 			SetTableNumber("job_has_water", mLua, 1);
 		else
-			SetTableNumber("job_has_water", mLua, plumbing->HasWater(mWorkplace->AsOccupant()) ? 1 : 0);
+			SetTableNumber("job_has_water", mLua, plumbing->IsBuildingWatered(mWorkplace->AsOccupant()) ? 1 : 0);
 		mWorkplace->GetName(*mJobBuildingName);
 	}
 	else if (mNeighborCity)
@@ -913,7 +913,7 @@ public:
 	virtual cISC4Occupant_00425B80 *AsOccupant();   // +0x0C
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual const cIGZString_00425B80 *GetName();   // +0x30
+	virtual const cIGZString_00425B80 *GetBuildingName();   // +0x30
 };
 class cISC4Lot_00425B80 : public cIGZUnknown
 {
@@ -939,7 +939,7 @@ class cISC4LotManager_00425B80 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool GetLotsInRect(LotList &lots, int left, int top, int right, int bottom, int flags);   // +0x1C
+	virtual bool GetLotsInCellRect(LotList &lots, int left, int top, int right, int bottom, int flags);   // +0x1C
 };
 
 struct CellRect
@@ -1251,7 +1251,7 @@ void cSC4MySimDispatch::PushTripTable()
 	cRZAutoRefCount_00425B80<cISC4LotManager_00425B80> lotManager;
 	gpZoneDeveloper->QueryInterface(0x681905bd, lotManager.AsPPVoid());
 	LotList lots;
-	lotManager->GetLotsInRect(lots, area.left, area.top, area.right, area.bottom, 0);
+	lotManager->GetLotsInCellRect(lots, area.left, area.top, area.right, area.bottom, 0);
 
 	int distress1 = 0;
 	int distress2 = 0;
@@ -1298,7 +1298,7 @@ void cSC4MySimDispatch::PushTripTable()
 	SetTableNumber("trip_landmark_nearby", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00425B80 *>(mLua)), landmark != 0);
 	if (landmark)
 	{
-		SetTableString("trip_landmark_name", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00425B80 *>(mLua)), reinterpret_cast<cIGZString *>(static_cast<cRZString_00425B80 *>(new cRZString_00425B80(*landmark->GetName()))));
+		SetTableString("trip_landmark_name", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00425B80 *>(mLua)), reinterpret_cast<cIGZString *>(static_cast<cRZString_00425B80 *>(new cRZString_00425B80(*landmark->GetBuildingName()))));
 		BuildingFunding funding;
 		cISC4Occupant_00425B80 *landmarkOccupant = landmark->AsOccupant();
 		cISC4BudgetSimulator *budget = gpBudgetSimulator;

@@ -39,7 +39,7 @@ class cIGZWinFileBrowser_0099EF11 : public cIGZUnknown
 class cGZWin : public Fill<0x1B0 / 4>
 {
 public:
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);   // +0x1B0
+	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);   // +0x1B0
 };
 class cGZWinFileBrowser_0099EF11 : public cIGZWinFileBrowser_0099EF11, public cGZWin
 {
@@ -52,14 +52,14 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 {
 	if (buffer)
 	{
-		uint32_t magenta = MakeColor(0xFF, 0, 0xFF);
-		uint32_t black = MakeColor(0, 0, 0);
-		uint32_t cream = MakeColor(0xFF, 0xF8, 0x90);
-		uint32_t lightGray = MakeColor(0xBF, 0xB8, 0xBF);
-		uint32_t darkGray = MakeColor(0x7F, 0x78, 0x7F);
-		uint32_t gray = MakeColor(0x70, 0x70, 0x70);
-		uint32_t midGray = MakeColor(0xAF, 0xB0, 0xAF);
-		uint32_t white = MakeColor(0xFF, 0xFF, 0xFF);
+		uint32_t magenta = MakeFillColor(0xFF, 0, 0xFF);
+		uint32_t black = MakeFillColor(0, 0, 0);
+		uint32_t cream = MakeFillColor(0xFF, 0xF8, 0x90);
+		uint32_t lightGray = MakeFillColor(0xBF, 0xB8, 0xBF);
+		uint32_t darkGray = MakeFillColor(0x7F, 0x78, 0x7F);
+		uint32_t gray = MakeFillColor(0x70, 0x70, 0x70);
+		uint32_t midGray = MakeFillColor(0xAF, 0xB0, 0xAF);
+		uint32_t white = MakeFillColor(0xFF, 0xFF, 0xFF);
 		if (buffer->Lock(0x8001))
 		{
 			buffer->Fill(magenta, rect);
@@ -82,11 +82,11 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 					buffer->DrawLine(3, 10, 13, 10, white, 1);
 					buffer->DrawLine(2, 10, 2, 13, white, 1);
 					buffer->DrawLine(5, 13, 12, 13, white, 1);
-					buffer->DrawLine(14, 10, 14, 13, MakeColor(144, 144, 144), 1);
-					buffer->DrawLine(3, 11, 12, 11, MakeColor(175, 175, 175), 1);
-					buffer->DrawLine(13, 11, 13, 13, MakeColor(175, 175, 175), 1);
-					buffer->DrawLine(3, 13, 3, 13, MakeColor(0, 248, 0), 1);
-					buffer->DrawLine(4, 13, 4, 13, MakeColor(0, 120, 0), 1);
+					buffer->DrawLine(14, 10, 14, 13, MakeFillColor(144, 144, 144), 1);
+					buffer->DrawLine(3, 11, 12, 11, MakeFillColor(175, 175, 175), 1);
+					buffer->DrawLine(13, 11, 13, 13, MakeFillColor(175, 175, 175), 1);
+					buffer->DrawLine(3, 13, 3, 13, MakeFillColor(0, 248, 0), 1);
+					buffer->DrawLine(4, 13, 4, 13, MakeFillColor(0, 120, 0), 1);
 					buffer->DrawLine(9, 2, 9, 8, gray, 1);
 					buffer->DrawLine(10, 1, 15, 1, gray, 1);
 					buffer->DrawLine(16, 2, 16, 8, black, 1);
@@ -117,11 +117,11 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 					buffer->DrawLine(3, 10, 13, 10, white, 1);
 					buffer->DrawLine(2, 10, 2, 13, white, 1);
 					buffer->DrawLine(5, 13, 12, 13, white, 1);
-					buffer->DrawLine(14, 10, 14, 13, MakeColor(144, 144, 144), 1);
-					buffer->DrawLine(3, 11, 12, 11, MakeColor(175, 175, 175), 1);
-					buffer->DrawLine(13, 11, 13, 13, MakeColor(175, 175, 175), 1);
-					buffer->DrawLine(3, 13, 3, 13, MakeColor(0, 248, 0), 1);
-					buffer->DrawLine(4, 13, 4, 13, MakeColor(0, 120, 0), 1);
+					buffer->DrawLine(14, 10, 14, 13, MakeFillColor(144, 144, 144), 1);
+					buffer->DrawLine(3, 11, 12, 11, MakeFillColor(175, 175, 175), 1);
+					buffer->DrawLine(13, 11, 13, 13, MakeFillColor(175, 175, 175), 1);
+					buffer->DrawLine(3, 13, 3, 13, MakeFillColor(0, 248, 0), 1);
+					buffer->DrawLine(4, 13, 4, 13, MakeFillColor(0, 120, 0), 1);
 					buffer->Unlock(0x8004);
 				}
 				if (buffer->Lock(0x8200))
@@ -131,7 +131,7 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 				}
 				if (buffer->Lock(0x8100))
 				{
-					DrawFilledEllipse_0099EF11(buffer, 5, 2, 15, 12, MakeColor(191, 191, 191));
+					DrawFilledEllipse_0099EF11(buffer, 5, 2, 15, 12, MakeFillColor(191, 191, 191));
 					buffer->Unlock(0x8100);
 				}
 				if (buffer->Lock(0x8004))
@@ -163,10 +163,10 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 					buffer->DrawLine(3, 7, 12, 7, gray, 1);
 					buffer->DrawLine(2, 4, 13, 4, white, 1);
 					buffer->DrawLine(3, 8, 12, 8, white, 1);
-					buffer->DrawLine(14, 4, 14, 8, MakeColor(144, 144, 144), 1);
-					buffer->DrawLine(2, 5, 2, 8, MakeColor(208, 208, 208), 1);
-					buffer->DrawLine(11, 5, 11, 5, MakeColor(0, 200, 0), 1);
-					buffer->DrawLine(12, 5, 12, 5, MakeColor(0, 120, 0), 1);
+					buffer->DrawLine(14, 4, 14, 8, MakeFillColor(144, 144, 144), 1);
+					buffer->DrawLine(2, 5, 2, 8, MakeFillColor(208, 208, 208), 1);
+					buffer->DrawLine(11, 5, 11, 5, MakeFillColor(0, 200, 0), 1);
+					buffer->DrawLine(12, 5, 12, 5, MakeFillColor(0, 120, 0), 1);
 					buffer->DrawLine(8, 10, 9, 10, black, 1);
 					buffer->DrawLine(9, 11, 9, 11, black, 1);
 					buffer->DrawLine(1, 13, 6, 13, black, 1);
@@ -176,9 +176,9 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 					buffer->DrawLine(8, 11, 8, 11, lightGray, 1);
 					buffer->DrawLine(1, 12, 6, 12, lightGray, 1);
 					buffer->DrawLine(11, 12, 16, 12, lightGray, 1);
-					buffer->DrawLine(7, 12, 8, 12, MakeColor(0, 120, 0), 1);
-					buffer->DrawLine(9, 12, 9, 13, MakeColor(0, 120, 0), 1);
-					buffer->DrawLine(7, 13, 7, 13, MakeColor(255, 255, 0), 1);
+					buffer->DrawLine(7, 12, 8, 12, MakeFillColor(0, 120, 0), 1);
+					buffer->DrawLine(9, 12, 9, 13, MakeFillColor(0, 120, 0), 1);
+					buffer->DrawLine(7, 13, 7, 13, MakeFillColor(255, 255, 0), 1);
 					buffer->Unlock(0x8004);
 				}
 				break;
@@ -201,10 +201,10 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 					buffer->DrawLine(3, 9, 12, 9, gray, 1);
 					buffer->DrawLine(2, 6, 13, 6, white, 1);
 					buffer->DrawLine(3, 10, 12, 10, white, 1);
-					buffer->DrawLine(14, 6, 14, 10, MakeColor(144, 144, 144), 1);
-					buffer->DrawLine(2, 7, 2, 10, MakeColor(208, 208, 208), 1);
-					buffer->DrawLine(11, 7, 11, 7, MakeColor(0, 200, 0), 1);
-					buffer->DrawLine(12, 7, 12, 7, MakeColor(0, 120, 0), 1);
+					buffer->DrawLine(14, 6, 14, 10, MakeFillColor(144, 144, 144), 1);
+					buffer->DrawLine(2, 7, 2, 10, MakeFillColor(208, 208, 208), 1);
+					buffer->DrawLine(11, 7, 11, 7, MakeFillColor(0, 200, 0), 1);
+					buffer->DrawLine(12, 7, 12, 7, MakeFillColor(0, 120, 0), 1);
 					buffer->Unlock(0x8004);
 				}
 				break;

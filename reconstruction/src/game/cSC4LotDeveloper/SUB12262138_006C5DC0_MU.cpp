@@ -10,7 +10,7 @@ public:
     virtual void vfn_0x10_006C5DC0(); virtual void vfn_0x14_006C5DC0(); virtual void vfn_0x18_006C5DC0(); virtual void vfn_0x1c_006C5DC0();
     virtual void vfn_0x20_006C5DC0(); virtual void vfn_0x24_006C5DC0(); virtual void vfn_0x28_006C5DC0(); virtual void vfn_0x2c_006C5DC0();
     virtual void vfn_0x30_006C5DC0(); virtual void vfn_0x34_006C5DC0(); virtual void vfn_0x38_006C5DC0();
-    virtual float GetVertexHeight_006C5DC0(int x, int z, bool flag);              // +0x3c
+    virtual float GetTerrainAltitudeByVertex_006C5DC0(int x, int z, bool flag);              // +0x3c
     float GetAreaSlope(const cSC4Rect_006C5DC0 &area, bool flag);
 };
 #pragma code_seg(".text$006C5DC0")
@@ -24,7 +24,7 @@ float cSC4LotDeveloper_006C5DC0::GetAreaSlope(const cSC4Rect_006C5DC0 &area, boo
     {
         for (int z = vertices_006C5DC0.top; z <= vertices_006C5DC0.bottom; z++)
         {
-            float height = GetVertexHeight_006C5DC0(x, z, flag);
+            float height = GetTerrainAltitudeByVertex_006C5DC0(x, z, flag);
             if (lowest > height) { lowest = height; lowestAt.x = (float)x; lowestAt.y = (float)z; }
             if (highest < height) { highest = height; highestAt.x = (float)x; highestAt.y = (float)z; }
         }

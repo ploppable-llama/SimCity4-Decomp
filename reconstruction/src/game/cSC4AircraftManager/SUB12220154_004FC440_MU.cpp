@@ -9,8 +9,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_004FC440 {
 	virtual void vfn_0x00_004FC440(); virtual void vfn_0x04_004FC440(); virtual void vfn_0x08_004FC440();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_004FC440 { cIGZAllocatorService_004FC440 *p; ~AllocHold_004FC440(); };   // 0x411870
 extern cIGZAllocatorService_004FC440 *gListAllocService_004FC440;   // 0xB207E4
@@ -40,8 +40,8 @@ public:
 		}
 		return gListAllocService_004FC440;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_004FC440()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_004FC440()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_004FC440()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_004FC440()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }

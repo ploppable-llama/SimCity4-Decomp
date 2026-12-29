@@ -5,9 +5,9 @@ void FUN_005ffd80(G186H_00691100*, unsigned, G186Vec_00691100*);
 void FUN_005fe7f0(G186H_00691100*, unsigned, G186Vec_00691100*);
 void* FUN_005fd840(unsigned);
 void FUN_0090cf63(void*);
-void __stdcall FUN_00691100(G186H_00691100* h, unsigned idx, unsigned lo, unsigned hi);
+void __stdcall ChangeBudgetItemCost_00691100(G186H_00691100* h, unsigned idx, unsigned lo, unsigned hi);
 #pragma code_seg(".text$00691100")
-void __stdcall FUN_00691100(G186H_00691100* h, unsigned idx, unsigned lo, unsigned hi)
+void __stdcall ChangeBudgetItemCost_00691100(G186H_00691100* h, unsigned idx, unsigned lo, unsigned hi)
 {
     G186Vec_00691100 v;
     v.b = 0; v.e = 0; v.c = 0;

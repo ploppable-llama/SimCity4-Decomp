@@ -25,7 +25,7 @@ struct cISC4Occupant_006EBF60 : cIGZUnknown
 	virtual uint32_t GetType();   // +0x1c
 	virtual void vfn_0x20_006EBF60(); virtual void vfn_0x24_006EBF60();
 	virtual void GetBoundingBox(Vec3_006EBF60 &minCorner, Vec3_006EBF60 &maxCorner);   // +0x28
-	virtual void GetCellRect(sCellRect_006EBF60 &cells);   // +0x2c
+	virtual void GetBoundingCityCells(sCellRect_006EBF60 &cells);   // +0x2c
 };
 // The occupant interface names below are guesses from how this function uses them.
 struct cISC4PowerPoleOccupant_006EBF60 : cIGZUnknown
@@ -44,21 +44,21 @@ struct cISC4PowerLineOccupant_006EBF60 : cIGZUnknown
 struct cISC4NetworkOccupant_006EBF60 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006EBF60(); virtual void vfn_0x10_006EBF60(); virtual void vfn_0x14_006EBF60(); virtual void vfn_0x18(); virtual void vfn_0x1c_006EBF60();
-	virtual bool HasFlag(uint32_t flag);   // +0x20
+	virtual bool HasNetworkFlag(uint32_t flag);   // +0x20
 	virtual void vfn_0x24_006EBF60(); virtual void vfn_0x28_006EBF60(); virtual void vfn_0x2c_006EBF60(); virtual void vfn_0x30_006EBF60(); virtual void vfn_0x34(); virtual void vfn_0x38_006EBF60(); virtual void vfn_0x3c_006EBF60(); virtual void vfn_0x40_006EBF60(); virtual void vfn_0x44_006EBF60(); virtual void vfn_0x48_006EBF60(); virtual void vfn_0x4c_006EBF60(); virtual void vfn_0x50_006EBF60(); virtual void vfn_0x54_006EBF60(); virtual void vfn_0x58_006EBF60(); virtual void vfn_0x5c_006EBF60(); virtual void vfn_0x60_006EBF60(); virtual void vfn_0x64_006EBF60(); virtual void vfn_0x68_006EBF60(); virtual void vfn_0x6c_006EBF60(); virtual void vfn_0x70_006EBF60(); virtual void vfn_0x74_006EBF60(); virtual void vfn_0x78_006EBF60(); virtual void vfn_0x7c_006EBF60(); virtual void vfn_0x80_006EBF60(); virtual void vfn_0x84_006EBF60(); virtual void vfn_0x88_006EBF60(); virtual void vfn_0x8c_006EBF60(); virtual void vfn_0x90_006EBF60(); virtual void vfn_0x94_006EBF60(); virtual void vfn_0x98_006EBF60(); virtual void vfn_0x9c_006EBF60(); virtual void vfn_0xa0_006EBF60(); virtual void vfn_0xa4_006EBF60(); virtual void vfn_0xa8_006EBF60(); virtual void vfn_0xac_006EBF60(); virtual void vfn_0xb0_006EBF60(); virtual void vfn_0xb4_006EBF60(); virtual void vfn_0xb8_006EBF60(); virtual void vfn_0xbc_006EBF60(); virtual void vfn_0xc0_006EBF60(); virtual void vfn_0xc4_006EBF60(); virtual void vfn_0xc8_006EBF60(); virtual void vfn_0xcc_006EBF60(); virtual void vfn_0xd0_006EBF60(); virtual void vfn_0xd4_006EBF60(); virtual void vfn_0xd8_006EBF60(); virtual void vfn_0xdc_006EBF60(); virtual void vfn_0xe0_006EBF60(); virtual void vfn_0xe4_006EBF60(); virtual void vfn_0xe8_006EBF60();
-	virtual void GetCell(int &x, int &z);   // +0xec
+	virtual void GetOccupiedCell(int &x, int &z);   // +0xec
 };
 struct cISC4City_006EBF60
 {
 	virtual void vfn_0x00_006EBF60(); virtual void vfn_0x04_006EBF60(); virtual void vfn_0x08_006EBF60(); virtual void vfn_0x0c_006EBF60(); virtual void vfn_0x10_006EBF60(); virtual void vfn_0x14_006EBF60(); virtual void vfn_0x18(); virtual void vfn_0x1c_006EBF60(); virtual void vfn_0x20_006EBF60(); virtual void vfn_0x24_006EBF60(); virtual void vfn_0x28_006EBF60(); virtual void vfn_0x2c_006EBF60(); virtual void vfn_0x30_006EBF60(); virtual void vfn_0x34(); virtual void vfn_0x38_006EBF60(); virtual void vfn_0x3c_006EBF60(); virtual void vfn_0x40_006EBF60(); virtual void vfn_0x44_006EBF60(); virtual void vfn_0x48_006EBF60(); virtual void vfn_0x4c_006EBF60(); virtual void vfn_0x50_006EBF60(); virtual void vfn_0x54_006EBF60(); virtual void vfn_0x58_006EBF60(); virtual void vfn_0x5c_006EBF60(); virtual void vfn_0x60_006EBF60(); virtual void vfn_0x64_006EBF60(); virtual void vfn_0x68_006EBF60(); virtual void vfn_0x6c_006EBF60(); virtual void vfn_0x70_006EBF60(); virtual void vfn_0x74_006EBF60(); virtual void vfn_0x78_006EBF60(); virtual void vfn_0x7c_006EBF60(); virtual void vfn_0x80_006EBF60(); virtual void vfn_0x84_006EBF60(); virtual void vfn_0x88_006EBF60(); virtual void vfn_0x8c_006EBF60(); virtual void vfn_0x90_006EBF60(); virtual void vfn_0x94_006EBF60(); virtual void vfn_0x98_006EBF60(); virtual void vfn_0x9c_006EBF60(); virtual void vfn_0xa0_006EBF60(); virtual void vfn_0xa4_006EBF60(); virtual void vfn_0xa8_006EBF60(); virtual void vfn_0xac_006EBF60(); virtual void vfn_0xb0_006EBF60(); virtual void vfn_0xb4_006EBF60(); virtual void vfn_0xb8_006EBF60(); virtual void vfn_0xbc_006EBF60(); virtual void vfn_0xc0_006EBF60(); virtual void vfn_0xc4_006EBF60(); virtual void vfn_0xc8_006EBF60(); virtual void vfn_0xcc_006EBF60(); virtual void vfn_0xd0_006EBF60(); virtual void vfn_0xd4_006EBF60(); virtual void vfn_0xd8_006EBF60(); virtual void vfn_0xdc_006EBF60(); virtual void vfn_0xe0_006EBF60(); virtual void vfn_0xe4_006EBF60(); virtual void vfn_0xe8_006EBF60(); virtual void vfn_0xec_006EBF60(); virtual void vfn_0xf0_006EBF60(); virtual void vfn_0xf4_006EBF60(); virtual void vfn_0xf8_006EBF60(); virtual void vfn_0xfc_006EBF60(); virtual void vfn_0x100_006EBF60(); virtual void vfn_0x104_006EBF60(); virtual void vfn_0x108_006EBF60(); virtual void vfn_0x10c_006EBF60(); virtual void vfn_0x110_006EBF60(); virtual void vfn_0x114_006EBF60(); virtual void vfn_0x118_006EBF60(); virtual void vfn_0x11c_006EBF60(); virtual void vfn_0x120_006EBF60(); virtual void vfn_0x124_006EBF60(); virtual void vfn_0x128_006EBF60(); virtual void vfn_0x12c_006EBF60(); virtual void vfn_0x130_006EBF60(); virtual void vfn_0x134_006EBF60(); virtual void vfn_0x138_006EBF60(); virtual void vfn_0x13c_006EBF60(); virtual void vfn_0x140_006EBF60(); virtual void vfn_0x144_006EBF60(); virtual void vfn_0x148_006EBF60(); virtual void vfn_0x14c_006EBF60(); virtual void vfn_0x150_006EBF60(); virtual void vfn_0x154_006EBF60(); virtual void vfn_0x158_006EBF60(); virtual void vfn_0x15c_006EBF60(); virtual void vfn_0x160_006EBF60(); virtual void vfn_0x164_006EBF60(); virtual void vfn_0x168_006EBF60();
-	virtual float GetCellSizeX();   // +0x16c
-	virtual float GetCellSizeZ();   // +0x170
+	virtual float CellWidthX();   // +0x16c
+	virtual float CellWidthZ();   // +0x170
 };
 struct cISC4LineItem_006EBF60
 {
 	virtual void vfn_0x00_006EBF60(); virtual void vfn_0x04_006EBF60(); virtual void vfn_0x08_006EBF60(); virtual void vfn_0x0c_006EBF60(); virtual void vfn_0x10_006EBF60(); virtual void vfn_0x14_006EBF60(); virtual void vfn_0x18(); virtual void vfn_0x1c_006EBF60();
-	virtual __int64 GetCount();   // +0x20
-	virtual void SetCount(__int64 count);   // +0x24
+	virtual __int64 GetSecondaryInfoField();   // +0x20
+	virtual void SetSecondaryInfoField(__int64 count);   // +0x24
 };
 struct cISC4Department_006EBF60
 {
@@ -80,7 +80,7 @@ struct cISC4BudgetSimulator_006EBF60
 	virtual void vfn_0x00_006EBF60(); virtual void vfn_0x04_006EBF60(); virtual void vfn_0x08_006EBF60(); virtual void vfn_0x0c_006EBF60(); virtual void vfn_0x10_006EBF60(); virtual void vfn_0x14_006EBF60(); virtual void vfn_0x18(); virtual void vfn_0x1c_006EBF60(); virtual void vfn_0x20_006EBF60(); virtual void vfn_0x24_006EBF60(); virtual void vfn_0x28_006EBF60(); virtual void vfn_0x2c_006EBF60(); virtual void vfn_0x30_006EBF60(); virtual void vfn_0x34(); virtual void vfn_0x38_006EBF60(); virtual void vfn_0x3c_006EBF60(); virtual void vfn_0x40_006EBF60(); virtual void vfn_0x44_006EBF60(); virtual void vfn_0x48_006EBF60(); virtual void vfn_0x4c_006EBF60(); virtual void vfn_0x50_006EBF60(); virtual void vfn_0x54_006EBF60(); virtual void vfn_0x58_006EBF60(); virtual void vfn_0x5c_006EBF60(); virtual void vfn_0x60_006EBF60(); virtual void vfn_0x64_006EBF60(); virtual void vfn_0x68_006EBF60(); virtual void vfn_0x6c_006EBF60();
 	virtual cISC4Department_006EBF60 *GetDepartment(uint32_t id);   // +0x70
 	virtual void vfn_0x74_006EBF60(); virtual void vfn_0x78_006EBF60(); virtual void vfn_0x7c_006EBF60(); virtual void vfn_0x80_006EBF60(); virtual void vfn_0x84_006EBF60(); virtual void vfn_0x88_006EBF60(); virtual void vfn_0x8c_006EBF60(); virtual void vfn_0x90_006EBF60(); virtual void vfn_0x94_006EBF60(); virtual void vfn_0x98_006EBF60(); virtual void vfn_0x9c_006EBF60(); virtual void vfn_0xa0_006EBF60(); virtual void vfn_0xa4_006EBF60(); virtual void vfn_0xa8_006EBF60(); virtual void vfn_0xac_006EBF60(); virtual void vfn_0xb0_006EBF60(); virtual void vfn_0xb4_006EBF60(); virtual void vfn_0xb8_006EBF60(); virtual void vfn_0xbc_006EBF60(); virtual void vfn_0xc0_006EBF60(); virtual void vfn_0xc4_006EBF60(); virtual void vfn_0xc8_006EBF60();
-	virtual bool GetBudgetEntry(cISCPropertyHolder_006EBF60 *properties, uint32_t propertyId, sBudgetEntry_006EBF60 &entry);   // +0xcc
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006EBF60 *properties, uint32_t propertyId, sBudgetEntry_006EBF60 &entry);   // +0xcc
 };
 extern cISC4BudgetSimulator_006EBF60 *gBudgetSimulator_006EBF60;   // 0xB43D64
 bool GetPropertyValue_006EBF60(cISCPropertyHolder_006EBF60 *properties, uint32_t id, __int64 &value);    // 0x5FD4B0
@@ -180,10 +180,10 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant_006EBF60 *occupan
 		cISC4NetworkOccupant_006EBF60 *network = 0;
 		if (occupant->QueryInterface(0xa821ef94, (void **)&network))
 		{
-			if (!network->HasFlag(0x80000000) && network->HasFlag(0x40000))
+			if (!network->HasNetworkFlag(0x80000000) && network->HasNetworkFlag(0x40000))
 			{
 				int x, z;
-				network->GetCell(x, z);
+				network->GetOccupiedCell(x, z);
 				cells.x1 = x;
 				cells.x2 = x;
 				cells.z1 = z;
@@ -200,8 +200,8 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant_006EBF60 *occupan
 		occupant->GetBoundingBox(box.minCorner, box.maxCorner);
 		float centerZ = (box.minCorner.z + box.maxCorner.z) * 0.5f;
 		float centerX = (box.minCorner.x + box.maxCorner.x) * 0.5f;
-		int cellX = (int)(centerX / city->GetCellSizeX());
-		int cellZ = (int)(centerZ / city->GetCellSizeZ());
+		int cellX = (int)(centerX / city->CellWidthX());
+		int cellZ = (int)(centerZ / city->CellWidthZ());
 		cISCPropertyHolder_006EBF60 *properties = occupant->AsPropertyHolder();
 		uint32_t consumed = 0;
 		uint32_t produced = 0;
@@ -219,12 +219,12 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant_006EBF60 *occupan
 					monthlyConsumption = 0;
 			}
 		}
-		occupant->GetCellRect(cells);
+		occupant->GetBoundingCityCells(cells);
 		ExpandDirtyCells_006EBF60(cells);
 		InvalidateCells_006EBF60(cells);
 		cISC4BudgetSimulator_006EBF60 *budget = gBudgetSimulator_006EBF60;
 		sBudgetEntry_006EBF60 entry;
-		if (budget->GetBudgetEntry(properties, 0xca58e540, entry))
+		if (budget->GetBudgetItemForPurpose(properties, 0xca58e540, entry))
 		{
 			cISC4Department_006EBF60 *department = budget->GetDepartment(entry.departmentId);
 			if (department)
@@ -233,7 +233,7 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant_006EBF60 *occupan
 				if (lineItem)
 				{
 					department->RemoveOccupant(properties, 0xca58e540);
-					lineItem->SetCount(lineItem->GetCount() - 1);
+					lineItem->SetSecondaryInfoField(lineItem->GetSecondaryInfoField() - 1);
 				}
 			}
 		}

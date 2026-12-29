@@ -23,9 +23,9 @@ class IQ75 : public IQI { public: virtual void p3() = 0; virtual void p4() = 0; 
 struct Obj
 {
 	bool fn99C20D();
-	bool fn99C291();
+	bool Plot();
 	int fn99C1E1(const cRZRect *o);
-	void fn99B4A1(const void *s);
+	void SetCaption(const void *s);
 	bool PlotD();
 	void SetCaptionD(const void *);
 	void B0eb();
@@ -64,7 +64,7 @@ bool Obj::fn99C20D()
 }
 
 #pragma code_seg(".text$0099C291")
-bool Obj::fn99C291()
+bool Obj::Plot()
 {
 	if (fn99C20D())
 	{
@@ -85,7 +85,7 @@ int Obj::fn99C1E1(const cRZRect *o)
 }
 
 #pragma code_seg(".text$0099B4A1")
-void Obj::fn99B4A1(const void *s)
+void Obj::SetCaption(const void *s)
 {
 	SetCaptionD(s);
 	B0eb();

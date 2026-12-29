@@ -54,7 +54,7 @@ class cISC4OccupantManager_006BCD70
 {
 public:
 	SLOT4_006BCD70(0) SLOT4_006BCD70(1) SLOT4_006BCD70(2) SLOT4_006BCD70(3) SLOT4_006BCD70(4) SLOT4_006BCD70(5) SLOT4_006BCD70(6) SLOT4_006BCD70(7) SLOT_006BCD70(80)
-	virtual bool GetOccupant(cISC4Occupant_006BCD70 **occupant, int x, int z, uint32_t type);   // +0x84
+	virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant_006BCD70 **occupant, int x, int z, uint32_t type);   // +0x84
 };
 class cISC4ZoneManager_006BCD70
 {
@@ -86,7 +86,7 @@ public:
 	bool HasOccupant_006BCD70(int x, int z, uint32_t type)
 	{
 		cISC4Occupant_006BCD70 *occupant = 0;
-		if (mOccupantManager->GetOccupant(&occupant, x, z, type))
+		if (mOccupantManager->GetFirstOccupantByStandardCityCell(&occupant, x, z, type))
 		{
 			occupant->Release();
 			return true;

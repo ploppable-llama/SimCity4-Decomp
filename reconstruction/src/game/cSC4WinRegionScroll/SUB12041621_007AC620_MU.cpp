@@ -23,8 +23,8 @@ struct RsWM_007AC620 { V4 V4 V4 V1 V1 V1 virtual RsObj_007AC620 *Create(unsigned
 RsWM_007AC620 *GetRsWM_007AC620();
 struct RsParent_007AC620 { V4 V4 V4 V4 V4 V1 V1 V1 virtual void Add(RsWin_007AC620 *); };
 struct cSC4WinRegionScroll_007AC620 {
-    V4 V1 V1 virtual RsParent_007AC620 *GetParent_007AC620(); V4 V1 V1 V1 virtual bool TryAdd_007AC620(RsWin_007AC620 *);
-    V4 V4 V1 V1 V1 virtual void AddChild(RsWin_007AC620 *);
+    V4 V1 V1 virtual RsParent_007AC620 *GetWindowManager_007AC620(); V4 V1 V1 V1 virtual bool ChildAdd_007AC620(RsWin_007AC620 *);
+    V4 V4 V1 V1 V1 virtual void ChildToFront(RsWin_007AC620 *);
     char pad_0xad[0xd8];
     int mx;
     int my;
@@ -65,10 +65,10 @@ void cSC4WinRegionScroll_007AC620::SetMouseScroll(int x, int y)
             w->SetFlag(0x200000, 1);
             w->SetFlag(4, 1);
             w->Done();
-            if (!TryAdd_007AC620(w))
-                GetParent_007AC620()->Add(w);
+            if (!ChildAdd_007AC620(w))
+                GetWindowManager_007AC620()->Add(w);
             else
-                AddChild(w);
+                ChildToFront(w);
             o->Release();
         }
     }

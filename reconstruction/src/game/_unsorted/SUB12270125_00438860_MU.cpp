@@ -309,8 +309,8 @@ public:
 	virtual void vfn_0x4c_00438860();
 	virtual void vfn_0x50_00438860();
 	virtual void vfn_0x54_00438860();
-	virtual uint32_t GetImageInstance();   // 0x58
-	virtual const cRZString &GetImageName();   // 0x5c
+	virtual uint32_t GetBitmapID();   // 0x58
+	virtual const cRZString &GetBitmapFile();   // 0x5c
 };
 class cSC4Advisor_00438860 : public cIGZUnknown
 {
@@ -373,13 +373,13 @@ bool cSC4MySimInputControl_00438860::Init(cSC4MySim_00438860 *sim)
 				panel->AsWin()->SetFlag(0x200000, true);
 				frame = panel->AsWin()->GetParentWin()->GetChildWindowFromIDRecursive(0x27df05bf);
 				frame->SetFlag(0x200000, true);
-				uint32_t instance = sim->GetImageInstance();
+				uint32_t instance = sim->GetBitmapID();
 				cSLBuffer_00438860 buffer(false);
 				if (instance)
 					buffer.SetResourceKey(0, 0x46a006b0, instance);
 				else
 				{
-					cRZString name(sim->GetImageName());
+					cRZString name(sim->GetBitmapFile());
 					cRZString path;
 					DAT_00b43c94_00438860->GetMySimDirectory(path);
 					path.append(name.begin(), name.end());

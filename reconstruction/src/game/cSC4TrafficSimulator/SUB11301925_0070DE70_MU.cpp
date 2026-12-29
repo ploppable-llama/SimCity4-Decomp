@@ -37,7 +37,7 @@ static void __declspec(noinline) SetVal(Holder_0070DE70 *h, int idx, u32_0070DE7
 }
 #pragma code_seg()
 #pragma code_seg(".text$0070DF70")
-void __stdcall F0070DF70_0070DE70(Holder_0070DE70 *h, int idx, u32_0070DE70 val)
+void __stdcall SetMaxTripCapacity_0070DF70(Holder_0070DE70 *h, int idx, u32_0070DE70 val)
 {
     SetVal(h, idx, val);
 }
@@ -355,7 +355,7 @@ class cISC4Lot
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual Holder_0070DE70 *GetPropertyHolder();   // +0x0c
+	virtual Holder_0070DE70 *AsPropertyHolder();   // +0x0c
 };
 class cISC4LotManager
 {
@@ -413,8 +413,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *DAT_00b207dc;   // 0xB207DC
@@ -444,8 +444,8 @@ public:
 		}
 		return DAT_00b207dc;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -461,7 +461,7 @@ class cISC4NeighborConnection
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual Holder_0070DE70 *AsPropertyHolder();    // +0x0c
+	virtual Holder_0070DE70 *AsISCPropertyHolder();    // +0x0c
 };
 typedef std::list<cISC4NeighborConnection *, ListAlloc<cISC4NeighborConnection *> > tConnectionList;
 class cISC4NeighborsSimulator
@@ -493,7 +493,7 @@ bool cSC4TrafficSimulator::WorkOnUpdateNeighborConnections(const cSC4LimitTimer 
 	DAT_00b43d8c->GetAllConnections(connections);
 	for (tConnectionList::iterator it = connections.begin(), end = connections.end(); it != end; ++it)
 	{
-		Holder_0070DE70 *holder = (*it)->AsPropertyHolder();
+		Holder_0070DE70 *holder = (*it)->AsISCPropertyHolder();
 		// Move this period's volumes of the three properties to the last period's and clear them.
 		for (int i = 0; i < 3; i++)
 		{
@@ -533,7 +533,7 @@ struct cISC4Lot_00714740 { virtual void s0(); virtual void s1(); virtual void s2
 struct cISC4LotManager_00714740 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
     virtual cISC4Lot_00714740 *GetLot_00714740(int x, int z, bool b); };
 extern cISC4LotManager_00714740 *gLotManager_00714740;
-struct cISC4NeighborConnection_00714740 { virtual void s0(); virtual void s1(); virtual void s2(); virtual Holder_0070DE70 *AsPropertyHolder(); };
+struct cISC4NeighborConnection_00714740 { virtual void s0(); virtual void s1(); virtual void s2(); virtual Holder_0070DE70 *AsISCPropertyHolder(); };
 // row of the flag grid (one border cell), as in the integrated 0x00713AB0
 struct TripFlagRow { unsigned char *row; unsigned char *end; unsigned char *cap; };
 class cSC4TrafficSimulator_00714740 {
@@ -566,7 +566,7 @@ void cSC4TrafficSimulator_00714740::ApplyTrafficToDestination(unsigned int count
         dest = GetNeighborPoolPropertyHolder(network, ix, iz);
         cISC4NeighborConnection_00714740 *nc = GetNeighborConnection(network, ix, z);
         if (nc) {
-            conn = nc->AsPropertyHolder();
+            conn = nc->AsISCPropertyHolder();
             if (tripType < 3) {
                 cGameVector_00714740<unsigned int> volumes;
                 if (!GetPropertyValues_00714740(conn, 0xaa9ea81a + tripType, volumes)) {

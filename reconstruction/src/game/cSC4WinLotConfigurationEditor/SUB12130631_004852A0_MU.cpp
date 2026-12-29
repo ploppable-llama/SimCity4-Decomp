@@ -62,7 +62,7 @@ struct cISC4App_VT_004852A0 {        // interface, 50 slots (OpenSC4 ABI tables)
 extern void FUN_0090cf63_004852A0(void *p);
 struct cRZString { int vt; char *p; int a, b, c; cRZString(const char *s); __forceinline ~cRZString() { vt = 0xa80810; if (p) FUN_0090cf63_004852A0(p); } };
 struct cLotCfgMgr_004852A0 { V4 V1 virtual void Save(void *key); };
-struct cISC4App_004852A0 { V16 V16 V4 V1 virtual cLotCfgMgr_004852A0 *GetLotConfigurationManager(); };
+struct cISC4App_004852A0 { V16 V16 V4 V1 virtual cLotCfgMgr_004852A0 *GetCity(); };
 extern cISC4App_004852A0 *DAT_00b43cec_004852A0;
 extern int DAT_00b43d18_004852A0;
 static char DAT_00b216b8;
@@ -92,7 +92,7 @@ bool cSC4WinLotConfigurationEditor_004852A0::Save(bool showOk, bool showErr)
             ok = true;
             f12c = 0;
             SetTitle_004852A0();
-            DAT_00b43cec_004852A0->GetLotConfigurationManager()->Save(&f168);
+            DAT_00b43cec_004852A0->GetCity()->Save(&f168);
             if (showOk)
             {
                 MessageBoxA_004852A0(cRZString("Lot configuration saved."), 0);

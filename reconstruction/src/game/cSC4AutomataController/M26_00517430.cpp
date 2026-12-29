@@ -22,25 +22,25 @@ undefined4 __fastcall FUN_00516fb0(int arg1);
 bool __fastcall FUN_00516fe0(int arg1);
 int FUN_00517000(...);
 void __fastcall FUN_00517010(int *arg1);
-int FUN_00517060(...);
+int AddControllers_00517060(...);
 undefined4 __fastcall FUN_00517150(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_00517190(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_005171d0(undefined4 *arg1, int _edx, int *arg2);
-void __fastcall FUN_00517240(int *arg1, int _edx, undefined4 arg2);
+void __fastcall Activate_00517240(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005172d0(int *arg1, int _edx, int *arg2);
 int * __fastcall FUN_00517340(int *arg1);
 int * __fastcall FUN_005173a0(int arg1, int _edx, uint arg2, int arg3);
-void __fastcall FUN_00517430(int arg1, int _edx, int arg2);
+void __fastcall SetTemplate_00517430(int arg1, int _edx, int arg2);
 void __fastcall FUN_00517460(int arg1, int _edx, int arg2);
 void  FUN_005177f0();
 int FUN_00517880(...);
 int FUN_00517a90(...);
 int FUN_00517b70(...);
 int FUN_00517d40(...);
-int __fastcall FUN_00517df0(int arg1);
+int __fastcall GetTemplateName_00517DF0(int arg1);
 float10 __fastcall FUN_00517e00(int arg1);
 undefined4 __fastcall FUN_00517e20(int *arg1);
-bool __fastcall FUN_00517e60(int arg1, int _edx, uint arg2);
+bool __fastcall CheckFlag_00517E60(int arg1, int _edx, uint arg2);
 void __fastcall FUN_00517e70(int arg1, int _edx, uint arg2, char arg3);
 undefined4 __fastcall FUN_00517ea0(int arg1);
 int FUN_004b0390(...);
@@ -84,7 +84,7 @@ void __fastcall FUN_00517010(int *arg1);
 undefined4 __fastcall FUN_00517150(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_00517190(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_005171d0(undefined4 *arg1, int _edx, int *arg2);
-void __fastcall FUN_00517240(int *arg1, int _edx, undefined4 arg2);
+void __fastcall Activate_00517240(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005172d0(int *arg1, int _edx, int *arg2);
 int * __fastcall FUN_00517340(int *arg1);
 int * __fastcall FUN_005173a0(int arg1, int _edx, uint arg2, int arg3);
@@ -96,7 +96,7 @@ void __fastcall FUN_00517e70(int arg1, int _edx, uint arg2, char arg3);
 undefined4 __fastcall FUN_00517ea0(int arg1);
 
 #pragma code_seg(".text$00517430")
-void __fastcall FUN_00517430(int arg1, int _edx, int arg2)
+void __fastcall SetTemplate_00517430(int arg1, int _edx, int arg2)
 {
   *(int *)(arg1 + 0x10) = arg2;
   if (arg2 != 0) {
@@ -111,7 +111,7 @@ void __fastcall FUN_00517430(int arg1, int _edx, int arg2)
 }
 
 #pragma code_seg(".text$00517DF0")
-int __fastcall FUN_00517df0(int arg1)
+int __fastcall GetTemplateName_00517DF0(int arg1)
 {
   if (*(int *)(arg1 + 0x10) != 0) {
     return *(int *)(arg1 + 0x10) + 4;
@@ -120,7 +120,7 @@ int __fastcall FUN_00517df0(int arg1)
 }
 
 #pragma code_seg(".text$00517E60")
-bool __fastcall FUN_00517e60(int arg1, int _edx, uint arg2)
+bool __fastcall CheckFlag_00517E60(int arg1, int _edx, uint arg2)
 {
   return (*(uint *)(arg1 + 0x40) & arg2) != 0;
 }

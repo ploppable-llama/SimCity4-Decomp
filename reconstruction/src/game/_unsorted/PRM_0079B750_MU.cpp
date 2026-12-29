@@ -293,7 +293,7 @@ undefined1 __fastcall FUN_0079c5c0_0079B750(int *arg1, int _edx, int arg2, int a
 undefined4 * __fastcall FUN_0079c6a0_0079B750(undefined4 *arg1);
 void  FUN_0079c730_0079B750(...);
 undefined4 * __fastcall FUN_0079c780_0079B750(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall FUN_0079c800_0079B750(int arg1);
+undefined4 __fastcall Init_0079C800_0079B750(int arg1);
 void __fastcall FUN_0079c9d0_0079B750(int *arg1, int _edx, void *arg2, void *arg3);
 uint FUN_00407fa0_0079B750(...);
 uint FUN_00408c20_0079B750(...);

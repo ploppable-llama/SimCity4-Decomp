@@ -250,7 +250,7 @@ public:
 	virtual void vfn_0x60_004C0680(); virtual void vfn_0x64_004C0680(); virtual void vfn_0x68_004C0680(); virtual void vfn_0x6C_004C0680();
 	virtual void vfn_0x70_004C0680(); virtual void vfn_0x74_004C0680(); virtual void vfn_0x78_004C0680(); virtual void vfn_0x7C_004C0680();
 	virtual void vfn_0x80_004C0680(); virtual void vfn_0x84_004C0680();
-	virtual void *GetPixels();   // +0x88
+	virtual void *GetColorSurfaceBits();   // +0x88
 };
 class cIGZGraphicSystem : public cIGZUnknown
 {
@@ -548,7 +548,7 @@ void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
 				}
 				if (buffer->Lock(0x8040))
 				{
-					void *pixels = buffer->GetPixels();
+					void *pixels = buffer->GetColorSurfaceBits();
 					cTextureFactoryPtr_004C0680 textureFactory;
 					cSC4TextureDescription_004C0680 description;
 					description.kind = 1;

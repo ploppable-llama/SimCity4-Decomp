@@ -28,7 +28,7 @@ struct Obj
 {
 	Obj *f9988BF();
 	void ctorSS(uint32_t, int);
-	bool f993A40(uint32_t);
+	bool SetCandidateListSelection(uint32_t);
 	void f993A56();
 	void dtorSS();
 	Obj *f994AEC(uint32_t);
@@ -44,7 +44,7 @@ struct Obj
 };
 
 #pragma code_seg(".text$00993A40")
-bool Obj::f993A40(uint32_t a)
+bool Obj::SetCandidateListSelection(uint32_t a)
 {
 	return a < (uint32_t)((FLD(int, 0x78) - FLD(int, 0x74)) / 12) ? true : false;
 }

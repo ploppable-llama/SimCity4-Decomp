@@ -10,10 +10,10 @@ void __fastcall FUN_005ed1f0(int arg1, int _edx, float *arg2);
 undefined4 __fastcall FUN_005ed280(int arg1);
 int FUN_005ed400(...);
 int FUN_005ed500(...);
-undefined1 __fastcall FUN_005ed560(int arg1);
-undefined1 __fastcall FUN_005ed570(int arg1);
-undefined1 __fastcall FUN_005ed580(int arg1);
-bool __fastcall FUN_005ed590(int arg1, int _edx, byte arg2);
+undefined1 __fastcall GetState_005ED560(int arg1);
+undefined1 __fastcall GetRandomChance_005ED570(int arg1);
+undefined1 __fastcall GetPropTimerBitfield_005ED580(int arg1);
+bool __fastcall GetPropTimerState_005ED590(int arg1, int _edx, byte arg2);
 undefined4  FUN_005ed5a0();
 void  FUN_005ed6e0();
 bool __fastcall FUN_005ed710(int arg1, int _edx, int *arg2);
@@ -62,7 +62,7 @@ void __fastcall FUN_005ef220(int arg1, int _edx, float *arg2);
 undefined4 __fastcall FUN_005ef280(int arg1, int _edx, int arg2);
 void __fastcall FUN_005ef2c0(int arg1, int _edx, uint arg2);
 int FUN_005ef2e0(...);
-void __fastcall FUN_005ef4c0(int arg1, int _edx, undefined4 arg2);
+void __fastcall SetPropType_005EF4C0(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_005ef5d0(int *arg1);
 void __fastcall FUN_005ef7d0(int arg1, int _edx, int arg2);
 int FUN_005ef810(...);
@@ -192,8 +192,8 @@ extern undefined PTR_thunk_FUN_005ec960_00aa4b30;
 undefined4 __fastcall FUN_005ed170(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005ed1f0(int arg1, int _edx, float *arg2);
 undefined4 __fastcall FUN_005ed280(int arg1);
-undefined1 __fastcall FUN_005ed560(int arg1);
-undefined1 __fastcall FUN_005ed580(int arg1);
+undefined1 __fastcall GetState_005ED560(int arg1);
+undefined1 __fastcall GetPropTimerBitfield_005ED580(int arg1);
 void  FUN_005ed6e0();
 bool __fastcall FUN_005ed710(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005ed7e0(int arg1, int _edx, undefined4 *arg2, float arg3);
@@ -243,13 +243,13 @@ undefined4 __fastcall FUN_005ed150(undefined4 arg1, int _edx, byte arg2)
 }
 
 #pragma code_seg(".text$005ED570")
-undefined1 __fastcall FUN_005ed570(int arg1)
+undefined1 __fastcall GetRandomChance_005ED570(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x62);
 }
 
 #pragma code_seg(".text$005ED590")
-bool __fastcall FUN_005ed590(int arg1, int _edx, byte arg2)
+bool __fastcall GetPropTimerState_005ED590(int arg1, int _edx, byte arg2)
 {
   return (*(byte *)(arg1 + 0x60) & arg2) != 0;
 }
@@ -279,7 +279,7 @@ undefined4  FUN_005ee0e0()
 }
 
 #pragma code_seg(".text$005EF4C0")
-void __fastcall FUN_005ef4c0(int arg1, int _edx, undefined4 arg2)
+void __fastcall SetPropType_005EF4C0(int arg1, int _edx, undefined4 arg2)
 {
   undefined2 u1;
   

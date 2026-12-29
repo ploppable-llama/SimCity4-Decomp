@@ -14,7 +14,7 @@ struct StationRating_006FD0F0 { float capacityRatio; FundingInfo_006FD0F0 fundin
 struct cISC4BudgetSimulator_006FD0F0
 {
 	virtual void vfn_0x00_006FD0F0(); virtual void vfn_0x04_006FD0F0(); virtual void vfn_0x08_006FD0F0(); virtual void vfn_0x0c_006FD0F0(); virtual void vfn_0x10_006FD0F0(); virtual void vfn_0x14_006FD0F0(); virtual void vfn_0x18_006FD0F0(); virtual void vfn_0x1c_006FD0F0(); virtual void vfn_0x20_006FD0F0(); virtual void vfn_0x24_006FD0F0(); virtual void vfn_0x28_006FD0F0(); virtual void vfn_0x2c_006FD0F0(); virtual void vfn_0x30_006FD0F0(); virtual void vfn_0x34_006FD0F0(); virtual void vfn_0x38_006FD0F0(); virtual void vfn_0x3c_006FD0F0(); virtual void vfn_0x40_006FD0F0(); virtual void vfn_0x44_006FD0F0(); virtual void vfn_0x48_006FD0F0(); virtual void vfn_0x4c_006FD0F0(); virtual void vfn_0x50_006FD0F0(); virtual void vfn_0x54_006FD0F0(); virtual void vfn_0x58_006FD0F0(); virtual void vfn_0x5c_006FD0F0(); virtual void vfn_0x60_006FD0F0(); virtual void vfn_0x64_006FD0F0(); virtual void vfn_0x68_006FD0F0(); virtual void vfn_0x6c_006FD0F0(); virtual void vfn_0x70_006FD0F0(); virtual void vfn_0x74_006FD0F0(); virtual void vfn_0x78_006FD0F0(); virtual void vfn_0x7c_006FD0F0(); virtual void vfn_0x80_006FD0F0(); virtual void vfn_0x84_006FD0F0(); virtual void vfn_0x88_006FD0F0(); virtual void vfn_0x8c_006FD0F0(); virtual void vfn_0x90_006FD0F0(); virtual void vfn_0x94_006FD0F0(); virtual void vfn_0x98_006FD0F0(); virtual void vfn_0x9c_006FD0F0(); virtual void vfn_0xa0_006FD0F0(); virtual void vfn_0xa4_006FD0F0(); virtual void vfn_0xa8_006FD0F0(); virtual void vfn_0xac_006FD0F0(); virtual void vfn_0xb0_006FD0F0(); virtual void vfn_0xb4_006FD0F0(); virtual void vfn_0xb8_006FD0F0(); virtual void vfn_0xbc_006FD0F0(); virtual void vfn_0xc0_006FD0F0(); virtual void vfn_0xc4_006FD0F0(); virtual void vfn_0xc8_006FD0F0();
-	virtual bool GetFundingInfo(cISCPropertyHolder_006FD0F0 *holder, uint32_t purpose, FundingInfo_006FD0F0 *info);   // +0xcc
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006FD0F0 *holder, uint32_t purpose, FundingInfo_006FD0F0 *info);   // +0xcc
 };
 // codegen-only: the shared 1.0f constant (0xA81228) declared as an extern const float; written as a literal, cl 7.1 widens it to a double constant for the double product
 extern const float DAT_00a81228_006FD0F0;
@@ -40,14 +40,14 @@ struct cISC4SimGrid_006FD0F0
 	virtual void vfn_0x40_006FD0F0(); virtual void vfn_0x44_006FD0F0(); virtual void vfn_0x48_006FD0F0(); virtual void vfn_0x4c_006FD0F0();
 	virtual void vfn_0x50_006FD0F0(); virtual void vfn_0x54_006FD0F0(); virtual void vfn_0x58_006FD0F0(); virtual void vfn_0x5c_006FD0F0();
 	virtual void vfn_0x60_006FD0F0(); virtual void vfn_0x64_006FD0F0(); virtual void vfn_0x68_006FD0F0();
-	virtual void Fill(int value);   // +0x6c
+	virtual void SetTractValues(int value);   // +0x6c
 };
 typedef std::vector<cISC4SimGrid_006FD0F0 *> GridVector_006FD0F0;
 class cSC4ResidentialSimulator_006FD0F0
 {
 public:
 	virtual void vfn_0x00_006FD0F0(); virtual void vfn_0x04_006FD0F0(); virtual void vfn_0x08_006FD0F0(); virtual void vfn_0x0c_006FD0F0(); virtual void vfn_0x10_006FD0F0(); virtual void vfn_0x14_006FD0F0(); virtual void vfn_0x18_006FD0F0(); virtual void vfn_0x1c_006FD0F0(); virtual void vfn_0x20_006FD0F0(); virtual void vfn_0x24_006FD0F0(); virtual void vfn_0x28_006FD0F0(); virtual void vfn_0x2c_006FD0F0(); virtual void vfn_0x30_006FD0F0(); virtual void vfn_0x34_006FD0F0(); virtual void vfn_0x38_006FD0F0(); virtual void vfn_0x3c_006FD0F0(); virtual void vfn_0x40_006FD0F0(); virtual void vfn_0x44_006FD0F0(); virtual void vfn_0x48_006FD0F0(); virtual void vfn_0x4c_006FD0F0();
-	virtual void GetRatings_006FD0F0(cISC4Occupant_006FD0F0 *occupant, float *funding, StationRating_006FD0F0 *rating, bool schools);   // +0x50
+	virtual void GetOccupantFundingPercentages_006FD0F0(cISC4Occupant_006FD0F0 *occupant, float *funding, StationRating_006FD0F0 *rating, bool schools);   // +0x50
 	bool IsBuildingOnStrike_006FD0F0(cISC4Occupant_006FD0F0 *occupant);
 	// codegen-only: noinline copy of 0x6F8710 (body after the integrated SUB12131230_006F8710_MU.cpp, not byte-verified here), visible so cl knows the two rating locals do not escape
 	__declspec(noinline) void GetOccupantEfficiencyRatings_006FD0F0(cISC4Occupant_006FD0F0 *occupant, float *fundingRating, float *capacityRating, bool schools, bool ignoreStrike)
@@ -56,10 +56,10 @@ public:
 		*capacityRating = gDefaultRating_006FD0F0;
 		float percentage = 0.0f;
 		StationRating_006FD0F0 rating;
-		GetRatings_006FD0F0(occupant, &percentage, &rating, schools);
+		GetOccupantFundingPercentages_006FD0F0(occupant, &percentage, &rating, schools);
 		if (schools)
 		{
-			if (!budget->GetFundingInfo(occupant->AsPropertyHolder(), 0xea5654b6, &rating.funding))
+			if (!budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xea5654b6, &rating.funding))
 				return;
 			if (!ignoreStrike && IsBuildingOnStrike_006FD0F0(occupant))
 				*fundingRating = percentage * schoolStrikeFactor;
@@ -68,7 +68,7 @@ public:
 			*capacityRating = schoolCapacityCurve.GetOutputValue(rating.capacityRatio * 100.0f) * 0.01f;
 			return;
 		}
-		if (budget->GetFundingInfo(occupant->AsPropertyHolder(), 0xca565486, &rating.funding))
+		if (budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xca565486, &rating.funding))
 		{
 			if (!ignoreStrike && IsBuildingOnStrike_006FD0F0(occupant))
 				*fundingRating = percentage * hospitalStrikeFactor;
@@ -117,7 +117,7 @@ public:
 #pragma code_seg(".text$006FD0F0")
 void cSC4ResidentialSimulator_006FD0F0::UpdateCoverageGrid(GridVector_006FD0F0 &grids, uint32_t index, OccupantList_006FD0F0 &occupants, int unused, bool schools)
 {
-	grids[index]->Fill(0);
+	grids[index]->SetTractValues(0);
 	OccupantList_006FD0F0::iterator it = occupants.begin();
 	OccupantList_006FD0F0::iterator end = occupants.end();
 	float rating = 0.0f;

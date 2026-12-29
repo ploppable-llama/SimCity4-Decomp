@@ -53,8 +53,8 @@ class cIGZAllocatorService_006D38F0
 {
 public:
 	virtual void vfn_0x00_006D38F0(); virtual void vfn_0x04_006D38F0(); virtual void vfn_0x08_006D38F0();
-	virtual void *Alloc(uint32_t size);   // +0x0C
-	virtual void Free(void *p);   // +0x10
+	virtual void *Allocate(uint32_t size);   // +0x0C
+	virtual void Deallocate(void *p);   // +0x10
 };
 struct AllocatorServiceHold_006D38F0
 {
@@ -88,8 +88,8 @@ public:
 		}
 		return sService;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006D38F0()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006D38F0()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_006D38F0()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_006D38F0()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }

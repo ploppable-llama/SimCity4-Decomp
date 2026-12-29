@@ -19,11 +19,11 @@ class cB
 {
 public:
 	virtual void s0();
-	bool F9(const std::string *s, int x);   // 0x008F8B5A
+	bool AddCookie(const std::string *s, int x);   // 0x008F8B5A
 };
 
 #pragma code_seg(".text$008F8B5A")
-bool cB::F9(const std::string *s, int x)
+bool cB::AddCookie(const std::string *s, int x)
 {
 	if (s->size())
 	{

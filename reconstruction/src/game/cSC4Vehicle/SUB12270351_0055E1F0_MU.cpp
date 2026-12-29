@@ -54,7 +54,7 @@ public:
 	virtual void Start(int arg);                                  // +0x0c
 	virtual void Stop(int arg);                                   // +0x10
 	V1 V1 V1
-	virtual void SetTransform(const cS3DTransform_0055E1F0 *transform);    // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_0055E1F0 *transform);    // +0x20
 };
 class cISC4EffectsManager_0055E1F0
 {
@@ -68,7 +68,7 @@ public:
 	V4 V4 V4 V1
 	virtual float GetAltitude(float x, float z);                  // +0x34
 	V16
-	virtual float GetWaterAltitude(float x, float z);             // +0x78
+	virtual float GetWaterLevel(float x, float z);             // +0x78
 };
 class cISC4City_0055E1F0
 {
@@ -176,7 +176,7 @@ bool cSC4Vehicle_0055E1F0::DoPlummetTick(float elapsed)
 			if (DAT_00b43cec_0055E1F0->LocationIsInBounds(newPosition[0], newPosition[2]))
 			{
 				float ground = DAT_00b43cf4_0055E1F0->GetAltitude(newPosition[0], newPosition[2]);
-				float water = DAT_00b43cf4_0055E1F0->GetWaterAltitude(newPosition[0], newPosition[2]);
+				float water = DAT_00b43cf4_0055E1F0->GetWaterLevel(newPosition[0], newPosition[2]);
 				if (newPosition[1] <= Max(ground, water) && state->sinkTime <= 0.0f)
 				{
 					state->fallSpeed = 0.0002777778f;
@@ -185,7 +185,7 @@ bool cSC4Vehicle_0055E1F0::DoPlummetTick(float elapsed)
 						DAT_00b43d1c_0055E1F0->CreateVisualEffect(PTR_00b0a0d4_0055E1F0, &state->splash);
 						cS3DTransform_0055E1F0 transform;
 						transform.SetPosition(newPosition);
-						state->splash->SetTransform(&transform);
+						state->splash->SetSourceTransform(&transform);
 						state->splash->Start(0);
 						float fade = (float)DAT_00b21d78_0055E1F0.Rand();
 						SetOpacity_0055E1F0(0.0f, fade);

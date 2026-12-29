@@ -339,7 +339,7 @@ bool __fastcall FUN_00553370_00553370(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_005535d0_00553370(int *arg1, int _edx, int arg2);
 void __fastcall FUN_00553860_00553370(undefined4 *arg1);
 undefined1 __fastcall FUN_00553aa0_00553370(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_00553cf0_00553370(int *arg1);
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall GetDebugExtraText_00553CF0_00553370(int *arg1);
 uint  FUN_00553e90_00553370(int *arg1);
 int * __fastcall FUN_00554040_00553370(int *arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4);
 uint FUN_00504c40_00553370(...);

@@ -57,18 +57,18 @@ struct cISC4City_004AD290
 	virtual void vfn_0x34_004AD290(); virtual void vfn_0x38_004AD290(); virtual void vfn_0x3c_004AD290();
 	virtual void vfn_0x40(void *out);
 	virtual void vfn_0x44_004AD290(); virtual void vfn_0x48_004AD290(); virtual void vfn_0x4c_004AD290(); virtual void vfn_0x50_004AD290(); virtual void vfn_0x54_004AD290();
-	virtual bool IsEstablished();                      // +0x58
+	virtual bool GetEstablished();                      // +0x58
 	virtual void vfn_0x5c_004AD290();
 	virtual int vfn_0x60();
 	virtual void vfn_0x64_004AD290(); virtual void vfn_0x68_004AD290(); virtual void vfn_0x6c_004AD290(); virtual void vfn_0x70_004AD290(); virtual void vfn_0x74_004AD290(); virtual void vfn_0x78_004AD290(); virtual void vfn_0x7c_004AD290(); virtual void vfn_0x80_004AD290(); virtual void vfn_0x84_004AD290(); virtual void vfn_0x88_004AD290(); virtual void vfn_0x8c_004AD290(); virtual void vfn_0x90_004AD290(); virtual void vfn_0x94(); virtual void vfn_0x98_004AD290(); virtual void vfn_0x9c_004AD290(); virtual void vfn_0xa0_004AD290(); virtual void vfn_0xa4_004AD290(); virtual void vfn_0xa8_004AD290(); virtual void vfn_0xac_004AD290(); virtual void vfn_0xb0_004AD290(); virtual void vfn_0xb4_004AD290(); virtual void vfn_0xb8_004AD290(); virtual void vfn_0xbc_004AD290(); virtual void vfn_0xc0_004AD290(); virtual void vfn_0xc4_004AD290(); virtual void vfn_0xc8_004AD290();
 	virtual cISC4PropertySource_004AD290 *vfn_0xcc();
 	virtual cISC4MonthSource_004AD290 *vfn_0xd0();
 	virtual void vfn_0xd4_004AD290(); virtual void vfn_0xd8_004AD290(); virtual void vfn_0xdc_004AD290();
-	virtual cISC4DemandSource_004AD290 *GetDemandSource();     // +0xe0
+	virtual cISC4DemandSource_004AD290 *GetDemandSimulator();     // +0xe0
 	virtual void vfn_0xe4_004AD290(); virtual void vfn_0xe8_004AD290(); virtual void vfn_0xec_004AD290(); virtual void vfn_0xf0_004AD290(); virtual void vfn_0xf4_004AD290();
 	virtual cISC4NameSource_004AD290 *vfn_0xf8();
 	virtual void vfn_0xfc_004AD290(); virtual void vfn_0x100_004AD290(); virtual void vfn_0x104_004AD290(); virtual void vfn_0x108_004AD290(); virtual void vfn_0x10c_004AD290();
-	virtual cISC4BudgetSource_004AD290 *GetBudgetSource();     // +0x110
+	virtual cISC4BudgetSource_004AD290 *GetResidentialSimulator();     // +0x110
 	virtual void vfn_0x114_004AD290(); virtual void vfn_0x118_004AD290(); virtual void vfn_0x11c_004AD290(); virtual void vfn_0x120_004AD290(); virtual void vfn_0x124_004AD290(); virtual void vfn_0x128_004AD290(); virtual void vfn_0x12c_004AD290(); virtual void vfn_0x130_004AD290(); virtual void vfn_0x134_004AD290(); virtual void vfn_0x138_004AD290(); virtual void vfn_0x13c_004AD290(); virtual void vfn_0x140_004AD290(); virtual void vfn_0x144_004AD290();
 	virtual cISC4ModeSource_004AD290 *vfn_0x148();
 };
@@ -76,9 +76,9 @@ class cSC4RegionalCity_004AD290                                // vtable 0xA8FB2
 {
 public:
 	virtual void vfn_0x00_004AD290(); virtual void vfn_0x04_004AD290(); virtual void vfn_0x08_004AD290(); virtual void vfn_0x0c_004AD290(); virtual void vfn_0x10_004AD290(); virtual void vfn_0x14(); virtual void vfn_0x18_004AD290(); virtual void vfn_0x1c_004AD290(); virtual void vfn_0x20();
-	virtual int GetCapacity_004AD290(uint32_t id);             // +0x24
+	virtual int GetPopulation_004AD290(uint32_t id);             // +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2c_004AD290(); virtual void vfn_0x30(); virtual void vfn_0x34_004AD290(); virtual void vfn_0x38_004AD290(); virtual void vfn_0x3c_004AD290(); virtual void vfn_0x40(); virtual void vfn_0x44_004AD290(); virtual void vfn_0x48_004AD290(); virtual void vfn_0x4c_004AD290(); virtual void vfn_0x50_004AD290(); virtual void vfn_0x54_004AD290(); virtual void vfn_0x58_004AD290(); virtual void vfn_0x5c_004AD290();
-	virtual void LoadCity(cISC4City_004AD290 *city);           // +0x60
+	virtual void UpdateCityCache(cISC4City_004AD290 *city);           // +0x60
 	virtual void vfn_0x64_004AD290(); virtual void vfn_0x68_004AD290(); virtual void vfn_0x6c_004AD290();
 	virtual void SetCitySerialNumber_004AD290(int number);    // +0x70
 	virtual void vfn_0x74_004AD290(); virtual void vfn_0x78_004AD290(); virtual void vfn_0x7c_004AD290(); virtual void vfn_0x80_004AD290(); virtual void vfn_0x84_004AD290(); virtual void vfn_0x88_004AD290(); virtual void vfn_0x8c_004AD290(); virtual void vfn_0x90_004AD290(); virtual void vfn_0x94(); virtual void vfn_0x98_004AD290(); virtual void vfn_0x9c_004AD290(); virtual void vfn_0xa0_004AD290(); virtual void vfn_0xa4_004AD290(); virtual void vfn_0xa8_004AD290(); virtual void vfn_0xac_004AD290();
@@ -101,14 +101,14 @@ public:
 	std::map<long, std::vector<tMapPosition_004AD290> > positions;   // +0x194
 };
 #pragma code_seg(".text$004AD290")
-void cSC4RegionalCity_004AD290::LoadCity(cISC4City_004AD290 *city)
+void cSC4RegionalCity_004AD290::UpdateCityCache(cISC4City_004AD290 *city)
 {
 	city->vfn_0x40(field_0xf8);
 	city->vfn_0x30(field_0xd0);
 	field_0x38 = city->vfn_0x60();
 	city->vfn_0x28(field_0xbc);
 	SetCitySerialNumber_004AD290(city->vfn_0x14());
-	SetEstablished_004AD290(city->IsEstablished());
+	SetEstablished_004AD290(city->GetEstablished());
 	field_0x34 = city->vfn_0xcc()->vfn_0x20();
 	cISC4MonthSource_004AD290 *months = city->vfn_0xd0();
 	for (int i = 0; i < 12; i++)
@@ -119,45 +119,45 @@ void cSC4RegionalCity_004AD290::LoadCity(cISC4City_004AD290 *city)
 	cISC4ModeSource_004AD290 *modes = city->vfn_0x148();
 	if (modes && mode == -1)
 		mode = modes->GetMode();
-	cISC4BudgetSource_004AD290 *budget = city->GetBudgetSource();
+	cISC4BudgetSource_004AD290 *budget = city->GetResidentialSimulator();
 	if (budget)
 	{
 		budgetTotal = budget->GetTotal();
 		int amount;
 		budgetAmount = *budget->GetAmount(&amount);
 	}
-	cISC4DemandSource_004AD290 *demands = city->GetDemandSource();
+	cISC4DemandSource_004AD290 *demands = city->GetDemandSimulator();
 	demands->CopyTo(field_0x3c);
 	tDemand_004AD290 demand;
 	float total;
 	demands->GetDemand(&demand, 0x3111, 0);
 	total = demand.field_0x04 + demand.field_0x08 + demand.field_0x0c;
-	int count3111 = (int)(GetCapacity_004AD290(0x3111) * total);
+	int count3111 = (int)(GetPopulation_004AD290(0x3111) * total);
 	demands->GetDemand(&demand, 0x3121, 0);
 	total = demand.field_0x04 + demand.field_0x08 + demand.field_0x0c;
-	int count3121 = (int)(GetCapacity_004AD290(0x3121) * total);
+	int count3121 = (int)(GetPopulation_004AD290(0x3121) * total);
 	demands->GetDemand(&demand, 0x3131, 0);
 	total = demand.field_0x04 + demand.field_0x08 + demand.field_0x0c;
-	int count3131 = (int)(GetCapacity_004AD290(0x3131) * total);
+	int count3131 = (int)(GetPopulation_004AD290(0x3131) * total);
 	demands->GetDemand(&demand, 0x3321, 0);
 	total = demand.field_0x04 + demand.field_0x08 + demand.field_0x0c;
-	int count3321 = (int)(GetCapacity_004AD290(0x3321) * total);
+	int count3321 = (int)(GetPopulation_004AD290(0x3321) * total);
 	demands->GetDemand(&demand, 0x3331, 0);
 	total = demand.field_0x04 + demand.field_0x08 + demand.field_0x0c;
-	int count3331 = (int)(GetCapacity_004AD290(0x3331) * total);
+	int count3331 = (int)(GetPopulation_004AD290(0x3331) * total);
 	commercialCount = count3111 + count3121 + count3131 + count3321 + count3331;
 	demands->GetDemand(&demand, 0x4101, 0);
 	total = demand.field_0x04 + demand.field_0x08 + demand.field_0x0c;
-	int count4101 = (int)(GetCapacity_004AD290(0x4101) * total);
+	int count4101 = (int)(GetPopulation_004AD290(0x4101) * total);
 	demands->GetDemand(&demand, 0x4201, 0);
 	total = demand.field_0x04 + demand.field_0x08 + demand.field_0x0c;
-	int count4201 = (int)(GetCapacity_004AD290(0x4201) * total);
+	int count4201 = (int)(GetPopulation_004AD290(0x4201) * total);
 	demands->GetDemand(&demand, 0x4301, 0);
 	total = demand.field_0x04 + demand.field_0x08 + demand.field_0x0c;
-	int count4301 = (int)(GetCapacity_004AD290(0x4301) * total);
+	int count4301 = (int)(GetPopulation_004AD290(0x4301) * total);
 	demands->GetDemand(&demand, 0x4401, 0);
 	total = demand.field_0x04 + demand.field_0x08 + demand.field_0x0c;
-	int count4401 = (int)(GetCapacity_004AD290(0x4401) * total);
+	int count4401 = (int)(GetPopulation_004AD290(0x4401) * total);
 	industrialCount = count4101 + count4201 + count4301 + count4401;
 	positions.clear();
 	{

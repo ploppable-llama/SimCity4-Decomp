@@ -274,7 +274,7 @@ void __fastcall FUN_00577250(int param_1);
 void __fastcall FUN_00577280(int param_1);
 undefined4 * __fastcall FUN_005772b0(undefined4 *param_1, int _edx, int *param_2, undefined4 param_3);
 undefined4 * __fastcall FUN_00577310(undefined4 *param_1, int _edx, byte param_2);
-int *  FUN_00577360(undefined4 param_1, undefined4 param_2, undefined4 param_3);
+int *  StartDisasterEffect_00577360(undefined4 param_1, undefined4 param_2, undefined4 param_3);
 undefined4 __fastcall FUN_00577400(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4 __fastcall FUN_00577470(int *param_1, int _edx, int param_2, undefined4 *param_3);
 void  FUN_005774c0(undefined4 param_1);

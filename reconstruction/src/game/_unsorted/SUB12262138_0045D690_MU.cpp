@@ -45,7 +45,7 @@ public:
 	virtual void vfn_0x60_0045D690();
 	virtual void vfn_0x64_0045D690();
 	virtual void vfn_0x68_0045D690();
-	virtual bool GetElementId(unsigned long *id);   // 0x6c
+	virtual bool GetLotTag(unsigned long *id);   // 0x6c
 };
 
 // The framework's allocator service, looked up on first use, behind the lists that cross interfaces.
@@ -137,7 +137,7 @@ public:
 	virtual void vfn_0x50_0045D690();
 	virtual void vfn_0x54_0045D690();
 	virtual void vfn_0x58_0045D690();
-	virtual std::vector<cLotObject_0045D690> *GetObjects();   // 0x5c
+	virtual std::vector<cLotObject_0045D690> *GetLotConfigurationObjectArray();   // 0x5c
 };
 class cISC4Lot_0045D690
 {
@@ -151,7 +151,7 @@ public:
 	virtual void vfn_0x18_0045D690();
 	virtual void vfn_0x1c_0045D690();
 	virtual void vfn_0x20_0045D690();
-	virtual cISC4LotConfiguration_0045D690 *GetConfiguration();   // 0x24
+	virtual cISC4LotConfiguration_0045D690 *GetLotConfiguration();   // 0x24
 	virtual void vfn_0x28_0045D690();
 	virtual void vfn_0x2c_0045D690();
 	virtual void vfn_0x30_0045D690();
@@ -191,7 +191,7 @@ public:
 	virtual void vfn_0xb8_0045D690();
 	virtual void vfn_0xbc_0045D690();
 	virtual void vfn_0xc0_0045D690();
-	virtual void GetOccupants(tOccupantList_0045D690 *occupants);   // 0xc4
+	virtual void GetLotOccupants(tOccupantList_0045D690 *occupants);   // 0xc4
 };
 
 void GZDelete_0045D690(void *p);   // 0x005E5620
@@ -268,7 +268,7 @@ public:
 	virtual void vfn_0x68_0045D690();
 	virtual void vfn_0x6c_0045D690();
 	virtual void vfn_0x70_0045D690();
-	virtual void RemoveProp(cISC4Occupant_0045D690 *occupant);   // 0x74
+	virtual void RemovePropA(cISC4Occupant_0045D690 *occupant);   // 0x74
 };
 class cISC4FloraManager_0045D690
 {
@@ -356,7 +356,7 @@ public:
 	virtual void vfn_0xe0_0045D690();
 	virtual void vfn_0xe4_0045D690();
 	virtual void vfn_0xe8_0045D690();
-	virtual cISC4FloraManager_0045D690 *GetFloraManager();   // 0xec
+	virtual cISC4FloraManager_0045D690 *GetFloraSimulator();   // 0xec
 	virtual void vfn_0xf0_0045D690();
 	virtual void vfn_0xf4_0045D690();
 	virtual void vfn_0xf8_0045D690();
@@ -376,7 +376,7 @@ public:
 	virtual void vfn_0x130_0045D690();
 	virtual void vfn_0x134_0045D690();
 	virtual void vfn_0x138_0045D690();
-	virtual class cISC4LotPlacer_0045D690 *GetLotPlacer();   // 0x13c
+	virtual class cISC4LotPlacer_0045D690 *GetLotDeveloper();   // 0x13c
 };
 extern cISC4City_0045D690 *DAT_00b43cec_0045D690;
 
@@ -406,19 +406,19 @@ void FUN_0045d690_0045D690()
 	cISC4LotManager_0045D690 *lotManager = DAT_00b43cec_0045D690->GetLotManager();
 	// (the binary makes the next four calls and drops their results)
 	DAT_00b43cec_0045D690->GetOccupantManager();
-	DAT_00b43cec_0045D690->GetFloraManager();
+	DAT_00b43cec_0045D690->GetFloraSimulator();
 	DAT_00b43cec_0045D690->GetPropManager();
-	DAT_00b43cec_0045D690->GetLotPlacer();
+	DAT_00b43cec_0045D690->GetLotDeveloper();
 	cLotListIterator_0045D690 *lots = lotManager->GetLotIterator();
 	if (!lots)
 		return;
 	while (lots->HasMore())
 	{
 		cISC4Lot_0045D690 *lot = *lots->current++;
-		cISC4LotConfiguration_0045D690 *configuration = lot->GetConfiguration();
+		cISC4LotConfiguration_0045D690 *configuration = lot->GetLotConfiguration();
 		if (configuration)
 		{
-			std::vector<cLotObject_0045D690> *objects = configuration->GetObjects();
+			std::vector<cLotObject_0045D690> *objects = configuration->GetLotConfigurationObjectArray();
 			std::vector<cLotObject_0045D690>::iterator lastObject = objects->end();
 			std::hash_set<unsigned long> ids_0045D690(100);
 			ids_0045D690.resize(objects->size());
@@ -433,7 +433,7 @@ void FUN_0045d690_0045D690()
 				}
 			}
 			tOccupantList_0045D690 occupants;
-			lot->GetOccupants(&occupants);
+			lot->GetLotOccupants(&occupants);
 			for (tOccupantList_0045D690::iterator it = occupants.begin(), last = occupants.end(); it != last; ++it)
 			{
 				cISC4Occupant_0045D690 *occupant = *it;
@@ -442,15 +442,15 @@ void FUN_0045d690_0045D690()
 				case 0x74758926:
 				{
 					unsigned long floraId;
-					if (occupant->GetElementId(&floraId) && ids_0045D690.find(floraId) == ids_0045D690.end())
-						DAT_00b43cec_0045D690->GetFloraManager()->RemoveFlora(occupant, 0);
+					if (occupant->GetLotTag(&floraId) && ids_0045D690.find(floraId) == ids_0045D690.end())
+						DAT_00b43cec_0045D690->GetFloraSimulator()->RemoveFlora(occupant, 0);
 					break;
 				}
 				case 0xa823821e:
 				{
 					unsigned long propId;
-					if (occupant->GetElementId(&propId) && ids_0045D690.find(propId) == ids_0045D690.end())
-						DAT_00b43cec_0045D690->GetPropManager()->RemoveProp(occupant);
+					if (occupant->GetLotTag(&propId) && ids_0045D690.find(propId) == ids_0045D690.end())
+						DAT_00b43cec_0045D690->GetPropManager()->RemovePropA(occupant);
 					break;
 				}
 				}

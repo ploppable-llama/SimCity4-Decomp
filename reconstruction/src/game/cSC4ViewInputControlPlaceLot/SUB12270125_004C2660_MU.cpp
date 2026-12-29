@@ -134,11 +134,11 @@ public:
 	virtual uint32_t Release();
 	virtual void Start(int mode);                              // +0x0c
 	virtual void Stop(int mode);                               // +0x10
-	virtual bool IsRunning();                                  // +0x14
+	virtual bool IsStarted();                                  // +0x14
 	SLOT_004C2660(0x18) SLOT_004C2660(0x1c)
-	virtual void SetTransform(const cS3DTransform_004C2660 &transform); // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_004C2660 &transform); // +0x20
 	SLOT_004C2660(0x24) SLOT_004C2660(0x28) SLOT_004C2660(0x2c) SLOT_004C2660(0x30)
-	virtual void SetParameter(int id, const void *values, int count);   // +0x34
+	virtual void SetVoidParams(int id, const void *values, int count);   // +0x34
 };
 class cISC4EffectsManager_004C2660
 {
@@ -230,15 +230,15 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 			cS3DTransform_004C2660 transform;
 			transform.SetScale(radius + radius);
 			transform.SetPosition(position);
-			radiusEffect->SetTransform(transform);
-			if (!radiusEffect->IsRunning())
+			radiusEffect->SetSourceTransform(transform);
+			if (!radiusEffect->IsStarted())
 				radiusEffect->Start(0);
 		}
-		if (placeable != shownPlaceable || !footprintEffect || !footprintEffect->IsRunning())
+		if (placeable != shownPlaceable || !footprintEffect || !footprintEffect->IsStarted())
 		{
 			if (footprintEffect)
 			{
-				if (footprintEffect->IsRunning())
+				if (footprintEffect->IsStarted())
 					footprintEffect->Stop(0);
 				footprintEffect = 0;
 			}
@@ -247,7 +247,7 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 				name = "building_footprint_notok";
 			GetEffectsManager_004C2660()->CreateVisualEffect(name, footprintEffect.AsPPVoid());
 			if (footprintEffect && footprintParameter)
-				footprintEffect->SetParameter(6, &footprintParameter, 1);
+				footprintEffect->SetVoidParams(6, &footprintParameter, 1);
 		}
 		if (footprintEffect)
 		{
@@ -260,8 +260,8 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 				transform.SetScale(footprintScale * 0.99999f);
 				transform.RotateY(placedOrientation * 1.570795f);
 				transform.SetPosition(position);
-				footprintEffect->SetTransform(transform);
-				if (!footprintEffect->IsRunning())
+				footprintEffect->SetSourceTransform(transform);
+				if (!footprintEffect->IsStarted())
 					footprintEffect->Start(0);
 			}
 		}
@@ -269,7 +269,7 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 		{
 			if (arrowEffect)
 			{
-				if (arrowEffect->IsRunning())
+				if (arrowEffect->IsStarted())
 					arrowEffect->Stop(0);
 				arrowEffect = 0;
 			}
@@ -302,8 +302,8 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 				cS3DTransform_004C2660 transform;
 				transform.RotateY(placedOrientation * -1.570795);
 				transform.SetPosition(arrowPosition_004C2660);
-				arrowEffect->SetTransform(transform);
-				if (!arrowEffect->IsRunning())
+				arrowEffect->SetSourceTransform(transform);
+				if (!arrowEffect->IsStarted())
 					arrowEffect->Start(0);
 			}
 		}
@@ -321,11 +321,11 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 	else
 	{
 		gridHelper.Show(false);
-		if (radiusEffect && radiusEffect->IsRunning())
+		if (radiusEffect && radiusEffect->IsStarted())
 			radiusEffect->Stop(0);
-		if (footprintEffect && footprintEffect->IsRunning())
+		if (footprintEffect && footprintEffect->IsStarted())
 			footprintEffect->Stop(0);
-		if (arrowEffect && arrowEffect->IsRunning())
+		if (arrowEffect && arrowEffect->IsStarted())
 			arrowEffect->Stop(0);
 		if (hasCoverage)
 		{

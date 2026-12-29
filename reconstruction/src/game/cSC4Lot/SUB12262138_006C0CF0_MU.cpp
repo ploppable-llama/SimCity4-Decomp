@@ -41,7 +41,7 @@ public:
     virtual void vfn_0x90_006C0CF0(); virtual void vfn_0x94_006C0CF0(); virtual void vfn_0x98_006C0CF0(); virtual void vfn_0x9c_006C0CF0();
     virtual void vfn_0xa0_006C0CF0(); virtual void vfn_0xa4_006C0CF0(); virtual void vfn_0xa8_006C0CF0(); virtual void vfn_0xac_006C0CF0();
     virtual void vfn_0xb0_006C0CF0(); virtual void vfn_0xb4_006C0CF0();
-    virtual int GetLotConfigID_006C0CF0(int flags);
+    virtual int GetBuildingType_006C0CF0(int flags);
     char pad_0x04[0x54 - 4];
     std::vector<tTypeCountMap_006C0CF0> occupantCounts;
     SC4Percentage_006C0CF0 GetOccupancy();
@@ -51,7 +51,7 @@ public:
 // how full the lot is, averaged over its occupant groups; returned through the hidden result pointer (ret 4, eax = result)
 SC4Percentage_006C0CF0 cSC4Lot_006C0CF0::GetOccupancy()
 {
-    int id = GetLotConfigID_006C0CF0(1);
+    int id = GetBuildingType_006C0CF0(1);
     if (id)
     {
         int occupied = 0;

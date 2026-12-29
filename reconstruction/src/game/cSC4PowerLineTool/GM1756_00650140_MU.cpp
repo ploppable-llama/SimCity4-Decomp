@@ -28,7 +28,7 @@ public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void SetVisible(bool visible);                                // +0x38
+	virtual void SetPreview(bool visible);                                // +0x38
 	virtual void Init(cISCResExemplar *exemplar, uint32_t directions);    // +0x3c
 	int refCount;
 };
@@ -158,7 +158,7 @@ void cSC4PowerLineTool::CreatePowerPole(cPole *pole)
 	if (pole->occupant)
 	{
 		pole->occupant->SetPosition(&position);
-		pole->occupant->SetVisible(!hidden);
+		pole->occupant->SetPreview(!hidden);
 	}
 }
 #pragma code_seg()

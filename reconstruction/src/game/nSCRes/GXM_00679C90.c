@@ -253,7 +253,7 @@ void __fastcall FUN_00677f90(undefined4 *param_1);
 void  FUN_00678000(int param_1, int *param_2);
 void __fastcall FUN_00678460(uint *param_1, int _edx, uint param_2, undefined4 param_3, undefined4 param_4, uint param_5, char param_6);
 void __fastcall FUN_00678650(int *param_1, int _edx, int *param_2, undefined4 *param_3);
-void  FUN_00678780(int *param_1, int param_2);
+void  Parse_00678780(int *param_1, int param_2);
 undefined4 * __fastcall FUN_00678860(undefined4 *param_1);
 undefined4 * __fastcall FUN_006788b0(undefined4 *param_1, int _edx, int param_2);
 undefined4 * __fastcall FUN_006788b9(undefined4 *param_1);

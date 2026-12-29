@@ -33,7 +33,7 @@ struct Dev_006B8510 {
     W_prmw_006B8510<int> mcc; char pad_0xd0[4]; int md4; char pad_0xd8[4]; void* mdc; char pad_0xe0[0x10c - 0xe0];
     Grid_006B8510* m10c; Grid_006B8510* m110; Grid_006B8510* m114; Grid_006B8510* m118; Grid_006B8510* m11c; Grid_006B8510* m120;
     char FUN_006b78b0_006B8510();
-    char FUN_006b8510(Prop_006B8510* a);
+    char Init(Prop_006B8510* a);
 };
 #define GRID_006B8510(M, T, CT, OFF) \
     if (!M) { \
@@ -46,7 +46,7 @@ struct Dev_006B8510 {
         M->f18(mcc + OFF); \
     }
 #pragma code_seg(".text$006B8510")
-char Dev_006B8510::FUN_006b8510(Prop_006B8510* a)
+char Dev_006B8510::Init(Prop_006B8510* a)
 {
     int v;
     Unk_006B8510 *c_79;

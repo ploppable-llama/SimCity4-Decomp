@@ -103,10 +103,10 @@ struct Auto553_00553CF0
     unsigned char* r23c;
     bool HasRoute_00553CF0() { return r23c != r22c; }
     Nm553_00553CF0* FUN_0050f0a0_00553CF0();
-    const char* FUN_00553cf0();
+    const char* GetDebugExtraText();
 };
 #pragma code_seg(".text$00553CF0")
-const char* Auto553_00553CF0::FUN_00553cf0()
+const char* Auto553_00553CF0::GetDebugExtraText()
 {
     static Str553_00553CF0 out;
     Str553_00553CF0 s1;

@@ -145,8 +145,8 @@ public:
 	virtual void vfn_0x168_00527D30();
 	virtual void vfn_0x16c_00527D30();
 	virtual void vfn_0x170_00527D30();
-	virtual int GetCellCountX();   // 0x174
-	virtual int GetCellCountZ();   // 0x178
+	virtual int CellCountX();   // 0x174
+	virtual int CellCountZ();   // 0x178
 };
 extern cISC4City_00527D30 *DAT_00b43cec_00527D30;
 extern cISC4NetworkTileMap_00527D30 *DAT_00b43d54_00527D30;
@@ -177,12 +177,12 @@ void cSC4CitySituationManager_00527D30::CollectNetworkCells(tNetworkCell_00527D3
 		cell.z--;
 		break;
 	case 2:
-		if (cell.x >= DAT_00b43cec_00527D30->GetCellCountX())
+		if (cell.x >= DAT_00b43cec_00527D30->CellCountX())
 			return;
 		cell.x++;
 		break;
 	case 3:
-		if (cell.z >= DAT_00b43cec_00527D30->GetCellCountZ())
+		if (cell.z >= DAT_00b43cec_00527D30->CellCountZ())
 			return;
 		cell.z++;
 		break;

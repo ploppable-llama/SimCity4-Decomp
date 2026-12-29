@@ -73,7 +73,7 @@ struct cS3DTransform_00546F30
 };
 struct cRZRect { int left, top, right, bottom; };
 struct cISC4Occupant_00546F30 { V4 V4 V1 V1 V1 virtual void GetBoundingCityCells(cRZRect *cells); };                     // +0x2c
-struct cISC4Lot_00546F30 { V16 V16 V16 virtual cISC4Occupant_00546F30 *AsOccupant(); };                                          // +0xc0
+struct cISC4Lot_00546F30 { V16 V16 V16 virtual cISC4Occupant_00546F30 *GetBuilding(); };                                          // +0xc0
 struct cISC4Automaton_00546F30
 {
 	V4 V1 V1 V1
@@ -81,7 +81,7 @@ struct cISC4Automaton_00546F30
 	V4
 	virtual void GetTransform(cS3DTransform_00546F30 *transform);  // +0x30
 	V1 V1
-	virtual void GetDirection(cS3DVector3_00546F30 *direction);    // +0x3c
+	virtual void GetOrientation(cS3DVector3_00546F30 *direction);    // +0x3c
 	V4 V4 V1 V1
 	virtual int GetState();                               // +0x68
 	V64 V16 V16 V4 V4 V4 V1 V1
@@ -104,11 +104,11 @@ extern unsigned int g_a9ae80_00546F30[];
 struct cSC4RiotPolice_00546F30
 {
 	V4 V4 V4 V1
-	virtual void Stop_00546F30(int arg);                                                      // +0x34
+	virtual void Remove_00546F30(int arg);                                                      // +0x34
 	V1 V1
-	virtual void SetTarget_00546F30(const cS3DVector3_00546F30 *position, const cS3DVector3_00546F30 *direction);  // +0x40
+	virtual void MoveTo_00546F30(const cS3DVector3_00546F30 *position, const cS3DVector3_00546F30 *direction);  // +0x40
 	V16
-	virtual void SetSpeed_00546F30(float speed, float animSpeed);                             // +0x84
+	virtual void SetOpacity_00546F30(float speed, float animSpeed);                             // +0x84
 	char pad_0x4[0x270 - 4];
 	cISC4Automaton_00546F30 *leader;     // +0x270
 	int field_0x274;
@@ -136,11 +136,11 @@ void cSC4RiotPolice_00546F30::SetupRiotPolice()
 		if (length < 1e-05f)
 			direction *= g_one_b0a028_00546F30 / length;
 		else
-			leader->GetDirection(&direction);
+			leader->GetOrientation(&direction);
 		target = position + direction * 8.0f;
 		AdjustPosition_00546F30(&target);
 		target.y = terrain->GetAltitude(target.x, target.z);
-		SetTarget_00546F30(&target, &direction);
+		MoveTo_00546F30(&target, &direction);
 		PostSound_00546F30(0xaa0f3f75, leader ? (char *)leader + 4 : 0, g_a9ae80_00546F30[kind], 0, 0, 0);
 		break;
 	}
@@ -159,7 +159,7 @@ void cSC4RiotPolice_00546F30::SetupRiotPolice()
 		if (lot)
 		{
 			cRZRect cells;
-			lot->AsOccupant()->GetBoundingCityCells(&cells);
+			lot->GetBuilding()->GetBoundingCityCells(&cells);
 			int cellX, cellZ;
 			g_b43cec_00546F30->PositionToCell(target.x, target.z, cellX, cellZ);
 			if (cellX < cells.left || cellX > cells.right || cellZ < cells.top || cellZ > cells.bottom)
@@ -167,15 +167,15 @@ void cSC4RiotPolice_00546F30::SetupRiotPolice()
 			AdjustPosition_00546F30(&target);
 			target.y = terrain->GetAltitude(target.x, target.z);
 			cS3DVector3_00546F30 facing = -g_b43dd8_00546F30->direction;
-			SetTarget_00546F30(&target, &facing);
+			MoveTo_00546F30(&target, &facing);
 		}
 		else
-			Stop_00546F30(1);
+			Remove_00546F30(1);
 		break;
 	}
 	}
-	SetSpeed_00546F30(0.0f, 0.0f);
-	SetSpeed_00546F30(1.0f, 1.0f);
+	SetOpacity_00546F30(0.0f, 0.0f);
+	SetOpacity_00546F30(1.0f, 1.0f);
 	if (terrain)
 		terrain->Release();
 }

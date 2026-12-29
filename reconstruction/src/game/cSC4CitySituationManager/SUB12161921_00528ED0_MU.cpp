@@ -12,8 +12,8 @@ struct cISC4Automaton_00528ED0 {
     V1 V1
     virtual int GetOccupant();
     V16 V16 V1
-    virtual void AddWatcher(SitTarget_00528ED0*);
-    virtual void RemoveWatcher(SitTarget_00528ED0*);
+    virtual void AddCallback(SitTarget_00528ED0*);
+    virtual void RemoveCallback(SitTarget_00528ED0*);
     V16 V4 V4 V1 V1
     virtual AutoTmpl_00528ED0* GetTemplate();
 };
@@ -49,7 +49,7 @@ void cSC4CitySituationManager_00528ED0::TrackAutomaton(cISC4Automaton_00528ED0* 
         *view = dv->TrackOccupant(a->GetOccupant(), 4, img, 0);
         if (mTracked.count(a) == 0) {
             mTracked.insert(a);
-            a->AddWatcher(this);
+            a->AddCallback(this);
             a->AddRef();
         }
     } else {
@@ -58,7 +58,7 @@ void cSC4CitySituationManager_00528ED0::TrackAutomaton(cISC4Automaton_00528ED0* 
             *view = 0;
             if (mTracked.count(a)) {
                 mTracked.erase(a);
-                a->RemoveWatcher(this);
+                a->RemoveCallback(this);
                 a->Release();
             }
         }

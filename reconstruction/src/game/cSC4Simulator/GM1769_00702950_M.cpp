@@ -374,7 +374,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Removing unreachable block (ram,0x00700a76) */ /* WARNING: Removing unreachable block (ram,0x00700b08) */ undefined4 __fastcall FUN_007009a0(int arg1, int _edx, int *arg2);
+/* WARNING: Removing unreachable block (ram,0x00700a76) */ /* WARNING: Removing unreachable block (ram,0x00700b08) */ undefined4 __fastcall Read_007009A0(int arg1, int _edx, int *arg2);
 undefined4  FUN_00700e60(...);
 undefined4 __fastcall FUN_00700ee0(int *arg1, int _edx, int arg2, undefined4 *arg3);
 void __fastcall FUN_00700fa0(int arg1);
@@ -408,7 +408,7 @@ uint __fastcall FUN_00702340(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00702430(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_00702950(int *arg1);
 void __fastcall FUN_00702df0(int arg1);
-undefined4 __fastcall FUN_00703250(int *arg1);
+undefined4 __fastcall Init_00703250(int *arg1);
 undefined4 __fastcall FUN_00703420(int arg1, int _edx, int arg2, int *arg3);
 undefined4 __fastcall FUN_00703540(uint arg1, int _edx, int *arg2);
 void __fastcall FUN_007037f0(int *arg1, int _edx, undefined4 arg2);

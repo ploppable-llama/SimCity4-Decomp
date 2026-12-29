@@ -247,7 +247,7 @@ typedef unsigned long long uint5; typedef unsigned long long uint6; typedef unsi
 void __fastcall FUN_00533fa0(int *param_1);
 void __fastcall FUN_00534e20(int *param_1);
 undefined4  FUN_00542900(int *param_1, int *param_2);
-void  FUN_00544520();
+void  Shutdown_00544520();
 uint FUN_00408480();
 uint FUN_00414250();
 uint FUN_00454bb0();
@@ -280,7 +280,7 @@ extern undefined PTR_s_SC4PATHS_00b09fe0;
 
 
 #pragma code_seg(".text$00544520")
-void  FUN_00544520()
+void  Shutdown_00544520()
 {
   FUN_00555310();
   return;

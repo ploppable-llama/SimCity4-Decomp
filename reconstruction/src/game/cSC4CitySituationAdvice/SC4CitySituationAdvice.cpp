@@ -429,7 +429,7 @@ class cISC4Automaton : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0;
-	virtual cISC4GroupSet *GetGroups() = 0;      // +0x14
+	virtual cISC4GroupSet *AsOccupant() = 0;      // +0x14
 };
 
 union sSituationFlags
@@ -708,7 +708,7 @@ bool cSC4CitySituationAdvice::IsAutomatonRelevant(cISC4Automaton *automaton)
 	{
 		for (std::vector<uint32_t>::iterator it = mAutomataGroups.begin(); it != mAutomataGroups.end(); ++it)
 		{
-			if (automaton->GetGroups()->HasGroup(*it))
+			if (automaton->AsOccupant()->HasGroup(*it))
 			{
 				result = true;
 				break;

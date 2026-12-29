@@ -17,7 +17,7 @@ void __fastcall FUN_00555a30(int *arg1);
 void __fastcall FUN_00555b10(int *arg1, int _edx, int arg2);
 undefined1 __fastcall FUN_00555b50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 uint __fastcall FUN_00556260(int arg1, int _edx, undefined4 arg2);
-undefined1 __fastcall FUN_005562a0(int arg1, int _edx, int *arg2);
+undefined1 __fastcall Write_005562A0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00556380(int arg1, int _edx, undefined4 arg2);
 /* WARNING: Removing unreachable block (ram,0x00556437) */ undefined1 __fastcall FUN_005563c0(int arg1);
 int FUN_00556db0(...);
@@ -33,12 +33,12 @@ void  FUN_00557290(int arg1);
 int FUN_005572d0(...);
 void __fastcall FUN_00557320(int *arg1, int _edx, int *arg2, undefined4 arg3, int arg4, undefined4 arg5);
 void __fastcall FUN_005573c0(undefined4 arg1, int _edx, undefined4 arg2);
-undefined1 __fastcall FUN_00557530(int *arg1, int _edx, int arg2);
+undefined1 __fastcall HandleEnterState_00557530(int *arg1, int _edx, int arg2);
 void __fastcall FUN_00557620(char arg1, int _edx, bool arg2);
 void __fastcall FUN_005577f0(int *arg1, int _edx, uint arg2);
 int FUN_00557830(...);
 char __fastcall FUN_00557930(int arg1, int _edx, int *arg2);
-int FUN_00557a20(...);
+int Init_00557A20(...);
 void __fastcall FUN_00558d20(int *arg1, int _edx, uint arg2);
 uint __fastcall FUN_00558dc0(int arg1, int _edx, undefined4 arg2);
 int FUN_00558e00(...);
@@ -55,7 +55,7 @@ int FUN_00505ab0(...);
 int FUN_0050aaf0(...);
 int FUN_0050ba50(...);
 int FUN_0050f140(...);
-int FUN_00511450(...);
+int HandleEnterState_00511450(...);
 int FUN_005140a0(...);
 int FUN_0051ca60(...);
 int FUN_00532430(...);
@@ -150,7 +150,7 @@ struct W921 { W921D(0) W921D(1) W921D(2) W921D(3) W921D(4) W921D(5) W921D(6) W92
   W921D(40) W921D(41) W921D(42) W921D(43) W921D(44) W921D(45) W921D(46) W921D(47) W921D(48) W921D(49)
   W921D(50) W921D(51) virtual void d52(int, int, int, int, int, int, int); };
 #pragma code_seg(".text$00557530")
-undefined1 __fastcall FUN_00557530(int *arg1, int _edx, int arg2)
+undefined1 __fastcall HandleEnterState_00557530(int *arg1, int _edx, int arg2)
 {
     int q;
     {

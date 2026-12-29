@@ -242,7 +242,7 @@ typedef struct _iobuf_0078F550 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define POPCOUNT(x) (0)
 undefined1  FUN_0078d140(int *arg1);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ bool __fastcall FUN_0078d2b0(int arg1, int _edx, undefined4 arg2);
-undefined1  FUN_0078d330(undefined1 arg1, undefined4 arg2);
+undefined1  LoadDocument_0078D330(undefined1 arg1, undefined4 arg2);
 undefined4  FUN_0078d670(undefined4 arg1, undefined4 arg2, int *arg3, undefined4 *arg4);
 int *  FUN_0078d720(int *arg1, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_0078d7a0(undefined4 arg1, undefined4 arg2, int *arg3);
@@ -262,11 +262,11 @@ void  FUN_0078ef30(undefined4 arg1, int *arg2, undefined4 arg3, undefined4 arg4,
 int *  FUN_0078f100(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4  FUN_0078f250(undefined4 arg1, int arg2, int arg3, int arg4, int arg5, undefined4 arg6, undefined4 arg7);
 undefined4  FUN_0078f3c0(int *arg1);
-void __fastcall FUN_0078f550(int arg1);
+void __fastcall SetPreferenceOptions_0078F550(int arg1);
 void __fastcall FUN_0078ff40(int *arg1);
 void __fastcall FUN_00791360(undefined4 *arg1);
 undefined4 __fastcall FUN_007913a0(int arg1);
-undefined4 __fastcall FUN_00791490(int arg1, int _edx, int arg2);
+undefined4 __fastcall ShowDialog_00791490(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_00793080(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_00793150(int arg1);
 undefined4 * __fastcall FUN_007932b0(undefined4 *arg1);
@@ -385,7 +385,7 @@ char FUN_009afebc(void*,int);
 #define Q464(id) (q=(int*)VC0(s->win,3), (char)VC3(q,37,(id),0x8810,p.Get()))
 #define C464(id) (Q464(id) && (char)VC0(p.p,8))
 #pragma code_seg(".text$0078F550")
-void __fastcall FUN_0078f550(int arg1)
+void __fastcall SetPreferenceOptions_0078F550(int arg1)
 {
   S464W_0078F550* s=(S464W_0078F550*)arg1;
   AP464W_0078F550 p;

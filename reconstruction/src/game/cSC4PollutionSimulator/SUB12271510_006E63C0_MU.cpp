@@ -182,11 +182,11 @@ class cISC4VisualEffect_006E63C0 : public cIGZUnknown
 public:
 	virtual void Start(int32_t delay);   // +0x0C
 	virtual void Stop(int32_t delay);   // +0x10
-	virtual bool IsRunning();   // +0x14
+	virtual bool IsStarted();   // +0x14
 	virtual void vfn_0x18_006E63C0(); virtual void vfn_0x1C_006E63C0();
-	virtual void SetTransform(const cS3DTransform_006E63C0 &transform);   // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_006E63C0 &transform);   // +0x20
 	virtual void vfn_0x24_006E63C0(); virtual void vfn_0x28_006E63C0(); virtual void vfn_0x2C_006E63C0();
-	virtual void SetParameter(int32_t parameter, const float *values, int32_t count);   // +0x30
+	virtual void SetFloatParams(int32_t parameter, const float *values, int32_t count);   // +0x30
 };
 
 class cISC4EffectsManager_006E63C0
@@ -307,17 +307,17 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 				mEffectsManager->CreateVisualEffect(0xa78747a, 1, &waterEffect);
 				if (waterEffect)
 				{
-					waterEffect->SetTransform(transform);
-					waterEffect->SetParameter(3, &waterStrength, 1);
+					waterEffect->SetSourceTransform(transform);
+					waterEffect->SetFloatParams(3, &waterStrength, 1);
 					waterEffect->Start(0);
 				}
 			}
 			else
-				waterEffect->SetParameter(3, &waterStrength, 1);
+				waterEffect->SetFloatParams(3, &waterStrength, 1);
 		}
 		else if (waterEffect)
 		{
-			if (waterEffect->IsRunning())
+			if (waterEffect->IsStarted())
 				waterEffect->Stop(0);
 			waterEffect->Release();
 			waterEffect = 0;
@@ -338,17 +338,17 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 				mEffectsManager->CreateVisualEffect(0xa78747a, 2, &airEffect);
 				if (airEffect)
 				{
-					airEffect->SetTransform(transform);
-					airEffect->SetParameter(2, &airStrength, 1);
+					airEffect->SetSourceTransform(transform);
+					airEffect->SetFloatParams(2, &airStrength, 1);
 					airEffect->Start(0);
 				}
 			}
 			else
-				airEffect->SetParameter(2, &airStrength, 1);
+				airEffect->SetFloatParams(2, &airStrength, 1);
 		}
 		else if (airEffect)
 		{
-			if (airEffect->IsRunning())
+			if (airEffect->IsStarted())
 				airEffect->Stop(0);
 			airEffect->Release();
 			airEffect = 0;
@@ -369,17 +369,17 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 				mEffectsManager->CreateVisualEffect(0xa78747a, 3, &radiationEffect);
 				if (radiationEffect)
 				{
-					radiationEffect->SetTransform(transform);
-					radiationEffect->SetParameter(2, &radiationStrength, 1);
+					radiationEffect->SetSourceTransform(transform);
+					radiationEffect->SetFloatParams(2, &radiationStrength, 1);
 					radiationEffect->Start(0);
 				}
 			}
 			else
-				radiationEffect->SetParameter(2, &radiationStrength, 1);
+				radiationEffect->SetFloatParams(2, &radiationStrength, 1);
 		}
 		else if (radiationEffect)
 		{
-			if (radiationEffect->IsRunning())
+			if (radiationEffect->IsStarted())
 				radiationEffect->Stop(0);
 			radiationEffect->Release();
 			radiationEffect = 0;
@@ -400,17 +400,17 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 				mEffectsManager->CreateVisualEffect(0xa78747a, 4, &garbageEffect);
 				if (garbageEffect)
 				{
-					garbageEffect->SetTransform(transform);
-					garbageEffect->SetParameter(2, &garbageStrength, 1);
+					garbageEffect->SetSourceTransform(transform);
+					garbageEffect->SetFloatParams(2, &garbageStrength, 1);
 					garbageEffect->Start(0);
 				}
 			}
 			else
-				garbageEffect->SetParameter(2, &garbageStrength, 1);
+				garbageEffect->SetFloatParams(2, &garbageStrength, 1);
 		}
 		else if (garbageEffect)
 		{
-			if (garbageEffect->IsRunning())
+			if (garbageEffect->IsStarted())
 				garbageEffect->Stop(0);
 			garbageEffect->Release();
 			garbageEffect = 0;

@@ -15,7 +15,7 @@ public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual uint32_t GetType();                      // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetCellBounds(cRZRect &bounds);     // +0x2C
+	virtual void GetBoundingCityCells(cRZRect &bounds);     // +0x2C
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
@@ -32,7 +32,7 @@ public:
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual float GetSpreadScale(sSpreadScale *scale);   // +0x58
+	virtual float GetAmbientWind(sSpreadScale *scale);   // +0x58
 };
 extern cISC4WeatherSimulator *gWeatherSimulator;                 // 0xB43DAC
 class cSC4FireOccupantBase                                       // second base of the fire occupant
@@ -46,12 +46,12 @@ class cISC4FireOccupant
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cISC4Occupant *GetBurningOccupant();     // +0x14
+	virtual cISC4Occupant *GetTarget();     // +0x14
 	virtual uint32_t GetStage();                     // +0x18
-	virtual uint32_t GetStageCount();                // +0x1C
+	virtual uint32_t GetMaxStage();                // +0x1C
 	virtual void SetStage(uint32_t stage);           // +0x20
-	virtual int GetIntensity();                      // +0x24
-	virtual void SetIntensity(int intensity);        // +0x28
+	virtual int GetCounter();                      // +0x24
+	virtual void SetCounter(int intensity);        // +0x28
 	virtual uint32_t vfn_0x2c();                     // +0x2C
 	virtual void vfn_0x30();
 	virtual int vfn_0x34();                          // +0x34
@@ -123,8 +123,8 @@ public:
 	virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150();
 	virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164();
 	virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual int GetCellCountX();                     // +0x174
-	virtual int GetCellCountZ();                     // +0x178
+	virtual int CellCountX();                     // +0x174
+	virtual int CellCountZ();                     // +0x178
 	virtual bool PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17C
 };
 extern cISC4City *gCity;                                         // 0xB43CEC
@@ -167,8 +167,8 @@ class cSC4DisasterInstanceFire
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void OnFireOut(cSC4FireOccupant *fire);       // +0x20
-	virtual void OnBurnedDown(cSC4FireOccupant *fire);    // +0x24
+	virtual void ExtinguishFire(cSC4FireOccupant *fire);       // +0x20
+	virtual void BurnDownFire(cSC4FireOccupant *fire);    // +0x24
 	void UpdateFire(cSC4FireOccupant *fire);
 	bool RemoveFire(cSC4FireOccupant *fire);              // 0x57B640
 	uint32_t GetStageForIntensity(uint32_t intensity);    // 0x5796B0
@@ -197,7 +197,7 @@ bool cSC4DisasterInstanceFire::GetSpreadCell(cSC4FireOccupant *fire, int *x, int
 	fire->GetBoundingBox(&low, &high);
 	float distance = (float)spreadDistances[fire->GetStage()];
 	sSpreadScale scale;
-	gWeatherSimulator->GetSpreadScale(&scale);
+	gWeatherSimulator->GetAmbientWind(&scale);
 	scale.x = scale.x * spreadFactor;
 	scale.z = scale.z * spreadFactor;
 	low.x = low.x - (scale.x + distance);
@@ -216,7 +216,7 @@ bool cSC4DisasterInstanceFire::GetSpreadCell(cSC4FireOccupant *fire, int *x, int
 #pragma code_seg(".text$0057BB90")
 void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 {
-	cISC4Occupant *occupant = fire->GetBurningOccupant();
+	cISC4Occupant *occupant = fire->GetTarget();
 	if (occupant)
 		occupant->AddRef();
 	if (!occupant->vfn_0x80(1))
@@ -233,7 +233,7 @@ void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 		return;
 	}
 	cRZRect bounds;
-	occupant->GetCellBounds(bounds);
+	occupant->GetBoundingCityCells(bounds);
 	bounds.Intersect(bounds, cRZRect(0, 0, cellCountX - 1, cellCountZ - 1));
 	int width = bounds.right - bounds.left + 1;
 	int depth = bounds.bottom - bounds.top + 1;
@@ -246,26 +246,26 @@ void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 	if (growth > 0)
 		change = -(int)random.RandomUint32Uniform(growth + 1);
 	bool crossed = false;
-	int intensity = fire->GetIntensity();
+	int intensity = fire->GetCounter();
 	if (intensity < 20 && intensity + change >= 20)
 		crossed = true;
 	intensity += change;
 	if (intensity < 0)
 	{
-		fire->SetIntensity(0);
-		OnFireOut(fire);
+		fire->SetCounter(0);
+		ExtinguishFire(fire);
 		occupant->Release();
 		return;
 	}
-	fire->SetIntensity(intensity);
+	fire->SetCounter(intensity);
 	uint32_t stage = GetStageForIntensity(intensity);
-	uint32_t stageCount = fire->GetStageCount();
+	uint32_t stageCount = fire->GetMaxStage();
 	if (stage != fire->GetStage())
 	{
 		if (stage >= stageCount)
 		{
 			if (!field_0x54)
-				OnBurnedDown(fire);
+				BurnDownFire(fire);
 			occupant->Release();
 			return;
 		}
@@ -273,10 +273,10 @@ void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 		if (intensity >= 20)
 			crossed = true;
 	}
-	uint32_t type = fire->GetBurningOccupant()->GetType();
+	uint32_t type = fire->GetTarget()->GetType();
 	if (type == 0x278128a0 || (type == 0xa823821e && crossed))
 	{
-		cISC4Lot *lot = LotManager()->GetOccupantLot(fire->GetBurningOccupant());
+		cISC4Lot *lot = LotManager()->GetOccupantLot(fire->GetTarget());
 		if (lot)
 		{
 			if (stage >= stageCount - 1)
@@ -290,7 +290,7 @@ void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 	{
 		int x, z;
 		GetSpreadCell(fire, &x, &z);
-		if (x >= 0 && x < gCity->GetCellCountX() && z >= 0 && z < gCity->GetCellCountZ())
+		if (x >= 0 && x < gCity->CellCountX() && z >= 0 && z < gCity->CellCountZ())
 			spreader.StartFire(x, z, 1, 0, fire->vfn_0x34());
 	}
 	occupant->Release();

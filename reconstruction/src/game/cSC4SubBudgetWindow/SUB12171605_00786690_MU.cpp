@@ -73,7 +73,7 @@ public:
 	virtual void vfn_0x80_00786690();
 	virtual void vfn_0x84_00786690();
 	virtual void vfn_0x88_00786690();
-	virtual cIGZWin* GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90_00786690();
 	virtual void vfn_0x94_00786690();
 	virtual void vfn_0x98_00786690();
@@ -437,22 +437,22 @@ void cSC4SubBudgetWindow_00786690::initIndividualBudget(cIGZWin* w)
 	add_text_00786690(win, id++, 0x159, comboTop, totalLabel, 0, 0xea85d304, 0x44, 0x55, 0x66);
 	add_fixed_text_00786690(win, id++, 0x208, comboTop, 0x55, cRZString(), 6, 0xea85d304, 0x77, 0, 0);
 	add_image_button2_00786690(w, 0x67, 0xe, curY - 0x28, 0x144161eb, 0, 1);
-	w->GetChildWindowFromID(0x67)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromID(0x167)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromID(0x67)->SetCaption(cRZString(cSLString_00786690(0x0a554ae8, 0x2a6cd8fd, 1)));
-	w->GetChildWindowFromID(0x67)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x67)->SetSize(0xb4, 0x1e);
+	w->GetChildWindowFromIDRecursive(0x167)->SetSize(0xb4, 0x1e);
+	w->GetChildWindowFromIDRecursive(0x67)->SetCaption(cRZString(cSLString_00786690(0x0a554ae8, 0x2a6cd8fd, 1)));
+	w->GetChildWindowFromIDRecursive(0x67)->SetNotificationTarget(w);
 	add_image_button2_00786690(w, 0x6d, width - 0xc3, curY - 0x28, 0x144161eb, 0, 1);
-	w->GetChildWindowFromID(0x6d)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromID(0x16d)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromID(0x6d)->SetCaption(cRZString(cSLString_00786690(0x6a231eaa, 0x6a56b0bb, 1)));
-	w->GetChildWindowFromID(0x6d)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x6d)->SetSize(0xb4, 0x1e);
+	w->GetChildWindowFromIDRecursive(0x16d)->SetSize(0xb4, 0x1e);
+	w->GetChildWindowFromIDRecursive(0x6d)->SetCaption(cRZString(cSLString_00786690(0x6a231eaa, 0x6a56b0bb, 1)));
+	w->GetChildWindowFromIDRecursive(0x6d)->SetNotificationTarget(w);
 	add_image_button2_00786690(w, 0x453, width - 0x21, top + 4, 0x140155cb, 0, 0);
-	w->GetChildWindowFromID(0x453)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x453)->SetNotificationTarget(w);
 	add_image_button2_00786690(w, 0x454, width - 0x21, top + rowHeight * 8 + 4, 0x140155cc, 0, 0);
-	w->GetChildWindowFromID(0x454)->SetNotificationTarget(w);
-	w->GetChildWindowFromID(0x453)->SetFlag(1, false);
+	w->GetChildWindowFromIDRecursive(0x454)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x453)->SetFlag(1, false);
 	if (occupantCount <= 9)
-		w->GetChildWindowFromID(0x454)->SetFlag(1, false);
+		w->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, false);
 	updateIndividualBudget_00786690(w, 1);
 	initialized = true;
 }

@@ -409,7 +409,7 @@ void __fastcall FUN_0050e390_0050E8B0(int *param_1, int _edx, undefined4 param_2
 uint __fastcall FUN_0050e3f0_0050E8B0(int *param_1, int _edx, undefined4 *param_2);
 undefined4 * __fastcall FUN_0050e4d0_0050E8B0(int *param_1, int _edx, int *param_2);
 void __fastcall FUN_0050e620_0050E8B0(int *param_1, int _edx, int param_2, int *param_3);
-uint __fastcall FUN_0050e8b0(int *param_1);
+uint __fastcall LoadModels_0050E8B0(int *param_1);
 void __fastcall FUN_0050ec10_0050E8B0(int *param_1);
 undefined4 __fastcall FUN_0050ef50_0050E8B0(int *param_1, int _edx, int param_2, int param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_0050f0a0_0050E8B0(int *param_1);
@@ -553,10 +553,10 @@ struct AuB972h_0050E8B0 {
 struct Au972h_0050E8B0 : AuB972h_0050E8B0, PH972h_0050E8B0 {
     char p8[0x74]; float m7c; char p80[0x40]; VK972h_0050E8B0 mc0; char pcc[0x44]; VU972h_0050E8B0 m110; char m11c[8]; int m124;
     void FUN_005094a0_0050E8B0(Inst972h_0050E8B0 *);
-    char FUN_0050e8b0();
+    char LoadModels();
 };
 #pragma code_seg(".text$0050E8B0")
-char Au972h_0050E8B0::FUN_0050e8b0()
+char Au972h_0050E8B0::LoadModels()
 {
     int za;
     char ok = 0;

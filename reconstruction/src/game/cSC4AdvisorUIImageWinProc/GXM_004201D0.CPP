@@ -243,7 +243,7 @@ undefined4 __fastcall FUN_0041b080(int *param_1, int _edx, int *param_2);
 int * __fastcall FUN_0041b240(int *param_1, int _edx, int *param_2);
 undefined4  FUN_0041b370(...);
 void __fastcall FUN_0041b3a0(int *param_1);
-undefined4 __fastcall FUN_0041b570(int *param_1);
+undefined4 __fastcall Init_0041B570(int *param_1);
 void  FUN_0041b8d0(...);
 void  FUN_0041c000(undefined4 param_1, int *param_2);
 undefined4  FUN_0041c110(undefined4 param_1);

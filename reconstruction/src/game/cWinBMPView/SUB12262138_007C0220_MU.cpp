@@ -59,7 +59,7 @@ public:
 	virtual void vfn_0x68_007C0220();
 	virtual void vfn_0x6c_007C0220();
 	virtual void vfn_0x70_007C0220();
-	virtual bool Blit(cIGZBitmap_007C0220 *bitmap, const cRZRect *source, const cRZRect *target, const cRZRect *clip);	// 0x74
+	virtual bool Blt(cIGZBitmap_007C0220 *bitmap, const cRZRect *source, const cRZRect *target, const cRZRect *clip);	// 0x74
 };
 
 bool RZDrawBltStretch_007C0220(cIGZBuffer *buffer, cIGZBitmap_007C0220 *bitmap, const cRZRect *source, const cRZRect *target, const cRZRect *clip);	// 0x8D9020
@@ -206,7 +206,7 @@ uint8_t cWinBMPView_007C0220::GZPaint()
 			cRZRect target = mImageArea;
 			target.Offset(mArea.left, mArea.top);
 			if (mScaleBits == 0x3f800000)	// 1.0f
-				mBuffer->Blit(mImage, &source, &target, &mArea);
+				mBuffer->Blt(mImage, &source, &target, &mArea);
 			else
 				RZDrawBltStretch_007C0220(mBuffer, mImage, &source, &target, &mArea);
 			mBuffer->Unlock(0x8010);

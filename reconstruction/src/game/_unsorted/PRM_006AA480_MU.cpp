@@ -270,7 +270,7 @@ undefined4 * __fastcall FUN_006ab7c0_006AA480(undefined4 *arg1, int _edx, byte a
 void __fastcall FUN_006ab940_006AA480(int *arg1, int _edx, int *arg2, float *arg3, undefined4 arg4);
 void __fastcall FUN_006abfd0_006AA480(int *arg1, int _edx, float arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 void  FUN_006ac1b0_006AA480(undefined4 arg1, undefined4 arg2);
-undefined1  FUN_006ac710_006AA480(int *arg1, uint *arg2, undefined4 *arg3, undefined4 *arg4);
+undefined1  GetDispatchesAtStation_006AC710_006AA480(int *arg1, uint *arg2, undefined4 *arg3, undefined4 *arg4);
 undefined4 __fastcall FUN_006ac7c0_006AA480(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_006ac860_006AA480(int arg1);
 uint __fastcall FUN_006ac970_006AA480(int arg1, int _edx, int *arg2);

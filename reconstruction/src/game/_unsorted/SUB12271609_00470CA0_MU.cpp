@@ -80,7 +80,7 @@ class cISC4VisualEffect_00470CA0
 public:
 	virtual void vfn_0x00_00470CA0(); virtual unsigned int AddRef(); virtual unsigned int Release(); virtual void vfn_0x0c_00470CA0();
 	virtual void vfn_0x10_00470CA0(); virtual void vfn_0x14_00470CA0(); virtual void vfn_0x18_00470CA0();
-	virtual void SetSourceTransform(const cS3DTransform_00470CA0 &transform);   // +0x1c, named as in 0x005ADD50
+	virtual void SetEffectTransform(const cS3DTransform_00470CA0 &transform);   // +0x1c, named as in 0x005ADD50
 };
 
 class cSC4Flame_00470CA0
@@ -105,7 +105,7 @@ void cSC4Flame_00470CA0::UpdateEffectTransform()
 		cS3DTransform_00470CA0 transform;
 		transform.SetRotation(0.0f, mOrientation * 90.0f, 0.0f);
 		transform.SetPosition(mPosition);
-		mEffect->SetSourceTransform(transform);
+		mEffect->SetEffectTransform(transform);
 	}
 }
 #pragma code_seg()

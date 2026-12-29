@@ -40,8 +40,8 @@ class cISTETerrain_007D6540 : public cIGZUnknown    // 0x00B43CF8
 public:
 	SLOT_007D6540(0x0c) SLOT_007D6540(0x10) SLOT_007D6540(0x14)
 	virtual float GetCellSize();                                                 // +0x18
-	virtual int GetCellCountX();                                                 // +0x1c
-	virtual int GetCellCountZ();                                                 // +0x20
+	virtual int CellCountX();                                                 // +0x1c
+	virtual int CellCountZ();                                                 // +0x20
 };
 class cISTETerrainView_007D6540 : public cIGZUnknown // 0x00B43CF4
 {
@@ -202,8 +202,8 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 		terrain = gTerrain_007D6540;
 		cellSize = terrain->GetCellSize();
 		inverseCellSize = 1.0 / cellSize;
-		cellCountX = (float)terrain->GetCellCountX();
-		cellCountZ = (float)terrain->GetCellCountZ();
+		cellCountX = (float)terrain->CellCountX();
+		cellCountZ = (float)terrain->CellCountZ();
 		vertexCountX = cellCountX + 1.0f;
 		vertexCountZ = cellCountZ + 1.0f;
 		extentX = cellSize * cellCountX;

@@ -28,11 +28,11 @@ struct LazySvc : Fill<0x1c / 4>
 	char b28, b29;
 	char pad_0xad2[2];
 	RefH r2c, r30;
-	bool f9939C1();
+	bool Init();
 };
 
 #pragma code_seg(".text$009939C1")
-bool LazySvc::f9939C1()
+bool LazySvc::Init()
 {
 	if (!b28)
 	{

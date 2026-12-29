@@ -363,7 +363,7 @@ undefined4  FUN_006e4410(int *arg1, float *arg2);
 undefined4  FUN_006e4530(int *arg1, undefined8 *arg2);
 undefined4  FUN_006e45f0(int *arg1, int *arg2, char arg3);
 void __fastcall FUN_006e4680(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006e4c70(int arg1, int _edx, int *arg2);
+void __fastcall GetGarbageBuildings_006E4C70(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e4e20(undefined4 *arg1);
 undefined4  FUN_006e5150(...);
 undefined4 __fastcall FUN_006e5270(int arg1, int _edx, int *arg2);
@@ -418,7 +418,7 @@ uint FUN_006e59d0(...);
 uint FUN_006e5f20(...);
 uint FUN_006e63c0(...);
 uint FUN_006e6da0(...);
-uint FUN_006e8f90(...);
+uint Release_006E8F90(...);
 uint FUN_006e8fd0(...);
 uint FUN_006e9210(...);
 uint FUN_006e9620(...);
@@ -508,7 +508,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct Hold938 { void F(); };
 extern int *g938_207e4;
 #pragma code_seg(".text$006E4C70")
-void __fastcall FUN_006e4c70(int arg1, int _edx, int *arg2)
+void __fastcall GetGarbageBuildings_006E4C70(int arg1, int _edx, int *arg2)
 {
     undefined4 *pu1;
     undefined4 *pu2;

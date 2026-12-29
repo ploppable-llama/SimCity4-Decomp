@@ -22,7 +22,7 @@ struct cISC4Lot_0072E2B0 {
 	virtual uint32_t Release();                         // +0x08
 	virtual void vfn_0x0c_0072E2B0(); virtual void vfn_0x10_0072E2B0(); virtual void vfn_0x14_0072E2B0(); virtual void vfn_0x18_0072E2B0(); virtual void vfn_0x1c_0072E2B0(); virtual void vfn_0x20_0072E2B0();
 	virtual void vfn_0x24_0072E2B0(); virtual void vfn_0x28_0072E2B0(); virtual void vfn_0x2c_0072E2B0(); virtual void vfn_0x30_0072E2B0(); virtual void vfn_0x34_0072E2B0();
-	virtual void GetBounds(cRZRect *bounds);            // +0x38
+	virtual void GetBoundingRect(cRZRect *bounds);            // +0x38
 };
 // codegen-only: std::list with a forceinline push_back; the original has push_back and its node creation inlined, which the
 // plain member does not reproduce here
@@ -138,7 +138,7 @@ int cSC4LotManager_0072E2B0::GetLotsSurroundingRect(const cRZRect *rect, tLotLis
 			if (lot)
 			{
 				cRZRect lotArea;
-				lot->GetBounds(&lotArea);
+				lot->GetBoundingRect(&lotArea);
 				if (lotArea.right < rect->left || lotArea.left > rect->right || lotArea.bottom < rect->top || lotArea.top > rect->bottom)
 				{
 					if (sides == kAllSides

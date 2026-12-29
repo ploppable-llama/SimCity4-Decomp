@@ -59,7 +59,7 @@ public:
 	virtual void vfn_0x68_005D0CE0();
 	virtual void vfn_0x6c_005D0CE0();
 	virtual void vfn_0x70_005D0CE0();
-	virtual void RemoveModelInstance(cIS3DModelInstance_005D0CE0 *instance);   // 0x74
+	virtual void RemoveModel(cIS3DModelInstance_005D0CE0 *instance);   // 0x74
 };
 extern cRZAutoRefCount<cISC43DRender_005D0CE0> DAT_00b43d10_005D0CE0;
 
@@ -164,7 +164,7 @@ public:
 	virtual void vfn_0xa4_005D0CE0();
 	virtual void vfn_0xa8_005D0CE0();
 	virtual void vfn_0xac_005D0CE0();
-	virtual cISC4EffectsManager_005D0CE0 *GetEffectsManager();   // 0xb0
+	virtual cISC4EffectsManager_005D0CE0 *GetPedestrianManager();   // 0xb0
 };
 extern cISC4City_005D0CE0 *DAT_00b43cec_005D0CE0;
 
@@ -282,7 +282,7 @@ bool cSC4ConstructionOccupant_005D0CE0::Shutdown()
 		{
 			cSC4PropModel_005D0CE0 *model = *it;
 			if (render)
-				DAT_00b43d10_005D0CE0->RemoveModelInstance(model->AsModelInstance());
+				DAT_00b43d10_005D0CE0->RemoveModel(model->AsModelInstance());
 			model->Release();
 		}
 		occupants.clear();
@@ -290,22 +290,22 @@ bool cSC4ConstructionOccupant_005D0CE0::Shutdown()
 		{
 			cSC4PropModel_005D0CE0 *model = *it;
 			if (render)
-				DAT_00b43d10_005D0CE0->RemoveModelInstance(model->AsModelInstance());
+				DAT_00b43d10_005D0CE0->RemoveModel(model->AsModelInstance());
 			model->Release();
 		}
 		props.clear();
 		if (render)
-			render->RemoveModelInstance(ground);
+			render->RemoveModel(ground);
 		ground->Release();
 		for (uint32_t i = 0; i < piles.size(); i++)
 		{
 			if (render)
-				render->RemoveModelInstance(piles[i]);
+				render->RemoveModel(piles[i]);
 			piles[i]->Release();
 		}
 		if (!effects.empty())
 		{
-			cISC4EffectsManager_005D0CE0 *manager = DAT_00b43cec_005D0CE0->GetEffectsManager();
+			cISC4EffectsManager_005D0CE0 *manager = DAT_00b43cec_005D0CE0->GetPedestrianManager();
 			for (std::list<ScaffoldEffect_005D0CE0>::iterator it = effects.begin(), last = effects.end(); it != last; ++it)
 			{
 				if (manager)

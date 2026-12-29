@@ -100,7 +100,7 @@ public:
 	virtual bool SetFile_0074C800(cIGZFile *file);
 	virtual bool Close();
 	virtual void vfn_0x14_0074C800();
-	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);   // +0x18, 0x0091CBB3
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // +0x18, 0x0091CBB3
 	bool EnumEntries_0074C800(const cRZString &section, void (*callback)(const cRZString &key, const cRZString &value, void *context), void *context);   // 0x0091D91C
 
 private:
@@ -137,19 +137,19 @@ void ReadMiscTexturesForTerrainTypes_0074C800(cRZIniFile_0074C800 *iniFile)
 	for (int i = 0; i < 1; ++i)
 	{
 		cRZString section(gTerrainTypeNames_0074C800[i] + suffix);
-		if (iniFile->GetString(section.ToChar(), "HighCliff", value))
+		if (iniFile->ReadEntry(section.ToChar(), "HighCliff", value))
 		{
 			uint32_t texture = RZStringToUint_0074C800(value.ToChar());
 			gHighCliffTextures_0074C800[i] = texture;
 			AddTexture_0074C800(gTextureLists_0074C800[i], texture);
 		}
-		if (iniFile->GetString(section.ToChar(), "LowCliff", value))
+		if (iniFile->ReadEntry(section.ToChar(), "LowCliff", value))
 		{
 			uint32_t texture = RZStringToUint_0074C800(value.ToChar());
 			gLowCliffTextures_0074C800[i] = texture;
 			AddTexture_0074C800(gTextureLists_0074C800[i], texture);
 		}
-		if (iniFile->GetString(section.ToChar(), "Beach", value))
+		if (iniFile->ReadEntry(section.ToChar(), "Beach", value))
 		{
 			uint32_t texture = RZStringToUint_0074C800(value.ToChar());
 			gBeachTextures_0074C800[i] = texture;

@@ -26,7 +26,7 @@ struct B { V1 V1 virtual void rel(); V1 V1 V1 virtual D* d(); V1 V1 virtual It* 
 struct T { V64 V4 V1 virtual void s69(); virtual void s70(); V1 V1 V1 virtual void s74(S*); };
 extern Mgr_006695A0* g_b43ca8_006695A0;
 struct cSCExemplarResourceView_006695A0 {
-  V16 V16 V1 V1 virtual W* child(uint);
+  V16 V16 V1 V1 virtual W* GetChildWindowFromID(uint);
   char pad_u1[0xe4]; uint kind; unsigned pec; char key[4];
   void FUN_0066a7c0_006695A0(); void FUN_0066aa00_006695A0(LB_006695A0*, P*, int, char);
   void updateView(bool keep);
@@ -58,7 +58,7 @@ static bool GetName_006695A0(const K_006695A0* k, S* s)
 #pragma code_seg(".text$0066AB50")
 void cSCExemplarResourceView_006695A0::updateView(bool keep)
 {
-    W* w = child(0x3a0f0f21);
+    W* w = GetChildWindowFromID(0x3a0f0f21);
     A* a = 0;
     B* b = 0;
     bool isX = kind == 0x5342861;
@@ -135,7 +135,7 @@ void cSCExemplarResourceView_006695A0::updateView(bool keep)
             }
             lb->rel();
         }
-        T* t = (T*)child(0x3a0f0f23);
+        T* t = (T*)GetChildWindowFromID(0x3a0f0f23);
         D* d;
         if (isX)
         {

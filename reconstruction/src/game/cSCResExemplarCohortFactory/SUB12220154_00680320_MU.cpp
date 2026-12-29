@@ -109,51 +109,51 @@ public:
 	virtual void vfn_0x18_00680320(); virtual void vfn_0x1c_00680320(); virtual void vfn_0x20_00680320(); virtual void vfn_0x24_00680320(); virtual void vfn_0x28_00680320(); virtual void vfn_0x2c_00680320(); virtual void vfn_0x30_00680320(); virtual void vfn_0x34_00680320(); virtual void vfn_0x38_00680320(); virtual void vfn_0x3c_00680320(); virtual void vfn_0x40_00680320(); virtual void vfn_0x44_00680320(); virtual void vfn_0x48_00680320(); virtual void vfn_0x4c_00680320(); virtual void vfn_0x50_00680320(); virtual void vfn_0x54_00680320(); virtual void vfn_0x58_00680320(); virtual void vfn_0x5c_00680320(); virtual void vfn_0x60_00680320(); virtual void vfn_0x64_00680320(); virtual void vfn_0x68_00680320(); virtual void vfn_0x6c_00680320(); virtual void vfn_0x70_00680320(); virtual void vfn_0x74_00680320(); virtual void vfn_0x78_00680320(); virtual void vfn_0x7c_00680320(); virtual void vfn_0x80_00680320(); virtual void vfn_0x84_00680320(); virtual void vfn_0x88_00680320(); virtual void vfn_0x8c_00680320(); virtual void vfn_0x90_00680320(); virtual void vfn_0x94_00680320(); virtual void vfn_0x98_00680320(); virtual void vfn_0x9c_00680320(); virtual void vfn_0xa0_00680320(); virtual void vfn_0xa4_00680320(); virtual void vfn_0xa8_00680320(); virtual void vfn_0xac_00680320(); virtual void vfn_0xb0_00680320(); virtual void vfn_0xb4_00680320(); virtual void vfn_0xb8_00680320(); virtual void vfn_0xbc_00680320(); virtual void vfn_0xc0_00680320(); virtual void vfn_0xc4_00680320(); virtual void vfn_0xc8_00680320(); virtual void vfn_0xcc_00680320(); virtual void vfn_0xd0_00680320(); virtual void vfn_0xd4_00680320(); virtual void vfn_0xd8_00680320();
 	virtual void GetString_00680320(cIGZString *text);   // +0xdc
 	virtual void vfn_0xe0_00680320(); virtual void vfn_0xe4_00680320(); virtual void vfn_0xe8_00680320(); virtual void vfn_0xec_00680320(); virtual void vfn_0xf0_00680320(); virtual void vfn_0xf4_00680320(); virtual void vfn_0xf8_00680320();
-	virtual const bool *GetBool_00680320();   // +0xfc
+	virtual const bool *AsBool_00680320();   // +0xfc
 	virtual void vfn_0x100_00680320();
-	virtual const uint8_t *GetUint8_00680320();   // +0x104
+	virtual const uint8_t *AsUint8_00680320();   // +0x104
 	virtual void vfn_0x108_00680320();
-	virtual const int8_t *GetSint8_00680320();   // +0x10c
+	virtual const int8_t *AsSint8_00680320();   // +0x10c
 	virtual void vfn_0x110_00680320();
-	virtual const uint16_t *GetUint16_00680320();   // +0x114
+	virtual const uint16_t *AsUint16_00680320();   // +0x114
 	virtual void vfn_0x118_00680320();
-	virtual const int16_t *GetSint16_00680320();   // +0x11c
+	virtual const int16_t *AsSint16_00680320();   // +0x11c
 	virtual void vfn_0x120_00680320();
-	virtual const uint32_t *GetUint32_00680320();   // +0x124
+	virtual const uint32_t *AsUint32_00680320();   // +0x124
 	virtual void vfn_0x128_00680320();
-	virtual const int32_t *GetSint32_00680320();   // +0x12c
+	virtual const int32_t *AsSint32_00680320();   // +0x12c
 	virtual void vfn_0x130_00680320();
-	virtual const uint64_t *GetUint64_00680320();   // +0x134
+	virtual const uint64_t *AsUint64_00680320();   // +0x134
 	virtual void vfn_0x138_00680320();
-	virtual const int64_t *GetSint64_00680320();   // +0x13c
+	virtual const int64_t *AsSint64_00680320();   // +0x13c
 	virtual void vfn_0x140_00680320();
-	virtual const float *GetFloat32_00680320();   // +0x144
+	virtual const float *AsFloat32_00680320();   // +0x144
 	virtual void vfn_0x148_00680320(); virtual void vfn_0x14c_00680320(); virtual void vfn_0x150_00680320(); virtual void vfn_0x154_00680320(); virtual void vfn_0x158_00680320(); virtual void vfn_0x15c_00680320(); virtual void vfn_0x160_00680320(); virtual void vfn_0x164_00680320(); virtual void vfn_0x168_00680320(); virtual void vfn_0x16c_00680320(); virtual void vfn_0x170_00680320();
-	virtual const bool *GetBools_00680320();   // +0x174
+	virtual const bool *RefBool_00680320();   // +0x174
 	virtual void vfn_0x178_00680320();
-	virtual const uint8_t *GetUint8s_00680320();   // +0x17c
+	virtual const uint8_t *RefUint8_00680320();   // +0x17c
 	virtual void vfn_0x180_00680320();
-	virtual const int8_t *GetSint8s_00680320();   // +0x184
+	virtual const int8_t *RefSint8_00680320();   // +0x184
 	virtual void vfn_0x188_00680320();
-	virtual const uint16_t *GetUint16s_00680320();   // +0x18c
+	virtual const uint16_t *RefUint16_00680320();   // +0x18c
 	virtual void vfn_0x190_00680320();
-	virtual const int16_t *GetSint16s_00680320();   // +0x194
+	virtual const int16_t *RefSint16_00680320();   // +0x194
 	virtual void vfn_0x198_00680320();
-	virtual const uint32_t *GetUint32s_00680320();   // +0x19c
+	virtual const uint32_t *RefUint32_00680320();   // +0x19c
 	virtual void vfn_0x1a0_00680320();
-	virtual const int32_t *GetSint32s_00680320();   // +0x1a4
+	virtual const int32_t *RefSint32_00680320();   // +0x1a4
 	virtual void vfn_0x1a8_00680320();
-	virtual const uint64_t *GetUint64s_00680320();   // +0x1ac
+	virtual const uint64_t *RefUint64_00680320();   // +0x1ac
 	virtual void vfn_0x1b0_00680320();
-	virtual const int64_t *GetSint64s_00680320();   // +0x1b4
+	virtual const int64_t *RefSint64_00680320();   // +0x1b4
 	virtual void vfn_0x1b8_00680320();
-	virtual const float *GetFloat32s_00680320();   // +0x1bc
+	virtual const float *RefFloat32_00680320();   // +0x1bc
 };
 class cISCProperty_00680320
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual uint32_t GetID();                                   // +0x0c
+	virtual uint32_t GetPropertyID();                                   // +0x0c
 	virtual void vfn_0x10_00680320();
 	virtual cIGZVariant *GetValue();                            // +0x14
 };
@@ -173,11 +173,11 @@ public:
 	virtual void vfn_0x78_00680320(); virtual void vfn_0x7c_00680320(); virtual void vfn_0x80_00680320(); virtual void vfn_0x84_00680320(); virtual void vfn_0x88_00680320(); virtual void vfn_0x8c_00680320(); virtual void vfn_0x90_00680320();
 	virtual bool SetFieldUint32_00680320(uint32_t value);                // +0x94
 	virtual void vfn_0x98_00680320(); virtual void vfn_0x9c_00680320(); virtual void vfn_0xa0_00680320(); virtual void vfn_0xa4_00680320(); virtual void vfn_0xa8_00680320(); virtual void vfn_0xac_00680320(); virtual void vfn_0xb0_00680320(); virtual void vfn_0xb4_00680320(); virtual void vfn_0xb8_00680320(); virtual void vfn_0xbc_00680320(); virtual void vfn_0xc0_00680320();
-	virtual bool SetFieldKey_00680320(const sResourceKey_00680320 &key);          // +0xc4
+	virtual bool SetFieldResKey_00680320(const sResourceKey_00680320 &key);          // +0xc4
 	virtual bool SetFieldVariant_00680320(cIGZVariant *value);           // +0xc8
 };
-class cISCCohort_00680320 { public: virtual void vfn_0x00_00680320(); virtual void vfn_0x04_00680320(); virtual void vfn_0x08_00680320(); virtual void vfn_0x0c_00680320(); virtual void vfn_0x10_00680320(); virtual void vfn_0x14_00680320(); virtual cISCCohort_00680320 *GetParentCohort_00680320(); virtual void vfn_0x1c_00680320(); virtual void vfn_0x20_00680320(); virtual void vfn_0x24_00680320(); virtual void vfn_0x28_00680320(); virtual void GetKey_00680320(sResourceKey_00680320 &key); };   // +0x18, +0x2c
-class cIGZPersistResource_00680320 { public: virtual void vfn_0x00_00680320(); virtual void vfn_0x04_00680320(); virtual void vfn_0x08_00680320(); virtual void vfn_0x0c_00680320(); virtual void vfn_0x10_00680320(); virtual uint32_t GetClassID_00680320(); };   // +0x14
+class cISCCohort_00680320 { public: virtual void vfn_0x00_00680320(); virtual void vfn_0x04_00680320(); virtual void vfn_0x08_00680320(); virtual void vfn_0x0c_00680320(); virtual void vfn_0x10_00680320(); virtual void vfn_0x14_00680320(); virtual cISCCohort_00680320 *GetParent_00680320(); virtual void vfn_0x1c_00680320(); virtual void vfn_0x20_00680320(); virtual void vfn_0x24_00680320(); virtual void vfn_0x28_00680320(); virtual void GetKey_00680320(sResourceKey_00680320 &key); };   // +0x18, +0x2c
+class cIGZPersistResource_00680320 { public: virtual void vfn_0x00_00680320(); virtual void vfn_0x04_00680320(); virtual void vfn_0x08_00680320(); virtual void vfn_0x0c_00680320(); virtual void vfn_0x10_00680320(); virtual uint32_t GetType_00680320(); };   // +0x14
 class cISCPropertyHolder_00680320 { public: virtual void vfn_0x00_00680320(); virtual void vfn_0x04_00680320(); virtual void vfn_0x08_00680320(); virtual void vfn_0x0c_00680320(); virtual void vfn_0x10_00680320(); virtual void vfn_0x14_00680320(); virtual void vfn_0x18_00680320(); virtual void vfn_0x1c_00680320(); virtual void vfn_0x20_00680320(); virtual cISCCohort_00680320 *GetParentCohort_00680320(); };   // +0x24
 struct sPropertyEntry_00680320 { uint32_t id; cISCProperty_00680320 *property; };
 class cSCResExemplar_00680320 : public cISCPropertyHolder_00680320, public cIGZPersistResource_00680320

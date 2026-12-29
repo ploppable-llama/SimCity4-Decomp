@@ -154,9 +154,9 @@ public:
 	virtual void vfn_0x58_0052CC50(); virtual void vfn_0x5c_0052CC50(); virtual void vfn_0x60_0052CC50(); virtual void vfn_0x64_0052CC50(); virtual void vfn_0x68_0052CC50();
 	virtual void vfn_0x6c_0052CC50(); virtual void vfn_0x70_0052CC50(); virtual void vfn_0x74_0052CC50(); virtual void vfn_0x78_0052CC50(); virtual void vfn_0x7c_0052CC50();
 	virtual void vfn_0x80_0052CC50(); virtual void vfn_0x84_0052CC50(); virtual void vfn_0x88_0052CC50();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);          // +0x8C
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);          // +0x8C
 	virtual void vfn_0x90_0052CC50();
-	virtual bool GetChildAs(uint32_t id, uint32_t riid, void **ppvObj);   // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t riid, void **ppvObj);   // +0x94
 	virtual void vfn_0x98_0052CC50(); virtual void vfn_0x9c_0052CC50(); virtual void vfn_0xa0_0052CC50();
 	virtual int GetW();                                          // +0xA4
 	virtual int GetH();                                          // +0xA8
@@ -181,7 +181,7 @@ public:
 	virtual void GetFillColor(uint8_t &red, uint8_t &green, uint8_t &blue);   // +0x1A0
 	virtual void vfn_0x1a4_0052CC50(); virtual void vfn_0x1a8_0052CC50(); virtual void vfn_0x1ac_0052CC50(); virtual void vfn_0x1b0_0052CC50(); virtual void vfn_0x1b4_0052CC50();
 	virtual void vfn_0x1b8_0052CC50(); virtual void vfn_0x1bc_0052CC50(); virtual void vfn_0x1c0_0052CC50(); virtual void vfn_0x1c4_0052CC50();
-	virtual void SetProperty(uint32_t id, cRZVariant *value);    // +0x1C8
+	virtual void SetParam(uint32_t id, cRZVariant *value);    // +0x1C8
 };
 class cIGZWinText_0052CC50 : public cIGZUnknown                           // iid 0x4A11FD4A
 {
@@ -222,9 +222,9 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void vfn_0x0c_0052CC50(); virtual void vfn_0x10_0052CC50(); virtual void vfn_0x14_0052CC50();
-	virtual void SetEnabled(bool enabled);                       // +0x18
+	virtual void Enable(bool enabled);                       // +0x18
 	virtual void vfn_0x1c_0052CC50(); virtual void vfn_0x20();
-	virtual void SetMood(int mood);                              // +0x24
+	virtual void ForceMood(int mood);                              // +0x24
 	static void *operator new(unsigned int size);                // 0x005E55E0
 	bool Init(cIGZWin *window);
 	char pad_0x04[0x20];
@@ -347,8 +347,8 @@ class cSC4CitySituationManager_0052CC50
 {
 public:
 	virtual void vfn_0x00_0052CC50(); virtual void vfn_0x04_0052CC50(); virtual void vfn_0x08_0052CC50(); virtual void vfn_0x0c_0052CC50(); virtual void vfn_0x10_0052CC50(); virtual void vfn_0x14_0052CC50(); virtual void vfn_0x18_0052CC50(); virtual void vfn_0x1c_0052CC50(); virtual void vfn_0x20(); virtual void vfn_0x24_0052CC50(); virtual void vfn_0x28_0052CC50(); virtual void vfn_0x2c_0052CC50(); virtual void vfn_0x30_0052CC50(); virtual void vfn_0x34_0052CC50(); virtual void vfn_0x38_0052CC50(); virtual void vfn_0x3c_0052CC50(); virtual void vfn_0x40_0052CC50();
-	virtual void GetReward_0052CC50(float *time, float *amount);   // +0x44
-	virtual void GetMoneyReward_0052CC50(__int64 *money);          // +0x48
+	virtual void GetSituationAura_0052CC50(float *time, float *amount);   // +0x44
+	virtual void GetSituationMoney_0052CC50(__int64 *money);          // +0x48
 	void SetupDialog(cIGZWin *dialog, cISC4CitySituation_0052CC50 *situation, cIGZUnknown *owner);
 private:
 	char pad_0x04[0xa18];
@@ -369,7 +369,7 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 	int mood = 3;
 	int advisor = 0;
 	cRZAutoRefCount<cIGZWinText_0052CC50> text;
-	if (dialog->GetChildAs(2, 0x4a11fd4a, text.AsPPVoid()))
+	if (dialog->GetChildAsRecursive(2, 0x4a11fd4a, text.AsPPVoid()))
 	{
 		cRZString html;
 		cIGZFontStyle_0052CC50 *titleStyle = RZGetFontService_0052CC50()->GetFontStyle(0x4a809914);
@@ -400,8 +400,8 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 		float time = 0.0f;
 		float amount = 0.0f;
 		__int64 money = 0;
-		GetReward_0052CC50(&time, &amount);
-		GetMoneyReward_0052CC50(&money);
+		GetSituationAura_0052CC50(&time, &amount);
+		GetSituationMoney_0052CC50(&money);
 		cSLString_0052CC50 amountText_0052CC50(kReportGroup, 0x2c34e0ac, true);
 		cSLString_0052CC50 moneyText_0052CC50(kReportGroup, 0xc34e0b1, true);
 		if (situation)
@@ -522,7 +522,7 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 				growth = 450 - dialog->GetH();
 			dialog->SetSize(dialog->GetW(), dialog->GetH() + growth);
 			text->AsIGZWin()->SetSize(area.Width(), area.Height() + growth);
-			cIGZWin *button = dialog->GetChildWindowFromID(5);
+			cIGZWin *button = dialog->GetChildWindowFromIDRecursive(5);
 			if (button)
 				button->GZWinMoveTo(button->GetL(), button->GetT() + growth);
 		}
@@ -530,21 +530,21 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 	cIGZWin *parent = dialog->GetParentWin();
 	if (parent)
 		dialog->GZWinMoveTo((parent->GetW() - dialog->GetW()) / 2, (parent->GetH() - dialog->GetH()) / 2);
-	dialog->SetProperty(0xea9f13c0, new cRZVariant(situation));
+	dialog->SetParam(0xea9f13c0, new cRZVariant(situation));
 	if (owner)
-		dialog->SetProperty(0x8bb696c1, new cRZVariant(owner));
+		dialog->SetParam(0x8bb696c1, new cRZVariant(owner));
 	cRZAutoRefCount<cIGZWinCustom_0052CC50> picture;
-	if (dialog->GetChildAs(4, 0x5386d516, picture.AsPPVoid()))
+	if (dialog->GetChildAsRecursive(4, 0x5386d516, picture.AsPPVoid()))
 	{
 		mImageProc = new cSC4SituationUIImageWinProc_0052CC50(advisor);
 		mImageProc->Init(picture->AsIGZWin());
-		mImageProc->SetEnabled(true);
-		mImageProc->SetMood(mood);
+		mImageProc->Enable(true);
+		mImageProc->ForceMood(mood);
 		picture->SetWinProc(mImageProc);
 		if (!mImageProc->field_0x24)
 		{
 			cRZAutoRefCount<cIGZWinImage_0052CC50> portrait;
-			if (dialog->GetChildAs(3, 0xc12cea13, portrait.AsPPVoid()))
+			if (dialog->GetChildAsRecursive(3, 0xc12cea13, portrait.AsPPVoid()))
 			{
 				cRZAutoRefCount<cIGZImage_0052CC50> image;
 				cResourceKey_0052CC50 key = { 0x856ddbac, 0x46a006b0, advisor };

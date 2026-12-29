@@ -261,7 +261,7 @@ void __fastcall FUN_00516b40(int *arg1);
 void __fastcall FUN_00516c40(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00516ec0(int *arg1, int _edx, undefined4 *arg2);
 undefined1 __fastcall FUN_00517000(int arg1);
-undefined4 __fastcall FUN_00517060(int *arg1, int _edx, int *arg2);
+undefined4 __fastcall AddControllers_00517060(int *arg1, int _edx, int *arg2);
 bool __fastcall FUN_005174d0(int arg1, int _edx, int *arg2);
 undefined1  FUN_00517880(int *arg1);
 void __fastcall FUN_00517a90(int *arg1, int _edx, int *arg2);

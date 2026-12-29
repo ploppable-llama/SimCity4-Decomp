@@ -39,7 +39,7 @@ int FUN_0053f360(...);
 int FUN_0053f8a0(...);
 int __fastcall FUN_0053f940(int *arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 int  FUN_0053fa40(int arg1, int *arg2, byte arg3, undefined4 arg4, undefined4 *arg5);
-int FUN_0053fb80(...);
+int GetRandomPathWildcard_0053FB80(...);
 int FUN_0053ff10(...);
 int FUN_0053ffd0(...);
 uint * __fastcall FUN_005400d0(int arg1, int _edx, uint *arg2);

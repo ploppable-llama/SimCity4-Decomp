@@ -43,7 +43,7 @@ struct cSLString {
 };
 
 struct cGZWin {
-    V16 V16 V1 V1 V1 virtual cGZWin* FindChild(unsigned id);
+    V16 V16 V1 V1 V1 virtual cGZWin* GetChildWindowFromIDRecursive(unsigned id);
     V16 V16 V4 V1 V1 virtual void SetCaption(cSLString* s);
 };
 
@@ -51,7 +51,7 @@ struct cGZWinOwner { V4 V4 V1 V1 V1 virtual cGZWin* Root(); };
 struct cGZWinHost { V1 V1 V1 virtual cGZWinOwner* Owner(); };
 
 #define BS_SET(id, text) { \
-    cGZWin* w = root->FindChild(id); \
+    cGZWin* w = root->GetChildWindowFromIDRecursive(id); \
     w->SetCaption(s.Init(0x6a3ff01c, text, 1)); \
     char* q = s.p; \
     s.vt = (void*)0xa80810; \
@@ -85,7 +85,7 @@ void cSC4BudgetUIWinProc::InitBalanceSheet() {
         BS_SET(0xaa3ad121, 0xca569b75)
         BS_SET(0xaa3ad122, 0x4a569f44)
         BS_SET(0xaa3ad123, 0xca569b75)
-        if (root->FindChild(0xaa3ad200)) {
+        if (root->GetChildWindowFromIDRecursive(0xaa3ad200)) {
             BS_SET(0xaa3ad200, 0xaa5690b0)
             BS_SET(0xaa3ad201, 0xca569b75)
             BS_SET(0xaa3ad202, 0x4a569f44)
@@ -106,7 +106,7 @@ void cSC4BudgetUIWinProc::InitBalanceSheet() {
         BS_SET(0xaa3ad121, 0x0a569c81)
         BS_SET(0xaa3ad122, 0xaa56a0f8)
         BS_SET(0xaa3ad123, 0x0a569c81)
-        if (root->FindChild(0xaa3ad200)) {
+        if (root->GetChildWindowFromIDRecursive(0xaa3ad200)) {
             BS_SET(0xaa3ad200, 0xaa569dcd)
             BS_SET(0xaa3ad201, 0x0a569c81)
             BS_SET(0xaa3ad202, 0xaa56a0f8)

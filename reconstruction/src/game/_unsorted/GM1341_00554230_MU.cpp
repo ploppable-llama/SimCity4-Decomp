@@ -39,7 +39,7 @@ int FUN_00553860_00554230(...);
 uint __fastcall FUN_005538d0_00554230(int arg1, int _edx, undefined4 arg2, int *arg3, undefined4 arg4, undefined1 arg5, undefined1 arg6, uint arg7);
 /* WARNING: Removing unreachable block (ram,0x00553a67) */ /* WARNING: Removing unreachable block (ram,0x00553a87) */ void  FUN_005539a0_00554230(int *arg1, uint arg2);
 int FUN_00553aa0_00554230(...);
-int FUN_00553cf0_00554230(...);
+int GetDebugExtraText_00553CF0_00554230(...);
 int FUN_00554160_00554230(...);
 void __fastcall FUN_00554230_00554230(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00554280_00554230(undefined4 *arg1);

@@ -243,8 +243,8 @@ typedef struct _iobuf_0082BD90_0082BD90 FILE; typedef int BOOL; typedef struct _
 void  FUN_0082bc70_0082BD90_0082BD90(...);
 void  FUN_0082bc80_0082BD90_0082BD90(...);
 undefined4 __fastcall FUN_0082bc90_0082BD90_0082BD90(uint arg1);
-void __fastcall FUN_0082bd30_0082BD90_0082BD90(int arg1, int _edx, int *arg2);
-void __fastcall FUN_0082bd90_0082BD90_0082BD90(int arg1, int _edx, int arg2);
+void __fastcall AddEngine_0082BD30_0082BD90_0082BD90(int arg1, int _edx, int *arg2);
+void __fastcall RegisterBufferCache_0082BD90_0082BD90_0082BD90(int arg1, int _edx, int arg2);
 undefined4  FUN_0082bde0_0082BD90_0082BD90(...);
 undefined4 * __fastcall FUN_0082be00_0082BD90_0082BD90(undefined4 *arg1, int _edx, byte arg2);
 undefined4 __fastcall FUN_0082be90_0082BD90_0082BD90(int *arg1, int _edx, int arg2, undefined4 *arg3);
@@ -338,7 +338,7 @@ struct V5_0082BD90_0082BD90 { virtual int s0_0082BD90_0082BD90(int,int,int,int,i
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0082BD90_0082BD90*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$0082BD90")
-void __fastcall FUN_0082bd90_0082BD90_0082BD90(int arg1, int _edx, int arg2)
+void __fastcall RegisterBufferCache_0082BD90_0082BD90_0082BD90(int arg1, int _edx, int arg2)
 {
 
   int i1;

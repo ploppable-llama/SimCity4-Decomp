@@ -10,8 +10,8 @@ struct cIGZFramework {
 };
 struct cIGZAllocatorService_004A1360 {
     virtual void vfn_0x00_004A1360(); virtual void vfn_0x04_004A1360(); virtual void vfn_0x08_004A1360();
-    virtual void *Alloc(int n);
-    virtual void Free(void *p);
+    virtual void *Allocate(int n);
+    virtual void Deallocate(void *p);
 };
 struct AllocHold_004A1360 { cIGZAllocatorService_004A1360 *p; ~AllocHold_004A1360(); };   // 0x411870
 cIGZFramework *__cdecl RZGetFramework();
@@ -41,8 +41,8 @@ public: \
         } \
         return GLOBAL; \
     } \
-    T *allocate(size_type n, const void * = 0) { return (T *)Service_004A1360()->Alloc(n * sizeof(T)); } \
-    void deallocate(T *p, size_type) { Service_004A1360()->Free(p); } \
+    T *allocate(size_type n, const void * = 0) { return (T *)Service_004A1360()->Allocate(n * sizeof(T)); } \
+    void deallocate(T *p, size_type) { Service_004A1360()->Deallocate(p); } \
     size_type max_size() const { return 0x0fffffff; } \
     void construct(T *p, const T &v) { new (p) T(v); } \
     void destroy(T *p) { p->~T(); } \
@@ -57,7 +57,7 @@ struct cISC4Occupant_004A1360 {
     virtual void vfn_0x00_004A1360(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c_004A1360();
     virtual void vfn_0x10_004A1360(); virtual void vfn_0x14_004A1360(); virtual void vfn_0x18_004A1360(); virtual void vfn_0x1c_004A1360();
     virtual void vfn_0x20_004A1360(); virtual void vfn_0x24_004A1360();
-    virtual void GetBounds_004A1360(Vec3_004A1360 *lo, Vec3_004A1360 *hi);
+    virtual void GetBoundingBox_004A1360(Vec3_004A1360 *lo, Vec3_004A1360 *hi);
 };
 struct cISC4OccupantFilter_004A1360 {
     virtual void vfn_0x00_004A1360(); virtual void vfn_0x04_004A1360(); virtual void vfn_0x08_004A1360();
@@ -99,7 +99,7 @@ struct cSC4OccupantManager_004A1360 {
     virtual void vfn_0x10_004A1360(); virtual void vfn_0x14_004A1360(); virtual void vfn_0x18_004A1360(); virtual void vfn_0x1c_004A1360();
     virtual void vfn_0x20_004A1360(); virtual void vfn_0x24_004A1360(); virtual void vfn_0x28_004A1360(); virtual void vfn_0x2c_004A1360();
     virtual void vfn_0x30_004A1360(); virtual void vfn_0x34_004A1360(); virtual void vfn_0x38_004A1360();
-    virtual void PositionToCell_004A1360(float x, float z, int *cellX, int *cellZ);
+    virtual void PositionToWorldCell_004A1360(float x, float z, int *cellX, int *cellZ);
     char pad_0x04[8];
     bool initialized;       // +0x0c
     char pad_0x0d[7];

@@ -5,7 +5,7 @@ typedef std::vector<E317b_00715CB0> V317b_00715CB0;
 template <> void V317b_00715CB0::reserve(V317b_00715CB0::size_type);
 struct cIGZPersistResource_00715CB0;
 struct cISC4Occupant_00715CB0 { virtual void v00_00715CB0(); virtual void v04_00715CB0(); virtual void v08_00715CB0(); virtual void v0c_00715CB0(); virtual void v10_00715CB0(); virtual void v14_00715CB0(); virtual void v18_00715CB0(); virtual void v1c_00715CB0(); virtual void v20_00715CB0(); virtual void v24_00715CB0(); virtual void v28_00715CB0(); virtual void v2c_00715CB0(); virtual void v30_00715CB0(); virtual void v34_00715CB0(); virtual void v38_00715CB0(); virtual void v3c_00715CB0(); virtual void v40_00715CB0(); virtual void v44_00715CB0(); virtual void v48_00715CB0(); virtual void v4c_00715CB0(); virtual void v50_00715CB0(); virtual void v54_00715CB0(); virtual void v58_00715CB0(); virtual int GetRotation(); };
-struct cISC4Lot_00715CB0 { virtual void v00_00715CB0(); virtual void v04_00715CB0(); virtual void v08_00715CB0(); virtual void v0c_00715CB0(); virtual void v10_00715CB0(); virtual void v14_00715CB0(); virtual cIGZPersistResource_00715CB0 *GetProps(); virtual void v1c_00715CB0(); virtual void v20_00715CB0(); virtual void v24_00715CB0(); virtual void v28_00715CB0(); virtual void GetKey(unsigned *k); };
+struct cISC4Lot_00715CB0 { virtual void v00_00715CB0(); virtual void v04_00715CB0(); virtual void v08_00715CB0(); virtual void v0c_00715CB0(); virtual void v10_00715CB0(); virtual void v14_00715CB0(); virtual cIGZPersistResource_00715CB0 *GetProps(); virtual void v1c_00715CB0(); virtual void v20_00715CB0(); virtual void v24_00715CB0(); virtual void v28_00715CB0(); virtual void GetLotConfigurationObject(unsigned *k); };
 struct cIResMgr_00715CB0 { virtual void v00_00715CB0(); virtual void v04_00715CB0(); virtual void v08_00715CB0(); virtual void v0c_00715CB0(); virtual void v10_00715CB0(); virtual void v14_00715CB0(); virtual cISC4Occupant_00715CB0 *Get(unsigned a, unsigned b, int c); };
 struct SwitchInfo_00715CB0 {
     cISC4Lot_00715CB0 *lot;
@@ -26,7 +26,7 @@ void cSC4TrafficSimulator_00715CB0_00715CB0::ReadTransitSwitchRules(SwitchInfo_0
     F9_005FFB40_00715CB0(info->lot->GetProps(), 0xe90e25a1, &data);
     info->mask = 0;
     unsigned key[4];
-    info->lot->GetKey(key);
+    info->lot->GetLotConfigurationObject(key);
     cISC4Occupant_00715CB0 *o = g_resMgr_00715CB0_00715CB0->Get(key[0], key[1], 0);
     if (!o)
         return;

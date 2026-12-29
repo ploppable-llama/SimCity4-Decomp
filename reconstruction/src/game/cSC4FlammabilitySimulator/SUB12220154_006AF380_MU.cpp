@@ -27,7 +27,7 @@ struct cISC4Occupant_006AF380 {
 	virtual void vfn_0x18_006AF380();
 	virtual uint32_t GetType();                         // +0x1c
 	virtual void vfn_0x20_006AF380(); virtual void vfn_0x24_006AF380(); virtual void vfn_0x28_006AF380();
-	virtual void GetOccupiedCells(cRZRect *cells);      // +0x2c
+	virtual void GetBoundingCityCells(cRZRect *cells);      // +0x2c
 };
 typedef std::vector<std::vector<uint8_t> > tCellMap_006AF380;
 struct cSC4SimGridUint8_006AF380 {
@@ -72,7 +72,7 @@ void cSC4FlammabilitySimulator_006AF380::DoOccupantUpdate(cISC4Occupant_006AF380
 			tCellMap_006AF380 *cells = flammabilityGrid->GetCells();
 			tCellMap_006AF380 *displayCells = displayGrid->GetCells();
 			cRZRect occupied;
-			occupant->GetOccupiedCells(&occupied);
+			occupant->GetBoundingCityCells(&occupied);
 			int shift = flammabilityGrid->GetCellShift();
 			cRZRect area;
 			area.left = occupied.left << shift;

@@ -50,7 +50,7 @@ class cIGZMessageServer2_0042EFA0 : public cIGZUnknown
 {
 public:
 	SLOT_0042EFA0(0x0c)
-	virtual void MessageSend(cIGZMessage2Standard_0042EFA0 *message, int) = 0;   // +0x10
+	virtual void MessagePost(cIGZMessage2Standard_0042EFA0 *message, int) = 0;   // +0x10
 };
 extern cIGZMessageServer2_0042EFA0 *DAT_00b43ccc_0042EFA0;
 unsigned long RZHexToULong_0042EFA0(const char *text);         // 0x0090FCEF
@@ -105,28 +105,28 @@ bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2_0042EFA0 *message)
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
 				request->SetType(0x0b6f3e27);
-				DAT_00b43ccc_0042EFA0->MessageSend(request, 0);
+				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 			else if (arguments.IsSwitchPresent(cRZString("newjob"), value, true))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
 				request->SetType(0xab6f3e2d);
 				request->SetData1(RZHexToULong_0042EFA0(value.ToChar()));
-				DAT_00b43ccc_0042EFA0->MessageSend(request, 0);
+				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 			else if (arguments.IsSwitchPresent(cRZString("newhouse"), value, true))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
 				request->SetType(0x4b6f3ebf);
 				request->SetData1(RZHexToULong_0042EFA0(value.ToChar()));
-				DAT_00b43ccc_0042EFA0->MessageSend(request, 0);
+				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 			else if (arguments.IsSwitchPresent(cRZString("dispatch")))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
 				request->SetType(0x0bb04126);
 				request->SetData1(RZHexToULong_0042EFA0(value.ToChar()));
-				DAT_00b43ccc_0042EFA0->MessageSend(request, 0);
+				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 		}
 		break;

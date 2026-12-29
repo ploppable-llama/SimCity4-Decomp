@@ -47,12 +47,12 @@ struct Dev {
     int m90;
     char pad_0x94[0x114-0x94];
     Lock* m114;
-    short FUN_006b4df0(int x, int z);
+    short EstimateDesirability(int x, int z);
 };
 #define BY(c,g) if (c) { unsigned char v = (g)->get(x, z); sum += (int)(c)->FUN_005f4250((float)v); }
 #define FL(c,g) if (c) { float v = (g)->get(x, z); sum += (int)(c)->FUN_005f4250(v); }
 #pragma code_seg(".text$006B4DF0")
-short Dev::FUN_006b4df0(int x, int z)
+short Dev::EstimateDesirability(int x, int z)
 {
     m114->s11();
     int sum = m90;

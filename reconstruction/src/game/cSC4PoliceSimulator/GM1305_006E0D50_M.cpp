@@ -402,12 +402,12 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 undefined1  FUN_006e0220(int *arg1, uint *arg2, undefined4 *arg3, undefined4 *arg4);
 undefined4 __fastcall FUN_006e0310(int arg1);
-uint __fastcall FUN_006e04e0(int arg1, int _edx, int *arg2);
+uint __fastcall Read_006E04E0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e0610(int arg1);
 undefined4 __fastcall FUN_006e0780(int arg1);
 undefined1 __fastcall FUN_006e08d0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_006e0cb0(int arg1, int _edx, int *arg2, undefined4 *arg3);
-undefined4  FUN_006e0d50(int *arg1, undefined4 *arg2);
+undefined4  ProtectionGetStationEffect_006E0D50(int *arg1, undefined4 *arg2);
 void __fastcall FUN_006e0e70(int *arg1, int _edx, undefined4 arg2, int *arg3);
 void __fastcall FUN_006e1570(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e16e0(undefined4 *arg1);
@@ -419,7 +419,7 @@ undefined4 * __fastcall FUN_006e1f80(undefined4 *arg1);
 void __fastcall FUN_006e2110(int arg1);
 void __fastcall FUN_006e2570(int *arg1);
 undefined4  FUN_006e2720(...);
-undefined4 __fastcall FUN_006e2740(int arg1);
+undefined4 __fastcall Init_006E2740(int arg1);
 undefined4 __fastcall FUN_006e2920(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e2a80(int arg1);
 void __fastcall FUN_006e2b50(int arg1);
@@ -465,7 +465,7 @@ uint FUN_006f56a0(...);
 uint FUN_006f56f0(...);
 uint FUN_006f5920(...);
 uint FUN_006f5c30(...);
-uint FUN_006f62c0(...);
+uint DoMessage_006F62C0(...);
 uint FUN_006f64f0(...);
 uint FUN_006f65d0(...);
 uint FUN_006f6610(...);
@@ -521,7 +521,7 @@ struct G9Eff { int x, y; float r; int a; int b; int c; };
 struct G9Curve { float FUN_005f4250(float); };
 struct G9PS { void FUN_006f56a0(G9Eff *, float); };
 #pragma code_seg(".text$006E0D50")
-char __fastcall FUN_006e0d50(G9PS *self, int _edx, int *occ, G9Eff *e)
+char __fastcall ProtectionGetStationEffect_006E0D50(G9PS *self, int _edx, int *occ, G9Eff *e)
 {
     int props = VC0(occ,6);
     e->a = 0;

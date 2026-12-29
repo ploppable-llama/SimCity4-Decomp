@@ -247,7 +247,7 @@ int * __fastcall FUN_0057f600(int *arg1);
 undefined4 * __fastcall FUN_0057f680(undefined4 *arg1, int _edx, byte arg2);
 undefined4 __fastcall FUN_0057f7a0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0057f820(int *arg1, int _edx, int arg2);
-bool __fastcall FUN_0057f920(int *arg1);
+bool __fastcall Shutdown_0057F920(int *arg1);
 void __fastcall FUN_0057faf0(undefined4 *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0057fb90(int arg1, int _edx, int arg2);
 undefined4 *  FUN_0057fe00(...);
@@ -372,7 +372,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$0057F920")
-bool __fastcall FUN_0057f920(int *arg1)
+bool __fastcall Shutdown_0057F920(int *arg1)
 {
     int *pi1;
     if ((char)arg1[8] == '\0')

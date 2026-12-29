@@ -70,7 +70,7 @@ public:
 	virtual bool GetPeriod(uint32_t *out);
 	virtual bool SetInterval(uint32_t interval);
 	virtual bool GetInterval(uint32_t *out);
-	virtual bool Start(uint32_t interval, cIGZUnknown *userObj);
+	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObj);
 	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *userObj);
 	virtual bool Stop();
 	virtual bool IsRunning();
@@ -154,7 +154,7 @@ bool cRZCallbackTimer::SetPeriod(uint32_t newPeriod)
 		if (oneShot)
 			StartOneShot(0, 0);
 		else
-			Start(0, 0);
+			StartPeriodic(0, 0);
 	}
 	if (obj)
 	{
@@ -185,7 +185,7 @@ bool cRZCallbackTimer::SetInterval(uint32_t newInterval)
 		if (oneShot)
 			StartOneShot(0, 0);
 		else
-			Start(0, 0);
+			StartPeriodic(0, 0);
 	}
 	if (obj)
 	{
@@ -204,7 +204,7 @@ bool cRZCallbackTimer::GetInterval(uint32_t *out)
 }
 
 #pragma code_seg(".text$00932CB8")
-bool cRZCallbackTimer::Start(uint32_t newInterval, cIGZUnknown *obj)
+bool cRZCallbackTimer::StartPeriodic(uint32_t newInterval, cIGZUnknown *obj)
 {
 	if (!running && func)
 	{

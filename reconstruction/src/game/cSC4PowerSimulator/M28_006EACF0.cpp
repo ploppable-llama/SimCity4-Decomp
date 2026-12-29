@@ -3,13 +3,13 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-void __fastcall FUN_006eac40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4, undefined4 *arg5);
+void __fastcall PositionToCell_006EAC40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4, undefined4 *arg5);
 void __fastcall FUN_006eac90(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5);
 void  FUN_006eacd0(undefined4 arg1, undefined4 arg2, undefined4 *arg3, undefined4 *arg4);
-int __fastcall FUN_006eacf0(int arg1);
-undefined4 __fastcall FUN_006ead30(int arg1, int _edx, int arg2);
-void __fastcall FUN_006ead40(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006ead60(int arg1, int _edx, undefined4 *arg2);
+int __fastcall GetAnnualConsumption_006EACF0(int arg1);
+undefined4 __fastcall GetAnnualConsumptionByPowerType_006EAD30(int arg1, int _edx, int arg2);
+void __fastcall GetMonthlyConsumptionMapPtr_006EAD40(int arg1, int _edx, int *arg2);
+void __fastcall GetSupplyValueMapPtr_006EAD60(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_006ead70(int arg1, int _edx, uint arg2, uint arg3, int *arg4);
 void __fastcall FUN_006eae20(int arg1, int _edx, uint *arg2);
 void __fastcall FUN_006eaed0(int arg1);
@@ -34,15 +34,15 @@ undefined4  FUN_006eb520(int *arg1);
 int FUN_006eb580(...);
 int FUN_006eb5f0(...);
 undefined4 __fastcall FUN_006eb6a0(int arg1, int _edx, int *arg2);
-int __fastcall FUN_006eba10(int arg1, int _edx, int arg2, int arg3);
+int __fastcall GetMonthlyConsumption_006EBA10(int arg1, int _edx, int arg2, int arg3);
 int FUN_006eba30(...);
 void __fastcall FUN_006ec3f0(int arg1, int _edx, float *arg2);
 int FUN_006ec530(...);
 int FUN_006ec570(...);
 int FUN_006ed120(...);
 int FUN_006ef7b0(...);
-undefined4 __fastcall FUN_006ef9f0(int arg1);
-undefined4 __fastcall FUN_006efa00(int arg1, int _edx, int arg2);
+undefined4 __fastcall GetPowerPlantCount_006EF9F0(int arg1);
+undefined4 __fastcall GetPowerPlantCount_006EFA00(int arg1, int _edx, int arg2);
 int FUN_00411870(...);
 int FUN_004665c0(...);
 int FUN_004b03e0(...);
@@ -76,7 +76,7 @@ extern undefined PTR_FUN_00ab28b8;
 extern undefined PTR_PTR_00a80784;
 extern undefined PTR_PTR_00a81174;
 
-void __fastcall FUN_006eac40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4, undefined4 *arg5);
+void __fastcall PositionToCell_006EAC40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4, undefined4 *arg5);
 void __fastcall FUN_006eac90(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5);
 void  FUN_006eacd0(undefined4 arg1, undefined4 arg2, undefined4 *arg3, undefined4 *arg4);
 void __fastcall FUN_006ead70(int arg1, int _edx, uint arg2, uint arg3, int *arg4);
@@ -103,7 +103,7 @@ undefined4 __fastcall FUN_006eb6a0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006ec3f0(int arg1, int _edx, float *arg2);
 
 #pragma code_seg(".text$006EACF0")
-int __fastcall FUN_006eacf0(int arg1)
+int __fastcall GetAnnualConsumption_006EACF0(int arg1)
 {
   return *(int *)(arg1 + 0x294) + *(int *)(arg1 + 0x290) + *(int *)(arg1 + 0x28c) +
          *(int *)(arg1 + 0x288) + *(int *)(arg1 + 0x284) + *(int *)(arg1 + 0x280) +
@@ -112,20 +112,20 @@ int __fastcall FUN_006eacf0(int arg1)
 }
 
 #pragma code_seg(".text$006EAD30")
-undefined4 __fastcall FUN_006ead30(int arg1, int _edx, int arg2)
+undefined4 __fastcall GetAnnualConsumptionByPowerType_006EAD30(int arg1, int _edx, int arg2)
 {
   return *(undefined4 *)(arg1 + 0x270 + arg2 * 4);
 }
 
 #pragma code_seg(".text$006EAD40")
-void __fastcall FUN_006ead40(int arg1, int _edx, int *arg2)
+void __fastcall GetMonthlyConsumptionMapPtr_006EAD40(int arg1, int _edx, int *arg2)
 {
   *arg2 = arg1 + 0x84;
   return;
 }
 
 #pragma code_seg(".text$006EAD60")
-void __fastcall FUN_006ead60(int arg1, int _edx, undefined4 *arg2)
+void __fastcall GetSupplyValueMapPtr_006EAD60(int arg1, int _edx, undefined4 *arg2)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x80);
   return;
@@ -138,19 +138,19 @@ undefined4 __fastcall FUN_006eb140(int arg1)
 }
 
 #pragma code_seg(".text$006EBA10")
-int __fastcall FUN_006eba10(int arg1, int _edx, int arg2, int arg3)
+int __fastcall GetMonthlyConsumption_006EBA10(int arg1, int _edx, int arg2, int arg3)
 {
   return (int)*(short *)(*(int *)(*(int *)(arg1 + 0x84) + arg2 * 0xc) + arg3 * 2);
 }
 
 #pragma code_seg(".text$006EF9F0")
-undefined4 __fastcall FUN_006ef9f0(int arg1)
+undefined4 __fastcall GetPowerPlantCount_006EF9F0(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x2dc);
 }
 
 #pragma code_seg(".text$006EFA00")
-undefined4 __fastcall FUN_006efa00(int arg1, int _edx, int arg2)
+undefined4 __fastcall GetPowerPlantCount_006EFA00(int arg1, int _edx, int arg2)
 {
   return *(undefined4 *)(arg1 + 0x2e0 + arg2 * 4);
 }

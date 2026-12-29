@@ -308,8 +308,8 @@ undefined1  FUN_004cb340(undefined4 arg1, int arg2, int *arg3, undefined4 arg4, 
 undefined1  FUN_004cb4e0(int *arg1, int *arg2, int *arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
 undefined1  FUN_004cb740(undefined4 arg1, undefined4 arg2, char arg3, int *arg4, undefined4 arg5);
 int  FUN_004cb8b0(int arg1);
-uint __fastcall FUN_004cb900(int arg1, int _edx, int *arg2, int *arg3);
-/* WARNING: Removing unreachable block (ram,0x004cbb1e) */ /* WARNING: Removing unreachable block (ram,0x004cbb74) */ char __fastcall FUN_004cba80(int arg1);
+uint __fastcall DoWinProcMessage_004CB900(int arg1, int _edx, int *arg2, int *arg3);
+/* WARNING: Removing unreachable block (ram,0x004cbb1e) */ /* WARNING: Removing unreachable block (ram,0x004cbb74) */ char __fastcall Shutdown_004CBA80(int arg1);
 uint FUN_00408480(...);
 uint FUN_00411870(...);
 uint FUN_00413fe0(...);
@@ -408,7 +408,7 @@ struct TC_004cacc0_0 { int FUN_004cacc0(int); };
 struct TC_0053c940_0 { void FUN_0053c940(); };
 struct TC_005fafd0_0 { char FUN_005fafd0(); };
 #pragma code_seg(".text$004CBA80")
-char __fastcall FUN_004cba80(int arg1)
+char __fastcall Shutdown_004CBA80(int arg1)
 {
     int i1;
     char c2;

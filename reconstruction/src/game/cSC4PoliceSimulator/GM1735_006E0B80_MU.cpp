@@ -10,7 +10,7 @@ struct cRZMessage2Standard_006E0B80 {
     virtual void v21_006E0B80(); virtual void v22_006E0B80(); virtual void v23_006E0B80(); virtual void v24_006E0B80(); virtual void v25_006E0B80();
     virtual void v26_006E0B80(); virtual void v27_006E0B80(); virtual void v28_006E0B80(); virtual void v29_006E0B80(); virtual void v30_006E0B80();
     virtual void v31_006E0B80(); virtual void v32_006E0B80();
-    virtual void SetVoid1(void* p);
+    virtual void SetIGZUnknown(void* p);
     char pad_0xad[0x28];
     cRZMessage2Standard_006E0B80();
 };
@@ -40,7 +40,7 @@ void cSC4PoliceSub1735_0B80_006E0B80::DoOccupantChanged(void* occ)
         if (m)
             m->AddRef();
         m->SetType(0xa949569a);
-        m->SetVoid1(full);
+        m->SetIGZUnknown(full);
         msg->MessageSend(m, 0);
         m->Release();
     }

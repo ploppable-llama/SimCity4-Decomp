@@ -1,0 +1,54 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='820' height='300' viewBox='0 0 820 300' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' role='img' aria-label='Names over time: chosen, weak, generated'>
+<title>Names over time: chosen, weak, generated</title>
+<line x1='70' x2='690' y1='266.0' y2='266.0' stroke='#8b949e' stroke-opacity='0.8' stroke-width='1'/>
+<text x='62' y='270.0' fill='#8b949e' text-anchor='end' font-size='11'>0</text>
+<line x1='70' x2='690' y1='210.5' y2='210.5' stroke='#8b949e' stroke-opacity='0.3' stroke-width='1'/>
+<text x='62' y='214.5' fill='#8b949e' text-anchor='end' font-size='11'>100K</text>
+<line x1='70' x2='690' y1='155.0' y2='155.0' stroke='#8b949e' stroke-opacity='0.3' stroke-width='1'/>
+<text x='62' y='159.0' fill='#8b949e' text-anchor='end' font-size='11'>200K</text>
+<line x1='70' x2='690' y1='99.5' y2='99.5' stroke='#8b949e' stroke-opacity='0.3' stroke-width='1'/>
+<text x='62' y='103.5' fill='#8b949e' text-anchor='end' font-size='11'>300K</text>
+<line x1='70' x2='690' y1='44.0' y2='44.0' stroke='#8b949e' stroke-opacity='0.3' stroke-width='1'/>
+<text x='62' y='48.0' fill='#8b949e' text-anchor='end' font-size='11'>400K</text>
+<line x1='165.4' x2='165.4' y1='266' y2='271' stroke='#8b949e' stroke-width='1'/>
+<text x='165.4' y='285' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 7</text>
+<line x1='332.3' x2='332.3' y1='266' y2='271' stroke='#8b949e' stroke-width='1'/>
+<text x='332.3' y='285' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 14</text>
+<line x1='499.2' x2='499.2' y1='266' y2='271' stroke='#8b949e' stroke-width='1'/>
+<text x='499.2' y='285' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 21</text>
+<line x1='666.2' x2='666.2' y1='266' y2='271' stroke='#8b949e' stroke-width='1'/>
+<text x='666.2' y='285' fill='#8b949e' text-anchor='middle' font-size='11'>Dec 28</text>
+<text x='14' y='155' fill='#8b949e' font-size='11' transform='rotate(-90 14 155)' text-anchor='middle'>names</text>
+<rect x='70' y='10' width='12' height='12' rx='3' fill='#3b8eea'/>
+<text x='88' y='21' fill='#8b949e'>Chosen</text>
+<rect x='153' y='10' width='12' height='12' rx='3' fill='#e07b39'/>
+<text x='171' y='21' fill='#8b949e'>Weak</text>
+<rect x='222' y='10' width='12' height='12' rx='3' fill='#8b7cf0'/>
+<text x='240' y='21' fill='#8b949e'>Generated</text>
+<polygon points='70.0,220.7 165.4,217.8 189.2,216.9 236.9,216.2 260.8,214.9 284.6,214.1 308.5,211.9 332.3,210.5 356.2,209.1 380.0,208.1 403.8,206.4 427.7,205.6 451.5,205.3 475.4,205.1 523.1,200.6 546.9,197.6 618.5,194.5 642.3,177.5 666.2,175.6 690.0,174.5 690.0,266.0 666.2,266.0 642.3,266.0 618.5,266.0 546.9,266.0 523.1,266.0 475.4,266.0 451.5,266.0 427.7,266.0 403.8,266.0 380.0,266.0 356.2,266.0 332.3,266.0 308.5,266.0 284.6,266.0 260.8,266.0 236.9,266.0 189.2,266.0 165.4,266.0 70.0,266.0' fill='#3b8eea' fill-opacity='0.75'/>
+<text x='700' y='224.2' fill='#8b949e' font-weight='600'>Chosen 50%</text>
+<polygon points='70.0,189.6 165.4,185.2 189.2,183.5 236.9,182.0 260.8,179.8 284.6,178.4 308.5,174.2 332.3,172.0 356.2,170.2 380.0,168.8 403.8,166.3 427.7,165.3 451.5,164.9 475.4,164.6 523.1,159.9 546.9,156.7 618.5,153.6 642.3,136.0 666.2,133.7 690.0,132.6 690.0,172.5 666.2,173.6 642.3,175.5 618.5,192.5 546.9,195.6 523.1,198.6 475.4,203.1 451.5,203.3 427.7,203.6 403.8,204.4 380.0,206.1 356.2,207.1 332.3,208.5 308.5,209.9 284.6,212.1 260.8,212.9 236.9,214.2 189.2,214.9 165.4,215.8 70.0,218.7' fill='#e07b39' fill-opacity='0.75'/>
+<text x='700' y='157.5' fill='#8b949e' font-weight='600'>Weak 23%</text>
+<polygon points='70.0,151.4 165.4,145.1 189.2,142.9 236.9,141.1 260.8,138.5 284.6,136.6 308.5,131.6 332.3,128.1 356.2,125.9 380.0,124.2 403.8,121.0 427.7,119.8 451.5,119.4 475.4,119.1 523.1,113.7 546.9,110.4 618.5,106.8 642.3,87.9 666.2,85.5 690.0,84.7 690.0,130.6 666.2,131.7 642.3,134.0 618.5,151.6 546.9,154.7 523.1,157.9 475.4,162.6 451.5,162.9 427.7,163.3 403.8,164.3 380.0,166.8 356.2,168.2 332.3,170.0 308.5,172.2 284.6,176.4 260.8,177.8 236.9,180.0 189.2,181.5 165.4,183.2 70.0,187.6' fill='#8b7cf0' fill-opacity='0.75'/>
+<text x='700' y='112.6' fill='#8b949e' font-weight='600'>Generated 26%</text>
+<rect x='70.0' y='44' width='47.7' height='222' fill-opacity='0'><title>2026-12-03: 81,696 chosen, 56,017 weak, 68,779 generated</title></rect>
+<rect x='117.7' y='44' width='59.6' height='222' fill-opacity='0'><title>2026-12-07: 86,839 chosen, 58,800 weak, 72,244 generated</title></rect>
+<rect x='177.3' y='44' width='35.8' height='222' fill-opacity='0'><title>2026-12-08: 88,401 chosen, 60,218 weak, 73,140 generated</title></rect>
+<rect x='213.1' y='44' width='35.8' height='222' fill-opacity='0'><title>2026-12-10: 89,650 chosen, 61,743 weak, 73,708 generated</title></rect>
+<rect x='248.8' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-11: 92,111 chosen, 63,275 weak, 74,401 generated</title></rect>
+<rect x='272.7' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-12: 93,558 chosen, 64,356 weak, 75,261 generated</title></rect>
+<rect x='296.5' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-13: 97,551 chosen, 67,898 weak, 76,625 generated</title></rect>
+<rect x='320.4' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-14: 99,942 chosen, 69,426 weak, 79,039 generated</title></rect>
+<rect x='344.2' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-15: 102,447 chosen, 70,097 weak, 79,905 generated</title></rect>
+<rect x='368.1' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-16: 104,396 chosen, 70,827 weak, 80,270 generated</title></rect>
+<rect x='391.9' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-17: 107,374 chosen, 72,267 weak, 81,707 generated</title></rect>
+<rect x='415.8' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-18: 108,793 chosen, 72,716 weak, 81,980 generated</title></rect>
+<rect x='439.6' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-19: 109,285 chosen, 72,869 weak, 82,070 generated</title></rect>
+<rect x='463.5' y='44' width='35.8' height='222' fill-opacity='0'><title>2026-12-20: 109,677 chosen, 72,958 weak, 82,136 generated</title></rect>
+<rect x='499.2' y='44' width='35.8' height='222' fill-opacity='0'><title>2026-12-22: 117,811 chosen, 73,438 weak, 83,085 generated</title></rect>
+<rect x='535.0' y='44' width='47.7' height='222' fill-opacity='0'><title>2026-12-23: 123,314 chosen, 73,556 weak, 83,499 generated</title></rect>
+<rect x='582.7' y='44' width='47.7' height='222' fill-opacity='0'><title>2026-12-26: 128,894 chosen, 73,690 weak, 84,250 generated</title></rect>
+<rect x='630.4' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-27: 159,383 chosen, 74,921 weak, 86,523 generated</title></rect>
+<rect x='654.2' y='44' width='23.8' height='222' fill-opacity='0'><title>2026-12-28: 162,941 chosen, 75,509 weak, 86,784 generated</title></rect>
+<rect x='678.1' y='44' width='11.9' height='222' fill-opacity='0'><title>2026-12-29: 164,893 chosen, 75,542 weak, 86,303 generated</title></rect>
+</svg>

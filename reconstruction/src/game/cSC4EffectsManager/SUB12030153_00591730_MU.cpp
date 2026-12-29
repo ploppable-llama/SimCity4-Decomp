@@ -100,7 +100,7 @@ public:
     virtual bool IsStarted();
     virtual void SetTransforms(const cS3DTransform_00591730 &local, const cS3DTransform_00591730 &parent);   // +0xc
     virtual void vfn_0x10();
-    virtual void SetParameter(unsigned int id, const float *values, unsigned int count);   // +0x14
+    virtual void SetFloatParams(unsigned int id, const float *values, unsigned int count);   // +0x14
     virtual void vfn_0x18();
     virtual void AddRef();                                                                 // +0x1c
     virtual void Release();                                                                // +0x20
@@ -279,7 +279,7 @@ void cSC4EffectsManager_00591730::CreateComponentFromDescription(const tComponen
             if (i > 0)
             {
                 float offset = (float)(int)(description.step * i);
-                created->SetParameter(0x101, &offset, 1);
+                created->SetFloatParams(0x101, &offset, 1);
             }
             if (linked && description.IsChained())
             {

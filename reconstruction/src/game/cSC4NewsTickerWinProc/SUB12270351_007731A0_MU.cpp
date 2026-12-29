@@ -148,7 +148,7 @@ class cSC4NewsTickerWinProc_007731A0
 public:
 	virtual void vfn_0x00_007731A0(); virtual void vfn_0x04_007731A0(); virtual void vfn_0x08_007731A0(); virtual void vfn_0x0c_007731A0();
 	virtual void vfn_0x10_007731A0(); virtual void vfn_0x14_007731A0(); virtual void vfn_0x18_007731A0(); virtual void vfn_0x1c_007731A0(); virtual void vfn_0x20_007731A0();
-	virtual void UpdateBodyTextCtrl();             // +0x24
+	virtual void updateBodyTextCtrl();             // +0x24
 
 private:
 	int pad_0x04[(0x38 - 4) / 4];
@@ -158,7 +158,7 @@ private:
 };
 
 #pragma code_seg(".text$007731A0")
-void cSC4NewsTickerWinProc_007731A0::UpdateBodyTextCtrl()
+void cSC4NewsTickerWinProc_007731A0::updateBodyTextCtrl()
 {
 	if (mBodyText)
 	{

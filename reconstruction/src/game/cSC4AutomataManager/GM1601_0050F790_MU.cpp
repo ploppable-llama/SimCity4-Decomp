@@ -91,7 +91,7 @@ struct cISC4Automaton_0050F790 {
     V1
     virtual void Init();
     V1
-    virtual Grp_50F790_0050F790 *GetGroups();
+    virtual Grp_50F790_0050F790 *AsOccupant();
     V1 V1 V1
     virtual void SetVisible(bool);
 };
@@ -112,7 +112,7 @@ typedef std::hash_set<cISC4Automaton_0050F790 *, tAutomatonPtrHash_50F790_0050F7
 typedef std::hash_map<unsigned long, ASet_50F790_0050F790> GMap_50F790_0050F790;
 struct cSC4AutomataManager_50F790_0050F790 {
     V16 V16 V16 V4 V4 V4 V1
-    virtual void OnAdd_0050F790(cISC4Automaton_0050F790 *);
+    virtual void AddAutomatonInternal_0050F790(cISC4Automaton_0050F790 *);
     char pad_u1[0x40];
     std::list<cISC4Automaton_0050F790 *> all;
     int count;
@@ -134,7 +134,7 @@ bool cSC4AutomataManager_50F790_0050F790::AddAutomaton(cISC4Automaton_0050F790 *
         it = groups.begin();
         while (it != groups.end())
         {
-            if (a->GetGroups()->IsInGroup((*it).first))
+            if (a->AsOccupant()->IsInGroup((*it).first))
             {
                 ASet_50F790_0050F790 &s = (*it).second;
                 if (s.count(a) == 0)
@@ -145,10 +145,10 @@ bool cSC4AutomataManager_50F790_0050F790::AddAutomaton(cISC4Automaton_0050F790 *
             }
             ++it;
         }
-        OnAdd_0050F790(a);
+        AddAutomatonInternal_0050F790(a);
         Filter_50F790_0050F790 *f = 0;
         DAT_00b43dc4_0050F790->GetFilter(&f);
-        if (f && !f->Accept(a->GetGroups()))
+        if (f && !f->Accept(a->AsOccupant()))
         {
             a->SetVisible(false);
         }

@@ -42,10 +42,10 @@ public:
 	virtual void Slot34() = 0;
 	virtual void Slot35_00994B5B() = 0;
 	virtual void Slot36_00994B5B() = 0;
-	virtual uint32_t GetHeight(cIGZString *text, uint32_t flags) = 0;   // slot 37 (meaning not known)
-	virtual uint32_t GetBaseline() = 0;                                 // slot 38 (meaning not known)
+	virtual uint32_t CharHeight(cIGZString *text, uint32_t flags) = 0;   // slot 37 (meaning not known)
+	virtual uint32_t GetSizeAboveBaseline() = 0;                                 // slot 38 (meaning not known)
 	virtual void Slot39_00994B5B() = 0;
-	virtual int32_t GetTextWidth(const char *text, uint32_t length) = 0;   // slot 40
+	virtual int32_t GetAdvanceWidth(const char *text, uint32_t length) = 0;   // slot 40
 };
 
 // (the string object at +0xD8 of a text window: the text at +0xDC and the slots used here)
@@ -112,8 +112,8 @@ public:
 	virtual void Slot57_00994B5B();
 	virtual void Slot58_00994B5B();
 	virtual void Slot59_00994B5B();
-	virtual void CellToWindow_00994B5B(int32_t column, int32_t row, int32_t &x, int32_t &y);   // slot 60
-	virtual void IndexToCell_00994B5B(int32_t &column, int32_t &row, uint32_t index);          // slot 61
+	virtual void GetPositionFromLineAndColumn_00994B5B(int32_t column, int32_t row, int32_t &x, int32_t &y);   // slot 60
+	virtual void GetLineAndColumnFromIndex_00994B5B(int32_t &column, int32_t &row, uint32_t index);          // slot 61
 };
 
 class cGZWinTextEdit_00994B5B : public cGZWin, public cGZWinTextView_00994B5B
@@ -144,8 +144,8 @@ bool cGZWinIMEComposition_00994B5B::GZPaint()
 	cGZWinTextEdit_00994B5B::GZPaint();
 	if (mode != 0x14)
 	{
-		uint32_t height = font->GetHeight(NULL, 0);
-		uint32_t baseline = font->GetBaseline();
+		uint32_t height = font->CharHeight(NULL, 0);
+		uint32_t baseline = font->GetSizeAboveBaseline();
 		int32_t offset = 0;
 		for (int32_t i = 0, count = attributes.size(); i < count; i++)
 		{
@@ -153,20 +153,20 @@ bool cGZWinIMEComposition_00994B5B::GZPaint()
 			if (attributes[i])
 			{
 				int32_t column, row;
-				IndexToCell_00994B5B(column, row, offset);
+				GetLineAndColumnFromIndex_00994B5B(column, row, offset);
 				cRZRect line;
-				CellToWindow_00994B5B(column, row, line.left, line.top);
+				GetPositionFromLineAndColumn_00994B5B(column, row, line.left, line.top);
 				uint32_t underline = height / 5 + baseline;
 				if (underline >= (uint32_t)rect24.bottom)
 					underline = rect24.bottom - 1;
 				line.top += underline;
 				line.bottom = line.top;
-				line.right = font->GetTextWidth(text.data() + offset, length) + line.left;
+				line.right = font->GetAdvanceWidth(text.data() + offset, length) + line.left;
 				line.Offset(rect24.left, rect24.top);
 				uint8_t attribute = attributes[i];
 				uint32_t color = attribute < 4 ? attributeColors[attribute] : attributeColors[0];
 				int32_t thickness = attribute == 2 ? 2 : 1;
-				member6C->SetColor(GetPackedColor(color));
+				member6C->SetColor(ConvertNativeToPackedRGB(color));
 				while (thickness)
 				{
 					member6C->DrawLine(line.left, line.top, line.right, line.bottom);

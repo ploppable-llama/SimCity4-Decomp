@@ -179,7 +179,7 @@ class cSC4AudioScapeManager_004F7300
 {
 public:
 	virtual void vfn_0x00_004F7300(); virtual void vfn_0x04_004F7300(); virtual void vfn_0x08_004F7300(); virtual void vfn_0x0c_004F7300(); virtual void vfn_0x10_004F7300();
-	virtual bool AddLayer_004F7300(const cRZString &name, uint32_t id, bool enabled, float radius);   // +0x14
+	virtual bool CreateLayer_004F7300(const cRZString &name, uint32_t id, bool enabled, float radius);   // +0x14
 	virtual void vfn_0x18_004F7300(); virtual void vfn_0x1c_004F7300(); virtual void vfn_0x20_004F7300(); virtual void vfn_0x24_004F7300(); virtual void vfn_0x28_004F7300(); virtual void vfn_0x2c_004F7300();
 	// (cl lays out overloads in reverse order: the four-argument one is +0x34)
 	virtual bool InsertInstance(uint32_t layerId, uint32_t instanceId, const cS3DVector3_004F7300 &position, float radius);
@@ -234,7 +234,7 @@ bool cSC4AudioScapeManager_004F7300::InsertInstance(uint32_t layerId, uint32_t r
 			return true;
 		}
 	}
-	if (!AddLayer_004F7300(cRZString("nameless"), layerId, true, 50.0f))
+	if (!CreateLayer_004F7300(cRZString("nameless"), layerId, true, 50.0f))
 		return false;
 	return InsertInstance(layerId, instanceId, position, radius);
 }

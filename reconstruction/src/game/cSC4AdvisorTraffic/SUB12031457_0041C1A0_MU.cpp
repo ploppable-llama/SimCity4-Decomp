@@ -240,7 +240,7 @@ typedef struct _iobuf_0041C1A0 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Heritage AFTER dead removal. Example location: s0xfffffc0c : 0x0041d1a8 */ /* WARNING: Restarted to delay deadcode elimination for space: stack */ void  FUN_0041c1a0(...);
+/* WARNING: Heritage AFTER dead removal. Example location: s0xfffffc0c : 0x0041d1a8 */ /* WARNING: Restarted to delay deadcode elimination for space: stack */ void  update_variables_0041C1A0(...);
 uint FUN_00411870_0041C1A0(...);
 uint FUN_00411f80_0041C1A0(...);
 uint FUN_0041b8d0_0041C1A0(...);
@@ -375,7 +375,7 @@ struct gm513_Ref_0041C1A0 {
   }
 };
 struct gm513_Self_0041C1A0 {
-  void FUN_0041c1a0();
+  void update_variables();
   void Finish();
 };
 #define GM513_F_0041C1A0(o) (*(float*)(st + (o)))
@@ -429,7 +429,7 @@ struct gm513_Self_0041C1A0 {
     gm513_GetAlloc_0041C1A0()->Free(node); \
   }
 #pragma code_seg(".text$0041C1A0")
-void gm513_Self_0041C1A0::FUN_0041c1a0()
+void gm513_Self_0041C1A0::update_variables()
 {
     gm513_Cheat_0041C1A0* cheat = *(gm513_Cheat_0041C1A0**)&DAT_00b207c0_0041C1A0;
     gm513_Sim_0041C1A0* sim = *(gm513_Sim_0041C1A0**)&DAT_00b43da8_0041C1A0;

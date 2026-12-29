@@ -116,7 +116,7 @@ public:
 	virtual void vfn_0x0c_00529680(); virtual void vfn_0x10_00529680(); virtual void vfn_0x14_00529680(); virtual void vfn_0x18_00529680(); virtual void vfn_0x1c_00529680(); virtual void vfn_0x20_00529680(); virtual void vfn_0x24_00529680(); virtual void vfn_0x28_00529680(); virtual void vfn_0x2c_00529680(); virtual void vfn_0x30_00529680(); virtual void vfn_0x34_00529680(); virtual void vfn_0x38_00529680(); virtual void vfn_0x3c_00529680(); virtual void vfn_0x40_00529680(); virtual void vfn_0x44_00529680(); virtual void vfn_0x48_00529680(); virtual void vfn_0x4c_00529680(); virtual void vfn_0x50_00529680(); virtual void vfn_0x54_00529680(); virtual void vfn_0x58_00529680(); virtual void vfn_0x5c_00529680(); virtual void vfn_0x60_00529680(); virtual void vfn_0x64_00529680(); virtual void vfn_0x68_00529680(); virtual void vfn_0x6c_00529680(); virtual void vfn_0x70_00529680(); virtual void vfn_0x74_00529680(); virtual void vfn_0x78_00529680(); virtual void vfn_0x7c_00529680(); virtual void vfn_0x80_00529680(); virtual void vfn_0x84_00529680(); virtual void vfn_0x88_00529680(); virtual void vfn_0x8c_00529680();
 	virtual bool GetOccupants(tOccupantList_00529680 &occupants, const sPoint3_00529680 &low, const sPoint3_00529680 &high, cISC4OccupantFilter_00529680 *filter, int limit);   // +0x90
 	virtual void vfn_0x94_00529680(); virtual void vfn_0x98_00529680(); virtual void vfn_0x9c_00529680(); virtual void vfn_0xa0_00529680(); virtual void vfn_0xa4_00529680(); virtual void vfn_0xa8_00529680(); virtual void vfn_0xac_00529680(); virtual void vfn_0xb0_00529680(); virtual void vfn_0xb4_00529680(); virtual void vfn_0xb8_00529680(); virtual void vfn_0xbc_00529680();
-	virtual void ReleaseOccupants(tOccupantList_00529680 &occupants);   // +0xc0
+	virtual void ReleaseOccupantList(tOccupantList_00529680 &occupants);   // +0xc0
 };
 extern cISC4OccupantManager_00529680 *DAT_00b43d0c_00529680;
 extern cIGZUnknown *DAT_00b43d54_00529680;
@@ -213,7 +213,7 @@ void cSC4CitySituationManager_00529680::Run()
 			for (uint8_t i = 0; i < 4 && count > 0; i++)
 				CollectNetworkCells_00529680(cell, (uint8_t)((start + i) % 4), kind, &count);
 		}
-		occupantManager_00529680->ReleaseOccupants(occupants);
+		occupantManager_00529680->ReleaseOccupantList(occupants);
 	}
 }
 #pragma code_seg()

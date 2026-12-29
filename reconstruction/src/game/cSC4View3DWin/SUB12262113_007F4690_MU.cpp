@@ -279,8 +279,8 @@ public:
 	virtual void vfn_0x138_007F4690();
 	virtual void vfn_0x13c_007F4690();
 	virtual void vfn_0x140_007F4690();
-	virtual cISC4CityWindow_007F4690_007F4690 *GetWindow_0x144();   // 0x144
-	virtual cISC4ViewInputControl_007F4690_007F4690 *GetCurrentTool();   // 0x148
+	virtual cISC4CityWindow_007F4690_007F4690 *GetAdvisorSystem();   // 0x144
+	virtual cISC4ViewInputControl_007F4690_007F4690 *GetTutorialSystem();   // 0x148
 };
 extern cIGZCommandServer_007F4690_007F4690 *DAT_00b43cb0_007F4690;
 extern cIGZSound_007F4690_007F4690 *DAT_00b43cb8_007F4690;
@@ -330,7 +330,7 @@ public:
 	virtual void vfn_0x54_007F4690();
 	virtual void vfn_0x58_007F4690();
 	virtual void vfn_0x5c_007F4690();
-	virtual cIGZWin_007F4690_007F4690 *GetPanel_007F4690();   // 0x60
+	virtual cIGZWin_007F4690_007F4690 *GetCurrentViewInputControl_007F4690();   // 0x60
 	virtual void vfn_0x64_007F4690();
 	virtual void vfn_0x68();
 	virtual void vfn_0x6c();
@@ -366,7 +366,7 @@ public:
 	virtual void vfn_0xe4_007F4690();
 	virtual void vfn_0xe8_007F4690();
 	virtual void vfn_0xec_007F4690();
-	virtual void CloseMenu_007F4690();   // 0xf0
+	virtual void CloseTertiaryMenu_007F4690();   // 0xf0
 };
 class cSC4View3DWin_007F4690_007F4690 : public cISC4View3DWin_007F4690_007F4690
 {
@@ -471,7 +471,7 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 			}
 			if (currentMenu == id)
 			{
-				CloseMenu_007F4690();
+				CloseTertiaryMenu_007F4690();
 				break;
 			}
 			cISC4Menu_007F4690_007F4690 *menu = CreateBuildingMenu_007F06B0_007F4690(0xc8dbccba, &groups, &excludedGroups, 0, -1);
@@ -527,8 +527,8 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 	case 0xaa9211b3:
 		if (field_0x374 == 0)
 		{
-			if (DAT_00b43cec_007F4690->GetWindow_0x144()->vfn_0x6c())
-				DAT_00b43cec_007F4690->GetWindow_0x144()->vfn_0x68();
+			if (DAT_00b43cec_007F4690->GetAdvisorSystem()->vfn_0x6c())
+				DAT_00b43cec_007F4690->GetAdvisorSystem()->vfn_0x68();
 			if (field_0x2e8 && field_0x2e8->vfn_0x24())
 				field_0x2e8->vfn_0x1c();
 			if (field_0x300)
@@ -549,7 +549,7 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 			field_0x2f8->ShowGraphType(0xe);
 		break;
 	case 0x2992f72c:
-		CloseMenu_007F4690();
+		CloseTertiaryMenu_007F4690();
 		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935dee, 0, 0);
 		break;
 	case 0x2a4fbb08:
@@ -575,7 +575,7 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 		break;
 	case 0x4bb92c1f:
 		{
-			cIGZWin_007F4690_007F4690 *panel = GetPanel_007F4690();
+			cIGZWin_007F4690_007F4690 *panel = GetCurrentViewInputControl_007F4690();
 			if (panel && panel->GetID() == 0x2b709676)
 				panel->vfn_0x38(0x1b, 0);
 			break;
@@ -724,7 +724,7 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 	}
 	if (DAT_00b43cec_007F4690)
 	{
-		cISC4ViewInputControl_007F4690_007F4690 *tool = DAT_00b43cec_007F4690->GetCurrentTool();
+		cISC4ViewInputControl_007F4690_007F4690 *tool = DAT_00b43cec_007F4690->GetTutorialSystem();
 		if (tool && tool->vfn_0x20())
 			tool->vfn_0x38();
 	}

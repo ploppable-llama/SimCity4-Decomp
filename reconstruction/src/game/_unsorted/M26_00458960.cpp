@@ -11,7 +11,7 @@ uint __fastcall FUN_00458a90(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00458ba0(int arg1, int _edx, float *arg2);
 void __fastcall FUN_00458bd0(int arg1, int _edx, float *arg2);
 void __fastcall FUN_00458c30(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_00458c60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall SetBoundingBox_00458C60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_00458c90(int *arg1, int _edx, byte arg2);
 int FUN_00458d10(...);
 void __fastcall FUN_00458e60(int arg1, int _edx, int *arg2);
@@ -58,7 +58,7 @@ int FUN_005e55e0(...);
 int FUN_005e5620(...);
 int FUN_005e8c40(...);
 int FUN_005e8cd0(...);
-int FUN_005e9010(...);
+int PostOccupantMessage_005E9010(...);
 int FUN_005e9220(...);
 int FUN_005fd570(...);
 int FUN_005fd990(...);
@@ -169,7 +169,7 @@ void __fastcall FUN_00458c30(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 }
 
 #pragma code_seg(".text$00458C60")
-void __fastcall FUN_00458c60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall SetBoundingBox_00458C60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *(undefined4 *)(arg1 + 0x3c) = *arg2;
   *(undefined4 *)(arg1 + 0x40) = arg2[1];

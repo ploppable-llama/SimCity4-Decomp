@@ -133,7 +133,7 @@ public:
 	virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0; virtual void S62() = 0;
 	virtual void S63() = 0; virtual void S64() = 0; virtual void S65() = 0; virtual void S66() = 0;
 	virtual void S67() = 0; virtual void S68() = 0;
-	virtual void PushString(cIGZString *s, int ref) = 0;   // +0x114
+	virtual void PushUserData(cIGZString *s, int ref) = 0;   // +0x114
 	virtual void S70() = 0; virtual void S71() = 0; virtual void S72() = 0;
 	virtual bool S73(int index) = 0;                       // +0x124
 };
@@ -337,7 +337,7 @@ int __cdecl LUAExtension_ordinance_description(lua_State *L)
 			cIGZString *s = new cRZString(cRZString("").Sprintf("Ordinance Description #%08x", id));
 			s->AddRef();
 			s->Copy(*ord->GetDescription());
-			lua->PushString(s, sys->S22(1));
+			lua->PushUserData(s, sys->S22(1));
 			return 1;
 		}
 	}
@@ -361,7 +361,7 @@ int __cdecl LUAExtension_ordinance_name(lua_State *L)
 			cIGZString *s = new cRZString(cRZString("").Sprintf("Ordinance Name #%08x", id));
 			s->AddRef();
 			s->Copy(*ord->GetName());
-			lua->PushString(s, sys->S22(1));
+			lua->PushUserData(s, sys->S22(1));
 			return 1;
 		}
 	}

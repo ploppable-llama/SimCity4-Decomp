@@ -13,8 +13,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_0049D8B0 {
 	virtual void vfn_0x00_0049D8B0(); virtual void vfn_0x04_0049D8B0(); virtual void vfn_0x08_0049D8B0();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct cAllocatorHolder_0049D8B0 { cIGZAllocatorService_0049D8B0 *p; ~cAllocatorHolder_0049D8B0(); };   // 0x411870
 extern cIGZAllocatorService_0049D8B0 *DAT_00b207e4_0049D8B0;   // 0xB207E4
@@ -44,8 +44,8 @@ public:
 		}
 		return DAT_00b207e4_0049D8B0;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0049D8B0()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0049D8B0()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_0049D8B0()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_0049D8B0()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -129,7 +129,7 @@ public:
 	virtual void vfn_0x10_0049D8B0(); virtual void vfn_0x14_0049D8B0(); virtual void vfn_0x18_0049D8B0(); virtual void vfn_0x1c_0049D8B0();
 	virtual void vfn_0x20_0049D8B0(); virtual void vfn_0x24_0049D8B0(); virtual void vfn_0x28_0049D8B0(); virtual void vfn_0x2c_0049D8B0();
 	virtual void vfn_0x30_0049D8B0(); virtual void vfn_0x34_0049D8B0(); virtual void vfn_0x38_0049D8B0();
-	virtual void PositionToCell_0049D8B0(float x, float z, int *cellX, int *cellZ);   // +0x3c
+	virtual void PositionToWorldCell_0049D8B0(float x, float z, int *cellX, int *cellZ);   // +0x3c
 	void OrderCells_0049D8B0(int *x0, int *z0, int *x1, int *z1);  // 0x0049DF00
 	bool GetOccupantsInBox(OccupantList_0049D8B0 &occupants, const cS3DVector3_0049D8B0 *minimum, const cS3DVector3_0049D8B0 *maximum,
 		cISC4OccupantFilter_0049D8B0 *filter, uint32_t maxCount);
@@ -187,8 +187,8 @@ bool cSC4OccupantManager_0049D8B0::GetOccupantsInBox(OccupantList_0049D8B0 &occu
 		}
 
 		int x0, z0, x1, z1;
-		PositionToCell_0049D8B0(boxMin.x, boxMin.z, &x0, &z0);
-		PositionToCell_0049D8B0(boxMax.x, boxMax.z, &x1, &z1);
+		PositionToWorldCell_0049D8B0(boxMin.x, boxMin.z, &x0, &z0);
+		PositionToWorldCell_0049D8B0(boxMax.x, boxMax.z, &x1, &z1);
 		OrderCells_0049D8B0(&x0, &z0, &x1, &z1);
 		cS3DVector3_0049D8B0 occupantMin, occupantMax;
 		if (x0 == x1 && z0 == z1)

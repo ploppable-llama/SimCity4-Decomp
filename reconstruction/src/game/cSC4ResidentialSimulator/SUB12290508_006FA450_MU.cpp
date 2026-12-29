@@ -185,7 +185,7 @@ public:
 	virtual uint32_t Release();
 	virtual void Start(int mode);                              // +0x0c
 	SLOT4(0x1)
-	virtual void SetTransform(const cS3DTransform_006FA450 &transform); // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_006FA450 &transform); // +0x20
 };
 class cISC4EffectsManager_006FA450
 {
@@ -288,7 +288,7 @@ void cSC4ResidentialSimulator_006FA450::UpdateCell(const sResidentTuning_006FA45
 				position.y = gTerrain_006FA450->GetAltitude(position.x, position.z) + tuning.buzzardHeight
 					+ random.RandomDoubleRangeUniform(-tuning.buzzardHeightJitter, tuning.buzzardHeightJitter);
 				cS3DTransform_006FA450 transform(position);
-				effect->SetTransform(transform);
+				effect->SetSourceTransform(transform);
 				effect->Start(0);
 				effectStarted = true;
 			}

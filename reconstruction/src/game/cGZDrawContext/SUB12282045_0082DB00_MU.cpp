@@ -15,7 +15,7 @@ struct cGZDrawContext_0082DB00
     virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
     virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
     virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
-    virtual void vfn_0xb0(); virtual void DrawPrims(char type, float* verts, unsigned count);
+    virtual void vfn_0xb0(); virtual void DrawNoTransform(char type, float* verts, unsigned count);
 
     char pad_0x04[0x44 - 4];
     bool antialias;
@@ -107,7 +107,7 @@ void cGZDrawContext_0082DB00::OutlineEllipses(const float* rects, int count)
             angle += step;
         }
     }
-    DrawPrims(7, verts.begin(), verts.size() / 2);
+    DrawNoTransform(7, verts.begin(), verts.size() / 2);
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6

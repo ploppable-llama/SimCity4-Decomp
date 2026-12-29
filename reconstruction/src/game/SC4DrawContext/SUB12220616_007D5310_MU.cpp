@@ -5,13 +5,13 @@ class cIGZGDriver
 {
 public:
 	SLOT4_007D5310(0x0) SLOT4_007D5310(0x1) SLOT4_007D5310(0x2) SLOT4_007D5310(0x3) SLOT4_007D5310(0x4) SLOT4_007D5310(0x5) SLOT4_007D5310(0x6) SLOT4_007D5310(0x7)
-	virtual void SetColorMultiplier(float red, float green, float blue);   // +0x80
-	virtual void SetAlphaMultiplier(float alpha);                          // +0x84
+	virtual void ColorMultiplier(float red, float green, float blue);   // +0x80
+	virtual void AlphaMultiplier(float alpha);                          // +0x84
 	SLOT_007D5310(0x88) SLOT_007D5310(0x8c) SLOT4_007D5310(0x9) SLOT4_007D5310(0xa) SLOT4_007D5310(0xb) SLOT_007D5310(0xc0) SLOT_007D5310(0xc4) SLOT_007D5310(0xc8)
-	virtual void SetTextureStage(uint32_t stage);                          // +0xcc
-	virtual void SetTextureCoordinates(int source);                        // +0xd0
+	virtual void TexStage(uint32_t stage);                          // +0xcc
+	virtual void TexStageCoord(int source);                        // +0xd0
 	SLOT_007D5310(0xd4) SLOT_007D5310(0xd8) SLOT_007D5310(0xdc) SLOT_007D5310(0xe0) SLOT_007D5310(0xe4)
-	virtual void BindTexture(int texture, uint32_t stage);                 // +0xe8
+	virtual void SetTexture(int texture, uint32_t stage);                 // +0xe8
 };
 struct sDriverCaps_007D5310
 {
@@ -106,13 +106,13 @@ void SC4DrawContext_007D5310::SetRenderState(SC4Material_007D5310 *material, sDr
 	float opacity = draw->opacity;
 	if (drawFlags & 8)
 	{
-		driver->SetColorMultiplier(opacity, opacity, opacity);
+		driver->ColorMultiplier(opacity, opacity, opacity);
 		transparent = false;
 	}
 	else if (transparent && opacity < 1.0f)
 	{
 		alphaReference = opacity * alphaReference;
-		driver->SetAlphaMultiplier(opacity);
+		driver->AlphaMultiplier(opacity);
 	}
 	uint32_t flags = material->flags;
 	sPackedRenderState_007D5310 state;
@@ -165,13 +165,13 @@ void SC4DrawContext_007D5310::SetRenderState(SC4Material_007D5310 *material, sDr
 		{
 			int texture = **material->textures[i].texture;
 			if (i == 0 || driverHolder->caps->multiTexture)
-				driver->BindTexture(texture, i);
+				driver->SetTexture(texture, i);
 			stages[i].texture = texture;
 			int coordinateSource = material->textures[i].coordinateSource;
 			if ((i == 0 || driverHolder->caps->multiTexture) && stages[i].coordinateSource != coordinateSource)
 			{
-				driver->SetTextureStage(i);
-				driver->SetTextureCoordinates(coordinateSource);
+				driver->TexStage(i);
+				driver->TexStageCoord(coordinateSource);
 			}
 			stages[i].coordinateSource = coordinateSource;
 			SetTexWrapModes_007D5310(material->textures[i].wrapU, material->textures[i].wrapV, i);

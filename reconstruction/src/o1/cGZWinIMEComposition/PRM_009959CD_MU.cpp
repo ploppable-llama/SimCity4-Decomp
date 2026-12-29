@@ -95,12 +95,12 @@ struct TextHost_009959CD : Host84_009959CD
 	ObjC0_009959CD *p1a8;
 	char pad_0x1ac[0x2c8 - 0x1ac];
 	FileBuf_009959CD buf;
-	void f9959CD(SrcPair_009959CD *t);
+	void SetCompositionString(SrcPair_009959CD *t);
 };
 
 template <class T> inline T *W_addr_009959CD(T &r) { return &r; }
 #pragma code_seg(".text$009959CD")
-void TextHost_009959CD::f9959CD(SrcPair_009959CD *t)
+void TextHost_009959CD::SetCompositionString(SrcPair_009959CD *t)
 {
     FileBuf_009959CD c_56;
     {

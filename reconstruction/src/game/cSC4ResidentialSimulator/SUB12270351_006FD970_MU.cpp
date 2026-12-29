@@ -74,8 +74,8 @@ template <class T> class cSC4SimGrid_006FD970
 {
 public:
 	SLOTS4_006FD970(vfn_a) SLOTS4_006FD970(vfn_b) SLOTS4_006FD970(vfn_c)
-	virtual int GetCellCountX();   // +0x30
-	virtual int GetCellCountZ();   // +0x34
+	virtual int GetTractCountX();   // +0x30
+	virtual int GetTractCountZ();   // +0x34
 	virtual float GetCellSize();   // +0x38
 	virtual void vfn_0x3c_006FD970(); virtual void vfn_0x40_006FD970(); virtual void vfn_0x44_006FD970(); virtual void vfn_0x48_006FD970();
 	virtual void PositionToCell(float x, float z, uint32_t *cellX, uint32_t *cellZ);   // +0x4c
@@ -337,7 +337,7 @@ void cSC4ResidentialSimulator_006FD970::ComputeOccupantGrade(cISC4Occupant_006FD
 
 		std::list<cCell_006FD970> cells;
 		cells.clear();
-		GetCoveredCells_006FD970(occupant, radius, mPopulation[0]->GetCellSize(), mPopulation[0]->GetCellCountX(), mPopulation[0]->GetCellCountZ(), &cells);
+		GetCoveredCells_006FD970(occupant, radius, mPopulation[0]->GetCellSize(), mPopulation[0]->GetTractCountX(), mPopulation[0]->GetTractCountZ(), &cells);
 		uint32_t capacity;
 		GetProperty_005FD480_006FD970(holder, capacityId, &capacity);
 		demand = GetPopulationServed_006FD970(occupant, radius, capacity, &gradeCurve, &ageCurve, &distanceCurve, &ordinances, counts, cellCount, &cells, grades);

@@ -37,7 +37,7 @@ public:
 	virtual void vfn_0x10_004AFE50(); virtual void vfn_0x14_004AFE50(); virtual void vfn_0x18_004AFE50(); virtual void vfn_0x1c_004AFE50();
 	virtual void vfn_0x20_004AFE50(); virtual void vfn_0x24_004AFE50(); virtual void vfn_0x28_004AFE50(); virtual void vfn_0x2c_004AFE50();
 	virtual void vfn_0x30_004AFE50(); virtual void vfn_0x34_004AFE50(); virtual void vfn_0x38_004AFE50();
-	virtual cSC4NetworkTract_004AFE50 **GetNeighbor_004AFE50(cSC4NetworkTract_004AFE50 *tract, tCellSide_004AFE50 side, int kind, int option);   // 0x3c
+	virtual cSC4NetworkTract_004AFE50 **GetTileInfoAtNeighborEdge_004AFE50(cSC4NetworkTract_004AFE50 *tract, tCellSide_004AFE50 side, int kind, int option);   // 0x3c
 	void AddTraffic_004AFE50(cSC4NetworkTract_004AFE50 *tract, tCellSide_004AFE50 side, uint8_t depth, uint16_t *traffic);   // 0x004AEE70
 	void UpdateNetworkOccupancyInfo(cSC4NetworkTract_004AFE50 *tract, tRoadNeighborInfo_004AFE50 *info);
 
@@ -53,7 +53,7 @@ void cSC4TrafficNetworkMap_004AFE50::UpdateNetworkOccupancyInfo(cSC4NetworkTract
 	uint16_t *traffic;
 	for (side.value = 0, traffic = info->traffic; side.value < 4; side.value++, traffic++)
 	{
-		cSC4NetworkTract_004AFE50 **neighbor = GetNeighbor_004AFE50(tract, side, 0, 0);
+		cSC4NetworkTract_004AFE50 **neighbor = GetTileInfoAtNeighborEdge_004AFE50(tract, side, 0, 0);
 		if (neighbor)
 			AddTraffic_004AFE50(*neighbor, side, DAT_00b21c98_004AFE50, traffic);
 	}

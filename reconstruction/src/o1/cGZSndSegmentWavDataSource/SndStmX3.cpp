@@ -82,7 +82,7 @@ public:
 	virtual uint32_t Release();
 	virtual void v3(); virtual void v4(); virtual void v5();
 	virtual bool GetTriple(uint32_t *p);
-	virtual bool v7();
+	virtual bool Open();
 	virtual void v8();
 	virtual bool IsOpened();
 	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
@@ -136,7 +136,7 @@ bool cStmX::FindChunk(uint32_t tag, uint32_t *outSize)
 }
 
 #pragma code_seg(".text$0096BE03")
-bool cStmX::v7()
+bool cStmX::Open()
 {
 	if (opened)
 	{

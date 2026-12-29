@@ -1,7 +1,7 @@
 # COMDATs of src/o1/cGZFileSystem/D39_FsDataDir.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0M@EIENEKNL@Directories?$AA@ .rdata$00A86EB4
 S ??_C@_04DICKPMGH@Data?$AA@ .rdata$00A86EC0
-N ?GetString@cRZIniFile@@UAE_NABVcRZString@@0AAV2@@Z ?GetString@cRZIniFile@@UAE_NABVcRZString@@0AAV2@@Z$F
+N ?ReadEntry@cRZIniFile@@UAE_NABVcRZString@@0AAV2@@Z ?GetString@cRZIniFile@@UAE_NABVcRZString@@0AAV2@@Z$F
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z

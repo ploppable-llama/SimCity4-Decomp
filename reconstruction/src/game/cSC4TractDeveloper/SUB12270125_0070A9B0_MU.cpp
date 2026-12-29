@@ -40,7 +40,7 @@ struct cISC4LotManager_0070A9B0_0070A9B0 {
 };
 struct cBuildingClass_0070A9B0_0070A9B0 { char pad_0x00[8]; unsigned short capacity; };
 struct cISC4BuildingDevelopmentSimulator_0070A9B0_0070A9B0 {
-    V16 V16 V4 V1 V1 V1 virtual cBuildingClass_0070A9B0_0070A9B0 *GetClass(int);
+    V16 V16 V4 V1 V1 V1 virtual cBuildingClass_0070A9B0_0070A9B0 *GetBuildingProfile(int);
     V4 V4 V1 V1 virtual bool ClaimConstructionResources(int);
 };
 struct cISC4LotDeveloper_0070A9B0_0070A9B0 { V4 V1 V1 virtual void StartConstruction(cISC4Lot_0070A9B0_0070A9B0 *, int, int, int); };
@@ -125,7 +125,7 @@ void cSC4TractDeveloper_0070A9B0_0070A9B0::Build(DevelopmentPlot_0070A9B0_0070A9
                 {
                     ok = ChooseBuilding_0070A9B0(plot) == 0x1b;
                 }
-                int c = simulator->GetClass(buildingID)->capacity;
+                int c = simulator->GetBuildingProfile(buildingID)->capacity;
                 if (ok && simulator->ClaimConstructionResources(c))
                 {
                     lotDeveloper->StartConstruction(placed, configurationID, buildingID, 1);

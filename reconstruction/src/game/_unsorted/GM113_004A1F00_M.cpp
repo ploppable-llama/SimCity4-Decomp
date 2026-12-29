@@ -7,7 +7,7 @@ void *GZNew(unsigned int size);   // 0x005E55E0
 class cISC4Occupant : public cIGZUnknown
 {
 public:
-	virtual bool IsInitialized();   // 0x0c
+	virtual bool Init();   // 0x0c
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
@@ -36,7 +36,7 @@ public:
 	virtual void vfn_0x74();
 	virtual void vfn_0x78();
 	virtual void vfn_0x7c();
-	virtual bool IsRegistered(int manager);   // 0x80
+	virtual bool IsFlagSet(int manager);   // 0x80
 };
 class cISC4OccupantUsage : public cIGZUnknown
 {
@@ -151,9 +151,9 @@ bool cOccupantGroupHandler::AddOccupant(cISC4PropertySource *source, cISC4Occupa
 	bool added = false;
 	if (mManager)
 	{
-		if (!occupant->IsRegistered(1))
+		if (!occupant->IsFlagSet(1))
 		{
-			if (!occupant->IsInitialized() || !mManager->InsertOccupant(occupant, 0))
+			if (!occupant->Init() || !mManager->InsertOccupant(occupant, 0))
 				goto done;
 			SetOccupantUsage(occupant, 3);
 		}

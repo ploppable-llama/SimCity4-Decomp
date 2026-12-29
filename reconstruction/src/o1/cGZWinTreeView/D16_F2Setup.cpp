@@ -63,8 +63,8 @@ void cGZWinF2::Setup0888()
 	d16Draw *drw = d16GetDraw();
 	if (drw == 0)
 		return;
-	uint32_t blue = MakeColor(0, 0, 0x96);
-	uint32_t red = MakeColor(0xdc, 0, 0);
+	uint32_t blue = MakeFillColor(0, 0, 0x96);
+	uint32_t red = MakeFillColor(0xdc, 0, 0);
 	void *effect = drw->GetEffect(0x8963f6c);
 	d16Surf *surface = 0;
 	if (!(recs.size() > 0 && recs[0].obj != 0))

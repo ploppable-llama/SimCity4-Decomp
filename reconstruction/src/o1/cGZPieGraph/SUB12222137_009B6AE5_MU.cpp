@@ -28,7 +28,7 @@ public:
 	virtual bool Lock(uint32_t flags);   // +0x18
 	virtual bool Unlock(uint32_t flags);   // +0x1C
 	virtual void vfn_0x20_009B6AE5(); virtual void vfn_0x24_009B6AE5(); virtual void vfn_0x28_009B6AE5(); virtual void vfn_0x2C_009B6AE5();
-	virtual const cRZRect *GetArea();   // +0x30
+	virtual const cRZRect *GetBufferArea();   // +0x30
 	virtual void vfn_0x34_009B6AE5(); virtual void vfn_0x38_009B6AE5(); virtual void vfn_0x3C_009B6AE5(); virtual void vfn_0x40_009B6AE5();
 	virtual void vfn_0x44_009B6AE5(); virtual void vfn_0x48_009B6AE5(); virtual void vfn_0x4C_009B6AE5(); virtual void vfn_0x50_009B6AE5();
 	virtual void vfn_0x54_009B6AE5(); virtual void vfn_0x58_009B6AE5(); virtual void vfn_0x5C_009B6AE5(); virtual void vfn_0x60_009B6AE5();
@@ -127,7 +127,7 @@ public:
 	virtual void vfn_0xA0_009B6AE5(); virtual void vfn_0xA4_009B6AE5(); virtual void vfn_0xA8_009B6AE5();
 	virtual void DrawLine(cIGZBuffer *canvas, int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, uint32_t width);   // +0xAC
 	virtual void vfn_0xB0_009B6AE5(); virtual void vfn_0xB4_009B6AE5();
-	virtual void DrawImage_009B6AE5(cIGZBuffer *image, cIGZBuffer *canvas, const cRZRect *source, const cRZRect *destination);   // +0xB8
+	virtual void Blt_009B6AE5(cIGZBuffer *image, cIGZBuffer *canvas, const cRZRect *source, const cRZRect *destination);   // +0xB8
 };
 
 class cGZGraph_009B6AE5 : public cGZGraphWindow_009B6AE5, public cIGZGraphDraw_009B6AE5
@@ -284,7 +284,7 @@ void cGZPieGraph_009B6AE5::DrawGraphData(cIGZBuffer *canvas)
 		{
 			cRZRect destination = box;
 			for (uint32_t layer = 0; layer < rimHeight + 1; ++layer, ++destination.top, ++destination.bottom)
-				DrawImage_009B6AE5(rimImage, canvas, rimImage->GetArea(), &destination);
+				Blt_009B6AE5(rimImage, canvas, rimImage->GetBufferArea(), &destination);
 			canvas->Unlock(0x8010);
 		}
 
@@ -323,7 +323,7 @@ void cGZPieGraph_009B6AE5::DrawGraphData(cIGZBuffer *canvas)
 			angle += sizes[i];
 		}
 
-		BlitImage_009B6AE5(canvas, topImage, topImage->GetArea(), reinterpret_cast<const cRZPoint *>(&graphArea), 0);
+		BlitImage_009B6AE5(canvas, topImage, topImage->GetBufferArea(), reinterpret_cast<const cRZPoint *>(&graphArea), 0);
 
 		angle = 0;
 		for (i = 0, count = sizes.size(); i < count; ++i)

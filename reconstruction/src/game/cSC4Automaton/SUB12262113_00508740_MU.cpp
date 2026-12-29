@@ -149,7 +149,7 @@ public:
 	virtual void vfn_0x34_00508740() = 0;
 	virtual void vfn_0x38_00508740() = 0;
 	virtual void vfn_0x3c_00508740() = 0;
-	virtual void SetPosition_00508740(const cS3DVector3_00508740 &position, const cS3DVector3_00508740 &direction) = 0;   // +0x40
+	virtual void MoveTo_00508740(const cS3DVector3_00508740 &position, const cS3DVector3_00508740 &direction) = 0;   // +0x40
 	virtual void vfn_0x44_00508740() = 0;
 	virtual void vfn_0x48_00508740() = 0;
 	virtual void vfn_0x4c_00508740() = 0;
@@ -163,11 +163,11 @@ public:
 	virtual void vfn_0x6c_00508740() = 0;
 	virtual void vfn_0x70_00508740() = 0;
 	virtual void vfn_0x74_00508740() = 0;
-	virtual void SetFlag(uint32_t flag, bool on) = 0;   // +0x78
-	virtual bool HasFlag_00508740(uint32_t flag) = 0;   // +0x7c
+	virtual void SetAutomataFlag(uint32_t flag, bool on) = 0;   // +0x78
+	virtual bool CheckAutomataFlag_00508740(uint32_t flag) = 0;   // +0x7c
 	virtual void vfn_0x80_00508740() = 0;
 	virtual void vfn_0x84_00508740() = 0;
-	virtual float GetSpeed_00508740() = 0;   // +0x88
+	virtual float GetCurrentSpeed_00508740() = 0;   // +0x88
 	virtual void vfn_0x8c_00508740() = 0;
 	virtual void vfn_0x90_00508740() = 0;
 	virtual void vfn_0x94_00508740() = 0;
@@ -258,7 +258,7 @@ public:
 	virtual void vfn_0x1e8_00508740() = 0;
 	virtual void vfn_0x1ec_00508740() = 0;
 	virtual void vfn_0x1f0_00508740() = 0;
-	virtual float GetSpeedFactor_00508740() = 0;   // +0x1f4
+	virtual float GetSpeedModifier_00508740() = 0;   // +0x1f4
 };
 
 class cSC4Automaton_00508740 : public cISC4Automaton_00508740
@@ -297,16 +297,16 @@ bool cSC4Automaton_00508740::DoAnimationTick(int time, float elapsed)
 			toDestination *= kOne_00508740 / distance;
 			direction = toDestination;
 
-			cS3DVector3_00508740 velocity = direction * GetSpeed_00508740();
-			cS3DVector3_00508740 newPosition = velocity * GetSpeedFactor_00508740() * elapsed + position;
-			if (!HasFlag_00508740(0x20000))
+			cS3DVector3_00508740 velocity = direction * GetCurrentSpeed_00508740();
+			cS3DVector3_00508740 newPosition = velocity * GetSpeedModifier_00508740() * elapsed + position;
+			if (!CheckAutomataFlag_00508740(0x20000))
 				gCity_00508740->GetOccupantManager()->MoveOccupant(position, newPosition, 0xc49);
-			SetPosition_00508740(newPosition, direction);
+			MoveTo_00508740(newPosition, direction);
 			actualSpeed = (newPosition - oldPosition).Length() / elapsed;
 		}
 		else
 		{
-			SetFlag(4, true);
+			SetAutomataFlag(4, true);
 			vfn_0x198_00508740(4, 0);
 		}
 	}

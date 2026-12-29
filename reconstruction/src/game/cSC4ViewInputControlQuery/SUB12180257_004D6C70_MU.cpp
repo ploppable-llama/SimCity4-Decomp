@@ -29,7 +29,7 @@ class cISTETerrain_004D6C70_004D6C70
 {
 public:
 	V32 V2
-	virtual bool IsWater(int cellX, int cellZ) = 0;   // +0x88
+	virtual bool CellHasWater(int cellX, int cellZ) = 0;   // +0x88
 };
 
 class cISC4City_004D6C70_004D6C70
@@ -75,7 +75,7 @@ void cSC4ViewInputControlQuery_004D6C70_004D6C70::GetTerrainSummaryInfo(cRZStrin
 {
 	int cellZ, cellX;
 	DAT_00b43cec_004D6C70_004D6C70->PositionToCell(position[0], position[2], &cellX, &cellZ);
-	if (!DAT_00b43cec_004D6C70_004D6C70->GetTerrain()->IsWater(cellX, cellZ))
+	if (!DAT_00b43cec_004D6C70_004D6C70->GetTerrain()->CellHasWater(cellX, cellZ))
 	{
 		int zone = DAT_00b43d14_004D6C70_004D6C70->GetZoneType(cellX, cellZ);
 		title = cSC4LocaleString_004D6C70_004D6C70(0xea5524eb, 0x6a5bbca6, true);

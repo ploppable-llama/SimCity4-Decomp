@@ -313,7 +313,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_00547d90(int arg1);
+void __fastcall Shutdown_00547D90(int arg1);
 void __fastcall FUN_00548bd0(int arg1, int _edx, char *arg2);
 undefined1 __fastcall FUN_00549890(int *arg1);
 undefined4 * __fastcall FUN_0054a2a0(undefined4 *arg1, int _edx, int *arg2);
@@ -335,7 +335,7 @@ undefined4 __fastcall FUN_0054ce90(undefined4 arg1, int _edx, byte arg2);
 void __fastcall FUN_0054cf60(int *arg1);
 void __fastcall FUN_0054d4a0(int *arg1, int _edx, float arg2, float *arg3);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10  FUN_0054d5c0(undefined4 arg1);
-undefined4 __fastcall FUN_0054d790(int *arg1);
+undefined4 __fastcall Init_0054D790(int *arg1);
 undefined4 __fastcall FUN_0054d7f0(int *arg1, int _edx, int arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_0054d8d0(int arg1, int _edx, int *arg2, float *arg3, byte *arg4, char arg5);
 int __fastcall FUN_0054dab0(int *arg1);
@@ -355,7 +355,7 @@ uint FUN_00420b70(...);
 uint FUN_0046b4a0(...);
 uint FUN_004fa960(...);
 uint FUN_00505d80(...);
-uint FUN_005066b0(...);
+uint Init_005066B0(...);
 uint FUN_00508d00(...);
 uint FUN_005101d0(...);
 uint FUN_00510360(...);
@@ -465,7 +465,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 int thunk_FUN_00555310(...);
 struct T547 { void F546d20(int,int,int,int,int,int); void F544520(); };
 #pragma code_seg(".text$00547D90")
-void __fastcall FUN_00547d90(int arg1)
+void __fastcall Shutdown_00547D90(int arg1)
 {
 
   int *pi1;

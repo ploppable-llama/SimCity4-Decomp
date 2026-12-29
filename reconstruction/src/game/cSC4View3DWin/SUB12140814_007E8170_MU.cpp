@@ -20,7 +20,7 @@ struct cApp_007E8170 {
 };
 struct HandlerList_007E8170 { cIGZWinMouseHandler_007E8170** b; cIGZWinMouseHandler_007E8170** e; cIGZWinMouseHandler_007E8170** c; unsigned size() const { return e - b; } };
 struct cGZWinBase_007E8170 {
-    V16_007E8170(a) V4_007E8170(b) V4_007E8170(c) virtual cParentWin_007E8170* GetParentWin();   // +0x60
+    V16_007E8170(a) V4_007E8170(b) V4_007E8170(c) virtual cParentWin_007E8170* GetCurrentViewInputControl();   // +0x60
     char pad_0xad[8];
 };
 struct cGZMouseBase_007E8170 {
@@ -43,7 +43,7 @@ struct HRef_007E8170 { cIGZWinMouseHandler_007E8170* p; HRef_007E8170(cIGZWinMou
 #define HEAD bool cSC4View3DWin_007E8170::GZOnMouseUpL(int x, int z, unsigned flags) \
 { \
     mouseFlags = flags; \
-    cParentWin_007E8170* parent = GetParentWin(); \
+    cParentWin_007E8170* parent = GetCurrentViewInputControl(); \
     if (WinMgrCall28() && parent && !parent->IsMinimized() && parent->IsScrollable()) \
         RecalcScrollVelocity_007E8170(); \
     if (gApp_007E8170) { \

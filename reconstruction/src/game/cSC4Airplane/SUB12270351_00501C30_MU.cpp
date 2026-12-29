@@ -15,8 +15,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00501C30 {
 	virtual void vfn_0x00_00501C30(); virtual void vfn_0x04_00501C30(); virtual void vfn_0x08_00501C30();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00501C30 { cIGZAllocatorService_00501C30 *p; ~AllocHold_00501C30(); };   // 0x411870
 extern cIGZAllocatorService_00501C30 *DAT_00b207e4_00501C30;   // 0xB207E4
@@ -46,8 +46,8 @@ public:
 		}
 		return DAT_00b207e4_00501C30;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00501C30()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00501C30()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00501C30()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00501C30()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -144,7 +144,7 @@ public:
 	virtual void GetOccupantsOfGroup(OccupantList_00501C30 &list, const cS3DVector3_00501C30 &minimum, const cS3DVector3_00501C30 &maximum, uint32_t group, int32_t flags);  // +0x94
 	virtual void vfn_0x98_00501C30(); virtual void vfn_0x9c_00501C30(); virtual void vfn_0xa0_00501C30(); virtual void vfn_0xa4_00501C30(); virtual void vfn_0xa8_00501C30(); virtual void vfn_0xac_00501C30();
 	virtual void vfn_0xb0_00501C30(); virtual void vfn_0xb4(); virtual void vfn_0xb8_00501C30(); virtual void vfn_0xbc_00501C30();
-	virtual void ReleaseOccupants(OccupantList_00501C30 &list);                                   // +0xc0
+	virtual void ReleaseOccupantList(OccupantList_00501C30 &list);                                   // +0xc0
 };
 class cISTETerrain_00501C30
 {
@@ -345,7 +345,7 @@ void cSC4Airplane_00501C30::DetectCollisions()
 			if (mVelocity.y < 0.0f)
 				mVelocity.y = -mVelocity.y;
 		}
-		DAT_00b43d0c_00501C30->ReleaseOccupants(occupants);
+		DAT_00b43d0c_00501C30->ReleaseOccupantList(occupants);
 	}
 }
 #pragma code_seg()

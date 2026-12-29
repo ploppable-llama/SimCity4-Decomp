@@ -131,10 +131,10 @@ public:
 	virtual bool HasData(const cRZString &key);         // slot 13  0x008FD145
 	virtual bool HasName(const cRZString &key);         // slot 14  0x008FD1B4
 	virtual void V15();
-	virtual bool V16(int key, cBrowserStr *out);
+	virtual bool GetCachedDataAsFile(int key, cBrowserStr *out);
 	virtual bool GetEntryPtr(const cRZString &key, sCacheEntry **out);   // slot 17  0x008FC5B3
 	virtual bool Lookup(const cRZString &key, sCacheEntry *out);         // slot 18  0x008FD227
-	virtual bool V19(int key);
+	virtual bool ForceCachedDataIntoFile(int key);
 	virtual int GetA18(const cRZString *key);
 	virtual int GetA24(const cRZString *key);
 
@@ -169,9 +169,9 @@ int cNetCache::GetA24(const cRZString *key)
 }
 
 #pragma code_seg(".text$008FC613")
-bool cNetCache::V19(int key)
+bool cNetCache::ForceCachedDataIntoFile(int key)
 {
 	cBrowserStr tmp;
-	return V16(key, &tmp);
+	return GetCachedDataAsFile(key, &tmp);
 }
 #pragma code_seg()

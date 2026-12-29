@@ -157,8 +157,8 @@ public:
 	virtual bool Equal_008BD170(int a, int b);   // slot 36
 	virtual bool RawEqual_008BD170(int a, int b);   // slot 37
 	virtual bool LessThan_008BD170(int a, int b);   // slot 38
-	virtual int ToSint32_008BD170(int idx);   // slot 39
-	virtual int ToUint32_008BD170(int idx);   // slot 40
+	virtual int ToUint32_008BD170(int idx);   // slot 39
+	virtual int ToSint32_008BD170(int idx);   // slot 40
 	virtual double ToNumber_008BD170(int idx);   // slot 41
 	virtual bool ToBoolean_008BD170(int idx);   // slot 42
 	virtual const char * ToString_008BD170(int idx);   // slot 43
@@ -179,14 +179,14 @@ public:
 	virtual void RawGet_008BD170(int idx);   // slot 58
 	virtual void RawGetI_008BD170(int idx, int n);   // slot 59
 	virtual void GetFunctionEnvironment_008BD170(int idx);   // slot 60
-	virtual int GetMetatable_008BD170(int idx);   // slot 61
+	virtual int GetMetaTable_008BD170(int idx);   // slot 61
 	virtual void GetRegistryTable_008BD170();   // slot 62
 	virtual void GetGlobalTable_008BD170();   // slot 63
 	virtual void SetTable_008BD170(int idx);   // slot 64
 	virtual void RawSet_008BD170(int idx);   // slot 65
 	virtual void RawSetI_008BD170(int idx, int n);   // slot 66
 	virtual void SetFunctionEnvironment_008BD170(int idx);   // slot 67
-	virtual void SetMetatable_008BD170(int idx);   // slot 68
+	virtual void SetMetaTable_008BD170(int idx);   // slot 68
 	virtual void Call(int nargs, int nresults);   // slot 69
 	virtual int CallProtected_008BD170(int nargs, int nresults, int errfunc, bool reset);   // slot 70
 	virtual int DoFile_008BD170(const char *name);   // slot 71

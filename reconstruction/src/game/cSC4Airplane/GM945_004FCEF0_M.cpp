@@ -96,7 +96,7 @@ class cISC4LotManager
 {
 public:
 	V4 V1
-	virtual void *GetOccupantAt(const cS3DVector3 &position);   // +0x14
+	virtual void *GetLot(const cS3DVector3 &position);   // +0x14
 };
 extern cISTETerrain *DAT_00b43cf4;
 extern cISC4City *DAT_00b43cec;
@@ -231,7 +231,7 @@ void cSC4Airplane::UpdatePhysics(float dt)
 		newPosition.y = altitude;
 		bool blocked = false;
 		if (!onRunway)
-			blocked = DAT_00b43d08->GetOccupantAt(newPosition) != 0;
+			blocked = DAT_00b43d08->GetLot(newPosition) != 0;
 		bool inWater = false;
 		if (inBounds)
 		{

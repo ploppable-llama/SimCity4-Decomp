@@ -12,7 +12,7 @@ class cIGZCOMDirector : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0;
-	virtual void OnLibraryLoaded(cIGZCOM *com) = 0;
+	virtual void OnStart(cIGZCOM *com) = 0;
 	virtual void EnumClassObjects(ClassObjectEnumerationCallback callback, void *context) = 0;
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
 	virtual bool CanUnloadNow() = 0;

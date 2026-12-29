@@ -23,8 +23,8 @@ public:
 	SLOT_0047E060(0) SLOT_0047E060(4)
 	virtual uint32_t Release();
 	SLOT_0047E060(c) SLOT_0047E060(10) SLOT_0047E060(14)
-	virtual bool ClipAbsolute(uint32_t mode);                                           // +0x18
-	virtual void Offset(uint32_t mode);                                             // +0x1c
+	virtual bool Lock(uint32_t mode);                                           // +0x18
+	virtual void Unlock(uint32_t mode);                                             // +0x1c
 	SLOT4_0047E060(2) SLOT4_0047E060(3) SLOT_0047E060(40) SLOT_0047E060(44)
 	virtual void Fill(uint32_t color, int flags);                                    // +0x48
 	SLOT_0047E060(4c) SLOT4_0047E060(5) SLOT4_0047E060(6)
@@ -98,12 +98,12 @@ void cSC4WinLotConfigurationEditor_0047E060::UpdateControls()
 	if (window->GetBufferAs(0x20732180, (void **)&context))
 	{
 		uint32_t background = MakeFillColor_0047E060(0xc0, 0xc0, 0xc0);
-		if (context->ClipAbsolute(kDrawFills))
+		if (context->Lock(kDrawFills))
 		{
 			context->Fill(background, 0);
-			context->Offset(kDrawFills);
+			context->Unlock(kDrawFills);
 		}
-		if (context->ClipAbsolute(kDrawLines))
+		if (context->Lock(kDrawLines))
 		{
 			uint32_t gridColor = MakeFillColor_0047E060(0x80, 0x80, 0x80);
 			{
@@ -124,7 +124,7 @@ void cSC4WinLotConfigurationEditor_0047E060::UpdateControls()
 					context->DrawLine(first, y, last, y, gridColor, 1);
 				}
 			}
-			context->Offset(kDrawLines);
+			context->Unlock(kDrawLines);
 		}
 		{
 			uint32_t black = MakeFillColor_0047E060(0, 0, 0);
@@ -132,7 +132,7 @@ void cSC4WinLotConfigurationEditor_0047E060::UpdateControls()
 			GetLotScreenArea_0047E060(area);
 			int bottom = area.bottom + 6;
 			int right = area.right + 6;
-			if (context->ClipAbsolute(kDrawLines))
+			if (context->Lock(kDrawLines))
 			{
 				int innerTop = area.top + 6;
 				context->DrawLine(area.right, area.top, right, area.top + 6, black, 1);
@@ -142,7 +142,7 @@ void cSC4WinLotConfigurationEditor_0047E060::UpdateControls()
 				context->DrawLine(area.left, area.bottom, area.left + 6, bottom, black, 1);
 				context->DrawLine(innerLeft, bottom, right, bottom, black, 1);
 				context->DrawLine(right - 6, area.bottom, right, bottom, black, 1);
-				context->Offset(kDrawLines);
+				context->Unlock(kDrawLines);
 			}
 		}
 		for (std::vector<cSC4LotConfigurationObject_0047E060>::reverse_iterator it = lotConfiguration->objects.rbegin(); it != lotConfiguration->objects.rend(); ++it)
@@ -150,7 +150,7 @@ void cSC4WinLotConfigurationEditor_0047E060::UpdateControls()
 		if (!lotConfiguration->edges.empty())
 		{
 			uint32_t red = MakeFillColor_0047E060(0xdc, 0, 0);
-			if (context->ClipAbsolute(kDrawLines))
+			if (context->Lock(kDrawLines))
 			{
 				int count = lotConfiguration->edges.size();
 				for (int i = 0; i < count; ++i)
@@ -163,7 +163,7 @@ void cSC4WinLotConfigurationEditor_0047E060::UpdateControls()
 					context->DrawLine(screen.left, screen.top, screen.right, screen.bottom, red, 1);
 				}
 			}
-			context->Offset(kDrawLines);
+			context->Unlock(kDrawLines);
 		}
 		{
 			cRZRect area;

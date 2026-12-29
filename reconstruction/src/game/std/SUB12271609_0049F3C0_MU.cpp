@@ -84,7 +84,7 @@ public:
 	virtual void vfn_0x54_0049F3C0();
 	virtual void vfn_0x58_0049F3C0();
 	virtual void vfn_0x5c_0049F3C0();
-	virtual bool UpdateOccupant(cISC4Occupant_0049F3C0 *occupant_0049F3C0, bool sendMessage);   // +0x60, name after what it does
+	virtual bool MoveOccupant(cISC4Occupant_0049F3C0 *occupant_0049F3C0, bool sendMessage);   // +0x60, name after what it does
 
 	void PositionToCell8_0049F3C0(float x, float z, unsigned char *cellX, unsigned char *cellZ);   // 0x49DAC0
 	CellOccupantList_0049F3C0 *GetCell_0049F3C0(int x, int z, bool create);                                 // 0x49EE80
@@ -97,7 +97,7 @@ private:
 };
 
 #pragma code_seg(".text$0049F3C0")
-bool cSC4OccupantManager_0049F3C0::UpdateOccupant(cISC4Occupant_0049F3C0 *occupant_0049F3C0, bool sendMessage)
+bool cSC4OccupantManager_0049F3C0::MoveOccupant(cISC4Occupant_0049F3C0 *occupant_0049F3C0, bool sendMessage)
 {
 	bool updated = false;
 	if (occupant_0049F3C0 && occupant_0049F3C0->IsFlagSet(1))

@@ -4,7 +4,7 @@ extern G312Svc_00657980* DAT_00b43ca8;
 void FUN_005fd4f0(unsigned v, unsigned k, unsigned* out);
 void FUN_005fd390(unsigned v, unsigned k, unsigned* out);
 #pragma code_seg(".text$00657980")
-void __fastcall G312_00657980(char* self, int _edx, unsigned a)
+void __fastcall ReloadNetworkSpecificInfo_00657980(char* self, int _edx, unsigned a)
 {
 	G312Rec_00657980* p;
 	unsigned id[3];

@@ -26,7 +26,7 @@ struct cISC4OccupantPosition_0069CA80
 struct cISC4Lot_0069CA80
 {
 	virtual void vfn_0x00_0069CA80(); virtual void vfn_0x04_0069CA80(); virtual void vfn_0x08_0069CA80();
-	virtual cISC4OccupantPosition_0069CA80 *GetOccupant();   // +0x0c
+	virtual cISC4OccupantPosition_0069CA80 *AsPropertyHolder();   // +0x0c
 };
 struct cISC4BuildingOccupant_0069CA80
 {
@@ -94,10 +94,10 @@ struct cISC4WindowManager_0069CA80
 struct cISC4City_0069CA80
 {
 	virtual void vfn_0x00_0069CA80(); virtual void vfn_0x04_0069CA80(); virtual void vfn_0x08_0069CA80(); virtual void vfn_0x0c_0069CA80(); virtual void vfn_0x10_0069CA80(); virtual void vfn_0x14_0069CA80(); virtual void vfn_0x18_0069CA80(); virtual void vfn_0x1c_0069CA80(); virtual void vfn_0x20_0069CA80(); virtual void vfn_0x24_0069CA80(); virtual void vfn_0x28_0069CA80(); virtual void vfn_0x2c_0069CA80(); virtual void vfn_0x30_0069CA80(); virtual void vfn_0x34_0069CA80(); virtual void vfn_0x38_0069CA80(); virtual void vfn_0x3c_0069CA80(); virtual void vfn_0x40_0069CA80(); virtual void vfn_0x44_0069CA80(); virtual void vfn_0x48_0069CA80(); virtual void vfn_0x4c_0069CA80(); virtual void vfn_0x50_0069CA80(); virtual void vfn_0x54_0069CA80(); virtual void vfn_0x58_0069CA80(); virtual void vfn_0x5c_0069CA80(); virtual void vfn_0x60_0069CA80(); virtual void vfn_0x64_0069CA80(); virtual void vfn_0x68_0069CA80(); virtual void vfn_0x6c_0069CA80(); virtual void vfn_0x70_0069CA80(); virtual void vfn_0x74_0069CA80(); virtual void vfn_0x78_0069CA80(); virtual void vfn_0x7c_0069CA80(); virtual void vfn_0x80_0069CA80(); virtual void vfn_0x84_0069CA80(); virtual void vfn_0x88_0069CA80(); virtual void vfn_0x8c_0069CA80(); virtual void vfn_0x90_0069CA80(); virtual void vfn_0x94_0069CA80(); virtual void vfn_0x98_0069CA80(); virtual void vfn_0x9c_0069CA80(); virtual void vfn_0xa0_0069CA80(); virtual void vfn_0xa4_0069CA80(); virtual void vfn_0xa8_0069CA80(); virtual void vfn_0xac_0069CA80(); virtual void vfn_0xb0_0069CA80(); virtual void vfn_0xb4_0069CA80(); virtual void vfn_0xb8_0069CA80(); virtual void vfn_0xbc_0069CA80(); virtual void vfn_0xc0_0069CA80(); virtual void vfn_0xc4_0069CA80(); virtual void vfn_0xc8_0069CA80(); virtual void vfn_0xcc_0069CA80(); virtual void vfn_0xd0_0069CA80(); virtual void vfn_0xd4_0069CA80(); virtual void vfn_0xd8_0069CA80(); virtual void vfn_0xdc_0069CA80(); virtual void vfn_0xe0_0069CA80(); virtual void vfn_0xe4_0069CA80(); virtual void vfn_0xe8_0069CA80(); virtual void vfn_0xec_0069CA80(); virtual void vfn_0xf0_0069CA80(); virtual void vfn_0xf4_0069CA80(); virtual void vfn_0xf8_0069CA80(); virtual void vfn_0xfc_0069CA80(); virtual void vfn_0x100_0069CA80(); virtual void vfn_0x104_0069CA80(); virtual void vfn_0x108_0069CA80(); virtual void vfn_0x10c_0069CA80(); virtual void vfn_0x110_0069CA80(); virtual void vfn_0x114_0069CA80(); virtual void vfn_0x118_0069CA80(); virtual void vfn_0x11c_0069CA80(); virtual void vfn_0x120_0069CA80(); virtual void vfn_0x124_0069CA80(); virtual void vfn_0x128_0069CA80(); virtual void vfn_0x12c_0069CA80(); virtual void vfn_0x130_0069CA80(); virtual void vfn_0x134_0069CA80(); virtual void vfn_0x138_0069CA80(); virtual void vfn_0x13c_0069CA80(); virtual void vfn_0x140_0069CA80();
-	virtual cISC4WindowManager_0069CA80 *GetWindowManager();   // +0x144
+	virtual cISC4WindowManager_0069CA80 *GetAdvisorSystem();   // +0x144
 	virtual void vfn_0x148_0069CA80(); virtual void vfn_0x14c_0069CA80(); virtual void vfn_0x150_0069CA80(); virtual void vfn_0x154_0069CA80(); virtual void vfn_0x158_0069CA80(); virtual void vfn_0x15c_0069CA80(); virtual void vfn_0x160_0069CA80(); virtual void vfn_0x164_0069CA80(); virtual void vfn_0x168_0069CA80();
-	virtual float GetCellSizeX();               // +0x16c
-	virtual float GetCellSizeZ();               // +0x170
+	virtual float CellWidthX();               // +0x16c
+	virtual float CellWidthZ();               // +0x170
 };
 extern cISC4City_0069CA80 *gCity_0069CA80;   // 0xB43CEC
 int GetDeveloperTypeFor_0069CA80(int purpose, int wealth);   // 0x695790
@@ -139,12 +139,12 @@ void cSC4BuildingDevelopmentSimulator_0069CA80::DoBuildingChanged(cISC4BuildingO
 			{
 				highestStages[type] = stage;
 				sPosition_0069CA80 position;
-				lot->GetOccupant()->GetPosition(&position);
-				cISC4View3D_0069CA80 *view = gCity_0069CA80->GetWindowManager()->GetView(0x17);
+				lot->AsPropertyHolder()->GetPosition(&position);
+				cISC4View3D_0069CA80 *view = gCity_0069CA80->GetAdvisorSystem()->GetView(0x17);
 				cISC4City_0069CA80 *city = gCity_0069CA80;
 				cRZAutoRefCount<cISC4EffectIndicator_0069CA80> indicator;
 				RZGetGZCOM_0069CA80()->GetClassObject(0x6a26d049, 0x6a26d050, indicator.AsPPVoid());
-				indicator->SetPosition(position.x / city->GetCellSizeX(), position.z / city->GetCellSizeZ());
+				indicator->SetPosition(position.x / city->CellWidthX(), position.z / city->CellWidthZ());
 				indicator->SetOccupant(occupant);
 				indicator->SetValue(((uint32_t)stage << 24) | type);
 				view->SendCommand(0x4a64a9cc, 0);

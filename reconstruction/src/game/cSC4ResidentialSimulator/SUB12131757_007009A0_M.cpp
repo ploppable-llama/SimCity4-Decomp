@@ -393,7 +393,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Removing unreachable block (ram,0x00700a76) */ /* WARNING: Removing unreachable block (ram,0x00700b08) */ char __fastcall FUN_007009a0(int arg1, int _edx, int *arg2);
+/* WARNING: Removing unreachable block (ram,0x00700a76) */ /* WARNING: Removing unreachable block (ram,0x00700b08) */ char __fastcall Read_007009A0(int arg1, int _edx, int *arg2);
 undefined4  FUN_00700e60(...);
 undefined4 __fastcall FUN_00700ee0(int *arg1, int _edx, int arg2, undefined4 *arg3);
 void __fastcall FUN_00700fa0(int arg1);
@@ -427,7 +427,7 @@ uint __fastcall FUN_00702340(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00702430(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_00702950(int *arg1);
 void __fastcall FUN_00702df0(int arg1);
-undefined4 __fastcall FUN_00703250(int *arg1);
+undefined4 __fastcall Init_00703250(int *arg1);
 undefined4 __fastcall FUN_00703420(int arg1, int _edx, int arg2, int *arg3);
 undefined4 __fastcall FUN_00703540(uint arg1, int _edx, int *arg2);
 void __fastcall FUN_007037f0(int *arg1, int _edx, undefined4 arg2);
@@ -566,7 +566,7 @@ struct VI700 {
 struct R700 { long l,t,r,b; __forceinline bool Bad() const { return l > 0 || t > 0 || r < 0 || b < 0; } };
 struct S700 { char k; char p[3]; long a, b; __forceinline void Reset() { a = 0; b = 0; k = 0; } };
 #pragma code_seg(".text$007009A0")
-char __fastcall FUN_007009a0(int arg1, int _edx, int *arg2)
+char __fastcall Read_007009A0(int arg1, int _edx, int *arg2)
 {
     uint ver;
     int n, zero, tmp;

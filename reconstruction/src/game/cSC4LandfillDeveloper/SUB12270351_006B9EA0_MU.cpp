@@ -257,7 +257,7 @@ public:
 	virtual uint32_t Release();
 	virtual void Start(int transition);   // +0x0C
 	virtual void Stop(int transition);    // +0x10
-	virtual bool IsRunning();             // +0x14
+	virtual bool IsStarted();             // +0x14
 };
 
 class cSC4LandfillZone_006B9EA0
@@ -391,12 +391,12 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard_006B9EA0 *me
 					{
 						if (run)
 						{
-							if (!zone->mEffect->IsRunning())
+							if (!zone->mEffect->IsStarted())
 								zone->mEffect->Start(0);
 						}
 						else
 						{
-							if (zone->mEffect->IsRunning())
+							if (zone->mEffect->IsStarted())
 								zone->mEffect->Stop(1);
 						}
 					}

@@ -21,8 +21,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00723620 {
 	virtual void vfn_0x00_00723620(); virtual void vfn_0x04_00723620(); virtual void vfn_0x08_00723620();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00723620 { cIGZAllocatorService_00723620 *p; ~AllocHold_00723620(); };   // 0x411870
 extern cIGZAllocatorService_00723620 *gOccupantListAllocService_00723620;     // 0xB207E4
@@ -53,8 +53,8 @@ public:
 		}
 		return gOccupantListAllocService_00723620;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00723620()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00723620()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00723620()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00723620()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -86,8 +86,8 @@ public:
 		}
 		return gConnectionListAllocService_00723620;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00723620()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00723620()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00723620()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00723620()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -149,7 +149,7 @@ class cISC4NeighborConnection_00723620 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00723620(); virtual void vfn_0x10_00723620(); virtual void vfn_0x14_00723620();
-	virtual void GetCell(int &x, int &z);   // +0x18
+	virtual void GetConnectionCell(int &x, int &z);   // +0x18
 };
 typedef std::list<cISC4Occupant_00723620 *, OccupantListAlloc_00723620<cISC4Occupant_00723620 *> > OccupantList_00723620;
 typedef std::list<cISC4NeighborConnection_00723620 *, ConnectionListAlloc_00723620<cISC4NeighborConnection_00723620 *> > ConnectionList_00723620;
@@ -373,7 +373,7 @@ void cSC4TrafficSimulator_00723620::AddRoute(cISC4Occupant_00723620 *occupant)
 	for (ConnectionList_00723620::iterator connection = connections.begin(), end = connections.end(); connection != end; ++connection)
 	{
 		int x, z;
-		(*connection)->GetCell(x, z);
+		(*connection)->GetConnectionCell(x, z);
 		LinkRouteToCell_00723620(addedRoute, x, z);
 	}
 }

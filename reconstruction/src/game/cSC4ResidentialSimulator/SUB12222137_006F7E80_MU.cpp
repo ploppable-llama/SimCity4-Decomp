@@ -19,7 +19,7 @@ class cISC4BudgetSimulator_006F7E80
 {
 public:
 	SLOT4_006F7E80(0) SLOT4_006F7E80(1) SLOT4_006F7E80(2) SLOT4_006F7E80(3) SLOT4_006F7E80(4) SLOT4_006F7E80(5) SLOT4_006F7E80(6) SLOT4_006F7E80(7) SLOT4_006F7E80(8) SLOT4_006F7E80(9) SLOT4_006F7E80(a) SLOT4_006F7E80(b) SLOT_006F7E80(c0) SLOT_006F7E80(c4) SLOT_006F7E80(c8)
-	virtual bool GetBuildingBudget(cSCPropertyHolder_006F7E80 *building, unsigned int purpose, cDepartmentBudget_006F7E80 *budget);   // +0xcc
+	virtual bool GetBudgetItemForPurpose(cSCPropertyHolder_006F7E80 *building, unsigned int purpose, cDepartmentBudget_006F7E80 *budget);   // +0xcc
 };
 class cISC4ResidentialSimulator_006F7E80
 {
@@ -57,7 +57,7 @@ bool cSC4ResidentialSimulator_006F7E80::GetHospitalQueryData(cISC4Occupant_006F7
 		float coverage;
 		if (GetPropertyValue_006F7E80(properties, 0x69220415, data.field_0x14) && GetPropertyValue_006F7E80(properties, 0x49244b21, data.field_0x18)
 			&& GetPropertyValue_006F7E80(properties, 0xc922015c, data.field_0x24) && GetPropertyValue_006F7E80(properties, 0x092453cb, coverage)
-			&& budgetSimulator->GetBuildingBudget(properties, 0xca565486, &budget))
+			&& budgetSimulator->GetBudgetItemForPurpose(properties, 0xca565486, &budget))
 		{
 			data.field_0x28 = coverage;
 			if (data.field_0x24 == 0xffffffff)
@@ -66,7 +66,7 @@ bool cSC4ResidentialSimulator_006F7E80::GetHospitalQueryData(cISC4Occupant_006F7
 			data.field_0x20 = data.field_0x18 / capacityScale;
 			data.expenses = budget.expenses;
 			data.fundingRatio = budget.fundingRatio;
-			if (budgetSimulator->GetBuildingBudget(properties, 0xea56549e, &budget))
+			if (budgetSimulator->GetBudgetItemForPurpose(properties, 0xea56549e, &budget))
 			{
 				data.secondExpenses = budget.expenses;
 				data.secondFundingRatio = budget.fundingRatio;

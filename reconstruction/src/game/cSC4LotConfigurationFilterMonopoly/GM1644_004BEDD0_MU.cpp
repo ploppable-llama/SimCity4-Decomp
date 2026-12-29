@@ -39,17 +39,17 @@ struct M14_4BEDD0_004BEDD0 { V1 V1 V1 virtual bool f3(K_4BEDD0_004BEDD0 *, unsig
 struct M18_4BEDD0_004BEDD0 { V4 V4 V4 V1 V1 virtual bool f14(unsigned, K_4BEDD0_004BEDD0 *); };
 char FUN_005fd390_004BEDD0(void *, unsigned, bool *);
 void FUN_0090cf63_004BEDD0(void *);
-struct S_4BEDD0_004BEDD0 {
+struct cSC4LotConfigurationFilterMonopoly {
     char pad_u1[0xc];
     char off;
     char pad_u2[3];
     M10_4BEDD0_004BEDD0 *m10;
     M14_4BEDD0_004BEDD0 *m14;
     M18_4BEDD0_004BEDD0 *m18;
-    bool FUN_004bedd0(Cfg_4BEDD0_004BEDD0 *cfg);
+    bool IsLotConfigurationIncluded(Cfg_4BEDD0_004BEDD0 *cfg);
 };
 #pragma code_seg(".text$004BEDD0")
-bool S_4BEDD0_004BEDD0::FUN_004bedd0(Cfg_4BEDD0_004BEDD0 *cfg)
+bool cSC4LotConfigurationFilterMonopoly::IsLotConfigurationIncluded(Cfg_4BEDD0_004BEDD0 *cfg)
 {
     int id;
     {

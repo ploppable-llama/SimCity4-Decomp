@@ -393,8 +393,8 @@ public:
 
 	// new virtuals (primary vtable, slots 13-19)
 	virtual void SetField64_008D319B(cIGZService0054B7D5_008D319B *v);
-	virtual void SetMessageServer_008D319B(cMsgServer_008D319B *server) { messages = server; }
-	virtual bool GetByte89_008D319B();
+	virtual void SetSoundSystem_008D319B(cMsgServer_008D319B *server) { messages = server; }
+	virtual bool IsFading_008D319B();
 	virtual bool SetupDiskStations_008D319B();
 	virtual bool DoesAtLeastOneSoundEntryExistForTheGivenDirectory_008D319B(const cRZString &dir);
 	virtual bool GetLanguageDirectoryName_008D319B(u32_008D319B lang, cRZString *out);

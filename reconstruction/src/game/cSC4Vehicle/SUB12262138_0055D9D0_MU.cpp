@@ -30,13 +30,13 @@ public:
 	V4 V1 V1 V1
 	virtual void GetPosition(cS3DVector3_0055D9D0 &position);             // +0x1c
 	V4 V1 V1 V1
-	virtual void GetDirection(cS3DVector3_0055D9D0 &direction);           // +0x3c
+	virtual void GetOrientation(cS3DVector3_0055D9D0 &direction);           // +0x3c
 	V1
-	virtual float GetLength();                                   // +0x44
+	virtual float GetRadius();                                   // +0x44
 	V4 V4 V4 V1
-	virtual bool HasFlag_0055D9D0(int flag);                              // +0x7c
+	virtual bool CheckAutomataFlag_0055D9D0(int flag);                              // +0x7c
 	V16 V16 V16 V16 V16 V16 V16 V4 V1 V1
-	virtual bool IsFollowing_0055D9D0();                                  // +0x258
+	virtual bool GetDetectCollisions_0055D9D0();                                  // +0x258
 	virtual float GetSafeDistance();                             // +0x25c
 
 	char pad_0x004[0x7c - 4];
@@ -55,7 +55,7 @@ float cSC4Vehicle_0055D9D0::GetSafeDistance()
 	float leaderDistance = 16.0f;
 	float pathDistance = 16.0f;
 	cS3DVector3_0055D9D0 position = front;
-	if (path && HasFlag_0055D9D0(0x10))
+	if (path && CheckAutomataFlag_0055D9D0(0x10))
 	{
 		cS3DVector3_0055D9D0 toEnd = path->back();
 		toEnd -= position;
@@ -63,13 +63,13 @@ float cSC4Vehicle_0055D9D0::GetSafeDistance()
 		if (pathDistance < DAT_00a9bce0_0055D9D0)
 			pathDistance = 0.0f;
 	}
-	if (leader && IsFollowing_0055D9D0())
+	if (leader && GetDetectCollisions_0055D9D0())
 	{
 		cS3DVector3_0055D9D0 leaderPosition;
 		cS3DVector3_0055D9D0 leaderDirection;
 		leader->GetPosition(leaderPosition);
-		leader->GetDirection(leaderDirection);
-		cS3DVector3_0055D9D0 leaderRear = leaderPosition - leaderDirection * leader->GetLength();
+		leader->GetOrientation(leaderDirection);
+		cS3DVector3_0055D9D0 leaderRear = leaderPosition - leaderDirection * leader->GetRadius();
 		float rearDistance = (leaderRear - position).Length();
 		leaderDistance = (leaderPosition - position).Length();
 		if (leaderDistance >= rearDistance)

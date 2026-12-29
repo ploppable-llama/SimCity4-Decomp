@@ -271,7 +271,7 @@ void  FUN_005d76d0(float *param_1, float param_2);
 void  FUN_005d7710(int param_1, int param_2, float param_3, int param_4, int param_5);
 void  FUN_005d77a0(float *param_1, float *param_2, float param_3, float *param_4);
 void  FUN_005d79d0(int param_1, int param_2, int param_3, int param_4, undefined4 *param_5, int param_6, int *param_7);
-undefined4 __fastcall FUN_005d7b70(int *param_1, int _edx, int param_2, undefined4 *param_3);
+undefined4 __fastcall QueryInterface_005D7B70(int *param_1, int _edx, int param_2, undefined4 *param_3);
 void  FUN_005d7b90(int *param_1, int *param_2);
 int __fastcall FUN_005d7cc0(int *param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_005d7d50(uint param_1);

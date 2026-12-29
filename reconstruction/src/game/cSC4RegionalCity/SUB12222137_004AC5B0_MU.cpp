@@ -170,7 +170,7 @@ class cISC4NeighborDeal_004AC5B0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_004AC5B0(); virtual void vfn_0x10_004AC5B0(); virtual void vfn_0x14_004AC5B0(); virtual void vfn_0x18_004AC5B0(); virtual void vfn_0x1c_004AC5B0(); virtual void vfn_0x20_004AC5B0(); virtual void vfn_0x24_004AC5B0(); virtual void vfn_0x28_004AC5B0(); virtual void vfn_0x2c_004AC5B0(); virtual void vfn_0x30_004AC5B0(); virtual void vfn_0x34_004AC5B0(); virtual void vfn_0x38_004AC5B0(); virtual void vfn_0x3c_004AC5B0(); virtual void vfn_0x40_004AC5B0(); virtual void vfn_0x44_004AC5B0(); virtual void vfn_0x48_004AC5B0(); virtual void vfn_0x4c_004AC5B0(); virtual void vfn_0x50_004AC5B0(); virtual void vfn_0x54_004AC5B0(); virtual void vfn_0x58_004AC5B0(); virtual void vfn_0x5c_004AC5B0(); virtual void vfn_0x60_004AC5B0(); virtual void vfn_0x64_004AC5B0(); virtual void vfn_0x68_004AC5B0(); virtual void vfn_0x6c_004AC5B0(); virtual void vfn_0x70_004AC5B0(); virtual void vfn_0x74_004AC5B0(); virtual void vfn_0x78_004AC5B0(); virtual void vfn_0x7c_004AC5B0(); virtual void vfn_0x80_004AC5B0(); virtual void vfn_0x84_004AC5B0(); virtual void vfn_0x88_004AC5B0(); virtual void vfn_0x8c_004AC5B0(); virtual void vfn_0x90_004AC5B0();
-	virtual void SetFlag(uint32_t flag, bool on);   // +0x94
+	virtual void SetFlags(uint32_t flag, bool on);   // +0x94
 };
 class cSC4NeighborDeal_004AC5B0 : public cISC4NeighborDeal_004AC5B0, public cIGZSerializable_004AC5B0
 {
@@ -283,7 +283,7 @@ class cIGZLanguageManager_004AC5B0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_004AC5B0(); virtual void vfn_0x10_004AC5B0(); virtual void vfn_0x14_004AC5B0(); virtual void vfn_0x18_004AC5B0();
-	virtual int GetLanguage();   // +0x1C
+	virtual int GetCurrentLanguage();   // +0x1C
 };
 cIGZLanguageManager_004AC5B0 *RZGetLanguageManager_004AC5B0();
 class cIGZPersistDBSegment_004AC5B0;
@@ -507,7 +507,7 @@ bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream_004AC5B0 *stream)
 		cRZAutoRefCount<cSC4NeighborDeal_004AC5B0> deal(new cSC4NeighborDeal_004AC5B0());
 		if (deal->Read(stream))
 			mDeals.push_back(cRZAutoRefCount<cISC4NeighborDeal_004AC5B0>(deal));
-		deal->SetFlag(0x80, true);
+		deal->SetFlags(0x80, true);
 	}
 	stream->GetSint32(dealCount);
 	while (dealCount--)
@@ -515,7 +515,7 @@ bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream_004AC5B0 *stream)
 		cRZAutoRefCount<cSC4NeighborDeal_004AC5B0> deal(new cSC4NeighborDeal_004AC5B0());
 		if (deal->Read(stream))
 			mDeals.push_back(cRZAutoRefCount<cISC4NeighborDeal_004AC5B0>(deal));
-		deal->SetFlag(0x80, true);
+		deal->SetFlags(0x80, true);
 	}
 
 	if (version >= 12)
@@ -542,7 +542,7 @@ bool cSC4RegionalCity_004AC5B0::Read(cIGZIStream_004AC5B0 *stream)
 
 	if (!mEstablished)
 		SC4LoadString_004AC5B0(&mCityName, 0x6a231eaa, 0xaa738c4e, 0);
-	int language = RZGetLanguageManager_004AC5B0()->GetLanguage();
+	int language = RZGetLanguageManager_004AC5B0()->GetCurrentLanguage();
 	cIGZDBStream_004AC5B0 *dbStream;
 	{
 		cRZAutoRefCount<cIGZDBStream_004AC5B0> holder;

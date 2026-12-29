@@ -158,7 +158,7 @@ int FUN_0071e030_007143B0(...);
 int FUN_0071e0e0_007143B0(...);
 int FUN_0071e1b0_007143B0(...);
 int FUN_0071f7c0_007143B0(...);
-undefined4  FUN_0071ffa0_007143B0();
+undefined4  GetSimulatorType_0071FFA0_007143B0();
 float10_007143B0 __fastcall FUN_0071ffb0_007143B0(int arg1);
 float10_007143B0 __fastcall FUN_0071ffc0_007143B0(int arg1);
 float10_007143B0 __fastcall FUN_0071ffd0_007143B0(int arg1);

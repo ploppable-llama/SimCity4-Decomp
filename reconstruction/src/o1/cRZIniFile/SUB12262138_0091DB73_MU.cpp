@@ -59,16 +59,16 @@ public:
 	virtual bool Open(uint32_t access, uint32_t creation, uint32_t sharing) = 0;
 	virtual bool IsOpen() = 0;
 	virtual bool Close() = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual uint32_t GetSize_0091DB73() = 0;
+	virtual uint32_t Position() = 0;
+	virtual uint32_t Length_0091DB73() = 0;
 	virtual void Unused08() = 0;
 	virtual int32_t SeekToBegin() = 0;
-	virtual void Unused10() = 0;   virtual bool SeekRelative_0091DB73(int offset) = 0;
-	virtual uint32_t SetPosition_0091DB73(uint32_t position) = 0;   virtual void Unused13() = 0;
+	virtual void Unused10() = 0;   virtual bool SeekToRelativePosition_0091DB73(int offset) = 0;
+	virtual uint32_t SeekToPosition_0091DB73(uint32_t position) = 0;   virtual void Unused13() = 0;
 	virtual bool Read(void *buffer, uint32_t size) = 0;   virtual void Unused15() = 0;
 	virtual bool Write(const void *buffer, uint32_t size) = 0;   virtual void Unused17() = 0;
 	virtual void Unused18() = 0;   virtual void Unused19() = 0;
-	virtual void Unused20() = 0;   virtual bool RetryOpen_0091DB73() = 0;
+	virtual void Unused20() = 0;   virtual bool Exists_0091DB73() = 0;
 	virtual void Unused22() = 0;   virtual void Unused23() = 0;
 	virtual void Unused24() = 0;   virtual void Unused25() = 0;
 	virtual void Unused26() = 0;   virtual void Unused27() = 0;
@@ -102,18 +102,18 @@ public:
 	virtual cIGZFile *GetFile_0091DB73() const;
 	virtual bool SetFile_0091DB73(cIGZFile *file);
 	virtual bool Close();
-	virtual bool GetString_0091DB73(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool GetInt_0091DB73(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t GetBinary_0091DB73(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary_0091DB73(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool SetString_0091DB73(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool SetInt_0091DB73(const cRZString &section, const cRZString &key, int value);
-	virtual bool SetBinary_0091DB73(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
+	virtual bool ReadEntry_0091DB73(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadNumber_0091DB73(const cRZString &section, const cRZString &key, int *value);
+	virtual uint32_t ReadBinaryEntry_0091DB73(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry_0091DB73(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual bool WriteEntry_0091DB73(const cRZString &section, const cRZString &key, const cRZString &value);
+	virtual bool WriteNumber_0091DB73(const cRZString &section, const cRZString &key, int value);
+	virtual bool WriteBinaryEntry_0091DB73(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
 	virtual bool EnumEntries_0091DB73(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);
 	virtual bool EnumSections_0091DB73(void (*callback)(cRZString *, cRZString *, void *), void *context);
-	virtual bool HasSection_0091DB73(const cIGZString &section);
-	virtual bool SetFlag18_0091DB73(bool value);
-	virtual bool Load(bool create);   // 0x0091DB73
+	virtual bool SectionExists_0091DB73(const cIGZString &section);
+	virtual bool SetLeaveFileOpenBetweenOperations_0091DB73(bool value);
+	virtual bool LoadSectionNames(bool create);   // 0x0091DB73
 	virtual bool GetFileLine_0091DB73(cRZString &line);
 	virtual bool Open(bool forWriting);
 
@@ -129,7 +129,7 @@ protected:
 
 
 #pragma code_seg(".text$0091DB73")
-bool cRZIniFile_0091DB73::Load(bool create)
+bool cRZIniFile_0091DB73::LoadSectionNames(bool create)
 {
 	sections.clear();
 	if (!file->IsOpen())
@@ -142,7 +142,7 @@ bool cRZIniFile_0091DB73::Load(bool create)
 	cRZString name;
 	cRZString key;
 	file->SeekToBegin();
-	uint32_t position = file->GetPosition();
+	uint32_t position = file->Position();
 	while (GetFileLine_0091DB73(line))
 	{
 		line.LTrim();
@@ -165,7 +165,7 @@ bool cRZIniFile_0091DB73::Load(bool create)
 				}
 			}
 		}
-		position = file->GetPosition();
+		position = file->Position();
 	}
 	dirty = true;
 	return true;

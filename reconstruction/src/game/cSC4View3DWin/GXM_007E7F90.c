@@ -262,7 +262,7 @@ void __fastcall FUN_007e7270(int *param_1, int _edx);
 /* WARNING: Removing unreachable block (ram,0x007e75ee) */ void __fastcall FUN_007e75b0(int *param_1, int _edx, undefined4 param_2);
 void __fastcall FUN_007e77f0(int param_1);
 undefined4 __fastcall FUN_007e7c80(int param_1);
-void __fastcall FUN_007e7f90(int param_1);
+void __fastcall KillKeyboardScrolling_007E7F90(int param_1);
 undefined4 __fastcall FUN_007e7fb0(int param_1, int _edx, int *param_2);
 void  FUN_007e8090();
 undefined4 __fastcall FUN_007e8170(int param_1, int _edx, undefined4 param_2, undefined4 param_3, undefined4 param_4);
@@ -275,7 +275,7 @@ void  FUN_007e9360(undefined4 *param_1, undefined4 *param_2, undefined4 *param_3
 undefined4 __fastcall FUN_007e9460(int *param_1, int _edx, int param_2, int param_3, int param_4);
 undefined4 __fastcall FUN_007e96e0(int param_1);
 void __fastcall FUN_007e9780(int *param_1);
-int __fastcall FUN_007e97f0(undefined4 *param_1);
+int __fastcall Release_007E97F0(undefined4 *param_1);
 void __fastcall FUN_007e98c0(int *param_1, int _edx, int *param_2);
 undefined1 __fastcall FUN_007e9900(int *param_1);
 void __fastcall FUN_007e9db0(int *param_1, int _edx, int param_2);
@@ -461,7 +461,7 @@ extern uint iRam856ddbac;
 
 /* mac: cSC4View3DWin::KillKeyboardScrolling (mac 0051f258, vtable) */
 #pragma code_seg(".text$007E7F90")
-void __fastcall FUN_007e7f90(int param_1)
+void __fastcall KillKeyboardScrolling_007E7F90(int param_1)
 {
   *(undefined4 *)(param_1 + 0x348) = 0;
   *(undefined4 *)(param_1 + 0x34c) = 0;

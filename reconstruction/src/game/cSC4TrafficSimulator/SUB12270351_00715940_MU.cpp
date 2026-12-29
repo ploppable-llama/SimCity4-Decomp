@@ -18,8 +18,8 @@ class cIGZAllocatorService_00715940
 {
 public:
 	virtual void vfn_0x00_00715940(); virtual void vfn_0x04_00715940(); virtual void vfn_0x08_00715940();
-	virtual void *Alloc(uint32_t size);        // +0x0c
-	virtual void Free(void *p);                // +0x10
+	virtual void *Allocate(uint32_t size);        // +0x0c
+	virtual void Deallocate(void *p);                // +0x10
 };
 struct AllocHold_00715940 { cIGZAllocatorService_00715940 *p; ~AllocHold_00715940(); };   // 0x411870
 extern cIGZAllocatorService_00715940 *gOccupantListAllocService_00715940;        // 0xB207E4
@@ -48,8 +48,8 @@ public:
 		}
 		return gOccupantListAllocService_00715940;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00715940()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00715940()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00715940()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00715940()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }

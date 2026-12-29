@@ -1,5 +1,5 @@
 // flags: o1
-// More cHW_008FA9F4 (HTML window) methods; this-relative offsets are those of the original object (names inferred).
+// More cGZWinHTML_008FA9F4 (HTML window) methods; this-relative offsets are those of the original object (names inferred).
 typedef unsigned int uint32_t;
 struct sz;
 
@@ -605,13 +605,13 @@ struct cSubS_008FA9F4 : SV_008FA9F4, cSlow_008FA9F4
 	bool FAEA0_008FA9F4(IfObjP_008FA9F4 *obj, cRZRect *r);
 	bool FAF21_008FA9F4(IfObjP_008FA9F4 *obj, cRZRect *r);
 };
-struct cHW_008FA9F4 : cPre_008FA9F4, cSubA_008FA9F4, cSubB_008FA9F4, cHWm_008FA9F4
+struct cGZWinHTML_008FA9F4 : cPre_008FA9F4, cSubA_008FA9F4, cSubB_008FA9F4, cHWm_008FA9F4
 {
 	bool QI_008FA9F4(uint32_t iid, void **ppv);
 	void F62A_008FA9F4(unsigned char a, unsigned char b, unsigned char c);
 	void F776_008FA9F4(bool a);
 	void F88A_008FA9F4();
-	bool F9F4(uint32_t id, int arg);
+	bool GZOnCommand(uint32_t id, int arg);
 	bool FAAA8_008FA9F4(int a, int b, int c);
 	bool FAB08_008FA9F4(int a, int b, int c);
 	bool FAB8B_008FA9F4(int a, int b, int c);
@@ -631,7 +631,7 @@ struct cHW_008FA9F4 : cPre_008FA9F4, cSubA_008FA9F4, cSubB_008FA9F4, cHWm_008FA9
 
 
 #pragma code_seg(".text$008FA9F4")
-bool cHW_008FA9F4::F9F4(uint32_t id, int arg)
+bool cGZWinHTML_008FA9F4::GZOnCommand(uint32_t id, int arg)
 {
 	if (id == 0x887113a3)
 	{

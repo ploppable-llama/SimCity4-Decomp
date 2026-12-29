@@ -27,11 +27,11 @@ class cISC4Advice_00763450 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00763450(); virtual void vfn_0x10_00763450(); virtual void vfn_0x14_00763450();
-	virtual int GetAdviceType();                         // +0x18
+	virtual int GetMood();                         // +0x18
 	virtual int GetPriority();                           // +0x1c
 	virtual void vfn_0x20_00763450(); virtual void vfn_0x24_00763450(); virtual void vfn_0x28_00763450(); virtual void vfn_0x2c_00763450(); virtual void vfn_0x30_00763450(); virtual void vfn_0x34_00763450();
-	virtual void SetFlag(unsigned int flag, bool on);    // +0x38
-	virtual bool GetFlag(unsigned int flag);             // +0x3c
+	virtual void SetFlags(unsigned int flag, bool on);    // +0x38
+	virtual bool CheckFlags(unsigned int flag);             // +0x3c
 };
 class cIGZMessage2_00763450 : public cIGZUnknown
 {
@@ -40,7 +40,7 @@ public:
 	virtual unsigned int GetType();                      // +0x10
 	virtual void SetType(unsigned int type);             // +0x14
 	virtual void vfn_0x18_00763450(); virtual void vfn_0x1c_00763450(); virtual void vfn_0x20_00763450(); virtual void vfn_0x24_00763450(); virtual void vfn_0x28_00763450(); virtual void vfn_0x2c_00763450(); virtual void vfn_0x30_00763450(); virtual void vfn_0x34_00763450(); virtual void vfn_0x38_00763450(); virtual void vfn_0x3c_00763450(); virtual void vfn_0x40_00763450(); virtual void vfn_0x44_00763450(); virtual void vfn_0x48_00763450(); virtual void vfn_0x4c_00763450(); virtual void vfn_0x50_00763450(); virtual void vfn_0x54_00763450(); virtual void vfn_0x58_00763450(); virtual void vfn_0x5c_00763450(); virtual void vfn_0x60_00763450(); virtual void vfn_0x64_00763450(); virtual void vfn_0x68_00763450(); virtual void vfn_0x6c_00763450(); virtual void vfn_0x70_00763450(); virtual void vfn_0x74_00763450(); virtual void vfn_0x78_00763450(); virtual void vfn_0x7c_00763450();
-	virtual cIGZUnknown *GetVoid2();                     // +0x80
+	virtual cIGZUnknown *GetIGZUnknown();                     // +0x80
 };
 class cRZMessage2Standard_00763450 : public cIGZMessage2_00763450
 {
@@ -59,7 +59,7 @@ class cIGZMessageServer2_00763450
 {
 public:
 	virtual void vfn_0x00_00763450(); virtual void vfn_0x04_00763450(); virtual void vfn_0x08_00763450(); virtual void vfn_0x0c_00763450(); virtual void vfn_0x10_00763450(); virtual void vfn_0x14_00763450(); virtual void vfn_0x18_00763450();
-	virtual void MessagePost(cIGZMessage2_00763450 *message, cIGZMessageTarget2_00763450 *target);   // +0x1c
+	virtual void GeneralMessagePostToTarget(cIGZMessage2_00763450 *message, cIGZMessageTarget2_00763450 *target);   // +0x1c
 };
 class cIGZWin;
 class cIGZWinProc_00763450
@@ -78,7 +78,7 @@ class cISC4AdvisorSystem_00763450
 {
 public:
 	virtual void vfn_0x00_00763450(); virtual void vfn_0x04_00763450(); virtual void vfn_0x08_00763450(); virtual void vfn_0x0c_00763450(); virtual void vfn_0x10_00763450(); virtual void vfn_0x14_00763450(); virtual void vfn_0x18_00763450(); virtual void vfn_0x1c_00763450(); virtual void vfn_0x20_00763450(); virtual void vfn_0x24_00763450(); virtual void vfn_0x28_00763450(); virtual void vfn_0x2c_00763450(); virtual void vfn_0x30_00763450(); virtual void vfn_0x34_00763450(); virtual void vfn_0x38_00763450(); virtual void vfn_0x3c_00763450(); virtual void vfn_0x40_00763450(); virtual void vfn_0x44_00763450(); virtual void vfn_0x48_00763450(); virtual void vfn_0x4c_00763450(); virtual void vfn_0x50_00763450();
-	virtual int GetPopupThreshold();                     // +0x54
+	virtual int GetAdvicePopupPriorityThreshold();                     // +0x54
 };
 class cISC4TutorialSimulator_00763450
 {
@@ -97,7 +97,7 @@ class cISC4City_00763450
 public:
 	virtual void vfn_0x00_00763450(); virtual void vfn_0x04_00763450(); virtual void vfn_0x08_00763450(); virtual void vfn_0x0c_00763450(); virtual void vfn_0x10_00763450(); virtual void vfn_0x14_00763450(); virtual void vfn_0x18_00763450(); virtual void vfn_0x1c_00763450(); virtual void vfn_0x20_00763450(); virtual void vfn_0x24_00763450(); virtual void vfn_0x28_00763450(); virtual void vfn_0x2c_00763450(); virtual void vfn_0x30_00763450(); virtual void vfn_0x34_00763450(); virtual void vfn_0x38_00763450(); virtual void vfn_0x3c_00763450(); virtual void vfn_0x40_00763450(); virtual void vfn_0x44_00763450(); virtual void vfn_0x48_00763450(); virtual void vfn_0x4c_00763450(); virtual void vfn_0x50_00763450(); virtual void vfn_0x54_00763450(); virtual void vfn_0x58_00763450(); virtual void vfn_0x5c_00763450(); virtual void vfn_0x60_00763450(); virtual void vfn_0x64_00763450(); virtual void vfn_0x68_00763450(); virtual void vfn_0x6c_00763450(); virtual void vfn_0x70_00763450(); virtual void vfn_0x74_00763450(); virtual void vfn_0x78_00763450(); virtual void vfn_0x7c_00763450(); virtual void vfn_0x80_00763450(); virtual void vfn_0x84_00763450(); virtual void vfn_0x88_00763450(); virtual void vfn_0x8c_00763450(); virtual void vfn_0x90_00763450(); virtual void vfn_0x94(); virtual void vfn_0x98_00763450(); virtual void vfn_0x9c_00763450(); virtual void vfn_0xa0_00763450(); virtual void vfn_0xa4(); virtual void vfn_0xa8_00763450(); virtual void vfn_0xac_00763450(); virtual void vfn_0xb0_00763450(); virtual void vfn_0xb4_00763450(); virtual void vfn_0xb8_00763450(); virtual void vfn_0xbc_00763450(); virtual void vfn_0xc0_00763450(); virtual void vfn_0xc4_00763450(); virtual void vfn_0xc8_00763450(); virtual void vfn_0xcc_00763450(); virtual void vfn_0xd0_00763450(); virtual void vfn_0xd4_00763450(); virtual void vfn_0xd8_00763450(); virtual void vfn_0xdc_00763450(); virtual void vfn_0xe0_00763450(); virtual void vfn_0xe4_00763450(); virtual void vfn_0xe8_00763450(); virtual void vfn_0xec_00763450(); virtual void vfn_0xf0_00763450(); virtual void vfn_0xf4_00763450(); virtual void vfn_0xf8_00763450(); virtual void vfn_0xfc_00763450(); virtual void vfn_0x100_00763450(); virtual void vfn_0x104_00763450(); virtual void vfn_0x108_00763450(); virtual void vfn_0x10c_00763450(); virtual void vfn_0x110_00763450(); virtual void vfn_0x114_00763450(); virtual void vfn_0x118_00763450(); virtual void vfn_0x11c_00763450(); virtual void vfn_0x120_00763450(); virtual void vfn_0x124_00763450(); virtual void vfn_0x128_00763450(); virtual void vfn_0x12c_00763450(); virtual void vfn_0x130_00763450(); virtual void vfn_0x134_00763450(); virtual void vfn_0x138_00763450(); virtual void vfn_0x13c_00763450(); virtual void vfn_0x140_00763450();
 	virtual cISC4AdvisorSystem_00763450 *GetAdvisorSystem();      // +0x144
-	virtual cISC4TutorialSimulator_00763450 *GetTutorialSimulator();   // +0x148
+	virtual cISC4TutorialSimulator_00763450 *GetTutorialSystem();   // +0x148
 };
 class cIGZMainWindow_00763450
 {
@@ -157,17 +157,17 @@ bool cSC4AdvisorPopupTracker_00763450::DoMessage(cIGZMessage2_00763450 *message)
 		break;
 	case 0x8a09fa64:
 		{
-			cIGZUnknown *source = message->GetVoid2();
+			cIGZUnknown *source = message->GetIGZUnknown();
 			if (source)
 			{
 				cRZAutoRefCount<cISC4Advice_00763450> advice_00763450;
-				if (source->QueryInterface(0x8a09f5f5, (void **)&advice_00763450.object) && !advice_00763450->GetFlag(0x6000))
+				if (source->QueryInterface(0x8a09f5f5, (void **)&advice_00763450.object) && !advice_00763450->CheckFlags(0x6000))
 				{
 					pending.push_back(advice_00763450);
-					advice_00763450->SetFlag(0x4000, true);
+					advice_00763450->SetFlags(0x4000, true);
 					cRZAutoRefCount<cIGZMessage2_00763450> showMessage_00763450(new cRZMessage2Standard_00763450);
 					showMessage_00763450->SetType(0xea83607b);
-					gMessageServer_00763450->MessagePost(showMessage_00763450, this);
+					gMessageServer_00763450->GeneralMessagePostToTarget(showMessage_00763450, this);
 				}
 			}
 		}
@@ -185,15 +185,15 @@ bool cSC4AdvisorPopupTracker_00763450::DoMessage(cIGZMessage2_00763450 *message)
 					{
 						cRZAutoRefCount<cISC4Advice_00763450> advice_00763450(pending.front());
 						pending.pop_front();
-						cISC4TutorialSimulator_00763450 *tutorial = city->GetTutorialSimulator();
+						cISC4TutorialSimulator_00763450 *tutorial = city->GetTutorialSystem();
 						cISC4DisasterManager_00763450 *disasters = gDisasterManager_00763450;
 						if (IsCityViewActive_00763450() && gPreferences_00763450->showAdvicePopups
-							&& advice_00763450->GetPriority() >= advisorSystem->GetPopupThreshold()
+							&& advice_00763450->GetPriority() >= advisorSystem->GetAdvicePopupPriorityThreshold()
 							&& (!tutorial || !tutorial->IsActive())
 							&& (!disasters || !disasters->IsActive()))
 						{
 							cRZAutoRefCount<cIGZDialog_00763450> dialog;
-							cGZPersistResourceKey key(0, 0x96a006b0, 0x4a5a89d4 + (advice_00763450->GetAdviceType() >= 3));
+							cGZPersistResourceKey key(0, 0x96a006b0, 0x4a5a89d4 + (advice_00763450->GetMood() >= 3));
 							if (CreateDialog_00763450(key, 0, 0x4a9db60c, 0x5386d516, dialog.AsPPVoid()))
 							{
 								cSC4AutoGamePause_00763450 pause_00763450(false, false, true, true);
@@ -203,14 +203,14 @@ bool cSC4AdvisorPopupTracker_00763450::DoMessage(cIGZMessage2_00763450 *message)
 								RZGetWinMgr()->vfn_0xa4(dialog->AsWindow());
 								GetMainWindow()->SetFocus(dialog->AsWindow());
 								RZGetWinMgr()->vfn_0x94(gDefaultCursor_00763450);
-								if (advice_00763450->GetFlag(0x1000))
-									advice_00763450->SetFlag(8, true);
+								if (advice_00763450->CheckFlags(0x1000))
+									advice_00763450->SetFlags(8, true);
 							}
 						}
-						advice_00763450->SetFlag(0x4000, false);
+						advice_00763450->SetFlags(0x4000, false);
 					}
 					if (!pending.empty())
-						gMessageServer_00763450->MessagePost(message, this);
+						gMessageServer_00763450->GeneralMessagePostToTarget(message, this);
 				}
 			}
 		}

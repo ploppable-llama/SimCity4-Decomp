@@ -409,7 +409,7 @@ public:
 	virtual void vfn_0x7c_0066D240();
 	virtual void vfn_0x80_0066D240();
 	virtual void vfn_0x84_0066D240();
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);   // 0x88
+	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue);   // 0x88
 };
 class cIGZFramework : public cIGZUnknown
 {
@@ -535,7 +535,7 @@ bool cSCGeneralResponseCurveEntryView_0066D240::Init()
 	uint32_t white;
 	{
 		cGraphicSystemServicePtr_0066D240 graphics;
-		white = graphics->MakeColor(0xff, 0xff, 0xff);
+		white = graphics->ConvertRGBValueToNative(0xff, 0xff, 0xff);
 	}
 	cIGZWinText_0066D240 *label;
 	CreateText_0066D240(&label, cRZString("Input:"), white, 0);
@@ -567,7 +567,7 @@ bool cSCGeneralResponseCurveEntryView_0066D240::Init()
 	uint32_t black;
 	{
 		cGraphicSystemServicePtr_0066D240 graphics;
-		black = graphics->MakeColor(0, 0, 0);
+		black = graphics->ConvertRGBValueToNative(0, 0, 0);
 	}
 	void *font = RZGetFontService_0066D240()->GetFont(0x68963c4c);
 	cGZWinLineGraph_0066D240 *graph = new cGZWinLineGraph_0066D240;

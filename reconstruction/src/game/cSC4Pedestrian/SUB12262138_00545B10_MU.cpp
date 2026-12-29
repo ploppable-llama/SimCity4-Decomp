@@ -56,7 +56,7 @@ class cISC4Occupant_00545B10
 {
 public:
 	V4 V4 V1 V1 V1
-	virtual void GetPosition(cS3DVector3_00545B10 &position);            // +0x2c
+	virtual void GetBoundingCityCells(cS3DVector3_00545B10 &position);            // +0x2c
 };
 struct cCrowd_00545B10
 {
@@ -89,11 +89,11 @@ class cSC4Pedestrian_00545B10
 {
 public:
 	V16
-	virtual void SetPosition_00545B10(const cS3DVector3_00545B10 &position, const cS3DVector3_00545B10 &direction);   // +0x40
+	virtual void MoveTo_00545B10(const cS3DVector3_00545B10 &position, const cS3DVector3_00545B10 &direction);   // +0x40
 	V4
-	virtual void SetDestination_00545B10(const cCrowdDestination_00545B10 &destination);                    // +0x54
+	virtual void PlayAnimByName_00545B10(const cCrowdDestination_00545B10 &destination);                    // +0x54
 	V16 V16 V1 V1
-	virtual cCrowd_00545B10 *GetCrowd_00545B10();                                 // +0xe0
+	virtual cCrowd_00545B10 *GetState_00545B10();                                 // +0xe0
 	V16 V16 V16
 	virtual void UpdateAnimation_00545B10();                             // +0x1a4
 
@@ -112,13 +112,13 @@ public:
 #pragma code_seg(".text$00545B10")
 bool cSC4Pedestrian_00545B10::DoCrowdTick(float elapsed)
 {
-	cCrowd_00545B10 *crowd = GetCrowd_00545B10();
+	cCrowd_00545B10 *crowd = GetState_00545B10();
 	cISC4Occupant_00545B10 *leader;    // read once and kept in ecx over the vector constructors
 	if (!crowd || !(leader = crowd->target))
 		return false;
 	cS3DVector3_00545B10 target;
 	cS3DVector3_00545B10 newPosition_00545B10(position);
-	leader->GetPosition(target);
+	leader->GetBoundingCityCells(target);
 	cS3DVector3_00545B10 offset = target - position;
 	cS3DVector3_00545B10 direction = offset * (DAT_00b0a00c_00545B10 / offset.Length());
 	if (isPushed)
@@ -129,7 +129,7 @@ bool cSC4Pedestrian_00545B10::DoCrowdTick(float elapsed)
 	}
 	DAT_00b43cec_00545B10->GetTerrain()->AdjustMove(position, newPosition_00545B10, 0xc49);
 	if (!TestCollision_00545B10(newPosition_00545B10, elapsed))
-		SetPosition_00545B10(newPosition_00545B10, cS3DVector3_00545B10(direction.x, 0.0f, direction.z));
+		MoveTo_00545B10(newPosition_00545B10, cS3DVector3_00545B10(direction.x, 0.0f, direction.z));
 	if (!paths.empty() && crowd->destinations)
 	{
 		cISC4Path_00545B10 *path = paths.front();
@@ -137,7 +137,7 @@ bool cSC4Pedestrian_00545B10::DoCrowdTick(float elapsed)
 		{
 			unsigned int count = crowd->destinations->items.size();
 			if (count > 1)
-				SetDestination_00545B10(crowd->destinations->items[DAT_00b21d78_00545B10.RandInt(count)]);
+				PlayAnimByName_00545B10(crowd->destinations->items[DAT_00b21d78_00545B10.RandInt(count)]);
 		}
 	}
 	UpdateAnimation_00545B10();

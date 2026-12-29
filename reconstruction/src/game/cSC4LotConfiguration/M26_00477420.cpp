@@ -16,20 +16,20 @@ void  FUN_004771d0();
 int FUN_00477270(...);
 void  FUN_00477320();
 void __fastcall FUN_004773d0(int arg1);
-void __fastcall FUN_00477420(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall GetBoundingBox_00477420(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 int FUN_004774c0(...);
 void __fastcall FUN_00477600(int arg1, int _edx, undefined4 *arg2);
 int FUN_004776b0(...);
 int FUN_004776f0(...);
 void __fastcall FUN_00477770(int *arg1);
 void __fastcall FUN_00477790(int *arg1);
-void __fastcall FUN_00477820(int arg1, int _edx, uint *arg2, uint *arg3);
+void __fastcall GetSize_00477820(int arg1, int _edx, uint *arg2, uint *arg3);
 int * __fastcall FUN_004778d0(int *arg1, int _edx, int arg2);
 void __fastcall FUN_00477910(int *arg1, int _edx, int *arg2, int arg3);
 int FUN_00477950(...);
 int FUN_004779e0(...);
 void __fastcall FUN_00477a40(int *arg1, int _edx, int *arg2, int arg3);
-int __fastcall FUN_00477af0(int arg1);
+int __fastcall GetLotConfigurationObjectCount_00477AF0(int arg1);
 byte * __fastcall FUN_00477b10(int arg1, int _edx, uint arg2);
 undefined1  FUN_00477bb0(int *arg1, float *arg2);
 void  FUN_00477cb0(uint *arg1, int arg2, uint *arg3, int arg4, char *arg5);
@@ -111,7 +111,7 @@ void __fastcall FUN_00478360(int arg1);
 void __fastcall FUN_00478890(int arg1, int _edx, undefined1 *arg2);
 
 #pragma code_seg(".text$00477420")
-void __fastcall FUN_00477420(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetBoundingBox_00477420(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x40);
   arg2[1] = *(undefined4 *)(arg1 + 0x44);
@@ -151,7 +151,7 @@ void __fastcall FUN_00477790(int *arg1)
 }
 
 #pragma code_seg(".text$00477820")
-void __fastcall FUN_00477820(int arg1, int _edx, uint *arg2, uint *arg3)
+void __fastcall GetSize_00477820(int arg1, int _edx, uint *arg2, uint *arg3)
 {
   *arg2 = (uint)*(byte *)(arg1 + 0x20);
   *arg3 = (uint)*(byte *)(arg1 + 0x21);
@@ -159,7 +159,7 @@ void __fastcall FUN_00477820(int arg1, int _edx, uint *arg2, uint *arg3)
 }
 
 #pragma code_seg(".text$00477AF0")
-int __fastcall FUN_00477af0(int arg1)
+int __fastcall GetLotConfigurationObjectCount_00477AF0(int arg1)
 {
   return (*(int *)(arg1 + 0x94) - *(int *)(arg1 + 0x90)) / 0x34;
 }

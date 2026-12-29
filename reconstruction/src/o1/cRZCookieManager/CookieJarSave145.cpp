@@ -321,13 +321,13 @@ public:
 	cRZIniFile(const cRZString &path);      // 0x0091CEE3
 	virtual ~cRZIniFile();                  // 0x0091CDE3
 	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
 	virtual void v7();
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void *data, uint32_t size);   // 0x0091C84F
-	virtual bool SetString(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void *data, uint32_t size);   // 0x0091C84F
+	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
 	virtual void v11();
-	virtual bool SetBinary(const cRZString &section, const cRZString &key, const void *data, uint32_t size);   // 0x0091C722
+	virtual bool WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size);   // 0x0091C722
 private:
 	uint8_t data[0x3c - 4];
 };
@@ -374,7 +374,7 @@ bool cJar::Save()
 		cRZString val;
 		unsigned now = time(0);
 		if (binary)
-			ini.SetString(cRZString("Admin"), cRZString("Binary"), cRZString("1"));
+			ini.WriteEntry(cRZString("Admin"), cRZString("Binary"), cRZString("1"));
 		unsigned i = 0;
 		unsigned n = items.size();
 		for (unsigned k = 0; k < n; k++)
@@ -387,12 +387,12 @@ bool cJar::Save()
 				if (binary)
 				{
 					Pack(&items[k], &packed);
-					ini.SetBinary(section, key, packed.data(), packed.size());
+					ini.WriteBinaryEntry(section, key, packed.data(), packed.size());
 				}
 				else
 				{
 					RZCharStringToRZString(r.name, val);
-					ini.SetString(section, key, val);
+					ini.WriteEntry(section, key, val);
 				}
 			}
 		}

@@ -269,7 +269,7 @@ undefined4 * __fastcall FUN_00546860_00545160(undefined4 *arg1, int _edx, undefi
 uint __fastcall FUN_00546990_00545160(int arg1, int _edx, int arg2);
 /* WARNING: Removing unreachable block (ram,0x00546e88) */ uint __fastcall FUN_00546e20_00545160(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00546ef0_00545160(int arg1);
-undefined1 __fastcall FUN_00547530_00545160(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined1 __fastcall DoAnimationTick_00547530_00545160(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_00547630_00545160(int *arg1);
 undefined4 * __fastcall FUN_00547800_00545160(undefined4 *arg1, int _edx, int *arg2);
 void  FUN_00547930_00545160(float *arg1);
@@ -298,7 +298,7 @@ uint FUN_00552d00_00545160(...);
 uint FUN_00553aa0_00545160(...);
 uint FUN_00554360_00545160(...);
 uint FUN_005544d0_00545160(...);
-uint FUN_00554d20_00545160(...);
+uint Read_00554D20_00545160(...);
 uint FUN_005d9730_00545160(...);
 uint FUN_005d9fa0_00545160(...);
 uint FUN_005da550_00545160(...);

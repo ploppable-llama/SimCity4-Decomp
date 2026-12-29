@@ -133,10 +133,10 @@ struct cISC4Lot_006A1A40_006A1A40 : RZUnk_006A1A40_006A1A40 {
     virtual void v3(); virtual void v4(); virtual void v5_006A1A40_006A1A40(); virtual void v6_006A1A40_006A1A40(); virtual void v7_006A1A40_006A1A40();
     virtual void v8_006A1A40_006A1A40(); virtual void v9_006A1A40_006A1A40(); virtual void v10_006A1A40_006A1A40(); virtual void v11_006A1A40_006A1A40(); virtual void v12_006A1A40_006A1A40();
     virtual void v13_006A1A40_006A1A40(); virtual void v14_006A1A40_006A1A40(); virtual void v15_006A1A40_006A1A40(); virtual void v16_006A1A40_006A1A40(); virtual void v17_006A1A40_006A1A40();
-    virtual void v18_006A1A40_006A1A40(); virtual void v19_006A1A40_006A1A40(); virtual void v20_006A1A40_006A1A40(); virtual void GetPosition(int *x, int *z); virtual void v22_006A1A40_006A1A40();
+    virtual void v18_006A1A40_006A1A40(); virtual void v19_006A1A40_006A1A40(); virtual void v20_006A1A40_006A1A40(); virtual void GetLocation(int *x, int *z); virtual void v22_006A1A40_006A1A40();
     virtual void v23_006A1A40_006A1A40(); virtual void v24_006A1A40_006A1A40(); virtual void v25_006A1A40_006A1A40(); virtual void v26_006A1A40_006A1A40(); virtual void v27_006A1A40_006A1A40();
     virtual void v28_006A1A40_006A1A40(); virtual void v29_006A1A40_006A1A40(); virtual void v30_006A1A40_006A1A40(); virtual void v31_006A1A40_006A1A40(); virtual void v32_006A1A40_006A1A40();
-    virtual void v33_006A1A40_006A1A40(); virtual void v34_006A1A40_006A1A40(); virtual int GetZoneDensity(); virtual void v36_006A1A40_006A1A40(); virtual void v37_006A1A40_006A1A40();
+    virtual void v33_006A1A40_006A1A40(); virtual void v34_006A1A40_006A1A40(); virtual int GetCondition(); virtual void v36_006A1A40_006A1A40(); virtual void v37_006A1A40_006A1A40();
     virtual void v38_006A1A40_006A1A40(); virtual void v39_006A1A40_006A1A40(); virtual void v40_006A1A40_006A1A40(); virtual void v41_006A1A40_006A1A40(); virtual void v42_006A1A40_006A1A40();
     virtual void v43_006A1A40_006A1A40(); virtual void v44_006A1A40_006A1A40(); virtual void v45_006A1A40_006A1A40(); virtual void v46_006A1A40_006A1A40(); virtual void v47_006A1A40_006A1A40();
     virtual cISC4Occupant_006A1A40_006A1A40 *GetBuilding();        // 48
@@ -207,9 +207,9 @@ struct cIGZMessage2Standard_006A1A40_006A1A40 : RZUnk_006A1A40_006A1A40 {
     virtual void v17_006A1A40_006A1A40(); virtual void v18_006A1A40_006A1A40(); virtual void v19_006A1A40_006A1A40(); virtual void v20_006A1A40_006A1A40(); virtual void v21_006A1A40_006A1A40();
     virtual void v22_006A1A40_006A1A40(); virtual void v23_006A1A40_006A1A40(); virtual void v24_006A1A40_006A1A40(); virtual void v25_006A1A40_006A1A40(); virtual void v26_006A1A40_006A1A40();
     virtual void v27_006A1A40_006A1A40(); virtual void v28_006A1A40_006A1A40(); virtual void v29_006A1A40_006A1A40();
-    virtual void SetVoid1(void *p);              // 30
+    virtual void SetString(void *p);              // 30
     virtual void v31_006A1A40_006A1A40(); virtual void v32_006A1A40_006A1A40();
-    virtual void SetVoid2(void *p);              // 33
+    virtual void SetIGZUnknown(void *p);              // 33
 };
 
 struct cRZMessage2Standard_006A1A40_006A1A40 : cIGZMessage2Standard_006A1A40_006A1A40 {
@@ -220,7 +220,7 @@ struct cRZMessage2Standard_006A1A40_006A1A40 : cIGZMessage2Standard_006A1A40_006
 
 struct cIGZMessageServer2_006A1A40_006A1A40 {
     virtual void v0_006A1A40_006A1A40(); virtual void v1_006A1A40_006A1A40(); virtual void v2_006A1A40_006A1A40(); virtual void v3();
-    virtual void MessageSend(cIGZMessage2Standard_006A1A40_006A1A40 *msg, bool sync);   // 4
+    virtual void MessagePost(cIGZMessage2Standard_006A1A40_006A1A40 *msg, bool sync);   // 4
 };
 
 struct cISC4ZoneManager_006A1A40_006A1A40 {
@@ -272,7 +272,7 @@ inline __declspec(noinline) bool cSC4CrimeSimulator_006A1A40_006A1A40::GetLotBit
     *purposeMask = 0x80000000;
     *densityMask = 0x80000000;
     int x, z;
-    lot->GetPosition(&x, &z);
+    lot->GetLocation(&x, &z);
     switch (g_ZoneManager_006A1A40_006A1A40->GetZoneType(x, z))
     {
     case 1: case 2: case 3:
@@ -285,7 +285,7 @@ inline __declspec(noinline) bool cSC4CrimeSimulator_006A1A40_006A1A40::GetLotBit
         *zoneMask = 4;
         break;
     }
-    switch (lot->GetZoneDensity())
+    switch (lot->GetCondition())
     {
     case 0: case 1:
         *densityMask = 1;
@@ -372,9 +372,9 @@ char cSC4CrimeSimulator_006A1A40_006A1A40::AddCrimeEvent(cISC4Lot_006A1A40_006A1
     msg->AddRef();
     msg->SetType(0x0a159d95);
     msg->SetData1(ev->type);
-    msg->SetVoid2(ev->lot.p);
-    msg->SetVoid1(new cRZString(ev->name));
-    msgServer->MessageSend(msg, false);
+    msg->SetIGZUnknown(ev->lot.p);
+    msg->SetString(new cRZString(ev->name));
+    msgServer->MessagePost(msg, false);
     msg->Release();
     return type->result;
 }

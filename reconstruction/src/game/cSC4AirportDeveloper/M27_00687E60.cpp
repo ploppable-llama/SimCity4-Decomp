@@ -25,7 +25,7 @@ int FUN_00688000(...);
 void __fastcall FUN_0068aa70(int arg1);
 void __fastcall FUN_0068ab90(int arg1);
 undefined4  FUN_0068afd0();
-undefined4  FUN_0068afe0();
+undefined4  GetSimulatorType_0068AFE0();
 char __fastcall FUN_0068b010(int arg1);
 undefined1 __fastcall FUN_0068b110(int arg1);
 int FUN_0068b1a0(...);
@@ -128,7 +128,7 @@ int FUN_006e9850(...);
 int FUN_006e9bd0(...);
 int FUN_006e9c60(...);
 int FUN_006e9d30(...);
-int FUN_006e9f60(...);
+int Shutdown_006E9F60(...);
 int FUN_006ea1c0(...);
 int FUN_006ea950(...);
 int FUN_00809580(...);
@@ -248,7 +248,7 @@ undefined4  FUN_0068afd0()
 }
 
 #pragma code_seg(".text$0068AFE0")
-undefined4  FUN_0068afe0()
+undefined4  GetSimulatorType_0068AFE0()
 {
   return 0xea3955c4;
 }

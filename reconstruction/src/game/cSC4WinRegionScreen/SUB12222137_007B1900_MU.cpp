@@ -182,7 +182,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
-	virtual bool CreateSurface(cIGZWinSurface **surface);   // +0x0C
+	virtual bool CreateBuffer(cIGZWinSurface **surface);   // +0x0C
 };
 class cIGZFramework
 {
@@ -261,7 +261,7 @@ public:
 	virtual void vfn_0x60_007B1900(); virtual void vfn_0x64_007B1900(); virtual void vfn_0x68_007B1900(); virtual void vfn_0x6C_007B1900();
 	virtual void vfn_0x70_007B1900(); virtual void vfn_0x74_007B1900(); virtual void vfn_0x78_007B1900(); virtual void vfn_0x7C_007B1900();
 	virtual void vfn_0x80_007B1900(); virtual void vfn_0x84_007B1900();
-	virtual cISC4Region_007B1900 *GetRegion();   // +0x88
+	virtual cISC4Region_007B1900 *GetNation();   // +0x88
 	virtual void vfn_0x8C_007B1900(); virtual void vfn_0x90_007B1900(); virtual void vfn_0x94_007B1900();
 	virtual cSC4Preferences_007B1900 *GetPreferences();   // +0x98
 };
@@ -282,7 +282,7 @@ class cIGZMessageServer2_007B1900
 {
 public:
 	virtual void vfn_0x00_007B1900(); virtual void vfn_0x04_007B1900(); virtual void vfn_0x08_007B1900(); virtual void vfn_0x0C_007B1900();
-	virtual bool MessageSend(cRZMessage2Standard_007B1900 *message, int unused);   // +0x10
+	virtual bool MessagePost(cRZMessage2Standard_007B1900 *message, int unused);   // +0x10
 };
 class cIGZCheatCodeManager_007B1900
 {
@@ -401,7 +401,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 			if (GZCOM()->GetClassObject(0x42e967be, 0xe2c1b3c4, field_0x108.AsPPVoid()))
 				resource->SetOwner(field_0x108);
 		}
-		cISC4Region_007B1900 *region = gSC4App_007B1900->GetRegion();
+		cISC4Region_007B1900 *region = gSC4App_007B1900->GetNation();
 		region->vfn_0x18();
 		int savedCityIndex;
 		bool restoreView = region->GetSavedCityIndex(&savedCityIndex);
@@ -411,7 +411,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 		cRZAutoRefCount<cRZMessage2Standard_007B1900> message(new cRZMessage2Standard_007B1900);
 		message->SetType(0x2a3ad653);
 		message->SetData1(1);
-		gMessageServer_007B1900->MessageSend(message, 0);
+		gMessageServer_007B1900->MessagePost(message, 0);
 		SetArea(0, 0, GetMainWindow()->GetW(), GetMainWindow()->GetH());
 		field_0x154 = gUnknown_00B43C9C_007B1900;
 		InitApplicationServices_007B1900();
@@ -449,7 +449,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 				cRZGraphicSystemServPtr_007B1900 graphicSystem;
 				for (int j = 0; j < 2; ++j)
 				{
-					graphicSystem->CreateSurface(reinterpret_cast<cIGZWinSurface **>(mMarkerSurfaces[i][j].AsPPVoid()));
+					graphicSystem->CreateBuffer(reinterpret_cast<cIGZWinSurface **>(mMarkerSurfaces[i][j].AsPPVoid()));
 					mMarkerSurfaces[i][j]->Create(1, 1, cGZPixelFormat(9, 32));
 					if (mMarkerSurfaces[i][j]->Lock(0x8001))
 					{
@@ -524,7 +524,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 		{
 			cRZAutoRefCount<cRZMessage2Standard_007B1900> ready_007B1900(new cRZMessage2Standard_007B1900);
 			ready_007B1900->SetType(0xcbb5bb45);
-			messageServer->MessageSend(ready_007B1900, 0);
+			messageServer->MessagePost(ready_007B1900, 0);
 		}
 	}
 	return true;

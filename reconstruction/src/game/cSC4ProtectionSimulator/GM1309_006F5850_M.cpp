@@ -30,7 +30,7 @@ void __fastcall FUN_006f4e10(int arg1);
 void  FUN_006f56a0(int arg1, float arg2);
 void  FUN_006f56e0();
 undefined4 __fastcall FUN_006f56f0(int arg1);
-bool __fastcall FUN_006f5850(int arg1, int _edx, int *arg2);
+bool __fastcall Write_006F5850(int arg1, int _edx, int *arg2);
 int FUN_006f5a40(...);
 int FUN_006f5a80(...);
 int __fastcall FUN_006f5b00(int *arg1);
@@ -38,7 +38,7 @@ int * __fastcall FUN_006f5b40(int *arg1, int _edx, undefined4 arg2, undefined4 a
 void __fastcall FUN_006f5e40(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
 void __fastcall FUN_006f5eb0(int arg1, int _edx, int arg2, int arg3, int arg4, int *arg5, int *arg6);
 int FUN_006f61f0(...);
-int FUN_006f62c0(...);
+int DoMessage_006F62C0(...);
 int FUN_006f65d0(...);
 int FUN_006f6900(...);
 int FUN_006f6a00(...);
@@ -48,7 +48,7 @@ undefined4  FUN_006f6e50();
 undefined4 __fastcall FUN_006f6e60(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_006f6ee0(int arg1);
 uint  FUN_006f6f30(int *arg1);
-undefined4 __fastcall FUN_006f6f70(int arg1);
+undefined4 __fastcall GetPopulation_006F6F70(int arg1);
 undefined4 __fastcall FUN_006f6f90(int arg1, int _edx, int arg2);
 void __fastcall FUN_006f72c0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
 void __fastcall FUN_006f7300(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
@@ -124,7 +124,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 int *F5d9fd0_006F5850(int *s, unsigned char c);
 #pragma code_seg(".text$006F5850")
-bool __fastcall FUN_006f5850(int arg1, int _edx, int *arg2)
+bool __fastcall Write_006F5850(int arg1, int _edx, int *arg2)
 {
 
   char c1;

@@ -33,11 +33,11 @@ public:
     V1 V1
     virtual int Release();                                              // 0x08
     V16 V16 V4 V1 V1 V1                                                 // 0x0c
-    virtual bool GetSelectedCell(unsigned int& column, unsigned int& row); // 0xa8
+    virtual bool GetSelection(unsigned int& column, unsigned int& row); // 0xa8
     V16 V16 V16 V4 V4 V1 V1                                             // 0xac
     virtual bool DeleteRows(unsigned int row, unsigned int count, unsigned int flags); // 0x194
     V4 V4 V1                                                            // 0x198
-    virtual bool GetCellText(unsigned int column, unsigned int row, cRZString& text); // 0x1bc
+    virtual bool GetCellTextValue(unsigned int column, unsigned int row, cRZString& text); // 0x1bc
     V16 V1 V1 V1                                                        // 0x1c0
     virtual void SetSortCallback(int a, int b, int c, bool (__cdecl* fn)(void*, void*)); // 0x20c
 };
@@ -88,7 +88,7 @@ typedef std::vector<SX00757430_00757430_00666900> RawEntryVector_00666900;
 class cSCColorSequenceEntryView_00666900 {
 public:
     V16 V16 V4                                                          // 0x00
-    virtual bool GetChildAsRecursive(unsigned int id, unsigned int iid, void** out); // 0x90
+    virtual bool GetChildAs(unsigned int id, unsigned int iid, void** out); // 0x90
     char pad_0x4[0x100 - 4];
     std::vector<ColorEntry_00666900> mEntries;   // 0x100
 
@@ -102,9 +102,9 @@ bool cSCColorSequenceEntryView_00666900::DoMessage(cGZMessage& msg)
     switch (msg.type) {
     case 0x9a1552d3: {
         cIGZWinGrid_00666900* grid = 0;
-        GetChildAsRecursive(0xaa09aaf3, 0xdaa6b9be, (void**)&grid);
+        GetChildAs(0xaa09aaf3, 0xdaa6b9be, (void**)&grid);
         unsigned int column, row;
-        if (grid->GetSelectedCell(column, row) && row < mEntries.size() && mEntries.size() > 1 && column == 2) {
+        if (grid->GetSelection(column, row) && row < mEntries.size() && mEntries.size() > 1 && column == 2) {
             ColorEntry_00666900& entry = mEntries[row];
             entry.second = PickColor_00665E80_00666900(entry.second);
             RefreshGridRow_00666900(row);
@@ -118,10 +118,10 @@ bool cSCColorSequenceEntryView_00666900::DoMessage(cGZMessage& msg)
             switch ((unsigned int)msg.data2) {
             case 0xea0cb68d: {
                 cRZAutoRefCount<cIGZWinGrid_00666900> grid;
-                GetChildAsRecursive(0xaa09aaf3, 0xdaa6b9be, grid.AsPPVoid());
+                GetChildAs(0xaa09aaf3, 0xdaa6b9be, grid.AsPPVoid());
                 unsigned int column;
                 int row;
-                if (grid->GetSelectedCell(column, (unsigned int&)row)) {
+                if (grid->GetSelection(column, (unsigned int&)row)) {
                     int last = mEntries.size() - 1;
                     row = *(last < row ? &last : &row);
                 } else {
@@ -134,9 +134,9 @@ bool cSCColorSequenceEntryView_00666900::DoMessage(cGZMessage& msg)
             }
             case 0x4a0cb691: {
                 cRZAutoRefCount<cIGZWinGrid_00666900> grid;
-                GetChildAsRecursive(0xaa09aaf3, 0xdaa6b9be, grid.AsPPVoid());
+                GetChildAs(0xaa09aaf3, 0xdaa6b9be, grid.AsPPVoid());
                 unsigned int column, row;
-                if (grid->GetSelectedCell(column, row) && row < mEntries.size() && mEntries.size() > 1) {
+                if (grid->GetSelection(column, row) && row < mEntries.size() && mEntries.size() > 1) {
                     reinterpret_cast<RawEntryVector_00666900&>(mEntries).erase(reinterpret_cast<SX00757430_00757430_00666900*>(mEntries.begin() + row));
                     grid->DeleteRows(row, 1, 3);
                 }
@@ -144,14 +144,14 @@ bool cSCColorSequenceEntryView_00666900::DoMessage(cGZMessage& msg)
             }
             case 0x2a0dbdee: {
                 cRZAutoRefCount<cIGZWinGrid_00666900> grid;
-                GetChildAsRecursive(0xaa09aaf3, 0xdaa6b9be, grid.AsPPVoid());
+                GetChildAs(0xaa09aaf3, 0xdaa6b9be, grid.AsPPVoid());
                 grid->SetSortCallback(0, 0, 1, EditValueSortCallback_00666060_00666900);
                 int count = mEntries.size();
                 for (int i = 0; i < count; i++) {
                     cRZString text;
-                    grid->GetCellText(0, i, text);
+                    grid->GetCellTextValue(0, i, text);
                     mEntries[i].first = atoi_00666900_00666900(text.c_str());
-                    grid->GetCellText(1, i, text);
+                    grid->GetCellTextValue(1, i, text);
                     mEntries[i].second = strtoul_00666900_00666900(text.c_str(), 0, 16);
                     RefreshGridRow_00666900(i);
                 }

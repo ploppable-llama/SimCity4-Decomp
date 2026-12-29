@@ -98,8 +98,8 @@ public:
 	virtual void vfn_0x10_004C9520();
 	virtual void vfn_0x14_004C9520();
 	virtual void vfn_0x18_004C9520();
-	virtual cSC4ByteMap_004C9520 *GetLotLandValueMap();   // 0x1c
-	virtual cSC4ByteMap_004C9520 *GetLandValueMap();   // 0x20
+	virtual cSC4ByteMap_004C9520 *GetIntrinsicLandValueMap();   // 0x1c
+	virtual cSC4ByteMap_004C9520 *GetTotalLandValueMap();   // 0x20
 	virtual cSC4FloatMap_004C9520 *GetSlopeMap();   // 0x24
 };
 class cISC4ResidentialSimulator_004C9520
@@ -173,7 +173,7 @@ public:
 	virtual void vfn_0x28_004C9520();
 	virtual void vfn_0x2c_004C9520();
 	virtual void vfn_0x30_004C9520();
-	virtual cSC4ByteMap_004C9520 *GetTransientMap();   // 0x34
+	virtual cSC4ByteMap_004C9520 *GetTransientAuraGrid();   // 0x34
 	virtual cSC4ShortMap_004C9520 *GetParkMap();   // 0x38
 	virtual cSC4ShortMap_004C9520 *GetLandmarkMap();   // 0x3c
 };
@@ -185,7 +185,7 @@ public:
 	virtual void vfn_0x08_004C9520();
 	virtual void vfn_0x0c_004C9520();
 	virtual void vfn_0x10_004C9520();
-	virtual cSC4WordMap_004C9520 *GetPollutionMap(int type);   // 0x14
+	virtual cSC4WordMap_004C9520 *GetPollutionGrid(int type);   // 0x14
 };
 class cISC4CrimeSimulator_004C9520
 {
@@ -195,7 +195,7 @@ public:
 	virtual void vfn_0x08_004C9520();
 	virtual void vfn_0x0c_004C9520();
 	virtual void vfn_0x10_004C9520();
-	virtual cSC4ByteMap_004C9520 *GetCrimeMap();   // 0x14
+	virtual cSC4ByteMap_004C9520 *GetCrimeGrid();   // 0x14
 };
 class cISC4TrafficSimulator_004C9520
 {
@@ -209,7 +209,7 @@ public:
 	virtual void vfn_0x18_004C9520();
 	virtual void vfn_0x1c_004C9520();
 	virtual void vfn_0x20_004C9520();
-	virtual cSC4ByteMap_004C9520 *GetTrafficMap();   // 0x24
+	virtual cSC4ByteMap_004C9520 *GetCommercialTrafficMap();   // 0x24
 	virtual void vfn_0x28_004C9520();
 	virtual void vfn_0x2c_004C9520();
 	virtual void vfn_0x30_004C9520();
@@ -405,8 +405,8 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 
 	if (model->landValueCurve)
 	{
-		cSC4ByteMap_004C9520 *map = model->usesLotLandValue ? gLandValueSimulator_004C9520->GetLotLandValueMap()
-			: gLandValueSimulator_004C9520->GetLandValueMap();
+		cSC4ByteMap_004C9520 *map = model->usesLotLandValue ? gLandValueSimulator_004C9520->GetIntrinsicLandValueMap()
+			: gLandValueSimulator_004C9520->GetTotalLandValueMap();
 		int value = map->GetValueAtCell(x, z);
 		int effect = (int)model->landValueCurve->Evaluate(value);
 		DebugPrintf_004C9520("|   + land value effect, f(value: %d): %d\n", value, effect);
@@ -493,7 +493,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	{
 		if (model->pollutionCurves[i])
 		{
-			uint16_t value = gPollutionSimulator_004C9520->GetPollutionMap(i)->GetValueAtCell(x, z);
+			uint16_t value = gPollutionSimulator_004C9520->GetPollutionGrid(i)->GetValueAtCell(x, z);
 			int effect = (int)model->pollutionCurves[i]->Evaluate(value);
 			DebugPrintf_004C9520("|   + %s pollution effect, f(%d): %d\n", pollutionNames_004C9520[i].c_str(), value, effect);
 			total += effect;
@@ -522,7 +522,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 		DebugPrintf_004C9520("|   + hospital effect (disabled)\n");
 	if (model->crimeCurve)
 	{
-		int value = gCrimeSimulator_004C9520->GetCrimeMap()->GetValueAtCell(x, z);
+		int value = gCrimeSimulator_004C9520->GetCrimeGrid()->GetValueAtCell(x, z);
 		int effect = (int)model->crimeCurve->Evaluate(value);
 		DebugPrintf_004C9520("|   + crime effect, f(%d): %d\n", value, effect);
 		total += effect;
@@ -531,7 +531,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 		DebugPrintf_004C9520("|   + crime effect (disabled)\n");
 	if (model->trafficCurve)
 	{
-		int value = gTrafficSimulator_004C9520->GetTrafficMap()->GetValueAtCell(x, z);
+		int value = gTrafficSimulator_004C9520->GetCommercialTrafficMap()->GetValueAtCell(x, z);
 		int effect = (int)model->trafficCurve->Evaluate(value);
 		DebugPrintf_004C9520("|   + traffic effect, f(%d): %d\n", value, effect);
 		total += effect;
@@ -561,7 +561,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 		DebugPrintf_004C9520("|   + landmark effect (disabled)\n");
 	if (model->transientCurve)
 	{
-		int value = gAuraSimulator_004C9520->GetTransientMap()->GetValueAtCell(x, z);
+		int value = gAuraSimulator_004C9520->GetTransientAuraGrid()->GetValueAtCell(x, z);
 		int effect = (int)model->transientCurve->Evaluate(value);
 		DebugPrintf_004C9520("|   + transient effect, f(%d): %d\n", value, effect);
 		total += effect;

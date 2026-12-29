@@ -43,7 +43,7 @@ public:
 	virtual bool IsVisible();                                 // +0x11c
 };
 class cIGZWinMgr { public: virtual void vfn_0x00_0043FF60(); virtual void vfn_0x04_0043FF60(); virtual void vfn_0x08_0043FF60(); virtual cIGZWin *GetMainWindow(); };   // +0x0c
-class cISC4City_0043FF60 { public: virtual void vfn_0x00_0043FF60(); virtual void vfn_0x04_0043FF60(); virtual void vfn_0x08_0043FF60(); virtual void vfn_0x0c_0043FF60(); virtual void vfn_0x10_0043FF60(); virtual void vfn_0x14_0043FF60(); virtual void vfn_0x18_0043FF60(); virtual void vfn_0x1c_0043FF60(); virtual void vfn_0x20_0043FF60(); virtual void vfn_0x24_0043FF60(); virtual void vfn_0x28_0043FF60(); virtual void vfn_0x2c_0043FF60(); virtual void vfn_0x30_0043FF60(); virtual void vfn_0x34_0043FF60(); virtual void vfn_0x38_0043FF60(); virtual void vfn_0x3c_0043FF60(); virtual void vfn_0x40_0043FF60(); virtual void vfn_0x44_0043FF60(); virtual void vfn_0x48_0043FF60(); virtual void vfn_0x4c_0043FF60(); virtual void vfn_0x50_0043FF60(); virtual void vfn_0x54_0043FF60(); virtual bool IsTutorial(); };           // +0x58
+class cISC4City_0043FF60 { public: virtual void vfn_0x00_0043FF60(); virtual void vfn_0x04_0043FF60(); virtual void vfn_0x08_0043FF60(); virtual void vfn_0x0c_0043FF60(); virtual void vfn_0x10_0043FF60(); virtual void vfn_0x14_0043FF60(); virtual void vfn_0x18_0043FF60(); virtual void vfn_0x1c_0043FF60(); virtual void vfn_0x20_0043FF60(); virtual void vfn_0x24_0043FF60(); virtual void vfn_0x28_0043FF60(); virtual void vfn_0x2c_0043FF60(); virtual void vfn_0x30_0043FF60(); virtual void vfn_0x34_0043FF60(); virtual void vfn_0x38_0043FF60(); virtual void vfn_0x3c_0043FF60(); virtual void vfn_0x40_0043FF60(); virtual void vfn_0x44_0043FF60(); virtual void vfn_0x48_0043FF60(); virtual void vfn_0x4c_0043FF60(); virtual void vfn_0x50_0043FF60(); virtual void vfn_0x54_0043FF60(); virtual bool GetEstablished(); };           // +0x58
 extern cIGZWinMgr *gWinMgr_0043FF60;                                   // 0xB43DC4
 extern cISC4City_0043FF60 *gCity_0043FF60;                                      // 0xB43CEC
 typedef cRZAutoRefCount<cIGZWin> cWinPtr_0043FF60;
@@ -58,7 +58,7 @@ public:
 cIGZWin *cSC4TutorialPage_0043FF60::FindVisibleWindow()
 {
 	cWinPtr_0043FF60 result;
-	bool topLevel = !gCity_0043FF60->IsTutorial();
+	bool topLevel = !gCity_0043FF60->GetEstablished();
 	for (uint32_t i = 0; i < windowIDs.size(); ++i)
 	{
 		uint32_t id = windowIDs[i];

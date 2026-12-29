@@ -117,15 +117,15 @@ public:
 	virtual ~cSCLua_008BCEE0();
 	virtual unsigned V01_008BCEE0();   // slot 1
 	virtual unsigned V02();   // slot 2
-	virtual cLuaHost_008BCEE0 * GetHost_008BCEE0();   // slot 3
+	virtual cLuaHost_008BCEE0 * GetLua_008BCEE0();   // slot 3
 	virtual void V04_008BCEE0();   // slot 4
 	virtual void V05_008BCEE0();   // slot 5
 	virtual void SetAux_008BCEE0(int v);   // slot 6
-	virtual bool Attach_008BCEE0(cLuaHost_008BCEE0 *host, lua_State_008BCEE0 *state, int t);   // slot 7
-	virtual bool Detach();   // slot 8
-	virtual void Yield_008BCEE0(int n);   // slot 9
+	virtual bool OnCreate_008BCEE0(cLuaHost_008BCEE0 *host, lua_State_008BCEE0 *state, int t);   // slot 7
+	virtual bool OnDestroy();   // slot 8
+	virtual void Pause_008BCEE0(int n);   // slot 9
 	virtual int V10();   // slot 10
-	virtual bool IsAttached_008BCEE0();   // slot 11
+	virtual bool IsValid_008BCEE0();   // slot 11
 	virtual bool V12_008BCEE0();   // slot 12
 	virtual int V13_008BCEE0();   // slot 13
 	virtual int GetTop_008BCEE0();   // slot 14
@@ -135,8 +135,8 @@ public:
 	virtual void Insert(int idx);   // slot 18
 	virtual void Pop_008BCEE0(int n);   // slot 19
 	virtual void Replace(int idx);   // slot 20
-	virtual void XMove_008BCEE0(lua_State_008BCEE0 *to, int n);   // slot 21
-	virtual bool CheckStack_008BCEE0(int n);   // slot 22
+	virtual void Move_008BCEE0(lua_State_008BCEE0 *to, int n);   // slot 21
+	virtual bool GrowStack_008BCEE0(int n);   // slot 22
 	virtual int Type(int idx);   // slot 23
 	virtual const char * TypeName_008BCEE0(int tp);   // slot 24
 	virtual bool IsNumber_008BCEE0(int idx);   // slot 25
@@ -153,8 +153,8 @@ public:
 	virtual bool Equal_008BCEE0(int a, int b);   // slot 36
 	virtual bool RawEqual_008BCEE0(int a, int b);   // slot 37
 	virtual bool LessThan_008BCEE0(int a, int b);   // slot 38
-	virtual int ToSint32_008BCEE0(int idx);   // slot 39
-	virtual int ToUint32_008BCEE0(int idx);   // slot 40
+	virtual int ToUint32_008BCEE0(int idx);   // slot 39
+	virtual int ToSint32_008BCEE0(int idx);   // slot 40
 	virtual double ToNumber_008BCEE0(int idx);   // slot 41
 	virtual bool ToBoolean_008BCEE0(int idx);   // slot 42
 	virtual const char * ToString_008BCEE0(int idx);   // slot 43
@@ -170,19 +170,19 @@ public:
 	virtual void PushBoolean_008BCEE0(bool b);   // slot 53
 	virtual void PushLightUserData_008BCEE0(void *p);   // slot 54
 	virtual void * NewUserData_008BCEE0(size_t sz);   // slot 55
-	virtual void NewTable_008BCEE0();   // slot 56
+	virtual void PushNewTable_008BCEE0();   // slot 56
 	virtual void GetTable_008BCEE0(int idx);   // slot 57
 	virtual void RawGet_008BCEE0(int idx);   // slot 58
 	virtual void RawGetI_008BCEE0(int idx, int n);   // slot 59
-	virtual void GetFenv_008BCEE0(int idx);   // slot 60
-	virtual int GetMetatable_008BCEE0(int idx);   // slot 61
-	virtual void PushRegistry_008BCEE0();   // slot 62
-	virtual void PushGlobals_008BCEE0();   // slot 63
+	virtual void GetFunctionEnvironment_008BCEE0(int idx);   // slot 60
+	virtual int GetMetaTable_008BCEE0(int idx);   // slot 61
+	virtual void GetRegistryTable_008BCEE0();   // slot 62
+	virtual void GetGlobalTable_008BCEE0();   // slot 63
 	virtual void SetTable_008BCEE0(int idx);   // slot 64
 	virtual void RawSet_008BCEE0(int idx);   // slot 65
 	virtual void RawSetI_008BCEE0(int idx, int n);   // slot 66
-	virtual void SetFenv_008BCEE0(int idx);   // slot 67
-	virtual void SetMetatable_008BCEE0(int idx);   // slot 68
+	virtual void SetFunctionEnvironment_008BCEE0(int idx);   // slot 67
+	virtual void SetMetaTable_008BCEE0(int idx);   // slot 68
 	virtual void Call(int nargs, int nresults);   // slot 69
 	virtual int CallProtected_008BCEE0(int nargs, int nresults, int errfunc, bool reset);   // slot 70
 	virtual int DoFile_008BCEE0(const char *name);   // slot 71
@@ -196,7 +196,7 @@ public:
 	virtual int Next_008BCEE0(int idx);   // slot 79
 	virtual void Concat_008BCEE0(int n);   // slot 80
 	virtual void Register_008BCEE0(lua_CFunction fn, const char *name);   // slot 81
-	virtual int UpvalueIndex_008BCEE0(int n);   // slot 82
+	virtual int GetUpValueIndex_008BCEE0(int n);   // slot 82
 	virtual int Ref_008BCEE0();   // slot 83
 	virtual void GetRef_008BCEE0(int ref);   // slot 84
 	virtual void Unref_008BCEE0(int ref);   // slot 85
@@ -314,7 +314,7 @@ bool cLuaThreads_008BCEE0::Kill(lua_State_008BCEE0 *killer, int id)
 					Kill(t.state, child->V10());
 			}
 			cSCLua_008BCEE0 *host = LuaHostOf_008BCEE0(t.state);
-			if (host && host->Detach())
+			if (host && host->OnDestroy())
 			{
 				if (isChild)
 				{

@@ -49,7 +49,7 @@ class cISC4NeighborConnection_0070F0A0
 {
 public:
 	virtual void vfn_0x00_0070F0A0(); virtual void vfn_0x04_0070F0A0(); virtual void vfn_0x08_0070F0A0();
-	virtual cISCPropertyHolder_0070F0A0 *AsPropertyHolder();   // +0x0c
+	virtual cISCPropertyHolder_0070F0A0 *AsISCPropertyHolder();   // +0x0c
 };
 class cISC4NeighborsSimulator_0070F0A0
 {
@@ -195,7 +195,7 @@ void cSC4TrafficSimulator_0070F0A0::AddFinishedTrips(cTripSource_0070F0A0 *sourc
 			cISC4NeighborConnection_0070F0A0 *connection = DAT_00b43d8c_0070F0A0->FindConnection(type, area.left, area.top);
 			if (connection)
 			{
-				SetPropertyValue_0070F0A0(connection->AsPropertyHolder(), 0xca947077, averageCost);
+				SetPropertyValue_0070F0A0(connection->AsISCPropertyHolder(), 0xca947077, averageCost);
 				return;
 			}
 		}

@@ -9,22 +9,22 @@
 struct cISC4Lot_007097E0
 {
 	V16 V1 V1
-	virtual float GetSize();                                                            // +0x48
+	virtual float GetSlope();                                                            // +0x48
 	V1 V1
-	virtual void GetPosition(int *x, int *z);                                           // +0x54
-	virtual void GetDimensions(unsigned char *width, unsigned char *depth);             // +0x58
+	virtual void GetLocation(int *x, int *z);                                           // +0x54
+	virtual void GetSize(unsigned char *width, unsigned char *depth);             // +0x58
 	virtual int GetFacing();                                                            // +0x5c
 };
 struct cISC4LotConfiguration_007097E0
 {
 	V4 V1 V1 V1
-	virtual void GetDimensions(unsigned *width, unsigned *depth);                       // +0x1c
-	virtual float GetMaxSize();                                                         // +0x20
-	virtual float GetMinSize();                                                         // +0x24
+	virtual void GetSize(unsigned *width, unsigned *depth);                       // +0x1c
+	virtual float GetMaximumSlope();                                                         // +0x20
+	virtual float GetMinimumSlope();                                                         // +0x24
 	V1
-	virtual unsigned char GetStage();                                                   // +0x2c
+	virtual unsigned char GetGrowthStage();                                                   // +0x2c
 };
-struct cISC4ZoneManager_007097E0 { V4 V4 V4 virtual int GetZone(int x, int z); };               // +0x30
+struct cISC4ZoneManager_007097E0 { V4 V4 V4 virtual int GetZoneType(int x, int z); };               // +0x30
 struct cDeveloperStatistics_007097E0 { char pad_0x0[0x14]; int wrongDimensions; int wrongZone; char pad_0x1c[0x28 - 0x1c]; int wrongSize; char pad_0x2c[0x6c - 0x2c]; int accepted; };
 struct cStatisticsHolder_007097E0 { char pad_0x0[0x30]; cDeveloperStatistics_007097E0 *statistics; };
 struct cCandidateLot_007097E0
@@ -61,18 +61,18 @@ int cTractDeveloper_007097E0::ListCandidateLots_Aggregation()
 		cISC4Lot_007097E0 *lot = *it;
 		unsigned char width, depth;
 		int x, z;
-		lot->GetDimensions(&width, &depth);
-		lot->GetPosition(&x, &z);
-		float size = lot->GetSize();
+		lot->GetSize(&width, &depth);
+		lot->GetLocation(&x, &z);
+		float size = lot->GetSlope();
 		for (ConfigurationSet_007097E0::iterator it2 = configurations.begin(); it2 != configurations.end(); ++it2)
 		{
 			cISC4LotConfiguration_007097E0 *configuration = *it2;
 			unsigned newWidth, newDepth;
-			configuration->GetDimensions(&newWidth, &newDepth);
+			configuration->GetSize(&newWidth, &newDepth);
 			if (width <= newWidth && depth <= newDepth && (width != newWidth || depth != newDepth))
 			{
-				int stage = configuration->GetStage();
-				int zone = zoneManager->GetZone(x, z);
+				int stage = configuration->GetGrowthStage();
+				int zone = zoneManager->GetZoneType(x, z);
 				if (!IsStageAllowed_007097E0(stage, zone))
 				{
 					statisticsHolder->statistics->wrongZone++;
@@ -84,8 +84,8 @@ int cTractDeveloper_007097E0::ListCandidateLots_Aggregation()
 				else
 				{
 					{
-						float minSize = configuration->GetMinSize();
-						float maxSize = configuration->GetMaxSize();
+						float minSize = configuration->GetMinimumSlope();
+						float maxSize = configuration->GetMaximumSlope();
 						if (size < minSize || size > maxSize)
 						{
 							statisticsHolder->statistics->wrongSize++;
@@ -102,7 +102,7 @@ int cTractDeveloper_007097E0::ListCandidateLots_Aggregation()
 						candidate->width = (unsigned char)newWidth;
 						candidate->depth = (unsigned char)newDepth;
 						candidate->facing = lot->GetFacing();
-						lot->GetPosition(&candidate->x, &candidate->z);
+						lot->GetLocation(&candidate->x, &candidate->z);
 						PrepareCandidate_007097E0(candidate);
 						if (!IsCandidateAllowed_007097E0(candidate) || TestCandidate_007097E0(configuration, candidate, 0) != 0x1b)
 						{
@@ -125,7 +125,7 @@ int cTractDeveloper_007097E0::ListCandidateLots_Aggregation()
 						second->facing = lot->GetFacing();
 						int *secondZ = &second->z;
 						int *secondX = &second->x;
-						lot->GetPosition(secondX, secondZ);
+						lot->GetLocation(secondX, secondZ);
 						int extra = newWidth - width;
 						if (extra > 0)
 						{

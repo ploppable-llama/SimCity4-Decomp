@@ -156,13 +156,13 @@ class cIS3DModelInstance_0061E8A0 : public cIGZUnknown
 {
 public:
 	SLOT_0061E8A0(0x0c)
-	virtual void SetOccupant(cISC4Occupant_0061E8A0 *occupant);           // +0x10
+	virtual void SetOwner(cISC4Occupant_0061E8A0 *occupant);           // +0x10
 	SLOT_0061E8A0(0x14) SLOT_0061E8A0(0x18) SLOT_0061E8A0(0x1c) SLOT_0061E8A0(0x20)
 	virtual void GetTransform(cS3DTransform_0061E8A0 &transform);         // +0x24
 	virtual void SetTransform(const cS3DTransform_0061E8A0 &transform);   // +0x28
 	SLOT_0061E8A0(0x2c) SLOT_0061E8A0(0x30) SLOT_0061E8A0(0x34) SLOT_0061E8A0(0x38)
 	virtual void GetMaterial(cModelMaterial_0061E8A0 &material);          // +0x3c
-	virtual void SetMaterial(const cModelMaterial_0061E8A0 &material);    // +0x40
+	virtual void SetDrawAttributes(const cModelMaterial_0061E8A0 &material);    // +0x40
 };
 class cS3DModel_0061E8A0;
 class cS3DModelInstanceRoot_0061E8A0
@@ -333,9 +333,9 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances(int zoom, 
                     instance->GetMaterial(material);
                     material.flags |= 2;
                     material.alpha = opacity * (1.0f / 255.0f);
-                    instance->SetMaterial(material);
+                    instance->SetDrawAttributes(material);
                 }
-                instance->SetOccupant(this);
+                instance->SetOwner(this);
                 instance->AddRef();
                 instances[count] = instance.p;
                 ++count;
@@ -375,14 +375,14 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances(int zoom, 
                         instance->Prelight();
                         instance->Update(GetFlip_0061E8A0());
                     }
-                    instance->SetOccupant(this);
+                    instance->SetOwner(this);
                     if (opacity != 0xff)
                     {
                         cModelMaterial_0061E8A0 material;
                         instance->GetMaterial(material);
                         material.flags |= 2;
                         material.alpha = opacity * (1.0f / 255.0f);
-                        instance->SetMaterial(material);
+                        instance->SetDrawAttributes(material);
                     }
                     instance->AddRef();
                     instances[count] = instance.p;

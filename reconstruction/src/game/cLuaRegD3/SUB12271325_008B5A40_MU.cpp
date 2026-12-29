@@ -119,7 +119,7 @@ public:
 	virtual void s63_008B5A40() = 0; virtual void s64_008B5A40() = 0;
 	virtual void RawSet(int idx) = 0;                              // 65
 	virtual void s66_008B5A40() = 0; virtual void s67_008B5A40() = 0;
-	virtual void SetMetatable_008B5A40(int idx) = 0;                        // 68
+	virtual void SetMetaTable_008B5A40(int idx) = 0;                        // 68
 };
 
 struct sCommandEntry_008B5A40 { int key; cRZString a; cRZString b; sCommandEntry_008B5A40(); sCommandEntry_008B5A40(const sCommandEntry_008B5A40 &o); };

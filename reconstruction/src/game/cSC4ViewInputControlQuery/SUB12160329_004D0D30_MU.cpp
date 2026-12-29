@@ -33,7 +33,7 @@ struct cIGZWin {
     virtual void vfn_0x70_004D0D30(); virtual void vfn_0x74_004D0D30(); virtual void vfn_0x78_004D0D30(); virtual void vfn_0x7c_004D0D30();
     virtual void vfn_0x80_004D0D30(); virtual void vfn_0x84_004D0D30(); virtual void vfn_0x88_004D0D30(); virtual void vfn_0x8c_004D0D30();
     virtual void vfn_0x90_004D0D30();
-    virtual bool GetChildAs(unsigned id, unsigned iid, void** out);   // +0x94
+    virtual bool GetChildAsRecursive(unsigned id, unsigned iid, void** out);   // +0x94
 };
 struct cIGZLocale_004D0D30 {
     virtual void vfn_0x0_004D0D30(); virtual void vfn_0x4_004D0D30(); virtual void vfn_0x8_004D0D30(); virtual void vfn_0xc_004D0D30();
@@ -78,7 +78,7 @@ bool SetStaticControlSimoleonsFloat_004D0D30(cIGZWin* win, unsigned id, double v
     }
     text = DAT_00b21904_004D0D30 + text;
     bool ok = false;
-    if (win && win->GetChildAs(id, 0x212cdc1f, (void**)&win)) {
+    if (win && win->GetChildAsRecursive(id, 0x212cdc1f, (void**)&win)) {
         win->SetCaption(text);
         win->Release();
         ok = true;

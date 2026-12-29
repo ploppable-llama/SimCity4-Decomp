@@ -14,8 +14,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *gListAllocService_00B207E4;   // 0xB207E4
@@ -45,8 +45,8 @@ public:
 		}
 		return gListAllocService_00B207E4;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -74,7 +74,7 @@ public:
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	virtual bool GetOccupants(tOccupantList &occupants, const cPoint &first, const cPoint &last, uint32_t networkFlags, int unknown);   // +0xa0
 	virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
-	virtual void ReleaseOccupants(tOccupantList &occupants);   // +0xc0
+	virtual void ReleaseOccupantList(tOccupantList &occupants);   // +0xc0
 };
 class cISTETerrain
 {
@@ -313,7 +313,7 @@ static bool IsAreaFree(cISC4OccupantManager *manager, uint32_t networkFlags, int
 	if (manager->GetOccupants(occupants, low, high, networkFlags, -1))
 	{
 		bool found = !occupants.empty();
-		manager->ReleaseOccupants(occupants);
+		manager->ReleaseOccupantList(occupants);
 		return !found;
 	}
 	return true;
@@ -510,7 +510,7 @@ bool cSC4NetworkTool::AddBridge(int firstRow, int lastRow, float height, int net
 	if (mOccupantManager->GetOccupants(occupants, low, high, 0, -1))
 	{
 		bool found = !occupants.empty();
-		mOccupantManager->ReleaseOccupants(occupants);
+		mOccupantManager->ReleaseOccupantList(occupants);
 		if (found)
 		{
 			mCandidates.clear();

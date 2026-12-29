@@ -24,7 +24,7 @@ int FUN_00506330(...);
 int FUN_00506370(...);
 int FUN_00506420(...);
 int FUN_00506600(...);
-uint  FUN_00506940();
+uint  IsDrivingMode_00506940();
 undefined4 __fastcall FUN_00506cd0(int *param_1);
 int FUN_00506dc0(...);
 undefined1  FUN_005072e0(int *param_1, int *param_2);

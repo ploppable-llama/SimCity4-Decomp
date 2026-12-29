@@ -12,8 +12,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00455330 {
 	virtual void vfn_0x00_00455330(); virtual void vfn_0x04_00455330(); virtual void vfn_0x08_00455330();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00455330 { cIGZAllocatorService_00455330 *p; ~AllocHold_00455330(); };   // 0x411870
 extern cIGZAllocatorService_00455330 *gListAllocService_00455330;   // 0xB207E0
@@ -43,8 +43,8 @@ public:
 		}
 		return gListAllocService_00455330;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00455330()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00455330()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00455330()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00455330()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -75,11 +75,11 @@ struct cISC4RegionalCity_00455330
 	virtual void vfn_0x0c_00455330(); virtual void vfn_0x10_00455330();
 	virtual void GetPosition(int *x, int *z);   // +0x14
 	virtual void vfn_0x18_00455330();
-	virtual void GetSize(int *w, int *h);       // +0x1c
+	virtual void GetCitySize(int *w, int *h);       // +0x1c
 	virtual void vfn_0x20_00455330(); virtual void vfn_0x24_00455330(); virtual void vfn_0x28_00455330(); virtual void vfn_0x2c_00455330(); virtual void vfn_0x30_00455330(); virtual void vfn_0x34_00455330(); virtual void vfn_0x38_00455330(); virtual void vfn_0x3c_00455330();
 	virtual void vfn_0x40_00455330(); virtual void vfn_0x44_00455330(); virtual void vfn_0x48_00455330(); virtual void vfn_0x4c_00455330(); virtual void vfn_0x50_00455330(); virtual void vfn_0x54_00455330(); virtual void vfn_0x58_00455330(); virtual void vfn_0x5c_00455330();
 	virtual void vfn_0x60_00455330(); virtual void vfn_0x64_00455330(); virtual void vfn_0x68_00455330(); virtual void vfn_0x6c_00455330(); virtual void vfn_0x70_00455330(); virtual void vfn_0x74_00455330(); virtual void vfn_0x78_00455330();
-	virtual void GetPath(cIGZString &path);     // +0x7c
+	virtual void GetCitySaveFilePath(cIGZString &path);     // +0x7c
 };
 typedef cRZAutoRefCount<cISC4RegionalCity_00455330> CityRef_00455330;
 typedef std::list<CityRef_00455330, ListAlloc_00455330<CityRef_00455330> > CityList_00455330;
@@ -134,7 +134,7 @@ bool cSC4App_00455330::CloseCity()
 		if (currentCity)
 		{
 			cRZString path;
-			(*currentCity)->GetPath(path);
+			(*currentCity)->GetCitySaveFilePath(path);
 			cISC4Region_00455330 *region = GetRegion_00455330();
 			if (path.empty())
 				region->RemoveCity(currentCity);
@@ -144,13 +144,13 @@ bool cSC4App_00455330::CloseCity()
 				region->GetAllCities(&cities);
 				int cityX, cityZ, cityW, cityH;
 				(*currentCity)->GetPosition(&cityX, &cityZ);
-				(*currentCity)->GetSize(&cityW, &cityH);
+				(*currentCity)->GetCitySize(&cityW, &cityH);
 				CityList_00455330::iterator end = cities.end();
 				for (CityList_00455330::iterator it = cities.begin(); it != end; ++it)
 				{
 					int x, z, w, h;
 					(*it)->GetPosition(&x, &z);
-					(*it)->GetSize(&w, &h);
+					(*it)->GetCitySize(&w, &h);
 					if ((uint32_t)(w - cityX + x) <= (uint32_t)(w + cityW) && (uint32_t)(h - cityZ + z) <= (uint32_t)(h + cityH))
 					{
 						if (*it == *currentCity)

@@ -434,7 +434,7 @@ void __fastcall FUN_0044b690_0044A520(undefined4 *arg1);
 undefined4 * __fastcall FUN_0044b990_0044A520(undefined4 *arg1);
 undefined4  FUN_0044ba80_0044A520(...);
 /* WARNING: Function: __chkstk replaced with injection: alloca_probe */ void __fastcall FUN_0044bc50_0044A520(int arg1);
-void __fastcall FUN_0044bdb0_0044A520(int *arg1);
+void __fastcall SavePreferences_0044BDB0_0044A520(int *arg1);
 undefined4 * __fastcall FUN_0044bf10_0044A520(undefined4 *arg1, int _edx, byte arg2);
 void __fastcall FUN_0044ccf0_0044A520(int arg1);
 int  FUN_0044d4d0_0044A520(undefined4 arg1, undefined4 arg2);

@@ -108,7 +108,7 @@ public:
 	virtual void vfn_0x2c_006EFB70();
 	virtual void vfn_0x30_006EFB70();
 	virtual void vfn_0x34_006EFB70();
-	virtual bool GetBounds(cRect_006EFB70 *bounds);   // 0x38
+	virtual bool GetBoundingRect(cRect_006EFB70 *bounds);   // 0x38
 	virtual void vfn_0x3c_006EFB70();
 	virtual void vfn_0x40_006EFB70();
 	virtual void vfn_0x44_006EFB70();
@@ -127,7 +127,7 @@ public:
 	virtual void vfn_0x78_006EFB70();
 	virtual void vfn_0x7c_006EFB70();
 	virtual void vfn_0x80_006EFB70();
-	virtual int GetDevelopmentState();   // 0x84
+	virtual int GetState();   // 0x84
 	virtual void vfn_0x88_006EFB70();
 	virtual void vfn_0x8c_006EFB70();
 	virtual void vfn_0x90_006EFB70();
@@ -161,7 +161,7 @@ public:
 	virtual void vfn_0x100_006EFB70();
 	virtual void vfn_0x104_006EFB70();
 	virtual void vfn_0x108_006EFB70();
-	virtual void SetPowered(int powered);   // 0x10c
+	virtual void SetHasPower(int powered);   // 0x10c
 };
 class cISC4LotManager_006EFB70 : public cIGZUnknown
 {
@@ -272,8 +272,8 @@ public:
 	virtual void vfn_0x168_006EFB70();
 	virtual void vfn_0x16c_006EFB70();
 	virtual void vfn_0x170_006EFB70();
-	virtual int GetCellCountX();   // 0x174
-	virtual int GetCellCountZ();   // 0x178
+	virtual int CellCountX();   // 0x174
+	virtual int CellCountZ();   // 0x178
 };
 class cISC4DataView_006EFB70 : public cIGZUnknown
 {
@@ -302,7 +302,7 @@ public:
 	virtual void vfn_0x14_006EFB70();
 	virtual void vfn_0x18_006EFB70();
 	virtual void vfn_0x1c_006EFB70();
-	virtual uint32_t GetDealType();   // 0x20
+	virtual uint32_t GetType();   // 0x20
 };
 class cIGZWin : public cIGZUnknown
 {
@@ -335,9 +335,9 @@ public:
 	virtual void vfn_0x54_006EFB70();
 	virtual void vfn_0x58_006EFB70();
 	virtual void vfn_0x5c_006EFB70();
-	virtual cIGZWin *GetCurrentTool();   // 0x60
+	virtual cIGZWin *GetCurrentViewInputControl();   // 0x60
 	virtual void vfn_0x64_006EFB70();
-	virtual void RemoveCurrentTool(int flag);   // 0x68
+	virtual void RemoveCurrentViewInputControl(int flag);   // 0x68
 };
 class cISC4LotDeveloper_006EFB70 : public cIGZUnknown
 {
@@ -453,8 +453,8 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 		first.z = (cellsZ >> 16) - 1;
 		last.x = (uint16_t)cellsX;
 		last.z = (uint16_t)cellsZ;
-		int maxX = mCity->GetCellCountX() - 1;
-		int maxZ = mCity->GetCellCountZ() - 1;
+		int maxX = mCity->CellCountX() - 1;
+		int maxZ = mCity->CellCountZ() - 1;
 		if (first.x < 0)
 			first.x = 0;
 		if (first.z < 0)
@@ -523,9 +523,9 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 					lots.push_back(DAT_00b43d08_006EFB70->GetOccupantLot((*it).occupant));
 			}
 			DAT_00b43d00_006EFB70->ShowLots(1, &lots, 0, 1, 0, 0, 0, 0);
-			cIGZWin *tool = DAT_00b43dc4_006EFB70->GetCurrentTool();
+			cIGZWin *tool = DAT_00b43dc4_006EFB70->GetCurrentViewInputControl();
 			if (tool && tool->GetID() == 0x88f154fb)
-				DAT_00b43dc4_006EFB70->RemoveCurrentTool(0);
+				DAT_00b43dc4_006EFB70->RemoveCurrentViewInputControl(0);
 		}
 		break;
 	case 0x99ef1143:
@@ -544,7 +544,7 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 			cIGZUnknown *object = message->GetIGZUnknown();
 			if (object && object->QueryInterface(0x0773fef1, deal.AsPPVoid()))
 			{
-				if (deal->GetDealType() == 0x4773ffe1 || deal->GetDealType() == 0x4773ffe0)
+				if (deal->GetType() == 0x4773ffe1 || deal->GetType() == 0x4773ffe0)
 				{
 					field_0x34c = 4;
 					mGridChanged = true;
@@ -558,17 +558,17 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 			cISC4Lot_006EFB70 *lot;
 			if (message->GetIGZUnknown()->QueryInterface(0xe818fced, (void **)&lot))
 			{
-				if (lot->GetDevelopmentState() == 1)
+				if (lot->GetState() == 1)
 				{
 					cRect_006EFB70 bounds;
-					lot->GetBounds(&bounds);
+					lot->GetBoundingRect(&bounds);
 					int x = (bounds.left + bounds.right) / 2;
 					int z = (bounds.top + bounds.bottom) / 2;
 					if (IsPowered_006EFB70(x, z))
 					{
 						cISC4Lot_006EFB70 *centerLot = DAT_00b43d08_006EFB70->GetLot(x, z, 0);
 						if (centerLot)
-							centerLot->SetPowered(1);
+							centerLot->SetHasPower(1);
 					}
 				}
 				lot->Release();

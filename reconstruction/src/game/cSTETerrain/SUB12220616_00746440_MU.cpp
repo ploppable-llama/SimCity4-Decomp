@@ -89,7 +89,7 @@ public:
 	virtual void vfn_0x104_00746440();
 	virtual void vfn_0x108_00746440();
 	virtual void vfn_0x10c_00746440();
-	virtual void TerrainChanged_00746440(bool heights, bool water, const cRZRect &area, bool notify);   // +0x110, name is a guess
+	virtual void RedisplayTerrain_00746440(bool heights, bool water, const cRZRect &area, bool notify);   // +0x110, name is a guess
 	void ChangeTerrainLevel(bool raise, float amount);
 	// inferred from the repeated inlined sequences
 	void RaiseVertex_00746440(int vertex, float amount)
@@ -150,7 +150,7 @@ void cSTETerrain_00746440::ChangeTerrainLevel(bool raise, float amount)
 				LowerVertex_00746440(vertex, amount);
 		}
 	}
-	TerrainChanged_00746440(true, true, bounds, true);
+	RedisplayTerrain_00746440(true, true, bounds, true);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

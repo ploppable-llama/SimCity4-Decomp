@@ -4,7 +4,7 @@
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 struct cIGZUnknown_005D2DD0_005D2DD0 { V1 virtual void AddRef(); };
-struct cIGZCOM_005D2DD0_005D2DD0 { V1 V1 V1 virtual bool CreateInstance(unsigned clsid, unsigned iid, void **out); };
+struct cIGZCOM_005D2DD0_005D2DD0 { V1 V1 V1 virtual bool GetClassObject(unsigned clsid, unsigned iid, void **out); };
 cIGZCOM_005D2DD0_005D2DD0 *__fastcall GZCOM_005D2DD0_005D2DD0();
 struct RefC_005D2DD0_005D2DD0 {
     cIGZUnknown_005D2DD0_005D2DD0 *p;
@@ -31,7 +31,7 @@ bool C8_005D2DD0::F(cIGZUnknown_005D2DD0_005D2DD0 **out, unsigned id, unsigned c
         InstanceMap_005D2DD0_005D2DD0::iterator ii = im.find(id);
         if (ii == im.end())
         {
-            if (GZCOM_005D2DD0_005D2DD0()->CreateInstance(clsid, 0xe4fda3d4, (void **)out))
+            if (GZCOM_005D2DD0_005D2DD0()->GetClassObject(clsid, 0xe4fda3d4, (void **)out))
             {
                 RefC_005D2DD0_005D2DD0 nullRef = { 0 };
                 std::pair<InstanceMap_005D2DD0_005D2DD0::iterator, bool> r = im.insert(InstanceMap_005D2DD0_005D2DD0::value_type(id, nullRef));

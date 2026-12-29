@@ -78,7 +78,7 @@ public:
 	virtual void vfn_0x3c_00767270();
 	virtual __int64 vfn_0x40();   // 0x40
 	virtual void vfn_0x44_00767270();
-	virtual __int64 GetTotal(int kind);   // 0x48
+	virtual __int64 GetTaxIncome(int kind);   // 0x48
 	virtual void vfn_0x4c_00767270();
 	virtual void vfn_0x50_00767270();
 	virtual void vfn_0x54_00767270();
@@ -89,7 +89,7 @@ public:
 	virtual void vfn_0x68_00767270();
 	virtual void vfn_0x6c_00767270();
 	virtual void vfn_0x70_00767270();
-	virtual void GetLineItems(std::vector<cSC4BudgetLineItem_00767270> &items);   // 0x74
+	virtual void GetAllGroups(std::vector<cSC4BudgetLineItem_00767270> &items);   // 0x74
 	virtual void vfn_0x78_00767270();
 	virtual void vfn_0x7c_00767270();
 	virtual void vfn_0x80();
@@ -185,11 +185,11 @@ public:
 	virtual void vfn_0x14_00767270();
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c_00767270();
-	virtual bool IsEnabled(uint32_t id);   // 0x20
+	virtual bool IsOrdinanceOn(uint32_t id);   // 0x20
 	virtual void vfn_0x24_00767270();
 	virtual void vfn_0x28_00767270();
-	virtual uint32_t GetOrdinanceCount();   // 0x2c
-	virtual void GetOrdinanceIDs(uint32_t *ids, uint32_t *count);   // 0x30
+	virtual uint32_t GetOrdinanceAvailableCount();   // 0x2c
+	virtual void GetOrdinanceAvailableArray(uint32_t *ids, uint32_t *count);   // 0x30
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
 	virtual void vfn_0x3c_00767270();
@@ -304,24 +304,24 @@ void cSC4BudgetUIWinProc_00767270::CalculateValues()
 		total_0x48 = budgetSim->vfn_0x34();
 		// cl reorders the terms of each sum; the written orders are the ones whose evaluation order is the binary's
 		// (2 1 0 / 5 4 3 7 6 / 8 10 11 9)
-		sumLines0To2 = budgetSim->GetTotal(1) + budgetSim->GetTotal(2) + budgetSim->GetTotal(0);
+		sumLines0To2 = budgetSim->GetTaxIncome(1) + budgetSim->GetTaxIncome(2) + budgetSim->GetTaxIncome(0);
 		sumLines0To2Yearly = sumLines0To2 * 12;
-		sumLines3To7 = budgetSim->GetTotal(5) + budgetSim->GetTotal(6) + budgetSim->GetTotal(3) + budgetSim->GetTotal(7) + budgetSim->GetTotal(4);
+		sumLines3To7 = budgetSim->GetTaxIncome(5) + budgetSim->GetTaxIncome(6) + budgetSim->GetTaxIncome(3) + budgetSim->GetTaxIncome(7) + budgetSim->GetTaxIncome(4);
 		sumLines3To7Yearly = sumLines3To7 * 12;
-		sumLines8To11 = budgetSim->GetTotal(11) + budgetSim->GetTotal(10) + budgetSim->GetTotal(9) + budgetSim->GetTotal(8);
+		sumLines8To11 = budgetSim->GetTaxIncome(11) + budgetSim->GetTaxIncome(10) + budgetSim->GetTaxIncome(9) + budgetSim->GetTaxIncome(8);
 		sumLines8To11Yearly = sumLines8To11 * 12;
 
 		ordinanceIncome = 0;
 		ordinanceExpense = 0;
 		cISC4OrdinanceSimulator_00767270 *ordinances = DAT_00b43d90_00767270;
 		uint32_t count = 0;
-		count = ordinances->GetOrdinanceCount();
+		count = ordinances->GetOrdinanceAvailableCount();
 		uint32_t *ids = static_cast<uint32_t *>(FUN_005e55e0_00767270(count * sizeof(uint32_t)));
-		ordinances->GetOrdinanceIDs(ids, &count);
+		ordinances->GetOrdinanceAvailableArray(ids, &count);
 		for (uint32_t i = 0; i < count; i++)
 		{
 			int value = ordinances->GetOrdinanceByID(ids[i])->GetValue();
-			if (ordinances->IsEnabled(ids[i]))
+			if (ordinances->IsOrdinanceOn(ids[i]))
 			{
 				if (value >= 0)
 					ordinanceIncome += value;
@@ -340,7 +340,7 @@ void cSC4BudgetUIWinProc_00767270::CalculateValues()
 		deals_0x84Yearly = deals_0x84 * 12;
 
 		std::vector<cSC4BudgetLineItem_00767270> items;
-		budgetSim->GetLineItems(items);
+		budgetSim->GetAllGroups(items);
 		std::vector<cSC4BudgetLineItem_00767270>::iterator item = items.begin();
 		for (uint32_t remaining = items.size(); remaining != 0; --remaining, ++item)
 		{

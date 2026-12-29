@@ -80,7 +80,7 @@ typedef int code(...); typedef double float10;
 void  FUN_00544890(int arg1);
 undefined4 __fastcall FUN_005448d0(int *arg1, int _edx, int arg2);
 void __fastcall FUN_00544c40(int *arg1);
-char __fastcall FUN_00544da0(int *arg1);
+char __fastcall Init_00544DA0(int *arg1);
 int FUN_00544f30(...);
 void  FUN_00545130(int arg1, int arg2);
 int FUN_00545160(...);
@@ -110,8 +110,8 @@ void __fastcall FUN_005479f0(int *arg1, int _edx, undefined4 arg2, undefined4 ar
 void __fastcall FUN_00547ad0(int arg1, int _edx, int *arg2, char arg3);
 void __fastcall FUN_00547b50(int arg1, int _edx, int *arg2, char arg3);
 bool __fastcall FUN_00547bd0(int arg1, int _edx, int *arg2);
-int FUN_00547d90(...);
-char __fastcall FUN_00548dc0(int arg1, int _edx, int *arg2);
+int Shutdown_00547D90(...);
+char __fastcall DoMessage_00548DC0(int arg1, int _edx, int *arg2);
 struct A507_548 { char F_00507cd0(int *m); };
 void __fastcall FUN_00548f10(int arg1);
 int FUN_0054a2a0(...);
@@ -139,7 +139,7 @@ int FUN_00545410(...);
 int FUN_00545b10(...);
 int FUN_00545d60(...);
 int FUN_00546220(...);
-int FUN_0054d790(...);
+int Init_0054D790(...);
 int FUN_0054d820(...);
 int FUN_00550090(...);
 int FUN_00550190(...);
@@ -229,7 +229,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$00548DC0")
-char __fastcall FUN_00548dc0(int arg1, int _edx, int *arg2)
+char __fastcall DoMessage_00548DC0(int arg1, int _edx, int *arg2)
 {
     int *pi1;
     char c2;

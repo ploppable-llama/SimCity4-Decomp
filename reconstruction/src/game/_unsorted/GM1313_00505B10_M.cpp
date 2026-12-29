@@ -261,7 +261,7 @@ void __fastcall FUN_00505190(int arg1, int _edx, int arg2);
 void __fastcall FUN_005051c0(int *arg1, int _edx, int arg2);
 void __fastcall FUN_00505290(undefined4 *arg1);
 void __fastcall FUN_005052d0(undefined4 *arg1);
-int * __fastcall FUN_00505370(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6, undefined4 arg7);
+int * __fastcall CreateAutomaton_00505370(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6, undefined4 arg7);
 undefined4 __fastcall FUN_00505410(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_00505553(undefined4 arg1, undefined4 arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_005055f0(int *arg1);

@@ -7,7 +7,7 @@ void __fastcall FUN_006f7a10(int arg1, int _edx, uint arg2, uint arg3);
 void __fastcall FUN_006f7a60(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 void __fastcall FUN_006f7ab0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 undefined4  FUN_006f7b00(int *arg1, undefined4 *arg2);
-int FUN_006f7d70(...);
+int GetAutoBudget_006F7D70(...);
 void  FUN_006f7da0(int *arg1, undefined4 arg2);
 void  FUN_006f7dc0();
 int __fastcall FUN_006f7dd0(int *arg1);
@@ -27,8 +27,8 @@ int FUN_006f9730(...);
 int FUN_006f9dd0(...);
 int FUN_006f9f20(...);
 int FUN_006fa070(...);
-int FUN_006fa240(...);
-int FUN_006fa260(...);
+int GetSchoolSystemTotals_006FA240(...);
+int GetHospitalSystemTotals_006FA260(...);
 int FUN_006face0(...);
 int FUN_006fade0(...);
 int FUN_006fae50(...);
@@ -50,8 +50,8 @@ int FUN_006fd070(...);
 int FUN_006fe720(...);
 int FUN_006fe840(...);
 undefined4  FUN_006fea40();
-undefined1 __fastcall FUN_006fea50(int arg1);
-undefined1 __fastcall FUN_006fea70(int arg1);
+undefined1 __fastcall GetGlobalAutoBudgetForSchools_006FEA50(int arg1);
+undefined1 __fastcall GetGlobalAutoBudgetForHospitals_006FEA70(int arg1);
 void  FUN_006fea90();
 int FUN_00411870(...);
 int FUN_00413dd0(...);
@@ -122,13 +122,13 @@ undefined4  FUN_006fea40()
 }
 
 #pragma code_seg(".text$006FEA50")
-undefined1 __fastcall FUN_006fea50(int arg1)
+undefined1 __fastcall GetGlobalAutoBudgetForSchools_006FEA50(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x3c8);
 }
 
 #pragma code_seg(".text$006FEA70")
-undefined1 __fastcall FUN_006fea70(int arg1)
+undefined1 __fastcall GetGlobalAutoBudgetForHospitals_006FEA70(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x3c9);
 }

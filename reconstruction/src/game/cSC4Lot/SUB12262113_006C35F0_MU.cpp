@@ -31,7 +31,7 @@ public:
 	virtual bool GetFloat32(float *value);
 	virtual bool GetFloat64_006C35F0(double *value);
 	virtual bool GetRZString_006C35F0(void *value);
-	virtual bool GetGZString_006C35F0(void *value);
+	virtual bool GetGZStr_006C35F0(void *value);
 	virtual bool GetGZSerializable_006C35F0(void *value);
 	virtual bool GetVoid_006C35F0(void *data, uint32_t size);
 	virtual bool GetError();
@@ -61,7 +61,7 @@ public:
 	virtual void vfn_0xcc_006C35F0(); virtual void vfn_0xd0_006C35F0(); virtual void vfn_0xd4_006C35F0(); virtual void vfn_0xd8_006C35F0(); virtual void vfn_0xdc_006C35F0(); virtual void vfn_0xe0_006C35F0();
 	virtual void vfn_0xe4_006C35F0(); virtual void vfn_0xe8_006C35F0(); virtual void vfn_0xec_006C35F0(); virtual void vfn_0xf0_006C35F0(); virtual void vfn_0xf4_006C35F0(); virtual void vfn_0xf8_006C35F0();
 	virtual void vfn_0xfc_006C35F0(); virtual void vfn_0x100_006C35F0(); virtual void vfn_0x104_006C35F0(); virtual void vfn_0x108_006C35F0();
-	virtual void SetHistorical_006C35F0(bool historical);
+	virtual void SetHasPower_006C35F0(bool historical);
 	virtual void vfn_0x110_006C35F0();
 	virtual void vfn_0x114_006C35F0(bool value);
 };
@@ -224,7 +224,7 @@ char cSC4Lot_006C35F0::Read(cIGZIStream_006C35F0 *stream)
 		ReadBool_006C35F0(stream, &value);
 		SetFlag8_006C35F0(value);
 		ReadBool_006C35F0(stream, &value);
-		SetHistorical_006C35F0(value);
+		SetHasPower_006C35F0(value);
 		ReadBool_006C35F0(stream, &value);
 		vfn_0xb0_006C35F0(value);
 	}

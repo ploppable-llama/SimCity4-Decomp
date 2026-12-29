@@ -31,7 +31,7 @@ struct cSC4AudioAmbienceLayer_004E9C10 {
 };
 struct AudioSettings_004E9C10 { char pad_0x0[4]; bool ambienceEnabled; char pad_0x5[3]; int ambienceVolume; };
 // TODO(layout): only the slot of the settings getter (+0x98) is known
-struct cISC4App_004E9C10 { V16 V16 V4 V1 V1 virtual AudioSettings_004E9C10* GetAudioSettings(); };
+struct cISC4App_004E9C10 { V16 V16 V4 V1 V1 virtual AudioSettings_004E9C10* GetPreferences(); };
 extern cISC4App_004E9C10* DAT_00b43c94_004E9C10;
 struct LayerRef_004E9C10 { cSC4AudioAmbienceLayer_004E9C10* p; LayerRef_004E9C10(cSC4AudioAmbienceLayer_004E9C10* q) : p(q) {} };
 inline void* operator new(unsigned int, LayerRef_004E9C10* p) { return p; }
@@ -58,8 +58,8 @@ void cSC4AudioAmbienceManager_004E9C10::_CreateAmbienceLayersFromExemplarIds()
             layer->AddRef();
         if (layer->Init())
         {
-            if (DAT_00b43c94_004E9C10->GetAudioSettings()->ambienceEnabled)
-                layer->SetScoreMasterVolume(DAT_00b43c94_004E9C10->GetAudioSettings()->ambienceVolume);
+            if (DAT_00b43c94_004E9C10->GetPreferences()->ambienceEnabled)
+                layer->SetScoreMasterVolume(DAT_00b43c94_004E9C10->GetPreferences()->ambienceVolume);
             else
                 layer->SetScoreMasterVolume(0);
             layer->AddRef();

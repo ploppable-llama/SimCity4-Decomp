@@ -158,7 +158,7 @@ public:
 	virtual void vfn_0x44_00770740();
 	virtual void vfn_0x48_00770740();
 	virtual void vfn_0x4c_00770740();
-	virtual bool HasMessages();   // 0x50
+	virtual bool IsActive();   // 0x50
 };
 class cSC4MySimWinProc_00770740
 {
@@ -279,7 +279,7 @@ void cSC4MySimWinProc_00770740::updateBodyTextCtrl()
 		textCtrl->Clear();
 		textCtrl->BeginUpdate(0x14416264);
 		cISC4MySim_00770740 *sim = sims[currentSim];
-		if (sim && sim->HasMessages())
+		if (sim && sim->IsActive())
 		{
 			for (std::list<cISC4AdviceMessage_00770740 *>::iterator it = messages.begin(), last = messages.end(); it != last; ++it)
 			{

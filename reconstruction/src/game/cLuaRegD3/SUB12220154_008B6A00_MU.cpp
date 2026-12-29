@@ -86,8 +86,8 @@ template <> struct Fill<0> {};
 class cSCLua_008B6A00 : public Fill<4>
 {
 public:
-	virtual lua_State_008B6A00 *GetState_008B6A00() = 0;      // 4
-	virtual sDbgCtx_008B6A00 *GetCtx_008B6A00() = 0;          // 5
+	virtual lua_State_008B6A00 *GetContext_008B6A00() = 0;      // 4
+	virtual sDbgCtx_008B6A00 *GetUserContext_008B6A00() = 0;          // 5
 	virtual void s6_008B6A00() = 0; virtual void s7_008B6A00() = 0; virtual void s8_008B6A00() = 0; virtual void s9_008B6A00() = 0;
 	virtual int V10_008B6A00() = 0;
 	virtual void s11_008B6A00() = 0; virtual void s12_008B6A00() = 0; virtual void s13_008B6A00() = 0;
@@ -111,14 +111,14 @@ public:
 	virtual void s53_008B6A00() = 0;
 	virtual void PushLightUserData(void *p) = 0;                   // 54
 	virtual void *NewUserData_008B6A00(unsigned sz) = 0;                    // 55
-	virtual void NewTable_008B6A00() = 0;                                   // 56
+	virtual void PushNewTable_008B6A00() = 0;                                   // 56
 	virtual void s57_008B6A00() = 0;
 	virtual void RawGet(int idx) = 0;                              // 58
 	virtual void s59_008B6A00() = 0; virtual void s60_008B6A00() = 0; virtual void s61_008B6A00() = 0; virtual void s62_008B6A00() = 0;
 	virtual void s63_008B6A00() = 0; virtual void s64_008B6A00() = 0;
 	virtual void RawSet(int idx) = 0;                              // 65
 	virtual void s66_008B6A00() = 0; virtual void s67_008B6A00() = 0;
-	virtual void SetMetatable_008B6A00(int idx) = 0;                        // 68
+	virtual void SetMetaTable_008B6A00(int idx) = 0;                        // 68
 };
 
 struct sCommandEntry_008B6A00 { int key; cRZString a; cRZString b; sCommandEntry_008B6A00(); sCommandEntry_008B6A00(const sCommandEntry_008B6A00 &o); };

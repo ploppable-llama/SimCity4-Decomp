@@ -8,12 +8,12 @@ struct sCellRect { int left, top, right, bottom; };
 struct cISC4NetworkOccupant
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual bool HasAnyNetworkFlag(uint32_t flags);     // +0x20
-	virtual bool HasNetworkFlag(uint32_t flags);        // +0x24
+	virtual bool HasNetworkFlag(uint32_t flags);     // +0x20
+	virtual bool HasAnyNetworkFlag(uint32_t flags);        // +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual uint32_t GetNetworkFlags();                 // +0x30
+	virtual uint32_t GetNetworkFlag();                 // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual uint32_t GetEdgeFlags(int networkType);     // +0x98
+	virtual uint32_t GetEdgeTypesFlag(int networkType);     // +0x98
 };
 // One object of a lot configuration (0x34 bytes).
 struct sLotObject
@@ -31,11 +31,11 @@ struct cISC4LotConfiguration
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void GetSize(int *width, int *depth);       // +0x1c
-	virtual float GetMaxSlope();                        // +0x20
+	virtual float GetMaximumSlope();                        // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual bool IsPlopped();                           // +0x38
+	virtual bool IsCompatibleWithWater();                           // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual const std::vector<sLotObject> *GetObjects();   // +0x5c
+	virtual const std::vector<sLotObject> *GetLotConfigurationObjectArray();   // +0x5c
 };
 struct cISC4TerrainSlope
 {
@@ -115,7 +115,7 @@ void __cdecl GetNetworkPiece(cISC4LotConfiguration *lot, const sLotObject *objec
 int cSC4ZoneDeveloper::CanCreatePloppedLot(sCellRect cells, int rotation, cISC4LotConfiguration *lot)
 {
 	int result = 8;
-	bool plopped = lot->IsPlopped();
+	bool plopped = lot->IsCompatibleWithWater();
 	if (plopped)
 	{
 		result = CheckPlacement(cells, rotation, lot);
@@ -123,7 +123,7 @@ int cSC4ZoneDeveloper::CanCreatePloppedLot(sCellRect cells, int rotation, cISC4L
 			return result;
 	}
 	float slope = terrain->GetSlope(&cells, plopped);
-	if (lot->GetMaxSlope() < slope)
+	if (lot->GetMaximumSlope() < slope)
 		return 4;
 	for (int x = cells.left; x <= cells.right; ++x)
 	{
@@ -141,11 +141,11 @@ int cSC4ZoneDeveloper::CanCreatePloppedLot(sCellRect cells, int rotation, cISC4L
 				cISC4NetworkOccupant *network = GetNetworkAt(x, z, 0x1f4f);
 				if (network)
 				{
-					if (network->HasAnyNetworkFlag(0x200000))
+					if (network->HasNetworkFlag(0x200000))
 						cellResult = 3;
 					else
 					{
-						const std::vector<sLotObject> &objects = *lot->GetObjects();
+						const std::vector<sLotObject> &objects = *lot->GetLotConfigurationObjectArray();
 						cellResult = 3;
 						for (std::vector<sLotObject>::const_iterator it = objects.begin(), last = objects.end(); it != last; ++it)
 						{
@@ -156,9 +156,9 @@ int cSC4ZoneDeveloper::CanCreatePloppedLot(sCellRect cells, int rotation, cISC4L
 								GetNetworkPiece(lot, &*it, (const sCellPoint *)&cells, rotation, &pieceX, &pieceZ, &edges, &outerEdges, &networkType);
 								if (pieceX == x && pieceZ == z)
 								{
-									if ((network->GetNetworkFlags() & 0x1fff) != kNetworkFlagOfType[networkType])
+									if ((network->GetNetworkFlag() & 0x1fff) != kNetworkFlagOfType[networkType])
 										break;
-									uint32_t existingEdges = network->GetEdgeFlags(networkType);
+									uint32_t existingEdges = network->GetEdgeTypesFlag(networkType);
 									if (EdgeFlagsAreCompatible(edges, existingEdges) && EdgeFlagsAreCompatible(existingEdges, outerEdges))
 										cellResult = 8;
 								}
@@ -181,7 +181,7 @@ int cSC4ZoneDeveloper::CanCreatePloppedLot(sCellRect cells, int rotation, cISC4L
 	}
 	if (result == 8)
 	{
-		const std::vector<sLotObject> &objects = *lot->GetObjects();
+		const std::vector<sLotObject> &objects = *lot->GetLotConfigurationObjectArray();
 		for (std::vector<sLotObject>::const_iterator it = objects.begin(), last = objects.end(); it != last; ++it)
 		{
 			if (it->kind == 7)
@@ -201,7 +201,7 @@ int cSC4ZoneDeveloper::CanCreatePloppedLot(sCellRect cells, int rotation, cISC4L
 						if (networks & 0x1f4f)
 							networks = 0x1f4f;
 						cISC4NetworkOccupant *network = GetNetworkAt(x, z, networks);
-						if (network && network->HasNetworkFlag(0x600000))
+						if (network && network->HasAnyNetworkFlag(0x600000))
 						{
 							if (result > 3)
 								result = 3;

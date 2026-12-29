@@ -48,7 +48,7 @@ public:
 	SLOT_005DCCF0(a4)
 	virtual void LoadIdentity();                                                   // +0xa8
 	SLOT_005DCCF0(ac) SLOT_005DCCF0(b0)
-	virtual void Enable(int capability);                                           // +0xb4
+	virtual void Disable(int capability);                                           // +0xb4
 };
 class SC4DrawContext_005DCCF0
 {
@@ -134,7 +134,7 @@ void SC4RenderRegionBorderMasks_005DCCF0()
 	context->mDriver->LoadIdentity();
 	context->mDriver->MatrixMode(0);
 	context->mDriver->LoadIdentity();
-	context->mDriver->Enable(4);
+	context->mDriver->Disable(4);
 	vertices[0].x = -1.0f;
 	vertices[0].y = -1.0f;
 	vertices[0].z = 0.97759944f;

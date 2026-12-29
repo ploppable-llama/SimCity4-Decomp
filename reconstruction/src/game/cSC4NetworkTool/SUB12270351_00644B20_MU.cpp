@@ -13,7 +13,7 @@ struct cISTETerrain_00644B20 {
     virtual void vfn_0x00_00644B20(); virtual void vfn_0x04_00644B20(); virtual void vfn_0x08_00644B20(); virtual void vfn_0x0c_00644B20();
     virtual void vfn_0x10_00644B20(); virtual void vfn_0x14_00644B20(); virtual void vfn_0x18_00644B20(); virtual void vfn_0x1c_00644B20();
     virtual void vfn_0x20_00644B20(); virtual void vfn_0x24_00644B20(); virtual void vfn_0x28_00644B20(); virtual void vfn_0x2c_00644B20();
-    virtual float GetVertexHeight(unsigned long vertex);   // 0x30
+    virtual float GetAltitude(unsigned long vertex);   // 0x30
 };
 struct VertexHeightMap_00644B20 { bool GetHeight(unsigned long vertex, float* height); };
 struct HeightRange_00644B20 { float low, high; };   // same struct as in the integrated solver methods 0x0065EFA0, 0x0065F180 and 0x0065FA10
@@ -98,7 +98,7 @@ bool cSC4NetworkTool_00644B20::CanTilesBeSupportedOnTerrain(int networkType)
             float h;
             if (!vertexHeights.GetHeight(v, &h))
                 h = cell->heights[i];
-            float t = terrain->GetVertexHeight(v);
+            float t = terrain->GetAltitude(v);
             if (solvedVertices.find(v) == solvedVertices.end())
                 solver.AddVertexToSolve(v, t);
             if (fixedVertices.find(v) != fixedVertices.end())
@@ -159,7 +159,7 @@ bool cSC4NetworkTool_00644B20::CanTilesBeSupportedOnTerrain(int networkType)
         unsigned long v = *f;
         if (solvedVertices.find(v) == solvedVertices.end())
         {
-            float t = terrain->GetVertexHeight(v);
+            float t = terrain->GetAltitude(v);
             solver.AddVertexToSolve(*f, t);
             solver.InsertFixedVertex(*f, t);
         }

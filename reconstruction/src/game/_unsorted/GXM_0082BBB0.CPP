@@ -275,8 +275,8 @@ undefined4 * __fastcall FUN_0082b7d0(undefined4 *param_1, int _edx, byte param_2
 int  FUN_0082b820(...);
 undefined4 __fastcall FUN_0082b850(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4 __fastcall FUN_0082b890(int *param_1, int _edx, int param_2, undefined4 *param_3);
-undefined4  FUN_0082b980(undefined4 param_1, undefined4 *param_2, int *param_3);
-void __fastcall FUN_0082bbb0(int param_1);
+undefined4  CreatePrivateBuffer_0082B980(undefined4 param_1, undefined4 *param_2, int *param_3);
+void __fastcall FlushBufferCaches_0082BBB0(int param_1);
 undefined4 * __fastcall FUN_0082bbf0(undefined4 *param_1);
 void  FUN_0082bc60(...);
 uint FUN_00449500(...);
@@ -338,7 +338,7 @@ struct V5_0082BBB0 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0082BBB0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$0082BBB0")
-void __fastcall FUN_0082bbb0(int param_1)
+void __fastcall FlushBufferCaches_0082BBB0(int param_1)
 {
 
   undefined4 *puVar1;

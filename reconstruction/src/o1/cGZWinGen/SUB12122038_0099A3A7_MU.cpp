@@ -6,7 +6,7 @@ class cIGZCursorManager
 {
 public:
 	virtual void c0_0099A3A7(); virtual void c1_0099A3A7(); virtual void c2_0099A3A7(); virtual void c3_0099A3A7(); virtual void c4_0099A3A7(); virtual void c5_0099A3A7(); virtual void c6_0099A3A7(); virtual void c7_0099A3A7(); virtual void c8_0099A3A7();
-	virtual cIGZCursor *GetSystemCursor(uint32_t id);   // +0x24
+	virtual cIGZCursor *GetCursor(uint32_t id);   // +0x24
 };
 struct WinA_0099A3A7
 {
@@ -54,36 +54,36 @@ bool WinA_0099A3A7::GZOnMouseMove(int x, int y, uint32_t flags)
 				switch (hit)
 				{
 				case 1:
-					cur = cm->GetSystemCursor(1);
+					cur = cm->GetCursor(1);
 					break;
 				case 6:
 				case 9:
-					cur = cm->GetSystemCursor(9);
+					cur = cm->GetCursor(9);
 					if (!cur)
-						cur = cm->GetSystemCursor(0x11);
+						cur = cm->GetCursor(0x11);
 					break;
 				case 7:
 				case 8:
-					cur = cm->GetSystemCursor(7);
+					cur = cm->GetCursor(7);
 					if (!cur)
-						cur = cm->GetSystemCursor(0x11);
+						cur = cm->GetCursor(0x11);
 					break;
 				case 4:
 				case 5:
-					cur = cm->GetSystemCursor(8);
+					cur = cm->GetCursor(8);
 					if (!cur)
-						cur = cm->GetSystemCursor(0x11);
+						cur = cm->GetCursor(0x11);
 					break;
 				case 2:
 				case 3:
-					cur = cm->GetSystemCursor(10);
+					cur = cm->GetCursor(10);
 					if (!cur)
-						cur = cm->GetSystemCursor(0x11);
+						cur = cm->GetCursor(0x11);
 					break;
 				default:
 					cur = defaultCursor;
 					if (!cur)
-						cur = cm->GetSystemCursor(1);
+						cur = cm->GetCursor(1);
 					break;
 				}
 				if (cur)

@@ -17,18 +17,18 @@ class cISC4LineItem_006DF0D0
 public:
 	virtual void vfn_0x00_006DF0D0(); virtual void vfn_0x04_006DF0D0(); virtual void vfn_0x08_006DF0D0(); virtual void vfn_0x0c_006DF0D0();
 	virtual void vfn_0x10_006DF0D0(); virtual void vfn_0x14_006DF0D0(); virtual void vfn_0x18_006DF0D0();
-	virtual void SetBudgetKey(uint32_t department, uint32_t lineItem);   // +0x1c
+	virtual void SetName(uint32_t department, uint32_t lineItem);   // +0x1c
 };
 class cISC4DepartmentBudget_006DF0D0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_006DF0D0(); virtual void vfn_0x10_006DF0D0();
-	virtual void SetName(uint32_t group, uint32_t instance);   // +0x14
+	virtual void SetDepartmentName(uint32_t group, uint32_t instance);   // +0x14
 	virtual void vfn_0x18_006DF0D0(); virtual void vfn_0x1c_006DF0D0(); virtual void vfn_0x20_006DF0D0(); virtual void vfn_0x24_006DF0D0();
 	virtual void vfn_0x28_006DF0D0(); virtual void vfn_0x2c_006DF0D0(); virtual void vfn_0x30_006DF0D0();
-	virtual void SetFunding(void *funding);   // +0x34
+	virtual void SetMaxAllowedFundingPercentage(void *funding);   // +0x34
 	virtual void vfn_0x38_006DF0D0(); virtual void vfn_0x3c_006DF0D0(); virtual void vfn_0x40_006DF0D0();
-	virtual cISC4LineItem_006DF0D0 *AddLineItem(uint32_t id, int kind);   // +0x44
+	virtual cISC4LineItem_006DF0D0 *CreateLineItem(uint32_t id, int kind);   // +0x44
 	virtual void vfn_0x48_006DF0D0();
 	virtual void vfn_0x4c(int value);   // +0x4c
 };
@@ -41,7 +41,7 @@ public:
 	virtual void vfn_0x3c_006DF0D0(); virtual void vfn_0x40_006DF0D0(); virtual void vfn_0x44_006DF0D0(); virtual void vfn_0x48_006DF0D0();
 	virtual void vfn_0x4c(); virtual void vfn_0x50_006DF0D0(); virtual void vfn_0x54_006DF0D0(); virtual void vfn_0x58_006DF0D0();
 	virtual void vfn_0x5c_006DF0D0(); virtual void vfn_0x60_006DF0D0();
-	virtual cISC4DepartmentBudget_006DF0D0 *CreateDepartment(uint32_t id, uint32_t group);   // +0x64
+	virtual cISC4DepartmentBudget_006DF0D0 *CreateDepartmentBudget(uint32_t id, uint32_t group);   // +0x64
 	virtual void vfn_0x68_006DF0D0(); virtual void vfn_0x6c();
 	virtual cISC4DepartmentBudget_006DF0D0 *GetDepartment_006DF0D0(uint32_t id);   // +0x70
 };
@@ -74,17 +74,17 @@ public:
 	virtual void vfn_0x14c_006DF0D0(); virtual void vfn_0x150_006DF0D0(); virtual void vfn_0x154_006DF0D0(); virtual void vfn_0x158_006DF0D0();
 	virtual void vfn_0x15c_006DF0D0(); virtual void vfn_0x160_006DF0D0(); virtual void vfn_0x164_006DF0D0(); virtual void vfn_0x168_006DF0D0();
 	virtual void vfn_0x16c_006DF0D0(); virtual void vfn_0x170_006DF0D0();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
 class cISC4SimGrid_006DF0D0 : public cIGZUnknown
 {
 public:
 	virtual bool Init();   // +0x0c
 	virtual void vfn_0x10_006DF0D0(); virtual void vfn_0x14_006DF0D0();
-	virtual void SetID(uint32_t id);   // +0x18
+	virtual void SetInstanceID(uint32_t id);   // +0x18
 	virtual void vfn_0x1c_006DF0D0(); virtual void vfn_0x20_006DF0D0();
-	virtual void SetResolution(int cells);   // +0x24
+	virtual void SetTractSize(int cells);   // +0x24
 	virtual void vfn_0x28_006DF0D0(); virtual void vfn_0x2c_006DF0D0(); virtual void vfn_0x30_006DF0D0(); virtual void vfn_0x34_006DF0D0();
 	virtual void vfn_0x38_006DF0D0(); virtual void vfn_0x3c_006DF0D0(); virtual void vfn_0x40_006DF0D0(); virtual void vfn_0x44_006DF0D0();
 	virtual void vfn_0x48_006DF0D0(); virtual void vfn_0x4c(); virtual void vfn_0x50_006DF0D0(); virtual void vfn_0x54_006DF0D0();
@@ -284,10 +284,10 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 		}
 		if (!department)
 		{
-			department = gBudgetSimulator_006DF0D0->CreateDepartment(0xaa4014b4, 0x4a357eaf);
-			department->SetName(0x6a3ff01c, 0x2a4937d3);
-			department->SetFunding(funding);
-			department->AddLineItem(2, 0)->SetBudgetKey(0x6a3ff01c, 0x8a75f61e);
+			department = gBudgetSimulator_006DF0D0->CreateDepartmentBudget(0xaa4014b4, 0x4a357eaf);
+			department->SetDepartmentName(0x6a3ff01c, 0x2a4937d3);
+			department->SetMaxAllowedFundingPercentage(funding);
+			department->CreateLineItem(2, 0)->SetName(0x6a3ff01c, 0x8a75f61e);
 		}
 		else
 			department->vfn_0x4c(1);
@@ -300,8 +300,8 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 			grid1 = reinterpret_cast<cISC4SimGrid_006DF0D0 *>(new cSC4SimGrid_006DF0D0);
 			grid1->AddRef();
 			grid1->Init();
-			grid1->SetResolution(1);
-			grid1->SetID(0x49d5bb8c);
+			grid1->SetTractSize(1);
+			grid1->SetInstanceID(0x49d5bb8c);
 			grid1->vfn_0x6c(0);
 		}
 		if (!grid2)
@@ -309,12 +309,12 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 			grid2 = reinterpret_cast<cISC4SimGrid_006DF0D0 *>(new cSC4SimGrid_006DF0D0);
 			grid2->AddRef();
 			grid2->Init();
-			grid2->SetResolution(1);
-			grid2->SetID(0x49d5bba1);
+			grid2->SetTractSize(1);
+			grid2->SetInstanceID(0x49d5bba1);
 			grid2->vfn_0x6c(0);
 		}
-		cellCountX = city->GetCellCountX();
-		cellCountZ = city->GetCellCountZ();
+		cellCountX = city->CellCountX();
+		cellCountZ = city->CellCountZ();
 		cellCountMax = std::max<int>(cellCountX, cellCountZ);
 		if (!cellMap)
 			cellMap = static_cast<uint8_t *>(AllocateObject_006DF0D0(cellCountX * cellCountZ));
@@ -324,7 +324,7 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 		SetIdentityBits_006DF0D0(cellBits, cellCountMax);
 		if (!cellIterator)
 			cellIterator = new cCellIterator_006DF0D0;
-		cellIterator->SetArea(cCellRect_006DF0D0(0, 0, city->GetCellCountX() - 1, city->GetCellCountZ() - 1));
+		cellIterator->SetArea(cCellRect_006DF0D0(0, 0, city->CellCountX() - 1, city->CellCountZ() - 1));
 		field_0xc0 = 0;
 		field_0xc4 = true;
 		return true;

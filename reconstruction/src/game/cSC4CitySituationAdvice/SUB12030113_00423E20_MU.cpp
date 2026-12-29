@@ -26,9 +26,9 @@ void FUN_0090cf63_00423E20(void*);
 extern Lua_00423E20* DAT_00b43ce8_00423E20;
 extern char DAT_00a80810_00423E20;
 #define F_00423E20(o) ((char*)this + (o))
-struct Adv_00423E20 { void FUN_00423e20(); };
+struct Adv_00423E20 { void UpdateSituationFields(); };
 #pragma code_seg(".text$00423E20")
-void Adv_00423E20::FUN_00423e20()
+void Adv_00423E20::UpdateSituationFields()
 {
     Lua_00423E20* L = DAT_00b43ce8_00423E20;
     if (L != 0 && *(int*)F_00423E20(0x198) != -2)

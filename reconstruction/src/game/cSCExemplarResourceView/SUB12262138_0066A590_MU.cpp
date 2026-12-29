@@ -178,7 +178,7 @@ public:
 	virtual void vfn_0x8c_0066A590(); virtual void vfn_0x90_0066A590(); virtual void vfn_0x94_0066A590(); virtual void vfn_0x98_0066A590();
 	virtual void vfn_0x9c_0066A590(); virtual void vfn_0xa0_0066A590(); virtual void vfn_0xa4_0066A590(); virtual void vfn_0xa8_0066A590();
 	virtual void vfn_0xac_0066A590();
-	virtual void ShowMessageBox(const cIGZString &text, const cIGZString &title, int a, int b, int c);   // +0xb0
+	virtual void GZMsgBox(const cIGZString &text, const cIGZString &title, int a, int b, int c);   // +0xb0
 };
 class cSCExemplarResourceView_0066A590 {
 public:
@@ -222,7 +222,7 @@ public:
 	virtual void vfn_0x23c_0066A590(); virtual void vfn_0x240_0066A590(); virtual void vfn_0x244_0066A590(); virtual void vfn_0x248_0066A590();
 	virtual void vfn_0x24c_0066A590(); virtual void vfn_0x250_0066A590(); virtual void vfn_0x254_0066A590(); virtual void vfn_0x258_0066A590();
 	virtual void vfn_0x25c_0066A590(); virtual void vfn_0x260_0066A590(); virtual void vfn_0x264_0066A590(); virtual void vfn_0x268_0066A590();
-	virtual void Refresh_0066A590(bool redraw);                            // +0x26c
+	virtual void updateView_0066A590(bool redraw);                            // +0x26c
 	void editProperty();
 private:
 	bool editProperty(cISCProperty_0066A590 *property);                    // 0x006692E0
@@ -288,7 +288,7 @@ void cSCExemplarResourceView_0066A590::editProperty()
 				else
 				{
 					cRZString text("You cannot edit this property because it is inherited from a cohort and is not local to this object.\rYou may go edit the cohort, or create a new property here with the same name to override it.\rCohort properties are indicated by the letter 'C' following their name.");
-					mWinMgr->ShowMessageBox(text, cRZString("Cohort property"), 0, 1, 0);
+					mWinMgr->GZMsgBox(text, cRZString("Cohort property"), 0, 1, 0);
 				}
 				property->Release();
 			}
@@ -308,7 +308,7 @@ void cSCExemplarResourceView_0066A590::editProperty()
 	if (changed)
 	{
 		mIsModified = true;
-		Refresh_0066A590(true);
+		updateView_0066A590(true);
 	}
 }
 #pragma code_seg()

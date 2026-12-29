@@ -57,7 +57,7 @@ struct cSC4NetworkLotManager_0060F5F0 {
     virtual void vfn_0x10_0060F5F0(); virtual void vfn_0x14_0060F5F0(); virtual void vfn_0x18_0060F5F0(); virtual void vfn_0x1c_0060F5F0();
     virtual void vfn_0x20_0060F5F0(); virtual void vfn_0x24_0060F5F0(); virtual void vfn_0x28_0060F5F0(); virtual void vfn_0x2c_0060F5F0();
     virtual void vfn_0x30_0060F5F0(); virtual void vfn_0x34_0060F5F0();
-    virtual void AddLotConfiguration_0060F5F0(cSC4LotConfiguration_0060F5F0 *lot, void *resource);    // +0x38
+    virtual void WriteLotConfiguration_0060F5F0(cSC4LotConfiguration_0060F5F0 *lot, void *resource);    // +0x38
     bool ReadLotConfiguration(PropertyHolder_0060F5F0 *props, cSC4LotConfiguration_0060F5F0 *lot);
 };
 #pragma code_seg(".text$0060F5F0")
@@ -120,7 +120,7 @@ bool cSC4NetworkLotManager_0060F5F0::ReadLotConfiguration(PropertyHolder_0060F5F
     {
         void *resource;
         DAT_00b43ca8_0060F5F0->vfn_0x80(ResourceKey_0060F5F0(0x6534284a, 0x89ac5643, lot->GetInstance()), &resource);
-        AddLotConfiguration_0060F5F0(lot, resource);
+        WriteLotConfiguration_0060F5F0(lot, resource);
     }
     lot->vfn_0x08();
     return true;

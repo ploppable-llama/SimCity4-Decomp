@@ -123,7 +123,7 @@ public:
 	virtual void vfn_0xcc_009AC519();
 	virtual void vfn_0xd0_009AC519();
 	virtual void vfn_0xd4_009AC519();
-	virtual bool IsValidCell_009AC519(int32_t row, int32_t col);   // +0xd8
+	virtual bool IsCellWithinBounds_009AC519(int32_t row, int32_t col);   // +0xd8
 
 	bool SetCellFormat(int32_t row, int32_t col, const cGridFormatBase_009AC519 &format);
 	void RequestRedraw_009AC519();   // 0x009A5FAA
@@ -193,7 +193,7 @@ bool cGZWinGrid_009AC519::SetCellFormat(int32_t row, int32_t col, const cGridFor
 		}
 		return true;
 	}
-	if (IsValidCell_009AC519(row, col))
+	if (IsCellWithinBounds_009AC519(row, col))
 	{
 		if (cells.Lookup(row, col, reinterpret_cast<void ***>(&cell)) && cell)
 		{

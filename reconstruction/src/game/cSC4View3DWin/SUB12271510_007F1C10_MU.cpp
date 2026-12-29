@@ -130,7 +130,7 @@ public:
 	virtual void vfn_0xe8_007F1C10(); virtual void vfn_0xec_007F1C10(); virtual void vfn_0xf0_007F1C10(); virtual void vfn_0xf4_007F1C10(); virtual void vfn_0xf8_007F1C10(); virtual void vfn_0xfc_007F1C10();
 	virtual void vfn_0x100_007F1C10(); virtual void vfn_0x104_007F1C10(); virtual void vfn_0x108_007F1C10(); virtual void vfn_0x10c_007F1C10(); virtual void vfn_0x110_007F1C10(); virtual void vfn_0x114_007F1C10();
 	virtual void vfn_0x118_007F1C10(); virtual void vfn_0x11c_007F1C10(); virtual void vfn_0x120_007F1C10();
-	virtual const uint32_t *RefUint32() const;       // +0x124
+	virtual const uint32_t *AsUint32() const;       // +0x124
 };
 class cIGZCommandParameterSet_007F1C10 : public cIGZUnknown
 {
@@ -994,7 +994,7 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 		break;
 	case 0xec3e82f8:
 	{
-		uint32_t item = *input->GetParameter(0)->RefUint32();
+		uint32_t item = *input->GetParameter(0)->AsUint32();
 		if (item)
 			InvokeCatalogItemCommand_007F1C10(0x6a2b245f, item, 0);
 		break;

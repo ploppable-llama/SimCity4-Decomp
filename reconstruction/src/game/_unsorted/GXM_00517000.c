@@ -262,7 +262,7 @@ void __fastcall FUN_00516b40(int *param_1);
 void __fastcall FUN_00516c40(int param_1, int _edx, undefined4 *param_2);
 void __fastcall FUN_00516ec0(int *param_1, int _edx, undefined4 *param_2);
 undefined1 __fastcall FUN_00517000(int param_1);
-undefined4 __fastcall FUN_00517060(int *param_1, int _edx, int *param_2);
+undefined4 __fastcall AddControllers_00517060(int *param_1, int _edx, int *param_2);
 bool __fastcall FUN_005174d0(int param_1, int _edx, int *param_2);
 undefined1  FUN_00517880(int *param_1);
 void __fastcall FUN_00517a90(int *param_1, int _edx, int *param_2);

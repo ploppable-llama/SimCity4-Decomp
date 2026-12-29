@@ -53,15 +53,15 @@ struct cGZDate_006D0520 : cRZDate_006D0520, cIGZDate_006D0520
 struct cISC4NeighborDeal_006D0520 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006D0520(); virtual void vfn_0x10_006D0520(); virtual void vfn_0x14_006D0520(); virtual void vfn_0x18_006D0520(); virtual void vfn_0x1c_006D0520(); virtual void vfn_0x20_006D0520(); virtual void vfn_0x24_006D0520(); virtual void vfn_0x28_006D0520();
-	virtual void SetNeighbor(uint32_t cityId);              // +0x2c
+	virtual void SetAmount(uint32_t cityId);              // +0x2c
 	virtual void vfn_0x30_006D0520(); virtual void vfn_0x34_006D0520(); virtual void vfn_0x38_006D0520(); virtual void vfn_0x3c_006D0520(); virtual void vfn_0x40_006D0520(); virtual void vfn_0x44_006D0520(); virtual void vfn_0x48_006D0520(); virtual void vfn_0x4c_006D0520(); virtual void vfn_0x50_006D0520(); virtual void vfn_0x54_006D0520(); virtual void vfn_0x58_006D0520(); virtual void vfn_0x5c_006D0520(); virtual void vfn_0x60_006D0520();
 	virtual void SetStartDate(const cIGZDate_006D0520 &date);        // +0x64
 	virtual void vfn_0x68_006D0520();
-	virtual void SetEndDate(const cIGZDate_006D0520 &date);          // +0x6c
+	virtual void SetExpirationDate(const cIGZDate_006D0520 &date);          // +0x6c
 	virtual void vfn_0x70_006D0520();
-	virtual void SetLastUpdateDate(const cIGZDate_006D0520 &date);   // +0x74
+	virtual void SetCurrentDate(const cIGZDate_006D0520 &date);   // +0x74
 	virtual void vfn_0x78_006D0520(); virtual void vfn_0x7c_006D0520(); virtual void vfn_0x80_006D0520(); virtual void vfn_0x84_006D0520(); virtual void vfn_0x88_006D0520(); virtual void vfn_0x8c_006D0520(); virtual void vfn_0x90_006D0520();
-	virtual void SetFlag(uint32_t flag, bool value);        // +0x94
+	virtual void SetFlags(uint32_t flag, bool value);        // +0x94
 };
 typedef std::list<cRZAutoRefCount<cISC4NeighborDeal_006D0520>, DealAlloc_006D0520<cRZAutoRefCount<cISC4NeighborDeal_006D0520> > > DealList_006D0520;
 struct cISCPropertyHolder_006D0520;
@@ -83,7 +83,7 @@ struct cSC4NeighborsSimulator_006D0520
 	virtual void vfn_0x00_006D0520(); virtual void vfn_0x04_006D0520(); virtual void vfn_0x08_006D0520(); virtual void vfn_0x0c_006D0520(); virtual void vfn_0x10_006D0520(); virtual void vfn_0x14_006D0520(); virtual void vfn_0x18_006D0520(); virtual void vfn_0x1c_006D0520(); virtual void vfn_0x20_006D0520(); virtual void vfn_0x24_006D0520(); virtual void vfn_0x28_006D0520(); virtual void vfn_0x2c_006D0520(); virtual void vfn_0x30_006D0520(); virtual void vfn_0x34_006D0520(); virtual void vfn_0x38_006D0520(); virtual void vfn_0x3c_006D0520(); virtual void vfn_0x40_006D0520(); virtual void vfn_0x44_006D0520(); virtual void vfn_0x48_006D0520(); virtual void vfn_0x4c_006D0520(); virtual void vfn_0x50_006D0520(); virtual void vfn_0x54_006D0520(); virtual void vfn_0x58_006D0520(); virtual void vfn_0x5c_006D0520();
 	virtual bool ProposeDeal_006D0520(uint32_t dealType, uint32_t amount, cISC4NeighborDeal_006D0520 **deal);   // +0x60
 	virtual void vfn_0x64_006D0520(); virtual void vfn_0x68_006D0520(); virtual void vfn_0x6c_006D0520(); virtual void vfn_0x70_006D0520(); virtual void vfn_0x74_006D0520(); virtual void vfn_0x78_006D0520(); virtual void vfn_0x7c_006D0520(); virtual void vfn_0x80_006D0520(); virtual void vfn_0x84_006D0520(); virtual void vfn_0x88_006D0520(); virtual void vfn_0x8c_006D0520(); virtual void vfn_0x90_006D0520();
-	virtual cSC4NeighborEngine_006D0520 *GetEngine_006D0520();   // +0x94
+	virtual cSC4NeighborEngine_006D0520 *GetTuningExemplar_006D0520();   // +0x94
 	char pad_0x04[0x1c];
 	DealList_006D0520 deals;                            // +0x20
 	bool CreateDealProposition(uint32_t dealType, uint32_t cityId, uint32_t amount, DealList_006D0520 &proposals, bool isActive);
@@ -96,13 +96,13 @@ bool cSC4NeighborsSimulator_006D0520::CreateDealProposition(uint32_t dealType, u
 	{
 		if (isActive)
 		{
-			deal->SetFlag(0x80, false);
+			deal->SetFlags(0x80, false);
 			deals.push_back(deal);
 		}
-		deal->SetNeighbor(cityId);
+		deal->SetAmount(cityId);
 		float years = 1.0f;
 		float maxYears = 5.0f;
-		cISCPropertyHolder_006D0520 *properties = GetEngine_006D0520()->AsPropertyHolder();
+		cISCPropertyHolder_006D0520 *properties = GetTuningExemplar_006D0520()->AsPropertyHolder();
 		GetPropertyValue_006D0520(properties, 0xaa46934b, years);
 		GetPropertyValue_006D0520(properties, 0xea46934f, maxYears);
 		if (years > maxYears)
@@ -111,9 +111,9 @@ bool cSC4NeighborsSimulator_006D0520::CreateDealProposition(uint32_t dealType, u
 		years = (float)random.RandomDoubleRangeUniform(years, maxYears + 0.001);
 		cGZDate_006D0520 startDate_006D0520(*gSimulator_006D0520->GetSimDate());
 		cGZDate_006D0520 endDate_006D0520(startDate_006D0520.DayNumber() + RoundToInt_006D0520(years) * 365);
-		deal->SetLastUpdateDate(startDate_006D0520);
+		deal->SetCurrentDate(startDate_006D0520);
 		deal->SetStartDate(startDate_006D0520);
-		deal->SetEndDate(endDate_006D0520);
+		deal->SetExpirationDate(endDate_006D0520);
 		proposals.push_back(deal);
 		return true;
 	}

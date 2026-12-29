@@ -31,10 +31,10 @@ extern "C" void* __cdecl memset(void*, int, unsigned);
 struct Itf724_0061B510 { V4 V4 virtual void f8(void*); };
 struct NetOcc724_0061B510 {
     V16 V4 V1 V1 V1 virtual unsigned f23_0061B510();
-    Path724_0061B510* FUN_0061b510();
+    Path724_0061B510* GetPathInfo();
 };
 #pragma code_seg(".text$0061B510")
-Path724_0061B510* NetOcc724_0061B510::FUN_0061b510()
+Path724_0061B510* NetOcc724_0061B510::GetPathInfo()
 {
     if (F724_0061B510(this, Path724_0061B510*, 0x140) == 0)
     {

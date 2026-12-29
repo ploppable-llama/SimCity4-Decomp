@@ -18,7 +18,7 @@ struct VS3o : Fill<3> { virtual void *s3() = 0; };
 struct Obj
 { char pad_0x0[0x4]; uint32_t f_0x4; char pad_0x8[0x10]; Obj * f_0x18; char pad_0x1c[0x8]; char f_0x24; 
 	Obj *f99B485(uint32_t);
-	void f99B4B8(int, int, int, int);
+	void SetArea(int, int, int, int);
 	bool f99B50F(uint32_t, bool);
 	bool f99B5BF(uint32_t, bool);
 	Obj *f99B6A5();

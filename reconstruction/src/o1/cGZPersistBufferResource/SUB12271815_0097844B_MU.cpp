@@ -16,8 +16,8 @@ public:
 	virtual void vfn_0x60();	virtual void vfn_0x64();	virtual void vfn_0x68();	virtual void vfn_0x6c();
 	virtual void vfn_0x70();	virtual void vfn_0x74();	virtual void vfn_0x78();	virtual void vfn_0x7c();
 	virtual void vfn_0x80();	virtual void vfn_0x84();
-	virtual uint8_t *GetBits();   // +0x88
-	virtual int32_t GetPitch();   // +0x8c
+	virtual uint8_t *GetColorSurfaceBits();   // +0x88
+	virtual int32_t GetColorSurfaceStride();   // +0x8c
 };
 
 extern "C" void *__cdecl MemSet32(void *dst, uint32_t value, uint32_t count);   // 0x00910003, count in 32-bit units
@@ -50,8 +50,8 @@ private:
 #pragma code_seg(".text$0097844B")
 bool cGZPersistBufferResource_0097844B::translate_ARGB8_to_ARGB4_dither(int32_t width, int32_t height, const uint8_t *src, uint32_t srcPitch)
 {
-	uint32_t pitch = static_cast<uint32_t>(mpBuffer->GetPitch()) >> 1;
-	uint16_t *dst = reinterpret_cast<uint16_t *>(mpBuffer->GetBits());
+	uint32_t pitch = static_cast<uint32_t>(mpBuffer->GetColorSurfaceStride()) >> 1;
+	uint16_t *dst = reinterpret_cast<uint16_t *>(mpBuffer->GetColorSurfaceBits());
 	uint32_t errorCount = width * 2 + 4;
 	mErrors.resize(errorCount);
 	MemSet32(mErrors.begin(), 0, errorCount);

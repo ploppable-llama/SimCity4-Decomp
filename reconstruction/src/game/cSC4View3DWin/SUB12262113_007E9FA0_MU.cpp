@@ -75,7 +75,7 @@ public:
 	virtual void vfn_0x20_007E9FA0();
 	virtual void vfn_0x24_007E9FA0();
 	virtual void vfn_0x28_007E9FA0();
-	virtual cIGZWin_007E9FA0_007E9FA0 *GetMainWindow();   // 0x2c
+	virtual cIGZWin_007E9FA0_007E9FA0 *GetParentWin();   // 0x2c
 };
 class cIGZWinMgr_007E9FA0_007E9FA0 : public cIGZUnknown
 {
@@ -110,7 +110,7 @@ public:
 	virtual void vfn_0x78_007E9FA0();
 	virtual void vfn_0x7c_007E9FA0();
 	virtual void vfn_0x80_007E9FA0();
-	virtual void GetCursorPosition(int *x, int *y);   // 0x84
+	virtual void GetCursorScreenPosition(int *x, int *y);   // 0x84
 };
 cIGZWinMgr_007E9FA0_007E9FA0 *GetWindowManager_00913C46_007E9FA0();
 cIGZWin_007E9FA0_007E9FA0 *GetWindowAt_0078D720_007E9FA0(cIGZWin_007E9FA0_007E9FA0 *window, int x, int y);
@@ -126,7 +126,7 @@ public:
 	virtual void vfn_0x20_007E9FA0();
 	virtual void vfn_0x24_007E9FA0();
 	virtual void vfn_0x28_007E9FA0();
-	virtual void GetResourceKey(cGZPersistResourceKey_007E9FA0_007E9FA0 *key);   // 0x2c
+	virtual void GetKey(cGZPersistResourceKey_007E9FA0_007E9FA0 *key);   // 0x2c
 };
 struct sCatalogItem_007E9FA0_007E9FA0
 {
@@ -212,7 +212,7 @@ public:
 	virtual void vfn_0x4c_007E9FA0();
 	virtual void vfn_0x50_007E9FA0();
 	virtual void vfn_0x54_007E9FA0();
-	virtual bool IsEstablished();   // 0x58
+	virtual bool GetEstablished();   // 0x58
 	virtual void vfn_0x5c_007E9FA0();
 	virtual void vfn_0x60_007E9FA0();
 	virtual void vfn_0x64_007E9FA0();
@@ -239,7 +239,7 @@ public:
 	virtual void vfn_0xb8_007E9FA0();
 	virtual void vfn_0xbc_007E9FA0();
 	virtual void vfn_0xc0_007E9FA0();
-	virtual cISC4BuildingTool_007E9FA0_007E9FA0 *GetBuildingTool();   // 0xc4
+	virtual cISC4BuildingTool_007E9FA0_007E9FA0 *GetCitySituationManager();   // 0xc4
 };
 extern cISC4City_007E9FA0_007E9FA0 *DAT_00b43cec_007E9FA0;
 extern cISC4Simulator_007E9FA0_007E9FA0 *DAT_00b43d44_007E9FA0;
@@ -271,7 +271,7 @@ public:
 	virtual void vfn_0x58_007E9FA0();
 	virtual void vfn_0x5c_007E9FA0();
 	virtual void vfn_0x60_007E9FA0();
-	virtual void SetCurrentTool_007E9FA0(cISC4ViewInputControl_007E9FA0_007E9FA0 *tool_007E9FA0, int unknown);   // 0x64
+	virtual void SetCurrentViewInputControl_007E9FA0(cISC4ViewInputControl_007E9FA0_007E9FA0 *tool_007E9FA0, int unknown);   // 0x64
 	virtual void vfn_0x68_007E9FA0();
 	virtual void vfn_0x6c_007E9FA0();
 	virtual void vfn_0x70_007E9FA0();
@@ -346,7 +346,7 @@ void cSC4View3DWin_007E9FA0_007E9FA0::InvokeCatalogItemCommand(uint32_t command,
 					cGZPersistResourceKey_007E9FA0_007E9FA0 key;
 					if (it->exemplar)
 					{
-						it->exemplar->GetResourceKey(&key);
+						it->exemplar->GetKey(&key);
 						if (key.instance == item)
 						{
 							building = it->building;
@@ -359,7 +359,7 @@ void cSC4View3DWin_007E9FA0_007E9FA0::InvokeCatalogItemCommand(uint32_t command,
 		if (building)
 		{
 			vfn_0xf0_007E9FA0();
-			cISC4BuildingTool_007E9FA0_007E9FA0 *tool_007E9FA0 = DAT_00b43cec_007E9FA0->GetBuildingTool();
+			cISC4BuildingTool_007E9FA0_007E9FA0 *tool_007E9FA0 = DAT_00b43cec_007E9FA0->GetCitySituationManager();
 			if (tool_007E9FA0)
 				tool_007E9FA0->Select(building, 1, 1);
 		}
@@ -375,14 +375,14 @@ void cSC4View3DWin_007E9FA0_007E9FA0::InvokeCatalogItemCommand(uint32_t command,
 	case 0x4a2b2466:
 		if (closeMenu)
 			vfn_0xf0_007E9FA0();
-		if (DAT_00b43cec_007E9FA0->IsEstablished() && item < 0x10)
+		if (DAT_00b43cec_007E9FA0->GetEstablished() && item < 0x10)
 			InvokeZoneCommand_007E6DA0_007E9FA0(item);
 		break;
 
 	case 0x4a2b2467:
 		if (closeMenu)
 			vfn_0xf0_007E9FA0();
-		if (DAT_00b43cec_007E9FA0->IsEstablished())
+		if (DAT_00b43cec_007E9FA0->GetEstablished())
 		{
 			cRZAutoRefCount<cISC4ViewInputControl_007E9FA0_007E9FA0> tool_007E9FA0;
 			switch (item)
@@ -406,7 +406,7 @@ void cSC4View3DWin_007E9FA0_007E9FA0::InvokeCatalogItemCommand(uint32_t command,
 				break;
 			}
 			if (tool_007E9FA0)
-				SetCurrentTool_007E9FA0(tool_007E9FA0, 2);
+				SetCurrentViewInputControl_007E9FA0(tool_007E9FA0, 2);
 		}
 		break;
 
@@ -419,13 +419,13 @@ void cSC4View3DWin_007E9FA0_007E9FA0::InvokeCatalogItemCommand(uint32_t command,
 	case 0x6a2b245f:
 		if (closeMenu)
 			vfn_0xf0_007E9FA0();
-		if (DAT_00b43cec_007E9FA0->IsEstablished())
+		if (DAT_00b43cec_007E9FA0->GetEstablished())
 		{
 			cRZAutoRefCount<cISC4ViewInputControl_007E9FA0_007E9FA0> tool_007E9FA0(new cSC4ViewInputControlPlaceLot_007E9FA0_007E9FA0(0, item, 0, 0));
-			SetCurrentTool_007E9FA0(tool_007E9FA0, 2);
+			SetCurrentViewInputControl_007E9FA0(tool_007E9FA0, 2);
 			int x, y;
-			GetWindowManager_00913C46_007E9FA0()->GetCursorPosition(&x, &y);
-			if (GetWindowAt_0078D720_007E9FA0(GetMainWindow(), x, y) == this)
+			GetWindowManager_00913C46_007E9FA0()->GetCursorScreenPosition(&x, &y);
+			if (GetWindowAt_0078D720_007E9FA0(GetParentWin(), x, y) == this)
 				tool_007E9FA0->OnMouseMove(x, y, 0);
 		}
 		break;
@@ -441,7 +441,7 @@ void cSC4View3DWin_007E9FA0_007E9FA0::InvokeCatalogItemCommand(uint32_t command,
 		if (closeMenu)
 			vfn_0xf0_007E9FA0();
 		cRZAutoRefCount<cISC4ViewInputControl_007E9FA0_007E9FA0> tool_007E9FA0(new cSC4ViewInputControlFlora_007E9FA0_007E9FA0(item));
-		SetCurrentTool_007E9FA0(tool_007E9FA0, 2);
+		SetCurrentViewInputControl_007E9FA0(tool_007E9FA0, 2);
 		break;
 	}
 	}

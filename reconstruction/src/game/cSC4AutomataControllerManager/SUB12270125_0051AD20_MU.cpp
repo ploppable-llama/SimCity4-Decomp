@@ -114,7 +114,7 @@ public:
 	virtual void vfn_0x10_0051AD20(); virtual void vfn_0x14_0051AD20(); virtual void vfn_0x18_0051AD20(); virtual void vfn_0x1c_0051AD20();
 	virtual void vfn_0x20_0051AD20(); virtual void vfn_0x24_0051AD20(); virtual void vfn_0x28_0051AD20(); virtual void vfn_0x2c_0051AD20();
 	virtual void vfn_0x30_0051AD20(); virtual void vfn_0x34_0051AD20();
-	virtual cISC4OccupantType_0051AD20 *GetOccupantType(cISC4Occupant_0051AD20 *occupant);   // +0x38
+	virtual cISC4OccupantType_0051AD20 *GetOccupantLot(cISC4Occupant_0051AD20 *occupant);   // +0x38
 };
 
 class cISC4City_0051AD20
@@ -208,14 +208,14 @@ cSC4AutomataController_0051AD20 *cSC4AutomataControllerManager_0051AD20::AddCont
 	{
 		if (!(controllerTemplate->flags & 0x40))
 		{
-			cISC4OccupantType_0051AD20 *type = occupant ? occupantManager->GetOccupantType(occupant) : 0;
+			cISC4OccupantType_0051AD20 *type = occupant ? occupantManager->GetOccupantLot(occupant) : 0;
 			if (type)
 			{
 				ControllerMap_0051AD20::iterator group;
 				for (group = controllers.begin(); group != controllers.end(); ++group)
 				{
 					cISC4Occupant_0051AD20 *other = (*group).first;
-					if ((other ? occupantManager->GetOccupantType(other) : 0) == type)
+					if ((other ? occupantManager->GetOccupantLot(other) : 0) == type)
 					{
 						ControllerList_0051AD20 &list = (*group).second;
 						for (ControllerList_0051AD20::iterator it = list.begin(); it != list.end(); ++it)

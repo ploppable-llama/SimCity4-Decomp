@@ -22,7 +22,7 @@ public:
 	virtual bool ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t, int32_t) = 0;
 	virtual bool DrawBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t xDest, int32_t yDest) = 0;
 	virtual uint32_t Unknown08(uint32_t) = 0;
-	virtual bool IsNVidiaGeForce() = 0;
+	virtual bool CanDoPartialRegionWrites() = 0;
 	virtual bool Unknown10() = 0;
 };
 using nSGLGL::cIGZGSnapshotExtension;
@@ -374,9 +374,9 @@ public:
 	virtual bool ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t, int32_t);
 	virtual bool DrawBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t width, int32_t height, int32_t xDest, int32_t yDest);
 	virtual uint32_t Unknown08(uint32_t);
-	virtual bool IsNVidiaGeForce();
+	virtual bool CanDoPartialRegionWrites();
 	virtual bool Unknown10();
-	virtual bool Snapshot(int32_t x, int32_t y, int32_t width, int32_t height, void *out);
+	virtual bool CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, void *out);
 	virtual void EnableLighting(bool enable);
 	virtual void EnableLight(uint32_t light, bool enable);
 	virtual void LightModelAmbient(float r, float g, float b, float a);

@@ -55,7 +55,7 @@ public:
 	VFN4(0x0) VFN4(0x1) VFN4(0x2) VFN4(0x3) VFN4(0x4) VFN4(0x5) VFN4(0x6) VFN4(0x7) VFN4(0x8)
 	virtual bool PickTerrain(int screenX, int screenY, cS3DVector3 *position, bool allowOutside);   // +0x90
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
-	virtual void SetCursor(unsigned int cursorId);        // +0xa4
+	virtual void ClearCursorText(unsigned int cursorId);        // +0xa4
 };
 class cISC4City
 {
@@ -171,7 +171,7 @@ bool cSC4ViewInputControlPlayerDrive::OnMouseMove(int screenX, int screenY, unsi
 		else
 		{
 			mHoverOccupant.Clear();
-			mView->SetCursor(0xab73510c);
+			mView->ClearCursorText(0xab73510c);
 		}
 	}
 	return true;

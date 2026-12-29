@@ -17,7 +17,7 @@ struct cIGZPersistResourceManager_7DB6A0_007DB450 : cIGZUnknown_7DB6A0_007DB450 
 struct cISCPropertyHolder_7DB6A0_007DB450;
 struct cISCResExemplar_7DB6A0_007DB450 : cIGZUnknown_7DB6A0_007DB450 {
     virtual void v0c_007DB450(); virtual void v10_007DB450(); virtual void v14_007DB450(); virtual void v18_007DB450();
-    virtual cISCPropertyHolder_7DB6A0_007DB450* AsPropertyHolder();
+    virtual cISCPropertyHolder_7DB6A0_007DB450* AsISCPropertyHolder();
 };
 struct cIGZMessageTarget2_7DB6A0_007DB450;
 struct cIGZMessageServer2_7DB6A0_007DB450 : cIGZUnknown_7DB6A0_007DB450 {
@@ -144,7 +144,7 @@ bool cSC4LightingManager_7DB6A0_007DB450::Init()
     mHighQuality = gRenderer_7DB6A0_007DB450->GetCaps(0xc) >= 2;
     cISCResExemplar_7DB6A0_007DB450* res = 0;
     if (gResMan_7DB6A0_007DB450->GetResource(cGZPersistResourceKey_7DB6A0_007DB450(0x6534284a, 0xa9189cf0, 1), 0xa52160f5, (void**)&res, 0, 0)) {
-        cISCPropertyHolder_7DB6A0_007DB450* p = res->AsPropertyHolder();
+        cISCPropertyHolder_7DB6A0_007DB450* p = res->AsISCPropertyHolder();
         cISCPropertyHolder_7DB6A0_007DB450* old = mProps;
         if (p != old) {
             if (p)

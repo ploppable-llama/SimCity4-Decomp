@@ -78,15 +78,15 @@ public:
 	virtual bool Open(uint32_t access, uint32_t creation, uint32_t sharing) = 0;
 	virtual bool IsOpen() = 0;
 	virtual bool Close() = 0;
-	virtual uint32_t GetPosition_0091CBB3() = 0;   // (names of 06..27 inferred from use)
-	virtual uint32_t GetSize() = 0;
+	virtual uint32_t Position_0091CBB3() = 0;   // (names of 06..27 inferred from use)
+	virtual uint32_t Length() = 0;
 	virtual void Unused08() = 0;   virtual void Unused09() = 0;
-	virtual void Unused10() = 0;   virtual bool SeekRelative_0091CBB3(int offset) = 0;
-	virtual uint32_t SetPosition(uint32_t position) = 0;   virtual void Unused13() = 0;
+	virtual void Unused10() = 0;   virtual bool SeekToRelativePosition_0091CBB3(int offset) = 0;
+	virtual uint32_t SeekToPosition(uint32_t position) = 0;   virtual void Unused13() = 0;
 	virtual bool Read(void *buffer, uint32_t size) = 0;   virtual void Unused15() = 0;
 	virtual bool Write(const void *buffer, uint32_t size) = 0;   virtual void Unused17() = 0;
 	virtual void Unused18() = 0;   virtual void Unused19() = 0;
-	virtual void Unused20() = 0;   virtual bool RetryOpen_0091CBB3() = 0;
+	virtual void Unused20() = 0;   virtual bool Exists_0091CBB3() = 0;
 	virtual void Unused22() = 0;   virtual void Unused23() = 0;
 	virtual void Unused24() = 0;   virtual void Unused25() = 0;
 	virtual void Unused26() = 0;   virtual void Unused27() = 0;
@@ -155,25 +155,25 @@ public:
 	virtual cIGZFile *GetFile_0091CBB3() const;              // (0x009DB800, shared)
 	virtual bool SetFile_0091CBB3(cIGZFile *file);
 	virtual bool Close();
-	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool GetInt_0091CBB3(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t GetBinary_0091CBB3(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary_0091CBB3(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool SetString_0091CBB3(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool SetInt_0091CBB3(const cRZString &section, const cRZString &key, int value);
-	virtual bool SetBinary_0091CBB3(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadNumber_0091CBB3(const cRZString &section, const cRZString &key, int *value);
+	virtual uint32_t ReadBinaryEntry_0091CBB3(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry_0091CBB3(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual bool WriteEntry_0091CBB3(const cRZString &section, const cRZString &key, const cRZString &value);
+	virtual bool WriteNumber_0091CBB3(const cRZString &section, const cRZString &key, int value);
+	virtual bool WriteBinaryEntry_0091CBB3(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
 	virtual void Method13_0091CBB3();   // 0x0091D91C
 	virtual bool EnumSections_0091CBB3(void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
-	virtual bool HasSection_0091CBB3(const cIGZString &section);
-	virtual bool SetFlag18_0091CBB3(bool value);
-	virtual bool Load(bool create);   // 0x0091DB73
+	virtual bool SectionExists_0091CBB3(const cIGZString &section);
+	virtual bool SetLeaveFileOpenBetweenOperations_0091CBB3(bool value);
+	virtual bool LoadSectionNames(bool create);   // 0x0091DB73
 	virtual bool GetFileLine_0091CBB3(cRZString &line);
 	virtual bool Open(bool forWriting);
 
 	__forceinline bool SeekToSection_0091CBB3(const cRZString &name)
 	{
 		void *node = sections.find(name);
-		if (node != sections.header && file->SetPosition(*(uint32_t *)((char *)node + 0x24)) < file->GetSize())
+		if (node != sections.header && file->SeekToPosition(*(uint32_t *)((char *)node + 0x24)) < file->Length())
 			return true;
 		return false;
 	}
@@ -189,9 +189,9 @@ protected:
 };
 
 #pragma code_seg(".text$0091CBB3")
-bool cRZIniFile_0091CBB3::GetString(const cRZString &section, const cRZString &key, cRZString &value)
+bool cRZIniFile_0091CBB3::ReadEntry(const cRZString &section, const cRZString &key, cRZString &value)
 {
-	if (!dirty && !Load(false))
+	if (!dirty && !LoadSectionNames(false))
 	{
 		if (!flag18)
 			Close();

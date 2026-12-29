@@ -146,7 +146,7 @@ public:
 	virtual void *GetFile_00890FC4() const;
 	virtual bool SetFile_00890FC4(void *file);
 	virtual bool Close();
-	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
 private:
 	char data[0x3c - 4];
 };
@@ -293,11 +293,11 @@ bool cGZFileSystem_00890FC4::ValidateCDPath()
 			if (!section.empty())
 			{
 				cRZIniFile_00890FC4 ini_00890FC4(iniPath_00890FC4);
-				if (ini_00890FC4.GetString(section, "App", value))
+				if (ini_00890FC4.ReadEntry(section, "App", value))
 					cdAppDir = cdDrive + value;
-				if (ini_00890FC4.GetString(section, "Data", value))
+				if (ini_00890FC4.ReadEntry(section, "Data", value))
 					cdDataDir = cdDrive + value;
-				if (ini_00890FC4.GetString(section, "PlugIn", value))
+				if (ini_00890FC4.ReadEntry(section, "PlugIn", value))
 					cdPlugDir = cdDrive + value;
 				return true;
 			}

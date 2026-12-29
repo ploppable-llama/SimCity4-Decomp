@@ -143,9 +143,9 @@ public:
 	virtual void vfn_0x00_00417AF0(); virtual void vfn_0x04_00417AF0(); virtual void vfn_0x08_00417AF0(); virtual void vfn_0x0C_00417AF0();
 	virtual void vfn_0x10_00417AF0(); virtual void vfn_0x14_00417AF0(); virtual void vfn_0x18_00417AF0(); virtual void vfn_0x1C_00417AF0();
 	virtual void vfn_0x20_00417AF0();
-	virtual uint32_t InitialCost();   // +0x24
+	virtual uint32_t GetData1();   // +0x24
 	virtual void vfn_0x28_00417AF0();
-	virtual uint32_t MonthlyCost();   // +0x2C
+	virtual uint32_t GetData2();   // +0x2C
 };
 
 class cISC4Advice_00417AF0
@@ -168,7 +168,7 @@ class cISC4Advisor_00417AF0
 public:
 	virtual void vfn_0x00_00417AF0(); virtual void vfn_0x04_00417AF0(); virtual void vfn_0x08_00417AF0(); virtual void vfn_0x0C_00417AF0();
 	virtual void vfn_0x10_00417AF0(); virtual void vfn_0x14_00417AF0(); virtual void vfn_0x18_00417AF0(); virtual void vfn_0x1C_00417AF0();
-	virtual cIGZString *GetName();   // +0x20
+	virtual cIGZString *GetPersonalName();   // +0x20
 };
 
 class cISC4AdvisorSystem_00417AF0
@@ -499,7 +499,7 @@ bool ResolveAdviceToken_00417AF0(const cIGZString &token, cIGZString &result, vo
 			{
 				cIGZTextRenderer_00417AF0 *renderer = GetTextService_00417AF0()->GetRenderer(0x68963c4c);
 				cTextArea_00417AF0 area(0, 0, 200, renderer->GetLineHeight());
-				cRZString advisorName_00417AF0(*advisor->GetName());
+				cRZString advisorName_00417AF0(*advisor->GetPersonalName());
 				renderer->FitText(advisorName_00417AF0, GetTextService_00417AF0()->GetStyle(0x5377be31), area, 0);
 				result.Copy(advisorName_00417AF0);
 				resolved = true;
@@ -512,7 +512,7 @@ bool ResolveAdviceToken_00417AF0(const cIGZString &token, cIGZString &result, vo
 		{
 			if (cISC4AdviceSubject_00417AF0 *building = advice->GetEventSubject())
 			{
-				uint32_t cost = name.IsEqual(&kTokenBuildingInitialCost_00417AF0, false) ? building->InitialCost() : building->MonthlyCost();
+				uint32_t cost = name.IsEqual(&kTokenBuildingInitialCost_00417AF0, false) ? building->GetData1() : building->GetData2();
 				MakeMoneyString_00417AF0(cost, result);
 				resolved = true;
 			}

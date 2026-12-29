@@ -21,10 +21,10 @@ extern Ent_007770B0 DAT_00ab52a4[][3];
 extern void* PTR_FUN_00a80810_007770B0;
 void* __cdecl FUN_0090cf54_007770B0(uint);
 void __cdecl FUN_0090cf63_007770B0(void*);
-struct Prog_007770B0 { char pad_0xad[0x10]; AutoRef_007770B0 r10; AutoRef_007770B0 r14; char FUN_007770b0(Msg_007770B0* m); };
+struct Prog_007770B0 { char pad_0xad[0x10]; AutoRef_007770B0 r10; AutoRef_007770B0 r14; char DoMessage(Msg_007770B0* m); };
 char __cdecl FUN_005dda40_007770B0(RZStr_007770B0*, AutoRef_007770B0*, AutoRef_007770B0*, int, int);
 #pragma code_seg(".text$007770B0")
-char Prog_007770B0::FUN_007770b0(Msg_007770B0* m)
+char Prog_007770B0::DoMessage(Msg_007770B0* m)
 {
     if (m->GetType() != 0x26d31ec0)
     {

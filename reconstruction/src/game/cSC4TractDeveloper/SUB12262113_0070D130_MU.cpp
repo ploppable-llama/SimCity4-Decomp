@@ -132,14 +132,14 @@ public:
 	virtual void vfn_0x44_0070D130();
 	virtual cISC4GrowthDemand_0070D130 *GetGrowthDemand();   // 0x48
 };
-class cISC424HourClock_0070D130 : public cIGZUnknown
+class cISC4Simulator_0070D130 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0070D130();
 	virtual void vfn_0x10_0070D130();
 	virtual void vfn_0x14_0070D130();
 	virtual void vfn_0x18_0070D130();
-	virtual const cIGZDate_0070D130 *GetDate();   // 0x1c
+	virtual const cIGZDate_0070D130 *GetSimDate();   // 0x1c
 };
 class cISC4LotManager_0070D130 : public cIGZUnknown
 {
@@ -191,7 +191,7 @@ public:
 	virtual void vfn_0xbc_0070D130();
 	virtual uint16_t GetLotCount();   // 0xc0
 };
-extern cISC424HourClock_0070D130 *DAT_00b43d5c_0070D130;
+extern cISC4Simulator_0070D130 *DAT_00b43d5c_0070D130;
 extern cISC4LotManager_0070D130 *DAT_00b43d68_0070D130;
 
 class cISC4Lot_0070D130;
@@ -311,7 +311,7 @@ uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profil
 	mChanged = false;
 	{
 		// own block: the date shares its stack slot with the fill vector below
-		cRZDate_0070D130 today_0070D130(*DAT_00b43d5c_0070D130->GetDate());
+		cRZDate_0070D130 today_0070D130(*DAT_00b43d5c_0070D130->GetSimDate());
 		mAttemptDate = today_0070D130.dateCode;
 	}
 	mAttemptType = type;

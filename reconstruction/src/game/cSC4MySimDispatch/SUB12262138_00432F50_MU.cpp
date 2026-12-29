@@ -237,13 +237,13 @@ public:
 	virtual void vfn_0x168_00432F50();
 	virtual void vfn_0x16c_00432F50();
 	virtual void vfn_0x170_00432F50();
-	virtual int GetCellCountX();   // 0x174
-	virtual int GetCellCountZ();   // 0x178
+	virtual int CellCountX();   // 0x174
+	virtual int CellCountZ();   // 0x178
 	virtual void vfn_0x17c_00432F50();
 	virtual void vfn_0x180_00432F50();
 	virtual void vfn_0x184_00432F50();
 	virtual void vfn_0x188_00432F50();
-	virtual bool IsCellInCity(int cellX_00432F50, int cellZ_00432F50);   // 0x18c
+	virtual bool CellIsInBounds(int cellX_00432F50, int cellZ_00432F50);   // 0x18c
 };
 class cISC4CellPicker_00432F50 : public cIGZUnknown
 {
@@ -388,7 +388,7 @@ bool cSC4MySimDispatch_00432F50::ValidateCommuteLocation(cLocation_00432F50 &loc
 		cISC4City_00432F50 *city = DAT_00b43cec_00432F50;
 		int cellX_00432F50, cellZ_00432F50;
 		picker->GetSelectedCell(&cellX_00432F50, &cellZ_00432F50);
-		if (!city->IsCellInCity(cellX_00432F50, cellZ_00432F50))
+		if (!city->CellIsInBounds(cellX_00432F50, cellZ_00432F50))
 		{
 			cISC4NeighborConnection_00432F50 *connection = DAT_00b43d8c_00432F50->GetConnectionAt(cellX_00432F50, cellZ_00432F50);
 			if (!connection)
@@ -397,10 +397,10 @@ bool cSC4MySimDispatch_00432F50::ValidateCommuteLocation(cLocation_00432F50 &loc
 				cellX_00432F50 = 0;
 			if (cellZ_00432F50 < 0)
 				cellZ_00432F50 = 0;
-			if (cellX_00432F50 >= city->GetCellCountX())
-				cellX_00432F50 = city->GetCellCountX() - 1;
-			if (cellZ_00432F50 >= city->GetCellCountZ())
-				cellZ_00432F50 = city->GetCellCountZ() - 1;
+			if (cellX_00432F50 >= city->CellCountX())
+				cellX_00432F50 = city->CellCountX() - 1;
+			if (cellZ_00432F50 >= city->CellCountZ())
+				cellZ_00432F50 = city->CellCountZ() - 1;
 			location.inCity = false;
 			location.occupant = 0;
 			location.SetCell(cellX_00432F50, cellZ_00432F50);

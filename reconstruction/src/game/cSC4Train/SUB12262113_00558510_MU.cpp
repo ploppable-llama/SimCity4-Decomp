@@ -56,32 +56,32 @@ public:
 	V4 V4 V4 V1
 	virtual void Remove(int);                                                   // +0x34
 	V1 V1
-	virtual void SetPosition_00558510(const cS3DVector3_00558510 &position, const cS3DVector3_00558510 &direction);   // +0x40
+	virtual void MoveTo_00558510(const cS3DVector3_00558510 &position, const cS3DVector3_00558510 &direction);   // +0x40
 	virtual float GetRadius_00558510();                                                  // +0x44
 	V4 V4 V4
-	virtual void SetFlag(int flag, int on);                                     // +0x78
-	virtual bool HasFlag_00558510(int flag);                                             // +0x7c
+	virtual void SetAutomataFlag(int flag, int on);                                     // +0x78
+	virtual bool CheckAutomataFlag_00558510(int flag);                                             // +0x7c
 	V1 V1
-	virtual float GetSpeed_00558510();                                                   // +0x88
+	virtual float GetCurrentSpeed_00558510();                                                   // +0x88
 	V1
 	virtual void SetSpeed_00558510(float speed);                                         // +0x90
 	V16 V16 V4 V4 V1 V1
-	virtual void HandleArrival_00558510();                                               // +0x13c
+	virtual void HandleReachedRouteDestination_00558510();                                               // +0x13c
 	V4 V4
-	virtual bool IsAtStation_00558510();                                                 // +0x160
+	virtual bool GetSpecialRouteFlag_00558510();                                                 // +0x160
 	V4 V4 V4 V1
-	virtual void SetState_00558510(int state, int arg);                                  // +0x198
+	virtual void SendCallbackMessage_00558510(int state, int arg);                                  // +0x198
 	V16 V4 V1 V1
-	virtual float GetSpeedFactor_00558510();                                             // +0x1f4
+	virtual float GetSpeedModifier_00558510();                                             // +0x1f4
 	V4 V1 V1 V1
-	virtual bool AdvanceAlongPath_00558510(float distance, const cS3DVector3_00558510 &from, cS3DVector3_00558510 &to, int &segment,
+	virtual bool InterpolateAlongPath_00558510(float distance, const cS3DVector3_00558510 &from, cS3DVector3_00558510 &to, int &segment,
 		cPathPoints_00558510 *path, float &remaining);                                   // +0x214
 	V16 V1
-	virtual float GetMaximumStep_00558510();                                             // +0x25c
+	virtual float GetSafeDistance_00558510();                                             // +0x25c
 	V4 V4 V1
 	virtual void vfn_0x284_00558510();
 	V16 V4
-	virtual void GetRearPosition_00558510(const cS3DVector3_00558510 &front, cS3DVector3_00558510 &rear, float length, cS3DVector3_00558510 &rearDirection);   // +0x2d8
+	virtual void FindBackPosition_00558510(const cS3DVector3_00558510 &front, cS3DVector3_00558510 &rear, float length, cS3DVector3_00558510 &rearDirection);   // +0x2d8
 
 	bool DoPathTick(float elapsed);
 
@@ -115,16 +115,16 @@ bool cSC4Train_00558510::DoPathTick(float elapsed)
 {
 	bool result = true;
 	DAT_00b43cec_00558510->GetAutomataManager();
-	float currentSpeed = GetSpeed_00558510();
-	float step = GetSpeedFactor_00558510() * currentSpeed * elapsed;
+	float currentSpeed = GetCurrentSpeed_00558510();
+	float step = GetSpeedModifier_00558510() * currentSpeed * elapsed;
 	speed = currentSpeed;
-	if (IsAtStation_00558510() && field_0x23c == field_0x22c && HasFlag_00558510(0x20))
+	if (GetSpecialRouteFlag_00558510() && field_0x23c == field_0x22c && CheckAutomataFlag_00558510(0x20))
 	{
-		HandleArrival_00558510();
+		HandleReachedRouteDestination_00558510();
 		return result;
 	}
 	vfn_0x284_00558510();
-	float maximumStep = GetMaximumStep_00558510();
+	float maximumStep = GetSafeDistance_00558510();
 	if (follower && maximumStep < 16.0f)
 		SetSpeed_00558510(follower->GetSpeedAt(0.5f));
 	if (!(step < maximumStep))
@@ -134,14 +134,14 @@ bool cSC4Train_00558510::DoPathTick(float elapsed)
 		if (front.x < 0.0f || front.y < 0.0f || front.z < 0.0f)
 			front = position;
 		cS3DVector3_00558510 newFront;
-		if (!AdvanceAlongPath_00558510(step, front, newFront, segment, path, distance))
+		if (!InterpolateAlongPath_00558510(step, front, newFront, segment, path, distance))
 		{
-			SetFlag(4, 1);
-			SetState_00558510(4, 0);
+			SetAutomataFlag(4, 1);
+			SendCallbackMessage_00558510(4, 0);
 		}
 		else
 		{
-			GetRearPosition_00558510(newFront, rear, length, rearDirection);
+			FindBackPosition_00558510(newFront, rear, length, rearDirection);
 			cS3DVector3_00558510 direction = front - rear;
 			float size = direction.Length();
 			if (size < 1e-05f)
@@ -155,17 +155,17 @@ bool cSC4Train_00558510::DoPathTick(float elapsed)
 			}
 			center = newFront - direction * 0.5f;
 			direction *= DAT_00b0a090_00558510 / size;
-			SetPosition_00558510(center, direction);
+			MoveTo_00558510(center, direction);
 			heading = direction;
 			front = newFront;
-			SetFlag(0x20, 0);
+			SetAutomataFlag(0x20, 0);
 		}
 	}
 	else
 	{
-		SetFlag(0x20, 1);
+		SetAutomataFlag(0x20, 1);
 		speed = 0.0f;
-		if (step < -GetRadius_00558510() && !HasFlag_00558510(0x40))
+		if (step < -GetRadius_00558510() && !CheckAutomataFlag_00558510(0x40))
 		{
 			Remove(0);
 			result = false;

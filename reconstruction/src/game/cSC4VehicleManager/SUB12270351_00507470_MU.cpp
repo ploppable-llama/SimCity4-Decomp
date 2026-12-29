@@ -73,7 +73,7 @@ public:
 	virtual void vfn_0x58_00507470(); virtual void vfn_0x5c_00507470(); virtual void vfn_0x60_00507470(); virtual void vfn_0x64_00507470();
 	virtual void vfn_0x68_00507470(); virtual void vfn_0x6c_00507470(); virtual void vfn_0x70_00507470();
 	virtual float GetSeaLevel();                 // +0x74
-	virtual float GetWaterAltitude(float x, float z);   // +0x78
+	virtual float GetWaterLevel(float x, float z);   // +0x78
 };
 
 class cISC4View3DWin_00507470
@@ -154,7 +154,7 @@ void cSC4AutomataManager_00507470::UpdateCameraFollow(float milliseconds)
 	cISTETerrain_00507470 *terrain = gTerrain_00507470;
 	bool inBounds = terrain->LocationIsInBounds(position.x, position.z);
 	float altitude = inBounds ? terrain->GetAltitude(position.x, position.z) : terrain->GetSeaLevel();
-	float waterAltitude = inBounds ? terrain->GetWaterAltitude(position.x, position.z) : terrain->GetSeaLevel();
+	float waterAltitude = inBounds ? terrain->GetWaterLevel(position.x, position.z) : terrain->GetSeaLevel();
 	cS3DVector3_00507470 ground_00507470(position.x, Max(altitude, waterAltitude), position.z);
 
 	cISC4View3DWin_00507470 *view = gView_00507470;

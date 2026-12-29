@@ -56,7 +56,7 @@ public:
     virtual void vfn_0x0c_005DF370();
     virtual void vfn_0x10_005DF370();
     virtual void vfn_0x14_005DF370();
-    virtual cBuilding_005DF370 *Find(int x, int z, int mode);   // +0x18
+    virtual cBuilding_005DF370 *GetLot(int x, int z, int mode);   // +0x18
 };
 class cTerrain_005DF370
 {
@@ -93,7 +93,7 @@ void cCellGroup_005DF370_005DF370::UpdateBounds(bool *changed)
 {
     Vec3_005DF370 previousLow = bounds.low;
     Vec3_005DF370 previousHigh = bounds.high;
-    cBuilding_005DF370 *building = DAT_00b43d08_005DF370->Find(cells[0].x, cells[0].z, 0);
+    cBuilding_005DF370 *building = DAT_00b43d08_005DF370->GetLot(cells[0].x, cells[0].z, 0);
     float baseHeight = -1.0f;
     if (building && (building->GetFlags() & 1))
     {

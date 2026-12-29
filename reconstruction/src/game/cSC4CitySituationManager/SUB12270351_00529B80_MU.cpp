@@ -75,12 +75,12 @@ public:
 	virtual bool Stop(int transition);                    // +0x10
 	virtual void vfn_0x14_00529B80(); virtual void vfn_0x18_00529B80(); virtual void vfn_0x1c_00529B80();
 	V4_00529B80(2)
-	virtual void SetParameters_00529B80(uint32_t id, const float *values, uint32_t count);   // +0x30
+	virtual void SetFloatParams_00529B80(uint32_t id, const float *values, uint32_t count);   // +0x30
 	// inline member (name inferred): the vtable is loaded before the four integers are converted (0x00529DDD)
 	void SetArea(const SC4Rect_00529B80<int> &area)
 	{
 		SC4Rect_00529B80<float> bounds((float)area.left, (float)area.top, (float)area.right, (float)area.bottom);
-		SetParameters_00529B80(0xc, &bounds.left, 4);
+		SetFloatParams_00529B80(0xc, &bounds.left, 4);
 	}
 };
 class cISC4EffectsManager_00529B80 : public cIGZUnknown

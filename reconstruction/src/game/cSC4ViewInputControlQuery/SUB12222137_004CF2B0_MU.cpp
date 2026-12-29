@@ -108,8 +108,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_004CF2B0 {
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_004CF2B0 { cIGZAllocatorService_004CF2B0 *p; ~AllocHold_004CF2B0(); };   // 0x411870
 extern cIGZAllocatorService_004CF2B0 *gListAllocService_004CF2B0;   // 0xB207E4
@@ -139,8 +139,8 @@ public:
 		}
 		return gListAllocService_004CF2B0;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_004CF2B0()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_004CF2B0()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_004CF2B0()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_004CF2B0()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -192,11 +192,11 @@ public:
 	virtual void vfn_0xb8_004CF2B0(); virtual void vfn_0xbc_004CF2B0();
 	virtual cISC4BuildingOccupant_004CF2B0 *GetBuilding_004CF2B0();   // +0xc0
 	virtual void vfn_0xc4_004CF2B0(); virtual void vfn_0xc8_004CF2B0(); virtual void vfn_0xcc_004CF2B0();
-	virtual uint16_t GetCapacity(int developer, int flag);   // +0xd0
+	virtual uint16_t GetAvailableCapacity(int developer, int flag);   // +0xd0
 	virtual void vfn_0xd4_004CF2B0(); virtual void vfn_0xd8_004CF2B0(); virtual void vfn_0xdc_004CF2B0(); virtual void vfn_0xe0_004CF2B0(); virtual void vfn_0xe4_004CF2B0(); virtual void vfn_0xe8_004CF2B0();
 	virtual int vfn_0xec_004CF2B0();   // +0xec
 	virtual void vfn_0xf0_004CF2B0(); virtual void vfn_0xf4_004CF2B0();
-	virtual void GetPopulationShares(std::map<uint32_t, float> &shares);   // +0xf8
+	virtual void GetOccupancyByType(std::map<uint32_t, float> &shares);   // +0xf8
 };
 class cISC4LotManager_004CF2B0
 {
@@ -244,7 +244,7 @@ class cISC4ZoneManager_004CF2B0
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
 	virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0();
-	virtual uint32_t GetZone_004CF2B0(int x, int z);   // +0x30
+	virtual uint32_t GetZoneType_004CF2B0(int x, int z);   // +0x30
 };
 class cIGZAudio_004CF2B0 : public cIGZUnknown
 {
@@ -260,7 +260,7 @@ public:
 	virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0(); virtual void vfn_0x38_004CF2B0();
 	virtual void vfn_0x3c_004CF2B0(); virtual void vfn_0x40_004CF2B0(); virtual void vfn_0x44_004CF2B0(); virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0(); virtual void vfn_0x50_004CF2B0();
 	virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0();
-	virtual int GetPieceID_004CF2B0();   // +0x5c
+	virtual int PieceId_004CF2B0();   // +0x5c
 	virtual uint8_t GetRotation_004CF2B0();   // +0x60
 	virtual char GetFlip_004CF2B0();   // +0x64
 	virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0(); virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0(); virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0();
@@ -297,11 +297,11 @@ class cISC4TrafficSimulator_004CF2B0
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
 	virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0();
-	virtual cISCGrid_004CF2B0 *GetVolumeMap_004CF2B0();   // +0x20
+	virtual cISCGrid_004CF2B0 *GetAirPollutingTrafficMap_004CF2B0();   // +0x20
 	virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0();
-	virtual cTrafficVolume_004CF2B0 *GetVolume_004CF2B0(int x, int z, int travelType, int direction);   // +0x30
+	virtual cTrafficVolume_004CF2B0 *GetTrafficEdgeDensity_004CF2B0(int x, int z, int travelType, int direction);   // +0x30
 	virtual cISCGrid_004CF2B0 *GetTripLengthMap_004CF2B0();   // +0x34
-	virtual float GetMaximumTripLength_004CF2B0();   // +0x38
+	virtual float GetTripScale_004CF2B0();   // +0x38
 	virtual void vfn_0x3c_004CF2B0(); virtual void vfn_0x40_004CF2B0(); virtual void vfn_0x44_004CF2B0(); virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0();
 	virtual int GetJobs_004CF2B0(int lot, int wealth);   // +0x50
 	virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0();
@@ -316,8 +316,8 @@ public:
 	virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0(); virtual void vfn_0x50_004CF2B0(); virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0(); virtual void vfn_0x5c_004CF2B0();
 	virtual void vfn_0x60_004CF2B0(); virtual void vfn_0x64_004CF2B0(); virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0(); virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0();
 	virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0(); virtual void vfn_0x80_004CF2B0(); virtual void vfn_0x84_004CF2B0(); virtual void vfn_0x88_004CF2B0();
-	virtual float GetEducation_004CF2B0(int x, int z);   // +0x8c
-	virtual float GetHealth_004CF2B0(int x, int z);   // +0x90
+	virtual float GetCellEQ_004CF2B0(int x, int z);   // +0x8c
+	virtual float GetCellHQ_004CF2B0(int x, int z);   // +0x90
 };
 typedef std::list<cISC4Occupant_004CF2B0 *, ListAlloc_004CF2B0<cISC4Occupant_004CF2B0 *> > tOccupantList_004CF2B0;
 class cISC4OccupantManager_004CF2B0
@@ -329,12 +329,12 @@ public:
 	virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0(); virtual void vfn_0x50_004CF2B0(); virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0(); virtual void vfn_0x5c_004CF2B0();
 	virtual void vfn_0x60_004CF2B0(); virtual void vfn_0x64_004CF2B0(); virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0(); virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0();
 	virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0(); virtual void vfn_0x80_004CF2B0();
-	virtual bool GetOccupant_004CF2B0(cISC4Occupant_004CF2B0 **occupant, int x, int z, uint32_t type);   // +0x84
+	virtual bool GetFirstOccupantByStandardCityCell_004CF2B0(cISC4Occupant_004CF2B0 **occupant, int x, int z, uint32_t type);   // +0x84
 	virtual void vfn_0x88_004CF2B0(); virtual void vfn_0x8c_004CF2B0(); virtual void vfn_0x90_004CF2B0(); virtual void vfn_0x94_004CF2B0(); virtual void vfn_0x98_004CF2B0(); virtual void vfn_0x9c_004CF2B0();
 	virtual void vfn_0xa0_004CF2B0();
 	virtual void GetOccupants_004CF2B0(tOccupantList_004CF2B0 &occupants, const cSC4Cell_004CF2B0 &first, const cSC4Cell_004CF2B0 &last, uint32_t type, bool flag);   // +0xa4
 	virtual void vfn_0xa8_004CF2B0(); virtual void vfn_0xac_004CF2B0(); virtual void vfn_0xb0_004CF2B0(); virtual void vfn_0xb4_004CF2B0(); virtual void vfn_0xb8_004CF2B0(); virtual void vfn_0xbc_004CF2B0();
-	virtual void ReleaseOccupants_004CF2B0(tOccupantList_004CF2B0 &occupants);   // +0xc0
+	virtual void ReleaseOccupantList_004CF2B0(tOccupantList_004CF2B0 &occupants);   // +0xc0
 };
 class cISC4OccupantFilter_004CF2B0 : public cIGZUnknown
 {
@@ -420,9 +420,9 @@ class cISC4LandValueSimulator_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0();
-	virtual int GetWealth_004CF2B0(int x, int z);   // +0x14
-	virtual uint8_t GetIntrinsicValue_004CF2B0(int x, int z);   // +0x18
-	virtual cISCGrid_004CF2B0 *GetLandValueMap_004CF2B0();   // +0x1c
+	virtual int GetLandValueType_004CF2B0(int x, int z);   // +0x14
+	virtual uint8_t GetLandValue_004CF2B0(int x, int z);   // +0x18
+	virtual cISCGrid_004CF2B0 *GetIntrinsicLandValueMap_004CF2B0();   // +0x1c
 };
 class cISTETerrain_004CF2B0
 {
@@ -439,16 +439,16 @@ public:
 	virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0();
 	virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0(); virtual void vfn_0x38_004CF2B0(); virtual void vfn_0x3c_004CF2B0(); virtual void vfn_0x40_004CF2B0(); virtual void vfn_0x44_004CF2B0();
 	virtual void vfn_0x48_004CF2B0();
-	virtual bool IsPowered_004CF2B0(int x, int z);   // +0x4c
+	virtual bool GetSupplyValue_004CF2B0(int x, int z);   // +0x4c
 };
 class cISC4PollutionSimulator_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
 	virtual void vfn_0x18_004CF2B0();
-	virtual void GetAirPollution_004CF2B0(int x, int z, int &value);   // +0x1c
-	virtual void GetWaterPollution_004CF2B0(int x, int z, int &value);   // +0x20
-	virtual void GetGarbage_004CF2B0(int x, int z, int &value);   // +0x24
+	virtual void GetAirValue_004CF2B0(int x, int z, int &value);   // +0x1c
+	virtual void GetWaterValue_004CF2B0(int x, int z, int &value);   // +0x20
+	virtual void GetGarbageValue_004CF2B0(int x, int z, int &value);   // +0x24
 	virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0(); virtual void vfn_0x38_004CF2B0(); virtual void vfn_0x3c_004CF2B0();
 	virtual char GetRadiation_004CF2B0(int x, int z);   // +0x40
 };
@@ -456,7 +456,7 @@ class cISC4FlammabilitySimulator_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0();
-	virtual cISCGrid_004CF2B0 *GetFlammabilityMap_004CF2B0();   // +0x14
+	virtual cISCGrid_004CF2B0 *GetFlammabilityGrid_004CF2B0();   // +0x14
 };
 class cISC4LandfillSimulator_004CF2B0
 {
@@ -541,7 +541,7 @@ void DescribeLot_004CF2B0(int x, int z, cRZString &description)
 	if (lot)
 	{
 		std::map<uint32_t, float> shares;
-		lot->GetPopulationShares(shares);
+		lot->GetOccupancyByType(shares);
 		for (std::map<uint32_t, float>::iterator it = shares.begin(); it != shares.end(); ++it)
 		{
 			uint32_t purpose = it->first;
@@ -563,7 +563,7 @@ void DescribeLot_004CF2B0(int x, int z, cRZString &description)
 			case 0x4400: name = "Ih"; break;
 			}
 			cISC4Developer_004CF2B0 *developer = gDeveloperManager_004CF2B0->GetDeveloper(purpose);
-			int capacity = lot->GetCapacity(developer->GetGroup(), 0);
+			int capacity = lot->GetAvailableCapacity(developer->GetGroup(), 0);
 			int population = developer->GetPopulationMap()->GetCell(x, z);
 			float occupancy = capacity > 0 ? population * 0.01f : 0.0f;
 			if (occupancy < 0.0f)

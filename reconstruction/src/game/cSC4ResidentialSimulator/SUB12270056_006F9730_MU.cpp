@@ -8,7 +8,7 @@ struct Item_006F9730;
 struct Vec_006F9730 { Item_006F9730 **b, **e, **c; unsigned size() const { return e - b; } Item_006F9730 *&operator[](unsigned i) { return b[i]; } };
 struct cSC4ResidentialSimulator_006F9730 {
     virtual void v0_006F9730(); virtual void v1_006F9730(); virtual void v2_006F9730(); virtual void v3(); virtual void v4(); virtual void v5_006F9730(); virtual void v6_006F9730();
-    virtual bool IsDisabled_006F9730();
+    virtual bool HealthIsOnStrike_006F9730();
     char pad_0x4[0xd4 - 4];
     char curve_0xd4[0x1b4 - 0xd4];
     Vec_006F9730 v;
@@ -19,7 +19,7 @@ struct cSC4ResidentialSimulator_006F9730 {
 cS3DFloat_006F9730 cSC4ResidentialSimulator_006F9730::ChanceOfHealthStrike()
 {
     cS3DFloat_006F9730 acc = g_b4af90_006F9730;
-    if (IsDisabled_006F9730())
+    if (HealthIsOnStrike_006F9730())
         acc = g_b0d440_006F9730;
     else
     {

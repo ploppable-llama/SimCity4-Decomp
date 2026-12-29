@@ -250,7 +250,7 @@ void __fastcall FUN_00506330(undefined4 *arg1);
 void __fastcall FUN_00506370(undefined4 *arg1);
 void __fastcall FUN_00506420(undefined4 *arg1);
 undefined4 __fastcall FUN_00506600(int *arg1);
-bool __fastcall FUN_005066b0(int *arg1);
+bool __fastcall Init_005066B0(int *arg1);
 unsigned  FUN_00506850(...);
 void  FUN_00506910(...);
 undefined4 __fastcall FUN_00506970(int arg1, unsigned char _edx, int *arg2);
@@ -349,7 +349,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$005066B0")
-bool __fastcall FUN_005066b0(int *arg1)
+bool __fastcall Init_005066B0(int *arg1)
 {
     int *pi2;
     if ((char)arg1[0xd] == '\0')

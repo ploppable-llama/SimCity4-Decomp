@@ -24,13 +24,13 @@ struct Xf {
 };
 struct cSC4Watercraft {
     V4 V4 V4
-    virtual void GetXf(Xf *);
+    virtual void GetTransform(Xf *);
     V16 V16 V4 V4 V4
-    virtual void Fail(int);
+    virtual void FindState(int);
     V16 V1
-    virtual void SetXf(Xf *);
+    virtual void SetTransform(Xf *);
     V16 V4 V4
-    virtual void Update(int, int);
+    virtual void FinishMove(int, int);
     V1 V1 V1
     virtual void F104();
     V1 V1
@@ -48,7 +48,7 @@ struct cSC4Watercraft {
 void cSC4Watercraft::Movement_PositionNew(int *p)
 {
     Xf T;
-    GetXf(&T);
+    GetTransform(&T);
     V3 np;
     np = cur;
     float r1 = Clamp(spd, spdMin, spdMax);
@@ -79,7 +79,7 @@ void cSC4Watercraft::Movement_PositionNew(int *p)
             goto done;
         }
     }
-    Fail(0x10);
+    FindState(0x10);
     done:
     prevPos = cur;
     cur = np;
@@ -87,10 +87,10 @@ void cSC4Watercraft::Movement_PositionNew(int *p)
     {
         Movement_Rotation(&T);
     }
-    SetXf(&T);
+    SetTransform(&T);
     pos = cur;
     dir = dir2;
-    Update(1, 1);
+    FinishMove(1, 1);
     F104();
     F107();
 }

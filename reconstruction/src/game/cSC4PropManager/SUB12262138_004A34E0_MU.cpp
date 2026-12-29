@@ -176,11 +176,11 @@ public:
 	virtual uint32_t GetID();   // 0x0c
 	virtual void SetText(const cRZString &text);   // 0x10
 	virtual void vfn_0x14_004A34E0();
-	virtual void SetOpacity(float opacity);   // 0x18
+	virtual void SetTextHeight(float opacity);   // 0x18
 	virtual void vfn_0x1c_004A34E0();
-	virtual void SetColor(cS3DVector3_004A34E0 color);   // 0x20
+	virtual void SetTextColor(cS3DVector3_004A34E0 color);   // 0x20
 	virtual void vfn_0x24_004A34E0();
-	virtual void SetColorAlpha(float alpha);   // 0x28
+	virtual void SetAlpha(float alpha);   // 0x28
 };
 class cTextDecalBase1_004A34E0 { public: virtual void vfn_base1_0x00_004A34E0(); };
 class cTextDecalBase2_004A34E0 { public: virtual void vfn_base2_0x00_004A34E0(); };
@@ -283,9 +283,9 @@ bool cDecalScriptHandler_004A34E0::DoMessage(cIGZScriptMessage_004A34E0 *message
 			SetDecalID_004A34E0(decal->GetID());
 			decal->SetPosition(cS3DVector3_004A34E0(x, gTerrain_004A34E0->GetAltitude(x, z), z));
 			decal->SetText(text);
-			decal->SetColor(cS3DVector3_004A34E0(red, green, blue));
-			decal->SetColorAlpha(alpha);
-			decal->SetOpacity(opacity);
+			decal->SetTextColor(cS3DVector3_004A34E0(red, green, blue));
+			decal->SetAlpha(alpha);
+			decal->SetTextHeight(opacity);
 		}
 		break;
 	}

@@ -1,0 +1,56 @@
+class	slot	ours	tables	reason
+cGZDBSegmentPackedFile	40	DoReadRecordFile	DoReadRecord	our class declares both names, in different slots: one name would merge two declarations
+cGZDBSegmentPackedFile	41	DoWriteRecordFile	DoWriteRecord	our class declares both names, in different slots: one name would merge two declarations
+cGZWinHTML	145	DispatchKeyMessage	SendMsg	arguments do not support SendMsg
+cI5DD9D787	10	Check	IsPlaying	our class declares both names, in different slots: one name would merge two declarations
+cIGZApp	3	AsPropertyHolder	AsIGZSystemService	used as a property holder: our class label is probably wrong
+cIGZApp	5	GetUserDirectory	ModuleName	returns a directory: our class label is probably wrong
+cIGZCheatCodeManager	7	AddNotification	AddNotification2	the 2 is a suffix of the public header, not a name
+cIGZCommandParameterSet	6	GetParameter_2	GetParameter	a longer form of an overloaded name; the plain one would move the slot
+cIGZGBufferRegionExtension	12	ClearBufferRegions	Init	our class declares both names, in different slots: one name would merge two declarations
+cIGZGDriver	15	ClearStencil	ColorMask	int argument against bool
+cIGZGraphicSystem	30	ShowCursorG	ShowCursor	deliberate (tools/mkmodels.py)
+cIGZGraphicSystem	55	SetFullScreen	PreInitSetWindowedMode	the caller passes the opposite of a windowed flag
+cIGZOStream	7	SetUint8b	SetUint16	8-bit argument against 16-bit
+cIGZPersistDBSerialRecord	28	SetFieldVoid	SetFieldUint8	our class declares both names, in different slots: one name would merge two declarations
+cIGZPersistDBSerialRecord	29	SetFieldBool	SetFieldUint8	our class declares both names, in different slots: one name would merge two declarations
+cIGZUnknownList	12	GetNext	Pop_Front	our class declares both names, in different slots: one name would merge two declarations
+cIGZWin	7	SetWinProc	SetWindowManager	takes a window procedure, not a window manager
+cIGZWin	125	SetFillColorPacked	SetFillColorRGB	a longer form of an overloaded name; the plain one would move the slot
+cIGZWin	125	SetFillColorRGB_2	SetFillColorRGB	a longer form of an overloaded name; the plain one would move the slot
+cIGZWin	126	GetFillColor	GetFillColorRGB	a longer form of an overloaded name; the plain one would move the slot
+cIGZWin	126	GetFillColorPacked	GetFillColorRGB	a longer form of an overloaded name; the plain one would move the slot
+cIGZWin	126	GetFillColorRGB_2	GetFillColorRGB	a longer form of an overloaded name; the plain one would move the slot
+cIGZWinCombo	5	GetTextEditAuto	GetTextEdit	our class declares both names, in different slots: one name would merge two declarations
+cIGZWinCombo	6	SetFlagBits	SetFlag	our class declares both names, in different slots: one name would merge two declarations
+cIGZWinGen	13	SetCaption	SetBackgroundBitmap	takes a text, not a bitmap
+cIGZWinGrid	3	Initialize	Init	the window side of cGZWinGrid has its own Init: one name would merge two declarations
+cIGZWinGrid	7	SetArea_2	SetArea	the window side of cGZWinGrid has its own SetArea: one name would merge two declarations
+cIGZWinGrid	7	SetGridArea	SetArea	the window side of cGZWinGrid has its own SetArea: one name would merge two declarations
+cIGZWinGrid	10	SetFlagBits	SetFlag	our class declares both names, in different slots: one name would merge two declarations
+cIGZWinGrid	10	SetFlags	SetFlag	our class declares both names, in different slots: one name would merge two declarations
+cIGZWinGrid	10	SetOption	SetFlag	our class declares both names, in different slots: one name would merge two declarations
+cIGZWinGrid	10	SetStyleBit	SetFlag	our class declares both names, in different slots: one name would merge two declarations
+cIGZWinLineInput	27	GetFlag139	IsEditable	our class declares both names, in different slots: one name would merge two declarations
+cIGZWinTextEdit	3	ResizeWindowForExactLineHeights	Init	declared at the wrong slot (TODO(layout) in the source)
+cIGZWinTextEdit	12	SetColor	SetFontColor	our class declares both names, in different slots: one name would merge two declarations
+cISC4AdviceSubject	8	GetObject	GetObjectA	GetObjectA is GetObject through a windows.h macro
+cISC4AdviceSubject	8	GetTarget	GetObjectA	GetObjectA is GetObject through a windows.h macro
+cISC4AdvisorSystem	6	RemoveAdvisor	RemoveAdivsor	misspelt in the public header
+cISC4App	45	GetCrashReporter	GetExceptionReportsDirectory2	the 2 is a suffix of the public header, not a name
+cISC4Occupant	31	HasFlag	ClearFlag	a test against ClearFlag: our class label is probably wrong
+cISC4ResidentialSimulator	59	DumpCell	ToggleTractTracking	declared at the wrong slot (TODO(layout) in the source)
+cISCLua	67	PushNewUserData	NewUserData	NewUserData would also override slot 55 of the other base
+cRZCallbackTimer	3	SetInterval	SetPeriod	our class declares both names, in different slots: one name would merge two declarations
+cRZCallbackTimer	3	SetPeriod_2	SetPeriod	our class declares both names, in different slots: one name would merge two declarations
+cRZCallbackTimer	4	GetInterval	GetPeriod	our class declares both names, in different slots: one name would merge two declarations
+cRZCallbackTimer	4	GetPeriod_2	GetPeriod	our class declares both names, in different slots: one name would merge two declarations
+cRZCursorManager	8	GetCurrent	GetCursor	our class declares both names, in different slots: one name would merge two declarations
+cSC4FloraSimulator	18	InsertFloraOccupant	AddNewFloraOccupant	our class declares both names, in different slots: one name would merge two declarations
+cSC4TextDecalOccupant	3	GetID	AsOccupant	returns an id, not an object
+cSC4Vehicle	148	GetTrafficType	FindLeader	returns a type, not a vehicle
+cSCLua	76	LoadString	LoadStringA	LoadStringA is LoadString through a windows.h macro
+cSC4PowerPoleOccupant	5	GetConnectionPath	GetWireCells	two slots have this name: the plain one would move a slot
+cSC4PowerPoleOccupant	16	GetPathToPole	GetWireCells	two slots have this name: the plain one would move a slot
+cRZMessage2Standard	6	OpEq	operator==	the operator spelt as a name
+cRZMessage2Standard	7	OpLess	operator<	the operator spelt as a name

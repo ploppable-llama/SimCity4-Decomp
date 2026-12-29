@@ -309,7 +309,7 @@ undefined4 __fastcall FUN_00522860(int arg1, int _edx, int arg2, int arg3);
 char __fastcall FUN_00522f30(int *arg1);
 /* WARNING: Removing unreachable block (ram,0x005239de) */ char __fastcall FUN_00523500(int *arg1);
 undefined1 __fastcall FUN_00523b10(int arg1);
-char __fastcall FUN_00523c80(int arg1);
+char __fastcall Init_00523C80(int arg1);
 undefined4 * __fastcall FUN_00523f60(undefined4 *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_00523ff0(float *arg1, float *arg2);
 undefined4 * __fastcall FUN_00524360(undefined4 *arg1);
@@ -329,7 +329,7 @@ void __fastcall FUN_00525430(int arg1, int _edx, undefined4 arg2, int arg3);
 undefined4  FUN_00525550(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
 undefined4 __fastcall FUN_005256e0(int arg1);
 void __fastcall FUN_00525800(int arg1, int _edx, int *arg2);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ char  FUN_00525bc0(undefined4 *arg1);
+/* WARNING: Restarted to delay deadcode elimination for space: stack */ char  IsSituationAvailable_00525BC0(undefined4 *arg1);
 char  FUN_00525cb0(...);
 uint FUN_00408420(...);
 uint FUN_00408a70(...);
@@ -495,7 +495,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct T1149 { void CreateGroups(); char Exec(); void Rel(); };
 #pragma code_seg(".text$00523C80")
-char __fastcall FUN_00523c80(int arg1)
+char __fastcall Init_00523C80(int arg1)
 {
 
   int *pi1;

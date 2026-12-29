@@ -17,8 +17,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_005620E0 {
 	virtual void vfn_0x00_005620E0(); virtual void vfn_0x04_005620E0(); virtual void vfn_0x08_005620E0();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_005620E0 { cIGZAllocatorService_005620E0 *p; ~AllocHold_005620E0(); };   // 0x411870
 extern cIGZAllocatorService_005620E0 *DAT_00b207e4_005620E0;   // 0xB207E4
@@ -48,8 +48,8 @@ public:
 		}
 		return DAT_00b207e4_005620E0;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_005620E0()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_005620E0()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_005620E0()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_005620E0()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -102,9 +102,9 @@ class cISC4OccupantManager_005620E0
 {
 public:
 	V16 V16 V4 V1
-	virtual bool GetOccupantsInBox(cOccupantList_005620E0 &occupants, float *minimum, float *maximum, unsigned int type, int flags);   // +0x94
+	virtual bool GetOccupantsByBBox(cOccupantList_005620E0 &occupants, float *minimum, float *maximum, unsigned int type, int flags);   // +0x94
 	V4 V4 V1 V1
-	virtual void ReleaseOccupants(cOccupantList_005620E0 &occupants);                 // +0xc0
+	virtual void ReleaseOccupantList(cOccupantList_005620E0 &occupants);                 // +0xc0
 };
 extern cISC4OccupantManager_005620E0 *DAT_00b43d0c_005620E0;
 class cISC4Automaton_005620E0
@@ -186,7 +186,7 @@ char cSC4Vehicle_005620E0::DoCollisionCheck(cS3DVector3_005620E0 &difference, fl
 		searchMin[i] = ownMin[i] - 24.0f;
 		searchMax[i] = ownMax[i] + 24.0f;
 	}
-	if (manager->GetOccupantsInBox(occupants, searchMin, searchMax, 0xc7cc75f1, 5))
+	if (manager->GetOccupantsByBBox(occupants, searchMin, searchMax, 0xc7cc75f1, 5))
 	{
 		if (!occupants.empty())
 		{
@@ -243,7 +243,7 @@ char cSC4Vehicle_005620E0::DoCollisionCheck(cS3DVector3_005620E0 &difference, fl
 				occupant->Release();
 			}
 		}
-		manager->ReleaseOccupants(occupants);
+		manager->ReleaseOccupantList(occupants);
 	}
 	return count;
 }

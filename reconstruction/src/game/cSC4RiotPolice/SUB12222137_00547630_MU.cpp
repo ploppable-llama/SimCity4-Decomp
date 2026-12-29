@@ -86,7 +86,7 @@ class cISC4App_00547630
 {
 public:
 	V16 V16 V4 V4 V4 V1 V1 V1
-	virtual cEffectManager_00547630 *GetEffectManager();             // +0xbc
+	virtual cEffectManager_00547630 *GetLuaInterpreter();             // +0xbc
 };
 extern cISC4App_00547630 *DAT_00b43cec_00547630;
 class cSituationSource_00547630
@@ -113,9 +113,9 @@ public:
 	V4 V1
 	virtual void *AsOccupant_00547630();                                 // +0x14
 	V16 V4 V4
-	virtual void SetFlag(uint32_t flag, bool on);               // +0x78
+	virtual void SetAutomataFlag(uint32_t flag, bool on);               // +0x78
 	V64 V64 V4 V4 V4 V1 V1 V1
-	virtual cModelManager_00547630 *GetModelManager_00547630();                   // +0x2b8
+	virtual cModelManager_00547630 *GetTrafficAutomataManager_00547630();                   // +0x2b8
 	cInitializable_00547630 mOccupant;               // +0x04
 	char pad_0x08[0x18];
 	cAnimationState_00547630 mAnimation;             // +0x20
@@ -163,17 +163,17 @@ bool cSC4RiotPolice_00547630::Init()
 			break;
 		}
 		}
-		cEffectManager_00547630 *effects = DAT_00b43cec_00547630->GetEffectManager();
+		cEffectManager_00547630 *effects = DAT_00b43cec_00547630->GetLuaInterpreter();
 		if (effects)
 		{
 			cRZString name("riot_police_repulsor");
 			effects->StartEffect(AsOccupant_00547630(), name, 0);
 		}
-		SetFlag(0x2000, true);
-		SetFlag(0x4000, true);
+		SetAutomataFlag(0x2000, true);
+		SetAutomataFlag(0x4000, true);
 		if (key.instance)
 		{
-			cModelManager_00547630 *models = GetModelManager_00547630();
+			cModelManager_00547630 *models = GetTrafficAutomataManager_00547630();
 			if (models)
 			{
 				cModelRecord_00547630 *record = models->Find(&key);

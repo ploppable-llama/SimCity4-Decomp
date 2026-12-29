@@ -264,17 +264,17 @@ void __fastcall FUN_006adda0(int arg1);
 int __fastcall FUN_006ae170(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_006ae240(int arg1);
 undefined4 * __fastcall FUN_006ae6d0(undefined4 *arg1);
-uint __fastcall FUN_006ae830(int arg1, int _edx, int *arg2);
+uint __fastcall Read_006AE830(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006ae940(int arg1);
 undefined4  FUN_006aead0(...);
 void __fastcall FUN_006aeaf0(undefined4 *arg1);
 /* WARNING: Removing unreachable block (ram,0x006aed07) */ void __fastcall FUN_006aeb50(int arg1);
 undefined4 __fastcall FUN_006aed20(undefined4 arg1, int _edx, byte arg2);
-bool __fastcall FUN_006aed40(int arg1);
+bool __fastcall Shutdown_006AED40(int arg1);
 uint __fastcall FUN_006aee90(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_006af150(int arg1);
 void __fastcall FUN_006af380(int arg1, int _edx, int *arg2, char arg3);
-undefined4 __fastcall FUN_006af540(int arg1);
+undefined4 __fastcall Init_006AF540(int arg1);
 void __fastcall FUN_006af810(int arg1);
 void __fastcall FUN_006af8d0(int arg1);
 undefined4 __fastcall FUN_006afa60(int arg1, int _edx, int *arg2);
@@ -379,7 +379,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$006AED40")
-bool __fastcall FUN_006aed40(int arg1)
+bool __fastcall Shutdown_006AED40(int arg1)
 {
     int i1;
     int *pi2;

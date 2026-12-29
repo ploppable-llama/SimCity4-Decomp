@@ -11,10 +11,10 @@ char FUN_005d9730_00554D20(Str55_00554D20*, unsigned, R55_00554D20**, int);
 struct Self55_00554D20 {
   char pad_0xad[0xa8]; R55_00554D20* fa8; char pad_0xad2[0x130]; int f1dc; char f1e0; char pad_0xad3[3]; R55_00554D20* f1e4; int pad4; int f1ec; int pad5; int f1f4; char pad_0xad6[0x2c]; Dq55_00554D20 dq;
   char FUN_0050dfd0_00554D20(Str55_00554D20*);
-  char FUN_00554d20(Str55_00554D20*);
+  char Read(Str55_00554D20*);
 };
 #pragma code_seg(".text$00554D20")
-char Self55_00554D20::FUN_00554d20(Str55_00554D20* s)
+char Self55_00554D20::Read(Str55_00554D20* s)
 {
     short ver;
     s->ReadU16(&ver);

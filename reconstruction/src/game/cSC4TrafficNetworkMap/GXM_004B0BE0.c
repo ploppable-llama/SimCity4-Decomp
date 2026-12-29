@@ -249,7 +249,7 @@ undefined4 *  FUN_004b0440(int *param_1, int *param_2, undefined4 *param_3);
 /* WARNING: Removing unreachable block (ram,0x004b07ac) */ uint __fastcall FUN_004b06f0(int *param_1, int _edx, int *param_2, undefined4 param_3, undefined4 param_4, undefined4 *param_5);
 void __fastcall FUN_004b0840(int *param_1, int _edx, undefined4 param_2, undefined4 param_3, undefined4 param_4);
 undefined4 __fastcall FUN_004b0930(int param_1, int _edx, uint param_2, byte param_3);
-void __fastcall FUN_004b0a00(int *param_1, int _edx, int *param_2);
+void __fastcall SwitchStoplightStates_004B0A00(int *param_1, int _edx, int *param_2);
 int * __fastcall FUN_004b0b20(int *param_1, int _edx, int param_2, uint param_3);
 void __fastcall FUN_004b0be0(undefined4 *param_1, int _edx, int *param_2);
 undefined4  FUN_004b1090();

@@ -24,8 +24,8 @@ struct sDbgCtx { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
 class cSCLua : public Fill<4>
 {
 public:
-	virtual lua_State *GetState() = 0;      // 4
-	virtual sDbgCtx *GetCtx() = 0;          // 5
+	virtual lua_State *GetContext() = 0;      // 4
+	virtual sDbgCtx *GetUserContext() = 0;          // 5
 	virtual void s6() = 0; virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0;
 	virtual int V10() = 0;
 	virtual void s11() = 0; virtual void s12() = 0; virtual void s13() = 0;
@@ -49,14 +49,14 @@ public:
 	virtual void s53() = 0;
 	virtual void PushLightUserData(void *p) = 0;                   // 54
 	virtual void *NewUserData(unsigned sz) = 0;                    // 55
-	virtual void NewTable() = 0;                                   // 56
+	virtual void PushNewTable() = 0;                                   // 56
 	virtual void s57() = 0;
 	virtual void RawGet(int idx) = 0;                              // 58
 	virtual void s59() = 0; virtual void s60() = 0; virtual void s61() = 0; virtual void s62() = 0;
 	virtual void s63() = 0; virtual void s64() = 0;
 	virtual void RawSet(int idx) = 0;                              // 65
 	virtual void s66() = 0; virtual void s67() = 0;
-	virtual void SetMetatable(int idx) = 0;                        // 68
+	virtual void SetMetaTable(int idx) = 0;                        // 68
 };
 
 inline cSCLua *LuaHostOf(lua_State *L) { return ((cSCLua **)L)[-1]; }
@@ -153,7 +153,7 @@ struct cWinV
 	virtual void SetKeyEquivalent(uint32_t value) = 0;   // 79
 	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 80
 	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 81
-	virtual cIGZWin *GetChildWithKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 82
+	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 82
 	virtual void Slot083() = 0;   // 83
 	virtual void UpdateCursor() = 0;   // 84
 	virtual void SetCursor(cIGZCursor *cursor, bool update) = 0;   // 85
@@ -164,15 +164,15 @@ struct cWinV
 	virtual void Slot090() = 0;   // 90
 	virtual void InvalidateSelf() = 0;   // 91
 	virtual void InvalidateSelfAndParents() = 0;   // 92
-	virtual cIGZWinDraw *GetMember6C() = 0;   // 93
-	virtual void *GetMember68() = 0;   // 94
+	virtual cIGZWinDraw *GetDrawContext() = 0;   // 93
+	virtual cIGZBuffer *GetBufferToDrawTo() = 0;   // 94
 	virtual void Slot095() = 0;   // 95
 	virtual void Slot095Recursive() = 0;   // 96
 	virtual void Slot097() = 0;   // 97
 	virtual void Slot097Recursive() = 0;   // 98
 	virtual void Slot099() = 0;   // 99
 	virtual bool Slot100(bool value) = 0;   // 100
-	virtual cIGZBuffer *GetDrawBuffer() = 0;   // 101
+	virtual cIGZBuffer *GetPrivateBuffer() = 0;   // 101
 	virtual bool GetFillColor(uint32_t &color) = 0;   // 102
 	virtual uint32_t GetFillColorNative() = 0;   // 103
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // 104
@@ -331,7 +331,7 @@ struct cHolder3 : Fill<3> { virtual cSCLua *GetLua() = 0; };
 
 struct Obj
 {
-	int fn8AECF0();
+	int GetCurrentRunningScriptID();
 	bool fn8AED10();
 };
 
@@ -340,9 +340,9 @@ struct Obj2
 	virtual bool qi(uint32_t, void **);
 	virtual uint32_t AddRef();
 	bool BaseQI(uint32_t, void **);
-	bool fn8AE930(uint32_t iid, void **out);
-	bool fn8AEA30(uint32_t iid, void **out);
-	bool fn8AE9B0(uint32_t iid, void **out);
+	bool QueryInterface_008AE930(uint32_t iid, void **out);
+	bool QueryInterface_008AEA30(uint32_t iid, void **out);
+	bool QueryInterface_008AE9B0(uint32_t iid, void **out);
 	uint32_t K8AE770();
 	uint32_t K8AE920();
 	uint32_t K8AE9A0();
@@ -356,7 +356,7 @@ struct Ctx8AEA10 { uint32_t id; cWinV *out; };
 struct Obj3 : cWinV
 {
 	bool BaseDoMessage(cGZMessage *m);
-	bool fn8AEA60(cGZMessage *m);
+	bool DoMessage_008AEA60(cGZMessage *m);
 	void fn8AEAD0(uint32_t v, bool b);
 	void fn8AE980();
 };
@@ -375,7 +375,7 @@ struct Obj4
 	virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
 	virtual void v23(); virtual void v24(); virtual void v25();
 	bool fn8AE7D0(uint32_t iid, void **out);
-	uint32_t fn8AE800();
+	uint32_t AddRef_008AE800();
 	uint32_t fn8AE810();
 	void fn8AE830();
 };
@@ -385,7 +385,7 @@ int __stdcall StackDepth(cSCLua *s)
 {
 	lua_Debug ar;
 	int level = 0;
-	lua_State *L = s->GetState();
+	lua_State *L = s->GetContext();
 	while (lua_getstack(L, level, &ar))
 		level++;
 	return level;
@@ -397,7 +397,7 @@ void LuaStepHook(lua_State *L, lua_Debug *ar)
 	cSCLua *host = LuaHostOf(L);
 	if (host)
 	{
-		sDbgCtx *ctx = host->GetCtx();
+		sDbgCtx *ctx = host->GetUserContext();
 		if (ctx && L->nCcalls == 0 && ctx->flag)
 		{
 			lua_getinfo(L, "l", ar);
@@ -451,7 +451,7 @@ bool Obj4::fn8AE7D0(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$008AE800")
-uint32_t Obj4::fn8AE800()
+uint32_t Obj4::AddRef_008AE800()
 {
 	return ++FLD(uint32_t, 0x20);
 }
@@ -476,7 +476,7 @@ void Obj4::fn8AE830()
 uint32_t Obj2::K8AE920() { return 0xeba2be1a; }
 
 #pragma code_seg(".text$008AE930")
-bool Obj2::fn8AE930(uint32_t iid, void **out)
+bool Obj2::QueryInterface_008AE930(uint32_t iid, void **out)
 {
 	if (iid == 0xeba2be1a)
 	{
@@ -498,7 +498,7 @@ void Obj3::fn8AE980()
 uint32_t Obj2::K8AE9A0() { return 0x6ba6cd0c; }
 
 #pragma code_seg(".text$008AE9B0")
-bool Obj2::fn8AE9B0(uint32_t iid, void **out)
+bool Obj2::QueryInterface_008AE9B0(uint32_t iid, void **out)
 {
 	if (iid == 0x452294aa)
 	{
@@ -527,7 +527,7 @@ bool __cdecl Cb8AEA10(uint32_t, uint32_t, cWinV *w, Ctx8AEA10 *c)
 }
 
 #pragma code_seg(".text$008AEA30")
-bool Obj2::fn8AEA30(uint32_t iid, void **out)
+bool Obj2::QueryInterface_008AEA30(uint32_t iid, void **out)
 {
 	if (iid == 0x4bd93e62)
 	{
@@ -539,7 +539,7 @@ bool Obj2::fn8AEA30(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$008AEA60")
-bool Obj3::fn8AEA60(cGZMessage *m)
+bool Obj3::DoMessage_008AEA60(cGZMessage *m)
 {
 	switch (m->type)
 	{
@@ -599,7 +599,7 @@ void __stdcall PostMsg8AEC60(uint32_t d1)
 }
 
 #pragma code_seg(".text$008AECF0")
-int Obj::fn8AECF0()
+int Obj::GetCurrentRunningScriptID()
 {
 	cSCLua **h = FLD(cSCLua **, 0x48);
 	if (h && *h)
@@ -620,11 +620,11 @@ bool Obj::fn8AED10()
 		s->PushValue(-1);
 		s->Insert(-3);
 		s->RawSet(-10001);
-		s->NewTable();
+		s->PushNewTable();
 		s->PushString("__index");
 		s->PushCClosure(ArgIndex, 0);
 		s->RawSet(-3);
-		s->SetMetatable(-2);
+		s->SetMetaTable(-2);
 		s->SetTop(top);
 		return true;
 	}

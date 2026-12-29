@@ -92,7 +92,7 @@ public:
     virtual void vfn_0x4c_007ADC20(); virtual void vfn_0x50_007ADC20(); virtual void vfn_0x54_007ADC20(); virtual void vfn_0x58_007ADC20();
     virtual void vfn_0x5c_007ADC20(); virtual void vfn_0x60_007ADC20(); virtual void vfn_0x64_007ADC20(); virtual void vfn_0x68_007ADC20();
     virtual void vfn_0x6c_007ADC20(); virtual void vfn_0x70_007ADC20(); virtual void vfn_0x74_007ADC20(); virtual void vfn_0x78_007ADC20();
-    virtual void GetCityName(cRZString &name);   // +0x7c
+    virtual void GetCitySaveFilePath(cRZString &name);   // +0x7c
 };
 struct cRegionalCityRef_007ADC20 { cISC4RegionalCity_007ADC20 *city; };
 class cIGZView3D_007ADC20 { public:
@@ -140,7 +140,7 @@ bool cSC4WinRegionScreen_007ADC20::LaunchRegionalCity(cRegionalCityRef_007ADC20 
     CityRef_007ADC20 regionCity_007ADC20(city.city);
     bool result;
     cRZString name;
-    regionCity_007ADC20.p->GetCityName(name);
+    regionCity_007ADC20.p->GetCitySaveFilePath(name);
     if (!name.empty() && app->LoadCityByName(name, city))
         result = true;
     else

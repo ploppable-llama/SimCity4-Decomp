@@ -44,7 +44,7 @@ int FUN_007a2e00(...);
 int FUN_007a54d0(...);
 int FUN_007a61e0(...);
 void __fastcall FUN_007a6220(int arg1, int _edx, int arg2);
-void __fastcall FUN_007a6270(int arg1, int _edx, undefined4 arg2);
+void __fastcall SetBaseView_007A6270(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_007a64d0(int *arg1);
 undefined4  FUN_007a6580();
 undefined4  FUN_007a6590(int *arg1);
@@ -107,7 +107,7 @@ int FUN_007dccf0(...);
 int FUN_0090cf54(...);
 int FUN_0090cf63(...);
 int FUN_00910003(...);
-int FUN_0099a804(...);
+int Shutdown_0099A804(...);
 int FUN_0099af6e(...);
 int FUN_0099b6a5(...);
 int FUN_0099b774(...);
@@ -176,7 +176,7 @@ undefined4  FUN_0079fea0()
 }
 
 #pragma code_seg(".text$007A6270")
-void __fastcall FUN_007a6270(int arg1, int _edx, undefined4 arg2)
+void __fastcall SetBaseView_007A6270(int arg1, int _edx, undefined4 arg2)
 {
   *(undefined4 *)(arg1 + 0x9d4) = arg2;
   FUN_007a5610();

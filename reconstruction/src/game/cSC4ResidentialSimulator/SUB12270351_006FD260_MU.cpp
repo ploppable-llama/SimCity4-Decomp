@@ -75,8 +75,8 @@ template <class T> class cSC4SimGrid_006FD260
 {
 public:
 	SLOTS4_006FD260(vfn_a) SLOTS4_006FD260(vfn_b) SLOTS4_006FD260(vfn_c)
-	virtual int GetCellCountX_006FD260();   // +0x30
-	virtual int GetCellCountZ_006FD260();   // +0x34
+	virtual int GetTractCountX_006FD260();   // +0x30
+	virtual int GetTractCountZ_006FD260();   // +0x34
 	virtual float GetCellSize_006FD260();   // +0x38
 	virtual void vfn_0x3c_006FD260(); virtual void vfn_0x40_006FD260(); virtual void vfn_0x44_006FD260(); virtual void vfn_0x48_006FD260();
 	virtual void PositionToCell_006FD260(float x, float z, uint32_t *cellX, uint32_t *cellZ);   // +0x4c

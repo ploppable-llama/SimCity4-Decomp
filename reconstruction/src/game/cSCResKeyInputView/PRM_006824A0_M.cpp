@@ -45,7 +45,7 @@ public:
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90();
-	virtual bool SetFocus(cIGZWin *win);   // 0x94
+	virtual bool GZSetFocus(cIGZWin *win);   // 0x94
 };
 // cIGZWin and cGZWin: slots as in models/GZWinCore.h; only the ones used here are named
 class cIGZWin : public cIGZUnknown
@@ -54,7 +54,7 @@ public:
 	virtual bool DoMessage(void *message);   // 0x0c
 	virtual bool Init();   // 0x10
 	virtual void vfn_0x14();
-	virtual cIGZWinMgr *GetWinMgr();   // 0x18
+	virtual cIGZWinMgr *GetWindowManager();   // 0x18
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
@@ -156,7 +156,7 @@ public:
 	virtual void vfn_0x1a4();
 	virtual void SetFillColor(uint32_t color);   // 0x1a8
 	virtual void vfn_0x1ac();
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);   // 0x1b0
+	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);   // 0x1b0
 };
 class cGZWin : public cIGZWin
 {
@@ -203,8 +203,8 @@ public:
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
-	virtual int GetButtonWidth();   // 0x38
-	virtual int GetButtonHeight();   // 0x3c
+	virtual int GetImageW();   // 0x38
+	virtual int GetImageH();   // 0x3c
 };
 // the text window (iid 0x212CDC1F)
 class cIGZWinText : public cIGZUnknown
@@ -289,7 +289,7 @@ public:
 	virtual void vfn_0x124();
 	virtual void vfn_0x128();
 	virtual void SetSelection(uint32_t start, uint32_t end);   // 0x12c
-	virtual void SetOption(uint32_t option);   // 0x130
+	virtual void SetFlag(uint32_t option);   // 0x130
 };
 class cIGZWinSpinner : public cIGZUnknown
 {
@@ -324,7 +324,7 @@ class cIGZWinCtrlMgr : public cIGZUnknown
 public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual void *GetFont(uint32_t id);   // 0x14
+	virtual void *SystemFont(uint32_t id);   // 0x14
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
@@ -396,9 +396,9 @@ void cSCResKeyInputView::CreateButton(cIGZWinBtn **button, uint32_t instance, ui
 #pragma code_seg(".text$00682730")
 bool cSCResKeyInputView::Init()
 {
-	uint32_t black = MakeColor(0, 0, 0);
-	uint32_t grey = MakeColor(0xe0, 0xe0, 0xe0);
-	uint32_t transparent = MakeColor(0, 0, 0);
+	uint32_t black = MakeFillColor(0, 0, 0);
+	uint32_t grey = MakeFillColor(0xe0, 0xe0, 0xe0);
+	uint32_t transparent = MakeFillColor(0, 0, 0);
 	cRZString text;
 	if (IsInitialized())
 		return true;
@@ -428,14 +428,14 @@ bool cSCResKeyInputView::Init()
 		cIGZWinBtn *button;
 		CreateButton(&button, 0x2001, 0x22dec92d, 0x24c93018);
 		cIGZWin *win = button->AsIGZWin();
-		x += -5 - button->GetButtonWidth();
-		y -= button->GetButtonHeight();
+		x += -5 - button->GetImageW();
+		y -= button->GetImageH();
 		ChildAdd(win);
 		win->GZWinMoveTo(x, y);
 		win->Release();
 		CreateButton(&button, 0x2007, 0x22dec92d, 0x24c93019);
 		win = button->AsIGZWin();
-		x += -5 - button->GetButtonWidth();
+		x += -5 - button->GetImageW();
 		ChildAdd(win);
 		win->GZWinMoveTo(x, y);
 		win->Release();
@@ -479,10 +479,10 @@ bool cSCResKeyInputView::Init()
 		cIGZWin *win = mInstanceEdit->AsIGZWin();
 		win->SetID(0xe83b22ee);
 		win->SetArea(0x3c, y, 0xaa, y + 0x12);
-		mInstanceEdit->SetOption(1);
-		mInstanceEdit->SetOption(0x200);
-		mInstanceEdit->SetOption(0x800);
-		mInstanceEdit->SetFont(RZGetWinCtrlMgr()->GetFont(0xc8963c5c));
+		mInstanceEdit->SetFlag(1);
+		mInstanceEdit->SetFlag(0x200);
+		mInstanceEdit->SetFlag(0x800);
+		mInstanceEdit->SetFont(RZGetWinCtrlMgr()->SystemFont(0xc8963c5c));
 		cRZString value;
 		value.Sprintf("%d", mInstance);
 		mInstanceEdit->SetText(value, false);
@@ -490,7 +490,7 @@ bool cSCResKeyInputView::Init()
 		ChildAdd(win);
 		mInstanceEdit->SetColor(0, black);
 		mInstanceEdit->SetColor(4, black);
-		GetWinMgr()->SetFocus(win);
+		GetWindowManager()->GZSetFocus(win);
 		x = 0xaa;
 	}
 	cIGZWinSpinner *spinner = RZGetWinCtrlMgr()->CreateSpinner(0x4c93038, 0, 1, 0xffff, 1, mInstance);
@@ -520,10 +520,10 @@ bool cSCResKeyInputView::Init()
 		cIGZWin *win = mNameEdit->AsIGZWin();
 		win->SetID(0x283b52ce);
 		win->SetArea(x, y, x + 0x6e, y + 0x12);
-		mNameEdit->SetOption(1);
-		mNameEdit->SetOption(0x200);
-		mNameEdit->SetOption(0x800);
-		mNameEdit->SetFont(RZGetWinCtrlMgr()->GetFont(0xc8963c5c));
+		mNameEdit->SetFlag(1);
+		mNameEdit->SetFlag(0x200);
+		mNameEdit->SetFlag(0x800);
+		mNameEdit->SetFont(RZGetWinCtrlMgr()->SystemFont(0xc8963c5c));
 		ChildAdd(win);
 		mNameEdit->SetColor(0, black);
 		y += 0x17;

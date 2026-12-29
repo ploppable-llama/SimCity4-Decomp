@@ -14,7 +14,7 @@ struct cISC4Automaton_00574520 {
 struct OccType_00574520 { virtual void v0_00574520(); virtual void v1_00574520(); virtual void v2_00574520(); virtual bool Has(unsigned); };
 struct cISC4Occupant_00574520 {
     virtual void QueryInterface(); virtual void AddRef(); virtual void Release();
-    virtual void v3(); virtual void v4(); virtual void v5_00574520(); virtual OccType_00574520 *GetType();
+    virtual void v3(); virtual void v4(); virtual void v5_00574520(); virtual OccType_00574520 *AsPropertyHolder();
 };
 template <class T> struct AutoRef_00574520 {
     T *p;
@@ -89,10 +89,10 @@ void cSC4WatercraftManager_00574520::HandleOccupantRemoved(cISC4Occupant_0057452
             return;
         }
     }
-    if (occ->GetType()->Has(0x4c18336d) || occ->GetType()->Has(0xac183320) || occ->GetType()->Has(0x6c183ffb)
-        || occ->GetType()->Has(0x8c184040) || occ->GetType()->Has(0xac18330c) || occ->GetType()->Has(0x4c1832f5)
-        || occ->GetType()->Has(0xec1832e7) || occ->GetType()->Has(0x6c1832d1) || occ->GetType()->Has(0xcc3a1723)
-        || occ->GetType()->Has(0x6c36283c)) {
+    if (occ->AsPropertyHolder()->Has(0x4c18336d) || occ->AsPropertyHolder()->Has(0xac183320) || occ->AsPropertyHolder()->Has(0x6c183ffb)
+        || occ->AsPropertyHolder()->Has(0x8c184040) || occ->AsPropertyHolder()->Has(0xac18330c) || occ->AsPropertyHolder()->Has(0x4c1832f5)
+        || occ->AsPropertyHolder()->Has(0xec1832e7) || occ->AsPropertyHolder()->Has(0x6c1832d1) || occ->AsPropertyHolder()->Has(0xcc3a1723)
+        || occ->AsPropertyHolder()->Has(0x6c36283c)) {
         Map2_00574520::iterator it = boats.find(occ);
         if (it != boats.end()) {
             if ((*it).second)
@@ -100,7 +100,7 @@ void cSC4WatercraftManager_00574520::HandleOccupantRemoved(cISC4Occupant_0057452
             boats.erase(it);
         }
     }
-    if (occ->GetType()->Has(0x8c392d39)) {
+    if (occ->AsPropertyHolder()->Has(0x8c392d39)) {
         for (Map2_00574520::iterator it = map2.begin(); it != map2.end(); ++it) {
             if ((void *)(*it).second.p == occ) {
                 map2.erase(it);

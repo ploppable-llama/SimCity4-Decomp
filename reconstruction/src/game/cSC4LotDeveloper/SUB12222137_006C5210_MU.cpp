@@ -41,7 +41,7 @@ public:
 	virtual void vfn_0x18_006C5210();
 	virtual void vfn_0x1C_006C5210();
 	virtual void vfn_0x20_006C5210();
-	virtual cISC4BuildingOccupant_006C5210 *GetBuilding();
+	virtual cISC4BuildingOccupant_006C5210 *GetLotConfiguration();
 	virtual void vfn_0x28_006C5210();
 	virtual void vfn_0x2C_006C5210();
 	virtual uint32_t GetFlags();
@@ -166,7 +166,7 @@ private:
 #pragma code_seg(".text$006C5210")
 void cSC4LotDeveloper_006C5210::ChangeBuilding(cISC4Lot_006C5210 *lot, uint32_t buildingType)
 {
-	cISC4BuildingOccupant_006C5210 *oldBuilding = lot->GetBuilding();
+	cISC4BuildingOccupant_006C5210 *oldBuilding = lot->GetLotConfiguration();
 	if (!oldBuilding)
 		return;
 

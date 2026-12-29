@@ -146,7 +146,7 @@ public:
 	virtual void vfn_0x1A4_006751F0();
 	virtual void SetFillColorNative(uint32_t color);   // +0x1A8
 	virtual void vfn_0x1AC_006751F0();
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);   // +0x1B0
+	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);   // +0x1B0
 };
 class cGZWin : public cIGZWin
 {
@@ -276,11 +276,11 @@ private:
 #pragma code_seg(".text$006751F0")
 bool cSCPropertyView_006751F0::Init()
 {
-	const uint32_t textColor = MakeColor(0, 0, 0);
-	const uint32_t titleColor = MakeColor(0, 0, 0);
-	const uint32_t backColor = MakeColor(0xe0, 0xe0, 0xe0);
-	const uint32_t selectionColor = MakeColor(0, 0, 0x80);
-	const uint32_t selectedTextColor = MakeColor(0xff, 0xff, 0xff);
+	const uint32_t textColor = MakeFillColor(0, 0, 0);
+	const uint32_t titleColor = MakeFillColor(0, 0, 0);
+	const uint32_t backColor = MakeFillColor(0xe0, 0xe0, 0xe0);
+	const uint32_t selectionColor = MakeFillColor(0, 0, 0x80);
+	const uint32_t selectedTextColor = MakeFillColor(0xff, 0xff, 0xff);
 	cRZString unused;
 	if (IsInitialized())
 		return true;

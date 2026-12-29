@@ -48,7 +48,7 @@ template <class T> struct ARC1501_0082B980 {
     operator T *() { return p; }
 };
 #pragma code_seg(".text$0082B980")
-bool __stdcall FUN_0082b980_0082B980(Obj1_1501_0082B980 **out, int a, int b, int key)
+bool __stdcall CreatePrivateBuffer_0082B980_0082B980(Obj1_1501_0082B980 **out, int a, int b, int key)
 {
     ARC1501_0082B980<IRes1501_0082B980> res;
     IFw1501_0082B980 *fw = FUN_00913c1a_0082B980();

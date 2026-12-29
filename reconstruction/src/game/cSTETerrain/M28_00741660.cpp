@@ -52,13 +52,13 @@ int FUN_00743550(...);
 void __fastcall FUN_00743840(int arg1);
 void  FUN_00743990(int arg1);
 void  FUN_007439d0(int arg1);
-void  FUN_00743b40();
+void  BeginLongTerrainOperation_00743B40();
 int FUN_00743b60(...);
 uint __fastcall FUN_00743fa0(int arg1, int _edx, uint arg2, uint arg3);
 uint __fastcall FUN_00744030(int arg1, int _edx, uint arg2, uint arg3);
 void __fastcall FUN_007440c0(int arg1, int _edx, int *arg2);
 int FUN_00744220(...);
-void  FUN_007443a0();
+void  EndLongTerrainOperation_007443A0();
 void __fastcall FUN_007443c0(int arg1, int _edx, int *arg2, undefined4 *arg3, int arg4, int arg5);
 float10 __fastcall FUN_00744620(int arg1, int _edx, float arg2, float arg3);
 int FUN_00744760(...);
@@ -207,14 +207,14 @@ void __fastcall FUN_007420b0(int arg1)
 }
 
 #pragma code_seg(".text$00743B40")
-void  FUN_00743b40()
+void  BeginLongTerrainOperation_00743B40()
 {
   FUN_00743380(0xea3b0af1,0,0,0,0);
   return;
 }
 
 #pragma code_seg(".text$007443A0")
-void  FUN_007443a0()
+void  EndLongTerrainOperation_007443A0()
 {
   FUN_00743380(0x6a3b0afd,0,0,0,0);
   return;

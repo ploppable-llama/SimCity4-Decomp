@@ -15,10 +15,10 @@ struct cSC4LotTextureCell_005CF380 {
 struct cSC4CellRect_005CF380 { int minX, minZ, maxX, maxZ; };
 struct cISTETerrain_005CF380 {
     V4 V1 V1 V1
-    virtual unsigned GetNumberOfCellsX();     // +0x1c
-    virtual unsigned GetNumberOfCellsZ();     // +0x20
+    virtual unsigned CellCountX();     // +0x1c
+    virtual unsigned CellCountZ();     // +0x20
     V16 V4 V4 V1
-    virtual bool IsWaterCell(int x, int z);   // +0x88
+    virtual bool CellHasWater(int x, int z);   // +0x88
 };
 struct cISC4Occupant_005CF380 {
     V4 V4 V4 V1 V1
@@ -63,8 +63,8 @@ struct cSC4ConstructionOccupant_005CF380 {
 #pragma code_seg(".text$005CF380")
 void cSC4ConstructionOccupant_005CF380::CreateLotTexture()
 {
-    unsigned sizeX = g_terrain_005CF380->GetNumberOfCellsX();
-    unsigned sizeZ = g_terrain_005CF380->GetNumberOfCellsZ();
+    unsigned sizeX = g_terrain_005CF380->CellCountX();
+    unsigned sizeZ = g_terrain_005CF380->CellCountZ();
     std::vector<cSC4LotTextureCell_005CF380> cells;
     cSC4CellRect_005CF380 rect;
     occupant->GetBoundingRect(&rect);
@@ -74,7 +74,7 @@ void cSC4ConstructionOccupant_005CF380::CreateLotTexture()
     {
         for (int z = rect.minZ; z <= rect.maxZ; z++)
         {
-            if ((unsigned)x < sizeX && (unsigned)z < sizeZ && !terrain->IsWaterCell(x, z))
+            if ((unsigned)x < sizeX && (unsigned)z < sizeZ && !terrain->CellHasWater(x, z))
             {
                 cSC4LotTextureCell_005CF380 cell;
                 cell.x = (unsigned char)x;

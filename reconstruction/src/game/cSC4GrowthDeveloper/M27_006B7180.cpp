@@ -10,16 +10,16 @@ void __fastcall FUN_006b7180(int *arg1);
 undefined4 __fastcall FUN_006b71c0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_006b7220(...);
 int FUN_006b7310(...);
-bool __fastcall FUN_006b7530(int arg1);
-int __fastcall FUN_006b7540(int arg1);
-undefined1 __fastcall FUN_006b7550(int arg1);
-undefined1 __fastcall FUN_006b7560(int arg1);
-undefined1 __fastcall FUN_006b7570(int arg1);
-undefined1 __fastcall FUN_006b7580(int arg1);
-int __fastcall FUN_006b7590(int arg1);
-undefined4 __fastcall FUN_006b75a0(int arg1);
-void __fastcall FUN_006b75b0(int arg1);
-bool __fastcall FUN_006b75d0(int arg1);
+bool __fastcall GrowthAndDeclineListsAreValid_006B7530(int arg1);
+int __fastcall GetDeclineList_006B7540(int arg1);
+undefined1 __fastcall GetPowerSupplyCap_006B7550(int arg1);
+undefined1 __fastcall GetWaterSupplyCap_006B7560(int arg1);
+undefined1 __fastcall GetFireCoverageCap_006B7570(int arg1);
+undefined1 __fastcall GetParkCap_006B7580(int arg1);
+int __fastcall GetStylePercentages_006B7590(int arg1);
+undefined4 __fastcall GetDesirabilityThreshold_006B75A0(int arg1);
+void __fastcall StartMapUpdate_006B75B0(int arg1);
+bool __fastcall IsMapUpdateFinished_006B75D0(int arg1);
 int FUN_006b7640(...);
 int FUN_006b7760(...);
 int FUN_006b7870(...);
@@ -203,55 +203,55 @@ void __fastcall FUN_006b7180(int *arg1)
 }
 
 #pragma code_seg(".text$006B7530")
-bool __fastcall FUN_006b7530(int arg1)
+bool __fastcall GrowthAndDeclineListsAreValid_006B7530(int arg1)
 {
   return *(int *)(arg1 + 0xd4) < 0x11;
 }
 
 #pragma code_seg(".text$006B7540")
-int __fastcall FUN_006b7540(int arg1)
+int __fastcall GetDeclineList_006B7540(int arg1)
 {
   return arg1 + 0xf8;
 }
 
 #pragma code_seg(".text$006B7550")
-undefined1 __fastcall FUN_006b7550(int arg1)
+undefined1 __fastcall GetPowerSupplyCap_006B7550(int arg1)
 {
   return *(undefined1 *)(arg1 + 0xac);
 }
 
 #pragma code_seg(".text$006B7560")
-undefined1 __fastcall FUN_006b7560(int arg1)
+undefined1 __fastcall GetWaterSupplyCap_006B7560(int arg1)
 {
   return *(undefined1 *)(arg1 + 0xad);
 }
 
 #pragma code_seg(".text$006B7570")
-undefined1 __fastcall FUN_006b7570(int arg1)
+undefined1 __fastcall GetFireCoverageCap_006B7570(int arg1)
 {
   return *(undefined1 *)(arg1 + 0xae);
 }
 
 #pragma code_seg(".text$006B7580")
-undefined1 __fastcall FUN_006b7580(int arg1)
+undefined1 __fastcall GetParkCap_006B7580(int arg1)
 {
   return *(undefined1 *)(arg1 + 0xaf);
 }
 
 #pragma code_seg(".text$006B7590")
-int __fastcall FUN_006b7590(int arg1)
+int __fastcall GetStylePercentages_006B7590(int arg1)
 {
   return arg1 + 0xc0;
 }
 
 #pragma code_seg(".text$006B75A0")
-undefined4 __fastcall FUN_006b75a0(int arg1)
+undefined4 __fastcall GetDesirabilityThreshold_006B75A0(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x94);
 }
 
 #pragma code_seg(".text$006B75B0")
-void __fastcall FUN_006b75b0(int arg1)
+void __fastcall StartMapUpdate_006B75B0(int arg1)
 {
   if (*(int *)(arg1 + 0xd4) == 0) {
     *(undefined4 *)(arg1 + 0xd4) = 1;
@@ -260,7 +260,7 @@ void __fastcall FUN_006b75b0(int arg1)
 }
 
 #pragma code_seg(".text$006B75D0")
-bool __fastcall FUN_006b75d0(int arg1)
+bool __fastcall IsMapUpdateFinished_006B75D0(int arg1)
 {
   return *(int *)(arg1 + 0xd4) == 0;
 }

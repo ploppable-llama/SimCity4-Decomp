@@ -34,7 +34,7 @@ int FUN_004a4930(...);
 int FUN_004a4ad0(...);
 void __fastcall FUN_004a4c20(int arg1);
 int FUN_004a4c30(...);
-void __fastcall FUN_004a4cc0(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3);
+void __fastcall GetWaterPrefs_004A4CC0(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3);
 int FUN_004a4ce0(...);
 void __fastcall FUN_004a5640(int arg1, int _edx, int *arg2);
 int FUN_004a58d0(...);
@@ -159,7 +159,7 @@ void  FUN_004a4530(int arg1, int arg2, int arg3)
 }
 
 #pragma code_seg(".text$004A4CC0")
-void __fastcall FUN_004a4cc0(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3)
+void __fastcall GetWaterPrefs_004A4CC0(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3)
 {
   *arg2 = *(undefined1 *)(arg1 + 0x38);
   *arg3 = *(undefined1 *)(arg1 + 0x3c);

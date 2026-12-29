@@ -57,7 +57,7 @@ public:
 	virtual void Unused19() = 0; virtual void Unused20() = 0; virtual void Unused21() = 0;
 	virtual void Unused22() = 0; virtual void Unused23() = 0; virtual void Unused24() = 0;
 	virtual void Unused25() = 0; virtual void Unused26() = 0; virtual void Unused27() = 0;
-	virtual void Line(int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, uint32_t mode) = 0;   // slot 28
+	virtual void DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, uint32_t mode) = 0;   // slot 28
 };
 
 class cIGZFontSystem_0080AB90 : public cIGZUnknown
@@ -130,10 +130,10 @@ bool nS3D::CreateTextureFromText(const char *text, uint32_t *texture, cIGZFont_0
 			// clear the border
 			int32_t right = width - 1;
 			int32_t bottom = height - 1;
-			buffer->Line(0, 0, right, 0, 0, 1);
-			buffer->Line(right, 0, right, bottom, 0, 1);
-			buffer->Line(0, bottom, right, bottom, 0, 1);
-			buffer->Line(0, 0, 0, bottom, 0, 1);
+			buffer->DrawLine(0, 0, right, 0, 0, 1);
+			buffer->DrawLine(right, 0, right, bottom, 0, 1);
+			buffer->DrawLine(0, bottom, right, bottom, 0, 1);
+			buffer->DrawLine(0, 0, 0, bottom, 0, 1);
 			buffer->Unlock(0x8004);
 		}
 		if (compressed)

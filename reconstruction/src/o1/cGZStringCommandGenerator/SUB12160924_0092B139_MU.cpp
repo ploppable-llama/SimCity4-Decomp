@@ -60,7 +60,7 @@ public:
 	virtual void vfn_0x00_0092B139(); virtual void vfn_0x04_0092B139(); virtual void vfn_0x08_0092B139(); virtual void vfn_0x0c_0092B139();
 	virtual void vfn_0x10_0092B139(); virtual void vfn_0x14_0092B139(); virtual void vfn_0x18_0092B139(); virtual void vfn_0x1c_0092B139();
 	virtual void vfn_0x20_0092B139(); virtual void vfn_0x24_0092B139(); virtual void vfn_0x28_0092B139(); virtual void vfn_0x2c_0092B139();
-	virtual uint32_t FindCommandID(const cIGZString *name);   // +0x30
+	virtual uint32_t GetCommandID(const cIGZString *name);   // +0x30
 };
 class cGZStringCommandGenerator_0092B139
 {
@@ -92,7 +92,7 @@ bool cGZStringCommandGenerator_0092B139::ConvertStringToCommand(const char *text
 		} while (!ok);
 		if (count >= 1)
 		{
-			commandId = mServer->FindCommandID(mTokens.begin());
+			commandId = mServer->GetCommandID(mTokens.begin());
 			if (commandId)
 			{
 				params = new cGZCommandParameterSet_0092B139;

@@ -196,7 +196,7 @@ public:
 	virtual void vfn_0x4c_007EF820(); virtual void vfn_0x50_007EF820(); virtual void vfn_0x54_007EF820(); virtual void vfn_0x58_007EF820();
 	virtual void vfn_0x5c_007EF820(); virtual void vfn_0x60_007EF820(); virtual void vfn_0x64_007EF820(); virtual void vfn_0x68_007EF820();
 	virtual void vfn_0x6c_007EF820(); virtual void vfn_0x70_007EF820();
-	virtual void GetIniFilePath(cIGZString &path);   // +0x74
+	virtual void GetAppIniFilePath(cIGZString &path);   // +0x74
 };
 extern cIGZPersistResourceManager_007EF820 *gResourceManager_007EF820;   // 0x00B43CA8
 extern cISC4App_007EF820 *gSC4App_007EF820;   // 0x00B43C94
@@ -238,7 +238,7 @@ void cSC4View3DWin_007EF820::ReadTunableValues()
 	}
 
 	cRZString path;
-	gSC4App_007EF820->GetIniFilePath(path);
+	gSC4App_007EF820->GetAppIniFilePath(path);
 	cRZIniFile_007EF820 iniFile_007EF820(path);
 	iniFile_007EF820.EnumEntries(cRZString("Render Properties"), SetRenderPropertyCallback_007EF820, this);
 

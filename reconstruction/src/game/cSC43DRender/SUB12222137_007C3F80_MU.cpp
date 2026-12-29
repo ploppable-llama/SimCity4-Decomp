@@ -71,7 +71,7 @@ class cIGZGDriver
 public:
 	virtual void vfn_0x00_007C3F80(); virtual void vfn_0x04_007C3F80(); virtual void vfn_0x08_007C3F80(); virtual void vfn_0x0C_007C3F80();
 	virtual void vfn_0x10_007C3F80();
-	virtual void SetVertexPointer(int format, int stride, const void *vertices);   // +0x14
+	virtual void InterleavedArrays(int format, int stride, const void *vertices);   // +0x14
 	virtual void vfn_0x18_007C3F80(); virtual void vfn_0x1C_007C3F80(); virtual void vfn_0x20_007C3F80(); virtual void vfn_0x24_007C3F80();
 	virtual void vfn_0x28_007C3F80();
 	virtual void Clear(uint32_t mask);   // +0x2C
@@ -101,7 +101,7 @@ public:
 	virtual void vfn_0xB8_007C3F80();
 	virtual void ClearViewport(bool everything);   // +0xBC
 	virtual void vfn_0xC0_007C3F80();
-	virtual void ClearRect_007C3F80(const cRect_007C3F80 &area, const float *color, bool clearDepth, bool clearColor);   // +0xC4
+	virtual void DrawViewportRectangle_007C3F80(const cRect_007C3F80 &area, const float *color, bool clearDepth, bool clearColor);   // +0xC4
 };
 
 class cSC43DRender_007C3F80 : public cISC43DRender_007C3F80
@@ -150,7 +150,7 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 			if (mCamera->mbSubViewport)
 			{
 				cRect_007C3F80 area(mCamera->mSubLeft, mCamera->mSubTop, mCamera->mSubRight, mCamera->mSubBottom);
-				ClearRect_007C3F80(area, mClearColor, true, false);
+				DrawViewportRectangle_007C3F80(area, mClearColor, true, false);
 				mDrawContext->EnableDepthTest(true);
 				mDrawContext->EnableDepthWrite(true);
 				mDrawContext->SetDepthFunc(3);
@@ -178,7 +178,7 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 				mDrawContext->SetTextureFilter(1, 1, 0);
 				mDrawContext->SetTextureWrap(3, 3, 0);
 				cTexturedVertex_007C3F80 vertices[4];
-				gDriver_007C3F80->SetVertexPointer(2, sizeof(cTexturedVertex_007C3F80), vertices);
+				gDriver_007C3F80->InterleavedArrays(2, sizeof(cTexturedVertex_007C3F80), vertices);
 				vertices[0].y = vertices[1].y = vertices[2].y = vertices[3].y = 0.0f;
 				vertices[0].u = 0.0f;
 				vertices[0].v = 0.0f;
@@ -226,14 +226,14 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 				if ((float)mViewportHeight > horizon.y)
 				{
 					cRect_007C3F80 area(0, (int)horizon.y, mViewportWidth, mViewportHeight);
-					ClearRect_007C3F80(area, mClearColor, false, true);
+					DrawViewportRectangle_007C3F80(area, mClearColor, false, true);
 				}
 				IntersectGroundPlane_007C3F80(&mCamera->mFar, &direction, &horizon);
 				mCamera->Project(&horizon);
 				if (horizon.y > 0.0f)
 				{
 					cRect_007C3F80 area(0, 0, mViewportWidth, (int)horizon.y);
-					ClearRect_007C3F80(area, mClearColor, false, true);
+					DrawViewportRectangle_007C3F80(area, mClearColor, false, true);
 				}
 			}
 		}
@@ -278,7 +278,7 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 			mDrawContext->SetTextureFilter(1, 1, 0);
 			mDrawContext->SetTextureWrap(3, 3, 0);
 			Set2DCameraView_007C3F80();
-			gDriver_007C3F80->SetVertexPointer(2, sizeof(cTexturedVertex_007C3F80), vertices);
+			gDriver_007C3F80->InterleavedArrays(2, sizeof(cTexturedVertex_007C3F80), vertices);
 			mDrawContext->DrawPrimitives(1, 0, 4);
 		}
 		if (mViewUtilities->mSettings->mbColorMask)
@@ -296,7 +296,7 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 		if (mCamera->mbSubViewport)
 		{
 			cRect_007C3F80 area(mCamera->mSubLeft, mCamera->mSubTop, mCamera->mSubRight, mCamera->mSubBottom);
-			ClearRect_007C3F80(area, mClearColor, true, outsideCity);
+			DrawViewportRectangle_007C3F80(area, mClearColor, true, outsideCity);
 		}
 		else if (outsideCity && !field_0x62)
 		{

@@ -10,7 +10,7 @@ undefined4  FUN_0080c8d0();
 int FUN_0080c8e0(...);
 int FUN_0080c920(...);
 int __fastcall FUN_0080c990(int arg1);
-undefined1 __fastcall FUN_0080c9d0(int arg1);
+undefined1 __fastcall Shutdown_0080C9D0(int arg1);
 undefined4 __fastcall FUN_0080c9f0(int *arg1, int _edx, undefined4 arg2);
 undefined4  FUN_0080ca20();
 undefined4 __fastcall FUN_0080ca50(int arg1, int _edx, char arg2);
@@ -152,7 +152,7 @@ undefined4  FUN_0080c8d0()
 }
 
 #pragma code_seg(".text$0080C9D0")
-undefined1 __fastcall FUN_0080c9d0(int arg1)
+undefined1 __fastcall Shutdown_0080C9D0(int arg1)
 {
   if (*(char *)(arg1 + 0x28) != '\0') {
     *(undefined1 *)(arg1 + 0x28) = 0;

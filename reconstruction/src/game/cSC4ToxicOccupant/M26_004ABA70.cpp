@@ -71,7 +71,7 @@ int FUN_005e8c90(...);
 int FUN_005e8cd0(...);
 int FUN_005e9220(...);
 int FUN_00624d60(...);
-int FUN_00647570(...);
+int GetVehicleManager_00647570(...);
 int FUN_006809e0(...);
 int FUN_0090cf54(...);
 int FUN_0090cf63(...);

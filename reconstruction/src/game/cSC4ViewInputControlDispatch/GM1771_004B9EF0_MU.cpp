@@ -29,10 +29,10 @@ struct T_4B9_004B9EF0 {
     char m7c[0xc];
     int m88;
     void FUN_005fafd0_004B9EF0();
-    bool FUN_004b9ef0();
+    bool Shutdown();
 };
 #pragma code_seg(".text$004B9EF0")
-bool T_4B9_004B9EF0::FUN_004b9ef0()
+bool T_4B9_004B9EF0::Shutdown()
 {
 //<<
     if (m4)

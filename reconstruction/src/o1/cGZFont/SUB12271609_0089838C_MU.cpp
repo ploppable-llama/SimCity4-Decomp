@@ -20,8 +20,8 @@ public:
 	virtual void vfn_0x60_0089838C(); virtual void vfn_0x64_0089838C(); virtual void vfn_0x68_0089838C(); virtual void vfn_0x6c_0089838C();
 	virtual void vfn_0x70_0089838C(); virtual void vfn_0x74_0089838C(); virtual void vfn_0x78_0089838C(); virtual void vfn_0x7c_0089838C();
 	virtual void vfn_0x80_0089838C(); virtual void vfn_0x84_0089838C(); virtual void vfn_0x88_0089838C();
-	virtual bool MakeColor(uint32_t *out, uint8_t r, uint8_t g, uint8_t b);   // +0x8c
-	virtual bool SplitColor(uint32_t color, uint8_t *r, uint8_t *g, uint8_t *b);   // +0x90
+	virtual bool ConvertRGBValueToNative(uint32_t *out, uint8_t r, uint8_t g, uint8_t b);   // +0x8c
+	virtual bool ConvertNativeValueToRGB(uint32_t color, uint8_t *r, uint8_t *g, uint8_t *b);   // +0x90
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
@@ -62,14 +62,14 @@ void cGZFont_0089838C::SetCurrentPalette(uint32_t color1, uint32_t color2)
 	memset(palette, 0, 0x200);
 	cIGZGraphicSystem *graphics = RZGetGraphicSystem();
 	uint8_t r1, g1, b1, r2, g2, b2;
-	graphics->SplitColor((uint16_t)color1, &r1, &g1, &b1);
-	graphics->SplitColor((uint16_t)color2, &r2, &g2, &b2);
+	graphics->ConvertNativeValueToRGB((uint16_t)color1, &r1, &g1, &b1);
+	graphics->ConvertNativeValueToRGB((uint16_t)color2, &r2, &g2, &b2);
 	for (int i = 0; i < 8; i++)
 		palette[i] = color2;
 	for (int k = 1; k < 16; k++)
 	{
 		uint32_t color;
-		graphics->MakeColor(&color,
+		graphics->ConvertRGBValueToNative(&color,
 			r2 + (r1 - r2) * (k - 1) / 16,
 			g2 + (g1 - g2) * (k - 1) / 16,
 			b2 + (b1 - b2) * (k - 1) / 16);

@@ -350,7 +350,7 @@ undefined4 __fastcall FUN_004b8980(int arg1, int _edx, undefined4 arg2, undefine
 /* WARNING: Removing unreachable block (ram,0x004b8a8e) */ undefined1 __fastcall FUN_004b8a00(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined1 __fastcall FUN_004b8d10(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_004b8ed0(int arg1);
-bool __fastcall FUN_004b8f30(int *arg1);
+bool __fastcall Shutdown_004B8F30(int *arg1);
 uint __fastcall FUN_004b9020(int arg1);
 void __fastcall FUN_004b9040(int arg1);
 undefined4 * __fastcall FUN_004b9070(undefined4 *arg1);
@@ -359,7 +359,7 @@ undefined4 __fastcall FUN_004b9c50(int *arg1, int _edx, undefined4 arg2, undefin
 void __fastcall FUN_004b9d90(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_004b9de0(int *arg1, int _edx, int arg2, int *arg3);
 undefined1  FUN_004b9e40(int *arg1);
-undefined4 __fastcall FUN_004b9ef0(int arg1);
+undefined4 __fastcall Shutdown_004B9EF0(int arg1);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined1 __fastcall FUN_004b9ff0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, int *arg4);
 void __fastcall FUN_004ba070(int arg1, int _edx, int *arg2);
 undefined1  FUN_004ba0d0(int arg1, undefined4 *arg2, char arg3);
@@ -368,7 +368,7 @@ undefined4 * __fastcall FUN_004ba7d0(undefined4 *arg1, int _edx, undefined4 arg2
 undefined4 __fastcall FUN_004ba940(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_004baab0(int arg1);
 undefined4 __fastcall FUN_004babe0(int arg1);
-undefined4 __fastcall FUN_004bac30(int arg1);
+undefined4 __fastcall Shutdown_004BAC30(int arg1);
 void __fastcall FUN_004baf20(int arg1, int _edx, char arg2);
 undefined4 * __fastcall FUN_004baf60(undefined4 *arg1);
 void __fastcall FUN_004bb0b0(undefined4 *arg1);
@@ -439,7 +439,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$004B8F30")
-bool __fastcall FUN_004b8f30(int *arg1)
+bool __fastcall Shutdown_004B8F30(int *arg1)
 {
     int *pi1;
     if ((char)arg1[1] != '\0')

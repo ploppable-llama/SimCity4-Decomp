@@ -11,7 +11,7 @@ int FUN_0076a840(...);
 int FUN_0076a9d0(...);
 int FUN_0076ab30(...);
 int __fastcall FUN_0076b500(int *arg1);
-undefined4 __fastcall FUN_0076b540(int arg1, int _edx, int *arg2, int *arg3);
+undefined4 __fastcall DoWinProcMessage_0076B540(int arg1, int _edx, int *arg2, int *arg3);
 undefined4  FUN_0076b5d0(undefined4 arg1, undefined4 arg2, int *arg3, undefined4 arg4);
 int FUN_0076b5f0(...);
 undefined4 __fastcall FUN_0076b620(int arg1);

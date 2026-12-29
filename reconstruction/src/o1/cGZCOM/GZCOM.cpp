@@ -95,7 +95,7 @@ public:
 	typedef bool (*GZCOMLibraryIterationFunction)(cGZCOMLibrary *, void *);
 
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-	virtual cIGZFramework *Framework() = 0;
+	virtual cIGZFramework *FrameWork() = 0;
 	virtual bool AddLibrary(const cIGZString &path) = 0;
 	virtual void FreeUnusedLibraries() = 0;
 	virtual bool CreateGuid(uint32_t *outGuid) = 0;
@@ -112,7 +112,7 @@ class cGZCOM : public cIGZCOM, public cRZSystemService
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);
-	virtual cIGZFramework *Framework();
+	virtual cIGZFramework *FrameWork();
 	virtual bool AddLibrary(const cIGZString &path);
 	virtual void FreeUnusedLibraries();
 	virtual bool CreateGuid(uint32_t *outGuid);
@@ -370,7 +370,7 @@ bool cGZCOM::AddLibrary(const cIGZString &path)
 		{
 			cIGZCOMDirector *director = added.GetDirector();
 			if (director)
-				director->OnLibraryLoaded(this);
+				director->OnStart(this);
 			result = true;
 		}
 		else
@@ -380,7 +380,7 @@ bool cGZCOM::AddLibrary(const cIGZString &path)
 }
 
 #pragma code_seg(".text$009D41A1")
-cIGZFramework *cGZCOM::Framework()
+cIGZFramework *cGZCOM::FrameWork()
 {
 	return framework;
 }

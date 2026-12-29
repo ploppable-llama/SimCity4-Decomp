@@ -47,16 +47,16 @@ struct cIGZPersistResourceManager_0060E810 {
 	virtual bool GetResource(const cGZPersistResourceKey *key, uint32_t iid, void **out, int a, int b); // +0x0c
 	virtual void vfn_0x10_0060E810(); virtual void vfn_0x14_0060E810(); virtual void vfn_0x18_0060E810(); virtual void vfn_0x1c_0060E810(); virtual void vfn_0x20_0060E810(); virtual void vfn_0x24_0060E810();
 	virtual void vfn_0x28_0060E810(); virtual void vfn_0x2c_0060E810(); virtual void vfn_0x30_0060E810();
-	virtual bool WriteResource(cIGZPersistResource_0060E810 *resource, const cGZPersistResourceKey *key, cIGZPersistDBSegment_0060E810 *segment); // +0x34
+	virtual bool SaveResource(cIGZPersistResource_0060E810 *resource, const cGZPersistResourceKey *key, cIGZPersistDBSegment_0060E810 *segment); // +0x34
 };
 struct cISC4NetworkLotConfiguration_0060E810 {
 	virtual void vfn_0x00_0060E810();
 	virtual uint32_t AddRef();                          // +0x04
 	virtual uint32_t Release();                         // +0x08
 	virtual void vfn_0x0c_0060E810();
-	virtual uint32_t GetId();                           // +0x10
+	virtual uint32_t GetID();                           // +0x10
 	virtual void vfn_0x14_0060E810();
-	virtual uint32_t GetNetworkKey();                   // +0x18
+	virtual uint32_t GetNetworkPieceId();                   // +0x18
 };
 struct tLotObject_0060E810 { uint32_t words[13]; };
 struct cSC4NetworkLotConfiguration_0060E810 : cISC4NetworkLotConfiguration_0060E810 {
@@ -98,7 +98,7 @@ bool cSC4NetworkLotManager_0060E810::WriteLotConfiguration(cISC4NetworkLotConfig
 	if (resources)
 	{
 		cSC4NetworkLotConfiguration_0060E810 *configuration = static_cast<cSC4NetworkLotConfiguration_0060E810 *>(lotConfiguration);
-		cGZPersistResourceKey key(0x6534284a, 0x89ac5643, configuration->GetId());
+		cGZPersistResourceKey key(0x6534284a, 0x89ac5643, configuration->GetID());
 		cISCPropertyHolder_0060E810 *properties;
 		cISCResExemplar_0060E810 *existing = 0;
 		if (resources->GetResource(&key, 0xa52160f5, (void **)&existing, 0, 0))
@@ -151,15 +151,15 @@ bool cSC4NetworkLotManager_0060E810::WriteLotConfiguration(cISC4NetworkLotConfig
 		if (properties->QueryInterface(0x456b8f1d, (void **)&resource))
 		{
 			resource->SetKey(&key);
-			written = resources->WriteResource(resource, &key, segment);
+			written = resources->SaveResource(resource, &key, segment);
 			resource->Release();
 			if (written)
 			{
-				tConfigurationMap_0060E810::iterator it = configurations.find(configuration->GetNetworkKey());
+				tConfigurationMap_0060E810::iterator it = configurations.find(configuration->GetNetworkPieceId());
 				if (it == configurations.end())
 				{
 					configuration->AddRef();
-					configurations[configuration->GetNetworkKey()].push_back(configuration);
+					configurations[configuration->GetNetworkPieceId()].push_back(configuration);
 				}
 				else
 				{
@@ -169,7 +169,7 @@ bool cSC4NetworkLotManager_0060E810::WriteLotConfiguration(cISC4NetworkLotConfig
 					int count = list.size();
 					for (; !found && i < count; ++i)
 					{
-						if (list[i]->GetId() == configuration->GetId())
+						if (list[i]->GetID() == configuration->GetID())
 						{
 							if (list[i] != configuration)
 							{

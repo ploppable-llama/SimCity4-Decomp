@@ -118,7 +118,7 @@ public:
 	virtual cISCPropertyHolder_004D4FD0 *AsPropertyHolder();              // +0x0c
 	virtual void vfn_0x10_004D4FD0(); virtual void vfn_0x14_004D4FD0(); virtual void vfn_0x18_004D4FD0(); virtual void vfn_0x1c_004D4FD0(); virtual void vfn_0x20_004D4FD0(); virtual void vfn_0x24_004D4FD0();
 	virtual void vfn_0x28_004D4FD0(); virtual void vfn_0x2c_004D4FD0(); virtual void vfn_0x30_004D4FD0(); virtual void vfn_0x34_004D4FD0(); virtual void vfn_0x38_004D4FD0();
-	virtual void GetPosition(cS3DVector3_004D4FD0 &position);             // +0x3c
+	virtual void GetCenter(cS3DVector3_004D4FD0 &position);             // +0x3c
 	virtual void vfn_0x40_004D4FD0(); virtual void vfn_0x44_004D4FD0(); virtual void vfn_0x48_004D4FD0(); virtual void vfn_0x4c_004D4FD0(); virtual void vfn_0x50_004D4FD0(); virtual void vfn_0x54_004D4FD0();
 	virtual void vfn_0x58_004D4FD0(); virtual void vfn_0x5c_004D4FD0(); virtual void vfn_0x60_004D4FD0(); virtual void vfn_0x64_004D4FD0(); virtual void vfn_0x68_004D4FD0(); virtual void vfn_0x6c_004D4FD0();
 	virtual void vfn_0x70_004D4FD0(); virtual void vfn_0x74_004D4FD0(); virtual void vfn_0x78_004D4FD0(); virtual void vfn_0x7c_004D4FD0(); virtual void vfn_0x80_004D4FD0();
@@ -162,7 +162,7 @@ class cISC4ZoneManager_004D4FD0
 public:
 	virtual void vfn_0x00_004D4FD0(); virtual void vfn_0x04_004D4FD0(); virtual void vfn_0x08_004D4FD0(); virtual void vfn_0x0c_004D4FD0(); virtual void vfn_0x10_004D4FD0(); virtual void vfn_0x14_004D4FD0();
 	virtual void vfn_0x18_004D4FD0(); virtual void vfn_0x1c_004D4FD0(); virtual void vfn_0x20_004D4FD0(); virtual void vfn_0x24_004D4FD0(); virtual void vfn_0x28_004D4FD0(); virtual void vfn_0x2c_004D4FD0();
-	virtual int GetZone(int x, int z);                           // +0x30
+	virtual int GetZoneType(int x, int z);                           // +0x30
 };
 extern cISC4ZoneManager_004D4FD0 *gZoneManager_004D4FD0;                           // 0x00B43D14
 
@@ -187,13 +187,13 @@ void GetLotHeadlines_004D4FD0(cISC4Lot_004D4FD0 *lot, tHeadlines_004D4FD0 &headl
 {
 	bool unoccupied = lot->vfn_0x104();
 	cS3DVector3_004D4FD0 position;
-	lot->GetPosition(position);
+	lot->GetCenter(position);
 	int cellX, cellZ;
 	gCity_004D4FD0->PositionToCell(position.x, position.z, cellX, cellZ);
 	int developerType = lot->vfn_0xb8(0);
 	int wealth = 0;
 	cISC4Developer_004D4FD0 *developer = FindBestDeveloper_004D4FD0(lot);
-	int zone = gZoneManager_004D4FD0->GetZone(cellX, cellZ);
+	int zone = gZoneManager_004D4FD0->GetZoneType(cellX, cellZ);
 	if (!developer)
 		return;
 

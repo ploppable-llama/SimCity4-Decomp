@@ -7,7 +7,7 @@
 // NM 008B3550 cDbgWinX::Fn8B3550: orig 503 B, ours 460 B, 131 diff lines; logic approximate (breakpoint list refresh); string temps simplified
 // NM 008B32B0 cObjBy::Fn8B32B0: orig 665 B, ours 563 B, 317 diff lines; breakpoint creation; tail (set insert, 6C0030/412040 helpers) not transcribed
 // NM 008B0A90 cDbgWinX::Fn8B0A90: orig 419 B, ours 387 B, 174 diff lines; modal dialog creation; string literal contents unknown
-// NM 008B0860 cDbgWinX::Fn8B0860: orig 372 B, ours 329 B, 131 diff lines; service registration; string literal contents unknown
+// NM 008B0860 cDbgWinX::Init: orig 372 B, ours 329 B, 131 diff lines; service registration; string literal contents unknown
 // NM 008B2960 cDbgWinX::Fn8B2960: orig 345 B, ours 397 B, 189 diff lines; middle part guessed; calls members of the debug window via inferred slots
 // NM 008B2E70 cDbgWinX::Fn8B2E70x: orig 572 B, ours 735 B, 274 diff lines; listbox creation as a straight sequence of virtual calls; string literal contents unknown
 #include <string.h>
@@ -73,8 +73,8 @@ struct sDbgCtx { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
 class cSCLua : public Fill<4>
 {
 public:
-	virtual lua_State *GetState() = 0;      // 4
-	virtual sDbgCtx *GetCtx() = 0;          // 5
+	virtual lua_State *GetContext() = 0;      // 4
+	virtual sDbgCtx *GetUserContext() = 0;          // 5
 	virtual void s6() = 0; virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0;
 	virtual int V10() = 0;
 	virtual void s11() = 0; virtual void s12() = 0; virtual void s13() = 0;
@@ -98,14 +98,14 @@ public:
 	virtual void s53() = 0;
 	virtual void PushLightUserData(void *p) = 0;                   // 54
 	virtual void *NewUserData(unsigned sz) = 0;                    // 55
-	virtual void NewTable() = 0;                                   // 56
+	virtual void PushNewTable() = 0;                                   // 56
 	virtual void s57() = 0;
 	virtual void RawGet(int idx) = 0;                              // 58
 	virtual void s59() = 0; virtual void s60() = 0; virtual void s61() = 0; virtual void s62() = 0;
 	virtual void s63() = 0; virtual void s64() = 0;
 	virtual void RawSet(int idx) = 0;                              // 65
 	virtual void s66() = 0; virtual void s67() = 0;
-	virtual void SetMetatable(int idx) = 0;                        // 68
+	virtual void SetMetaTable(int idx) = 0;                        // 68
 };
 
 inline cSCLua *LuaHostOf(lua_State *L) { return ((cSCLua **)L)[-1]; }
@@ -202,7 +202,7 @@ struct cWinV
 	virtual void SetKeyEquivalent(uint32_t value) = 0;   // 79
 	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 80
 	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 81
-	virtual cIGZWin *GetChildWithKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 82
+	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;   // 82
 	virtual void Slot083() = 0;   // 83
 	virtual void UpdateCursor() = 0;   // 84
 	virtual void SetCursor(cIGZCursor *cursor, bool update) = 0;   // 85
@@ -213,15 +213,15 @@ struct cWinV
 	virtual void Slot090() = 0;   // 90
 	virtual void InvalidateSelf() = 0;   // 91
 	virtual void InvalidateSelfAndParents() = 0;   // 92
-	virtual cIGZWinDraw *GetMember6C() = 0;   // 93
-	virtual void *GetMember68() = 0;   // 94
+	virtual cIGZWinDraw *GetDrawContext() = 0;   // 93
+	virtual cIGZBuffer *GetBufferToDrawTo() = 0;   // 94
 	virtual void Slot095() = 0;   // 95
 	virtual void Slot095Recursive() = 0;   // 96
 	virtual void Slot097() = 0;   // 97
 	virtual void Slot097Recursive() = 0;   // 98
 	virtual void Slot099() = 0;   // 99
 	virtual bool Slot100(bool value) = 0;   // 100
-	virtual cIGZBuffer *GetDrawBuffer() = 0;   // 101
+	virtual cIGZBuffer *GetPrivateBuffer() = 0;   // 101
 	virtual bool GetFillColor(uint32_t &color) = 0;   // 102
 	virtual uint32_t GetFillColorNative() = 0;   // 103
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // 104
@@ -611,7 +611,7 @@ struct cDbgWinX : cDbgWinD3
 	void Fn8AEBC0(int a, int b);   // 0x008AEBC0
 	bool Fn8B0A90(cRZString *a, cRZString *b);
 	void Fn8B2540(sInfoX *s);
-	bool Fn8B0860();
+	bool Init();
 	bool Base8AED10();   // 0x008AED10 (thiscall in the original)
 	std::set<sInfoX *> sets;
 };
@@ -669,7 +669,7 @@ void *Ctor9A57C4(void *mem);   // 0x009A57C4 (thiscall)
 
 
 #pragma code_seg(".text$008B0860")
-bool cDbgWinX::Fn8B0860()
+bool cDbgWinX::Init()
 {
 	char *self = (char *)this;
 #define p34 ((cIUnkR **)(self + 0x34))

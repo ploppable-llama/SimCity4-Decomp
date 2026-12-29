@@ -203,8 +203,8 @@ public:
 	virtual bool Close();
 	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
 	virtual bool vfn_0x1C(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void *data, uint32_t size);
 	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);
 	virtual bool WriteNumber(const cRZString &section, const cRZString &key, int value);
 	virtual bool WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
@@ -237,8 +237,8 @@ class cIGZGraphicSystem2 : public cIGZUnknown   // interface 0xc47b747c, at +0x2
 {
 public:
 	virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cIGZGDriver *GetDriver(uint32_t id);   // +0x18
-	virtual void SetDriver(cIGZGDriver *driver);   // +0x1c
+	virtual cIGZGDriver *GetGDriverByID(uint32_t id);   // +0x18
+	virtual void SetGDriver(cIGZGDriver *driver);   // +0x1c
 };
 
 class cGZGraphicSystem : public cGZGraphicSystemBase, public cIGZGraphicSystem2
@@ -276,7 +276,7 @@ bool cGZGraphicSystem::LoadAllDrivers()
 
 	cIGZGDriver *driver = 0;
 	if (currentDriverID)
-		driver = GetDriver(currentDriverID);
+		driver = GetGDriverByID(currentDriverID);
 	if (!driver)
 	{
 		currentDriverID = 0xBADB6906;
@@ -288,16 +288,16 @@ bool cGZGraphicSystem::LoadAllDrivers()
 			const char *text = value.ToChar();
 			sscanf(text, "%X", &currentDriverID);
 		}
-		driver = GetDriver(currentDriverID);
+		driver = GetGDriverByID(currentDriverID);
 		if (!driver)
 		{
 			currentDriverID = 0x7ACA35C6;
-			driver = GetDriver(currentDriverID);
+			driver = GetGDriverByID(currentDriverID);
 		}
 	}
 	if (driver)
 	{
-		SetDriver(driver);
+		SetGDriver(driver);
 		return true;
 	}
 	return false;

@@ -327,7 +327,7 @@ uint FUN_005b2260();
 uint FUN_005b2390();
 uint FUN_005b2730();
 uint FUN_005b7580();
-uint FUN_005b7c90();
+uint SetDescription_005B7C90();
 uint FUN_005b9df0();
 uint FUN_005da930();
 uint FUN_005ec430();

@@ -15,8 +15,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_0053AC50 {
 	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_0053AC50 { cIGZAllocatorService_0053AC50 *p; ~AllocHold_0053AC50(); };   // 0x411870
 extern cIGZAllocatorService_0053AC50 *DAT_00b207e4_0053AC50;
@@ -46,8 +46,8 @@ public:
 		}
 		return DAT_00b207e4_0053AC50;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0053AC50()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0053AC50()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_0053AC50()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_0053AC50()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -101,7 +101,7 @@ public:
 	virtual void GetOccupantsOfGroup(OccupantList_0053AC50 &list, const cS3DVector3_0053AC50 &minimum, const cS3DVector3_0053AC50 &maximum, uint32_t group, int32_t flags);  // +0x94
 	virtual void vfn_0x98_0053AC50(); virtual void vfn_0x9c_0053AC50(); virtual void vfn_0xa0_0053AC50(); virtual void vfn_0xa4_0053AC50(); virtual void vfn_0xa8_0053AC50(); virtual void vfn_0xac_0053AC50();
 	virtual void vfn_0xb0_0053AC50(); virtual void vfn_0xb4(); virtual void vfn_0xb8_0053AC50(); virtual void vfn_0xbc_0053AC50();
-	virtual void ReleaseOccupants(OccupantList_0053AC50 &list);                                   // +0xc0
+	virtual void ReleaseOccupantList(OccupantList_0053AC50 &list);                                   // +0xc0
 };
 class cISTETerrain_0053AC50
 {
@@ -361,7 +361,7 @@ void cSC4Helicopter_0053AC50::DetectCollisions()
 					SetState_0053AC50(0);
 			}
 			mPosition = mFlight->model->position * 0.3f;
-			gOccupantManager_0053AC50->ReleaseOccupants(occupants);
+			gOccupantManager_0053AC50->ReleaseOccupantList(occupants);
 		}
 	}
 

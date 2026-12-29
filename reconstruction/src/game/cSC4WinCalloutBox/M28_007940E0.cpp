@@ -25,7 +25,7 @@ void __fastcall FUN_00794700(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00794760(int *arg1, int _edx, int arg2, int arg3);
 /* WARNING: Type propagation algorithm not settling */ undefined4 __fastcall FUN_007947d0(int *arg1, int _edx, int arg2, int arg3);
 /* WARNING: Removing unreachable block (ram,0x00794a75) */ undefined4 __fastcall FUN_00794a20(int arg1);
-undefined4 __fastcall FUN_00794aa0(int *arg1);
+undefined4 __fastcall Init_00794AA0(int *arg1);
 int FUN_00794da0(...);
 int FUN_00794ed0(...);
 int FUN_00795020(...);
@@ -57,7 +57,7 @@ void __fastcall FUN_00797f80(int arg1, int _edx, undefined4 arg2);
 int __fastcall FUN_00797fd0(int arg1);
 void __fastcall FUN_00797fe0(int arg1, int _edx, undefined4 arg2);
 int __fastcall FUN_00798030(int arg1);
-int __fastcall FUN_00798040(int arg1);
+int __fastcall GetGrowthList_00798040(int arg1);
 int __fastcall FUN_00798050(int arg1);
 int __fastcall FUN_00798060(int arg1);
 undefined4 __fastcall FUN_00798070(int *arg1, int _edx, int *arg2);
@@ -168,7 +168,7 @@ void __fastcall FUN_00794700(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00794760(int *arg1, int _edx, int arg2, int arg3);
 /* WARNING: Type propagation algorithm not settling */ undefined4 __fastcall FUN_007947d0(int *arg1, int _edx, int arg2, int arg3);
 /* WARNING: Removing unreachable block (ram,0x00794a75) */ undefined4 __fastcall FUN_00794a20(int arg1);
-undefined4 __fastcall FUN_00794aa0(int *arg1);
+undefined4 __fastcall Init_00794AA0(int *arg1);
 void __fastcall FUN_00795100(int arg1, int _edx, undefined4 arg2, char arg3);
 void __fastcall FUN_00797c20(int arg1, int _edx, double arg2);
 undefined4 __fastcall FUN_00797cc0(int *arg1);
@@ -208,7 +208,7 @@ int __fastcall FUN_00798030(int arg1)
 }
 
 #pragma code_seg(".text$00798040")
-int __fastcall FUN_00798040(int arg1)
+int __fastcall GetGrowthList_00798040(int arg1)
 {
   return arg1 + 0xec;
 }

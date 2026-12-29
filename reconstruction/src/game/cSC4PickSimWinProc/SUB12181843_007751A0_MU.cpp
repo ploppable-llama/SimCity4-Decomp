@@ -26,7 +26,7 @@ class cIGZWin_7751A0_007751A0
 {
 public:
 	V32 V4 V1
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void *out) = 0;   // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void *out) = 0;   // +0x94
 };
 
 class cIPanel_7751A0_007751A0
@@ -128,7 +128,7 @@ void Pick_007751A0::Setup(uint32_t start)
 			if (records[order[i]].imageKey != 0)
 			{
 				cImageBuffer_7751A0_007751A0 image(0, 0x46a006b0, records[order[i]].imageKey, 1, 0);
-				if (win->GetChildAs(id, 0xc12cea13, button.AsPPObj()))
+				if (win->GetChildAsRecursive(id, 0xc12cea13, button.AsPPObj()))
 					button->vfn_0x10(image.handle);
 			}
 			else
@@ -138,7 +138,7 @@ void Pick_007751A0::Setup(uint32_t start)
 				const cRZString &name = records[order[i]].imageName;
 				path += name;
 				cImageBuffer_7751A0_007751A0 image(&path, 8, 0);
-				if (win->GetChildAs(id, 0xc12cea13, button.AsPPObj()))
+				if (win->GetChildAsRecursive(id, 0xc12cea13, button.AsPPObj()))
 					button->vfn_0x10(image.handle);
 			}
 			++id;

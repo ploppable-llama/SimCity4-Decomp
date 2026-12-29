@@ -24,7 +24,7 @@ public:
 	virtual void vfn_0x44_00881650(); virtual void vfn_0x48_00881650();
 	virtual void Pop_00881650(int count);   // +0x4c
 	virtual void vfn_0x50_00881650();
-	virtual void XMove_00881650(lua_State_00881650 *to, int count);   // +0x54
+	virtual void Move_00881650(lua_State_00881650 *to, int count);   // +0x54
 	virtual void vfn_0x58_00881650();
 	virtual int Type(int index);   // +0x5c
 	virtual void vfn_0x60_00881650(); virtual void vfn_0x64_00881650(); virtual void vfn_0x68_00881650(); virtual void vfn_0x6c_00881650();
@@ -46,7 +46,7 @@ public:
 	virtual void PushBoolean_00881650(bool value);   // +0xd4
 	virtual void PushLightUserData_00881650(void *data);   // +0xd8
 	virtual void vfn_0xdc_00881650();
-	virtual void NewTable_00881650();   // +0xe0
+	virtual void PushNewTable_00881650();   // +0xe0
 	virtual void GetTable_00881650(int index);   // +0xe4
 	virtual void RawGet_00881650(int index);   // +0xe8
 	virtual void vfn_0xec_00881650(); virtual void vfn_0xf0_00881650(); virtual void vfn_0xf4_00881650(); virtual void vfn_0xf8_00881650();
@@ -56,7 +56,7 @@ public:
 	virtual void vfn_0x118_00881650(); virtual void vfn_0x11c_00881650(); virtual void vfn_0x120_00881650(); virtual void vfn_0x124_00881650();
 	virtual void vfn_0x128_00881650(); virtual void vfn_0x12c_00881650(); virtual void vfn_0x130_00881650(); virtual void vfn_0x134_00881650();
 	virtual void vfn_0x138_00881650(); virtual void vfn_0x13c_00881650(); virtual void vfn_0x140_00881650(); virtual void vfn_0x144_00881650();
-	virtual int UpValueIndex_00881650(int n);   // +0x148
+	virtual int GetUpValueIndex_00881650(int n);   // +0x148
 };
 class cIGZString   // only ToChar is used here
 {
@@ -91,7 +91,7 @@ public:
 	virtual void vfn_0x10_00881650(); virtual void vfn_0x14_00881650(); virtual void vfn_0x18_00881650(); virtual void vfn_0x1c_00881650();
 	virtual void vfn_0x20_00881650(); virtual void vfn_0x24_00881650(); virtual void vfn_0x28_00881650(); virtual void vfn_0x2c_00881650();
 	virtual void vfn_0x30_00881650();
-	virtual bool IsObject(int id);   // +0x34
+	virtual bool IsNodeEntry(int id);   // +0x34
 	virtual const cIGZString *GetName(int id);   // +0x38
 	virtual void vfn_0x3c_00881650(); virtual void vfn_0x40_00881650(); virtual void vfn_0x44_00881650(); virtual void vfn_0x48_00881650();
 	virtual bool HasFlags(int id, int flags);   // +0x4c
@@ -136,7 +136,7 @@ void cSCLua_00881650::OnGameDataRegistryNotification(cISC4GameDataRegistry_00881
 	case kEntryAdded:
 		if (id == registry->GetRootID())
 		{
-			NewTable_00881650();
+			PushNewTable_00881650();
 			PushString_00881650(kLuaRootTableName_00881650);
 			PushValue_00881650(-2);
 			RawSet_00881650(kLuaGlobalsIndex);
@@ -156,9 +156,9 @@ void cSCLua_00881650::OnGameDataRegistryNotification(cISC4GameDataRegistry_00881
 					PushString_00881650(name);
 				else
 					PushLightUserData_00881650(reinterpret_cast<void *>(id));
-				if (registry->IsObject(id))
+				if (registry->IsNodeEntry(id))
 				{
-					NewTable_00881650();
+					PushNewTable_00881650();
 					PushString_00881650(kLuaEntryKey_00881650);
 					PushLightUserData_00881650(reinterpret_cast<void *>(id));
 					RawSet_00881650(-3);
@@ -193,7 +193,7 @@ void cSCLua_00881650::OnGameDataRegistryNotification(cISC4GameDataRegistry_00881
 					PushLightUserData_00881650(reinterpret_cast<void *>(id));
 				PushNil_00881650();
 				RawSet_00881650(-3);
-				if (registry->IsObject(id))
+				if (registry->IsNodeEntry(id))
 				{
 					cISCLua_00881650 *thisLua = this;
 					entryContext.lua = thisLua;

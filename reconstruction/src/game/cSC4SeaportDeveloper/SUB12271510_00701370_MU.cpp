@@ -24,7 +24,7 @@ public:
 	virtual void Release();                                 // +0x08
 	SLOT_00701370(0c) SLOT4_00701370(1) SLOT4_00701370(2) SLOT4_00701370(3) SLOT4_00701370(4) SLOT4_00701370(5) SLOT4_00701370(6) SLOT4_00701370(7) SLOT4_00701370(8) SLOT4_00701370(9) SLOT4_00701370(a) SLOT4_00701370(b)
 	SLOT_00701370(c0) SLOT_00701370(c4) SLOT_00701370(c8)
-	virtual void SetAltitude(int x, int z, float altitude);    // +0xcc
+	virtual void SetAltitudeAtVertex(int x, int z, float altitude);    // +0xcc
 };
 extern cISTETerrain_00701370 *gTerrain_00701370;              // 0xB43CF4
 class cISC4Lot_00701370
@@ -90,7 +90,7 @@ void cSC4SeaportDeveloper_00701370::OnNewLotCreated(cPortLot_00701370 &portLot)
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
 						city->CellCenterToPosition(cellX, cellZ, x, z);
-						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[cellX - area.left][cellZ - area.top]);
+						terrain->SetAltitudeAtVertex(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[cellX - area.left][cellZ - area.top]);
 					}
 				}
 				break;
@@ -100,7 +100,7 @@ void cSC4SeaportDeveloper_00701370::OnNewLotCreated(cPortLot_00701370 &portLot)
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
 						city->CellCenterToPosition(cellX, cellZ, x, z);
-						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[area.right - cellX - 1][area.bottom - cellZ - 1]);
+						terrain->SetAltitudeAtVertex(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[area.right - cellX - 1][area.bottom - cellZ - 1]);
 					}
 				}
 				break;
@@ -110,7 +110,7 @@ void cSC4SeaportDeveloper_00701370::OnNewLotCreated(cPortLot_00701370 &portLot)
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
 						city->CellCenterToPosition(cellX, cellZ, x, z);
-						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[area.bottom - cellZ - 1][area.right - cellX - 1]);
+						terrain->SetAltitudeAtVertex(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[area.bottom - cellZ - 1][area.right - cellX - 1]);
 					}
 				}
 				break;
@@ -120,7 +120,7 @@ void cSC4SeaportDeveloper_00701370::OnNewLotCreated(cPortLot_00701370 &portLot)
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
 						city->CellCenterToPosition(cellX, cellZ, x, z);
-						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[cellZ - area.top][cellX - area.left]);
+						terrain->SetAltitudeAtVertex(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[cellZ - area.top][cellX - area.left]);
 					}
 				}
 				break;

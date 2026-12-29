@@ -19,7 +19,7 @@ extern cG *g_obj98;   // 0x00BABF90
 #pragma code_seg(".text$00988C00")
 u32 Const988C00() { return 0x20; }
 #pragma code_seg(".text$00988C80")
-u32 __stdcall W988C80(u32 a) { return Impl985D40(a); }
+u32 __stdcall InitAlphaSystem_00988C80(u32 a) { return Impl985D40(a); }
 #pragma code_seg(".text$00988C90")
 u32 __stdcall W988C90(u32 a, u32 b) { return Impl9888E0(a, b); }
 #pragma code_seg(".text$00988CB0")

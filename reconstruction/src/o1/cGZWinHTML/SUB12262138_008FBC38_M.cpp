@@ -52,7 +52,7 @@ public:
 	virtual bool GetPeriod(uint32_t *period);
 	virtual bool SetInterval(uint32_t interval);
 	virtual bool GetInterval(uint32_t *interval);
-	virtual bool Start(uint32_t interval, cIGZUnknown *userObject);          // +0x14
+	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObject);          // +0x14
 	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *userObject);
 	virtual bool Stop();                                                    // +0x1c
 	virtual bool IsRunning();                                               // +0x20
@@ -190,7 +190,7 @@ bool cGZWinHTML::LoadDocument(const std::string &text, const cRZString &baseURLT
 		if (!refreshTimer.IsRunning())
 		{
 			refreshTimer.SetCallback(OnRefreshTimer, this);
-			refreshTimer.Start(500, 0);
+			refreshTimer.StartPeriodic(500, 0);
 		}
 	}
 	else if (refreshTimer.IsRunning())

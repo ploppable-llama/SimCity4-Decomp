@@ -38,7 +38,7 @@ class cISC4City_005276A0
 public:
 	SLOT4_005276A0(0) SLOT4_005276A0(1) SLOT4_005276A0(2) SLOT4_005276A0(3) SLOT4_005276A0(4) SLOT4_005276A0(5) SLOT4_005276A0(6) SLOT4_005276A0(7) SLOT4_005276A0(8) SLOT4_005276A0(9) SLOT4_005276A0(a)
 	SLOT_005276A0(b0) SLOT_005276A0(b4) SLOT_005276A0(b8)
-	virtual cIIDReceiverSource_005276A0 *GetReceiverSource();             // +0xbc
+	virtual cIIDReceiverSource_005276A0 *GetAutomataControllerManager();             // +0xbc
 };
 extern cISC4City_005276A0 *gCity_005276A0;                                         // 0x00B43CEC
 class cISC4OccupantManager_005276A0
@@ -93,7 +93,7 @@ void cSC4CitySituationManager_005276A0::ActivateSituation()
 		situation->vfn_0xdc();
 		if (situation->HasFlag(2))
 		{
-			cIIDReceiverSource_005276A0 *source = gCity_005276A0->GetReceiverSource();
+			cIIDReceiverSource_005276A0 *source = gCity_005276A0->GetAutomataControllerManager();
 			cISC4OccupantManager_005276A0 *occupantManager = gOccupantManager_005276A0;
 			if (source && occupantManager)
 			{

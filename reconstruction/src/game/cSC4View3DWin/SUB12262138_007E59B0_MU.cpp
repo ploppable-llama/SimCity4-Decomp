@@ -21,7 +21,7 @@ public:
 	virtual void vfn_0x30_007E59B0();
 	virtual void vfn_0x34_007E59B0();
 	virtual void vfn_0x38_007E59B0();
-	virtual bool IsSimulatorPaused();   // 0x3c
+	virtual bool IsPaused();   // 0x3c
 	virtual void vfn_0x40_007E59B0();
 	virtual void vfn_0x44_007E59B0();
 	virtual void vfn_0x48_007E59B0();
@@ -33,7 +33,7 @@ public:
 	virtual void vfn_0x60_007E59B0();
 	virtual void vfn_0x64_007E59B0();
 	virtual void vfn_0x68_007E59B0();
-	virtual int GetSimulatorSpeed();   // 0x6c
+	virtual int GetSimSpeed();   // 0x6c
 };
 class cIGZBuffer
 {
@@ -47,8 +47,8 @@ public:
 	virtual void vfn_0x18_007E59B0();
 	virtual void vfn_0x1c_007E59B0();
 	virtual void vfn_0x20_007E59B0();
-	virtual uint32_t GetWidth();   // 0x24
-	virtual uint32_t GetHeight();   // 0x28
+	virtual uint32_t Width();   // 0x24
+	virtual uint32_t Height();   // 0x28
 };
 class cIGZWinBtn_007E59B0
 {
@@ -58,20 +58,20 @@ public:
 	virtual uint32_t Release();   // 0x08
 	virtual void vfn_0x0c_007E59B0();
 	virtual void vfn_0x10_007E59B0();
-	virtual void SetButtonState(int state, bool on);   // 0x14
+	virtual void SetBtnFlag(int state, bool on);   // 0x14
 	virtual void vfn_0x18_007E59B0();
 	virtual void vfn_0x1c_007E59B0();
 	virtual void vfn_0x20_007E59B0();
 	virtual void vfn_0x24_007E59B0();
 	virtual void vfn_0x28_007E59B0();
-	virtual int GetImageState();   // 0x2c
-	virtual void SetImage(int state, cIGZBuffer *image, const SC4Rect_007E59B0 *area);   // 0x30
+	virtual int GetStyle();   // 0x2c
+	virtual void SetStyle(int state, cIGZBuffer *image, const SC4Rect_007E59B0 *area);   // 0x30
 	virtual void vfn_0x34_007E59B0();
 	virtual void vfn_0x38_007E59B0();
 	virtual void vfn_0x3c_007E59B0();
 	virtual void GetImageArea(SC4Rect_007E59B0 *area);   // 0x40
 	virtual void vfn_0x44_007E59B0();
-	virtual void GetImage(cIGZBuffer **image);   // 0x48
+	virtual void GetBuffer(cIGZBuffer **image);   // 0x48
 };
 class cIGZWin
 {
@@ -113,7 +113,7 @@ public:
 	virtual void vfn_0x88_007E59B0();
 	virtual void vfn_0x8c_007E59B0();
 	virtual void vfn_0x90_007E59B0();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **ppv);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **ppv);   // 0x94
 };
 class cSC4View3DWin_007E59B0
 {
@@ -134,8 +134,8 @@ void cSC4View3DWin_007E59B0::UpdateSpeedButtons()
 	bool paused = true;
 	if (simulator)
 	{
-		speed = simulator->GetSimulatorSpeed();
-		paused = simulator->IsSimulatorPaused();
+		speed = simulator->GetSimSpeed();
+		paused = simulator->IsPaused();
 	}
 	if (toolbar)
 	{
@@ -150,23 +150,23 @@ void cSC4View3DWin_007E59B0::UpdateSpeedButtons()
 		for (int i = 0; i < 3; ++i)
 		{
 			cIGZWinBtn_007E59B0 *button = 0;
-			if (toolbar->GetChildAs(buttonIDs[i], 0x8810, reinterpret_cast<void **>(&button)))
+			if (toolbar->GetChildAsRecursive(buttonIDs[i], 0x8810, reinterpret_cast<void **>(&button)))
 			{
 				SC4Rect_007E59B0 area;
 				cIGZBuffer *image;
-				button->SetButtonState(1, speed == buttonSpeeds[i]);
+				button->SetBtnFlag(1, speed == buttonSpeeds[i]);
 				button->GetImageArea(&area);
-				button->GetImage(&image);
+				button->GetBuffer(&image);
 				// The image holds two rows: the running one above the paused one.
-				uint32_t rowHeight = image->GetHeight() >> 1;
+				uint32_t rowHeight = image->Height() >> 1;
 				int top = paused ? rowHeight : 0;
 				if (area.top != top || area.bottom != static_cast<int>(top + rowHeight))
 				{
 					area.top = top;
 					area.bottom = top + rowHeight;
 					area.left = 0;
-					area.right = image->GetWidth();
-					button->SetImage(button->GetImageState(), image, &area);
+					area.right = image->Width();
+					button->SetStyle(button->GetStyle(), image, &area);
 				}
 				button->Release();
 			}

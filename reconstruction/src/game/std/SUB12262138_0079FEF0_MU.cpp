@@ -126,7 +126,7 @@ struct cISC4Lot_0079FEF0
 	virtual void vfn_0x2c_0079FEF0();
 	virtual void vfn_0x30_0079FEF0();
 	virtual void vfn_0x34_0079FEF0();
-	virtual void GetCellRect(tRect_0079FEF0 *cells);	// 0x38
+	virtual void GetBoundingRect(tRect_0079FEF0 *cells);	// 0x38
 	virtual void vfn_0x3c_0079FEF0();
 	virtual void vfn_0x40_0079FEF0();
 	virtual void vfn_0x44_0079FEF0();
@@ -197,7 +197,7 @@ void QuantizeGrid_0079FEF0(cUint8Grid_0079FEF0 *target, cUint8Grid_0079FEF0 *sou
 		if ((1 << lot->GetZoneType()) & zoneMask)
 		{
 			tRect_0079FEF0 cells;
-			lot->GetCellRect(&cells);
+			lot->GetBoundingRect(&cells);
 			int area = (cells.bottom - cells.top + 1) * (cells.right - cells.left + 1);
 			int sum = 0;
 			for (int x = cells.left; x <= cells.right; ++x)

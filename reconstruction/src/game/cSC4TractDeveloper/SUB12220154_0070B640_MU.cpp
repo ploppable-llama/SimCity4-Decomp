@@ -32,15 +32,15 @@ public:
 	virtual void vfn_0x00_0070B640(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c_0070B640();
 	virtual void vfn_0x10_0070B640(); virtual void vfn_0x14_0070B640(); virtual void vfn_0x18_0070B640(); virtual void vfn_0x1c_0070B640();
 	virtual void vfn_0x20_0070B640();
-	virtual cISC4Building_0070B640 *GetBuilding();   // +0x24
+	virtual cISC4Building_0070B640 *GetLotConfiguration();   // +0x24
 	virtual void vfn_0x28_0070B640(); virtual void vfn_0x2c_0070B640(); virtual void vfn_0x30_0070B640(); virtual void vfn_0x34_0070B640();
 	virtual void GetBoundingRect(cRZRect *rect);   // +0x38
 	virtual void vfn_0x3c_0070B640(); virtual void vfn_0x40_0070B640(); virtual void vfn_0x44_0070B640(); virtual void vfn_0x48_0070B640();
 	virtual void vfn_0x4c_0070B640(); virtual void vfn_0x50_0070B640();
-	virtual void GetPosition(int *x, int *z);   // +0x54
+	virtual void GetLocation(int *x, int *z);   // +0x54
 	virtual void vfn_0x58_0070B640();
 	virtual int GetFacing_0070B640();   // +0x5C
-	virtual void SetTract(int tract);   // +0x60
+	virtual void SetFacing(int tract);   // +0x60
 	virtual void vfn_0x64_0070B640(); virtual void vfn_0x68_0070B640(); virtual void vfn_0x6c_0070B640();
 	virtual bool vfn_0x70();   // +0x70
 	virtual bool vfn_0x74(int kind);   // +0x74
@@ -57,10 +57,10 @@ public:
 	virtual void vfn_0xa4_0070B640(); virtual void vfn_0xa8_0070B640();
 	virtual bool IsHistorical();   // +0xAC
 	virtual void vfn_0xb0_0070B640(); virtual void vfn_0xb4_0070B640();
-	virtual int GetBuildingID(int index);   // +0xB8
+	virtual int GetBuildingType(int index);   // +0xB8
 	virtual void vfn_0xbc_0070B640(); virtual void vfn_0xc0_0070B640(); virtual void vfn_0xc4_0070B640(); virtual void vfn_0xc8_0070B640();
 	virtual void vfn_0xcc_0070B640(); virtual void vfn_0xd0_0070B640(); virtual void vfn_0xd4_0070B640(); virtual void vfn_0xd8_0070B640();
-	virtual void SetCapacity(int purpose, int capacity);   // +0xDC
+	virtual void SetPopulation(int purpose, int capacity);   // +0xDC
 };
 template <class T> class cRZAutoRefCount
 {
@@ -193,7 +193,7 @@ public:
 	virtual void vfn_0x190_0070B640();
 	virtual void vfn_0x194_0070B640();
 	virtual void vfn_0x198_0070B640();
-	virtual int *GetIntArray();   // +0x19C
+	virtual int *RefUint32();   // +0x19C
 };
 class cISCProperty_0070B640
 {
@@ -215,7 +215,7 @@ class cISCResExemplar_0070B640
 public:
 	virtual void vfn_0x00_0070B640(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c_0070B640();
 	virtual void vfn_0x10_0070B640(); virtual void vfn_0x14_0070B640(); virtual void vfn_0x18_0070B640();
-	virtual cISCPropertyHolder_0070B640 *AsPropertyHolder();   // +0x1C
+	virtual cISCPropertyHolder_0070B640 *AsISCPropertyHolder();   // +0x1C
 };
 class cIGZPersistResourceManager_0070B640
 {
@@ -268,8 +268,8 @@ public:
 	virtual void vfn_0x10_0070B640(); virtual void vfn_0x14_0070B640();
 	virtual cISC4Lot_0070B640 *GetLot_0070B640(int x, int z, bool flag);   // +0x18
 	virtual void vfn_0x1c_0070B640(); virtual void vfn_0x20_0070B640();
-	virtual void GetLotsBeside(cISC4Lot_0070B640 *lot, LotRefList_0070B640 &lots, int side);   // +0x24
-	virtual void GetLotsBesideArea(const cRZRect &area, LotRefList_0070B640 &lots, int side);   // +0x28
+	virtual void GetLotsSurroundingLot(cISC4Lot_0070B640 *lot, LotRefList_0070B640 &lots, int side);   // +0x24
+	virtual void GetLotsSurroundingRect(const cRZRect &area, LotRefList_0070B640 &lots, int side);   // +0x28
 	virtual void vfn_0x2c_0070B640(); virtual void vfn_0x30_0070B640(); virtual void vfn_0x34_0070B640(); virtual void vfn_0x38_0070B640();
 	virtual void vfn_0x3c_0070B640(); virtual void vfn_0x40_0070B640(); virtual void vfn_0x44_0070B640(); virtual void vfn_0x48_0070B640();
 	virtual void vfn_0x4c_0070B640();
@@ -281,7 +281,7 @@ public:
 	virtual void vfn_0x00_0070B640(); virtual void vfn_0x04_0070B640(); virtual void vfn_0x08_0070B640(); virtual void vfn_0x0c_0070B640();
 	virtual void vfn_0x10_0070B640(); virtual void vfn_0x14_0070B640(); virtual void vfn_0x18_0070B640(); virtual void vfn_0x1c_0070B640();
 	virtual void vfn_0x20_0070B640(); virtual void vfn_0x24_0070B640(); virtual void vfn_0x28_0070B640(); virtual void vfn_0x2c_0070B640();
-	virtual char GetZone(int x, int z);   // +0x30
+	virtual char GetZoneType(int x, int z);   // +0x30
 };
 class cISC4PowerMap_0070B640
 {
@@ -335,9 +335,9 @@ public:
 		int lotX, lotZ;
 		cDevelopmentInfo_0070B640 info;
 		int result = 0x1b;
-		lot->GetPosition(&lotX, &lotZ);
+		lot->GetLocation(&lotX, &lotZ);
 		demand->GetInfo(&info);
-		if (!IsKindAllowedInZone_0070B640(info.kind, zoneManager->GetZone(lotX, lotZ)))
+		if (!IsKindAllowedInZone_0070B640(info.kind, zoneManager->GetZoneType(lotX, lotZ)))
 			result = 6;
 		if (result == 0x1b)
 		{
@@ -381,7 +381,7 @@ public:
 		{
 			if (lot->vfn_0x98())
 			{
-				int building = lot->GetBuildingID(0);
+				int building = lot->GetBuildingType(0);
 				if (building)
 				{
 					cBuildingClass_0070B640 *buildingClass = buildingClasses->GetClass(building);
@@ -403,7 +403,7 @@ public:
 						}
 						if (result == 0x1b)
 						{
-							cISC4Building_0070B640 *occupant = lot->GetBuilding();
+							cISC4Building_0070B640 *occupant = lot->GetLotConfiguration();
 							if (occupant)
 							{
 								unsigned char oldStage = occupant->GetStage();
@@ -478,10 +478,10 @@ int cSC4TractDeveloper_0070B640::BuildFarm(cTract_0070B640 *tract)
 	LotList_0070B640 farmLots;
 	LotRefList_0070B640 lots;
 	const cRZRect &area = tract->area;
-	lotManager->GetLotsBesideArea(area, lots, 1);
-	lotManager->GetLotsBesideArea(area, lots, 2);
-	lotManager->GetLotsBesideArea(area, lots, 4);
-	lotManager->GetLotsBesideArea(area, lots, 8);
+	lotManager->GetLotsSurroundingRect(area, lots, 1);
+	lotManager->GetLotsSurroundingRect(area, lots, 2);
+	lotManager->GetLotsSurroundingRect(area, lots, 4);
+	lotManager->GetLotsSurroundingRect(area, lots, 8);
 	for (LotRefList_0070B640::iterator it = lots.begin(); it != lots.end(); ++it)
 	{
 		cISC4Lot_0070B640 *lot = *it;
@@ -495,10 +495,10 @@ int cSC4TractDeveloper_0070B640::BuildFarm(cTract_0070B640 *tract)
 				if (std::find(farmLots.begin(), farmLots.end(), lot) == farmLots.end())
 				{
 					farmLots.push_back(lot);
-					lotManager->GetLotsBeside(lot, lots, 1);
-					lotManager->GetLotsBeside(lot, lots, 2);
-					lotManager->GetLotsBeside(lot, lots, 4);
-					lotManager->GetLotsBeside(lot, lots, 8);
+					lotManager->GetLotsSurroundingLot(lot, lots, 1);
+					lotManager->GetLotsSurroundingLot(lot, lots, 2);
+					lotManager->GetLotsSurroundingLot(lot, lots, 4);
+					lotManager->GetLotsSurroundingLot(lot, lots, 8);
 				}
 			}
 		}
@@ -515,12 +515,12 @@ int cSC4TractDeveloper_0070B640::BuildFarm(cTract_0070B640 *tract)
 			buildingClasses->GetBuildingKey(buildingID, key);
 			cISCResExemplar_0070B640 *exemplar = 0;
 			if (gResourceManager_0070B640->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
-				property = exemplar->AsPropertyHolder()->GetProperty(0x29b55f73);
+				property = exemplar->AsISCPropertyHolder()->GetProperty(0x29b55f73);
 			int fieldID = 0;
 			if (property)
 			{
 				cIGZVariant *value = property->GetValue();
-				int *fieldIDs = value->GetIntArray();
+				int *fieldIDs = value->RefUint32();
 				int fieldCount = value->GetCount();
 				fieldID = fieldIDs[gRandom_0070B640.RandomUint32Uniform(fieldCount)];
 			}
@@ -531,13 +531,13 @@ int cSC4TractDeveloper_0070B640::BuildFarm(cTract_0070B640 *tract)
 				for (LotList_0070B640::iterator it = farmLots.begin(); it != farmLots.end(); ++it)
 				{
 					cISC4Lot_0070B640 *lot = *it;
-					lot->SetTract(tract->facing);
+					lot->SetFacing(tract->facing);
 					lotDeveloper->DevelopLot(lot, configuration, fieldID, 0);
 					LotResultMap_0070B640::iterator found = lotResults.find(lot);
 					if (found != lotResults.end())
 						lotResults.erase(found);
 					lot->SetState(3, 0, 0);
-					lot->SetCapacity(0x4100, capacity);
+					lot->SetPopulation(0x4100, capacity);
 				}
 			}
 			else

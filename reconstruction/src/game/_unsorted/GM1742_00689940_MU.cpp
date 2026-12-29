@@ -401,7 +401,7 @@ undefined1 __fastcall FUN_00688510_00689940(int *arg1);
 void __fastcall FUN_006886a0_00689940(int arg1);
 undefined1 __fastcall FUN_00688830_00689940(int *arg1);
 void __fastcall FUN_006889c0_00689940(int arg1);
-undefined1 __fastcall FUN_00688b50_00689940(int *arg1);
+undefined1 __fastcall Init_00688B50_00689940(int *arg1);
 void __fastcall FUN_00688ce0_00689940(int arg1);
 undefined1 __fastcall FUN_00688e90_00689940(int *arg1);
 void __fastcall FUN_00689020_00689940(int arg1);

@@ -90,7 +90,7 @@ class cSC4CitySituationManager_0052A650
 {
 public:
 	SLOT4_0052A650(0x0) SLOT4_0052A650(0x1) SLOT4_0052A650(0x2) SLOT4_0052A650(0x3) SLOT4_0052A650(0x4) SLOT4_0052A650(0x5) SLOT_0052A650(0x60) SLOT_0052A650(0x64) SLOT_0052A650(0x68)
-	virtual unsigned char GetMaxOccupantCount_0052A650();   // +0x6c
+	virtual unsigned char GetMaxCSI_0052A650();   // +0x6c
 	char pad_0x004[0xa00];
 	cSituationList_0052A650 situations;                   // +0xa04
 	cOccupantSet_0052A650 occupants;                      // +0xa08
@@ -142,7 +142,7 @@ void cSC4CitySituationManager_0052A650::HandleSituationUntriggered(cISC4Situatio
 		situations.erase(found);
 	}
 	unsigned count = occupants.size();
-	unsigned char maxCount = GetMaxOccupantCount_0052A650();
+	unsigned char maxCount = GetMaxCSI_0052A650();
 	cSituationList_0052A650::iterator end = situations.end();
 	for (cSituationList_0052A650::iterator it = situations.begin(); it != end && count < maxCount; ++it)
 	{

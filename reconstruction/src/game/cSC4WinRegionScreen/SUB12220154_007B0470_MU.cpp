@@ -50,10 +50,10 @@ public:
     virtual void vfn_0x20_007B0470(); virtual void vfn_0x24_007B0470(); virtual void vfn_0x28_007B0470(); virtual void vfn_0x2c_007B0470(); virtual void vfn_0x30_007B0470();
     virtual void vfn_0x34_007B0470(); virtual void vfn_0x38_007B0470(); virtual void vfn_0x3c_007B0470(); virtual void vfn_0x40_007B0470(); virtual void vfn_0x44_007B0470();
     virtual void vfn_0x48_007B0470(); virtual void vfn_0x4c_007B0470(); virtual void vfn_0x50_007B0470(); virtual void vfn_0x54_007B0470(); virtual void vfn_0x58_007B0470();
-    virtual void ShowWindow();                                     // +0x5C
+    virtual void PullToFront();                                     // +0x5C
     virtual void vfn_0x60_007B0470(); virtual void vfn_0x64_007B0470(); virtual void vfn_0x68_007B0470(); virtual void vfn_0x6c_007B0470(); virtual void vfn_0x70_007B0470();
     virtual void vfn_0x74_007B0470(); virtual void vfn_0x78_007B0470(); virtual void vfn_0x7c_007B0470();
-    virtual void SetCallback(unsigned id, tWinCallback callback, void *context); // +0x80
+    virtual void EnumChildren(unsigned id, tWinCallback callback, void *context); // +0x80
     virtual void vfn_0x84_007B0470();
     virtual cIGZWin *GetChildWindowFromID(unsigned id);            // +0x88
     virtual cIGZWin *GetChildWindowFromIDRecursive(unsigned id);   // +0x8C
@@ -71,7 +71,7 @@ public:
     virtual void vfn_0x10c_007B0470();
     virtual void SetFlag(unsigned flag, bool on);                  // +0x110
     virtual void vfn_0x114_007B0470();
-    virtual void PullToFront();                                    // +0x118
+    virtual void HideWindow();                                    // +0x118
     virtual void vfn_0x11c_007B0470(); virtual void vfn_0x120_007B0470(); virtual void vfn_0x124_007B0470();
     virtual void SetCaption(const cIGZString *caption);            // +0x128
 };
@@ -82,7 +82,7 @@ struct cIGZWinBtn_007B0470                                                  // i
     virtual unsigned Release();
     virtual void vfn_0x0c_007B0470(); virtual void vfn_0x10_007B0470(); virtual void vfn_0x14_007B0470(); virtual void vfn_0x18_007B0470(); virtual void vfn_0x1c_007B0470();
     virtual void vfn_0x20_007B0470();
-    virtual void SetToggled(bool on);                              // +0x24
+    virtual void SetChecked(bool on);                              // +0x24
 };
 struct cISC4Region_007B0470
 {
@@ -118,7 +118,7 @@ struct cISC4App_007B0470                                                    // 0
     virtual void vfn_0x50_007B0470(); virtual void vfn_0x54_007B0470(); virtual void vfn_0x58_007B0470(); virtual void vfn_0x5c_007B0470(); virtual void vfn_0x60_007B0470();
     virtual void vfn_0x64_007B0470(); virtual void vfn_0x68_007B0470(); virtual void vfn_0x6c_007B0470(); virtual void vfn_0x70_007B0470(); virtual void vfn_0x74_007B0470();
     virtual void vfn_0x78_007B0470(); virtual void vfn_0x7c_007B0470(); virtual void vfn_0x80_007B0470(); virtual void vfn_0x84_007B0470();
-    virtual cISC4RegionList_007B0470 *GetRegionList();                      // +0x88
+    virtual cISC4RegionList_007B0470 *GetNation();                      // +0x88
     virtual void vfn_0x8c_007B0470(); virtual void vfn_0x90_007B0470(); virtual void vfn_0x94_007B0470();
     virtual cSC4Preferences_007B0470 *GetPreferences();                     // +0x98
 };
@@ -174,8 +174,8 @@ void cSC4WinRegionScreen_007B0470::LoadGUI()
         unsigned windowHeight = window->GetH();
         unsigned left = width > height * 3 ? width / 3 : 0;
         window->GZWinMoveTo(left + 5, height - windowHeight + 2);
-        window->ShowWindow();
-        window->SetCallback(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
+        window->PullToFront();
+        window->EnumChildren(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
         window->SetFlag(0x800, false);
         window->Release();
     }
@@ -183,10 +183,10 @@ void cSC4WinRegionScreen_007B0470::LoadGUI()
     FitWindows_007B0470(windows, this);
     window = GetChildWindowFromIDRecursive(0x6a91dc16);
     if (window)
-        window->SetCallback(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
+        window->EnumChildren(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
     window = GetChildWindowFromIDRecursive(0x6a91dc15);
     if (window)
-        window->SetCallback(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
+        window->EnumChildren(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
     for (int tab = 0; tab < 3; ++tab)
     {
         unsigned id;
@@ -206,21 +206,21 @@ void cSC4WinRegionScreen_007B0470::LoadGUI()
         if (window)
         {
             tabButtons[tab] = window;
-            window->PullToFront();
-            window->SetCallback(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
+            window->HideWindow();
+            window->EnumChildren(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
             window = GetChildWindowFromID(id + 1);
             if (window)
             {
                 tabPanels[tab] = window;
-                window->PullToFront();
+                window->HideWindow();
             }
         }
     }
     window = GetChildWindowFromID(0x09ebe9ee);
     window->SetFlag(0x800, true);
-    window->ShowWindow();
+    window->PullToFront();
     window->SetFlag(0x800, false);
-    cISC4RegionList_007B0470 *regions = gApp_007B0470->GetRegionList();
+    cISC4RegionList_007B0470 *regions = gApp_007B0470->GetNation();
     if (regions->GetRegionCount() <= 1)
         GetChildWindowFromIDRecursive(0x2a5b0002)->SetFlag(2, false);
     {
@@ -228,20 +228,20 @@ void cSC4WinRegionScreen_007B0470::LoadGUI()
         if (window)
         {
             window->GZWinMoveTo(GetW() - window->GetW() - 5, GetH() - window->GetH() - 5);
-            window->ShowWindow();
-            window->SetCallback(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
-            window->SetFlag(0x800, false);
             window->PullToFront();
+            window->EnumChildren(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
+            window->SetFlag(0x800, false);
+            window->HideWindow();
             window->Release();
         }
         cRZAutoRefCount<cIGZWin> legend;
         if (FindSiblingAs_007B0470(window, 0x6bb92bca, kIID_cIGZWin, reinterpret_cast<void **>(&legend.pointer)))
         {
             legend->GZWinMoveTo(GetW() - legend->GetW() - 10, GetH() - legend->GetH() - 10);
-            legend->ShowWindow();
-            legend->SetCallback(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
-            legend->SetFlag(0x800, false);
             legend->PullToFront();
+            legend->EnumChildren(kIID_cIGZWin, RegionScreenCallback_007B0470, this);
+            legend->SetFlag(0x800, false);
+            legend->HideWindow();
         }
     }
     UpdateRegionList_007B0470();
@@ -255,16 +255,16 @@ void cSC4WinRegionScreen_007B0470::LoadGUI()
         cRZAutoRefCount<cIGZWinBtn_007B0470> button;
         regionView->ShowNames(namesShown);
         if (GetChildAsRecursive(0xea5a96e6, 0x8810, button.AsPPVoid()))
-            button->SetToggled(namesShown);
+            button->SetChecked(namesShown);
         if (GetChildAsRecursive(0xca5cfee2, 0x8810, button.AsPPVoid()))
-            button->SetToggled(bordersShown);
+            button->SetChecked(bordersShown);
         unsigned mode = 0;
         if (preferences.viewMode < 3)
             mode = preferences.viewMode;
         for (unsigned i = 0; i < 3; ++i)
         {
             if (GetChildAsRecursive(gViewModeButtons_007B0470[i], 0x8810, button.AsPPVoid()))
-                button->SetToggled(mode == i);
+                button->SetChecked(mode == i);
         }
         regionView->SetViewMode(mode);
         SetWindowVisible_007B0470(this, 0x0bb0f5e7, !legendHidden && mode != 0, true);

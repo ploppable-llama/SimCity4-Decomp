@@ -76,11 +76,11 @@ public:
 	virtual bool Open(uint32_t access, uint32_t creation, uint32_t sharing) = 0;
 	virtual bool IsOpen() = 0;
 	virtual bool Close() = 0;
-	virtual uint32_t GetPosition() = 0;   // (names of 06..27 inferred from use)
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;   virtual void Unused09() = 0;
-	virtual bool SeekToEnd() = 0;   virtual bool SeekRelative(int offset) = 0;
-	virtual uint32_t SetPosition(uint32_t position) = 0;   virtual void Unused13() = 0;
+	virtual uint32_t Position() = 0;   // (names of 06..27 inferred from use)
+	virtual uint32_t Length() = 0;
+	virtual bool SetLength(uint32_t size) = 0;   virtual void Unused09() = 0;
+	virtual bool SeekToEnd() = 0;   virtual bool SeekToRelativePosition(int offset) = 0;
+	virtual uint32_t SeekToPosition(uint32_t position) = 0;   virtual void Unused13() = 0;
 	virtual bool Read(void *buffer, uint32_t size) = 0;   virtual void Unused15() = 0;
 	virtual bool Write(const void *buffer, uint32_t size) = 0;   virtual void Unused17() = 0;
 	virtual void Unused18() = 0;   virtual void Unused19() = 0;
@@ -127,18 +127,18 @@ public:
 	virtual cIGZFile *GetFile_0091D168() const;              // (0x009DB800, shared)
 	virtual bool SetFile_0091D168(cIGZFile *file);
 	virtual bool Close();
-	virtual bool GetString_0091D168(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool GetInt_0091D168(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t GetBinary_0091D168(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary_0091D168(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool SetString(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool SetInt_0091D168(const cRZString &section, const cRZString &key, int value);
-	virtual bool SetBinary_0091D168(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
+	virtual bool ReadEntry_0091D168(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadNumber_0091D168(const cRZString &section, const cRZString &key, int *value);
+	virtual uint32_t ReadBinaryEntry_0091D168(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry_0091D168(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);
+	virtual bool WriteNumber_0091D168(const cRZString &section, const cRZString &key, int value);
+	virtual bool WriteBinaryEntry_0091D168(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
 	virtual bool EnumEntries_0091D168(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
 	virtual bool EnumSections_0091D168(void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
-	virtual bool HasSection_0091D168(const cIGZString &section);
-	virtual bool SetFlag18_0091D168(bool value);
-	virtual bool Load(bool create);   // 0x0091DB73
+	virtual bool SectionExists_0091D168(const cIGZString &section);
+	virtual bool SetLeaveFileOpenBetweenOperations_0091D168(bool value);
+	virtual bool LoadSectionNames(bool create);   // 0x0091DB73
 	virtual bool GetFileLine_0091D168(cRZString &line);
 	virtual bool Open(bool forWriting);
 
@@ -153,7 +153,7 @@ protected:
 };
 
 #pragma code_seg(".text$0091D168")
-bool cRZIniFile_0091D168::SetString(const cRZString &section, const cRZString &key, const cRZString &value)
+bool cRZIniFile_0091D168::WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value)
 {
 	if (section.size() != 0 && key.size() != 0)
 	{
@@ -183,7 +183,7 @@ bool cRZIniFile_0091D168::SetString(const cRZString &section, const cRZString &k
 			}
 			return false;
 		}
-		if (!dirty && !Load(true))
+		if (!dirty && !LoadSectionNames(true))
 			return false;
 		if (!flag38 && file->IsOpen())
 			file->Close();
@@ -198,10 +198,10 @@ bool cRZIniFile_0091D168::SetString(const cRZString &section, const cRZString &k
 			{
 				// a new section at the end of the file, on a line of its own
 				file->SeekToEnd();
-				if (file->GetPosition() > 0)
+				if (file->Position() > 0)
 				{
 					char last = 0;
-					file->SeekRelative(-1);
+					file->SeekToRelativePosition(-1);
 					if (file->Read(&last, 1) && (last == '\r' || last == '\n'))
 						sectionLine.Sprintf("%s", "\r\n");
 					else
@@ -211,7 +211,7 @@ bool cRZIniFile_0091D168::SetString(const cRZString &section, const cRZString &k
 					sectionLine.Sprintf("%s%s", "\r\n", "\r\n");
 				RZStringToCharString_0091D168(sectionLine, sectionText);
 				file->Write(sectionText.data(), sectionText.size());
-				uint32_t position = file->GetPosition();
+				uint32_t position = file->Position();
 				sectionLine.Sprintf("[%s]%s", section.c_str(), "\r\n");
 				RZStringToCharString_0091D168(sectionLine, sectionText);
 				file->Write(sectionText.data(), sectionText.size());
@@ -224,7 +224,7 @@ bool cRZIniFile_0091D168::SetString(const cRZString &section, const cRZString &k
 					Close();
 				return true;
 			}
-			if (file->SetPosition(found->second) < file->GetSize())
+			if (file->SeekToPosition(found->second) < file->Length())
 			{
 				cRZString entryName;
 				cRZString wantedName_0091D168(key);
@@ -233,7 +233,7 @@ bool cRZIniFile_0091D168::SetString(const cRZString &section, const cRZString &k
 				// the first line read is the section header itself
 				if (GetFileLine_0091D168(line))
 				{
-					uint32_t position = file->GetPosition();
+					uint32_t position = file->Position();
 					while (GetFileLine_0091D168(line))
 					{
 						line.LTrim();
@@ -242,17 +242,17 @@ bool cRZIniFile_0091D168::SetString(const cRZString &section, const cRZString &k
 							if (line[0] == '[')
 							{
 								// the next section begins: insert the entry before it
-								uint32_t size = file->GetSize() - position;
+								uint32_t size = file->Length() - position;
 								char *rest = new char[size];
-								file->SetPosition(position);
+								file->SeekToPosition(position);
 								if (file->Read(rest, size))
 								{
-									file->SetPosition(position);
+									file->SeekToPosition(position);
 									entryLine.Sprintf("%s = %s%s", key.c_str(), value.c_str(), "\r\n");
 									RZStringToCharString_0091D168(entryLine, entryText);
 									file->Write(entryText.data(), entryText.size());
 									file->Write(rest, size);
-									file->SetSize(file->GetPosition());
+									file->SetLength(file->Position());
 								}
 								delete[] rest;
 								dirty = false;
@@ -266,17 +266,17 @@ bool cRZIniFile_0091D168::SetString(const cRZString &section, const cRZString &k
 							if (static_cast<const std::string &>(entryName) == static_cast<const std::string &>(wantedName_0091D168))
 							{
 								// replace this line
-								uint32_t next = file->GetPosition();
-								uint32_t size = file->GetSize() - next;
+								uint32_t next = file->Position();
+								uint32_t size = file->Length() - next;
 								char *rest = new char[size];
 								if (file->Read(rest, size))
 								{
-									file->SetPosition(position);
+									file->SeekToPosition(position);
 									entryLine.Sprintf("%s = %s%s", key.c_str(), value.c_str(), "\r\n");
 									RZStringToCharString_0091D168(entryLine, entryText);
 									file->Write(entryText.data(), entryText.size());
 									file->Write(rest, size);
-									file->SetSize(file->GetPosition());
+									file->SetLength(file->Position());
 								}
 								delete[] rest;
 								dirty = false;
@@ -285,7 +285,7 @@ bool cRZIniFile_0091D168::SetString(const cRZString &section, const cRZString &k
 								return true;
 							}
 						}
-						position = file->GetPosition();
+						position = file->Position();
 					}
 					// the last section of the file: append the entry
 					file->SeekToEnd();

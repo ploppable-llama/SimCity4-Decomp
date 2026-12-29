@@ -52,7 +52,7 @@ public:
 	virtual void vfn_0x7c() = 0;
 	virtual void vfn_0x80() = 0;
 	virtual void vfn_0x84() = 0;
-	virtual uint32_t MakeColor(uint32_t red, uint32_t green, uint32_t blue) = 0;   // +0x88
+	virtual uint32_t ConvertRGBValueToNative(uint32_t red, uint32_t green, uint32_t blue) = 0;   // +0x88
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
@@ -169,10 +169,10 @@ cHTMLDocument::cHTMLDocument()
 	if (!DAT_00b624a0)
 	{
 		DAT_00b624a0 = true;
-		gHtml62494 = graphicSystem->MakeColor(0, 0, 0);
-		gHtml62498 = graphicSystem->MakeColor(100, 32, 164);
-		gHtml62490 = graphicSystem->MakeColor(0, 0, 255);
-		gHtml6249c = graphicSystem->MakeColor(192, 0, 255);
+		gHtml62494 = graphicSystem->ConvertRGBValueToNative(0, 0, 0);
+		gHtml62498 = graphicSystem->ConvertRGBValueToNative(100, 32, 164);
+		gHtml62490 = graphicSystem->ConvertRGBValueToNative(0, 0, 255);
+		gHtml6249c = graphicSystem->ConvertRGBValueToNative(192, 0, 255);
 		InitTagList();
 		InitHtmlTagSets();
 	}

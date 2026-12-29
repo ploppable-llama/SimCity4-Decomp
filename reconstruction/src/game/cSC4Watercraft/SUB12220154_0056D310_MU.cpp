@@ -37,7 +37,7 @@ class cSC4Watercraft_0056D310
 public:
 	SLOT4_0056D310(0) SLOT4_0056D310(1) SLOT4_0056D310(2) SLOT4_0056D310(3) SLOT4_0056D310(4) SLOT4_0056D310(5) SLOT4_0056D310(6) SLOT4_0056D310(7) SLOT4_0056D310(8) SLOT4_0056D310(9) SLOT4_0056D310(a) SLOT4_0056D310(b)
 	SLOT4_0056D310(c) SLOT4_0056D310(d)
-	virtual cPlayerDriveInfo_0056D310 *GetDriveInfo_0056D310();     // +0xe0
+	virtual cPlayerDriveInfo_0056D310 *GetState_0056D310();     // +0xe0
 	bool Automaton_DoPlayerDriveTick_0056D310(float dt);   // 0x00508C50, the base class version
 	void EndTowing_0056D310();                             // 0x00567E80
 	float GetResistance_0056D310(float speed);             // 0x00566E00
@@ -70,7 +70,7 @@ bool cSC4Watercraft_0056D310::DoPlayerDriveTick(float dt)
 		if (toTarget.Dot(direction) > 0.0f)
 			EndTowing_0056D310();
 	}
-	cPlayerDriveInfo_0056D310 *info = GetDriveInfo_0056D310();
+	cPlayerDriveInfo_0056D310 *info = GetState_0056D310();
 	if (info && info->destinationX == kNoDestination_0056D310 && info->destinationZ == kNoDestination_0056D310 && speed != 0.0f)
 	{
 		float resistance = GetResistance_0056D310(speed);

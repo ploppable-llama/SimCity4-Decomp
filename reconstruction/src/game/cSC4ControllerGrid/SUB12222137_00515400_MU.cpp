@@ -9,7 +9,7 @@ class cISC4City_00515400
 {
 public:
 	V64 V16 V4 V4 V1
-	virtual float GetCitySize();      // +0x164
+	virtual float SizeX();      // +0x164
 };
 extern cISC4City_00515400 *DAT_00b43cec_00515400;
 // 0xB09A20; file-static: the asm reads it ahead of the byte stores through the out pointer
@@ -36,8 +36,8 @@ public:
 #pragma code_seg(".text$00515400")
 void cSC4ControllerGrid_00515400::GetGridBounds(cS3DVector3_00515400 *center, float radius, unsigned char *bounds)
 {
-	float sizeX = DAT_00b43cec_00515400->GetCitySize();
-	float sizeZ = DAT_00b43cec_00515400->GetCitySize();
+	float sizeX = DAT_00b43cec_00515400->SizeX();
+	float sizeZ = DAT_00b43cec_00515400->SizeX();
 	float low[2], high[2];
 	float edge = center->x - radius;
 	if (edge < 0.0f)

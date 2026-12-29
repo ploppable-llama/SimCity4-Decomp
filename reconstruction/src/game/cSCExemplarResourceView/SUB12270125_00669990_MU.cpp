@@ -34,7 +34,7 @@ class cISCProperty_00669990 : public cIGZUnknown
 class cIGZUnknownList_00669990 : public cIGZUnknown
 {
 public:
-	virtual int GetCount();                                        // +0x0c
+	virtual int GetSize();                                        // +0x0c
 	virtual void vfn_0x10_00669990(); virtual void vfn_0x14_00669990(); virtual void vfn_0x18_00669990(); virtual void vfn_0x1c_00669990();
 	virtual void vfn_0x20_00669990(); virtual void vfn_0x24_00669990(); virtual void vfn_0x28_00669990(); virtual void vfn_0x2c_00669990();
 	virtual bool GetNext(uint32_t riid, cISCProperty_00669990 **item);      // +0x30
@@ -81,7 +81,7 @@ public:
 	virtual void vfn_0x14_00669990(); virtual void vfn_0x18_00669990(); virtual void vfn_0x1c_00669990(); virtual void vfn_0x20_00669990();
 	virtual void vfn_0x24_00669990(); virtual void vfn_0x28_00669990(); virtual void vfn_0x2c_00669990(); virtual void vfn_0x30_00669990();
 	virtual void vfn_0x34_00669990();
-	virtual bool HasResource(const cGZPersistResourceKey &key);    // +0x38
+	virtual bool TestForKey(const cGZPersistResourceKey &key);    // +0x38
 };
 extern cIGZPersistResourceManager_00669990 *gResourceManager_00669990;                   // 0x00B43CA8
 
@@ -97,7 +97,7 @@ public:
 void cSCExemplarResourceView_00669990::ReloadProperties()
 {
 	cIGZPersistResourceManager_00669990 *resources = gResourceManager_00669990;
-	if (resources->HasResource(key))
+	if (resources->TestForKey(key))
 	{
 		cIGZUnknownList_00669990 *list;
 		if (key.type == 0x05342861)
@@ -113,7 +113,7 @@ void cSCExemplarResourceView_00669990::ReloadProperties()
 				copy->SetParent(source->GetParent(), 0);
 				if (source->AsISCPropertyHolder()->GetPropertyList(&list))
 				{
-					for (int count = list->GetCount(); count > 0; --count)
+					for (int count = list->GetSize(); count > 0; --count)
 					{
 						cISCProperty_00669990 *property;
 						if (list->GetNext(0x452160ec, &property))
@@ -149,7 +149,7 @@ void cSCExemplarResourceView_00669990::ReloadProperties()
 				copy->SetCohort(source->GetCohort(), 0);
 				if (source->AsISCPropertyHolder()->GetPropertyList(&list))
 				{
-					for (int count = list->GetCount(); count > 0; --count)
+					for (int count = list->GetSize(); count > 0; --count)
 					{
 						cISCProperty_00669990 *property;
 						if (list->GetNext(0x452160ec, &property))

@@ -222,9 +222,9 @@ public:
 	virtual uint32_t SystemSndID_00997DD1(uint32_t id);
 	virtual void SetSystemSndID_00997DD1(uint32_t id, uint32_t snd);
 	virtual void SystemColorRGB(uint32_t id, uint32_t *r, uint32_t *g, uint32_t *b);   // +0x7C
-	virtual uint32_t SystemColor(uint32_t id);                                       // +0x80
+	virtual uint32_t DefaultColor(uint32_t id);                                       // +0x80
 	virtual void vfn_0x84_00997DD1(uint32_t, uint32_t, uint32_t, uint32_t);
-	virtual void DefaultColor_00997DD1(uint32_t, uint32_t);
+	virtual void SetDefaultColor_00997DD1(uint32_t, uint32_t);
 	virtual void *DefaultText_00997DD1(uint32_t id);
 	virtual void SetDefaultText_00997DD1(uint32_t id, void *text);
 	virtual void *GetFontMapping_00997DD1(uint32_t id);
@@ -322,14 +322,14 @@ bool cGZWinCtrlMgr_00997DD1::CreateDefaultCtrl(uint32_t id, uint32_t riid, void 
 			mgr->SystemColorRGB(0xA8963FB2, &r, &g, &b);
 			list->AsIGZWin()->SetColor(r, g, b);
 			list->SetFont(mgr->SystemFont(0x68963C4C));
-			list->SetColor(0, mgr->SystemColor(0x08963FB7));
-			list->SetColor(2, mgr->SystemColor(0x28963FBC));
-			list->SetColor(1, mgr->SystemColor(0x08963FB9));
-			list->SetBackgroundColor(mgr->SystemColor(0x88963FB4));
+			list->SetColor(0, mgr->DefaultColor(0x08963FB7));
+			list->SetColor(2, mgr->DefaultColor(0x28963FBC));
+			list->SetColor(1, mgr->DefaultColor(0x08963FB9));
+			list->SetBackgroundColor(mgr->DefaultColor(0x88963FB4));
 			list->SetRowSpacing(1.0f);
 			list->SetFlagCC(true);
 			list->SetFlagD4(true);
-			list->SetHighlightColors(mgr->SystemColor(0xA8963FAD), mgr->SystemColor(0x08963FAF));
+			list->SetHighlightColors(mgr->DefaultColor(0xA8963FAD), mgr->DefaultColor(0x08963FAF));
 		}
 		list->Release();
 		return result;
@@ -348,10 +348,10 @@ bool cGZWinCtrlMgr_00997DD1::CreateDefaultCtrl(uint32_t id, uint32_t riid, void 
 			cIGZWinCtrlMgr_00997DD1 *mgr = this;
 			edit->SetFont(mgr->SystemFont(0x68963C4C));
 			edit->ClearFlag(0x200);
-			edit->SetFillColor(mgr->SystemColor(0xA8963FB2));
-			edit->SetHighlightFillColor(mgr->SystemColor(0x88963FB4));
-			edit->SetColor(4, mgr->SystemColor(0x28963FBC));
-			uint32_t color = mgr->SystemColor(0x08963FB7);
+			edit->SetFillColor(mgr->DefaultColor(0xA8963FB2));
+			edit->SetHighlightFillColor(mgr->DefaultColor(0x88963FB4));
+			edit->SetColor(4, mgr->DefaultColor(0x28963FBC));
+			uint32_t color = mgr->DefaultColor(0x08963FB7);
 			edit->SetColor(0, color);
 			edit->SetFontColor(color);
 			edit->SetCaretColor(color);
@@ -375,8 +375,8 @@ bool cGZWinCtrlMgr_00997DD1::CreateDefaultCtrl(uint32_t id, uint32_t riid, void 
 			group->SetOptGrpFlag(1, true);
 			group->SetOptGrpFlag(4, false);
 			group->SetOptGrpFlag(8, true);
-			group->SetOutlineColors(mgr->SystemColor(0xA8963FAD), mgr->SystemColor(0xA8963FAD),
-				mgr->SystemColor(0x08963FAF), mgr->SystemColor(0xA8963FAD));
+			group->SetOutlineColors(mgr->DefaultColor(0xA8963FAD), mgr->DefaultColor(0xA8963FAD),
+				mgr->DefaultColor(0x08963FAF), mgr->DefaultColor(0xA8963FAD));
 		}
 		group->Release();
 		return result;
@@ -431,9 +431,9 @@ bool cGZWinCtrlMgr_00997DD1::CreateDefaultCtrl(uint32_t id, uint32_t riid, void 
 				rect[3] = height;
 			}
 			button->SetFont(font);
-			button->SetFontColor(4, SystemColor(0x08963FB9));
-			button->SetFontColor(2, SystemColor(0x28963FBC));
-			button->SetFontColor(0, SystemColor(0x08963FB7));
+			button->SetFontColor(4, DefaultColor(0x08963FB9));
+			button->SetFontColor(2, DefaultColor(0x28963FBC));
+			button->SetFontColor(0, DefaultColor(0x08963FB7));
 			button->SetCaptionStyle(2);
 			button->SetGutters(2, 2);
 			button->SetStyle(4, image, rect);

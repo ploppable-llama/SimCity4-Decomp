@@ -15,8 +15,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00609A00 {
 	virtual void vfn_0x00_00609A00(); virtual void vfn_0x04_00609A00(); virtual void vfn_0x08_00609A00();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00609A00 { cIGZAllocatorService_00609A00 *p; ~AllocHold_00609A00(); };   // 0x411870
 extern cIGZAllocatorService_00609A00 *gOccupantListAllocService_00609A00;   // 0xB207E4
@@ -46,8 +46,8 @@ public:
 		}
 		return gOccupantListAllocService_00609A00;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00609A00()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00609A00()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00609A00()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00609A00()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -71,7 +71,7 @@ struct cSC4NetworkORFilter_00609A00 : cISC4OccupantFilter_00609A00 { char pad_0x
 struct cISC4OccupantManager_00609A00
 {
 	virtual void vfn_0x00_00609A00(); virtual void vfn_0x04_00609A00(); virtual void vfn_0x08_00609A00(); virtual void vfn_0x0c_00609A00(); virtual void vfn_0x10_00609A00(); virtual void vfn_0x14_00609A00(); virtual void vfn_0x18_00609A00(); virtual void vfn_0x1c_00609A00(); virtual void vfn_0x20_00609A00(); virtual void vfn_0x24_00609A00(); virtual void vfn_0x28_00609A00(); virtual void vfn_0x2c_00609A00(); virtual void vfn_0x30_00609A00(); virtual void vfn_0x34_00609A00(); virtual void vfn_0x38_00609A00(); virtual void vfn_0x3c_00609A00(); virtual void vfn_0x40_00609A00(); virtual void vfn_0x44_00609A00(); virtual void vfn_0x48_00609A00(); virtual void vfn_0x4c_00609A00(); virtual void vfn_0x50_00609A00(); virtual void vfn_0x54_00609A00(); virtual void vfn_0x58_00609A00(); virtual void vfn_0x5c_00609A00(); virtual void vfn_0x60_00609A00(); virtual void vfn_0x64_00609A00(); virtual void vfn_0x68_00609A00(); virtual void vfn_0x6c_00609A00(); virtual void vfn_0x70_00609A00(); virtual void vfn_0x74_00609A00(); virtual void vfn_0x78_00609A00(); virtual void vfn_0x7c_00609A00();
-	virtual bool GetOccupantAt(void **out, int x, int z, cISC4OccupantFilter_00609A00 *filter);   // +0x80
+	virtual bool GetFirstOccupantByStandardCityCell(void **out, int x, int z, cISC4OccupantFilter_00609A00 *filter);   // +0x80
 };
 struct cISTETerrain_00609A00
 {
@@ -232,7 +232,7 @@ int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
 		if (terrain->CellHasWater(cellX, cellZ))
 			return 1;
 		cISC4NetworkOccupant_00609A00 *occupant = 0;
-		if (occupantManager->GetOccupantAt((void **)&occupant, cellX, cellZ, filter))
+		if (occupantManager->GetFirstOccupantByStandardCityCell((void **)&occupant, cellX, cellZ, filter))
 		{
 			occupant->Release();
 			return 1;

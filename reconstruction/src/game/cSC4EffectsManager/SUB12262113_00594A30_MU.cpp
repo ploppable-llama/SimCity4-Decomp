@@ -51,8 +51,8 @@ public:
 	virtual void vfn_0x10_00594A30();
 	virtual void vfn_0x14_00594A30();
 	virtual float GetCellSize();   // 0x18
-	virtual int GetCellCountX();   // 0x1c
-	virtual int GetCellCountZ();   // 0x20
+	virtual int CellCountX();   // 0x1c
+	virtual int CellCountZ();   // 0x20
 };
 class cISC4WeatherSimulator_00594A30 : public cIGZUnknown
 {
@@ -136,7 +136,7 @@ public:
 	virtual void vfn_0x48_00594A30();
 	virtual void vfn_0x4c_00594A30();
 	virtual void vfn_0x50_00594A30();
-	virtual bool IsDebugBuild();   // 0x54
+	virtual bool GetDebugFunctionalityEnabled();   // 0x54
 };
 class cISC4HotKeyManager_00594A30
 {
@@ -280,8 +280,8 @@ bool cSC4EffectsManager_00594A30::Init()
 
 		cISTETerrain_00594A30 *terrainGrid = gTerrainGrid_00594A30;
 		float cellSize = terrainGrid->GetCellSize();
-		float centerZ = terrainGrid->GetCellCountZ() * cellSize * 0.5;
-		cityCenterX = terrainGrid->GetCellCountX() * cellSize * 0.5;
+		float centerZ = terrainGrid->CellCountZ() * cellSize * 0.5;
+		cityCenterX = terrainGrid->CellCountX() * cellSize * 0.5;
 		cityCenterZ = centerZ;
 
 		renderer = gRenderer_00594A30;
@@ -315,7 +315,7 @@ bool cSC4EffectsManager_00594A30::Init()
 		{
 			cheats->AddNotification(this, 0);
 			cheats->RegisterCheatCode(0x4921ff8e, cRZString(kEffectCheat_00594A30));
-			if (gApp_00594A30->IsDebugBuild())
+			if (gApp_00594A30->GetDebugFunctionalityEnabled())
 			{
 				cheats->RegisterCheatCode(0x4921ff8d, cRZString(kEffectsCheat_00594A30));
 				cheats->RegisterCheatCode(0x4921ff8f, cRZString(kHeapCheckCheat_00594A30));

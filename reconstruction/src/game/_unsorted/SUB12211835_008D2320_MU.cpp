@@ -113,7 +113,7 @@ public:
 class cIGZGSnapshotExtension : public cIGZUnknown
 {
 public:
-	virtual cIGZBuffer *Snapshot(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer *reuse) = 0;
+	virtual cIGZBuffer *CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer *reuse) = 0;
 };
 
 // the service whose slot 12 is called around the test
@@ -227,7 +227,7 @@ bool TestRenderer_008D2320(cIGZGDriver *driver)
 		{
 			cIGZGSnapshotExtension *snap = 0;
 			driver->QueryInterface(0xE69BFE2A, (void **)&snap);
-			image = snap->Snapshot(0, 0, 64, 64, 0);
+			image = snap->CopyColorBuffer(0, 0, 64, 64, 0);
 			if (snap)
 				snap->Release();
 		}

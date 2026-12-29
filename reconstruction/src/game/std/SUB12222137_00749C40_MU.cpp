@@ -16,7 +16,7 @@ class cSTETerrain_00749C40
 {
 public:
 	SLOT4_00749C40(0) SLOT4_00749C40(1) SLOT4_00749C40(2) SLOT4_00749C40(3) SLOT4_00749C40(4) SLOT4_00749C40(5) SLOT4_00749C40(6) SLOT4_00749C40(7) SLOT4_00749C40(8) SLOT4_00749C40(9) SLOT4_00749C40(a) SLOT4_00749C40(b) SLOT4_00749C40(c) SLOT4_00749C40(d) SLOT4_00749C40(e) SLOT4_00749C40(f) SLOT_00749C40(100)
-	virtual bool CanPlaceBreaker_00749C40(float x, float z, float orientation);   // +0x104
+	virtual bool IsGoodWaveProducerLocation_00749C40(float x, float z, float orientation);   // +0x104
 	bool PickBreakerPosition(const tCellQueue_00749C40::iterator &shoreCell, int firstDistance, int lastDistance, float *x, float *z, float *orientation);
 	float CellToX_00749C40(unsigned int cell) const { return static_cast<float>((cell % cellCountX) << 4); }
 	float CellToZ_00749C40(unsigned int cell) const { return static_cast<float>((cell / cellCountX) << 4); }
@@ -59,7 +59,7 @@ bool cSTETerrain_00749C40::PickBreakerPosition(const tCellQueue_00749C40::iterat
 	*x = cellX - cos(*orientation) * offset;
 	float breakerZ = cellZ - sin(*orientation) * offset;
 	*z = breakerZ;
-	return CanPlaceBreaker_00749C40(*x, breakerZ, *orientation);
+	return IsGoodWaveProducerLocation_00749C40(*x, breakerZ, *orientation);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

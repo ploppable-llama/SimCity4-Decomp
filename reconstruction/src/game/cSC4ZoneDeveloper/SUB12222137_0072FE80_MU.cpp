@@ -15,15 +15,15 @@ public:
 #define SLOTS4_0072FE80(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define SLOTS16_0072FE80(a) SLOTS4_0072FE80(a##0) SLOTS4_0072FE80(a##1) SLOTS4_0072FE80(a##2) SLOTS4_0072FE80(a##3)
 	SLOTS16_0072FE80(slotA) SLOTS16_0072FE80(slotB) SLOTS16_0072FE80(slotC) SLOTS16_0072FE80(slotD) SLOTS16_0072FE80(slotE)
-	SLOTS4_0072FE80(slotF) SLOTS4_0072FE80(slotG) virtual void slotH0_0072FE80(); virtual void slotH1_0072FE80();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	SLOTS4_0072FE80(slotF) SLOTS4_0072FE80(slotG) virtual void CellWidthX_0072FE80(); virtual void CellWidthZ_0072FE80();
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
 class cISC4NetworkOccupant_0072FE80 : public cIGZUnknown
 {
 public:
 	SLOTS16_0072FE80(slotA) SLOTS16_0072FE80(slotB) SLOTS4_0072FE80(slotC) SLOTS4_0072FE80(slotD) SLOTS4_0072FE80(slotE)
-	virtual bool HasConnection(int edge, uint32_t networkType);   // +0xBC
+	virtual bool ConnectsToNeighbor(int edge, uint32_t networkType);   // +0xBC
 };
 class cISC4NetworkManager_0072FE80 : public cIGZUnknown
 {
@@ -74,7 +74,7 @@ bool cSC4ZoneDeveloper_0072FE80::ConnectsAcrossEdge(int x, int z, uint32_t netwo
 	}
 	bool connected = false;
 	cISC4NetworkOccupant_0072FE80 *occupant = GetNetworkOccupant_0072FE80(x, z, networkMask);
-	if (occupant && occupant->HasConnection(edgeIndex, networkType))
+	if (occupant && occupant->ConnectsToNeighbor(edgeIndex, networkType))
 		connected = true;
 	else if (!mUpdateZone && (networkMask & 0x808))
 	{
@@ -157,7 +157,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(cSC4CellRegion_0072FE80 *region
 		if (singleJog && !connected)
 			LayNetwork_0072FE80(region->mBounds.left, region->mBounds.top, region->mBounds.right, region->mBounds.top, true);
 	}
-	if (region->mBounds.bottom < mCity->GetCellCountZ() - 1)
+	if (region->mBounds.bottom < mCity->CellCountZ() - 1)
 	{
 		int z = region->mBounds.bottom + 1;
 		bool singleJog = false;
@@ -291,7 +291,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(cSC4CellRegion_0072FE80 *region
 		if (singleJog && !connected)
 			LayNetwork_0072FE80(region->mBounds.left, region->mBounds.top, region->mBounds.left, region->mBounds.bottom, true);
 	}
-	if (region->mBounds.right < mCity->GetCellCountX() - 1)
+	if (region->mBounds.right < mCity->CellCountX() - 1)
 	{
 		int x = region->mBounds.right + 1;
 		bool singleJog = false;

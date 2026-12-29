@@ -60,10 +60,10 @@ struct Mgr_00551730 {
   int pad2;
   unsigned bit;
   char FUN_0054d150_00551730(Auto_00551730*);
-  Auto_00551730* FUN_00551730(Auto_00551730* a, Ident_00551730* from, Ident_00551730* to, uint flag, uchar minT);
+  Auto_00551730* Dispatch(Auto_00551730* a, Ident_00551730* from, Ident_00551730* to, uint flag, uchar minT);
 };
 #pragma code_seg(".text$00551730")
-Auto_00551730* Mgr_00551730::FUN_00551730(Auto_00551730* a, Ident_00551730* from, Ident_00551730* to, uint flag, uchar minT)
+Auto_00551730* Mgr_00551730::Dispatch(Auto_00551730* a, Ident_00551730* from, Ident_00551730* to, uint flag, uchar minT)
 {
     Auto_00551730* result = 0;
     Rect_00551730 r1;

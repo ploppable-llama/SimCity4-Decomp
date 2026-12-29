@@ -12,9 +12,9 @@ public:
 	virtual void SetColor(int index, uint32_t color);         // +0x30
 	virtual void vfn_0x34_0066DF60(); virtual void vfn_0x38_0066DF60(); virtual void vfn_0x3c_0066DF60(); virtual void vfn_0x40_0066DF60();
 	virtual void vfn_0x44_0066DF60();
-	virtual void SetTextColor(uint32_t color);                // +0x48
+	virtual void SetCaretColor(uint32_t color);                // +0x48
 	virtual void vfn_0x4c_0066DF60(); virtual void vfn_0x50_0066DF60(); virtual void vfn_0x54_0066DF60(); virtual void vfn_0x58_0066DF60();
-	virtual void SetCaretColor(uint32_t color);               // +0x5c
+	virtual void SetHighlightFillColor(uint32_t color);               // +0x5c
 	virtual void vfn_0x60_0066DF60(); virtual void vfn_0x64_0066DF60(); virtual void vfn_0x68_0066DF60(); virtual void vfn_0x6c_0066DF60();
 	virtual void vfn_0x70_0066DF60(); virtual void vfn_0x74_0066DF60(); virtual void vfn_0x78_0066DF60(); virtual void vfn_0x7c_0066DF60();
 	virtual void vfn_0x80_0066DF60(); virtual void vfn_0x84_0066DF60(); virtual void vfn_0x88_0066DF60(); virtual void vfn_0x8c_0066DF60();
@@ -29,7 +29,7 @@ public:
 	virtual void vfn_0x104_0066DF60(); virtual void vfn_0x108_0066DF60(); virtual void vfn_0x10c_0066DF60(); virtual void vfn_0x110_0066DF60();
 	virtual void vfn_0x114_0066DF60(); virtual void vfn_0x118_0066DF60(); virtual void vfn_0x11c_0066DF60(); virtual void vfn_0x120_0066DF60();
 	virtual void vfn_0x124_0066DF60(); virtual void vfn_0x128_0066DF60(); virtual void vfn_0x12c_0066DF60();
-	virtual void SetOption(uint32_t option);                  // +0x130
+	virtual void SetFlag(uint32_t option);                  // +0x130
 };
 class cIGZCOM : public cIGZUnknown
 {
@@ -79,22 +79,22 @@ void CreateLineInput_0066DF60(int x, int y, cIGZWin *parent, uint32_t id, const 
 		uint32_t backColor;
 		{
 			cGraphicsServicePtr_0066DF60 graphics;
-			caretColor = graphics->MakeColor(0, 0, 0x80);
+			caretColor = graphics->ConvertRGBValueToNative(0, 0, 0x80);
 		}
 		{
 			cGraphicsServicePtr_0066DF60 graphics;
-			backColor = graphics->MakeColor(0xff, 0xff, 0xff);
+			backColor = graphics->ConvertRGBValueToNative(0xff, 0xff, 0xff);
 		}
 		edit->AsIGZWin()->SetArea(x, y, parent->GetW() - 10, y + 18);
 		edit->SetFont(GetFontService_0066DF60()->GetFont(0xc8963c5c));
 		edit->SetColor(0, textColor);
-		edit->SetTextColor(textColor);
+		edit->SetCaretColor(textColor);
 		edit->SetColor(4, backColor);
 		edit->SetColor(5, caretColor);
-		edit->SetCaretColor(caretColor);
+		edit->SetHighlightFillColor(caretColor);
 		edit->SetText(text, false);
-		edit->SetOption(1);
-		edit->SetOption(0x200);
+		edit->SetFlag(1);
+		edit->SetFlag(0x200);
 		edit->AsIGZWin()->SetID(id);
 		edit->AsIGZWin()->SetFlag(0x10000, true);
 		parent->ChildAdd(edit->AsIGZWin());

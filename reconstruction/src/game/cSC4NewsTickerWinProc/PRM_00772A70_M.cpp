@@ -273,7 +273,7 @@ undefined4 __fastcall FUN_00776bf0(int *arg1, int _edx, int arg2, undefined4 *ar
 void __fastcall FUN_00776c30(int *arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_00776f90(undefined4 *arg1, int _edx, undefined4 *arg2, undefined1 arg3);
 void  FUN_007770a0(...);
-undefined4 __fastcall FUN_007770b0(int arg1, int _edx, int *arg2);
+undefined4 __fastcall DoMessage_007770B0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00777220(int arg1);
 void __fastcall FUN_00777800(undefined4 *arg1);
 void __fastcall FUN_007778d0(int arg1);

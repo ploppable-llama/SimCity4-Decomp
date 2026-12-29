@@ -113,15 +113,15 @@ public:
 	virtual ~cSCLua();
 	virtual unsigned V01();   // slot 1
 	virtual unsigned V02();   // slot 2
-	virtual cLuaHost * GetHost();   // slot 3
+	virtual cLuaHost * GetLua();   // slot 3
 	virtual void V04();   // slot 4
 	virtual void V05();   // slot 5
 	virtual void SetAux(int v);   // slot 6
-	virtual bool Attach(cLuaHost *host, lua_State *state, int t);   // slot 7
-	virtual bool Detach();   // slot 8
-	virtual void Yield(int n);   // slot 9
+	virtual bool OnCreate(cLuaHost *host, lua_State *state, int t);   // slot 7
+	virtual bool OnDestroy();   // slot 8
+	virtual void Pause(int n);   // slot 9
 	virtual void V10();   // slot 10
-	virtual bool IsAttached();   // slot 11
+	virtual bool IsValid();   // slot 11
 	virtual bool V12();   // slot 12
 	virtual int V13();   // slot 13
 	virtual int GetTop();   // slot 14
@@ -131,8 +131,8 @@ public:
 	virtual void Insert(int idx);   // slot 18
 	virtual void Pop(int n);   // slot 19
 	virtual void Replace(int idx);   // slot 20
-	virtual void XMove(lua_State *to, int n);   // slot 21
-	virtual bool CheckStack(int n);   // slot 22
+	virtual void Move(lua_State *to, int n);   // slot 21
+	virtual bool GrowStack(int n);   // slot 22
 	virtual int Type(int idx);   // slot 23
 	virtual const char * TypeName(int tp);   // slot 24
 	virtual bool IsNumber(int idx);   // slot 25
@@ -149,8 +149,8 @@ public:
 	virtual bool Equal(int a, int b);   // slot 36
 	virtual bool RawEqual(int a, int b);   // slot 37
 	virtual bool LessThan(int a, int b);   // slot 38
-	virtual int ToSint32(int idx);   // slot 39
-	virtual int ToUint32(int idx);   // slot 40
+	virtual int ToUint32(int idx);   // slot 39
+	virtual int ToSint32(int idx);   // slot 40
 	virtual double ToNumber(int idx);   // slot 41
 	virtual bool ToBoolean(int idx);   // slot 42
 	virtual const char * ToString(int idx);   // slot 43
@@ -166,19 +166,19 @@ public:
 	virtual void PushBoolean(bool b);   // slot 53
 	virtual void PushLightUserData(void *p);   // slot 54
 	virtual void * NewUserData(size_t sz);   // slot 55
-	virtual void NewTable();   // slot 56
+	virtual void PushNewTable();   // slot 56
 	virtual void GetTable(int idx);   // slot 57
 	virtual void RawGet(int idx);   // slot 58
 	virtual void RawGetI(int idx, int n);   // slot 59
-	virtual void GetFenv(int idx);   // slot 60
-	virtual int GetMetatable(int idx);   // slot 61
-	virtual void PushRegistry();   // slot 62
-	virtual void PushGlobals();   // slot 63
+	virtual void GetFunctionEnvironment(int idx);   // slot 60
+	virtual int GetMetaTable(int idx);   // slot 61
+	virtual void GetRegistryTable();   // slot 62
+	virtual void GetGlobalTable();   // slot 63
 	virtual void SetTable(int idx);   // slot 64
 	virtual void RawSet(int idx);   // slot 65
 	virtual void RawSetI(int idx, int n);   // slot 66
-	virtual void SetFenv(int idx);   // slot 67
-	virtual void SetMetatable(int idx);   // slot 68
+	virtual void SetFunctionEnvironment(int idx);   // slot 67
+	virtual void SetMetaTable(int idx);   // slot 68
 	virtual void Call(int nargs, int nresults);   // slot 69
 	virtual int CallProtected(int nargs, int nresults, int errfunc, bool reset);   // slot 70
 	virtual int DoFile(const char *name);   // slot 71
@@ -192,7 +192,7 @@ public:
 	virtual int Next(int idx);   // slot 79
 	virtual void Concat(int n);   // slot 80
 	virtual void Register(lua_CFunction fn, const char *name);   // slot 81
-	virtual int UpvalueIndex(int n);   // slot 82
+	virtual int GetUpValueIndex(int n);   // slot 82
 	virtual int Ref();   // slot 83
 	virtual void GetRef(int ref);   // slot 84
 	virtual void Unref(int ref);   // slot 85
@@ -226,7 +226,7 @@ void cSCLua::SetAux(int v)
 }
 
 #pragma code_seg(".text$008B8E20")
-bool cSCLua::Attach(cLuaHost *host, lua_State *state, int t)
+bool cSCLua::OnCreate(cLuaHost *host, lua_State *state, int t)
 {
 	cFPUGuard g;
 	tag = t;
@@ -239,7 +239,7 @@ bool cSCLua::Attach(cLuaHost *host, lua_State *state, int t)
 }
 
 #pragma code_seg(".text$008B8ED0")
-bool cSCLua::Detach()
+bool cSCLua::OnDestroy()
 {
 	cFPUGuard g;
 	L = 0;
@@ -249,7 +249,7 @@ bool cSCLua::Detach()
 }
 
 #pragma code_seg(".text$008B6C30")
-void cSCLua::Yield(int n)
+void cSCLua::Pause(int n)
 {
 	cFPUGuard g;
 	lua_yield(L, n);
@@ -305,14 +305,14 @@ void cSCLua::Replace(int idx)
 }
 
 #pragma code_seg(".text$008B7010")
-void cSCLua::XMove(lua_State *to, int n)
+void cSCLua::Move(lua_State *to, int n)
 {
 	cFPUGuard g;
 	lua_xmove(L, to, n);
 }
 
 #pragma code_seg(".text$008B7060")
-bool cSCLua::CheckStack(int n)
+bool cSCLua::GrowStack(int n)
 {
 	cFPUGuard g;
 	return lua_checkstack(L, n) != 0;
@@ -431,7 +431,7 @@ bool cSCLua::LessThan(int a, int b)
 }
 
 #pragma code_seg(".text$008B7640")
-int cSCLua::ToSint32(int idx)
+int cSCLua::ToUint32(int idx)
 {
 	cFPUGuard g;
 	return (int)lua_tonumber(L, idx);
@@ -543,7 +543,7 @@ void * cSCLua::NewUserData(size_t sz)
 }
 
 #pragma code_seg(".text$008B7C30")
-void cSCLua::NewTable()
+void cSCLua::PushNewTable()
 {
 	cFPUGuard g;
 	lua_newtable(L);
@@ -571,28 +571,28 @@ void cSCLua::RawGetI(int idx, int n)
 }
 
 #pragma code_seg(".text$008B7C70")
-void cSCLua::GetFenv(int idx)
+void cSCLua::GetFunctionEnvironment(int idx)
 {
 	cFPUGuard g;
 	lua_getfenv(L, idx);
 }
 
 #pragma code_seg(".text$008B7CC0")
-int cSCLua::GetMetatable(int idx)
+int cSCLua::GetMetaTable(int idx)
 {
 	cFPUGuard g;
 	return lua_getmetatable(L, idx);
 }
 
 #pragma code_seg(".text$008B7D10")
-void cSCLua::PushRegistry()
+void cSCLua::GetRegistryTable()
 {
 	cFPUGuard g;
 	lua_pushvalue(L, -10000);
 }
 
 #pragma code_seg(".text$008B7D60")
-void cSCLua::PushGlobals()
+void cSCLua::GetGlobalTable()
 {
 	cFPUGuard g;
 	lua_pushvalue(L, -10001);
@@ -620,14 +620,14 @@ void cSCLua::RawSetI(int idx, int n)
 }
 
 #pragma code_seg(".text$008B7EA0")
-void cSCLua::SetFenv(int idx)
+void cSCLua::SetFunctionEnvironment(int idx)
 {
 	cFPUGuard g;
 	lua_setfenv(L, idx);
 }
 
 #pragma code_seg(".text$008B7EF0")
-void cSCLua::SetMetatable(int idx)
+void cSCLua::SetMetaTable(int idx)
 {
 	cFPUGuard g;
 	lua_setmetatable(L, idx);
@@ -676,7 +676,7 @@ int cSCLua::LoadFile(const char *name)
 	if (status && Type(-1) == 4)
 	{
 		const char *msg = ToString(-1);
-		cLuaHost *h = GetHost();
+		cLuaHost *h = GetLua();
 		if (h)
 		{
 			LuaErrFn fn = h->GetErrorHandler();
@@ -695,7 +695,7 @@ int cSCLua::LoadString(const char *str)
 	if (status && Type(-1) == 4)
 	{
 		const char *msg = ToString(-1);
-		cLuaHost *h = GetHost();
+		cLuaHost *h = GetLua();
 		if (h)
 		{
 			LuaErrFn fn = h->GetErrorHandler();
@@ -714,7 +714,7 @@ int cSCLua::LoadBuffer(const char *buf, size_t sz, const char *name)
 	if (status && Type(-1) == 4)
 	{
 		const char *msg = ToString(-1);
-		cLuaHost *h = GetHost();
+		cLuaHost *h = GetLua();
 		if (h)
 		{
 			LuaErrFn fn = h->GetErrorHandler();
@@ -756,7 +756,7 @@ void cSCLua::Register(lua_CFunction fn, const char *name)
 }
 
 #pragma code_seg(".text$008B8240")
-int cSCLua::UpvalueIndex(int n)
+int cSCLua::GetUpValueIndex(int n)
 {
 	cFPUGuard g;
 	return -10001 - n;

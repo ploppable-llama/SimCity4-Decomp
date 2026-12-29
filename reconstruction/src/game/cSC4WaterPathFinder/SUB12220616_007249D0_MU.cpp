@@ -22,7 +22,7 @@ public:
 	virtual uint32_t GetType();                      // +0x10
 	virtual void vfn_0x14_007249D0(); virtual void vfn_0x18_007249D0(); virtual void vfn_0x1c_007249D0(); virtual void vfn_0x20_007249D0();
 	virtual uint32_t GetData1();                     // +0x24
-	virtual cISC4Occupant_007249D0 *GetOccupant();            // +0x28
+	virtual cISC4Occupant_007249D0 *GetVoid1();            // +0x28
 	virtual void vfn_0x2c_007249D0(); virtual void vfn_0x30_007249D0(); virtual void vfn_0x34_007249D0();
 	virtual uint32_t GetData2();                     // +0x38
 	virtual void vfn_0x3c_007249D0(); virtual void vfn_0x40_007249D0(); virtual void vfn_0x44_007249D0(); virtual void vfn_0x48_007249D0();
@@ -50,8 +50,8 @@ public:
 	virtual void vfn_0x140_007249D0(); virtual void vfn_0x144_007249D0(); virtual void vfn_0x148_007249D0(); virtual void vfn_0x14c_007249D0(); virtual void vfn_0x150_007249D0();
 	virtual void vfn_0x154_007249D0(); virtual void vfn_0x158_007249D0(); virtual void vfn_0x15c_007249D0(); virtual void vfn_0x160_007249D0(); virtual void vfn_0x164_007249D0();
 	virtual void vfn_0x168_007249D0(); virtual void vfn_0x16c_007249D0(); virtual void vfn_0x170_007249D0();
-	virtual int GetCellCountX();                     // +0x174
-	virtual int GetCellCountZ();                     // +0x178
+	virtual int CellCountX();                     // +0x174
+	virtual int CellCountZ();                     // +0x178
 };
 class cISC4TerrainQuery_007249D0                                          // 0xB43CF4, name is a guess
 {
@@ -88,7 +88,7 @@ public:
 	}
 	__forceinline void InvalidateCity_007249D0(cISC4City_007249D0 *city)
 	{
-		dirtyCells.Set(0, 0, city->GetCellCountX() - 1, city->GetCellCountZ() - 1);
+		dirtyCells.Set(0, 0, city->CellCountX() - 1, city->CellCountZ() - 1);
 		dirty = true;
 	}
 	char pad_0x0004[0x3044];
@@ -103,8 +103,8 @@ bool cSC4WaterPathFinder_007249D0::DoMessage(cIGZMessage2Standard_007249D0 *mess
 	case 0x278e6003:
 	case 0x678e6e3a:
 	{
-		int cellCountX = gCity_007249D0->GetCellCountX();
-		int cellCountZ = gCity_007249D0->GetCellCountZ();
+		int cellCountX = gCity_007249D0->CellCountX();
+		int cellCountZ = gCity_007249D0->CellCountZ();
 		uint32_t cornerX = message->GetData1();
 		uint32_t cornerZ = message->GetData2();
 		cRZRect cells_007249D0((cornerX >> 16) - 1, (cornerZ >> 16) - 1, (unsigned short)cornerX, (unsigned short)cornerZ);
@@ -130,7 +130,7 @@ bool cSC4WaterPathFinder_007249D0::DoMessage(cIGZMessage2Standard_007249D0 *mess
 		if (message->GetData3() == 0xc772bf98)
 		{
 			cRZRect cells_007249D0;
-			message->GetOccupant()->GetBoundingCityCells(cells_007249D0);
+			message->GetVoid1()->GetBoundingCityCells(cells_007249D0);
 			if (gTerrainQuery_007249D0->vfn_0x88(cells_007249D0.left, cells_007249D0.top))
 				AddDirtyCells_007249D0(cells_007249D0);
 		}

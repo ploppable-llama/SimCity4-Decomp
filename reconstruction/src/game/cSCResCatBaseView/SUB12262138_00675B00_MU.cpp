@@ -45,7 +45,7 @@ public:
 	virtual void vfn_0x1a4_00675B00();
 	virtual void SetFillColor(uint32_t color);                         // +0x1a8
 	virtual void vfn_0x1ac_00675B00();
-	virtual uint32_t MakeColor(uint32_t red, uint32_t green, uint32_t blue);   // +0x1b0
+	virtual uint32_t MakeFillColor(uint32_t red, uint32_t green, uint32_t blue);   // +0x1b0
 };
 class cGZWin : public cIGZWin {
 public:
@@ -81,11 +81,11 @@ bool cSCResCatBaseView_00675B00::Init()
 {
 	if (IsInitialized())
 		return true;
-	mBlack = MakeColor(0, 0, 0);
-	mDarkBlue = MakeColor(0, 0, 0x80);
-	mWhite = MakeColor(0xff, 0xff, 0xff);
-	uint32_t background = MakeColor(0xe0, 0xe0, 0xe0);
-	uint32_t foreground = MakeColor(0, 0, 0);
+	mBlack = MakeFillColor(0, 0, 0);
+	mDarkBlue = MakeFillColor(0, 0, 0x80);
+	mWhite = MakeFillColor(0xff, 0xff, 0xff);
+	uint32_t background = MakeFillColor(0xe0, 0xe0, 0xe0);
+	uint32_t foreground = MakeFillColor(0, 0, 0);
 	SetFillColor(background);
 	SetFlag(0x800, false);
 	SetFlag(0x10000, true);

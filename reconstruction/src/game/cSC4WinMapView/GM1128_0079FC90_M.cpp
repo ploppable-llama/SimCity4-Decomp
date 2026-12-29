@@ -361,7 +361,7 @@ uint FUN_00913b97(...);
 uint FUN_00913c1a(...);
 uint FUN_00913c72(...);
 uint FUN_00998f83(...);
-uint FUN_0099a804(...);
+uint Shutdown_0099A804(...);
 uint FUN_0099af6e(...);
 uint FUN_0099afa8(...);
 uint FUN_0099b6a5(...);
@@ -423,7 +423,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct TC79_7dc { void FUN_007dc2c0(); };
 struct TC79_9fb { void FUN_0079fb20(); };
-struct TC79_99a { char FUN_0099a804(); };
+struct TC79_99a { char Shutdown_0099A804(); };
 #pragma code_seg(".text$0079FC90")
 char __fastcall FUN_0079fc90(int *arg1)
 {
@@ -472,7 +472,7 @@ char __fastcall FUN_0079fc90(int *arg1)
             arg1[0x26c] = 0;
         }
     }
-    ((TC79_99a *)arg1)->FUN_0099a804();
+    ((TC79_99a *)arg1)->Shutdown_0099A804();
     return 1;
 }
 #pragma code_seg()

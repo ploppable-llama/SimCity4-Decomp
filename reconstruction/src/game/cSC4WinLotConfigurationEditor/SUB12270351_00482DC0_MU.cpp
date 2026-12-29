@@ -121,7 +121,7 @@ struct cIGZWinMgr
 struct cISC4FloraSimulator_00482DC0
 {
 	virtual void vfn_0x00_00482DC0(); virtual void vfn_0x04_00482DC0(); virtual void vfn_0x08_00482DC0(); virtual void vfn_0x0c_00482DC0(); virtual void vfn_0x10_00482DC0(); virtual void vfn_0x14(); virtual void vfn_0x18_00482DC0(); virtual void vfn_0x1c_00482DC0();
-	virtual void GetFamilies(std::vector<uint32_t> &ids);   // +0x20
+	virtual void GetAllFloraTypes(std::vector<uint32_t> &ids);   // +0x20
 	virtual void vfn_0x24_00482DC0();
 	virtual void GetAllFloraFamilyTypes(std::vector<uint32_t> &ids);   // +0x28
 };
@@ -189,7 +189,7 @@ bool cSC4WinLotConfigurationEditor_00482DC0::SelectFlora(std::vector<uint32_t> &
 					row++;
 				}
 			}
-			manager->GetFamilies(ids);
+			manager->GetAllFloraTypes(ids);
 			if (!ids.empty())
 			{
 				for (uint32_t i = 0; i < ids.size(); i++)

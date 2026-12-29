@@ -46,8 +46,8 @@ struct SimImpl_006AF540 : Sim_006AF540, SimAux_006AF540 {
     __forceinline SimImpl_006AF540() : b8_006AF540(0), xc_006AF540(0), x10(0x49b9e602), x18(0), x38(0), x3c_006AF540(0), x40(0) {}
     virtual void AddRef();
 };
-struct TS_006AF540_006AF540 {
-    char FUN_006af540();
+struct cSC4FlammabilitySimulator_006AF540 {
+    char Init();
     void FUN_006aeb50_006AF540();
     char p0[4];
     char i4[8];
@@ -74,7 +74,7 @@ struct TS_006AF540_006AF540 {
     int x94;
 };
 #pragma code_seg(".text$006AF540")
-char TS_006AF540_006AF540::FUN_006af540()
+char cSC4FlammabilitySimulator_006AF540::Init()
 {
     if (!bc)
     {

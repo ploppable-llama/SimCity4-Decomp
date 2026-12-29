@@ -241,7 +241,7 @@ typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; e
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_00547d90(int param_1);
+void __fastcall Shutdown_00547D90(int param_1);
 void __fastcall FUN_00548bd0(int param_1, int _edx, char *param_2);
 undefined1 __fastcall FUN_00549890(int *param_1);
 undefined4 * __fastcall FUN_0054a2a0(undefined4 *param_1, int _edx, int *param_2);
@@ -263,7 +263,7 @@ undefined4 __fastcall FUN_0054ce90(undefined4 param_1, int _edx, byte param_2);
 void __fastcall FUN_0054cf60(int *param_1);
 void __fastcall FUN_0054d4a0(int *param_1, int _edx, float param_2, float *param_3);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10  FUN_0054d5c0(undefined4 param_1);
-undefined4 __fastcall FUN_0054d790(int *param_1);
+undefined4 __fastcall Init_0054D790(int *param_1);
 undefined4 __fastcall FUN_0054d7f0(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4 __fastcall FUN_0054d8d0(int param_1, int _edx, int *param_2, float *param_3, byte *param_4, char param_5);
 int __fastcall FUN_0054dab0(int *param_1);
@@ -283,7 +283,7 @@ uint FUN_00420b70();
 uint FUN_0046b4a0();
 uint FUN_004fa960();
 uint FUN_00505d80();
-uint FUN_005066b0();
+uint Init_005066B0();
 uint FUN_00508d00();
 uint FUN_005101d0();
 uint FUN_00510360();

@@ -81,25 +81,25 @@ struct cIGZWinGrid_00994554
 	virtual void vfn_0x24_00994554();
 	virtual void SetStyleBit(uint32_t bit);
 	virtual void vfn_0x2c_00994554();
-	virtual void ClearStyleBit(uint32_t bit);
+	virtual void ClearFlag(uint32_t bit);
 	virtual void vfn_0x34_00994554();
 	virtual void vfn_0x38_00994554();
 	virtual void SetRowCount(int rows);
 	virtual void vfn_0x40_00994554();
-	virtual void SetColor(uint32_t color, int which);
+	virtual void SetDefaultFontColor(uint32_t color, int which);
 	virtual void vfn_0x48_00994554();
 	virtual void vfn_0x4c_00994554();
 	virtual void vfn_0x50_00994554();
 	virtual void vfn_0x54_00994554();
 	virtual void vfn_0x58_00994554();
 	virtual void vfn_0x5c_00994554();
-	virtual void SetMargins(int l, int t, int r, int b);
+	virtual void SetGutters(int l, int t, int r, int b);
 	virtual void vfn_0x64_00994554();
 	virtual void vfn_0x68_00994554();
 	virtual void vfn_0x6c_00994554();
 	virtual void vfn_0x70_00994554();
 	virtual void vfn_0x74_00994554();
-	virtual void SetColumns(int a, int b, int c);
+	virtual void ActLikeAListbox(int a, int b, int c);
 };
 struct cIGZWin
 {
@@ -117,7 +117,7 @@ struct cIGZWin
 	virtual void vfn_0x2c_00994554();
 	virtual void vfn_0x30_00994554();
 	virtual void vfn_0x34_00994554();
-	virtual void SetChild_00994554(cIGZWin *w);
+	virtual void ChildAdd_00994554(cIGZWin *w);
 	virtual void vfn_0x3c_00994554();
 	virtual void vfn_0x40_00994554();
 	virtual void vfn_0x44_00994554();
@@ -159,7 +159,7 @@ struct cIGZWin
 	virtual void vfn_0xd4_00994554();
 	virtual void vfn_0xd8_00994554();
 	virtual void SetArea(int l, int t, int r, int b);
-	virtual void SetSize(int w, int h);
+	virtual void GZWinMoveTo(int w, int h);
 	virtual void vfn_0xe4_00994554();
 	virtual void vfn_0xe8_00994554();
 	virtual void vfn_0xec_00994554();
@@ -167,7 +167,7 @@ struct cIGZWin
 	virtual void vfn_0xf4_00994554();
 	virtual void vfn_0xf8_00994554();
 	virtual void vfn_0xfc_00994554();
-	virtual void SetWinID_00994554(uint32_t id);
+	virtual void SetID_00994554(uint32_t id);
 	virtual void vfn_0x104_00994554();
 	virtual void vfn_0x108_00994554();
 	virtual void vfn_0x10c_00994554();
@@ -209,9 +209,9 @@ struct cIGZWin
 	virtual void vfn_0x19c_00994554();
 	virtual void vfn_0x1a0_00994554();
 	virtual void vfn_0x1a4_00994554();
-	virtual void SetBackgroundColor(uint32_t color);
-	virtual void SetBackgroundRGB_00994554(int r, int g, int b);
-	virtual uint32_t MakeColor(int r, int g, int b);
+	virtual void SetFillColor(uint32_t color);
+	virtual void SetFillColor_00994554(int r, int g, int b);
+	virtual uint32_t MakeFillColor(int r, int g, int b);
 };
 template <class T> struct cRZAutoPtr_00994554
 {
@@ -246,9 +246,9 @@ struct cIGZWinCandidateBase_00994554
 {
 	virtual void vfn_0x00_00994554(); virtual void vfn_0x04_00994554(); virtual void vfn_0x08_00994554(); virtual void vfn_0x0c_00994554();
 	virtual bool Init(); virtual void vfn_0x14_00994554(); virtual void vfn_0x18_00994554();
-	virtual void SetCandidateWin_00994554(void *w);
+	virtual void SetFont_00994554(void *w);
 	virtual void vfn_0x20_00994554();
-	virtual void SetTextColor_00994554(int which, uint32_t color);
+	virtual void SetCandidateListFontColor_00994554(int which, uint32_t color);
 };
 struct cIGZWinMgr
 {
@@ -281,16 +281,16 @@ bool cGZWinIMECandidateList_00994554::Init()
 		return true;
 	SetArea(10, 10, 100, 100);
 	SetFlag(0x10000, true);
-	SetWinID_00994554(0xac57ed7);
+	SetID_00994554(0xac57ed7);
 	font = parent->GetFont();
 	if (font)
 	{
 		cWinSize_00994554 size(0, font->GetHeight() + 2);
 		font->GetTextExtent(fontText, &size.w, &size.h);
-		SetSize(size.w, size.h);
+		GZWinMoveTo(size.w, size.h);
 	}
 	else
-		SetSize(0x20, 0x20);
+		GZWinMoveTo(0x20, 0x20);
 	SetStyle_00994554(1, true);
 	SetStyle_00994554(2, false);
 	SetStyle_00994554(4, false);
@@ -304,41 +304,41 @@ bool cGZWinIMECandidateList_00994554::Init()
 	SetStyle_00994554(0x2000, false);
 	SetStyle_00994554(0x4000, true);
 	SetStyle_00994554(0x8000, false);
-	SetBackgroundRGB_00994554(0x80, 0x80, 0x80);
+	SetFillColor_00994554(0x80, 0x80, 0x80);
 	SetSpacing_00994554(0x10, 0x10);
 	InitBase_00994554();
 	if (!gridParent)
 	{
 		cWinMgrPtr_00994554 mgr;
 		if (mgr.p)
-			SetCandidateWin_00994554(mgr.p->GetWindow(0x68963c4c));
+			SetFont_00994554(mgr.p->GetWindow(0x68963c4c));
 	}
-	SetTextColor_00994554(0, MakeColor(0, 0, 0));
-	SetTextColor_00994554(1, MakeColor(0xff, 0xff, 0xff));
-	SetTextColor_00994554(2, MakeColor(0, 0, 0));
-	SetTextColor_00994554(3, MakeColor(0xff, 0xff, 0xff));
-	SetTextColor_00994554(4, MakeColor(0xff, 0xff, 0xff));
-	SetTextColor_00994554(5, MakeColor(0, 0, 0));
+	SetCandidateListFontColor_00994554(0, MakeFillColor(0, 0, 0));
+	SetCandidateListFontColor_00994554(1, MakeFillColor(0xff, 0xff, 0xff));
+	SetCandidateListFontColor_00994554(2, MakeFillColor(0, 0, 0));
+	SetCandidateListFontColor_00994554(3, MakeFillColor(0xff, 0xff, 0xff));
+	SetCandidateListFontColor_00994554(4, MakeFillColor(0xff, 0xff, 0xff));
+	SetCandidateListFontColor_00994554(5, MakeFillColor(0, 0, 0));
 	grid = (cIGZWinGrid_00994554 *)new cGZWinGrid_00994554(0x19bff);
 	grid.p->SetRowCount(gridParent);
-	grid.p->SetMargins(0, 0, 0, 0);
-	grid.p->SetColumns(2, 1, 1);
-	grid.p->ClearStyleBit(2);
-	grid.p->ClearStyleBit(4);
+	grid.p->SetGutters(0, 0, 0, 0);
+	grid.p->ActLikeAListbox(2, 1, 1);
+	grid.p->ClearFlag(2);
+	grid.p->ClearFlag(4);
 	grid.p->SetStyleBit(0x200);
 	grid.p->SetStyleBit(0x20);
-	grid.p->ClearStyleBit(0x40);
+	grid.p->ClearFlag(0x40);
 	grid.p->SetStyleBit(0x1000);
-	grid.p->ClearStyleBit(1);
+	grid.p->ClearFlag(1);
 	grid.p->AsIGZWin()->SetFlag(2, false);
-	grid.p->AsIGZWin()->SetBackgroundColor(colors[1]);
-	grid.p->SetColor(colors[0], 0);
-	grid.p->SetColor(colors[1], 1);
-	grid.p->SetColor(colors[2], 2);
-	grid.p->SetColor(colors[3], 3);
-	grid.p->SetColor(colors[4], 4);
-	grid.p->SetColor(colors[5], 5);
-	SetChild_00994554(grid.p->AsIGZWin());
+	grid.p->AsIGZWin()->SetFillColor(colors[1]);
+	grid.p->SetDefaultFontColor(colors[0], 0);
+	grid.p->SetDefaultFontColor(colors[1], 1);
+	grid.p->SetDefaultFontColor(colors[2], 2);
+	grid.p->SetDefaultFontColor(colors[3], 3);
+	grid.p->SetDefaultFontColor(colors[4], 4);
+	grid.p->SetDefaultFontColor(colors[5], 5);
+	ChildAdd_00994554(grid.p->AsIGZWin());
 	cMsgServerPtr_00994554 ms;
 	if (ms.p)
 	{

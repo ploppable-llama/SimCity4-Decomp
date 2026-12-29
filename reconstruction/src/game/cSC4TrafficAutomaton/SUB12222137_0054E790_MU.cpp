@@ -21,15 +21,15 @@ struct cS3DVector3_0054E790
 struct cISC4NetworkOccupant_0054E790
 {
 	V16 V16 V16 V4 V1
-	virtual bool HasEdgeConnection(int networkType, unsigned char fromEdge, unsigned char toEdge);   // +0xd4
+	virtual bool PathConnectionExists(int networkType, unsigned char fromEdge, unsigned char toEdge);   // +0xd4
 };
 class cSC4TrafficAutomaton_0054E790
 {
 public:
 	V16 V4 V4 V4 V1 V1 V1
-	virtual bool IsFlagSet_0054E790(unsigned int flag);                 // +0x7c
+	virtual bool CheckAutomataFlag_0054E790(unsigned int flag);                 // +0x7c
 	V64 V16 V4 V4 V1 V1
-	virtual bool GetAttractionVector_0054E790(cS3DVector3_0054E790 *vector);     // +0x1e8
+	virtual bool GetChaseVector_0054E790(cS3DVector3_0054E790 *vector);     // +0x1e8
 	V16 V16 V16
 	virtual void vfn_0x2ac_0054E790(cISC4NetworkOccupant_0054E790 *network, cS3DVector3_0054E790 *vector, unsigned char *edge, int arg);
 	V1 V1
@@ -47,12 +47,12 @@ bool cSC4TrafficAutomaton_0054E790::ApplyAttractionWeight(cISC4NetworkOccupant_0
 	bool applied = false;
 	if (network)
 	{
-		if (GetAttractionVector_0054E790(&mAttractionVector))
+		if (GetChaseVector_0054E790(&mAttractionVector))
 		{
 			mAttractionStrength = 100.0f;
 			applied = true;
 		}
-		else if (field_0x98 && !IsFlagSet_0054E790(0x4000))
+		else if (field_0x98 && !CheckAutomataFlag_0054E790(0x4000))
 			applied = true;
 		if (applied)
 		{
@@ -66,7 +66,7 @@ bool cSC4TrafficAutomaton_0054E790::ApplyAttractionWeight(cISC4NetworkOccupant_0
 			{
 				for (unsigned char from = 0; from < 4; from++)
 				{
-					if (network->HasEdgeConnection(0, from, edge))
+					if (network->PathConnectionExists(0, from, edge))
 					{
 						float &opposite = weights[from][oppositeEdge];
 						float moved = opposite;

@@ -44,7 +44,7 @@ struct cISC4Occupant_0048D630
     virtual void vfn_0x1c_0048D630(); virtual void vfn_0x20_0048D630(); virtual void vfn_0x24_0048D630(); virtual void vfn_0x28_0048D630(); virtual void vfn_0x2c_0048D630();
     virtual void vfn_0x30_0048D630(); virtual void vfn_0x34_0048D630(); virtual void vfn_0x38_0048D630(); virtual void vfn_0x3c_0048D630();
     virtual void vfn_0x40_0048D630(); virtual void vfn_0x44_0048D630(); virtual void vfn_0x48_0048D630();
-    virtual cISC4OccupantView_0048D630 *GetView();             // +0x4c
+    virtual cISC4OccupantView_0048D630 *GetPlaceableObject();             // +0x4c
 };
 
 void __cdecl GetOccupantStateAndOrientation_0048D630(cISC4Occupant_0048D630 *occ, int *state, int *orientation);  // 0x00496670
@@ -67,7 +67,7 @@ public:
 #pragma code_seg(".text$0048D630")
 void cSC4ModelBackgroundLoader_0048D630::LoadResourcesForOccupant(cISC4Occupant_0048D630 *occ, int zoom, int rotation)
 {
-    cISC4OccupantView_0048D630 *view = occ->GetView();
+    cISC4OccupantView_0048D630 *view = occ->GetPlaceableObject();
     if (view)
     {
         unsigned long zooms = view->GetLoadedZooms();

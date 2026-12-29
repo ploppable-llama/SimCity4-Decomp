@@ -46,7 +46,7 @@ int FUN_005e86b0(...);
 int FUN_005e86d0(...);
 undefined4  FUN_005e8970();
 undefined4 __fastcall FUN_005e8980(int *arg1);
-void __fastcall FUN_005e89b0(int arg1);
+void __fastcall AddRef_005E89B0(int arg1);
 int FUN_005e89c0(...);
 void  FUN_005e8a20(undefined4 *arg1);
 void  FUN_005e8a40(undefined4 *arg1, undefined4 *arg2);
@@ -205,7 +205,7 @@ undefined4  FUN_005e8970()
 }
 
 #pragma code_seg(".text$005E89B0")
-void __fastcall FUN_005e89b0(int arg1)
+void __fastcall AddRef_005E89B0(int arg1)
 {
   FUN_00933015(arg1 + 0xc,1);
   return;

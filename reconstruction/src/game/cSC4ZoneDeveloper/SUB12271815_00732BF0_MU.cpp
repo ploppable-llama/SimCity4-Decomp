@@ -78,7 +78,7 @@ public:
 	virtual cISC4GrowthDeveloper_00732BF0 *GetDeveloper(uint32_t developerType);   // +0x80
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90();
 	virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual const sBuildingRecord_00732BF0 *GetBuildingRecord(uint32_t building);   // +0x9C
+	virtual const sBuildingRecord_00732BF0 *GetBuildingProfile(uint32_t building);   // +0x9C
 };
 struct cISC4LotConfigurationObject_00732BF0
 {
@@ -318,7 +318,7 @@ void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(cSC4CellRegion_00732BF0 *region)
 				for (building = buildings.begin(); building != buildings.end(); ++building)
 				{
 					uint32_t buildingID = *building;
-					const sBuildingRecord_00732BF0 *record = mDevelopmentSimulator->GetBuildingRecord(buildingID);
+					const sBuildingRecord_00732BF0 *record = mDevelopmentSimulator->GetBuildingProfile(buildingID);
 					if (record->purpose == bestDeveloper->GetPurpose() && record->wealth == bestDeveloper->GetWealth())
 					{
 						if (record->capacity < minCapacity)

@@ -33,7 +33,7 @@ struct cIS3DTextureBinding_0082C830
 struct cIS3DTextureBindingFactory_0082C830
 {
     V4
-    virtual void Create(cIS3DTexture_0082C830 *t, cIS3DTextureBinding_0082C830 **out);
+    virtual void GetBinding(cIS3DTexture_0082C830 *t, cIS3DTextureBinding_0082C830 **out);
 };
 struct cIGZFrameWork_0082C830
 {
@@ -109,7 +109,7 @@ void cS3DTexLayer_0082C830::SetTexture(cIS3DTexture_0082C830 *t)
             int bounds[4];
             {
                 cRZSysServPtrTBF_0082C830 factory;
-                factory->Create(t, AsPP_0082C830(mBinding));
+                factory->GetBinding(t, AsPP_0082C830(mBinding));
             }
             mBinding->SetTexture(t);
             mBinding->SetRect(&mRect);

@@ -8,10 +8,10 @@ struct G170K_Node_0050A6B0 { G170K_Node_0050A6B0 *next; int pad; G170K_Item_0050
 extern G170K_Svc_0050A6B0 *DAT_00b43dc4;
 struct G170K_A_0050A6B0 {
   char pad[0x44]; G170K_Node_0050A6B0 *head; int p2; unsigned char on;
-  unsigned char F0050A6B0(unsigned char v);
+  unsigned char Activate(unsigned char v);
 };
 #pragma code_seg(".text$0050A6B0")
-unsigned char G170K_A_0050A6B0::F0050A6B0(unsigned char v)
+unsigned char G170K_A_0050A6B0::Activate(unsigned char v)
 {
   on = v;
   G170K_Filt_0050A6B0 *flt = 0;

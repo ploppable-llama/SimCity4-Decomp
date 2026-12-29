@@ -9,7 +9,7 @@ undefined4 __fastcall FUN_0078d030_0078D520(int arg1);
 int FUN_0078d050_0078D520(...);
 int FUN_0078d080_0078D520(...);
 int FUN_0078d140_0078D520(...);
-int FUN_0078d330_0078D520(...);
+int LoadDocument_0078D330_0078D520(...);
 void  FUN_0078d520_0078D520(int arg1, int arg2, uint *arg3, int arg4);
 int FUN_0078d670_0078D520(...);
 undefined1 *  FUN_0078d6e0_0078D520(int *arg1, undefined4 arg2, undefined4 arg3);

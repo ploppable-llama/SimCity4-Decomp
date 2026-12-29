@@ -113,7 +113,7 @@ public:
 	virtual void vfn_0x1a4_00796630();
 	virtual void SetFillColor(uint32_t color);   // 0x1a8
 	virtual void vfn_0x1ac_00796630();
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);   // 0x1b0
+	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);   // 0x1b0
 };
 class cGZWin : public cIGZWin
 {
@@ -225,14 +225,14 @@ public:
 	virtual void vfn_0x124_00796630();
 	virtual void vfn_0x128_00796630();
 	virtual void vfn_0x12c_00796630();
-	virtual void SetOption(uint32_t option);   // 0x130
+	virtual void SetFlag(uint32_t option);   // 0x130
 };
 class cIGZWinBtn_00796630 : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
 	virtual void vfn_0x10_00796630();
-	virtual void SetStyle(uint32_t style, bool value);   // 0x14
+	virtual void SetBtnFlag(uint32_t style, bool value);   // 0x14
 	virtual void vfn_0x18_00796630();
 	virtual void vfn_0x1c_00796630();
 	virtual void vfn_0x20_00796630();
@@ -250,7 +250,7 @@ public:
 	virtual void vfn_0x50_00796630();
 	virtual void vfn_0x54_00796630();
 	virtual void vfn_0x58_00796630();
-	virtual void SetTextColor(int state, uint32_t color);   // 0x5c
+	virtual void SetFontColor(int state, uint32_t color);   // 0x5c
 };
 class cIGZWinCombo_00796630 : public cIGZUnknown
 {
@@ -390,8 +390,8 @@ bool cSC4WinAnimationRecorder_00796630::Init()
 	SetID(0x6acb1af1);
 	SetFlag(0x10000, true);
 	SetArea(4, 4, 0x120, 0x67);
-	SetFillColor(MakeColor(0x8c, 0x9a, 0xae));
-	mBlack = MakeColor(0, 0, 0);
+	SetFillColor(MakeFillColor(0x8c, 0x9a, 0xae));
+	mBlack = MakeFillColor(0, 0, 0);
 	cGZWin::Init();
 	GetGXDirectory_00796630();
 	{
@@ -403,7 +403,7 @@ bool cSC4WinAnimationRecorder_00796630::Init()
 		label->AsIGZWin()->SetFlag(0x200000, true);
 		label->vfn_0x40(0);
 		label->SetFont(font);
-		label->vfn_0x24(0, MakeColor(0, 0, 0));
+		label->vfn_0x24(0, MakeFillColor(0, 0, 0));
 		ChildAdd(label->AsIGZWin());
 		window->Release();
 	}
@@ -416,7 +416,7 @@ bool cSC4WinAnimationRecorder_00796630::Init()
 		label->AsIGZWin()->SetFlag(0x200000, true);
 		label->vfn_0x40(0);
 		label->SetFont(font);
-		label->vfn_0x24(0, MakeColor(0, 0, 0));
+		label->vfn_0x24(0, MakeFillColor(0, 0, 0));
 		ChildAdd(label->AsIGZWin());
 		window->Release();
 	}
@@ -429,7 +429,7 @@ bool cSC4WinAnimationRecorder_00796630::Init()
 		label->AsIGZWin()->SetFlag(0x200000, true);
 		label->vfn_0x40(0);
 		label->SetFont(font);
-		label->vfn_0x24(0, MakeColor(0, 0, 0));
+		label->vfn_0x24(0, MakeFillColor(0, 0, 0));
 		ChildAdd(label->AsIGZWin());
 		window->Release();
 	}
@@ -442,7 +442,7 @@ bool cSC4WinAnimationRecorder_00796630::Init()
 		label->AsIGZWin()->SetFlag(0x200000, true);
 		label->vfn_0x40(0);
 		label->SetFont(font);
-		label->vfn_0x24(0, MakeColor(0, 0, 0));
+		label->vfn_0x24(0, MakeFillColor(0, 0, 0));
 		ChildAdd(label->AsIGZWin());
 		window->Release();
 	}
@@ -452,39 +452,39 @@ bool cSC4WinAnimationRecorder_00796630::Init()
 	mStatusText->AsIGZWin()->SetFlag(0x200000, true);
 	mStatusText->vfn_0x40(0);
 	mStatusText->SetFont(font);
-	mStatusText->vfn_0x24(0, MakeColor(0, 0, 0));
+	mStatusText->vfn_0x24(0, MakeFillColor(0, 0, 0));
 	ChildAdd(mStatusText->AsIGZWin());
 	UpdateStatusText_00796630();
 	mNameEdit = new cGZWinTextEdit_00796630(0x11ff);
 	mNameEdit->AddRef();
 	mNameEdit->AsIGZWin()->SetArea(0x39, 6, 0xb7, 0x16);
-	mNameEdit->SetOption(0x200);
+	mNameEdit->SetFlag(0x200);
 	mNameEdit->SetText(mName, false);
 	ChildAdd(mNameEdit->AsIGZWin());
 	mRateEdit = new cGZWinTextEdit_00796630(0x11ff);
 	mRateEdit->AddRef();
 	mRateEdit->AsIGZWin()->SetArea(0x39, 0x1b, 0x67, 0x2c);
-	mRateEdit->SetOption(0x200);
+	mRateEdit->SetFlag(0x200);
 	mRateEdit->SetText(mRate, false);
 	ChildAdd(mRateEdit->AsIGZWin());
 	mTimeEdit = new cGZWinTextEdit_00796630(0x11ff);
 	mTimeEdit->AddRef();
 	mTimeEdit->AsIGZWin()->SetArea(0x92, 0x1b, 0xb7, 0x2c);
-	mTimeEdit->SetOption(0x200);
+	mTimeEdit->SetFlag(0x200);
 	mTimeEdit->SetText(mTime, false);
 	ChildAdd(mTimeEdit->AsIGZWin());
 	mStartButton = ctrlMgr->CreateButton(0x80293a3, cRZString("Start"), 0, 0, 0);
-	mStartButton->SetStyle(0x20, false);
+	mStartButton->SetBtnFlag(0x20, false);
 	mStartButton->AsIGZWin()->SetArea(0x60, 0x46, 0x98, 0x5c);
 	ChildAdd(mStartButton->AsIGZWin());
 	mCloseButton = ctrlMgr->CreateButton(0x80293a4, cRZString("Close"), 0, 0, 0);
-	mCloseButton->SetStyle(0x20, false);
+	mCloseButton->SetBtnFlag(0x20, false);
 	mCloseButton->AsIGZWin()->SetArea(0x9f, 0x46, 0xd7, 0x5c);
 	ChildAdd(mCloseButton->AsIGZWin());
 	mSnapButton = ctrlMgr->CreateButton(0x80293a5, cRZString("Snap"), 0, 0, 0);
 	mSnapButton->AsIGZWin()->SetFlag(2, false);
-	mSnapButton->SetTextColor(4, MakeColor(0x80, 0x80, 0x80));
-	mSnapButton->SetStyle(0x20, false);
+	mSnapButton->SetFontColor(4, MakeFillColor(0x80, 0x80, 0x80));
+	mSnapButton->SetBtnFlag(0x20, false);
 	mSnapButton->AsIGZWin()->SetArea(0xde, 0x46, 0x116, 0x5c);
 	ChildAdd(mSnapButton->AsIGZWin());
 	mFormatCombo = ctrlMgr->CreateCombo(0, cRZString(), 0);

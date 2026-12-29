@@ -25,8 +25,8 @@ public:
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_0071E7E0 {
 	virtual void vfn_0x00_0071E7E0(); virtual void vfn_0x04_0071E7E0(); virtual void vfn_0x08_0071E7E0();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_0071E7E0 { cIGZAllocatorService_0071E7E0 *p; ~AllocHold_0071E7E0(); };   // 0x411870
 extern cIGZAllocatorService_0071E7E0 *gConnectionListAllocService_0071E7E0;   // 0xB207DC
@@ -55,8 +55,8 @@ public:
 		}
 		return gConnectionListAllocService_0071E7E0;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0071E7E0()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0071E7E0()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_0071E7E0()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_0071E7E0()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -88,9 +88,9 @@ public:
 	virtual void vfn_0x08_0071E7E0();
 	virtual bool Init();                             // +0x0c
 	virtual void vfn_0x10_0071E7E0(); virtual void vfn_0x14_0071E7E0();
-	virtual void SetID(uint32_t id);                 // +0x18
+	virtual void SetInstanceID(uint32_t id);                 // +0x18
 	virtual void vfn_0x1c_0071E7E0(); virtual void vfn_0x20_0071E7E0();
-	virtual void SetCellSize(int size);              // +0x24
+	virtual void SetTractSize(int size);              // +0x24
 };
 class cSC4SimGridBase_0071E7E0
 {
@@ -105,7 +105,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual void vfn_0x1c_0071E7E0();                        // these three differ per cell type (tables 0xA878C0, 0xA87C20, 0xA87DD0)
 	virtual void vfn_0x20_0071E7E0();
-	virtual void SetCellSize(int size);
+	virtual void SetTractSize(int size);
 private:
 	bool field_0x08_0071E7E0;
 	int field_0x0c_0071E7E0;
@@ -166,8 +166,8 @@ public:
 	virtual void vfn_0x144_0071E7E0(); virtual void vfn_0x148_0071E7E0(); virtual void vfn_0x14c_0071E7E0(); virtual void vfn_0x150_0071E7E0();
 	virtual void vfn_0x154_0071E7E0(); virtual void vfn_0x158_0071E7E0(); virtual void vfn_0x15c_0071E7E0(); virtual void vfn_0x160_0071E7E0();
 	virtual void vfn_0x164_0071E7E0(); virtual void vfn_0x168_0071E7E0(); virtual void vfn_0x16c_0071E7E0(); virtual void vfn_0x170_0071E7E0();
-	virtual int GetCellCountX();                     // +0x174
-	virtual int GetCellCountZ();                     // +0x178
+	virtual int CellCountX();                     // +0x174
+	virtual int CellCountZ();                     // +0x178
 };
 class cISC4OverlayLayer_0071E7E0
 {
@@ -358,11 +358,11 @@ class cSC4TrafficSimulatorBase_0071E7E0
 public:
 	virtual void vfn_0x00_0071E7E0(); virtual void vfn_0x04_0071E7E0(); virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0();
 	virtual void vfn_0x10_0071E7E0(); virtual void vfn_0x14_0071E7E0();
-	virtual void CreateDestinationFinder_0071E7E0(cIGZUnknown **out);   // +0x18
+	virtual void CreatePathFinder_0071E7E0(cIGZUnknown **out);   // +0x18
 	virtual void vfn_0x1c_0071E7E0(); virtual void vfn_0x20_0071E7E0(); virtual void vfn_0x24_0071E7E0(); virtual void vfn_0x28_0071E7E0();
 	virtual void vfn_0x2c_0071E7E0(); virtual void vfn_0x30_0071E7E0(); virtual void vfn_0x34_0071E7E0(); virtual void vfn_0x38_0071E7E0();
 	virtual void vfn_0x3c_0071E7E0(); virtual void vfn_0x40_0071E7E0(); virtual void vfn_0x44_0071E7E0(); virtual void vfn_0x48_0071E7E0();
-	virtual void SetPathHeuristic_0071E7E0(cSC4PathHeuristic_0071E7E0 *heuristic, int travelType, int layer);   // +0x4c
+	virtual void SetMaxTripCapacity_0071E7E0(cSC4PathHeuristic_0071E7E0 *heuristic, int travelType, int layer);   // +0x4c
 };
 class cSC4TrafficSimulator_0071E7E0 : public cSC4TrafficSimulatorBase_0071E7E0, public cIGZMessageTarget_0071E7E0
 {
@@ -441,8 +441,8 @@ private:
 		grid = new Type; \
 		grid->AddRef(); \
 		grid->Init(); \
-		grid->SetCellSize(cellSize); \
-		grid->SetID(id); \
+		grid->SetTractSize(cellSize); \
+		grid->SetInstanceID(id); \
 	}
 
 #pragma code_seg(".text$0071E7E0")
@@ -478,8 +478,8 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 			mCity = gCity_0071E7E0;
 			mCity->AddRef();
 		}
-		mCellCountX = mCity->GetCellCountX();
-		mCellCountZ = mCity->GetCellCountZ();
+		mCellCountX = mCity->CellCountX();
+		mCellCountZ = mCity->CellCountZ();
 		mLastX = mCellCountX - 1;
 		mLastZ = mCellCountZ - 1;
 		mBounds.Set(0, 0, mLastX, mLastZ);
@@ -511,8 +511,8 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 				mVolumeGrids[travelType] = new cSC4SimGridFloat_0071E7E0;
 				mVolumeGrids[travelType]->AddRef();
 				mVolumeGrids[travelType]->Init();
-				mVolumeGrids[travelType]->SetCellSize(1);
-				mVolumeGrids[travelType]->SetID(0x69d5c3e0 + travelType);
+				mVolumeGrids[travelType]->SetTractSize(1);
+				mVolumeGrids[travelType]->SetInstanceID(0x69d5c3e0 + travelType);
 			}
 		}
 		CREATE_GRID_0071E7E0(mGrid_0x170, cSC4SimGridFloat_0071E7E0, 1, 0x69d5c3fa)
@@ -602,11 +602,11 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 		}
 		if (!mFinders[0])
 		{
-			CreateDestinationFinder_0071E7E0(&mFinders[0]);
+			CreatePathFinder_0071E7E0(&mFinders[0]);
 			field_0x881 = false;
 		}
 		if (!mFinders[1])
-			CreateDestinationFinder_0071E7E0(&mFinders[1]);
+			CreatePathFinder_0071E7E0(&mFinders[1]);
 		mCurrentFinders[0] = mFinders[0];
 		mCurrentFinders[1] = mFinders[1];
 		if (!mLotCursor)
@@ -635,7 +635,7 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 			mNewTotals[kind] = 0;
 		} while (++kind < 3);
 		mPathHeuristic = new cSC4PathHeuristic_0071E7E0;
-		SetPathHeuristic_0071E7E0(mPathHeuristic, 3, -1);
+		SetMaxTripCapacity_0071E7E0(mPathHeuristic, 3, -1);
 		mWaterPathFinder = new cSC4WaterPathFinder_0071E7E0;
 		mWaterPathFinder->Init();
 		field_0x160 = 0;

@@ -16,7 +16,7 @@ public:
 	virtual void GetUint32(unsigned &value);   // +0x24
 	virtual void vfn_0x28_0057E870(); virtual void vfn_0x2c_0057E870(); virtual void vfn_0x30_0057E870(); virtual void vfn_0x34_0057E870();
 	virtual void vfn_0x38_0057E870(); virtual void vfn_0x3c_0057E870(); virtual void vfn_0x40_0057E870(); virtual void vfn_0x44_0057E870();
-	virtual bool HasError();   // +0x48
+	virtual bool GetError();   // +0x48
 };
 struct cRiotTargetPtr_0057E870
 {
@@ -89,7 +89,7 @@ bool cSC4DisasterInstanceRiot_0057E870::Read(cIGZIStream_0057E870 &stream)
 		leader.target = target;
 		leaders.push_back(leader);
 	}
-	return !stream.HasError();
+	return !stream.GetError();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

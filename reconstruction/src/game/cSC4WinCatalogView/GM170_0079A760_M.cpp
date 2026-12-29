@@ -5,10 +5,10 @@ struct G170H_O_0079A760 { virtual void v0(); virtual void v1(); virtual void v2(
 struct G170H_W_0079A760 {
   char pad_0xad[0x10c]; G170H_O_0079A760 o; char pad_0xad2[0x134 - 0x10c - 4]; unsigned cnt;
   bool Base99ccf0(G170H_Msg_0079A760 *m);
-  bool F0079A760(G170H_Msg_0079A760 *m);
+  bool DoMessage(G170H_Msg_0079A760 *m);
 };
 #pragma code_seg(".text$0079A760")
-bool G170H_W_0079A760::F0079A760(G170H_Msg_0079A760 *m)
+bool G170H_W_0079A760::DoMessage(G170H_Msg_0079A760 *m)
 {
   switch (m->id) {
   case 0xaa5187a4:

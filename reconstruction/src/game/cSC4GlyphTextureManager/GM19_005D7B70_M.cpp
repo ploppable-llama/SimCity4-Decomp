@@ -10,8 +10,8 @@ struct G19X {
   int Fa(G19P* p, unsigned a);
 };
 struct G19Y { unsigned p0, p4; G19Sub s; unsigned Rm(int); };
-struct G19Z { virtual void v0(); virtual void AddRef(); bool Q1(unsigned id, void** out); bool Q2(unsigned id, void** out); };
+struct cSC4GlyphTextureManager_005D7B70 { virtual void v0(); virtual void AddRef(); bool Q1(unsigned id, void** out); bool QueryInterface(unsigned id, void** out); };
 int G19Cb(unsigned, unsigned, unsigned, unsigned);
 #pragma code_seg(".text$005D7B70")
-bool G19Z::Q2(unsigned id, void** out) { if (id == 0x0b54c519) { *out = this; AddRef(); return true; } return false; }
+bool cSC4GlyphTextureManager_005D7B70::QueryInterface(unsigned id, void** out) { if (id == 0x0b54c519) { *out = this; AddRef(); return true; } return false; }
 #pragma code_seg()

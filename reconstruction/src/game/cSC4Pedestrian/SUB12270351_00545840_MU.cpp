@@ -10,8 +10,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_00545840 {
 	virtual void vfn_0x00_00545840(); virtual void vfn_0x04_00545840(); virtual void vfn_0x08_00545840();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold_00545840 { cIGZAllocatorService_00545840 *p; ~AllocHold_00545840(); };   // 0x411870
 extern cIGZAllocatorService_00545840 *DAT_00b207e4_00545840;
@@ -42,8 +42,8 @@ public:
 		}
 		return DAT_00b207e4_00545840;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00545840()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00545840()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_00545840()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service_00545840()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -98,7 +98,7 @@ public:
 	virtual void vfn_0x98_00545840(); virtual void vfn_0x9c_00545840(); virtual void vfn_0xa0_00545840(); virtual void vfn_0xa4_00545840();
 	virtual void vfn_0xa8_00545840(); virtual void vfn_0xac_00545840(); virtual void vfn_0xb0_00545840(); virtual void vfn_0xb4_00545840();
 	virtual void vfn_0xb8_00545840(); virtual void vfn_0xbc_00545840();
-	virtual void ReleaseOccupants(cOccupantList_00545840 &occupants);   // 0xc0
+	virtual void ReleaseOccupantList(cOccupantList_00545840 &occupants);   // 0xc0
 };
 extern cISC4OccupantManager_00545840 *DAT_00b43d0c_00545840;
 
@@ -160,7 +160,7 @@ bool cSC4Automaton_00545840::PushNeighbour(const cS3DVector3_00545840 &position,
 				}
 			}
 		}
-		manager->ReleaseOccupants(occupants);
+		manager->ReleaseOccupantList(occupants);
 	}
 	return found;
 }

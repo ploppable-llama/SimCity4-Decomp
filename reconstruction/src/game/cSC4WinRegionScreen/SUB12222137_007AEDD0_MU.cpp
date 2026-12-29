@@ -123,7 +123,7 @@ public:
 	virtual bool Lock(uint32_t flags);                                 // +0x18
 	virtual void Unlock(uint32_t flags);                               // +0x1c
 	virtual void vfn_0x20_007AEDD0(); virtual void vfn_0x24_007AEDD0(); virtual void vfn_0x28_007AEDD0(); virtual void vfn_0x2c_007AEDD0();
-	virtual const cRZRect *GetArea();                                  // +0x30
+	virtual const cRZRect *GetBufferArea();                                  // +0x30
 	virtual void vfn_0x34_007AEDD0(); virtual void vfn_0x38_007AEDD0(); virtual void vfn_0x3c_007AEDD0(); virtual void vfn_0x40_007AEDD0(); virtual void vfn_0x44_007AEDD0(); virtual void vfn_0x48_007AEDD0();
 	virtual void vfn_0x4c_007AEDD0(); virtual void vfn_0x50_007AEDD0();
 	virtual uint32_t GetPixel(int x, int y);                           // +0x54
@@ -181,7 +181,7 @@ public:
 	virtual void vfn_0xac_007AEDD0(); virtual void vfn_0xb0_007AEDD0(); virtual void vfn_0xb4_007AEDD0(); virtual void vfn_0xb8_007AEDD0(); virtual void vfn_0xbc_007AEDD0(); virtual void vfn_0xc0_007AEDD0();
 	virtual void vfn_0xc4_007AEDD0(); virtual void vfn_0xc8_007AEDD0(); virtual void vfn_0xcc_007AEDD0(); virtual void vfn_0xd0_007AEDD0(); virtual void vfn_0xd4_007AEDD0(); virtual void vfn_0xd8_007AEDD0();
 	virtual void vfn_0xdc_007AEDD0();
-	virtual void MoveTo(int x, int y);                                 // +0xe0
+	virtual void GZWinMoveTo(int x, int y);                                 // +0xe0
 	virtual void vfn_0xe4_007AEDD0(); virtual void vfn_0xe8_007AEDD0(); virtual void vfn_0xec_007AEDD0(); virtual void vfn_0xf0_007AEDD0(); virtual void vfn_0xf4_007AEDD0(); virtual void vfn_0xf8_007AEDD0();
 	virtual void vfn_0xfc_007AEDD0(); virtual void vfn_0x100_007AEDD0(); virtual void vfn_0x104_007AEDD0(); virtual void vfn_0x108_007AEDD0(); virtual void vfn_0x10c_007AEDD0();
 	virtual void SetFlag(uint32_t flag, bool value);                   // +0x110
@@ -235,7 +235,7 @@ public:
 	virtual void vfn_0x18_007AEDD0(); virtual void vfn_0x1c_007AEDD0(); virtual void vfn_0x20_007AEDD0(); virtual void vfn_0x24_007AEDD0(); virtual void vfn_0x28_007AEDD0();
 	virtual cISC4RegionalCity_007AEDD0 *GetCity(int x, int z);                  // +0x2c
 	virtual void vfn_0x30_007AEDD0(); virtual void vfn_0x34_007AEDD0();
-	virtual void RemoveCity(cISC4RegionalCity_007AEDD0 **city);                 // +0x38
+	virtual void DeleteCity(cISC4RegionalCity_007AEDD0 **city);                 // +0x38
 };
 class cISC4RegionManager_007AEDD0
 {
@@ -265,18 +265,18 @@ public:
 	virtual void vfn_0x00_007AEDD0(); virtual void vfn_0x04_007AEDD0(); virtual void vfn_0x08_007AEDD0(); virtual void vfn_0x0c_007AEDD0(); virtual void vfn_0x10_007AEDD0(); virtual void vfn_0x14_007AEDD0();
 	virtual void OpenCity(int city);                                   // +0x18
 	virtual void vfn_0x1c_007AEDD0(); virtual void vfn_0x20_007AEDD0(); virtual void vfn_0x24_007AEDD0(); virtual void vfn_0x28_007AEDD0(); virtual void vfn_0x2c_007AEDD0();
-	virtual void SetCityState(int state);                              // +0x30
+	virtual void RequestGoToRegionView(int state);                              // +0x30
 	virtual void vfn_0x34_007AEDD0();
 	virtual void CloseCity();                                          // +0x38
 	virtual void SaveCity(const cRZString &name, int flags);           // +0x3c
 	virtual void vfn_0x40_007AEDD0(); virtual void vfn_0x44_007AEDD0(); virtual void vfn_0x48_007AEDD0(); virtual void vfn_0x4c_007AEDD0(); virtual void vfn_0x50_007AEDD0(); virtual void vfn_0x54_007AEDD0();
 	virtual void vfn_0x58_007AEDD0(); virtual void vfn_0x5c_007AEDD0(); virtual void vfn_0x60_007AEDD0(); virtual void vfn_0x64_007AEDD0(); virtual void vfn_0x68_007AEDD0(); virtual void vfn_0x6c_007AEDD0();
 	virtual void vfn_0x70_007AEDD0(); virtual void vfn_0x74_007AEDD0(); virtual void vfn_0x78_007AEDD0(); virtual void vfn_0x7c_007AEDD0(); virtual void vfn_0x80_007AEDD0(); virtual void vfn_0x84_007AEDD0();
-	virtual cISC4RegionManager_007AEDD0 *GetRegionManager();                    // +0x88
+	virtual cISC4RegionManager_007AEDD0 *GetNation();                    // +0x88
 	virtual void vfn_0x8c_007AEDD0(); virtual void vfn_0x90_007AEDD0();
-	virtual cIRegionCityNamer_007AEDD0 *GetCityNamer();                         // +0x94
+	virtual cIRegionCityNamer_007AEDD0 *GetCity();                         // +0x94
 	virtual void vfn_0x98_007AEDD0();
-	virtual cSC4City_007AEDD0 *GetCity();                                       // +0x9c
+	virtual cSC4City_007AEDD0 *GetNewCitySpecification();                                       // +0x9c
 };
 
 class cIGZGraphicSystem
@@ -321,7 +321,7 @@ private:
 #pragma code_seg(".text$007AEDD0")
 void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
 {
-	cISC4Region_007AEDD0 *region = DAT_00b43c94_007AEDD0->GetRegionManager()->GetRegion(mRegionID);
+	cISC4Region_007AEDD0 *region = DAT_00b43c94_007AEDD0->GetNation()->GetRegion(mRegionID);
 	cRZString path;
 	bool selected = false;
 	cRZAutoRefCount<cSC4WinLoadHeightField_007AEDD0> dialog_007AEDD0(new cSC4WinLoadHeightField_007AEDD0);
@@ -332,7 +332,7 @@ void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
 	{
 		int x = (parent->GetW() - dialog_007AEDD0->GetW()) / 2;
 		int y = (parent->GetH() - dialog_007AEDD0->GetH()) / 2;
-		dialog_007AEDD0->MoveTo(x, y);
+		dialog_007AEDD0->GZWinMoveTo(x, y);
 	}
 	DAT_00b43ce0_007AEDD0->ModalAdd(dialog_007AEDD0, true);
 	if (mWindow->ModalDo(dialog_007AEDD0))
@@ -358,7 +358,7 @@ void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
 			bitmap = file.buffer;
 			cRZAutoRefCount<cIGZUnknown> lock(DAT_00b43cd0_007AEDD0);
 			cISC4App_007AEDD0 *app = DAT_00b43c94_007AEDD0;
-			const cRZRect *area = bitmap->GetArea();
+			const cRZRect *area = bitmap->GetBufferArea();
 			int width = 0;
 			int height = 0;
 			for (uint32_t i = 0; i < mCities.size(); ++i)
@@ -376,7 +376,7 @@ void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
 					const sRegionCityInfo_007AEDD0 &info = mCities[i];
 					cISC4RegionalCity_007AEDD0 *city = region->GetCity(info.cellX, info.cellZ);
 					if (city)
-						region->RemoveCity(&city);
+						region->DeleteCity(&city);
 				}
 				AddRef();
 				for (int i = 0; i < count; ++i)
@@ -404,20 +404,20 @@ void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
 							}
 							bitmap->Unlock(0x800);
 						}
-						cSC4City_007AEDD0 *city = app->GetCity();
+						cSC4City_007AEDD0 *city = app->GetNewCitySpecification();
 						city->mHeightMap = heightMap;
 						// a value of its own: the original reads the vtable of app after this call
 						int cityFile = GetOrCreateRegionalCity_007AEDD0(&info, true);
 						app->OpenCity(cityFile);
 						city->mHeightMap = 0;
 						cRZString name;
-						app->GetCityNamer()->GetSaveName(name);
+						app->GetCity()->GetSaveName(name);
 						app->SaveCity(name, 0);
 						app->CloseCity();
 					}
 				}
 				Release();
-				app->SetCityState(0);
+				app->RequestGoToRegionView(0);
 			}
 			else
 			{

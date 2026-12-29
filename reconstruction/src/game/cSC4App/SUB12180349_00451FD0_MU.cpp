@@ -102,7 +102,7 @@ public:
 	virtual uint32_t Release();
 	virtual void vfn_0x0c_00451FD0();
 	virtual void vfn_0x10_00451FD0();
-	virtual void RegisterLanguage(int language);   // +0x14
+	virtual void AddAvailableLanguage(int language);   // +0x14
 	virtual void vfn_0x18_00451FD0();
 	virtual void vfn_0x1c_00451FD0();
 	virtual void vfn_0x20_00451FD0();
@@ -141,12 +141,12 @@ void cSC4App_00451FD0::FindAndRegisterAllAvailableLanguages()
 			languagePath = cRZString(dataDirectory + directoryName + '\\');
 			pattern = cRZString(languagePath + "*.str*");
 			if (RZDirectoryExists_00451FD0(pattern))
-				languageManager->RegisterLanguage(language);
+				languageManager->AddAvailableLanguage(language);
 			else
 			{
 				pattern = cRZString(languagePath + "*.dat");
 				if (RZDirectoryExists_00451FD0(pattern))
-					languageManager->RegisterLanguage(language);
+					languageManager->AddAvailableLanguage(language);
 			}
 		}
 	}

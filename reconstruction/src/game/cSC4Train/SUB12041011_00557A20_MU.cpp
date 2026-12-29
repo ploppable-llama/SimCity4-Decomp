@@ -90,10 +90,10 @@ struct Train_00557A20 {
   V16 V4 V4 V4 V1 V1 virtual void SetFlag(uint, int);
   V64 V64 V16 V16 V4 virtual void SetX_00557A20(int);
   char FUN_00556f80_00557A20();
-  char FUN_00557a20();
+  char Init();
 };
 #pragma code_seg(".text$00557A20")
-char Train_00557A20::FUN_00557a20()
+char Train_00557A20::Init()
 {
     Sub_00557A20* s = (Sub_00557A20*)((char*)this + 4);
     char ok = 1;

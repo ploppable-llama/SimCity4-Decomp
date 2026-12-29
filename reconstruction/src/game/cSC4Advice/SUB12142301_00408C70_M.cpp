@@ -374,7 +374,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_00408c70(int *param_1, int _edx, int param_2);
+undefined4 __fastcall Init_00408C70(int *param_1, int _edx, int param_2);
 /* WARNING: Removing unreachable block (ram,0x0040fa70) */ /* WARNING: Removing unreachable block (ram,0x0040fa98) */ uint __fastcall FUN_0040fa10(int param_1);
 /* WARNING: Removing unreachable block (ram,0x00410a45) */ undefined4 __fastcall FUN_00410100(int *param_1, int _edx, int param_2);
 void  FUN_00415480(...);
@@ -383,7 +383,7 @@ void  FUN_004166b0(...);
 /* WARNING: Removing unreachable block (ram,0x00416e2f) */ /* WARNING: Removing unreachable block (ram,0x00416ca1) */ undefined4 __fastcall FUN_004169e0(int param_1, int _edx, int *param_2);
 char  FUN_00417af0(int *param_1, int *param_2);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ void  FUN_00421030(...);
-/* WARNING: Removing unreachable block (ram,0x00423f58) */ /* WARNING: Removing unreachable block (ram,0x00423f31) */ /* WARNING: Removing unreachable block (ram,0x00423f7f) */ /* WARNING: Removing unreachable block (ram,0x00423fa6) */ void __fastcall FUN_00423e20(int param_1);
+/* WARNING: Removing unreachable block (ram,0x00423f58) */ /* WARNING: Removing unreachable block (ram,0x00423f31) */ /* WARNING: Removing unreachable block (ram,0x00423f7f) */ /* WARNING: Removing unreachable block (ram,0x00423fa6) */ void __fastcall UpdateSituationFields_00423E20(int param_1);
 /* WARNING: Removing unreachable block (ram,0x00428470) */ /* WARNING: Removing unreachable block (ram,0x004282fd) */ /* WARNING: Removing unreachable block (ram,0x00428314) */ /* WARNING: Removing unreachable block (ram,0x00428303) */ /* WARNING: Removing unreachable block (ram,0x00428316) */ /* WARNING: Removing unreachable block (ram,0x00428490) */ void __fastcall FUN_00427770(int param_1, int _edx, int param_2, uint param_3, uint param_4, char param_5);
 void __fastcall FUN_0042aa40(int param_1);
 /* WARNING: Removing unreachable block (ram,0x0042beab) */ /* WARNING: Removing unreachable block (ram,0x0042beb7) */ /* WARNING: Removing unreachable block (ram,0x0042bec0) */ undefined4 __fastcall FUN_0042bdb0(int *param_1);
@@ -589,7 +589,7 @@ char __cdecl ABI_005fb6a0(int,int,int);
 struct TC_00427640_1 { void FUN_00427640(int); };
 struct TC_00408a70_3 { __int64 FUN_00408a70(int,int,int); };
 struct TC_004467a0_1 { void FUN_004467a0(int); };
-struct TS_00408C70 { char FUN_00408c70(int param_2); };
+struct cSC4Advice_00408C70 { char Init(int param_2); };
 #define param_1 ((int *)this)
 #pragma code_seg(".text$00408C70")
 extern undefined DAT_00a80a48;
@@ -625,7 +625,7 @@ struct GM408O {
   int FUN_004079f0(const void *);
   void FUN_004085a0();
 };
-char TS_00408C70::FUN_00408c70(int param_2)
+char cSC4Advice_00408C70::Init(int param_2)
 {
   GM408O obj;
   GM408S s0, s1, s2, s3, s4;

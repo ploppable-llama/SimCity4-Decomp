@@ -156,7 +156,7 @@ class cIGZBuffer
 {
 public:
 	SLOT4_007EC980(0x0) SLOT4_007EC980(0x1) SLOT4_007EC980(0x2) SLOT4_007EC980(0x3) SLOT4_007EC980(0x4) SLOT_007EC980(0x50) SLOT_007EC980(0x54) SLOT_007EC980(0x58)
-	virtual void SetTransparentColor(uint32_t color);      // +0x5c
+	virtual void SetTransparency(uint32_t color);      // +0x5c
 };
 class cSLBuffer_007EC980   // (layout as in the integrated constructor at 0x00602B00)
 {
@@ -260,7 +260,7 @@ void cSC4View3DWin_007EC980::AddAutomataToItemList(cISC4AutomataCollection_007EC
 				cIGZBuffer *buffer = image.buffer;
 				if (buffer)
 				{
-					buffer->SetTransparentColor(MakeFillColor_007EC980(0xff, 0, 0xff));
+					buffer->SetTransparency(MakeFillColor_007EC980(0xff, 0, 0xff));
 					item->SetImage(buffer);
 				}
 				uint32_t order = 0;

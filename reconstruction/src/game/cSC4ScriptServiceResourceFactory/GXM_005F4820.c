@@ -254,7 +254,7 @@ undefined1  FUN_005f4700(int param_1);
 undefined4 __fastcall FUN_005f47c0(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4 * __fastcall FUN_005f4820(undefined4 *param_1, int _edx, byte param_2);
 void __fastcall FUN_005f4860(undefined4 *param_1);
-void __fastcall FUN_005f4a90(int param_1, int _edx, uint param_2);
+void __fastcall SetAllFlags_005F4A90(int param_1, int _edx, uint param_2);
 void __fastcall FUN_005f4ba0(int *param_1, int _edx, byte param_2);
 bool __fastcall FUN_005f5080(int param_1, int _edx, int *param_2);
 bool __fastcall FUN_005f50f0(int param_1, int _edx, int *param_2);
@@ -266,13 +266,13 @@ undefined4 * __fastcall FUN_005f5d20(undefined4 *param_1, int _edx, byte param_2
 void __fastcall FUN_005f5d80(int param_1);
 void __fastcall FUN_005f5ef0(int param_1);
 void __fastcall FUN_005f5fb0(int param_1);
-undefined4 __fastcall FUN_005f73a0(int *param_1);
+undefined4 __fastcall Init_005F73A0(int *param_1);
 void __fastcall FUN_005f7aa0(int param_1, int _edx, undefined4 *param_2);
 void __fastcall FUN_005f7b50(int param_1, int _edx, float param_2, float param_3, float param_4);
 bool __fastcall FUN_005f7e50(int param_1, int _edx, int *param_2);
 /* WARNING: Removing unreachable block (ram,0x005f7f94) */ /* WARNING: Removing unreachable block (ram,0x005f7fa7) */ /* WARNING: Removing unreachable block (ram,0x005f7fb6) */ /* WARNING: Removing unreachable block (ram,0x005f7fbf) */ undefined4 __fastcall FUN_005f7f40(int *param_1);
 void __fastcall FUN_005f8030(int param_1, int _edx, int *param_2);
-void __fastcall FUN_005f8170(int param_1, int _edx, char param_2);
+void __fastcall SetDynamic_005F8170(int param_1, int _edx, char param_2);
 void __fastcall FUN_005f8190(int param_1);
 void __fastcall FUN_005f81f0(int param_1, int _edx, uint param_2);
 void __fastcall FUN_005f82e0(int param_1, int _edx, undefined4 param_2);
@@ -285,10 +285,10 @@ uint FUN_005e8b90();
 uint FUN_005e8c40();
 uint FUN_005ec940();
 uint FUN_005ece90();
-uint FUN_005ecfb0();
+uint DoMessage_005ECFB0();
 uint FUN_005ede00();
 uint FUN_005ee050();
-uint FUN_005ef360();
+uint Read_005EF360();
 uint FUN_005f2dd0();
 uint FUN_005f30a0();
 uint FUN_005f3100();
@@ -476,7 +476,7 @@ undefined4 * __fastcall FUN_005f4820(undefined4 *param_1, int _edx, byte param_2
 
 /* mac: cSC4TextDecalOccupant::SetDynamic (mac 004c7778, fp) */
 #pragma code_seg(".text$005F8170")
-void __fastcall FUN_005f8170(int param_1, int _edx, char param_2)
+void __fastcall SetDynamic_005F8170(int param_1, int _edx, char param_2)
 {
   if (*(char *)(param_1 + 0x8c) != param_2) {
     *(char *)(param_1 + 0x8c) = param_2;

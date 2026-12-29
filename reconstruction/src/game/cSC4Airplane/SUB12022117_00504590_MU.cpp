@@ -86,9 +86,9 @@ extern IOcc_00504590* g_b43d08_00504590;
 extern int g_b21c84_00504590;
 extern Vec3_00504590 g_b09a04_00504590;
 struct cSC4Airplane_00504590 {
-    V16 V4 V4 V1 virtual void SetAnim_00504590(int);
-    V4 V1 V1 virtual float Prog_00504590(); virtual void S33(float, int);
-    V16 V1 V1 virtual void Set(int, int, float, int, int, int, int); virtual void Next_00504590();
+    V16 V4 V4 V1 virtual void SetDispatchState_00504590(int);
+    V4 V1 V1 virtual float GetOpacity_00504590(); virtual void S33(float, int);
+    V16 V1 V1 virtual void Set(int, int, float, int, int, int, int); virtual void PopState_00504590();
     V4 V1 virtual int State();
     char pad_0xad[0x3c]; Vec3_00504590 m40; Vec3_00504590 m4c; char pad_u1[0x194]; int m1ec; char pad_u2[0x38]; bool m228; char pad_u3[3]; float m22c; int m230;
     Vec3_00504590 m234; char pad_u4[0xf4]; int m334; Vec3_00504590 m338; char pad_u5[8]; Vec3_00504590 m34c;
@@ -110,7 +110,7 @@ void cSC4Airplane_00504590::AI_PursueGoal(float dt)
         {
             if (m230 > 0)
             {
-                SetAnim_00504590(3);
+                SetDispatchState_00504590(3);
                 Set(0x35, 0, -1.0f, 0, 0, 0, 0);
                 Set(0x33, 0, -1.0f, 0, 0, 0, 0);
                 return;
@@ -120,12 +120,12 @@ void cSC4Airplane_00504590::AI_PursueGoal(float dt)
         if (m230 <= 0)
         {
             a4:
-            SetAnim_00504590(4);
+            SetDispatchState_00504590(4);
             Set(0x32, 0, -1.0f, 0, 0, 0, 0);
             return;
         }
-        Next_00504590();
-        SetAnim_00504590(3);
+        PopState_00504590();
+        SetDispatchState_00504590(3);
         Set(0x32, 0, -1.0f, 0, 0, 0, 0);
         Set(0x35, 0, -1.0f, 0, 0, 0, 0);
         Set(0x33, 0, -1.0f, 0, 0, 0, 0);
@@ -137,12 +137,12 @@ void cSC4Airplane_00504590::AI_PursueGoal(float dt)
             if (((float)fabs(q->x - g_b09a04_00504590.x) < 0.0001f && (float)fabs(q->y - g_b09a04_00504590.y) < 0.0001f && (float)fabs(q->z - g_b09a04_00504590.z) < 0.0001f)
             || AI_GotoDestination_00504590(q, dt))
             {
-                Next_00504590();
+                PopState_00504590();
             }
             return;
         }
         case 0x35:
-        SetAnim_00504590(5);
+        SetDispatchState_00504590(5);
         if (!m228)
         {
             m228 = true;
@@ -152,22 +152,22 @@ void cSC4Airplane_00504590::AI_PursueGoal(float dt)
         if (m22c <= 0.0f)
         {
             m228 = false;
-            Next_00504590();
+            PopState_00504590();
         }
         return;
         case 0x32:
         if (m334 != 4 && m334 != 0)
         {
-            SetAnim_00504590(6);
+            SetDispatchState_00504590(6);
         }
         if (AI_Land_00504590(dt))
         {
-            SetAnim_00504590(0);
-            Next_00504590();
+            SetDispatchState_00504590(0);
+            PopState_00504590();
         }
         return;
         default:
-        Next_00504590();
+        PopState_00504590();
         case 0:
         if (m1ec > 1)
         {
@@ -184,7 +184,7 @@ void cSC4Airplane_00504590::AI_PursueGoal(float dt)
             int a = g->Cell(&m40);
             if (a != g->Cell(&m34c))
             {
-                float t = Prog_00504590();
+                float t = GetOpacity_00504590();
                 if (t == 0.0f)
                 {
                     m40 = m34c;

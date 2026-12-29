@@ -18,10 +18,10 @@ public:
 	virtual void vfn_0x2c_0080A910();
 	virtual void vfn_0x30_0080A910();
 	virtual void vfn_0x34_0080A910();
-	virtual void GetInfo(cBufferInfo_0080A910 *info);   // +0x38
+	virtual void GetColorType(cBufferInfo_0080A910 *info);   // +0x38
 	virtual void vfn_0x3c_0080A910();
 	virtual void vfn_0x40_0080A910();
-	virtual int GetFormat();                   // +0x44
+	virtual int GetBytesPerPixel();                   // +0x44
 	virtual void vfn_0x48_0080A910();
 	virtual void vfn_0x4c_0080A910();
 	virtual void vfn_0x50_0080A910();
@@ -38,8 +38,8 @@ public:
 	virtual void vfn_0x7c_0080A910();
 	virtual void vfn_0x80_0080A910();
 	virtual void vfn_0x84_0080A910();
-	virtual unsigned int *Data();              // +0x88
-	virtual unsigned int Pitch();              // +0x8c, in bytes
+	virtual unsigned int *GetColorSurfaceBits();              // +0x88
+	virtual unsigned int GetColorSurfaceStride();              // +0x8c, in bytes
 };
 struct cTextureDescription_0080A910
 {
@@ -69,15 +69,15 @@ bool CreateCompressedTextureFromTextBuffer_0080A910(cIGZBuffer *buffer, int argu
 	cBufferInfo_0080A910 info;
 	info.format = 3;
 	info.depth = 0x10;
-	buffer->GetInfo(&info);
+	buffer->GetColorType(&info);
 	if (info.format == 9 && !(buffer->Width() & 3) && !(buffer->Height() & 3) && buffer->Lock(0x8040))
 	{
 		int columns = buffer->Width() >> 2;
 		int rows = buffer->Height() >> 2;
 		unsigned short *block = new unsigned short[rows * columns * 8];
 		unsigned short *blocks = block;
-		unsigned int *pixels = buffer->Data();
-		int pitch = buffer->Pitch() >> 2;
+		unsigned int *pixels = buffer->GetColorSurfaceBits();
+		int pitch = buffer->GetColorSurfaceStride() >> 2;
 		for (int row = 0; row < rows; row++)
 		{
 			for (int column = 0; column < columns; column++)
@@ -108,8 +108,8 @@ bool CreateCompressedTextureFromTextBuffer_0080A910(cIGZBuffer *buffer, int argu
 		}
 		buffer->Width();
 		buffer->Height();
-		buffer->Pitch();
-		buffer->GetFormat();
+		buffer->GetColorSurfaceStride();
+		buffer->GetBytesPerPixel();
 		cTextureDescription_0080A910 description;
 		description.type = 1;
 		description.levelCount = 1;

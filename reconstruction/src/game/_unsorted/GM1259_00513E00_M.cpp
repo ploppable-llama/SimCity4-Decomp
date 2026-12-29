@@ -256,7 +256,7 @@ undefined4 * __fastcall FUN_00510fa0(undefined4 *arg1, int _edx, undefined4 *arg
 undefined4 __fastcall FUN_005110a0(int *arg1);
 undefined1 __fastcall FUN_00511260(int *arg1, int _edx, undefined4 arg2, float arg3, int *arg4, char arg5);
 void  FUN_00511900(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_00511a90(int *arg1);
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall GetDebugFlagsText_00511A90(int *arg1);
 void __fastcall FUN_00512030(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_005121a0(int arg1);
 undefined4 * __fastcall FUN_005125e0(undefined4 *arg1);
@@ -266,7 +266,7 @@ void  FUN_00512940(int *arg1, int arg2, uint arg3);
 void __fastcall FUN_00512b60(uint *arg1, int _edx, uint arg2, undefined4 arg3, undefined4 arg4, uint arg5, char arg6);
 void __fastcall FUN_005137d0(int arg1, int _edx, undefined4 arg2);
 int * __fastcall FUN_00513810(int *arg1, int _edx, int *arg2);
-undefined4  FUN_00513910(...);
+undefined4  StaticInit_00513910(...);
 void  FUN_00513a60(undefined4 arg1);
 /* WARNING: Removing unreachable block (ram,0x00513d12) */ char __fastcall FUN_00513c40(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_00513e00(int arg1);

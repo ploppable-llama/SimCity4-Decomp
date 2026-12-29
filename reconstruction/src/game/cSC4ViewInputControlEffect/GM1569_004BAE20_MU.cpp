@@ -80,7 +80,7 @@ int FUN_004bdc60_004BAE20(...);
 undefined4 __fastcall FUN_004bdce0_004BAE20(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_004bdd80_004BAE20(...);
 int FUN_00414250_004BAE20(...);
-int FUN_004bac30_004BAE20(...);
+int Shutdown_004BAC30_004BAE20(...);
 int FUN_004bbf00_004BAE20(...);
 int FUN_004bd320_004BAE20(...);
 int FUN_004bd6b0_004BAE20(...);

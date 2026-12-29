@@ -6,7 +6,7 @@ public:
     virtual unsigned Release();
     virtual bool Flush();
     virtual bool SetSint8_006BA900(char);
-    virtual bool SetBool(bool);
+    virtual bool SetUint8(bool);
     virtual bool SetSint16_006BA900(short);
     virtual bool SetUint16(unsigned short);
     virtual bool SetSint32(long);
@@ -70,7 +70,7 @@ bool cSC4FloraSimulator6BA_006BA900::Write(cIGZOStream_006BA900 &s)
             unsigned dy = y - g2->y0;
             if (dx < g2->w && dy < g2->h)
                 r = (g2->rows[dx][dy >> 5] & (1 << (dy & 0x1f))) != 0;
-            s.SetBool(r != 0);
+            s.SetUint8(r != 0);
         }
     s.SetSint32(v18);
     s.SetSint32(v14);

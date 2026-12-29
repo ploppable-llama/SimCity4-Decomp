@@ -85,11 +85,11 @@ public:
 	virtual unsigned int Release();   // +0x08
 	virtual bool Start(int transition);   // +0x0C
 	virtual bool Stop(int transition);   // +0x10
-	virtual bool IsRunning();   // +0x14
+	virtual bool IsStarted();   // +0x14
 	virtual void vfn_0x18_00549A50(); virtual void vfn_0x1C_00549A50();
-	virtual void SetTransform(const cS3DTransform_00549A50 &transform);   // +0x20
+	virtual void SetSourceTransform(const cS3DTransform_00549A50 &transform);   // +0x20
 	virtual void vfn_0x24_00549A50(); virtual void vfn_0x28_00549A50();
-	virtual void SetParameter(int parameter, const cS3DVector3_00549A50 *values, int count);   // +0x2C
+	virtual void SetVectorParams(int parameter, const cS3DVector3_00549A50 *values, int count);   // +0x2C
 };
 class cISC4EffectsManager_00549A50
 {
@@ -223,7 +223,7 @@ public:
 	virtual void vfn_0x58_00549A50(); virtual void vfn_0x5C_00549A50(); virtual void vfn_0x60_00549A50(); virtual void vfn_0x64_00549A50();
 	virtual void vfn_0x68_00549A50(); virtual void vfn_0x6C_00549A50(); virtual void vfn_0x70_00549A50(); virtual void vfn_0x74_00549A50();
 	virtual void vfn_0x78_00549A50();
-	virtual bool GetFlag(int flag);   // +0x7C
+	virtual bool CheckAutomataFlag(int flag);   // +0x7C
 };
 class cSC4SimFireCrew_00549A50 : public cSC4PedestrianBase_00549A50, public cSC4OccupantPart_00549A50
 {
@@ -275,7 +275,7 @@ bool cSC4SimFireCrew_00549A50::DoAnimationTick(unsigned int time, float elapsed)
 	bool result = DoBaseAnimationTick_00549A50(time, elapsed);
 	cRZAutoRefCount<cIGZUnknownLike_00549A50> holder_00549A50(gCity_00549A50->vfn_0xA0());
 	bool spraying = mTruck->GetFlag(0x10) != 0;
-	if (!GetFlag(1) && (spraying || mTruck->GetState() == 5))
+	if (!CheckAutomataFlag(1) && (spraying || mTruck->GetState() == 5))
 	{
 		cISC4FireTarget_00549A50 *oldFireTarget = mFireTarget;
 		cISC4FireTarget_00549A50 *oldRiotTarget = mRiotTarget;
@@ -284,12 +284,12 @@ bool cSC4SimFireCrew_00549A50::DoAnimationTick(unsigned int time, float elapsed)
 		bool hasTarget = UpdateTargets_00549A50(hasStreamTarget ? &streamTarget_00549A50 : 0);
 		if (!hasStreamTarget && (!hasTarget || spraying))
 		{
-			if (mStreamEffect && mStreamEffect->IsRunning())
+			if (mStreamEffect && mStreamEffect->IsStarted())
 			{
 				mStreamEffect->Stop(1);
 				mStreamTime = 0.0f;
 			}
-			if (mSplashEffect && mSplashEffect->IsRunning())
+			if (mSplashEffect && mSplashEffect->IsStarted())
 				mSplashEffect->Stop(1);
 			if (field_0x2A0 > 0 && !mTriggerSent)
 			{
@@ -347,7 +347,7 @@ bool cSC4SimFireCrew_00549A50::DoAnimationTick(unsigned int time, float elapsed)
 			if (mStreamEffect)
 			{
 				nozzle.SetScale((target - nozzle.position).Length() * 0.25f);
-				mStreamEffect->SetTransform(nozzle);
+				mStreamEffect->SetSourceTransform(nozzle);
 				if (mStreamType == 2)
 				{
 					cS3DVector3_00549A50 sprayTarget_00549A50(gInvalidCoordinate_00549A50);
@@ -366,21 +366,21 @@ bool cSC4SimFireCrew_00549A50::DoAnimationTick(unsigned int time, float elapsed)
 					target += offset;
 				}
 				AdjustStreamTarget_00549A50(&target);
-				mStreamEffect->SetParameter(5, &target, 1);
+				mStreamEffect->SetVectorParams(5, &target, 1);
 				if (mSplashEffect)
 				{
 					cS3DTransform_00549A50 splash;
 					splash.SetPosition(target);
-					mSplashEffect->SetTransform(splash);
+					mSplashEffect->SetSourceTransform(splash);
 				}
-				if (!mStreamEffect->IsRunning())
+				if (!mStreamEffect->IsStarted())
 				{
 					mStreamEffect->Start(0);
 					mStreamTime = 0.0f;
 				}
 				else
 					mStreamTime += elapsed * 0.001f;
-				if (mSplashEffect && mStreamTime >= 0.8f && !mSplashEffect->IsRunning())
+				if (mSplashEffect && mStreamTime >= 0.8f && !mSplashEffect->IsStarted())
 					mSplashEffect->Start(0);
 			}
 		}
@@ -388,12 +388,12 @@ bool cSC4SimFireCrew_00549A50::DoAnimationTick(unsigned int time, float elapsed)
 	else
 	{
 		SendTrigger_00549A50(0x8a0f3f7b, mTruck, kTriggerValues_00549A50[mStreamType], 0, 0, 0);
-		if (mStreamEffect && mStreamEffect->IsRunning())
+		if (mStreamEffect && mStreamEffect->IsStarted())
 			mStreamEffect->Stop(1);
-		if (mSplashEffect && mSplashEffect->IsRunning())
+		if (mSplashEffect && mSplashEffect->IsStarted())
 			mSplashEffect->Stop(1);
 	}
-	if (!GetFlag(1) && mTruck->GetState() == 1 && !mModels.empty())
+	if (!CheckAutomataFlag(1) && mTruck->GetState() == 1 && !mModels.empty())
 	{
 		cS3DModelInstance_00549A50 *model = mModels[0];
 		int lastFrame = model->GetAnimationFrameCount() - 1;

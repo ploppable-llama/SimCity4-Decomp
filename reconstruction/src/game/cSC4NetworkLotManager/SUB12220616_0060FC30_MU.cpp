@@ -34,7 +34,7 @@ class cISC4Lot_0060FC30 : public cIGZUnknown                  // iid 0xE818FCED
 {
 public:
 	SLOT_0060FC30(c) SLOT4_0060FC30(1) SLOT4_0060FC30(2) SLOT_0060FC30(30) SLOT_0060FC30(34)
-	virtual void GetArea(cRZRect &area);              // +0x38
+	virtual void GetBoundingRect(cRZRect &area);              // +0x38
 };
 class cIGZMessage2Standard_0060FC30 : public cIGZUnknown
 {
@@ -57,8 +57,8 @@ public:
 	SLOT4_0060FC30(0) SLOT4_0060FC30(1) SLOT4_0060FC30(2) SLOT4_0060FC30(3) SLOT4_0060FC30(4) SLOT4_0060FC30(5) SLOT4_0060FC30(6) SLOT4_0060FC30(7) SLOT4_0060FC30(8) SLOT4_0060FC30(9) SLOT4_0060FC30(a) SLOT4_0060FC30(b)
 	SLOT4_0060FC30(c) SLOT4_0060FC30(d) SLOT4_0060FC30(e) SLOT4_0060FC30(f) SLOT4_0060FC30(10) SLOT4_0060FC30(11) SLOT4_0060FC30(12) SLOT4_0060FC30(13) SLOT4_0060FC30(14) SLOT4_0060FC30(15) SLOT4_0060FC30(16)
 	SLOT_0060FC30(170)
-	virtual int GetCellCountX();                      // +0x174
-	virtual int GetCellCountZ();                      // +0x178
+	virtual int CellCountX();                      // +0x174
+	virtual int CellCountZ();                      // +0x178
 	virtual bool PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
 };
 extern cISC4City_0060FC30 *gCity_0060FC30;                             // 0xB43CEC
@@ -188,8 +188,8 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard_0060FC30 *me
 			iterator.SetArea(area.left, area.top, area.right, area.bottom);
 			iterator.Start(area.left, area.top);
 			cISC4City_0060FC30 *city = gCity_0060FC30;
-			int cellCountX = city->GetCellCountX();
-			int cellCountZ = city->GetCellCountZ();
+			int cellCountX = city->CellCountX();
+			int cellCountZ = city->CellCountZ();
 			int x, z;
 			while (iterator.GetNext(x, z))
 			{
@@ -216,13 +216,13 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard_0060FC30 *me
 			if (message->GetIGZUnknown()->QueryInterface(0xE818FCED, (void **)&lot))
 			{
 				cRZRect area;
-				lot->GetArea(area);
+				lot->GetBoundingRect(area);
 				area.Grow();
 				cBoundaryIterator_0060FC30 iterator;
 				iterator.SetArea(area.left, area.top, area.right, area.bottom);
 				cISC4City_0060FC30 *city = gCity_0060FC30;
-				int cellCountX = city->GetCellCountX();
-				int cellCountZ = city->GetCellCountZ();
+				int cellCountX = city->CellCountX();
+				int cellCountZ = city->CellCountZ();
 				int x, z;
 				while (iterator.GetNext(x, z))
 				{

@@ -130,7 +130,7 @@ public:
 	virtual void vfn_0x0c_007B13C0();
 	virtual bool Shutdown();                                           // +0x10
 	virtual void vfn_0x14_007B13C0(); virtual void vfn_0x18_007B13C0(); virtual void vfn_0x1c_007B13C0(); virtual void vfn_0x20_007B13C0(); virtual void vfn_0x24_007B13C0(); virtual void vfn_0x28_007B13C0(); virtual void vfn_0x2c_007B13C0();
-	virtual const cRZRect *GetArea();                                  // +0x30
+	virtual const cRZRect *GetBufferArea();                                  // +0x30
 };
 class cISC4RegionalCity_007B13C0
 {
@@ -276,10 +276,10 @@ void cSC4WinRegionScreen_007B13C0::PutCitiesInView()
 				bool loaded = LoadCityImages_007B13C0(path, Out_007B13C0(city.dayImage), Out_007B13C0(city.dayMask), Out_007B13C0(city.overlayImage), Out_007B13C0(city.overlayMask));
 				if (loaded)
 				{
-					if (city.dayImage && city.dayMask && city.dayImage->GetArea()->GetSize() != city.dayMask->GetArea()->GetSize())
+					if (city.dayImage && city.dayMask && city.dayImage->GetBufferArea()->GetSize() != city.dayMask->GetBufferArea()->GetSize())
 						loaded = false;
 					if (city.dayImage && city.overlayImage && city.overlayMask
-						&& (city.overlayImage->GetArea()->GetSize() != city.overlayMask->GetArea()->GetSize() || city.overlayImage->GetArea()->GetSize() != city.dayImage->GetArea()->GetSize()))
+						&& (city.overlayImage->GetBufferArea()->GetSize() != city.overlayMask->GetBufferArea()->GetSize() || city.overlayImage->GetBufferArea()->GetSize() != city.dayImage->GetBufferArea()->GetSize()))
 					{
 						city.overlayMask = 0;
 						city.overlayImage = 0;

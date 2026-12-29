@@ -62,8 +62,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *gListAllocService;   // 0xB207E0
@@ -93,8 +93,8 @@ public:
 		}
 		return gListAllocService;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -181,7 +181,7 @@ struct cISC4App
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual cIGZApp *AsApp();                   // +0x88
+	virtual cIGZApp *GetNation();                   // +0x88
 };
 extern cISC4App *DAT_00b43c94;
 
@@ -205,7 +205,7 @@ public:
 #pragma code_seg(".text$004A6330")
 void cSC4Region::LoadCities()
 {
-	cIGZString *userDirectory = DAT_00b43c94->AsApp()->GetUserDirectory();
+	cIGZString *userDirectory = DAT_00b43c94->GetNation()->GetUserDirectory();
 	uint32_t length = userDirectory->Strlen();
 	cRZString path(userDirectory->Data(), length);
 	path.append(*static_cast<std::string *>(&directoryName));

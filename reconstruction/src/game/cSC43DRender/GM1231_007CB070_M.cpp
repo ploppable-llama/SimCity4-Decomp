@@ -47,7 +47,7 @@ undefined4 * __fastcall FUN_007ce170(undefined4 *arg1);
 int FUN_007ce1a0(...);
 void __fastcall FUN_007ce1f0(int *arg1, int _edx, int *arg2);
 int FUN_007ce870(...);
-undefined4 __fastcall FUN_007ce8d0(int arg1, int _edx, uint arg2);
+undefined4 __fastcall GetOptionGroupAutoSetting_007CE8D0(int arg1, int _edx, uint arg2);
 undefined4 __fastcall FUN_007cea80(int arg1, int _edx, int arg2);
 void  FUN_007cec00(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void  FUN_007cec30(int arg1, int arg2, int arg3);

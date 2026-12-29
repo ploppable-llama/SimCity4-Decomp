@@ -54,11 +54,11 @@ public:
 	virtual void vfn_0x60_0061D540() = 0;
 	virtual void vfn_0x64_0061D540() = 0;
 	virtual void vfn_0x68_0061D540() = 0;
-	virtual bool HasModel(cISC4PreBuiltModel_0061D540 *model) = 0;  // +0x6C
+	virtual bool IsModelInserted(cISC4PreBuiltModel_0061D540 *model) = 0;  // +0x6C
 	virtual void vfn_0x70_0061D540() = 0;
 	virtual void vfn_0x74_0061D540() = 0;
 	virtual void vfn_0x78_0061D540() = 0;
-	virtual void UpdateModel(cISC4PreBuiltModel_0061D540 *model, int reason) = 0;  // +0x7C
+	virtual void ChangeModel(cISC4PreBuiltModel_0061D540 *model, int reason) = 0;  // +0x7C
 };
 
 extern cISC43DRender_0061D540 *DAT_00b43dd0_0061D540;
@@ -102,8 +102,8 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061D540::SetTranslucency(bool translu
 			material.mAlpha = 1.0f;
 		}
 		mModel->SetMaterial(material);
-		if (render->HasModel(mModel))
-			render->UpdateModel(mModel, 5);
+		if (render->IsModelInserted(mModel))
+			render->ChangeModel(mModel, 5);
 	}
 	if (mSecondaryModel)
 	{
@@ -120,8 +120,8 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061D540::SetTranslucency(bool translu
 			material.mAlpha = 1.0f;
 		}
 		mSecondaryModel->SetMaterial(material);
-		if (render->HasModel(mSecondaryModel))
-			render->UpdateModel(mSecondaryModel, 5);
+		if (render->IsModelInserted(mSecondaryModel))
+			render->ChangeModel(mSecondaryModel, 5);
 	}
 }
 #pragma code_seg()

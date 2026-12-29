@@ -40,7 +40,7 @@ class cISC4App_007CE260
 public:
 	SLOT4_007CE260(0x0) SLOT4_007CE260(0x1) SLOT4_007CE260(0x2) SLOT4_007CE260(0x3) SLOT4_007CE260(0x4) SLOT4_007CE260(0x5) SLOT4_007CE260(0x6) SLOT4_007CE260(0x7)
 	SLOT4_007CE260(0x8) SLOT_007CE260(0x90) SLOT_007CE260(0x94)
-	virtual cGraphicsOptions_007CE260 *GetGraphicsOptions();                              // +0x98
+	virtual cGraphicsOptions_007CE260 *GetPreferences();                              // +0x98
 };
 extern cISC4App_007CE260 *gSC4App_007CE260;                                                            // 0x00B43C94
 
@@ -71,7 +71,7 @@ void cSC4ConfigRuleManager_007CE260::LogOptions()
 		return;
 	LOG_007CE260(("Options"))
 	LOG_007CE260(("-------"))
-	cGraphicsOptions_007CE260 *options = gSC4App_007CE260->GetGraphicsOptions();
+	cGraphicsOptions_007CE260 *options = gSC4App_007CE260->GetPreferences();
 	if (options)
 	{
 		LOG_007CE260(("Visual Effects       current: %3d recommended: %3d", options->level[0], GetRecommendedLevel_007CE260(0)))

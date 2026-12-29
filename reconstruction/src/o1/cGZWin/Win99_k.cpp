@@ -20,7 +20,7 @@ VS(24, bool, (IQI *))
 VS(23, void, (IQI *))
 struct CW : public IQI { virtual bool QI(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; virtual void v3() = 0; virtual void v4() = 0; virtual bool s5() = 0; };
 struct R4 { int l, t, r, b; void SetLR(int x, int y) { l = x; r = y; } void SetTB(int x, int y) { t = x; b = y; } };
-struct Q : public IQI
+struct cGZWin_0099B774 : public IQI
 {
 	virtual bool QI(uint32_t, void **);
 	virtual uint32_t AddRef() = 0;
@@ -28,11 +28,11 @@ struct Q : public IQI
 	bool QI99B774(uint32_t, void **);
 	bool CDA(CW *);
 	bool f99E2BD(CW *);
-	int Slot058D(R4 *, int);
+	int FitRectToWindow(R4 *, int);
 };
 
 #pragma code_seg(".text$0099B774")
-bool Q::QI99B774(uint32_t iid, void **out)
+bool cGZWin_0099B774::QI99B774(uint32_t iid, void **out)
 {
 	switch (iid)
 	{
@@ -52,7 +52,7 @@ bool Q::QI99B774(uint32_t iid, void **out)
 	return false;
 }
 #pragma code_seg(".text$0099C3DF")
-int Q::Slot058D(R4 *p, int m)
+int cGZWin_0099B774::FitRectToWindow(R4 *p, int m)
 {
 	R4 *rc = &FLD(R4, 0xa8);
 	int w = rc->r - rc->l;

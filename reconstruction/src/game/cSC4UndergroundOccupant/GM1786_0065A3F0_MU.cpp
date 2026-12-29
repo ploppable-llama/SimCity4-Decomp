@@ -8,8 +8,8 @@
 extern bool DAT_00aaab9c_0065A3F0[];
 extern int DAT_00aaaba0_0065A3F0[];
 struct cSC4UndergroundOccupant_0065A3F0 {
-    V4 V4 V1 V1 virtual void SetFlag(int f); virtual void ClearFlag_0065A3F0(int f);
-    V4 V4 V4 virtual unsigned char Rot_0065A3F0(); virtual char Flip_0065A3F0();
+    V4 V4 V1 V1 virtual void SetNetworkFlag(int f); virtual void ClearNetworkFlag_0065A3F0(int f);
+    V4 V4 V4 virtual unsigned char GetRotation_0065A3F0(); virtual char GetFlip_0065A3F0();
     char pad_0xad[0xf8];
     unsigned fc;
     int p100;
@@ -43,8 +43,8 @@ void cSC4UndergroundOccupant_0065A3F0::SetQuadFlipAndTriHide()
         break;
     case 0x800: case 0xa00: case 0xc00: case 0x1400: case 0x1e00:
         {
-            unsigned i = Rot_0065A3F0();
-            char fl = Flip_0065A3F0();
+            unsigned i = GetRotation_0065A3F0();
+            char fl = GetFlip_0065A3F0();
             m248 = DAT_00aaab9c_0065A3F0[i];
             switch (DAT_00aaaba0_0065A3F0[i]) {
             case 1:
@@ -62,8 +62,8 @@ void cSC4UndergroundOccupant_0065A3F0::SetQuadFlipAndTriHide()
         }
         break;
     }
-    if (m248) SetFlag(0x1000000); else ClearFlag_0065A3F0(0x1000000);
-    if (m249) ClearFlag_0065A3F0(0x2000000); else SetFlag(0x2000000);
-    if (m24a) ClearFlag_0065A3F0(0x4000000); else SetFlag(0x4000000);
+    if (m248) SetNetworkFlag(0x1000000); else ClearNetworkFlag_0065A3F0(0x1000000);
+    if (m249) ClearNetworkFlag_0065A3F0(0x2000000); else SetNetworkFlag(0x2000000);
+    if (m24a) ClearNetworkFlag_0065A3F0(0x4000000); else SetNetworkFlag(0x4000000);
 }
 #pragma code_seg()

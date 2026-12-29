@@ -21,8 +21,8 @@ struct cIGZFramework : cIGZUnknown
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006A10F0 : cIGZUnknown
 {
-	virtual void *Alloc(uint32_t size);
-	virtual void Free(void *block);
+	virtual void *Allocate(uint32_t size);
+	virtual void Deallocate(void *block);
 };
 struct AllocHold_006A10F0 { cIGZAllocatorService_006A10F0 *p; ~AllocHold_006A10F0(); };	// 0x411870
 extern cIGZAllocatorService_006A10F0 *gOccupantListAllocService_006A10F0;	// 0xB207E4
@@ -53,8 +53,8 @@ public:
 		}
 		return gOccupantListAllocService_006A10F0;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006A10F0()->Alloc(n * sizeof(T)); }
-	void deallocate(T *block, size_type) { Service_006A10F0()->Free(block); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service_006A10F0()->Allocate(n * sizeof(T)); }
+	void deallocate(T *block, size_type) { Service_006A10F0()->Deallocate(block); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *slot, const T &value) { new (slot) T(value); }
 	void destroy(T *slot) { slot->~T(); }
@@ -176,7 +176,7 @@ struct cISC4OccupantManager_006A10F0 : cIGZUnknown
 	virtual void vfn_0xb4_006A10F0();
 	virtual void vfn_0xb8_006A10F0();
 	virtual void vfn_0xbc_006A10F0();
-	virtual void ReleaseOccupants(OccupantList_006A10F0 *occupants);
+	virtual void ReleaseOccupantList(OccupantList_006A10F0 *occupants);
 };
 struct cISC4City_006A10F0 : cIGZUnknown
 {
@@ -254,7 +254,7 @@ cISC4CrimeSim_006A10F0 *cSC4CrimeSimulator_006A10F0::GetNearestCrimeSim(const cS
 				}
 			}
 		}
-		manager_006A10F0->ReleaseOccupants(&occupants);
+		manager_006A10F0->ReleaseOccupantList(&occupants);
 	}
 	return nearest;
 }

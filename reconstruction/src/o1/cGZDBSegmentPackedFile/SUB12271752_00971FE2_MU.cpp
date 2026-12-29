@@ -490,7 +490,7 @@ public:
 	virtual bool EnableCompressionByGroup(uint32_t group, bool flag) = 0;
 	virtual bool GetRecordCompressed(const cGZPersistResourceKey &key) = 0;
 	virtual void SetRecordCompressed(const cGZPersistResourceKey &key, bool flag, uint32_t size) = 0;
-	virtual uint32_t GetCompressedRecordSize(const cGZPersistResourceKey &key) = 0;
+	virtual uint32_t GetCompressedRecordLength(const cGZPersistResourceKey &key) = 0;
 	virtual bool AllocateSpace(uint32_t &offset, uint32_t size) = 0;
 	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize) = 0;
 	virtual bool ReallocateSpace(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size) = 0;
@@ -552,7 +552,7 @@ public:
 	virtual bool EnableCompressionByGroup(uint32_t group, bool flag);
 	virtual bool GetRecordCompressed(const cGZPersistResourceKey &key);
 	virtual void SetRecordCompressed(const cGZPersistResourceKey &key, bool flag, uint32_t size);
-	virtual uint32_t GetCompressedRecordSize(const cGZPersistResourceKey &key);
+	virtual uint32_t GetCompressedRecordLength(const cGZPersistResourceKey &key);
 	virtual bool AllocateSpace(uint32_t &offset, uint32_t size);
 	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize);
 	virtual bool ReallocateSpace(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size);

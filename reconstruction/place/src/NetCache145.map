@@ -8,7 +8,7 @@ N ?Write@cRZFile@@UAE_NPBXI@Z ?Write@cRZFile@@UAE_NPBXI@Z$F
 N ?Length@cRZFile@@UAEHXZ ?Length@cRZFile@@UAEHXZ$F
 N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
 N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F
-N ?SetString@cRZIniFile@@UAE_NABVcRZString@@00@Z ?SetString@cRZIniFile@@UAE_NABVcRZString@@00@Z$F
+N ?WriteEntry@cRZIniFile@@UAE_NABVcRZString@@00@Z ?SetString@cRZIniFile@@UAE_NABVcRZString@@00@Z$F
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
 R ?fill@_STL@@YAXPAD0ABD@Z

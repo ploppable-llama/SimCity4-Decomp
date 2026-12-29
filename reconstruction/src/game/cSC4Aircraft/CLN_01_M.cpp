@@ -282,8 +282,8 @@ bool G24Tr_00544780_005FFE60::QueryInterface_00544780(unsigned id_00544780, void
 
 #pragma code_seg(".text$0055BF60")
 struct Tg_0055BF60_005FFE60 { virtual void v00_0055BF60(); virtual void v01_0055BF60(); virtual void v02_0055BF60(); virtual void v03_0055BF60(); virtual void v04_0055BF60(); virtual void v05_0055BF60(); virtual void v06_0055BF60(); virtual void v07_0055BF60(); virtual void v08_0055BF60(); virtual void v09_0055BF60(); virtual void v10_0055BF60(); virtual void v11_0055BF60(); virtual void v12_0055BF60(); virtual void v13_0055BF60(); virtual void v14_0055BF60(); virtual void v15_0055BF60(); virtual void v16_0055BF60(); virtual void v17_0055BF60(); virtual void v18_0055BF60(); virtual void v19_0055BF60(); virtual void v20_0055BF60(); virtual void v21_0055BF60(); virtual void v22_0055BF60(); virtual void v23_0055BF60(); virtual void v24_0055BF60(); virtual void v25_0055BF60(); virtual void v26_0055BF60(); virtual void v27_0055BF60(); virtual void v28_0055BF60(); virtual void v29_0055BF60(); virtual void v30_0055BF60(); virtual void v31_0055BF60(); virtual void v32_0055BF60(); virtual void v33_0055BF60(); virtual void v34_0055BF60(); virtual void v35_0055BF60(); virtual void v36_0055BF60(); virtual void v37_0055BF60(); virtual void v38_0055BF60(); virtual void v39_0055BF60(); virtual void v40_0055BF60(); virtual void v41_0055BF60(); virtual void v42_0055BF60(); virtual void Draw_0055BF60(); };
-struct Owner_0055BF60_005FFE60 { void Unknown05_0055BF60(); };
-void Owner_0055BF60_005FFE60::Unknown05_0055BF60() { Tg_0055BF60_005FFE60 *obj = *reinterpret_cast<Tg_0055BF60_005FFE60 **>(0xb43cec); obj->Draw_0055BF60(); }
+struct Owner_0055BF60_005FFE60 { void GetTrafficAutomataManager(); };
+void Owner_0055BF60_005FFE60::GetTrafficAutomataManager() { Tg_0055BF60_005FFE60 *obj = *reinterpret_cast<Tg_0055BF60_005FFE60 **>(0xb43cec); obj->Draw_0055BF60(); }
 
 struct Base_005D6160_005FFE60 { bool F005e89c0_005D6160(unsigned int id_005D6160, void **ppv_005D6160); };
 struct cSC4ToxicOccupant_005D6160_005FFE60 {

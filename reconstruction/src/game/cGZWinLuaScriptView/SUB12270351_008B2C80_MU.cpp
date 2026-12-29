@@ -49,7 +49,7 @@ public:
 	virtual void vfn_0xa0_008B2C80();
 	virtual void vfn_0xa4_008B2C80();
 	virtual void vfn_0xa8_008B2C80();
-	virtual void SelectRow_008B2C80(int a, int row);   // +0xac
+	virtual void SetSelection_008B2C80(int a, int row);   // +0xac
 	virtual void vfn_0xb0_008B2C80();
 	virtual void vfn_0xb4_008B2C80();
 	virtual void vfn_0xb8_008B2C80();

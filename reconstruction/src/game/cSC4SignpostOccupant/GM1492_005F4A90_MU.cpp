@@ -116,10 +116,10 @@ struct cSC4SignpostOccupant_00aa5478_VT_005F4A90 {        // vtable 00aa5478, 8 
 struct Mgr_005F4A90 { VS16 VS4 VS4 VS1 VS1 VS1 virtual bool Has(void*); virtual void Add(void*); virtual void Remove(void*); };
 struct Sim_005F4A90 { VS4 VS4 VS1 VS1 virtual bool Enabled(); };
 extern Sim_005F4A90* DAT_00b43db8_005F4A90; extern Mgr_005F4A90* DAT_00b43dd0_005F4A90;
-struct SOcc_005F4A90 { char pad_u1[0x2f]; unsigned char flags; void FUN_005e8b90_005F4A90(unsigned); void FUN_005f4a90(unsigned); };
+struct SOcc_005F4A90 { char pad_u1[0x2f]; unsigned char flags; void FUN_005e8b90_005F4A90(unsigned); void SetAllFlags(unsigned); };
 __forceinline void* VBase_005F4A90(char* b, char* t) { return !b ? 0 : t + 0x64 + (*(int**)(t + 0x64))[1]; }
 #pragma code_seg(".text$005F4A90")
-void SOcc_005F4A90::FUN_005f4a90(unsigned f)
+void SOcc_005F4A90::SetAllFlags(unsigned f)
 {
     unsigned d = flags ^ f;
     if (d & 2) {

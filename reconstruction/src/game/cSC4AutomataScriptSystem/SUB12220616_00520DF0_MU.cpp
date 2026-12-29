@@ -184,7 +184,7 @@ public:
 	virtual void vfn_0x30_00520DF0();
 	virtual OccupantGroup_00520DF0 *CreateGroup_00520DF0(const cRZString *name, uint32_t id, int);   // +0x34
 	virtual void vfn_0x38_00520DF0(); virtual void vfn_0x3c_00520DF0(); virtual void vfn_0x40_00520DF0();
-	virtual cISC4AutomataController_00520DF0 *FindController_00520DF0(const cRZString *name);          // +0x44
+	virtual cISC4AutomataController_00520DF0 *GetControllerTemplate_00520DF0(const cRZString *name);          // +0x44
 	bool ImportModels_00520DF0(short index, ModelList_00520DF0 &models);   // 0x51ECA0
 	OccupantGroup_00520DF0 *ImportOccupantGroup(const cRZString *name, short index);
 	char pad_0x04[0x14];
@@ -225,7 +225,7 @@ OccupantGroup_00520DF0 *cSC4AutomataScriptSystem_00520DF0::ImportOccupantGroup(c
 			GetStrings_00520DF0(mThread, names, -1);
 			for (std::vector<cRZString>::iterator it = names.begin(); it != names.end(); ++it)
 			{
-				cISC4AutomataController_00520DF0 *controller = FindController_00520DF0(it);
+				cISC4AutomataController_00520DF0 *controller = GetControllerTemplate_00520DF0(it);
 				if (controller)
 					group->controllers.push_back(controller);
 			}

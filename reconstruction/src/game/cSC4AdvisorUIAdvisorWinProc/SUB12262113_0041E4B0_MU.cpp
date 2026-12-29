@@ -118,7 +118,7 @@ public:
 	virtual void vfn_0x20_0041E4B0();
 	virtual void vfn_0x24_0041E4B0();
 	virtual void vfn_0x28_0041E4B0();
-	virtual cIGZWin *GetMainWindow();   // 0x2c
+	virtual cIGZWin *GetParentWin();   // 0x2c
 	virtual void vfn_0x30_0041E4B0();
 	virtual void vfn_0x34_0041E4B0();
 	virtual void vfn_0x38_0041E4B0();
@@ -142,9 +142,9 @@ public:
 	virtual void vfn_0x80_0041E4B0();
 	virtual void vfn_0x84_0041E4B0();
 	virtual void vfn_0x88_0041E4B0();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90_0041E4B0();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **ppv);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **ppv);   // 0x94
 	virtual void vfn_0x98_0041E4B0();
 	virtual void vfn_0x9c_0041E4B0();
 	virtual void vfn_0xa0_0041E4B0();
@@ -410,9 +410,9 @@ void cSC4AdvisorUIAdvisorWinProc_0041E4B0::updateBodyTextCtrl()
 			}
 		}
 		textCtrl->EndUpdate(false);
-		cIGZWin *main = mainWindow->AsIGZWin()->GetMainWindow();
-		main->GetChildWindowFromID(0xaa1d969d)->SetFlag(2, false);
-		main->GetChildWindowFromID(0x6a1d96c3)->SetFlag(2, false);
+		cIGZWin *main = mainWindow->AsIGZWin()->GetParentWin();
+		main->GetChildWindowFromIDRecursive(0xaa1d969d)->SetFlag(2, false);
+		main->GetChildWindowFromIDRecursive(0x6a1d96c3)->SetFlag(2, false);
 	}
 }
 #pragma code_seg()

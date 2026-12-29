@@ -33,7 +33,7 @@ struct cISC4Occupant_004672E0
 {
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual void vfn_0x04_004672E0(); virtual void vfn_0x08_004672E0(); virtual void vfn_0x0c_004672E0(); virtual void vfn_0x10_004672E0(); virtual void vfn_0x14_004672E0();
-	virtual cISCPropertyHolder_004672E0 *GetProperties();      // +0x18
+	virtual cISCPropertyHolder_004672E0 *AsPropertyHolder();      // +0x18
 	virtual uint32_t GetType();                       // +0x1c
 	virtual void vfn_0x20_004672E0(); virtual void vfn_0x24_004672E0();
 	virtual void GetBoundingBox(float *minimum, float *maximum);   // +0x28
@@ -59,7 +59,7 @@ struct cISC4EffectsManager_004672E0
 {
 	virtual void vfn_0x00_004672E0(); virtual void vfn_0x04_004672E0(); virtual void vfn_0x08_004672E0(); virtual void vfn_0x0c_004672E0(); virtual void vfn_0x10_004672E0();
 	virtual void vfn_0x14_004672E0();
-	virtual bool CreateEffect(uint32_t group, uint32_t id, cISC4Effect_004672E0 **out);   // +0x18
+	virtual bool CreateVisualEffect(uint32_t group, uint32_t id, cISC4Effect_004672E0 **out);   // +0x18
 };
 struct cISC4DemolitionSource_004672E0
 {
@@ -135,7 +135,7 @@ static __declspec(noinline) bool AddOccupantEffectFlags_004672E0(cISC4Occupant_0
 	case 0xa823821e:
 	{
 		bool enabled;
-		if (!ReadBool_004672E0(occupant->GetProperties(), 0x8a5e5db8, &enabled) || !enabled)
+		if (!ReadBool_004672E0(occupant->AsPropertyHolder(), 0x8a5e5db8, &enabled) || !enabled)
 			return false;
 		if (occupant->IsOccupantGroup(0x5004))
 			*effectId |= 0x20;
@@ -166,7 +166,7 @@ void __stdcall DoDemolishOccupantEffect_004672E0(cISC4Occupant_004672E0 *occupan
 	cRZAutoRefCount<cISC4Effect_004672E0> effect;
 	do
 	{
-		gEffectsManager_004672E0->CreateEffect(0x6a3589a0, effectId, &effect.p);
+		gEffectsManager_004672E0->CreateVisualEffect(0x6a3589a0, effectId, &effect.p);
 		if (effect.p)
 		{
 			if (effect->AttachTo(occupant))

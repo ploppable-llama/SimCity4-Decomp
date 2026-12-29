@@ -44,7 +44,7 @@ struct PlaylistInfo_004F2910 {
 struct cIGZVariant { V4 virtual uint32_t GetCount(); V64 V16 V16 V1 V1 virtual uint32_t *vfn_0x19c(); };
 struct cISCProperty_004F2910 { V4 V1 virtual cIGZVariant *GetValue(); };
 struct cISCPropertyHolder_004F2910 { V4 V4 V1 virtual cISCProperty_004F2910 *GetProperty(uint32_t id); };
-struct cISCResExemplar_004F2910 { V1 virtual void AddRef(); virtual void Release(); V4 virtual cISCPropertyHolder_004F2910 *AsPropertyHolder(); };
+struct cISCResExemplar_004F2910 { V1 virtual void AddRef(); virtual void Release(); V4 virtual cISCPropertyHolder_004F2910 *AsISCPropertyHolder(); };
 struct cIGZPersistResourceManager_004F2910 { V1 V1 V1 virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **out, int, int); };
 extern cIGZPersistResourceManager_004F2910 *DAT_00b43ca8_004F2910;
 extern uint32_t DAT_00b0987c_004F2910[2];     // first property of each playlist
@@ -62,7 +62,7 @@ void ReadPlaylistInfoFromExemplar_004F2910(int playlist)
             TrackSettings_004F2910 settings;
             if (!DAT_00b43ca8_004F2910->GetResource(cGZPersistResourceKey(0x6534284a, 0xca25875d, info->exemplarInstance), 0xa52160f5, exemplar.AsPPVoid(), 0, 0))
                 return;
-            cISCPropertyHolder_004F2910 *properties = exemplar->AsPropertyHolder();
+            cISCPropertyHolder_004F2910 *properties = exemplar->AsISCPropertyHolder();
             uint32_t firstOffset = 0x8a5e7b50 - property;
             for (int i = 0; i < 0x1e; ++i, ++property)
             {

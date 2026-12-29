@@ -3,12 +3,12 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-undefined4 __fastcall FUN_006efa10(int arg1);
+undefined4 __fastcall GetPowerPoleCount_006EFA10(int arg1);
 undefined4 __fastcall FUN_006efa20(int arg1);
 undefined4 __fastcall FUN_006efa30(int arg1);
-undefined4 __fastcall FUN_006efa40(int arg1);
+undefined4 __fastcall GetDistressedPowerPlantCount_006EFA40(int arg1);
 undefined4 __fastcall FUN_006efa50(int arg1);
-int __fastcall FUN_006efa60(int arg1);
+int __fastcall GetStrikeEfficiencyPercent_006EFA60(int arg1);
 void  FUN_006efa70();
 void  FUN_006efa80();
 void  FUN_006efa90();
@@ -19,7 +19,7 @@ int FUN_006f00f0(...);
 undefined4  FUN_006f0d70();
 undefined4 __fastcall FUN_006f0d80(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4  FUN_006f0e00();
-undefined4  FUN_006f0e20();
+undefined4  GetRequesterSatisfactionId_006F0E20();
 int FUN_006f0e30(...);
 int FUN_006f0e90(...);
 int __fastcall FUN_006f0ea0(int *arg1);
@@ -95,7 +95,7 @@ bool __fastcall FUN_006f1930(int arg1, int _edx, int *arg2);
 void  FUN_006f1ea0(int *arg1, int *arg2);
 
 #pragma code_seg(".text$006EFA10")
-undefined4 __fastcall FUN_006efa10(int arg1)
+undefined4 __fastcall GetPowerPoleCount_006EFA10(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x2b8);
 }
@@ -113,7 +113,7 @@ undefined4 __fastcall FUN_006efa30(int arg1)
 }
 
 #pragma code_seg(".text$006EFA40")
-undefined4 __fastcall FUN_006efa40(int arg1)
+undefined4 __fastcall GetDistressedPowerPlantCount_006EFA40(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x310);
 }
@@ -125,7 +125,7 @@ undefined4 __fastcall FUN_006efa50(int arg1)
 }
 
 #pragma code_seg(".text$006EFA60")
-int __fastcall FUN_006efa60(int arg1)
+int __fastcall GetStrikeEfficiencyPercent_006EFA60(int arg1)
 {
   return arg1 + 0x36c;
 }
@@ -143,7 +143,7 @@ undefined4  FUN_006f0e00()
 }
 
 #pragma code_seg(".text$006F0E20")
-undefined4  FUN_006f0e20()
+undefined4  GetRequesterSatisfactionId_006F0E20()
 {
   return 0x49a1e995;
 }

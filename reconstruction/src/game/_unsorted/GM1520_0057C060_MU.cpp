@@ -364,7 +364,7 @@ uint FUN_0046fab0_0057C060(...);
 uint FUN_0046fe00_0057C060(...);
 uint FUN_00473ec0_0057C060(...);
 uint FUN_0048ed90_0057C060(...);
-uint FUN_004bdf00_0057C060(...);
+uint AddRef_004BDF00_0057C060(...);
 uint FUN_0051ca60_0057C060(...);
 uint FUN_005650a0_0057C060(...);
 uint FUN_00577460_0057C060(...);

@@ -459,8 +459,8 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 int __fastcall FUN_006fa070(int *param_1, int _edx, int *param_2, int param_3, char param_4, int *param_5);
-void __fastcall FUN_006fa240(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
-void __fastcall FUN_006fa260(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
+void __fastcall GetSchoolSystemTotals_006FA240(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
+void __fastcall GetHospitalSystemTotals_006FA260(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
 void  FUN_006face0(int *param_1, int *param_2, int *param_3);
 void __fastcall FUN_006fade0(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
 void __fastcall FUN_006fae50(int param_1, int _edx, undefined4 param_2, undefined4 param_3);

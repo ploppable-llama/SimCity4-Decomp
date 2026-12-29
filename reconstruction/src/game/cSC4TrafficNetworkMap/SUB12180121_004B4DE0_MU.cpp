@@ -106,7 +106,7 @@ struct NetworkMapBase_004B4DE0 {
     virtual void vfn_0x90_004B4DE0(); virtual void vfn_0x94_004B4DE0(); virtual void vfn_0x98_004B4DE0(); virtual void vfn_0x9c_004B4DE0();
     virtual void vfn_0xa0_004B4DE0(); virtual void vfn_0xa4_004B4DE0(); virtual void vfn_0xa8_004B4DE0(); virtual void vfn_0xac_004B4DE0();
     virtual void vfn_0xb0_004B4DE0(); virtual void vfn_0xb4_004B4DE0(); virtual void vfn_0xb8_004B4DE0();
-    virtual void AddOccupant_004B4DE0(void *occupant);
+    virtual void HandleInsertNetworkOccupant_004B4DE0(void *occupant);
 };
 struct MapListener4_004B4DE0 { virtual void vfn_0x00_004B4DE0(); };
 struct MapListener8_004B4DE0 { virtual void vfn_0x00_004B4DE0(); };
@@ -297,7 +297,7 @@ bool cSC4TrafficNetworkMap_004B4DE0::Read(cIGZIStream_004B4DE0 &s)
         {
             void *occupant = 0;
             ReadSerializablePtr_005D9730_004B4DE0(&s, 0xa821ef94, &occupant, 0);
-            AddOccupant_004B4DE0(occupant);
+            HandleInsertNetworkOccupant_004B4DE0(occupant);
         }
     }
     else

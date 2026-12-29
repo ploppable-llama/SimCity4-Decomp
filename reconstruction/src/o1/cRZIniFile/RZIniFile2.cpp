@@ -79,15 +79,15 @@ public:
 	virtual bool Open(uint32_t access, uint32_t creation, uint32_t sharing) = 0;
 	virtual bool IsOpen() = 0;
 	virtual bool Close() = 0;
-	virtual uint32_t GetPosition() = 0;   // (names of 06..27 inferred from use)
-	virtual uint32_t GetSize() = 0;
+	virtual uint32_t Position() = 0;   // (names of 06..27 inferred from use)
+	virtual uint32_t Length() = 0;
 	virtual void Unused08() = 0;   virtual void Unused09() = 0;
-	virtual void Unused10() = 0;   virtual bool SeekRelative(int offset) = 0;
-	virtual uint32_t SetPosition(uint32_t position) = 0;   virtual void Unused13() = 0;
+	virtual void Unused10() = 0;   virtual bool SeekToRelativePosition(int offset) = 0;
+	virtual uint32_t SeekToPosition(uint32_t position) = 0;   virtual void Unused13() = 0;
 	virtual bool Read(void *buffer, uint32_t size) = 0;   virtual void Unused15() = 0;
 	virtual bool Write(const void *buffer, uint32_t size) = 0;   virtual void Unused17() = 0;
 	virtual void Unused18() = 0;   virtual void Unused19() = 0;
-	virtual void Unused20() = 0;   virtual bool RetryOpen() = 0;
+	virtual void Unused20() = 0;   virtual bool Exists() = 0;
 	virtual void Unused22() = 0;   virtual void Unused23() = 0;
 	virtual void Unused24() = 0;   virtual void Unused25() = 0;
 	virtual void Unused26() = 0;   virtual void Unused27() = 0;
@@ -156,18 +156,18 @@ public:
 	virtual cIGZFile *GetFile() const;              // (0x009DB800, shared)
 	virtual bool SetFile(cIGZFile *file);
 	virtual bool Close();
-	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool GetInt(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool SetString(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool SetInt(const cRZString &section, const cRZString &key, int value);
-	virtual bool SetBinary(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadNumber(const cRZString &section, const cRZString &key, int *value);
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);
+	virtual bool WriteNumber(const cRZString &section, const cRZString &key, int value);
+	virtual bool WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
 	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
 	virtual bool EnumSections(void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
-	virtual bool HasSection(const cIGZString &section);
-	virtual bool SetFlag18(bool value);
-	virtual bool Load(bool create);   // 0x0091DB73
+	virtual bool SectionExists(const cIGZString &section);
+	virtual bool SetLeaveFileOpenBetweenOperations(bool value);
+	virtual bool LoadSectionNames(bool create);   // 0x0091DB73
 	virtual bool GetFileLine(cRZString &line);
 	virtual bool Open(bool forWriting);
 
@@ -203,7 +203,7 @@ bool cRZIniFile::Open(bool forWriting)
 			flag38 = forWriting;
 			return true;
 		}
-		if (!file->RetryOpen())
+		if (!file->Exists())
 			break;
 		now = time(0);
 		cRZThread::SleepCurrentThread(250000);
@@ -216,8 +216,8 @@ bool cRZIniFile::GetFileLine(cRZString &line)
 {
 	std::string text;
 	bool result = false;
-	uint32_t position = file->GetPosition();
-	uint32_t remaining = file->GetSize() - position;
+	uint32_t position = file->Position();
+	uint32_t remaining = file->Length() - position;
 	bool terminated = false;
 	line.resize(0, 0);
 	char buffer[42];
@@ -236,14 +236,14 @@ bool cRZIniFile::GetFileLine(cRZString &line)
 			{
 				buffer[i] = 0;
 				terminated = true;
-				file->SetPosition(position + i);
+				file->SeekToPosition(position + i);
 				char c;
 				do
 				{
 					if (!file->Read(&c, 1))
 						goto done;
 				} while (c == '\r' || c == '\n');
-				file->SeekRelative(-1);
+				file->SeekToRelativePosition(-1);
 			done:
 				break;
 			}
@@ -252,7 +252,7 @@ bool cRZIniFile::GetFileLine(cRZString &line)
 		text.append(buffer);
 		if (terminated)
 			break;
-		position = file->GetPosition();
+		position = file->Position();
 	}
 	RZCharStringToRZString(text, line);
 	return result;
@@ -261,7 +261,7 @@ bool cRZIniFile::GetFileLine(cRZString &line)
 #pragma code_seg(".text$0091CFA5")
 bool cRZIniFile::EnumSections(void (*callback)(cRZString *, cRZString *, void *), void *context)
 {
-	if (!dirty && !Load(false))
+	if (!dirty && !LoadSectionNames(false))
 	{
 		if (!flag18)
 			Close();

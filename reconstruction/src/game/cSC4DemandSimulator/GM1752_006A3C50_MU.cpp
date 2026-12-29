@@ -10,11 +10,11 @@ struct FM_006A3C50 { int* FUN_006a3170(uint* key); };
 struct DS_006A3C50 {
   char pad_u1[4]; char f4; char pad_0x5[0x20 - 5]; FM_006A3C50 f20; char pad_0x21[0x48 - 0x21]; DM_006A3C50 f48; char pad_0x49[0x98 - 0x49];
   int f98; int f9c; int fa0; int fa4;
-  char FUN_006a3c50(St_006A3C50* s);
+  char Read(St_006A3C50* s);
 };
 char FUN_005d9730_006A3C50(St_006A3C50* s, uint id, int* p, int z);
 #pragma code_seg(".text$006A3C50")
-char DS_006A3C50::FUN_006a3c50(St_006A3C50* s)
+char DS_006A3C50::Read(St_006A3C50* s)
 {
   char r = 0;
   if (!s->s18()) {
