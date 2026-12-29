@@ -18,7 +18,7 @@ struct cS3DVector3
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	float &operator[](int i) { return (&x)[i]; }
 	float operator[](int i) const { return (&x)[i]; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o[0], y - o[1], z - o[2]); }
+	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
 	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
 	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
@@ -97,19 +97,27 @@ struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
 	cS3DMatrix3() {}
-	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v[0]; rows[1][i] = v[1]; rows[2][i] = v[2]; }
 	void SetIdentity()
 	{
 		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
 		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
 		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
-	cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(::Dot(rows[0], v), ::Dot(rows[1], v), ::Dot(rows[2], v)); }
+	cS3DVector3 operator*(const cS3DVector3 &v) const
+	{
+		const cS3DVector3 &row0 = rows[0], &row1 = rows[1], &row2 = rows[2];
+		cS3DVector3 result;
+		result.x = row0.Dot(v);
+		result.y = row1.Dot(v);
+		result.z = row2.Dot(v);
+		return result;
+	}
 	cS3DVector3 TransposedMultiply(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(v.x * rows[0][0] + v.y * rows[1][0] + v.z * rows[2][0],
-		                   v.x * rows[0][1] + v.y * rows[1][1] + v.z * rows[2][1],
-		                   v.x * rows[0][2] + v.y * rows[1][2] + v.z * rows[2][2]);
+		return cS3DVector3((v.x * rows[0][0] + v.y * rows[1][0] + v.z * rows[2][0]),
+		                   (v.x * rows[0][1] + v.y * rows[1][1] + v.z * rows[2][1]),
+		                   (v.x * rows[0][2] + v.y * rows[1][2] + v.z * rows[2][2]));
 	}
 	__forceinline void SetRotation(const cS3DQuaternion &q)
 	{
