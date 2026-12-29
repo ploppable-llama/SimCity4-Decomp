@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4ModelMaker/SUB12290508_0048FA40_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f5db22d .rdata$00A8ED9C
+R __real@3e800000
+R __real@3f000000
+R __real@3f800000
+R __real@0000000000000000

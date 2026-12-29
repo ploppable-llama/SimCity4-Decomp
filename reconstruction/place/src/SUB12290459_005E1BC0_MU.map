@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4LotRetainingWallModel/SUB12290459_005E1BC0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3e4ccccd .rdata$00AA2E50
+L __real@3e4ccccd
+S __real@3a83126f .rdata$00AA2E54
+L __real@3a83126f
+S __real@3b03126f .rdata$00AA2E58
+L __real@3b03126f
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R __real@41800000
+R ?resize@?$vector@UtWallVertex_005E1BC0@@V?$allocator@UtWallVertex_005E1BC0@@@_STL@@@_STL@@QAEXI@Z
+R __real@3f800000
+N __real@41800000 __real@41800000$00A8D45C

@@ -87,6 +87,8 @@ public:
 		return value;
 	}
 
+	bool Includes(int x, int z) const;   // 0x00466610
+
 	void SetCell(int x, int z, bool value)
 	{
 		uint32_t column = x - mBounds.left, row = z - mBounds.top;
@@ -157,7 +159,7 @@ public:
 class cISC4Lot
 {
 public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual cISC4LotConfiguration *GetLotConfiguration();
@@ -181,8 +183,8 @@ public:
 	virtual void vfn_0x4c(); 
 	virtual int CheckLotSite(int x, int z, int width, int depth, int a, int b, int flags);   // +0x50, 8 = the lot can be created
 	virtual void vfn_0x54();
-	virtual bool CreateLot(int x, int z, int width, int depth, uint32_t facing, cSC4CellRegion **result, int a, int b, int c);   // +0x58
-	virtual void CreateLotWithFacing(int x, int z, int width, int depth, uint32_t facing, cSC4CellRegion **result);   // +0x5c
+	virtual bool CreateLot(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c);   // +0x58
+	virtual void CreateLotWithFacing(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result);   // +0x5c
 	virtual void vfn_0x60(cISC4Lot *lot);
 };
 class cISC4ZoneDeveloper
@@ -191,16 +193,16 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual bool ExistsNetworkOfType(int x, int z, uint32_t networkMask);   // +0x20
-	virtual bool zone_vfn_0x24(int x, int z);
+	virtual bool IsCellWater(int x, int z);   // +0x24
 };
 class cSC4ZoneDeveloper : public cISC4ZoneDeveloper, public cISC4LotManager
 {
 public:
-	virtual bool CreateLot(int x, int z, int width, int depth, uint32_t facing, cSC4CellRegion **result, int a, int b, int c);   // 0x00730A80
+	virtual bool CreateLot(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c);   // 0x00730A80
 	void DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **remaining);
 
 	void ChooseOrientation();                                                      // 0x731C80
-	bool CreateLotToFaceRoad(int x, int z, int width, int depth, std::list<uint32_t> &orientations, cSC4CellRegion **result);   // 0x72D200
+	bool CreateLotToFaceRoad(int x, int z, int width, int depth, std::list<uint32_t> &orientations, cISC4Lot **result);   // 0x72D200
 	bool CanCreateLotOnCell(int x, int z);                                         // 0x72C050
 	cSC4CellRegion *CreateParcellizableRegion(const cSC4CellRegion &region);       // 0x72CB90
 	void CompressRegion(cSC4CellRegion *&region);                                  // 0x72AF30
@@ -211,6 +213,23 @@ public:
 	void Subdivide(int lotSize);                                                   // 0x72E9B0
 	void Parcellize();                                                             // 0x72EDD0
 	cSC4CellRegion *ExtractConnectedCells(cSC4CellRegion *region, int x, int z);   // 0x72CDA0
+	bool IsCellAllowed(int x, int z);                                              // 0x72A040
+	// codegen-only: __forceinline; as plain inline cl keeps calls in some of the four loops (rel 0.581)
+	__forceinline bool IsCellBlocked(int x, int z)
+	{
+		if (x < 0 || x >= mCellCountX || z < 0 || z >= mCellCountZ)
+			return true;
+		if (mRegion && !mRegion->Includes(x, z))
+			return true;
+		if (IsCellWater(x, z))
+			return true;
+		if (mUpdateZone && !IsCellAllowed(x, z))
+			return true;
+		if (ExistsNetworkOfType(x, z, 0x1f4f))
+			return true;
+		return CanCreateLotOnCell(x, z);   // despite its name true when the cell has a lot or a planned one (0x72C050)
+	}
+	bool CreateLotRemnants(int x, int z, int width, int depth, uint32_t facing);   // 0x72D440
 	void UpdateRegion(const cSC4CellRegion &region);                               // 0x72B180
 
 	char pad_0x08[0x10];
@@ -248,7 +267,7 @@ cSC4CellRegion *cSC4ZoneDeveloper::CreateParcellizableRegion(const cSC4CellRegio
 			{
 				if (zoneType != 0 && ExistsNetworkOfType(x, z, 0x1f4f))
 					continue;
-				if (zone_vfn_0x24(x, z))
+				if (IsCellWater(x, z))
 					continue;
 				bool free = true;
 				if (mUpdateZone || CanCreateLotOnCell(x, z))
@@ -352,7 +371,7 @@ void cSC4ZoneDeveloper::ParcellizeRegions(const cSC4CellRegion &area, std::list<
 }
 #pragma code_seg()
 #pragma code_seg(".text$0072D200")
-bool cSC4ZoneDeveloper::CreateLotToFaceRoad(int x, int z, int width, int depth, std::list<uint32_t> &orientations, cSC4CellRegion **result)
+bool cSC4ZoneDeveloper::CreateLotToFaceRoad(int x, int z, int width, int depth, std::list<uint32_t> &orientations, cISC4Lot **result)
 {
 	if (orientations.empty())
 	{
@@ -406,7 +425,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 		mRegion = region;
 		ChooseOrientation();
 		mRegion = 0;
-		cSC4CellRegion *result = 0;
+		cISC4Lot *result = 0;
 		std::list<uint32_t> orientations;
 		orientations.push_back(mPrimaryEdge);
 		orientations.push_back(mSecondaryEdge);
@@ -541,7 +560,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 }
 #pragma code_seg()
 #pragma code_seg(".text$00730A80")
-bool cSC4ZoneDeveloper::CreateLot(int x, int z, int width, int depth, uint32_t facing, cSC4CellRegion **result, int a, int b, int c)
+bool cSC4ZoneDeveloper::CreateLot(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c)
 {
 	*result = 0;
 	if (CheckLotSite(x, z, width, depth, a, b, 0) == 8)
@@ -576,5 +595,200 @@ bool cSC4ZoneDeveloper::CreateLot(int x, int z, int width, int depth, uint32_t f
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
-// merge-vas: 00733770 0072CB90 0072AF30 0072EC60
+extern const uint32_t kFacing0_0072D440, kFacing1_0072D440, kFacing2_0072D440, kFacing3_0072D440;   // 0x00AB36C4 .. 0x00AB36D0
+#pragma code_seg(".text$0072D440")
+// Fills an area with small lots: single cells for zone types 7 to 9, otherwise strips of free cells along the facing.
+bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, uint32_t facing)
+{
+	bool result = false;
+	int run = 0;
+	int right = x + width - 1;
+	int bottom = z + depth - 1;
+	cISC4Lot *lot = 0;
+	int row, column, cellX, cellZ;   // shared by all five loop pairs
+	if (zoneType >= 7 && zoneType <= 9)
+	{
+		for (cellZ = z, row = 0; row < depth; ++row, ++cellZ)
+		{
+			for (cellX = x, column = 0; column < width; ++column, ++cellX)
+			{
+				cISC4Lot *cellLot = 0;
+				std::list<uint32_t> facings;
+				CreateLotToFaceRoad(cellX, cellZ, 1, 1, facings, &cellLot);
+				if (cellLot)
+					cellLot->Release();
+			}
+		}
+		return true;
+	}
+	switch (facing)
+	{
+		case 3:
+		{
+			std::list<uint32_t> facings;
+			facings.push_back(kFacing3_0072D440);
+			for (cellZ = z, row = 0; row < depth; ++row, ++cellZ)
+			{
+				int start = x;
+				for (cellX = x, column = 0; column < width; ++column, ++cellX)
+				{
+					if (IsCellBlocked(cellX, cellZ))
+					{
+						if (run > 0)
+						{
+							result = CreateLotToFaceRoad(start, cellZ, run, 1, facings, &lot);
+							if (lot)
+							{
+								lot->Release();
+								lot = 0;
+							}
+							start = cellX + 1;
+							run = 0;
+						}
+						else
+							++start;
+					}
+					else
+						++run;
+				}
+				if (run > 0)
+				{
+					result = CreateLotToFaceRoad(start, cellZ, run, 1, facings, &lot);
+					if (lot)
+					{
+						lot->Release();
+						lot = 0;
+					}
+					run = 0;
+				}
+			}
+			break;
+		}
+		case 1:
+		{
+			std::list<uint32_t> facings;
+			facings.push_back(kFacing1_0072D440);
+			for (cellZ = z, row = 0; row < depth; ++row, ++cellZ)
+			{
+				int start = right;
+				for (cellX = right, column = 0; column < width; ++column, --cellX)
+				{
+					if (IsCellBlocked(cellX, cellZ))
+					{
+						if (run > 0)
+						{
+							result = CreateLotToFaceRoad(start - run + 1, cellZ, run, 1, facings, &lot);
+							if (lot)
+							{
+								lot->Release();
+								lot = 0;
+							}
+							start = cellX - 1;
+							run = 0;
+						}
+						else
+							--start;
+					}
+					else
+						++run;
+				}
+				if (run > 0)
+				{
+					result = CreateLotToFaceRoad(start - run + 1, cellZ, run, 1, facings, &lot);
+					if (lot)
+					{
+						lot->Release();
+						lot = 0;
+					}
+					run = 0;
+				}
+			}
+			break;
+		}
+		case 0:
+		{
+			std::list<uint32_t> facings;
+			facings.push_back(kFacing0_0072D440);
+			for (cellX = x, column = 0; column < width; ++column, ++cellX)
+			{
+				int start = z;
+				for (cellZ = z, row = 0; row < depth; ++row, ++cellZ)
+				{
+					if (IsCellBlocked(cellX, cellZ))
+					{
+						if (run > 0)
+						{
+							result = CreateLotToFaceRoad(cellX, start, 1, run, facings, &lot);
+							if (lot)
+							{
+								lot->Release();
+								lot = 0;
+							}
+							start = cellZ + 1;
+							run = 0;
+						}
+						else
+							++start;
+					}
+					else
+						++run;
+				}
+				if (run > 0)
+				{
+					result = CreateLotToFaceRoad(cellX, start, 1, run, facings, &lot);
+					if (lot)
+					{
+						lot->Release();
+						lot = 0;
+					}
+					run = 0;
+				}
+			}
+			break;
+		}
+		case 2:
+		{
+			std::list<uint32_t> facings;
+			facings.push_back(kFacing2_0072D440);
+			for (cellX = x, column = 0; column < width; ++column, ++cellX)
+			{
+				int start = bottom;
+				for (cellZ = bottom, row = 0; row < depth; ++row, --cellZ)
+				{
+					if (IsCellBlocked(cellX, cellZ))
+					{
+						if (run > 0)
+						{
+							result = CreateLotToFaceRoad(cellX, start - run + 1, 1, run, facings, &lot);
+							if (lot)
+							{
+								lot->Release();
+								lot = 0;
+							}
+							start = cellZ - 1;
+							run = 0;
+						}
+						else
+							--start;
+					}
+					else
+						++run;
+				}
+				if (run > 0)
+				{
+					result = CreateLotToFaceRoad(cellX, start - run + 1, 1, run, facings, &lot);
+					if (lot)
+					{
+						lot->Release();
+						lot = 0;
+					}
+					run = 0;
+				}
+			}
+			break;
+		}
+	}
+	return result;
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6

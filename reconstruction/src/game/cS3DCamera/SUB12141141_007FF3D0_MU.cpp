@@ -11,6 +11,8 @@ struct Vec3
     Vec3 operator*(float f) const { return Vec3(x * f, y * f, z * f); }
     Vec3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
     Vec3 &operator+=(const Vec3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
+    Vec3 &operator-=(const Vec3 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
+    const float &operator[](int i) const { return (&x)[i]; }
 };
 struct Matrix3
 {
@@ -24,6 +26,13 @@ struct Matrix3
     Vec3 operator*(const Vec3 &v) const
     {
         return Vec3(v.x * m[0] + v.y * m[1] + v.z * m[2], v.x * m[3] + v.y * m[4] + v.z * m[5], v.x * m[6] + v.y * m[7] + v.z * m[8]);
+    }
+    // the rotation as a row vector times the matrix, which undoes operator*
+    Vec3 TransposedMultiply(const Vec3 &v) const
+    {
+        return Vec3((m[0] * v[0] + m[3] * v[1] + m[6] * v[2]),
+                    (m[1] * v[0] + m[4] * v[1] + m[7] * v[2]),
+                    (m[2] * v[0] + m[5] * v[1] + m[8] * v[2]));
     }
 };
 struct Vec4
@@ -61,6 +70,14 @@ struct Matrix4
                     p.x * row[1][0] + (p.y * row[1][1] + p.z * row[1][2]) + DAT_00b0e354 * row[1][3],
                     p.x * row[2][0] + (p.y * row[2][1] + p.z * row[2][2]) + DAT_00b0e354 * row[2][3],
                     p.x * row[3][0] + (p.y * row[3][1] + p.z * row[3][2]) + DAT_00b0e354 * row[3][3]);
+    }
+    // codegen-only: __forceinline (plain leaves a call in Unproject)
+    __forceinline Vec4 Transform(const Vec4 &p) const
+    {
+        return Vec4(p.x * row[0][0] + p.y * row[0][1] + p.z * row[0][2] + p.w * row[0][3],
+                    p.x * row[1][0] + p.y * row[1][1] + p.z * row[1][2] + p.w * row[1][3],
+                    p.x * row[2][0] + p.y * row[2][1] + p.z * row[2][2] + p.w * row[2][3],
+                    p.x * row[3][0] + p.y * row[3][1] + p.z * row[3][2] + p.w * row[3][3]);
     }
 };
 inline void SwapFloats(float &a, float &b) { float t = a; a = b; b = t; }
@@ -105,6 +122,7 @@ class cS3DCamera
 {
 public:
     bool Project(const Vec3 &worldPoint, Vec3 *screenPoint);
+    bool Unproject(const Vec3 &screenPoint, Vec3 *worldPoint);
     void UpdateViewTransform();
     void UpdateProjection();
     cS3DTransform &GetViewTransform();
@@ -232,7 +250,25 @@ cS3DTransform &cS3DCamera::GetViewTransform()
     return view;
 }
 #pragma code_seg()
-// needs-merge-with: src/game/cS3DCamera/SUB12141141_007FF3D0_MU.cpp
+// from window coordinates back to the world; false when the point has no finite image
+#pragma code_seg(".text$00800120")
+bool cS3DCamera::Unproject(const Vec3 &screenPoint, Vec3 *worldPoint)
+{
+    Vec4 point((screenPoint.x - viewX) / viewWidth * 2.0f - 1.0f, (viewY + viewHeight - screenPoint.y) / viewHeight * 2.0f - 1.0f, screenPoint.z, 1.0f);
+    if (projectionSerial != projectionChanges)
+        UpdateProjection();
+    Vec4 clip = inverseProjection.Transform(point);
+    if ((float)fabs(clip.w) < 0.0001f)
+        return false;
+    float inverse = DAT_00b0e354 / clip.w;
+    *worldPoint = Vec3(clip.x * inverse, clip.y * inverse, clip.z * inverse);
+    if (viewSerial != world.serial)
+        UpdateViewTransform();
+    *worldPoint -= view.body.position;
+    *worldPoint *= DAT_00b0e354 / view.body.scale;
+    *worldPoint = view.body.rotation.TransposedMultiply(*worldPoint);
+    return true;
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cS3DCamera/SUB12141141_007FF3D0_MU.cpp
-// merge-vas: 007FFF10 007FF580 007FFED0
+// submitted: alfrothull; model claude-opus-5-6

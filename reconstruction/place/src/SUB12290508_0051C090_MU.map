@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ControllerGrid/SUB12290508_0051C090_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??1?$_List_base@PAVcSC4Occupant_0051C090@@V?$allocator@PAVcSC4Occupant_0051C090@@@_STL@@@_STL@@QAE@XZ
+R ?Resize@CellVector_0051C090@@QAEXIABUOccupantCell_0051C090@@@Z

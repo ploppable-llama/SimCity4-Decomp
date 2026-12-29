@@ -1,0 +1,8 @@
+# COMDATs of src/o1/cGZWin/SUB12290459_0099E62D_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0?$cRZAutoRefCount@VcIGZWinDraw@@@@QAE@PAVcIGZWinDraw@@@Z
+R ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@_STL@@PAVcIGZWinMessageFilter@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@0@U10@0ABQAVcIGZWinMessageFilter@@@Z
+R ?erase@?$list@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@2@U32@@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$vector@UcRZRect@@V?$allocator@UcRZRect@@@_STL@@@_STL@@QAEXABUcRZRect@@@Z

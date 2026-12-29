@@ -5,22 +5,8 @@
 007BAEA0
 # 00A6C808 (MP3 synthesis filter): dec/sub12290127_00A6B918_nm.cpp matches only with its file-static callee 00A6B918 (not matching) in the same file
 00A6C808
-# file-static line helpers of 00827380 (not matching): dec/sub12271656_008270C0_nm.cpp matches them only with that caller in the same file
-008270C0
-00827130
-008271C0
-00827260
-# file-static helpers of 0089CD4B (not matching): dec/sub12280903_0089CBC4_nm.cpp matches them only with that caller in the same file
-0089CBC4
-0089CCD0
-# file-static helper of 008A9DD3 and 008AA8F0 (not matching): dec/sub12280903_008A9A8B_nm.cpp matches it only with a caller in the same file
-008A9A8B
 # file-static helper of 008AAB3E (not matching): dec/sub12281300_008A9BD4_nm.cpp matches it only with that caller in the same file
 008A9BD4
-# scan converter, dec/sub12281300_008AA8F0_nm.cpp: 008AA1DF (file-static, caller 008AA716), 008AA716 (file-static, caller 008AA8F0) and 008AA8F0 (extern "C", called by 0089E2DA) match only in one file with the file-static callees 008AA5DF and 008A9DD3 (not matching)
-008AA1DF
-008AA716
-008AA8F0
 # 008698D0 (sound library): dec/sub12282035_008698D0_nm.cpp has the same code bytes, but cl 13.00.9466 calls __ftol2 where the original calls __ftol (009F17B4); not integrable with the flags allowed today
 008698D0
 # Type 1 hinting, dec/sub12290111_008A3774_nm.cpp: match only beside 008A489C (not matching) in the same file
@@ -32,3 +18,5 @@
 008A69F9
 # file-static helper of 00819800 (not matching; its other helper 00818ED0 is in the same position but still recorded as match): dec/sub12282100_00818F00_nm.cpp matches it only with that caller in the same file
 00818F00
+# 005EBA70: dec/sub12290459_005EBA70_nm.cpp matches it only below the visible body of 005EA610 (not matching with the default STLport settings) in the same file
+005EBA70

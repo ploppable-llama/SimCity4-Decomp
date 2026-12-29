@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4PollutionSimulator/SUB12290508_006E7FD0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3dcccccd .rdata$00AB2550
+L __real@3dcccccd
+S __real@46fffe00 .rdata$00AB274C
+R __real@4b400000
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal_006E7FD0@@@@V?$ListAlloc_006E7FD0@V?$cRZAutoRefCount@VcISC4NeighborDeal_006E7FD0@@@@@@@_STL@@QAEXXZ
+R __real@4f800000
+R __real@3f800000
+R __real@00000000
+N __real@4b400000 __real@4b400000$00AB2554

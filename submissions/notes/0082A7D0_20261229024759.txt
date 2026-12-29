@@ -1,1 +1,0 @@
-0082A7D0	alfrothull	Residue 4 rows. Many extra expressions (13 at the top, 8 in the middle) flip the rows but break many others, so the count is no usable lead. 250 constructor/order forms and 150 Offset/MoveTo/SetXYWH forms: best 4.

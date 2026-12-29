@@ -1,0 +1,50 @@
+# COMDATs of src/game/cSC4Vehicle/SUB12290459_005603F0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3cf83e10 .rdata$00A9D350
+R _atan2f
+R ?atan2@@YAMMM@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R __real@38d1b717
+R __real@00000000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@4b400000
+R __real@3f000000
+R ?GetTuning@cAutomatonType_005603F0@@QAEPAUtAutomataPlayerDriveParams_005603F0@@XZ
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??_7cIGZString@@6B@
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?FindLevelPath@cSC4Vehicle_005603F0@@QAEPBV?$vector@UcS3DVector3_005603F0@@V?$allocator@UcS3DVector3_005603F0@@@_STL@@@_STL@@PAVcISC4PathInfo_005603F0@@ABV?$vector@KV?$allocator@K@_STL@@@3@AAUcS3DVector3_005603F0@@PAKPAH@Z
+R __real@40800000
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??0cRZString@@QAE@PBD@Z
+R __real@40400000
+R __real@3d800000
+R __real@447a0000
+R __real@40a00000
+R __real@3eaaaaab
+R __real@3727c5ac
+R __real@4f800000
+N __real@3727c5ac __real@3727c5ac$00A9BCD8
+N __real@38d1b717 __real@38d1b717$00A9D0BC
+N __real@3d800000 __real@3d800000$00A9D0B4
+N __real@447a0000 __real@447a0000$00A8FAF0
+N __real@4b400000 __real@4b400000$00A9D0B8

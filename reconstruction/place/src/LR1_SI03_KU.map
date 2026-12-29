@@ -1,70 +1,70 @@
 # COMDATs of src/game/_unsorted/LR1_SI03_KU.cpp placed at their original addresses (tools/check.py)
-S _$E2 .text$00A7B710
-L _$E2
-S _$E5 .text$00A7B730
-L _$E5
-S _$E8 .text$00A7B750
-L _$E8
-S _$E11 .text$00A7B770
-L _$E11
-S _$E14 .text$00A7B790
-L _$E14
-S _$E17 .text$00A7B7D0
-L _$E17
-S _$E20 .text$00A7B7F0
-L _$E20
-S _$E23 .text$00A7B810
-L _$E23
-S _$E26 .text$00A7B830
+S _$E26 .text$00A7B710
 L _$E26
-S _$E29 .text$00A7B850
+S _$E29 .text$00A7B730
 L _$E29
-S _$E32 .text$00A7B870
+S _$E32 .text$00A7B750
 L _$E32
-S _$E35 .text$00A7B890
+S _$E35 .text$00A7B770
 L _$E35
-S _$E38 .text$00A7B8B0
+S _$E38 .text$00A7B790
 L _$E38
-S _$E41 .text$00A7B9B0
+S _$E41 .text$00A7B7D0
 L _$E41
-S _$E44 .text$00A7B9D0
+S _$E44 .text$00A7B7F0
 L _$E44
-S _$E47 .text$00A7B9F0
+S _$E47 .text$00A7B810
 L _$E47
-S _$E50 .text$00A7BC10
+S _$E50 .text$00A7B830
 L _$E50
-S _$E53 .text$00A7BE40
+S _$E53 .text$00A7B850
 L _$E53
-S _$E56 .text$00A7BE60
+S _$E56 .text$00A7B870
 L _$E56
-S _$E59 .text$00A7BE80
+S _$E59 .text$00A7B890
 L _$E59
-S _$E62 .text$00A7BEA0
+S _$E62 .text$00A7B8B0
 L _$E62
-S _$E65 .text$00A7BEC0
+S _$E65 .text$00A7B9B0
 L _$E65
-S _$E68 .text$00A7BEE0
+S _$E68 .text$00A7B9D0
 L _$E68
-S _$E71 .text$00A7BF00
+S _$E71 .text$00A7B9F0
 L _$E71
-S _$E74 .text$00A7BF20
+S _$E74 .text$00A7BC10
 L _$E74
-S _$E77 .text$00A7C940
+S _$E77 .text$00A7BE40
 L _$E77
-S _$E80 .text$00A7C960
+S _$E80 .text$00A7BE60
 L _$E80
-S _$E83 .text$00A7C980
+S _$E83 .text$00A7BE80
 L _$E83
-S _$E86 .text$00A7C9A0
+S _$E86 .text$00A7BEA0
 L _$E86
-S _$E89 .text$00A7C9C0
+S _$E89 .text$00A7BEC0
 L _$E89
-S _$E92 .text$00A7C9E0
+S _$E92 .text$00A7BEE0
 L _$E92
-S _$E95 .text$00A7CA00
+S _$E95 .text$00A7BF00
 L _$E95
-S _$E98 .text$00A7CA20
+S _$E98 .text$00A7BF20
 L _$E98
+S _$E2 .text$00A7C940
+L _$E2
+S _$E5 .text$00A7C960
+L _$E5
+S _$E8 .text$00A7C980
+L _$E8
+S _$E11 .text$00A7C9A0
+L _$E11
+S _$E14 .text$00A7C9C0
+L _$E14
+S _$E17 .text$00A7C9E0
+L _$E17
+S _$E20 .text$00A7CA00
+L _$E20
+S _$E23 .text$00A7CA20
+L _$E23
 S _$E101 .text$00A7CA40
 L _$E101
 S _$E104 .text$00A7CA60
@@ -86,6 +86,7 @@ S ??_C@_07LEDFEDMA@aol?4exe?$AA@ .rdata$00AA1484
 S ??_C@_0N@NLIHOLOP@iexplore?4exe?$AA@ .rdata$00AA1614
 S ??_C@_0N@BKHFAILJ@netscape?4exe?$AA@ .rdata$00AA1624
 S ??_C@_03KHDHPAEP@fx_?$AA@ .rdata$00AA40A4
+S ??_C@_0BH@OKMKFFCK@Unknown?5variable?3?5?8?$CFs?8?$AA@ .rdata$00AAEA80
 S ?g_00B22C84_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B22C84
 S ?g_00B22C90_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B22C90
 S ?g_00B22C9C_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B22C9C
@@ -111,14 +112,8 @@ S ?g_00B43C5C_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@
 S ?g_00B43C68_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B43C68
 S ?g_00B43C74_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B43C74
 S ?g_00B43C80_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B43C80
-S ?g_00B46950_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B46950
-S ?g_00B4695C_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B4695C
-S ?g_00B46968_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B46968
-S ?g_00B46974_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B46974
-S ?g_00B46980_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B46980
-S ?g_00B4698C_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B4698C
-S ?g_00B46998_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B46998
-S ?g_00B469A4_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B469A4
+S _sDollarSign .bss$00B46950
+L _sDollarSign
 S ?g_00B479C0_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B479C0
 S ?g_00B479CC_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B479CC
 S ?g_00B479D8_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B479D8
@@ -126,17 +121,61 @@ S ?g_00B479E4_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@
 S ?g_00B479F0_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B479F0
 S ?g_00B479FC_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B479FC
 S ?g_00B47A08_00A72C00@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47A08
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
 R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
 R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
-R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??_7cIGZString@@6B@
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
-R ??_C@_04DNCNJDPH@?5?7?6?$AN?$AA@
-R ??_C@_01EPMOAMKG@$?$AA@
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@II@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD@Z
+R ??0cRZString@@QAE@ABV0@II@Z
+R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
+R ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z
+R ??4cRZString@@QAEAAV0@ABV0@@Z
+R ??_R0?AVcIGZExceptionBase@@@8
+R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R ??_R0?AVcParseError@nSCRes@@@8
+R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
+R __CTA2?AVcParseError@nSCRes@@
+R __TI2?AVcParseError@nSCRes@@
+R ??_C@_01PKGAHCOL@?$CJ?$AA@
+R ??_C@_01ODHLEDKK@?$CI?$AA@
 R ??_C@_01JOAMLHOP@?9?$AA@
 R ??_C@_02EGFLAODH@?9?$CL?$AA@
 R ??_C@_01IPJKGB@?$CD?$AA@
+R ??_C@_04DNCNJDPH@?5?7?6?$AN?$AA@
+R ??_C@_01EPMOAMKG@$?$AA@

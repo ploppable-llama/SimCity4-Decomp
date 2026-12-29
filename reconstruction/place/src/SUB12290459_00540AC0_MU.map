@@ -1,0 +1,20 @@
+# COMDATs of src/game/cSC4PathInfo/SUB12290459_00540AC0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3fc90fdb .rdata$00A99D20
+L __real@3fc90fdb
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z
+R ?begin@?$hashtable@U?$pair@$$CBKUcPathEntry_00540AC0@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUcPathEntry_00540AC0@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUcPathEntry_00540AC0@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBKUcPathEntry_00540AC0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUcPathEntry_00540AC0@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUcPathEntry_00540AC0@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUcPathEntry_00540AC0@@@_STL@@@2@@2@XZ
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?reserve@?$vector@UcS3DVector3_00540AC0@@V?$allocator@UcS3DVector3_00540AC0@@@_STL@@@_STL@@QAEXI@Z
+R ?push_back@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXABK@Z
+R ?_M_insert_overflow@?$vector@UcS3DVector3_00540AC0@@V?$allocator@UcS3DVector3_00540AC0@@@_STL@@@_STL@@IAEXPAUcS3DVector3_00540AC0@@ABU3@ABU__false_type@2@I_N@Z
+R ?insert@?$vector@UcS3DVector3_00540AC0@@V?$allocator@UcS3DVector3_00540AC0@@@_STL@@@_STL@@QAEPAUcS3DVector3_00540AC0@@PAU3@ABU3@@Z
+R __real@3e4ccccd
+R __real@3f000000
+R __real@0000000000000000
+N __real@3e4ccccd __real@3e4ccccd$00A94D54

@@ -1,0 +1,35 @@
+# COMDATs of src/game/cSCResourceCatalogView/SUB12290459_00686D30_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_06PAOMPDJH@?$DMnone?$DO?$AA@ .rdata$00AAFEA0
+S ??_C@_09BFIOMJJM@Filename?3?$AA@ .rdata$00AAFEA8
+S ??_C@_0L@KJCMBGGH@Instances?3?$AA@ .rdata$00AAFEB4
+S ??_C@_0P@HHHDJFIL@Resource?5Type?3?$AA@ .rdata$00AAFEC0
+S ??_C@_0BJ@GKLGPKJN@Remove?5Selected?5Resource?$AA@ .rdata$00AAFED0
+S ??_C@_0BB@CJOKKGCL@Add?5New?5Resource?$AA@ .rdata$00AAFEEC
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ??A?$map@KKU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKK@_STL@@@2@@_STL@@QAEAAKABK@Z
+R ??_C@_06FMBNCPDL@Cancel?$AA@
+R ??_C@_04KNCIGIPG@Done?$AA@

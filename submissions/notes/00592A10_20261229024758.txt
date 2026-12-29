@@ -1,1 +1,0 @@
-00592A10	alfrothull	Residue 5 rows (0x592C8D/0x592C93). 102 forms (naming helpers on prop or free, name references, operator-> variants) stay at 5. Deleting single statements or adding one use of prop, arguments or index behind every statement (349 variants) does not turn the rows.

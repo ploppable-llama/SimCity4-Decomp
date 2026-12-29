@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4Train/SUB12290508_00557BF0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@bf800000 .rdata$00A9C7AC
+L __real@bf800000
+S __real@41200000 .rdata$00A9C7BC
+L __real@41200000
+S __real@3c8efa35 .rdata$00A9C7D0
+L __real@3c8efa35
+R __real@3f800000
+R __real@bf000000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R __real@3ff0000000000000
+R __real@3a83126f
+R __real@3c23d70a
+R __real@00000000

@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/SUB12290508_005C0740_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ?_M_insert_overflow@?$vector@UtEffectChild_005C0740@@V?$allocator@UtEffectChild_005C0740@@@_STL@@@_STL@@IAEXPAUtEffectChild_005C0740@@ABU3@ABU__false_type@2@I_N@Z
