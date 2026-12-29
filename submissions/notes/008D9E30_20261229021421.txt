@@ -1,0 +1,1 @@
+008D9E30	anonymous	Matched with 0x8D9990, see its note: pixels passed by value as {bits, pitch}, copied and moved for each line; the copy's unused pitch is the spare stack slot. Written from the binary only.
