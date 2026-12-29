@@ -198,8 +198,10 @@ def print_function(s, head=True):
         print('      also in %s, slot %d%s' % (u['class'], u['slot'], ': ' + u['method'] if u['method'] else ''))
     if len(s['also']) > 5:
         print('      and %d more' % (len(s['also']) - 5))
-    for r in s['choices']:
+    for i, r in enumerate(s['choices']):
         what = 'renamed %s -> %s' % (r['old'], r['new']) if r['old'] != r['new'] else 'looked at again, %s stays' % r['new']
+        if choices.goes_back(s['choices'], i):
+            what += ': goes back, the evidence did not hold'
         print('  %s  %s   (%s%s, %s; best original name then: %s)' % (r['date'], what, r['grade'], ' %.0f%%' % min(99, 100 * float(r['rate'])) if r['rate'] else '', r['situation'], r['original'] or 'none'))
     for r in s['classes']:
         print('  %s  class renamed %s -> %s   (%s; original class %s)' % (r['date'], r['old'], r['new'], r['grade'], r['original'] or 'not proven'))

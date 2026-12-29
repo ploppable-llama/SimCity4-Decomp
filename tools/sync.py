@@ -11,7 +11,8 @@ depend on changed files are deleted so that build.bat recompiles exactly those:
   scaffold/text/X.c      -> out/ReleaseSRT/obj/text/X.obj
   scaffold/data.c etc.   -> out/ReleaseSRT/obj/data.obj, header_pad.obj
   src/<set>/<Class>/X.cpp -> out/ReleaseSRT/obj/srcraw/X.obj (and obj/src/X.obj)
-  include/*, flags*.rsp  -> every out/ReleaseSRT/obj/srcraw/*.obj
+  include/*              -> the objects of the sources that include it, directly or not (include/stl: every object)
+  flags*.rsp             -> every out/ReleaseSRT/obj/srcraw/*.obj
   tools/X.c              -> out/ReleaseSRT/X.exe
 --full forgets the manifest: everything is copied and all of those outputs are
 deleted. Source files in the build tree's src/ that reconstruction/src no longer has
@@ -81,8 +82,8 @@ def outputs_of(rel):
         return [os.path.join(OBJ, 'srcraw', stem + '.obj'), os.path.join(OBJ, 'src', stem + '.obj')]
     if d == 'place/src' and base.endswith('.map'):
         return [os.path.join(OBJ, 'src', stem + '.obj')]
-    # (include/models etc. too: model headers are included by sources)
-    if d == 'include' or d.startswith('include/') or rel in ('flags.rsp', 'flags_o1.rsp', 'flags_od.rsp'):
+    # (other headers: dependents())
+    if d.startswith('include/stl') or rel in ('flags.rsp', 'flags_o1.rsp', 'flags_od.rsp'):
         return [os.path.join(OBJ, 'srcraw', '*.obj'), os.path.join(OBJ, 'src', '*.obj')]
     if rel == 'place/gamecopies_rename.txt':
         return [os.path.join(OBJ, 'src', '*.obj')]
@@ -90,6 +91,18 @@ def outputs_of(rel):
         return [os.path.join('out', 'ReleaseSRT', stem + '.exe')] + (
             [os.path.join(OBJ, 'src', '*.obj')] if stem == 'objplace' else [])
     return []
+
+
+def dependents(rels):
+    """Objects of the sources that include one of the changed headers, directly or not (matched by file name, so rather
+    too many than too few). STLport's own headers include those in include/stl: outputs_of drops every object for them."""
+    heads = [r for r in rels if r.startswith('include/') and not r.startswith('include/stl')]
+    if not heads:
+        return []
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from structwork import trees
+    stems = [os.path.splitext(os.path.basename(p))[0] for p in trees.includers(heads, D)]
+    return [os.path.join(OBJ, k, s + '.obj') for s in stems for k in ('srcraw', 'src')]
 
 
 PREV = os.path.join(D, 'work', 'sync_prev')     # last synced drops.txt / hhdrops.txt
@@ -162,6 +175,7 @@ def main():
     stale = set()
     for rel in real + removed:
         stale.update(outputs_of(rel))
+    stale.update(dependents(real + removed))
     if full:
         stale.update([os.path.join(OBJ, 'text', '*.obj'), os.path.join(OBJ, 'srcraw', '*.obj'),
                       os.path.join(OBJ, 'src', '*.obj'),

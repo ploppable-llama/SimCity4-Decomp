@@ -15,7 +15,7 @@ import zlib
 from . import sources
 from .sources import same, split
 
-VERSION = 1                                                    # goes up when a rule or grade changes: figures are not comparable then
+VERSION = 2                                                    # goes up when a rule or grade changes: figures are not comparable then
 MEASURED = sources.path('names/measured.tsv')
 MIN = 40                                                       # fewer cases: no percentage
 SMALL = 40                                                     # bytes; a larger body in two classes does the same thing in both
@@ -39,6 +39,7 @@ NOTE = {                                                       # situations with
     'both Mac pairings, something against': ('open', 'not measured'),
     'interface header, other name proposed': ('open', 'not measured'),
     'unique text or constant, something against': ('open', 'not measured'),
+    'archive pair, corrected since': ('doubtful', 'the table row was off, and we corrected it: the name belongs to another slot'),
     'archive, by position only': ('open', '8 of 12, too few for a rate'),
     'weak Mac pairing, class does not fit neighbours': ('open', '14 of 16, but only 2 classes'),
     'weak Mac pairing, other name proposed': ('doubtful', '10 of 34'),
@@ -167,6 +168,10 @@ class Model:
             against.add('L')
         a, w, g = have.get('A', ''), have.get('W', ''), have.get('G', '')
         header = 'G' not in hide
+        if a and not hide and name[1].lstrip('_') in self.d.refuted.get(va, ()):    # for measuring the archive stays as it came
+            if not w and not g:
+                return 'archive pair, corrected since'
+            a = ''
         if 'B' in have:
             return 'library bytes'
         if self.fits(va, name, header) is False:

@@ -98,6 +98,28 @@ the audit of ten packets 245 of 265 claims were right (92%), and the reader had 
 About one reader finding in six quotes the same code as a script issue, so the two kinds overlap somewhat. The rule
 `gen-function-by-hand` was added afterwards: nobody was asked about it yet, so no function counts as fully reviewed.
 
+## Changing many files
+
+`./sc4 struct` (`tools/struct_work.py`) is for edits of existing sources that must not change the program.
+
+| Command | Question |
+|---|---|
+| `deal NAME --out DIR --type T` or `--rule R` | which files belong to whom? Writes disjoint shards with the linter's findings |
+| `check` | do the changed sources, and all that include a changed header, still give the same objects? |
+| `ratchet` | does no rule count higher in a touched file? |
+| `gate --shard S` | only the shard's files; no new pragma, assembly, `volatile`, include, define of a reserved name or other line ending? |
+| `verify --shard S` | all of these, with a report |
+| `ledger` | is every row of `decompiled.txt` still there? |
+| `register` | maintainers: put the changed linker names into the name files and build once |
+
+`check` compares code, relocations, what they point to, constants, vtables, exception tables and static data. **EQUAL** means that the linker gets
+the same thing. A new name for an address is accepted if nothing contradicts it, and listed: the bytes cannot tell whether it is right.
+**UNDECIDED** says what could not be compared, for example an inline copy that the build does not use. After somebody has looked,
+`register --accept FILE` takes it. `check` does not prove that the program links: a virtual function renamed in one file while its base class is
+in another gives equal objects and fails in the linker. It warns when a replaced name is used by files outside the set; the full build decides. A function whose code has to change goes the normal way (`tools/intq2.py`).
+
+`tests/struct_objects.py` puts deliberate errors into real sources and checks that `check` sees them.
+
 ## Progress over time
 
 `work/struct_history.tsv` holds one row per day on which source was committed: script issues, how many were added (with new functions, or in existing ones) and

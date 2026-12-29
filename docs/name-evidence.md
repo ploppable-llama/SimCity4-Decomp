@@ -83,6 +83,8 @@ available, but nothing is renamed because of it unless the owner decides so.
   16 bytes). This is not applied to bodies over 40 bytes, which do the same job in both classes, or to `AddRef` and `Release` in classes without a name.
 - A class without a name is not counted when its table is a base or a descendant of a table of the named class.
 - A body that stands in tables of two named, unrelated classes under the same method name proves the method, but not the class.
+- A row of the class tables that we corrected (column `fix`) no longer speaks for its old name: that name belongs to another slot, and its grade is
+  `doubtful` unless something else supports it. For the measurements the archive stays as it came, because our own names helped to correct it.
 
 ## Forwarding functions
 
@@ -94,6 +96,7 @@ About 2,200 functions only pass a call on to the real method. The compiler made 
 Choosing a name closes nothing: `show` keeps listing every candidate, for and against, and the earlier choices. Three files, which only grow, hold what was known then:
 
 - `names/chosen.tsv`: one line per rename (date, function, old and new name, best original name, situation, grade, rate, evidence version). The last line of a function counts.
+  When the evidence did not hold, a line gives the old name back (grade `none` or `doubtful`); `show` then says "goes back, the evidence did not hold".
 - `names/classes.tsv`: one line per class of our source that got the name of an original class (its functions, old and new name, grade). The class is as sure as the
   method that proves it. An empty original class means that an earlier claim was taken back. A suffix such as `cFoo_00401000` marks a private copy next to other definitions of the same class.
 - `names/in_use.tsv`: functions that had the original name without a rename, when that was first seen (`update` adds them).

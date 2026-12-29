@@ -17,7 +17,7 @@ FOO, BAR = ('cFoo', 'Init'), ('cFoo', 'Shutdown')
 def data(claims, slots=(), pops=None, args=None, header=None):
     d = sources.Data()
     d.claims, d.slots = {VA: [(n, g, k, '::'.join(n), '') for n, g, k in claims]}, {VA: list(slots)} if slots else {}
-    d.size, d.tables, d.base = {VA: (10, 'game')}, {}, {}
+    d.size, d.tables, d.base, d.refuted = {VA: (10, 'game')}, {}, {}, {}
     d.pops, d.args, d.header = {VA: {pops}} if pops is not None else {}, args or {}, {}
     d.places, d.above, d.exe = collections.defaultdict(set), {}, True
     for (i, s), (m, n) in (header or {}).items():
@@ -63,6 +63,17 @@ class Grades(unittest.TestCase):
         cs = m.candidates(VA)
         self.assertEqual((cs[0]['name'][1], cs[0]['grade'], cs[1]['grade']), ('Init', 'likely', 'doubtful'))
         self.assertEqual(m.state(VA, cs), 'original')
+
+    def test_a_corrected_table_row(self):
+        def grade(*claims):
+            m = data(claims)
+            m.d.refuted = {VA: {FOO[1]}}
+            c = m.candidates(VA)[0]
+            return c['grade'], c['situation'], m.situation(VA, FOO, 'W')
+        m = data([(FOO, 'A', 'anchor')])
+        self.assertEqual(m.candidates(VA)[0]['situation'], 'archive pair')
+        self.assertEqual(grade((FOO, 'A', 'anchor')), ('doubtful', 'archive pair, corrected since', 'archive pair'))
+        self.assertEqual(grade((FOO, 'A', 'anchor'), (FOO, 'W', 'string'))[1], 'unique text or constant')
 
     def test_one_body_for_two_methods(self):
         def state(*rows, base={}, above={}, size=10, name=FOO):
@@ -156,6 +167,17 @@ class Choices(unittest.TestCase):
         m = data(self.BOTH)
         m.candidates = lambda va, f=m.candidates: f(va, said)
         self.assertEqual(self.problem(r, m), 'disputed')
+
+    def test_going_back(self):
+        m = data([(FOO, 'A', 'anchor')])
+        there = choices.row(m, VA, 'F_00401000', FOO[1], FOO, m.candidates(VA), '2026-01-01', '1')
+        m.d.refuted = {VA: {FOO[1]}}
+        self.assertEqual(choices.problem(m, VA, there, [FOO], FOO, m.candidates(VA)), 'fell')
+        old = ('', 'F_00401000')
+        back = choices.row(m, VA, FOO[1], old[1], old, m.candidates(VA), '2026-01-02', '2')
+        self.assertEqual((back['grade'], back['situation']), ('none', 'archive pair, corrected since'))
+        self.assertEqual(choices.problem(m, VA, back, [old], old, m.candidates(VA)), '')
+        self.assertEqual([choices.goes_back([there, back], i) for i in (0, 1)], [False, True])
 
     def test_what_was_known_is_not_repeated(self):
         m = data(self.BOTH)

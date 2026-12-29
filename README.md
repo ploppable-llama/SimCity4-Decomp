@@ -72,7 +72,7 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 5,153 | 1,819 | 17,153 | 71% |
+| Functions | 5,154 | 1,819 | 17,152 | 71% |
 | Types | 28,521 | 2,189 | 15,245 | 33% |
 | Members | 20,589 | 17,971 | 33,963 | 47% |
 | Virtual methods | 16,219 | 2,040 | 20,787 | 53% |
@@ -80,20 +80,20 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 | Locals | 4,751 | 30,954 | 48,046 | 57% |
 | Globals | 3,833 | 13 | 1,216 | 24% |
 | Other | 481 | 192 | 4,925 | 88% |
-| **All** | 84,829 | 74,767 | 166,652 | 51% |
+| **All** | 84,830 | 74,767 | 166,651 | 51% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
-**Original names.** For 11,268 of the 34,352 functions in the executable (32.80%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
+**Original names.** For 11,245 of the 34,352 functions in the executable (32.73%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 6,210 | 55.11% |
-| Our source has another name | 1,563 | 13.87% |
-| Our source has a generated name | 560 | 4.97% |
-| Our source has a weak name | 120 | 1.06% |
-| Only passes a call on, made by a tool, gets no name | 1,079 | 9.58% |
-| Not integrated yet | 1,736 | 15.41% |
+| Our source uses it | 6,209 | 55.22% |
+| Our source has another name | 1,550 | 13.78% |
+| Our source has a generated name | 553 | 4.92% |
+| Our source has a weak name | 120 | 1.07% |
+| Only passes a call on, made by a tool, gets no name | 1,079 | 9.60% |
+| Not integrated yet | 1,734 | 15.42% |
 
 For another 2,189 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 

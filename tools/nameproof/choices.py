@@ -59,6 +59,11 @@ def row(model, va, old, new, name, cands, date, version):
                 grade=grade, rate='%.3f' % ours['rate'] if ours and ours['rate'] is not None else '', version=version)
 
 
+def goes_back(rows, i):
+    """Does line i of a function give it a name back that an earlier line had replaced, without claiming an original name?"""
+    return rows[i]['old'] != rows[i]['new'] and rows[i]['grade'] not in AVAILABLE and any(r['old'] == rows[i]['new'] for r in rows[:i])
+
+
 def problem(model, va, r, have, name, cands):
     """'' or a key of WHY. have: the plain names in our source; r: the recorded line. What was already so when it was recorded is not repeated."""
     if not any(same(x, name) for x in have):

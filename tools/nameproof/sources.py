@@ -226,6 +226,7 @@ def build(exe_file):
     d = Data()
     d.claims, d.slots, d.args, seen = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(set), set()
     d.tables, d.base = collections.defaultdict(list), {}
+    was_, is_ = collections.defaultdict(set), collections.defaultdict(set)   # methods of rows before and after we corrected them
     d.size = {r['va']: (int(r['size'] or 0), r['region']) for r in table('work/fndb.tsv')}
     d.above = ancestors()
 
@@ -245,6 +246,9 @@ def build(exe_file):
         d.slots[va].append((r['vftable'], int(r['slot']), cls, r['method']))
         d.tables[va].append((r['vftable'], cls.split('::')[-1], int(r['slot']), {split(re.sub(r'_\d+$', '', n))[1].lstrip('_') for n in (r['mac_name'], r['method']) if n}))
         old = was(r)
+        if old:
+            was_[va].add(split(old)[1].lstrip('_'))
+        is_[va] |= d.tables[va][-1][3]
         mac = old if old and not re.match(r'cI[A-Z]', old) else r['mac_name']
         if mac:
             claim(va, 'A', r['evidence'].split(' ')[0] + ('+' if 'paired' in r['evidence'] else ''), mac, where)
@@ -254,8 +258,12 @@ def build(exe_file):
         if r['mac_name']:
             d.args[split(r['mac_name'])].add(stack(vnames.split_signature(r['mac_name'])[2]))
     for r in table('work/gx/classtables/names.tsv'):
+        if was(r):
+            was_[r['va']].add(split(was(r))[1].lstrip('_'))
+        is_[r['va']].add(split(r['name'])[1].lstrip('_'))
         if not any(c[1] == 'A' for c in d.claims[r['va']]):
             claim(r['va'], 'A', r['evidence'].split(' ')[0] + ('+' if 'paired' in r['evidence'] else ''), was(r) or r['name'], 'names.tsv')
+    d.refuted = {va: names - is_[va] for va, names in was_.items() if names - is_[va]}
     for r in table('work/gx/winmac.tsv'):
         claim(r['win_va'], 'W', re.sub(r'\d+$', '', r['method']), r['mac_name'], 'Mac %s' % r['mac_va'])
     d.pure = collections.defaultdict(set)                      # (interface, slot) -> Mac names of the pure virtual

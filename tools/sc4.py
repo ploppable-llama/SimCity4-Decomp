@@ -21,6 +21,7 @@
                                         file a match (or an improved near miss) under submissions/
     ./sc4 names <command>               generated, weak and chosen names: status, show, list, worst, check, history (docs/semantic-names.md)
     ./sc4 names evidence <command>      evidence for original names: show, worst, recheck, choose, stats, propose, dispute, record (docs/name-evidence.md)
+    ./sc4 struct <command>              structural work on many files: check, ratchet, gate, verify, ledger, register, deal (docs/structural-review.md)
     ./sc4 review <command>              structural review: next, record, status, list, progress, history (docs/structural-review.md)
     ./sc4 status                        headline progress numbers
     ./sc4 readme                        regenerate README.md and its charts
@@ -412,6 +413,16 @@ def cmd_review(a):
         return lint_estimate.main(list(a[1:]))
     import struct_notes
     return struct_notes.main(list(a))
+
+
+def cmd_struct(a):
+    """Structural work on many files at once (tools/struct_work.py): check | ratchet | gate | verify | ledger | register | deal"""
+    import struct_work
+    try:
+        return struct_work.main(list(a))
+    except struct_work.trees.Fail as e:
+        print('error: %s' % e)
+        return 1
 
 
 def cmd_names(a):
@@ -2235,7 +2246,7 @@ def cmd_release(a):
 
 cmd_submit.__doc__ = _cmd_submit.__doc__
 
-COMMANDS = {'review': cmd_review, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
+COMMANDS = {'review': cmd_review, 'struct': cmd_struct, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
             'note': cmd_note, 'release': cmd_release, 'status-of': cmd_status_of,
             'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
             'integrate': cmd_integrate}

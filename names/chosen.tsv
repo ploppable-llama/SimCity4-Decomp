@@ -2173,3 +2173,4 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-29	009D9537	cRW::InitR	cRW::Init_009D9537	cGZWinScrollbar2::Init	both Mac pairings and header	certain		1.f1a7.3
 2026-12-29	009DA7A1	cWinMgr120::Shutdown9DA7A1	cWinMgr120::Shutdown	cGZWinMgrW32::Shutdown	one Mac pairing and header	certain	0.989	1.f1a7.3
 2026-12-29	009DAA1C	cWinMgr120::Init9DAA1C	cWinMgr120::Init	cGZWinMgrW32::Init	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	00576F60	G56C_00576F60::GetLocation	G56C_00576F60::F00576F60	cSC4DisasterInstanceEarthquake::GetLocation	archive pair, corrected since	none		2.f1a7.3
