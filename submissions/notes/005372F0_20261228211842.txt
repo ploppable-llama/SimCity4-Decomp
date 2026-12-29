@@ -1,0 +1,1 @@
+005372F0	noratheexplora	0.030 -> 0.026: scripted search over the member functions of the vector and matrix classes (constructors as list or body, .x against [0], value or const reference, named result, term orders of three-term sums; beam of 4). What helped: operator- reads its argument by [i]. Left: order of x87 loads. 620 forms, nothing better.
