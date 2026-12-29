@@ -1,0 +1,1 @@
+009E784A	noratheexplora	b133: nothing to solve here, wrong split. This entry starts right after the ret of 009E77D0 (122 B) and is only reached by a jump from it; reconstruction/symbols.txt lists the whole std::money_get<wchar_t>::do_get as built from source (D) at 009E77D0, from the STLport 4.5.3 library with cl 13.00. The entry can be merged into 009E77D0 and closed.

@@ -1,0 +1,1 @@
+00A66A31	noratheexplora	b133: byte-exact in a local test with a swap helper that leaves the result in eax (mov eax, value; bswap eax; no store back), which RZSwap32 of sc4_asm.h does not give (0.073 with it). Same for 00A669CD. Not submitted: needs the owner's decision on a second helper.

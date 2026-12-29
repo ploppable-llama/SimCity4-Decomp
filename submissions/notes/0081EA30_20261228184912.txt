@@ -1,0 +1,1 @@
+0081EA30	noratheexplora	b133: byte-exact with RZSwap16 of reconstruction/include/sc4_asm.h (header of 28 Dec) in the recorded draft, nothing else changed. Not submitted: needs a work/gx/asmok.txt line (sc4_asm.h: RZSwap16, RZSwap32) from the owner. Written from the binary only.

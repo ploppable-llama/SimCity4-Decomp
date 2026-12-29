@@ -1,0 +1,1 @@
+005D9370	noratheexplora	b133: byte-exact with QueryTimeStampCounter of reconstruction/include/sc4_asm.h (cpuid; rdtsc) in place of the call in the recorded draft, nothing else changed. Not submitted: needs a work/gx/asmok.txt line (sc4_asm.h: QueryTimeStampCounter) from the owner.

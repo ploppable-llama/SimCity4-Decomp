@@ -1,0 +1,1 @@
+0081E6D0	noratheexplora	b133: byte-exact with RZSwap32 of reconstruction/include/sc4_asm.h in place of _byteswap_ulong in the recorded draft, nothing else changed. Not submitted: needs a work/gx/asmok.txt line (sc4_asm.h: RZSwap32) from the owner.
