@@ -1,0 +1,1 @@
+008688B0	noratheexplora	Claude Opus 5.6 Byte-exact in a local test. Naked function in the form of 0086FC70 (whole body in __asm under a guard, a plain zero fill in #else): the saves, the unreachable dword loop and the leave belong to the hand-written code. Needs a line on work/gx/asmok.txt.
