@@ -111,7 +111,7 @@ struct cSTETerrain_00ab3d18_VT_00743FA0 {        // vtable 00ab3d18, 98 slots (O
 // ---- end generated types ----
 struct G158C_00743FA0_00743FA0 { float f; char pad_0xad[32]; };
 struct G158G_00743FA0_00743FA0 { char pad_0xad[0x18]; G158C_00743FA0_00743FA0 *cells; };
-struct G158_00743FA0_00743FA0 {
+struct cSTETerrain_00743FA0 {
     char pad_0xad[0x24];
     G158G_00743FA0_00743FA0 *g;
     unsigned w, h;
@@ -121,7 +121,7 @@ struct G158_00743FA0_00743FA0 {
     bool CellHasWater(unsigned x, unsigned y);
 };
 #pragma code_seg(".text$00743FA0")
-bool G158_00743FA0_00743FA0::CellHasWater(unsigned x, unsigned y)
+bool cSTETerrain_00743FA0::CellHasWater(unsigned x, unsigned y)
 {
     if (!In(x, y)) return false;
     unsigned i = stride * y + x;

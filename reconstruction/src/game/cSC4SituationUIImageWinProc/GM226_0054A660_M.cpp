@@ -6,10 +6,10 @@ struct G226_Win54_0054A660 {
     char pad_0x4[0xf8 - 4];
     G226_Sub54_0054A660 sub;
     void Update_004209D0();
-    void Paint_0054A660();
+    void DoPaint();
 };
 #pragma code_seg(".text$0054A660")
-void G226_Win54_0054A660::Paint_0054A660()
+void G226_Win54_0054A660::DoPaint()
 {
     float f;
     sub.Get_00890377(&f);

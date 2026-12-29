@@ -52,10 +52,10 @@ struct cSC4View3DWin_007EBD70 : P0_007EBD70, B2_007EBD70 {
     char pad_0x10[0x134 - 0x10];
     std::vector<X7_007EBD70 *> items;
     void F7E8090_007EBD70(Y7_007EBD70 *y, X7_007EBD70 *x);        // 0x7E8090
-    bool InvokeCatalogItemCommand(X7_007EBD70 *x, int mode);
+    bool SetCurrentViewInputControl(X7_007EBD70 *x, int mode);
 };
 #pragma code_seg(".text$007EBD70")
-bool cSC4View3DWin_007EBD70::InvokeCatalogItemCommand(X7_007EBD70 *x, int mode)
+bool cSC4View3DWin_007EBD70::SetCurrentViewInputControl(X7_007EBD70 *x, int mode)
 {
     if (x)
         x->M28(this);

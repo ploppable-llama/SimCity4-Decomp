@@ -34,9 +34,9 @@ struct Sub_00689360 {
     V64 V4 V4 V4 V1 V1 V1 virtual void SetArr(char *, unsigned);
 };
 struct Ctx_00689360 { V4 V1 V1 virtual void Done(Sub_00689360 *); };
-struct T { void F(Ctx_00689360 *c); };
+struct T { void GetValue_00689360(Ctx_00689360 *c); };
 #pragma code_seg(".text$00689360")
-void T::F(Ctx_00689360 *c)
+void T::GetValue_00689360(Ctx_00689360 *c)
 {
     Str_00689360 str;
     Sub_00689360 *s = (Sub_00689360 *)((char *)this + 4);

@@ -91,11 +91,11 @@ struct G109C_0079A280 {
     char pad_0x4[0x100-4]; int m100;
     bool Base();
     void Base2();
-    bool F();
+    bool Init();
 };
 void G109Z_0079A280();
 #pragma code_seg(".text$0079A280")
-bool G109C_0079A280::F()
+bool G109C_0079A280::Init()
 {
     if (!Base()) {
         S(0x10000, 0);

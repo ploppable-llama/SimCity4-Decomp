@@ -247,7 +247,7 @@ undefined4 *  CreateParticle_005B9E20();
 undefined4 * __fastcall FUN_005b9f00(undefined4 *param_1);
 void __fastcall FUN_005b9f40(undefined4 *param_1);
 undefined4 * __fastcall FUN_005b9f50(undefined4 *param_1, int _edx, byte param_2);
-void __fastcall FUN_005b9f80(int param_1, int _edx, int param_2);
+void __fastcall AddParticle_005B9F80(int param_1, int _edx, int param_2);
 uint * __fastcall FUN_005b9fc0(int param_1, int _edx, int param_2);
 undefined4  FUN_005ba2f0(float *param_1, float *param_2, float *param_3, float *param_4);
 void  FUN_005ba890(float *param_1, float *param_2, float *param_3, float *param_4, float *param_5);
@@ -335,7 +335,7 @@ extern uint iRam621cda33;
 
 
 #pragma code_seg(".text$005B9F80")
-void __fastcall FUN_005b9f80(int param_1, int _edx, int param_2)
+void __fastcall AddParticle_005B9F80(int param_1, int _edx, int param_2)
 {
   int iVar1;
   undefined4 *puVar2;

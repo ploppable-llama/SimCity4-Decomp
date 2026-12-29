@@ -2,10 +2,10 @@ struct G71_I_00418780 { virtual void d0(); virtual void d1(); virtual void d2();
 extern G71_I_00418780 *DAT_00b43cec;
 struct G71_00418780 {
 	char pad_0xad[0x1c]; int a, b, c;
-	int Get();
+	int GetAdvicePopupPriorityThreshold();
 };
 #pragma code_seg(".text$00418780")
-int G71_00418780::Get()
+int G71_00418780::GetAdvicePopupPriorityThreshold()
 {
 	switch (DAT_00b43cec->Mode()) {
 	case 0: return a;

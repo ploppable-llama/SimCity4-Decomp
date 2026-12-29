@@ -1,7 +1,7 @@
 struct G73X_007E61D0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();  virtual bool Q(int a); };
 struct G73V_007E61D0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();  virtual void P(); };
 struct G73T_007E61D0 { void M_0089058F(); };
-struct G73A_007E61D0 { char pad_0xad[0xf4]; G73X_007E61D0 *x; char pad_0xf8[0x154-0xf8]; G73V_007E61D0 *v; char pad_0x158[0x160-0x158]; G73T_007E61D0 t; char pad_0xad3[0x178-0x160-1]; bool flag; bool SetRotation(int a); };
+struct cSC4View3DWin_007E61D0 { char pad_0xad[0xf4]; G73X_007E61D0 *x; char pad_0xf8[0x154-0xf8]; G73V_007E61D0 *v; char pad_0x158[0x160-0x158]; G73T_007E61D0 t; char pad_0xad3[0x178-0x160-1]; bool flag; bool SetRotation(int a); };
 #pragma code_seg(".text$007E61D0")
-bool G73A_007E61D0::SetRotation(int a) { bool r = x->Q(a); if (r) { if (!flag && v) { flag = true; v->P(); } t.M_0089058F(); } return r; }
+bool cSC4View3DWin_007E61D0::SetRotation(int a) { bool r = x->Q(a); if (r) { if (!flag && v) { flag = true; v->P(); } t.M_0089058F(); } return r; }
 #pragma code_seg()

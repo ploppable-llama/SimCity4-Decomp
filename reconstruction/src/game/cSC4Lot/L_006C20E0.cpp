@@ -7,11 +7,11 @@ template <> struct Fill<0> { virtual void f(Idx<0>) = 0; };
 struct cOwner_006C20E0 : Fill<28>
 {
     virtual void called(uint32_t) = 0;
-    void target();
+    void HasRoadAccess();
 };
 
 #pragma code_seg(".text$006C20E0")
-void cOwner_006C20E0::target()
+void cOwner_006C20E0::HasRoadAccess()
 {
     called(0);
 }

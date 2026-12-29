@@ -5,10 +5,10 @@ struct G235TV_0081FA60_0081FA60 { int sec, usec; };
 struct G235FD_0081FA60_0081FA60 { unsigned count; unsigned fd[64]; };
 struct G235_0081FA60_0081FA60 {
     char pad_0xad[8]; unsigned sock;
-    int F(unsigned flags, unsigned ms);
+    int IsReadableAndOrWritable(unsigned flags, unsigned ms);
 };
 #pragma code_seg(".text$0081FA60")
-int G235_0081FA60_0081FA60::F(unsigned flags, unsigned ms)
+int G235_0081FA60_0081FA60::IsReadableAndOrWritable(unsigned flags, unsigned ms)
 {
     int res;
     G235TV_0081FA60_0081FA60 tv;

@@ -6,10 +6,10 @@ struct G155_006C1D10 {
     G155M_006C1D10 m;
     bool F1a30();
     bool F17e0(int k);
-    bool Check(int k);
+    bool HasOrganicRoadAccess(int k);
 };
 #pragma code_seg(".text$006C1D10")
-bool G155_006C1D10::Check(int k)
+bool G155_006C1D10::HasOrganicRoadAccess(int k)
 {
     G155L_006C1D10 L;
     bool b;

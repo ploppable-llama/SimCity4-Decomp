@@ -4,7 +4,7 @@ struct G89Z_V_0043F080 { virtual void s0(); virtual void AddRef(); virtual void 
 struct G89Z_Raw_0043F080 { G89Z_V_0043F080 *Ctor442920(); };
 G89Z_Raw_0043F080 *__cdecl F005e55e0_89Z(int n);
 extern G89Z_G_0043F080 *DAT_00b43c94;
-struct G89Z_D_0043F080 {
+struct cSC4TutorialSystem_0043F080 {
     char pad_0xad[0x1f]; char f1f;
     char pad_0x20[0x24 - 0x20]; int i24;
     char pad_0x28[0x2c - 0x28]; char f2c;
@@ -13,7 +13,7 @@ struct G89Z_D_0043F080 {
     void startTutorial();
 };
 #pragma code_seg(".text$0043F080")
-void G89Z_D_0043F080::startTutorial()
+void cSC4TutorialSystem_0043F080::startTutorial()
 {
     if (v == 0) {
         G89Z_Raw_0043F080 *r = F005e55e0_89Z(100);

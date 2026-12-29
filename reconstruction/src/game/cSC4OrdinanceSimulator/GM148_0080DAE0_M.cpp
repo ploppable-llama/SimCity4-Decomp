@@ -13,10 +13,10 @@ struct G148_N_0080DAE0 {
 struct G148_C_0080DAE0 {
     char pad_0xad[0x30];
     G148_N_0080DAE0* hdr;
-    int F();
+    int GetOrdinanceAvailableCount();
 };
 #pragma code_seg(".text$0080DAE0")
-int G148_C_0080DAE0::F()
+int G148_C_0080DAE0::GetOrdinanceAvailableCount()
 {
     G148_N_0080DAE0* h = hdr;
     G148_N_0080DAE0* n = h->left;

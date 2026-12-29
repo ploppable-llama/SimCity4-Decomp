@@ -57,10 +57,10 @@ struct G166M_Pri_005775E0 { void Proc_00577540(G166M_Rec_005775E0 *r); };
 struct G166M_Sec_005775E0 {
     char pad_0xad[0xc4];
     std::vector<G166M_Rec_005775E0> vec;
-    bool Find(void *key, unsigned *o1, unsigned *o2);
+    bool GetMostRecentDisasterLocation(void *key, unsigned *o1, unsigned *o2);
 };
 #pragma code_seg(".text$005775E0")
-bool G166M_Sec_005775E0::Find(void *key, unsigned *o1, unsigned *o2)
+bool G166M_Sec_005775E0::GetMostRecentDisasterLocation(void *key, unsigned *o1, unsigned *o2)
 {
     int n = (int)vec.size();
     if (n == 0)

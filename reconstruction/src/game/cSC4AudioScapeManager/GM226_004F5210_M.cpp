@@ -1,10 +1,10 @@
-struct P226_004F5210 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); };
+struct P226_004F5210 { virtual bool QueryInterface(unsigned id, void **out); virtual void AddRef(); };
 struct B0_226_004F5210 { virtual void f0(); };
 struct D226_004F5210 : P226_004F5210, B0_226_004F5210 {
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
 };
 #pragma code_seg(".text$004F5210")
-bool D226_004F5210::QI(unsigned id, void **out)
+bool D226_004F5210::QueryInterface(unsigned id, void **out)
 {
     if (id == 1) {
         *out = (P226_004F5210 *)this; AddRef(); return true;

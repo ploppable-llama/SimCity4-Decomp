@@ -8,11 +8,11 @@ struct G110_005EE790 {
     virtual bool S14();
     char pad_0x4[0x60 - 4];
     G110O_005EE790 *f60;
-    bool M();
+    bool Shutdown();
     void B_005E8980();
 };
 #pragma code_seg(".text$005EE790")
-bool G110_005EE790::M()
+bool G110_005EE790::Shutdown()
 {
     if (S14()) {
         if (f60) {

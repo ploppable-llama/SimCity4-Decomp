@@ -24,8 +24,8 @@ int FUN_00668ba0(...);
 int FUN_00668c70(...);
 int FUN_00668f50(...);
 int FUN_00668ff0(...);
-int __fastcall FUN_00669250(int arg1);
-int FUN_00669270(...);
+int __fastcall AsIGZWin_00669250(int arg1);
+int QueryInterface_00669270(...);
 void  FUN_006692d0();
 int FUN_00669450(...);
 int FUN_00669460(...);
@@ -39,9 +39,9 @@ int PromptToSave_0066A4E0(...);
 int FUN_0066a940(...);
 uint  GZOnCommand_0066A9E0(int arg1, undefined4 arg2);
 int FUN_0066aa00(...);
-int FUN_0066b110(...);
+int QueryInterface_0066B110(...);
 uint __fastcall GZOnCommand_0066B160(int *arg1, int _edx, int arg2, undefined4 arg3);
-int FUN_0066b190(...);
+int QueryInterface_0066B190(...);
 void __fastcall FUN_0066b1d0(int *arg1);
 void __fastcall FUN_0066b220(int arg1, int _edx, int *arg2);
 void  FUN_0066b340(int arg1, int arg2, undefined4 *arg3);
@@ -60,7 +60,7 @@ void __fastcall FUN_0066bd70(int arg1, int _edx, int *arg2);
 int FUN_0066be40(...);
 int FUN_0066bf90(...);
 int FUN_0066c570(...);
-void __fastcall FUN_0066cdb0(int *arg1, int _edx, short arg2, float arg3);
+void __fastcall addPoint_0066CDB0(int *arg1, int _edx, short arg2, float arg3);
 void __fastcall FUN_0066d1e0(int *arg1, int _edx, uint arg2);
 uint  FUN_0066dce0(int arg1, undefined4 arg2);
 int FUN_0066dee0(...);
@@ -188,7 +188,7 @@ void __fastcall FUN_0066b380(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_0066b440(int *arg1, int _edx, int *arg2, short *arg3);
 void __fastcall FUN_0066b4a0(int *arg1, int _edx, int *arg2, int arg3, int arg4, short *arg5, int arg6);
 void __fastcall FUN_0066bd70(int arg1, int _edx, int *arg2);
-void __fastcall FUN_0066cdb0(int *arg1, int _edx, short arg2, float arg3);
+void __fastcall addPoint_0066CDB0(int *arg1, int _edx, short arg2, float arg3);
 void __fastcall FUN_0066d1e0(int *arg1, int _edx, uint arg2);
 uint  FUN_0066dce0(int arg1, undefined4 arg2);
 void  FUN_0066e140(int arg1);
@@ -202,7 +202,7 @@ void __fastcall FUN_0066e4b0(int *arg1, int _edx, int *arg2, int arg3, int arg4,
 /* WARNING: Removing unreachable block (ram,0x0066e8e0) */ void __fastcall FUN_0066e870(int *arg1);
 
 #pragma code_seg(".text$00669250")
-int __fastcall FUN_00669250(int arg1)
+int __fastcall AsIGZWin_00669250(int arg1)
 {
   return arg1 + -0xe4;
 }

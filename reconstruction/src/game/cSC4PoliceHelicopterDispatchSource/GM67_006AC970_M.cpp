@@ -8,10 +8,10 @@ struct G67S_006AC970 {
 void __cdecl G67Sub_005DB3C0(G67S_006AC970 *s, void *p);
 struct G67_006AC970 {
 	char pad_0xad[0x14]; char f14[8]; int f1c;
-	bool F(G67S_006AC970 *s);
+	bool Read(G67S_006AC970 *s);
 };
 #pragma code_seg(".text$006AC970")
-bool G67_006AC970::F(G67S_006AC970 *s)
+bool G67_006AC970::Read(G67S_006AC970 *s)
 {
 	unsigned short v;
 	s->V7(&v);

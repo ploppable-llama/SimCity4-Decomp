@@ -12,13 +12,13 @@ struct G175_G_006E7040 {
 };
 void G175_Add_006E7040(G175_Vec_006E7040 *v, int ix, int iz, int a, int b, float f3, float f2, float z);
 void G175_Post_006E7040(unsigned m, int a, int b, int c, int d, int e);
-struct G175_T_006E7040 {
+struct cSC4PollutionSimulator_006E7040 {
 	char pad_0xad[0x4c]; G175_G_006E7040 *g;
 	void Upd();
 	void AddRadiationToCity(float *p, float f2, float f3);
 };
 #pragma code_seg(".text$006E7040")
-void G175_T_006E7040::AddRadiationToCity(float *p, float f2, float f3)
+void cSC4PollutionSimulator_006E7040::AddRadiationToCity(float *p, float f2, float f3)
 {
 	if (f3 > 0.0f && f2 != 0.0f) {
 		int a, b;

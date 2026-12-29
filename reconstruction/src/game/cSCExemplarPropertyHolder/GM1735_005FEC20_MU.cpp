@@ -6,10 +6,10 @@ struct G1735P_EC20_005FEC20 { virtual void v0_005FEC20(); virtual void v1_005FEC
 G1735E_EC20_005FEC20 *__cdecl G127_LB_1735_005FEC20(G1735E_EC20_005FEC20 *f, G1735E_EC20_005FEC20 *l, const G1735K_EC20_005FEC20 *k, G1735C_EC20_005FEC20 c, int *b); // 0x5FE940
 struct G1735_EC20_005FEC20 {
     char pad_0xad[8]; G1735E_EC20_005FEC20 *beg, *end; char pad_0x10[0x18 - 0x10]; G1735P_EC20_005FEC20 *p;
-    bool Has(unsigned k);
+    bool HasProperty(unsigned k);
 };
 #pragma code_seg(".text$005FEC20")
-bool G1735_EC20_005FEC20::Has(unsigned k)
+bool G1735_EC20_005FEC20::HasProperty(unsigned k)
 {
     G1735K_EC20_005FEC20 kk;
     kk.z = 0;

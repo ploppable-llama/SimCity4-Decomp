@@ -34,7 +34,7 @@ public:
 	virtual bool Rebalance(uint32_t v);                       // 0x00943A2E
 	virtual bool Clear();                                     // 0x0094397E
 	virtual bool SetMedian(uint32_t v);                       // 0x009404C2
-	virtual uint32_t S8();                                    // 0x00943C46
+	virtual uint32_t Choose();                                    // 0x00943C46
 	virtual uint32_t Count();                                 // 0x0094067A
 	virtual bool S10(uint8_t &v, uint32_t i);                 // 0x0093877E (shared stub)
 	virtual bool GetAt(uint32_t i, uint32_t *out);            // 0x00943A9B

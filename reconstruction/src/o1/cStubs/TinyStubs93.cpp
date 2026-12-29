@@ -115,11 +115,11 @@ uint32_t cStubs::GetTypeB8BEA18()
 struct cCallA8 : Fill<42>
 {
 	virtual void m() = 0;
-	bool Call();
+	bool Pause();
 };
 
 #pragma code_seg(".text$00937875")
-bool cCallA8::Call()
+bool cCallA8::Pause()
 {
 	m();
 	return true;

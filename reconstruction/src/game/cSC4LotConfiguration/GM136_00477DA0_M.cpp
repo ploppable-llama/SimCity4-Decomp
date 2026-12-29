@@ -9,14 +9,14 @@ struct G136It_00477DA0 {
     }
     bool test() const { return (*p & (1u << off)) != 0; }
 };
-struct G136C_00477DA0 {
+struct cSC4LotConfiguration_00477DA0 {
     char pad_0xad[0x6c];
     unsigned* base;
     unsigned off;
     bool IsCompatibleWithPurposeType(int idx);
 };
 #pragma code_seg(".text$00477DA0")
-bool G136C_00477DA0::IsCompatibleWithPurposeType(int idx)
+bool cSC4LotConfiguration_00477DA0::IsCompatibleWithPurposeType(int idx)
 {
     G136It_00477DA0 it; it.p = base; it.off = off;
     it.adv(idx);

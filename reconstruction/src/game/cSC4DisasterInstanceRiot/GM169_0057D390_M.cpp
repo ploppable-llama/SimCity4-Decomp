@@ -5,12 +5,12 @@ struct G169G_0057D390 { virtual void v0(); virtual void v1(); virtual void v2();
 struct G169N_0057D390 { G169N_0057D390 *next; };
 extern G169S_0057D390 *DAT_00b43cec;
 extern G169G_0057D390 *DAT_00b43dc0;
-struct G169_0057D390 {
+struct cSC4DisasterInstanceRiot_0057D390 {
     char pad_0xad[8]; int a8; char pad_0xc[0x1c - 12]; G169N_0057D390 *l; char pad_0x20[0x28 - 0x20]; int st;
     void UpdatePhase();
 };
 #pragma code_seg(".text$0057D390")
-void G169_0057D390::UpdatePhase()
+void cSC4DisasterInstanceRiot_0057D390::UpdatePhase()
 {
     switch (st) {
     case 0:

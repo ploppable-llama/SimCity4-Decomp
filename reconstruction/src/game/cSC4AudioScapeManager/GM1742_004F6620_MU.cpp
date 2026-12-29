@@ -46,7 +46,7 @@ struct G_004F6620_004F6620 { char pad_0xad[0x1c]; PN_004F6620_004F6620* lst; int
 struct GN_004F6620_004F6620 { GN_004F6620_004F6620* next; GN_004F6620_004F6620* prev; G_004F6620_004F6620* val; };
 struct Lk_004F6620_004F6620 { virtual void s0_004F6620(); virtual void Lock(); virtual void Unlock(); };
 struct Gd_004F6620_004F6620 { int z; Lk_004F6620_004F6620 *l; Gd_004F6620_004F6620(Lk_004F6620_004F6620 *x) : l(x) { l->Lock(); } ~Gd_004F6620_004F6620() { l->Unlock(); } };
-struct O_004F6620_004F6620 {
+struct cSC4AudioScapeManager_004F6620 {
     char pad_0xad[0xc]; int fc; char pad_0x10[0x44 - 0x10];
     Lk_004F6620_004F6620 lk;
     char pad_0x48[0x54 - 0x48];
@@ -54,7 +54,7 @@ struct O_004F6620_004F6620 {
     bool ClearAllLayers(unsigned mask, bool flag);
 };
 #pragma code_seg(".text$004F6620")
-bool O_004F6620_004F6620::ClearAllLayers(unsigned mask, bool flag)
+bool cSC4AudioScapeManager_004F6620::ClearAllLayers(unsigned mask, bool flag)
 {
     Gd_004F6620_004F6620 gd_004F6620(&lk);
     GN_004F6620_004F6620* L = groups;

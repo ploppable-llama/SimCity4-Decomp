@@ -354,13 +354,13 @@ struct G192T_0065AF10_0065AF10 : G192A_0065AF10_0065AF10, virtual G192V_0065AF10
   char f260, f261;
   char pad_0xad2[2];
   int f264;
-  void Update(bool flag);
+  void ModelStateChanged(bool flag);
 };
 extern G192G1_0065AF10_0065AF10 *DAT_00b43cec_0065AF10;
 extern G192G2_0065AF10_0065AF10 *DAT_00b43dd0_0065AF10;
 bool __cdecl G192F_006584D0_0065AF10(int x, int y, G192O_0065AF10_0065AF10 **out, int a);
 #pragma code_seg(".text$0065AF10")
-void G192T_0065AF10_0065AF10::Update(bool flag)
+void G192T_0065AF10_0065AF10::ModelStateChanged(bool flag)
 {
     if (!DAT_00b43cec_0065AF10->V99(f23c, f240))
     {

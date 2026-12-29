@@ -29,7 +29,7 @@ public:
 	virtual bool Rebalance(uint32_t v);
 	virtual bool Clear();
 	virtual bool SetMedian(uint32_t v);
-	virtual uint32_t S8();
+	virtual uint32_t Choose();
 	virtual uint32_t Count();
 	virtual bool S10(uint8_t &v, uint32_t i);
 	virtual bool GetAt(uint32_t i, uint32_t *out);

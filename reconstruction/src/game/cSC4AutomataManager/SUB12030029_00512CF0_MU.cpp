@@ -274,7 +274,7 @@ uint FUN_00525aa0_00512CF0(...);
 uint FUN_00526380_00512CF0(...);
 uint FUN_005278e0_00512CF0(...);
 uint FUN_00527d30_00512CF0(...);
-uint FUN_0054e3d0_00512CF0(...);
+uint DoStopAtStationTick_0054E3D0_00512CF0(...);
 uint FUN_005650a0_00512CF0(...);
 uint FUN_005d76a0_00512CF0(...);
 uint FUN_005e04a0_00512CF0(...);

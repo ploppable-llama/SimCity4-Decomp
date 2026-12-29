@@ -10,7 +10,7 @@ struct Ob_0048B860 { char pad_u1[0x3c]; float f; };
 struct Mgr_0048B860 { V4 V1 V1 V1 virtual Ob_0048B860 *Get(unsigned long id); V4 V1 V1 virtual int Collect(HS_0048B860 *h, unsigned long id); };
 extern Mgr_0048B860 *DAT_00b43d80_0048B860;
 #pragma code_seg(".text$0048B860")
-void __stdcall FUN_0048b860_0048B860(std::vector<unsigned long> *ids, float *r)
+void __stdcall GetMaxFootprintForFloraFamilies_0048B860(std::vector<unsigned long> *ids, float *r)
 {
     Mgr_0048B860 *m = DAT_00b43d80_0048B860;
     r[2] = 0.0f;

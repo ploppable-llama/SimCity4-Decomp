@@ -30,7 +30,7 @@ uint * __fastcall FUN_0048ee50(uint *param_1, int _edx, uint param_2);
 void  FUN_0048eea0(int *param_1, int *param_2, int *param_3);
 void __fastcall FUN_0048eef0(undefined1 *param_1);
 int FUN_0048ef20(...);
-bool __fastcall FUN_0048ef60(int param_1, int _edx, int *param_2);
+bool __fastcall Write_0048EF60(int param_1, int _edx, int *param_2);
 int FUN_0048f290(...);
 undefined4  FUN_0048f490(undefined4 *param_1);
 int FUN_0048f4d0(...);
@@ -120,7 +120,7 @@ struct V5_0048EF60 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0048EF60*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$0048EF60")
-bool __fastcall FUN_0048ef60(int param_1, int _edx, int *param_2)
+bool __fastcall Write_0048EF60(int param_1, int _edx, int *param_2)
 {
 
   char cVar1;

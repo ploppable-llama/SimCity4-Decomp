@@ -74,7 +74,7 @@ struct Ime
 struct ImeH
 {
 	bool f9969DD(void *hwnd, unsigned msg, unsigned wp, int lp, bool *handled);
-	bool f997A30();
+	bool Shutdown();
 	bool f9973AA();
 };
 
@@ -82,7 +82,7 @@ struct ImeH
 
 
 #pragma code_seg(".text$00997A30")
-bool ImeH::f997A30()
+bool ImeH::Shutdown()
 {
 	((HTable *)((char *)this + 0x2c))->Clear();
 	HashIterA it;

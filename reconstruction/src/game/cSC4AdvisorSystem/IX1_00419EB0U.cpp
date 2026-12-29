@@ -3,13 +3,13 @@
 #include <map>
 #include <set>
 struct L419_00419EB0 : std::less<unsigned int> {};
-struct G_C_00419EB0_00419EB0 {
+struct cSC4AdvisorSystem_00419EB0 {
     char pad_0xad[0x68];
     std::map<unsigned int, std::set<unsigned int>, L419_00419EB0 > m;
     bool UnsubscribeFromEvent(unsigned k1, unsigned k2);
 };
 #pragma code_seg(".text$00419EB0")
-bool G_C_00419EB0_00419EB0::UnsubscribeFromEvent(unsigned k1, unsigned k2)
+bool cSC4AdvisorSystem_00419EB0::UnsubscribeFromEvent(unsigned k1, unsigned k2)
 {
     std::map<unsigned int, std::set<unsigned int>, L419_00419EB0 >::iterator it = m.find(k1);
     if (it != m.end()) {

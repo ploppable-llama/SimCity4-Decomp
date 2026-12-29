@@ -18,7 +18,7 @@ struct E29_00529ED0 { O29_00529ED0 *key; R29_00529ED0 b; int c; };
 struct A29_00529ED0 { void F46d3a0(int, unsigned char); };
 inline bool operator==(const E29_00529ED0 &e, const K29_00529ED0 &k) { return e.key == k.a.p; }
 #include <algorithm>
-struct S529_00529ED0 {
+struct cSC4CitySituationManager_00529ED0 {
     V16 V16 V4 V1 V1 virtual void f98_00529ED0();
     char pad_0x4[0x9f0 - 4];
     unsigned char b9f0;
@@ -39,7 +39,7 @@ struct S529_00529ED0 {
     void EndSituation();
 };
 #pragma code_seg(".text$00529ED0")
-void S529_00529ED0::EndSituation()
+void cSC4CitySituationManager_00529ED0::EndSituation()
 {
     fa9c.Reset();
     fa94 = 0;

@@ -10,11 +10,11 @@ typedef std::hash_map<unsigned int, int> HM_0050C6A0;
 struct S842c_0050C6A0 {
     char pad_0xad[0xa64];
     HM_0050C6A0 counts;
-    char F(I3i_0050C6A0* a);
+    char HandleNewBuilding(I3i_0050C6A0* a);
 };
 
 #pragma code_seg(".text$0050C6A0")
-char S842c_0050C6A0::F(I3i_0050C6A0* a)
+char S842c_0050C6A0::HandleNewBuilding(I3i_0050C6A0* a)
 {
     std::set<unsigned long> ids;
     HM_0050C6A0::iterator f;

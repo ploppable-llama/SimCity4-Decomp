@@ -4,7 +4,7 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 uint __fastcall FUN_0082abf0(int arg1, int _edx, uint arg2);
-int __fastcall FUN_0082acf0(int arg1);
+int __fastcall GetDescription_0082ACF0(int arg1);
 void __fastcall FUN_0082ad00(int arg1, int _edx, undefined4 *arg2);
 int __fastcall FUN_0082ad20(int arg1);
 int __fastcall FUN_0082ad30(int arg1, int _edx, byte arg2, byte arg3, byte arg4);
@@ -28,7 +28,7 @@ int FUN_0082b7d0(...);
 int FUN_0082b820(...);
 undefined4  FUN_0082b840();
 int FUN_0082b850(...);
-int FUN_0082b890(...);
+int QueryInterface_0082B890(...);
 undefined4 __fastcall FUN_0082b8c0(uint arg1);
 undefined4 __fastcall FUN_0082b8e0(int arg1);
 undefined4 __fastcall CreateEngine_0082BAB0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
@@ -51,7 +51,7 @@ void __fastcall Offset_0082BEE0(int arg1, int _edx, int *arg2);
 void __fastcall OffsetAbsolute_0082BF00(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0082bf20(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0082bf50(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_0082bfc0(int *arg1, int _edx, undefined4 arg2);
+void __fastcall SetColor_0082BFC0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0082bfe0(int *arg1);
 void __fastcall FUN_0082c020(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_0082c060(int *arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
@@ -60,8 +60,8 @@ void __fastcall FUN_0082c100(int *arg1, int _edx, int arg2, int arg3, int arg4, 
 void  FUN_0082c140(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_0082c190(int arg1, int _edx, undefined4 arg2);
 void  FUN_0082c1c0(undefined4 *arg1);
-int __fastcall FUN_0082c1f0(int arg1);
-void __fastcall FUN_0082c220(int arg1, int _edx, int arg2, uint arg3);
+int __fastcall GetTransformStackDepth_0082C1F0(int arg1);
+void __fastcall SetColor_0082C220(int arg1, int _edx, int arg2, uint arg3);
 int FUN_0082c2d0(...);
 int FUN_00449500(...);
 int FUN_00473ec0(...);
@@ -114,7 +114,7 @@ void __fastcall FUN_0082be80(int arg1);
 void __fastcall FUN_0082bec0(int arg1);
 void __fastcall FUN_0082bf20(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0082bf50(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_0082bfc0(int *arg1, int _edx, undefined4 arg2);
+void __fastcall SetColor_0082BFC0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0082bfe0(int *arg1);
 void __fastcall FUN_0082c020(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_0082c060(int *arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
@@ -123,10 +123,10 @@ void __fastcall FUN_0082c100(int *arg1, int _edx, int arg2, int arg3, int arg4, 
 void  FUN_0082c140(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_0082c190(int arg1, int _edx, undefined4 arg2);
 void  FUN_0082c1c0(undefined4 *arg1);
-void __fastcall FUN_0082c220(int arg1, int _edx, int arg2, uint arg3);
+void __fastcall SetColor_0082C220(int arg1, int _edx, int arg2, uint arg3);
 
 #pragma code_seg(".text$0082ACF0")
-int __fastcall FUN_0082acf0(int arg1)
+int __fastcall GetDescription_0082ACF0(int arg1)
 {
   return arg1 + 0x18;
 }
@@ -200,7 +200,7 @@ void __fastcall OffsetAbsolute_0082BF00(int arg1, int _edx, int *arg2)
 }
 
 #pragma code_seg(".text$0082C1F0")
-int __fastcall FUN_0082c1f0(int arg1)
+int __fastcall GetTransformStackDepth_0082C1F0(int arg1)
 {
   return (*(int *)(arg1 + 0x80) - *(int *)(arg1 + 0x7c)) / 0x18;
 }

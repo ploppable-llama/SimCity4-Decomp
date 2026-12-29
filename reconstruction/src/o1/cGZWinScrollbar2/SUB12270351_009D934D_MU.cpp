@@ -1056,13 +1056,13 @@ public:
 	int32_t HitPart_009D934D(int32_t x, int32_t y);                // 0x009D85BC
 	bool MouseDownR_009D934D(int32_t x, int32_t y, uint32_t flags);   // 0x009D918A
 	bool MouseUpR_009D934D(int32_t x, int32_t y, uint32_t flags);     // 0x009D9303
-	bool MouseMoveR(int32_t x, int32_t y, uint32_t flags);   // 0x009D934D
+	bool GZOnMouseMove_009D934D(int32_t x, int32_t y, uint32_t flags);   // 0x009D934D
 	bool InitR_009D934D();                                           // 0x009D9537
 	void DtorBodyR_009D934D();                                       // 0x009D8004
 	cRW_009D934D *DelDtorR_009D934D(uint32_t flags);                          // 0x009D951B
 };
 #pragma code_seg(".text$009D934D")
-bool cRW_009D934D::MouseMoveR(int32_t x, int32_t y, uint32_t flags)
+bool cRW_009D934D::GZOnMouseMove_009D934D(int32_t x, int32_t y, uint32_t flags)
 {
 	if (HasCapture_009D934D())
 	{

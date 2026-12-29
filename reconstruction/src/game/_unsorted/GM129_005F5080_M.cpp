@@ -26,10 +26,10 @@ struct G129_C_005F5080 {
     char f88[0x44];
     int fcc, fd0, fd4;
     bool Base_005ECE90(G129_S_005F5080* s);
-    bool F(G129_S_005F5080* s);
+    bool Write(G129_S_005F5080* s);
 };
 #pragma code_seg(".text$005F5080")
-bool G129_C_005F5080::F(G129_S_005F5080* s)
+bool G129_C_005F5080::Write(G129_S_005F5080* s)
 {
     s->vfn_0x1c(2);
     if (Base_005ECE90(s)) {

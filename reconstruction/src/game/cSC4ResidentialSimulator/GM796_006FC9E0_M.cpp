@@ -16,8 +16,8 @@ struct M {
 extern Svc *DAT_00b43ca8;
 void __cdecl FUN_0090cf63(void *);
 #pragma code_seg(".text$006FC9E0")
-struct S006FC9E0 { D32(a) D1(b) virtual float f(); char GetGlobalLE(); };
-char S006FC9E0::GetGlobalLE() {
+struct cSC4ResidentialSimulator_006FC9E0 { D32(a) D1(b) virtual float f(); char GetGlobalLE(); };
+char cSC4ResidentialSimulator_006FC9E0::GetGlobalLE() {
     Obj *o;
     unsigned g[3];
     g[0] = 0x6534284a; g[1] = 0xe7e2c2db; g[2] = 0x69189c84;

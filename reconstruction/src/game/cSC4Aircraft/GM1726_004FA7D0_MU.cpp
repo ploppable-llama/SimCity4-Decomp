@@ -10,10 +10,10 @@ struct g88Base_004FA7D0 : Fill<55> {
 };
 struct g88Heli_004FA7D0 : g88Base_004FA7D0 {
     char pad_0x4[0x1e8-4]; bool flag;
-    bool AircraftHandleEnterState(g88St_004FA7D0* st);
+    bool HandleEnterState_004FA7D0(g88St_004FA7D0* st);
 };
 #pragma code_seg(".text$004FA7D0")
-bool g88Heli_004FA7D0::AircraftHandleEnterState(g88St_004FA7D0* st)
+bool g88Heli_004FA7D0::HandleEnterState_004FA7D0(g88St_004FA7D0* st)
 {
 flag = (st && st->id == 0x10) || HasState_004FA7D0(0x10); if (flag) { g88Pil_004FA7D0* p = GetPilot_004FA7D0(); if (p) { p->mode = 0xf; p->spd = 2000.0f; } } return g88Base_004FA7D0::HandleEnterState(st);
 }

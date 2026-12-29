@@ -12,7 +12,7 @@ struct G174_Msg_004F1E50_004F1E50 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual unsigned Type();
 };
-struct G174_L_004F1E50_004F1E50 {
+struct cSC4AudioListener_004F1E50 {
     char pad_0xad[0x74];
     G174_H_004F1E50_004F1E50* h;
     void A();
@@ -23,7 +23,7 @@ struct G174_L_004F1E50_004F1E50 {
     bool DoMessage(G174_Msg_004F1E50_004F1E50* m);
 };
 #pragma code_seg(".text$004F1E50")
-bool G174_L_004F1E50_004F1E50::DoMessage(G174_Msg_004F1E50_004F1E50* m)
+bool cSC4AudioListener_004F1E50::DoMessage(G174_Msg_004F1E50_004F1E50* m)
 {
     if (!m) return false;
     switch (m->Type()) {

@@ -16,10 +16,10 @@ extern float DAT_00b22978_0055DD50;
 char FUN_007fede0_0055DD50(void*, Model_0055DD50**);
 void FUN_0080b830_0055DD50(void*, M3D_0055DD50*);
 struct Tween_0055DD50 { float FUN_004fa960(); };
-struct Veh_0055DD50 { void Update(int); };
+struct Veh_0055DD50 { void UpdateMotionBlur(int); };
 template <class T> inline T *W_addr_0055DD50(T &r) { return &r; }
 #pragma code_seg(".text$0055DD50")
-void Veh_0055DD50::Update(int)
+void Veh_0055DD50::UpdateMotionBlur(int)
 {
     float t;
     unsigned char idx = F_0055DD50(unsigned char,0x2b4);

@@ -274,7 +274,7 @@ undefined1  FUN_004f2a70_004F2370(int arg1, undefined4 arg2);
 uint  FUN_004f2d70_004F2370(...);
 undefined1 __fastcall FUN_004f31c0_004F2370(int arg1);
 void  FUN_004f3410_004F2370(int arg1);
-undefined1 __fastcall FUN_004f4280_004F2370(int arg1, int _edx, int *arg2, int *arg3);
+undefined1 __fastcall DoWinProcMessage_004F4280_004F2370(int arg1, int _edx, int *arg2, int *arg3);
 uint FUN_00407fa0_004F2370(...);
 uint FUN_00408420_004F2370(...);
 uint FUN_004089b0_004F2370(...);

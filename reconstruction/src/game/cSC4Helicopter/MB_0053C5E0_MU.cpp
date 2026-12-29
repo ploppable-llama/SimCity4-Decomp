@@ -16,11 +16,11 @@ struct H53_0053C5E0 {
     void AI_PursueGoal_0053C5E0(float);
     void UpdatePhysics_0053C5E0(float);
     void UpdateSpotlight_0053C5E0();
-    bool Tick(int a, float dt);
+    bool DoAnimationTick(int a, float dt);
 };
 struct C53_0053C5E0 { void* vt; char pad_0xad[0x24]; H53_0053C5E0* m28; };
 #pragma code_seg(".text$0053C5E0")
-bool H53_0053C5E0::Tick(int a, float dt)
+bool H53_0053C5E0::DoAnimationTick(int a, float dt)
 {
     S14c_0053C5E0(dt);
     S19c_0053C5E0(dt);

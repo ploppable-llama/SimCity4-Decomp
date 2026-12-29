@@ -243,7 +243,7 @@ typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; e
 #define POPCOUNT(x) (0)
 void __fastcall FUN_00463c00(int *param_1, int _edx, uint param_2, undefined4 param_3);
 int * __fastcall FUN_00463c70(int param_1, int _edx, int *param_2, int param_3);
-void __fastcall FUN_00464050(int param_1, int _edx, int param_2);
+void __fastcall SetTractSize_00464050(int param_1, int _edx, int param_2);
 void __fastcall FUN_004641b0(int param_1, int _edx, undefined4 *param_2, uint param_3, undefined4 *param_4);
 void __fastcall FUN_004642e0(undefined4 param_1, int _edx, undefined4 param_2, undefined4 param_3, undefined4 param_4);
 void  FUN_00464300(undefined4 param_1);

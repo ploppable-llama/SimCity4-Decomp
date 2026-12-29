@@ -55,10 +55,10 @@ struct WinD : Fill<0xa8 / 4>
 	virtual bool ma8(uint32_t a, uint32_t b, uint32_t c) = 0;
 	char pad_0x4[0x74 - 4];
 	LNode *head;
-	bool f9977A9(uint32_t a, uint32_t b, uint32_t c);
+	bool CreateCtrl(uint32_t a, uint32_t b, uint32_t c);
 };
 #pragma code_seg(".text$009977A9")
-bool WinD::f9977A9(uint32_t a, uint32_t b, uint32_t c)
+bool WinD::CreateCtrl(uint32_t a, uint32_t b, uint32_t c)
 {
 	LNode *h = head;
 	for (LNode *n = h->next; n != head; n = n->next)

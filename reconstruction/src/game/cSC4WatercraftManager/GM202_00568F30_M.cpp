@@ -18,10 +18,10 @@ extern G202C_00568F30 *DAT_00b43cec;
 struct G202M_00568F30 {
     int LookFor_00568C10(G202V_00568F30 v, int z);
     int Base_00505370(int a, G202V_00568F30 *v, int c, int d, int e, int f, int g);
-    int Create(int a, G202V_00568F30 *v, int c, int d, int e, int f, int g);
+    int CreateAutomaton(int a, G202V_00568F30 *v, int c, int d, int e, int f, int g);
 };
 #pragma code_seg(".text$00568F30")
-int G202M_00568F30::Create(int a, G202V_00568F30 *v, int c, int d, int e, int f, int g)
+int G202M_00568F30::CreateAutomaton(int a, G202V_00568F30 *v, int c, int d, int e, int f, int g)
 {
     int o1, o2;
     if (LookFor_00568C10(*v, 0) != 0) return 0;

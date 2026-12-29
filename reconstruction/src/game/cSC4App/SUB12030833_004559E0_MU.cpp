@@ -84,10 +84,10 @@ struct App4559_004559E0 { V16 V16 V4 V1 V1 V1 virtual char *GetBuf(); };
 extern App4559_004559E0 *DAT_00b43c94_004559E0;
 Disp4559_004559E0 *FUN_00913c46_004559E0();
 bool __cdecl FUN_00455060_004559E0(cRZString *);
-struct H4559_004559E0 { bool F(Win4559_004559E0 *w, Msg4559_004559E0 *m); };
+struct H4559_004559E0 { bool DoMessage(Win4559_004559E0 *w, Msg4559_004559E0 *m); };
 #pragma intrinsic(strcpy)
 #pragma code_seg(".text$004559E0")
-bool H4559_004559E0::F(Win4559_004559E0 *w, Msg4559_004559E0 *m)
+bool H4559_004559E0::DoMessage(Win4559_004559E0 *w, Msg4559_004559E0 *m)
 {
     if (w->GetID() == 0x27df05be && m->type == 3 && m->id == 0x287259f6)
     {

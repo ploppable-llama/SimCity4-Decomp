@@ -1,6 +1,6 @@
-struct C86_0057F480 { virtual void a0(); virtual void AddRef(); int sub; bool QueryInterface(unsigned id, void **out); };
+struct cSC4DisasterInstanceVolcano_0057F480 { virtual void a0(); virtual void AddRef(); int sub; bool QueryInterface(unsigned id, void **out); };
 #pragma code_seg(".text$0057F480")
-bool C86_0057F480::QueryInterface(unsigned id, void **out)
+bool cSC4DisasterInstanceVolcano_0057F480::QueryInterface(unsigned id, void **out)
 {
     *out = 0;
     switch (id) {

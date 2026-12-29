@@ -271,7 +271,7 @@ int __fastcall FUN_00694a50_00695430(int *arg1, int _edx, uint *arg2);
 undefined4 * __fastcall FUN_006950b0_00695430(int arg1, int _edx, undefined4 arg2);
 void  SetGroupName_00695160_00695430(undefined4 arg1, int arg2);
 int * __fastcall FUN_006951a0_00695430(int arg1, int _edx, undefined4 arg2);
-uint __fastcall FUN_00695430_00695430(int arg1, int _edx, int *arg2);
+uint __fastcall IsSuitableForConstruction_00695430(int arg1, int _edx, int *arg2);
 uint __fastcall LocationIsOKForNewBuilding_00695590_00695430(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined8  FUN_00695700_00695430(int *arg1);
 /* WARNING: Type propagation algorithm not settling */ void __fastcall FUN_006959e0_00695430(int arg1);
@@ -415,9 +415,9 @@ struct I6hb_00695430 { Q4 Q2 virtual unsigned char f(int, int); };
 struct I33h_00695430 { Q32 Q1 virtual int f(); };
 struct BI842_00695430 { int type; W_prmw_00695430<int> x4; int x8; int xc; unsigned char lo, hi; char pad_0x12[9]; int x1c; int x20; };
 char __cdecl FUN_00695390_00695430(int, int);
-struct BD842_00695430 { char F(BI842_00695430 *p, int *res); };
+struct BD842_00695430 { char IsSuitableForConstruction(BI842_00695430 *p, int *res); };
 #pragma code_seg(".text$00695430")
-char BD842_00695430::F(BI842_00695430 *p, int *res)
+char BD842_00695430::IsSuitableForConstruction(BI842_00695430 *p, int *res)
 {
     int *c_21;
     char z = FLD_00695430(I12h_00695430*, this, 0x28)->f(p->x1c, p->x20);

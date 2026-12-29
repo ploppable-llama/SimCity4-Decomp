@@ -324,7 +324,7 @@ struct Obj13
 	void fn8B3750();
 	Obj13 *Body8B2BD0();
 	Obj13 *fn8B37A0(uint32_t f);
-	void *fn8B59B0();
+	void *AsIGZCommandGenerator();
 	bool BaseQI(uint32_t, void **);
 	virtual bool qi(uint32_t, void **);
 	virtual uint32_t AddRef();
@@ -366,7 +366,7 @@ Obj13 *Obj13::fn8B37A0(uint32_t f)
 }
 
 #pragma code_seg(".text$008B59B0")
-void *Obj13::fn8B59B0()
+void *Obj13::AsIGZCommandGenerator()
 {
 	char *o = (char *)this - 0xc;
 	return o ? (char *)this - 4 : 0;

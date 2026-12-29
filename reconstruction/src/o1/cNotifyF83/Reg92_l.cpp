@@ -41,8 +41,8 @@ struct cNotifyF83
 	char pad_0x2c[0x3c - 0x2c];
 	TreeGF83 t3c;            // +0x3c
 	bool Notify(sEntF83 *a, bool flag, IObsF83 *c);    // 0x00929E54
-	bool AddObserver(cIGZUnknown *x);                  // 0x0092AB0B
-	bool RemoveObserver(cIGZUnknown *x);               // 0x0092A236
+	bool RegisterCommandGenerator(cIGZUnknown *x);                  // 0x0092AB0B
+	bool UnregisterCommandGenerator(cIGZUnknown *x);               // 0x0092A236
 };
 #pragma code_seg(".text$00929E54")
 bool cNotifyF83::Notify(sEntF83 *a, bool flag, IObsF83 *c)
@@ -73,7 +73,7 @@ bool cNotifyF83::Notify(sEntF83 *a, bool flag, IObsF83 *c)
 	return true;
 }
 #pragma code_seg(".text$0092AB0B")
-bool cNotifyF83::AddObserver(cIGZUnknown *x)
+bool cNotifyF83::RegisterCommandGenerator(cIGZUnknown *x)
 {
 	RefPF83 p(x);
 	if (t3c.Find(p) == t3c.header)
@@ -85,7 +85,7 @@ bool cNotifyF83::AddObserver(cIGZUnknown *x)
 	return true;
 }
 #pragma code_seg(".text$0092A236")
-bool cNotifyF83::RemoveObserver(cIGZUnknown *x)
+bool cNotifyF83::UnregisterCommandGenerator(cIGZUnknown *x)
 {
 	RefPF83 p(x);
 	sNodeF83 *n = t3c.Find(p);

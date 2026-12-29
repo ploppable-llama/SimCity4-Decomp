@@ -6,7 +6,7 @@ struct G363Svc_004FAA50 { virtual void s0(); virtual void s1(); virtual void s2(
 extern G363Svc_004FAA50 *DAT_00b43ca8;
 extern unsigned DAT_00b21bc8;
 void __cdecl FUN_005fd3c0(unsigned v, unsigned k, char *out);
-struct G363D_004FAA50 {
+struct cSC4AircraftManager_004FAA50 {
 	D8(a) D8(b) D4(c) virtual void d0(); virtual void d1(); virtual void d2();
 	virtual void V23(unsigned a);
 	char pad_0x4[0xa3c - 4];
@@ -14,7 +14,7 @@ struct G363D_004FAA50 {
 	bool HandleTuningParametersChanged();
 };
 #pragma code_seg(".text$004FAA50")
-bool G363D_004FAA50::HandleTuningParametersChanged()
+bool cSC4AircraftManager_004FAA50::HandleTuningParametersChanged()
 {
 	unsigned id[3];
 	G363Rec_004FAA50 *p;

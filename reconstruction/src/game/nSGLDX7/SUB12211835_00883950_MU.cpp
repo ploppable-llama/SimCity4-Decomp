@@ -87,7 +87,7 @@ struct d17Dsc_00883950 {   // DDSURFACEDESC2 (0x7c)
 };
 struct d17Dev_00883950 {
 	char pad0[0x18]; void *p18; char pad1c[0x118 - 0x1c]; int lastError; char pad11c[0x228 - 0x11c]; d17Dd_00883950 *dd; char pad22c[0x25d - 0x22c]; char b25d; char pad25e[0x284 - 0x25e]; char b284, b285;
-	d17Surf_00883950 *Capture(int x, int y, int w, int h, d17Surf_00883950 *surf);
+	d17Surf_00883950 *CopyColorBuffer(int x, int y, int w, int h, d17Surf_00883950 *surf);
 };
 void __fastcall d17C1bf0_00883950(void *, void *, int);
 void __fastcall d17C1b50_00883950(void *, void *, int);
@@ -96,7 +96,7 @@ void __fastcall d17C1c90_00883950(void *, void *, int);
 // the HRESULT -> error code helper of the integrated cGDriver sources (DX7Driver1.cpp)
 inline uint32_t MapHR_00883950(long hr) { if (hr == (long)0x887601C2 || hr == 0) return 0; return 1; }
 #pragma code_seg(".text$00883950")
-d17Surf_00883950 *d17Dev_00883950::Capture(int x, int y, int w, int h, d17Surf_00883950 *surf)
+d17Surf_00883950 *d17Dev_00883950::CopyColorBuffer(int x, int y, int w, int h, d17Surf_00883950 *surf)
 {
 	d17Dsc_00883950 d;
 	int r, sx, sy, x1, y1, dw, dh;

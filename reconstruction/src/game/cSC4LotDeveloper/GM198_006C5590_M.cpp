@@ -7,10 +7,10 @@ struct G198_006C5590 {
 	G198A_006C5590 *m1c;
 	char pad_0x20[0xd4 - 0x20];
 	float md4;
-	bool F(G198P_006C5590 *p, G198P_006C5590 *q);
+	bool IsLotObjectFoundationRequired(G198P_006C5590 *p, G198P_006C5590 *q);
 };
 #pragma code_seg(".text$006C5590")
-bool G198_006C5590::F(G198P_006C5590 *p, G198P_006C5590 *q)
+bool G198_006C5590::IsLotObjectFoundationRequired(G198P_006C5590 *p, G198P_006C5590 *q)
 {
 	G198R_006C5590 r;
 	m1c->m17c(p->x, p->z, &r.a, &r.b);

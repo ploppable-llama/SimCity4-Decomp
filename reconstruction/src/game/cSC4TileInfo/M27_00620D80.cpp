@@ -94,7 +94,7 @@ int FUN_00474150(...);
 int FUN_005e55e0(...);
 int FUN_005e5620(...);
 int SetVisibility_005E8B10(...);
-int FUN_005e8b90(...);
+int SetAllFlags_005E8B90(...);
 int FUN_005ea080(...);
 int FUN_005f9670(...);
 int FUN_006143e0(...);

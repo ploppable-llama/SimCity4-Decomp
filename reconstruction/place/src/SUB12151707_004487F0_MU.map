@@ -1,5 +1,5 @@
 # COMDATs of src/game/cSC4AnimationTickManager/SUB12151707_004487F0_MU.cpp placed at their original addresses (tools/check.py)
-S __ehhandler$?FUN_004487F0@Am_004487F0@@QAEIXZ .text$00A6EE90
+S __ehhandler$?DoAnimationTick@Am_004487F0@@QAEIXZ .text$00A6EE90
 S .xdata$x~1 .rdata$00B01C90
 R ?begin@?$hashtable@PAUUnit_004487F0@@PAU1@UPtrHash_004487F0@@U?$_Identity@PAUUnit_004487F0@@@_STL@@U?$equal_to@PAUUnit_004487F0@@@4@V?$allocator@PAUUnit_004487F0@@@4@@_STL@@QBE?AU?$_Ht_iterator@PAUUnit_004487F0@@U?$_Const_traits@PAUUnit_004487F0@@@_STL@@PAU1@UPtrHash_004487F0@@U?$_Identity@PAUUnit_004487F0@@@3@U?$equal_to@PAUUnit_004487F0@@@3@V?$allocator@PAUUnit_004487F0@@@3@@2@XZ
 R ?find@?$hash_set@PAUUnit_004487F0@@UPtrHash_004487F0@@U?$equal_to@PAUUnit_004487F0@@@_STL@@V?$allocator@PAUUnit_004487F0@@@4@@_STL@@QBE?AU?$_Ht_iterator@PAUUnit_004487F0@@U?$_Const_traits@PAUUnit_004487F0@@@_STL@@PAU1@UPtrHash_004487F0@@U?$_Identity@PAUUnit_004487F0@@@3@U?$equal_to@PAUUnit_004487F0@@@3@V?$allocator@PAUUnit_004487F0@@@3@@2@ABQAUUnit_004487F0@@@Z

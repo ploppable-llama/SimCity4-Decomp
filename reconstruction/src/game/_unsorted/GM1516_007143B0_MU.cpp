@@ -114,7 +114,7 @@ undefined2 * __fastcall FUN_00713f30_007143B0(undefined2 *arg1, int _edx, undefi
 undefined2 * __fastcall FUN_00713f90_007143B0(undefined2 *arg1, int _edx, undefined2 *arg2);
 int  FUN_00714000_007143B0(int arg1, int arg2, int arg3);
 int  FUN_00714070_007143B0(int arg1, int arg2, int arg3);
-void __fastcall FUN_007143b0_007143B0(int arg1, int _edx, uint arg2, int *arg3);
+void __fastcall GetOccupantCountForAllSubnetworks_007143B0(int arg1, int _edx, uint arg2, int *arg3);
 int FUN_00714460_007143B0(...);
 ushort * __fastcall FUN_00714560_007143B0(int *arg1, int _edx, ushort *arg2);
 void  FUN_007145e0_007143B0(int *arg1, int *arg2);
@@ -159,13 +159,13 @@ int FUN_0071e0e0_007143B0(...);
 int FUN_0071e1b0_007143B0(...);
 int FUN_0071f7c0_007143B0(...);
 undefined4  GetSimulatorType_0071FFA0_007143B0();
-float10_007143B0 __fastcall FUN_0071ffb0_007143B0(int arg1);
-float10_007143B0 __fastcall FUN_0071ffc0_007143B0(int arg1);
-float10_007143B0 __fastcall FUN_0071ffd0_007143B0(int arg1);
+float10_007143B0 __fastcall GetTripScale_0071FFB0_007143B0(int arg1);
+float10_007143B0 __fastcall GetTripScaleForDisplay_0071FFC0_007143B0(int arg1);
+float10_007143B0 __fastcall GetLastMonthlyIncome_0071FFD0_007143B0(int arg1);
 float10_007143B0 __fastcall GetFreightScalingFactor_0071FFE0_007143B0(int arg1);
-undefined4 __fastcall FUN_0071fff0_007143B0(int arg1, int _edx, int arg2);
-int __fastcall FUN_00720000_007143B0(int arg1);
-undefined4 __fastcall FUN_00720010_007143B0(int arg1);
+undefined4 __fastcall GetFerryTerminalCount_0071FFF0_007143B0(int arg1, int _edx, int arg2);
+int __fastcall GetTrafficStats_00720000_007143B0(int arg1);
+undefined4 __fastcall GetDesiredLotInsertionPoint_00720010_007143B0(int arg1);
 int FUN_00411870_007143B0(...);
 int FUN_00413e60_007143B0(...);
 int FUN_00426a60_007143B0(...);
@@ -253,10 +253,10 @@ struct El_714_007143B0 { M_714_007143B0 m; char pad_0xc[0x1c - 12]; };
 struct Out_714_007143B0 { unsigned int *b; unsigned int *e; unsigned int *cap; void assign(unsigned int n, const unsigned int &v); };
 struct C_714_007143B0 {
     char pad_0xad[0x70]; El_714_007143B0 *eb; El_714_007143B0 *ee; El_714_007143B0 *ec;
-    void F(unsigned int key, Out_714_007143B0 *out);
+    void GetOccupantCountForAllSubnetworks(unsigned int key, Out_714_007143B0 *out);
 };
 #pragma code_seg(".text$007143B0")
-void C_714_007143B0::F(unsigned int key, Out_714_007143B0 *out)
+void C_714_007143B0::GetOccupantCountForAllSubnetworks(unsigned int key, Out_714_007143B0 *out)
 {
     int n = ee - eb;
     out->assign(n, 0);

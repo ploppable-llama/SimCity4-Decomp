@@ -32,16 +32,16 @@ struct cC7E5780 {
 #pragma code_seg(".text$007E5780")
 bool cC7E5780::CanZoomIn() { return mgr->Get() < maxLevel; }
 
-struct cIn46FE30 { bool QI(unsigned, void **); };
+struct cIn46FE30 { bool QueryInterface(unsigned, void **); };
 struct cD46FE30 {
 	virtual void v0();
 	virtual void AddRef();
 	cIn46FE30 in;
-	bool QI(unsigned riid, void **ppv);
+	bool QueryInterface(unsigned riid, void **ppv);
 };
 #pragma code_seg(".text$0046FE30")
-bool cD46FE30::QI(unsigned riid, void **ppv) {
-	if (riid != 0x69d25c60) return in.QI(riid, ppv);
+bool cD46FE30::QueryInterface(unsigned riid, void **ppv) {
+	if (riid != 0x69d25c60) return in.QueryInterface(riid, ppv);
 	*ppv = this; AddRef(); return true;
 }
 #pragma code_seg()

@@ -64,7 +64,7 @@ void  FUN_007a6e60_0079E540(undefined4 *arg1, int arg2, undefined4 *arg3, int ar
 void  FUN_007a6ee0_0079E540(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
 void  FUN_007a6fb0_0079E540(short *arg1, int arg2, uint *arg3, int arg4, uint arg5, uint arg6);
 void __fastcall FUN_007a7080_0079E540(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007a70c0_0079E540(int arg1);
+void __fastcall SetDefaultZoneColorToTrans_007A70C0_0079E540(int arg1);
 void __fastcall FUN_007a70e0_0079E540(int arg1, int _edx, uint arg2);
 void __fastcall FUN_007a7120_0079E540(int arg1, int _edx, uint arg2, uint arg3);
 int FUN_007a7140_0079E540(...);
@@ -85,7 +85,7 @@ int FUN_00602600_0079E540(...);
 int FUN_006809e0_0079E540(...);
 int FUN_0068c270_0079E540(...);
 int FUN_006b4710_0079E540(...);
-int FUN_0079dce0_0079E540(...);
+int QueryInterface_0079DCE0_0079E540(...);
 int FUN_0079dd40_0079E540(...);
 int FUN_0079dd50_0079E540(...);
 int FUN_0079dde0_0079E540(...);
@@ -115,7 +115,7 @@ int FUN_00910003_0079E540(...);
 int Shutdown_0099A804_0079E540(...);
 int FUN_0099af6e_0079E540(...);
 int FUN_0099b6a5_0079E540(...);
-int FUN_0099b774_0079E540(...);
+int QueryInterface_0099B774_0079E540(...);
 int FUN_0099be1e_0079E540(...);
 int FUN_009afcfe_0079E540(...);
 int FUN_009eef04_0079E540(...);
@@ -246,7 +246,7 @@ struct ICtl878_0079E5A0 {
     virtual void s68(int a, int b);
 };
 struct WB0878_0079E5A0 { virtual void b0_0079E5A0(); int x4; };
-struct WB1878_0079E5A0 { V4 V4 V1 V1 V1 virtual IW878_0079E5A0 *s11_0079E5A0(); virtual void Show878(); };
+struct WB1878_0079E5A0 { V4 V4 V1 V1 V1 virtual IW878_0079E5A0 *s11_0079E5A0(); virtual void ShowWindow(); };
 extern unsigned DAT_00ab8178_0079E5A0[82];
 char FUN_009afd4f_0079E5A0(IW878_0079E5A0 *w, unsigned id);
 char FUN_009afcfe_0079E5A0(IW878_0079E5A0 *w, unsigned id, bool vis, int x);
@@ -263,7 +263,7 @@ struct MV878_0079E5A0 : WB0878_0079E5A0, WB1878_0079E5A0 {
     char flag;
     void FUN_007a04f0_0079E5A0(int);
     void ResetDataView_007A5610_0079E5A0();
-    void Show878();
+    void ShowWindow();
     __forceinline void Finish() { flag = 1; ResetDataView_007A5610_0079E5A0(); }
 };
 
@@ -281,7 +281,7 @@ static __declspec(noinline) void SetControls_0079E5A0(IW878_0079E5A0 *w, unsigne
 }
 
 #pragma code_seg(".text$007A6290")
-void MV878_0079E5A0::Show878()
+void MV878_0079E5A0::ShowWindow()
 {
     IW878_0079E5A0 *w = s11_0079E5A0();
     if (!FUN_009afd4f_0079E5A0(w, 0x8a2871c3))

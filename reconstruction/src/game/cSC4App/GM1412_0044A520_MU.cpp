@@ -408,11 +408,11 @@ typedef unsigned int dword_0044A520; typedef unsigned short word; typedef unsign
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 void __fastcall FUN_00448130_0044A520(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-undefined4 __fastcall FUN_00448170_0044A520(int arg1, int _edx, uint arg2, int arg3);
+undefined4 __fastcall FindTickableObject_00448170_0044A520(int arg1, int _edx, uint arg2, int arg3);
 void __fastcall FUN_00448250_0044A520(int arg1, int _edx, undefined *arg2);
 void __fastcall FUN_00448340_0044A520(undefined4 *arg1);
 undefined4 __fastcall FUN_004484d0_0044A520(int arg1);
-uint __fastcall FUN_004487f0_0044A520(int arg1);
+uint __fastcall DoAnimationTick_004487F0_0044A520(int arg1);
 unsigned  FUN_00448a7e_0044A520(...);
 /* WARNING: Removing unreachable block (ram,0x00448b26) */ uint  FUN_00448ab0_0044A520(int *arg1);
 undefined4 __fastcall FUN_00448c70_0044A520(int *arg1, int _edx, int *arg2, int *arg3);

@@ -6,10 +6,10 @@ struct G82_004200A0 {
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void Notify(int f);
     char f4[9]; char flag;
-    void SetFlag(char v);
+    void Enable(char v);
 };
 #pragma code_seg(".text$004200A0")
-void G82_004200A0::SetFlag(char v)
+void G82_004200A0::Enable(char v)
 {
     if (flag == v) return;
     flag = v;

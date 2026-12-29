@@ -269,7 +269,7 @@ void  FUN_0046fb10(int param_1, int param_2);
 /* WARNING: Removing unreachable block (ram,0x0046fd2e) */ undefined4  FUN_0046fbf0();
 bool  FUN_0046fd70(int *param_1);
 uint __fastcall FUN_004700a0(int param_1, int _edx, int *param_2);
-void __fastcall FUN_00470210(int param_1);
+void __fastcall GetPosition_00470210(int param_1);
 void __fastcall FUN_00470230(int param_1);
 void __fastcall FUN_00470ca0(int param_1);
 undefined4 __fastcall Shutdown_00470DC0(int *param_1);

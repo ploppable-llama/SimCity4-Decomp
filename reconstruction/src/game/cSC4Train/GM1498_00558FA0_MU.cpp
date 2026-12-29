@@ -19,10 +19,10 @@ struct Tr_53c_00558FA0 {
     char pad_0x2a4[0x2c8 - 0x2a4];
     int m2c8;
     bool BaseChooseNewDestination_00545160_00558FA0();
-    bool BaseChoose();
+    bool ChooseNewDestination();
 };
 #pragma code_seg(".text$00558FA0")
-bool Tr_53c_00558FA0::BaseChoose()
+bool Tr_53c_00558FA0::ChooseNewDestination()
 {
     bool wasEmpty = q1.empty();
     bool r = BaseChooseNewDestination_00545160_00558FA0();

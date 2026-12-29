@@ -37,10 +37,10 @@ struct W67_0067C380 {
     V4 V4 V1 V1 V1 virtual void Fill(S67_0067C380*); V1 V1 V1 virtual void Changed(int);
     char pad_0xad4[0x2c];
     O67_0067C380* m30;
-    void Set(O67_0067C380* o, bool notify);
+    void SetParent(O67_0067C380* o, bool notify);
 };
 #pragma code_seg(".text$0067C430")
-void W67_0067C380::Set(O67_0067C380* o, bool notify)
+void W67_0067C380::SetParent(O67_0067C380* o, bool notify)
 {
     if (o != m30) {
         if (o) o->AddRef();

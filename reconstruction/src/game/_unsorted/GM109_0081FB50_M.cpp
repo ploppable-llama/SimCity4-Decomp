@@ -1,4 +1,4 @@
-struct G109C_0081FB50 {
+struct cRZNetStreamSocket_0081FB50 {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -64,7 +64,7 @@ struct G109C_0081FB50 {
     void Connect(int a,int b,int c);
 };
 #pragma code_seg(".text$0081FB50")
-void G109C_0081FB50::Connect(int a,int b,int c)
+void cRZNetStreamSocket_0081FB50::Connect(int a,int b,int c)
 {
     A(a);
     B(b,c);

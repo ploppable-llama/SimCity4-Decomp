@@ -275,7 +275,7 @@ undefined4 __fastcall QueryInterface_005D7B70(int *param_1, int _edx, int param_
 void  FUN_005d7b90(int *param_1, int *param_2);
 int __fastcall FUN_005d7cc0(int *param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_005d7d50(uint param_1);
-undefined4 __fastcall FUN_005d7e20(int param_1, int _edx, uint param_2);
+undefined4 __fastcall OnTick_005D7E20(int param_1, int _edx, uint param_2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_005d7f00(int param_1, int _edx, int *param_2);
 undefined4 * __fastcall FUN_005d8030(undefined4 *param_1);
 uint FUN_005d55c0();
@@ -285,7 +285,7 @@ uint FUN_005d9fa0();
 uint FUN_005da550();
 uint FUN_005e55e0();
 uint FUN_005e5620();
-uint FUN_005e89c0();
+uint QueryInterface_005E89C0();
 uint FUN_005e8c40();
 uint FUN_005e8d60();
 uint FUN_005e9220();

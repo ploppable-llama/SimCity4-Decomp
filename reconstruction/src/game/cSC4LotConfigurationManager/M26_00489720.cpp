@@ -7,7 +7,7 @@ typedef int code(...); typedef double float10;
 /* WARNING: Removing unreachable block (ram,0x00483a47) */ void __fastcall FUN_00483a20(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 /* WARNING: Removing unreachable block (ram,0x00483ac7) */ void __fastcall FUN_00483aa0(int *arg1);
 undefined4 __fastcall FUN_00483b20(int arg1);
-int FUN_00483c80(...);
+int ReadLotConfigurationExemplar_00483C80(...);
 int __fastcall FUN_00484330(int arg1);
 void __fastcall FUN_00484530(int arg1, int _edx, int arg2, char arg3);
 /* WARNING: Removing unreachable block (ram,0x00484d57) */ void __fastcall FUN_00484d40(int *arg1, int _edx, int arg2);
@@ -31,8 +31,8 @@ undefined4 __fastcall FUN_00489490(int arg1, int _edx, int *arg2);
 int FUN_00489660(...);
 int FUN_004896a0(...);
 uint  FUN_00489700(undefined4 arg1, int *arg2, undefined4 arg3);
-undefined *  FUN_00489720();
-undefined *  FUN_00489730();
+undefined *  GetLotConfigurationMap_00489720();
+undefined *  GetLotConfigurationFamilyIDSet_00489730();
 void  FUN_00489740(int arg1, int arg2, int arg3, uint arg4);
 int FUN_004897a0(...);
 int __fastcall FUN_004897c0(int *arg1);
@@ -138,13 +138,13 @@ bool __fastcall Write_00489850(int arg1, int _edx, int *arg2);
 void  FUN_00489990(int arg1, int *arg2);
 
 #pragma code_seg(".text$00489720")
-undefined *  FUN_00489720()
+undefined *  GetLotConfigurationMap_00489720()
 {
   return &DAT_00b216c8;
 }
 
 #pragma code_seg(".text$00489730")
-undefined *  FUN_00489730()
+undefined *  GetLotConfigurationFamilyIDSet_00489730()
 {
   return &DAT_00b216dc;
 }

@@ -245,7 +245,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 undefined1  FUN_005faef0(undefined4 *arg1, undefined4 *arg2);
 void __fastcall FUN_005fafc0(undefined4 *arg1);
 undefined4 __fastcall FUN_005fafd0(int arg1);
-undefined4 __fastcall FUN_005fb100(int *arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_005FB100(int *arg1, int _edx, int arg2, undefined4 *arg3);
 undefined4 * __fastcall FUN_005fb1b0(undefined4 *arg1, int _edx, byte arg2);
 undefined4 __fastcall Init_005FB1D0(int arg1);
 void  FUN_005fb260(int arg1);
@@ -276,7 +276,7 @@ undefined4 __fastcall FUN_005fd080(int *arg1, int _edx, int arg2, int *arg3);
 undefined1 __fastcall FUN_005fd130(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005fd190(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005fd200(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_005fd310(int *arg1, int _edx, int arg2, int *arg3);
+undefined4 __fastcall QueryInterface_005FD310(int *arg1, int _edx, int arg2, int *arg3);
 uint FUN_00407fa0(...);
 uint FUN_00408480(...);
 uint FUN_00408a70(...);

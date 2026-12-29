@@ -249,7 +249,7 @@ undefined4 * __fastcall FUN_006e9f00(undefined4 *param_1, int _edx, byte param_2
 /* WARNING: Removing unreachable block (ram,0x006ea06c) */ undefined4 __fastcall Shutdown_006E9F60(int param_1);
 void __fastcall FUN_006ea0e0(int *param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_006ea1c0(int param_1, int _edx, int *param_2);
-void __fastcall FUN_006ea2f0(int param_1, int _edx, int *param_2);
+void __fastcall GetAllPortLots_006EA2F0(int param_1, int _edx, int *param_2);
 undefined4 * __fastcall FUN_006ea3b0(undefined4 *param_1, int _edx, byte param_2);
 uint __fastcall FUN_006ea3f0(int param_1, int _edx, undefined4 param_2, int *param_3);
 undefined4 __fastcall FUN_006ea950(int param_1);
@@ -274,7 +274,7 @@ undefined4 __fastcall FUN_006f00f0(undefined4 param_1, int _edx, byte param_2);
 /* WARNING: Removing unreachable block (ram,0x006f02d6) */ undefined4 __fastcall FUN_006f0110(int param_1);
 /* WARNING: Removing unreachable block (ram,0x006f06b0) */ undefined4 __fastcall FUN_006f03b0(int param_1);
 /* WARNING: Removing unreachable block (ram,0x006f0a0d) */ /* WARNING: Removing unreachable block (ram,0x006f0ba6) */ undefined4 __fastcall FUN_006f0880(int param_1, int _edx, int *param_2);
-undefined4 __fastcall FUN_006f0e30(int *param_1, int _edx, int param_2, int *param_3);
+undefined4 __fastcall QueryInterface_006F0E30(int *param_1, int _edx, int param_2, int *param_3);
 uint FUN_00408480();
 uint FUN_00411870();
 uint FUN_00411d70();

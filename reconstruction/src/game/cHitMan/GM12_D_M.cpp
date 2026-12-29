@@ -3,7 +3,7 @@ struct gm12PD { char p[0x204]; unsigned rc; unsigned AddRef(); };
 unsigned gm12PD::AddRef() { return ++rc; }
 
 #pragma code_seg(".text$00473AE0")
-int __stdcall gm12Chk(char *p) { return p && p[0x2c] == 1; }
+int __stdcall IsNodeEntry_00473AE0(char *p) { return p && p[0x2c] == 1; }
 
 struct gm12OG { int p0, p1, p2; gm12OG *parent; int p4; int id; int GetClassID(); };
 #pragma code_seg(".text$0051C3B0")

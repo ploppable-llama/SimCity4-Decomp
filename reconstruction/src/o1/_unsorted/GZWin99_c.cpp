@@ -29,11 +29,11 @@ struct SubG
 	uint32_t pad2b8;
 	uint32_t p2bc;
 	bool DoMessageX(Msg &m);
-	bool f9940AA(Msg &r);
+	bool DoMessage(Msg &r);
 };
 
 #pragma code_seg(".text$009940AA")
-bool SubG::f9940AA(Msg &r)
+bool SubG::DoMessage(Msg &r)
 {
 	Msg *m = &r;
 	switch (m->type)

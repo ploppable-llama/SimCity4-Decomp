@@ -3,10 +3,10 @@ struct G71_I_006BF610 { virtual void d0(); virtual void d1(); virtual void d2();
 extern G71_I_006BF610 *DAT_00b43d68;
 struct G71_006BF610 {
 	char pad_0xad[0x28]; float f;
-	void Upd();
+	void UpdateSlope();
 };
 #pragma code_seg(".text$006BF610")
-void G71_006BF610::Upd()
+void G71_006BF610::UpdateSlope()
 {
 	f = DAT_00b43d68->GetJ()->Get(this, 0);
 }

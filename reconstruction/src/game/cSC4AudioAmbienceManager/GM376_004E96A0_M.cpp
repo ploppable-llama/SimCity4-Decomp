@@ -7,9 +7,9 @@ struct U376i_004E96A0 { virtual void v0(); virtual void v1(); virtual void Relea
 struct M376i_004E96A0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(void *t); };
 extern Svc376i_004E96A0 *g376i;
 Svc376i_004E96A0 *__cdecl Get376i();
-struct S376i_004E96A0 { char pad_0xad[4]; char m4[0x8]; char mc[0x10]; U376i_004E96A0 *m1c; M376i_004E96A0 *m20; char pad_0xad2[0xf4]; U376i_004E96A0 *m118; char F4e9660(); bool Shutdown(); };
+struct cSC4AudioAmbienceManager_004E96A0 { char pad_0xad[4]; char m4[0x8]; char mc[0x10]; U376i_004E96A0 *m1c; M376i_004E96A0 *m20; char pad_0xad2[0xf4]; U376i_004E96A0 *m118; char F4e9660(); bool Shutdown(); };
 #pragma code_seg(".text$004E96A0")
-bool S376i_004E96A0::Shutdown() {
+bool cSC4AudioAmbienceManager_004E96A0::Shutdown() {
     if (!g376i) {
         g376i = Get376i();
         if (!g376i) return 0;

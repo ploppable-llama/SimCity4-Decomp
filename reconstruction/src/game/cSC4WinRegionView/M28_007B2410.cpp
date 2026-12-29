@@ -73,7 +73,7 @@ int FUN_005e5620(...);
 int FUN_00602b70(...);
 int FUN_00602be0(...);
 int FUN_006c6e90(...);
-int FUN_007aa640(...);
+int QueryInterface_007AA640(...);
 int FUN_007abb00(...);
 int FUN_007ac380(...);
 int FUN_007ada00(...);

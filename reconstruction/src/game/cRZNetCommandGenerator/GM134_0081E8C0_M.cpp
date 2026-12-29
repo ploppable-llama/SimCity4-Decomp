@@ -10,10 +10,10 @@ struct G134C_0081E8C0 {
     G134Sub_0081E8C0 sub;
     char pad_0xad2[0x74];
     G134Mgr_0081E8C0 *m88;
-    bool F();
+    bool Shutdown();
 };
 #pragma code_seg(".text$0081E8C0")
-bool G134C_0081E8C0::F()
+bool G134C_0081E8C0::Shutdown()
 {
     if (f8) {
         G134Mgr_0081E8C0 *m = m88;

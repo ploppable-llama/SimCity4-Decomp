@@ -5,10 +5,10 @@ struct G78O_0057F220 {
 struct G78P_0057F220 { G78O_0057F220 *Get_0057EFD0(); };
 struct G78_0057F220 {
 	char pad_0xad[8];
-	int Run(int a, int b);
+	int AttemptDisasterStart(int a, int b);
 };
 #pragma code_seg(".text$0057F220")
-int G78_0057F220::Run(int a, int b)
+int G78_0057F220::AttemptDisasterStart(int a, int b)
 {
 	G78O_0057F220 *o = ((G78P_0057F220 *)((char *)this - 8))->Get_0057EFD0();
 	if (o) o->AddRef();

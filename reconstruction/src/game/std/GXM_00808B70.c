@@ -251,7 +251,7 @@ undefined4 __fastcall FUN_00808a30(undefined4 param_1);
 undefined4 * __fastcall FUN_00808ad0(undefined4 *param_1, int _edx, byte param_2);
 undefined4 * __fastcall FUN_00808b70(undefined4 *param_1, int _edx, byte param_2);
 undefined4 * __fastcall FUN_00808ba0(undefined4 *param_1);
-undefined4  FUN_00808bd0(int param_1, undefined4 param_2, undefined4 *param_3);
+undefined4  CreateInstance_00808BD0(int param_1, undefined4 param_2, undefined4 *param_3);
 undefined4 __fastcall FUN_00808f00(int *param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_00808fd0(int *param_1, int _edx, int *param_2);
 void __fastcall FUN_00809580(int *param_1, int _edx, int *param_2);
@@ -269,7 +269,7 @@ undefined4 __fastcall FUN_0080a320(int *param_1, int _edx, undefined4 param_2, u
 bool __fastcall FUN_0080a380(int *param_1, int _edx, int *param_2, int *param_3);
 void __fastcall FUN_0080a4d0(int param_1, int _edx, uint param_2);
 void __fastcall SetFreePoolMax_0080A580(int param_1, int _edx, undefined4 param_2);
-void __fastcall FUN_0080a590(int param_1);
+void __fastcall FlushFreePool_0080A590(int param_1);
 undefined4 * __fastcall FUN_0080a5b0(undefined4 *param_1);
 undefined4  FUN_0080a680();
 undefined1  FUN_0080a7c0(int *param_1, int param_2, int *param_3);
@@ -465,7 +465,7 @@ void __fastcall SetFreePoolMax_0080A580(int param_1, int _edx, undefined4 param_
 
 
 #pragma code_seg(".text$0080A590")
-void __fastcall FUN_0080a590(int param_1)
+void __fastcall FlushFreePool_0080A590(int param_1)
 {
   undefined4 uVar1;
   

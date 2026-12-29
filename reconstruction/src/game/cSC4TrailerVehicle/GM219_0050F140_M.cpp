@@ -4,7 +4,7 @@ struct G219T_0050F140 {
     char pad_0xad0[0xc]; G219T_0050F140* next; int id; char pad_0xad1[0x44]; float lo, hi;
     float Hi_00505300();
 };
-struct G219C_0050F140 {
+struct cSC4Automaton_0050F140 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -51,7 +51,7 @@ struct G219C_0050F140 {
     void SetAutomataGroup(G219T_0050F140* t);
 };
 #pragma code_seg(".text$0050F140")
-void G219C_0050F140::SetAutomataGroup(G219T_0050F140* t)
+void cSC4Automaton_0050F140::SetAutomataGroup(G219T_0050F140* t)
 {
     if (t) {
         grp = t->id;

@@ -12,9 +12,9 @@ struct Idx497_00497570 { V4 V4 V4 V4 V4 V4 virtual int Index(); };
 extern Sim497_00497570* DAT_00b43d5c_00497570;
 extern Idx497_00497570* DAT_00b43cec_00497570;
 typedef std::map<unsigned, Curve497_00497570*> CurveMap_00497570;
-struct Obj497_00497570 { char pad[0x24]; CurveMap_00497570 m; float* f30; float Get(int key); };
+struct Obj497_00497570 { char pad[0x24]; CurveMap_00497570 m; float* f30; float GetEconomyModifier(int key); };
 #pragma code_seg(".text$00497570")
-float Obj497_00497570::Get(int key)
+float Obj497_00497570::GetEconomyModifier(int key)
 {
     Sim497_00497570* s = DAT_00b43d5c_00497570;
     GZDate497_00497570 d;

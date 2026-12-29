@@ -37,7 +37,7 @@ undefined4  FUN_00496ac0(int *arg1, int arg2, uint arg3);
 void __fastcall FUN_00496c50(int arg1, int _edx, undefined4 *arg2);
 int FUN_00496c90(...);
 int FUN_00497220(...);
-undefined4 __fastcall FUN_00497290(int arg1, int _edx, int *arg2);
+undefined4 __fastcall DoMessage_00497290(int arg1, int _edx, int *arg2);
 int __fastcall FUN_004972c0(int *arg1);
 void __fastcall FUN_004972f0(int arg1, int _edx, int arg2);
 void  FUN_00497360(int *arg1, int *arg2, int *arg3, int arg4);
@@ -137,7 +137,7 @@ int  FUN_00496830(int *arg1, undefined4 arg2, int arg3, int arg4, int arg5, int 
 undefined4  FUN_00496950(int *arg1);
 undefined4  FUN_00496ac0(int *arg1, int arg2, uint arg3);
 void __fastcall FUN_00496c50(int arg1, int _edx, undefined4 *arg2);
-undefined4 __fastcall FUN_00497290(int arg1, int _edx, int *arg2);
+undefined4 __fastcall DoMessage_00497290(int arg1, int _edx, int *arg2);
 int __fastcall FUN_004972c0(int *arg1);
 void __fastcall FUN_004972f0(int arg1, int _edx, int arg2);
 void  FUN_00497360(int *arg1, int *arg2, int *arg3, int arg4);

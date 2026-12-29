@@ -4,10 +4,10 @@ struct C474 {
     char pad_0xad[0x30];
     T474 tree;
     unsigned char Compute_00474780(int k);
-    unsigned char Get(int k);
+    unsigned char RemoveChildEntry(int k);
 };
 #pragma code_seg(".text$00474DA0")
-unsigned char C474::Get(int k)
+unsigned char C474::RemoveChildEntry(int k)
 {
     N474 *it;
     unsigned char r_3;

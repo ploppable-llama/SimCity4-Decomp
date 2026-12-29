@@ -4,10 +4,10 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-void __fastcall FUN_0082c350(int arg1);
+void __fastcall ClearGradient_0082C350(int arg1);
 void __fastcall FUN_0082c370(int *arg1);
 void __fastcall FUN_0082c3a0(int arg1, int _edx, undefined4 arg2, float arg3, float arg4, undefined4 arg5, undefined4 arg6);
-void __fastcall FUN_0082c420(int arg1);
+void __fastcall ClearBltTiling_0082C420(int arg1);
 void __fastcall FUN_0082c530(int *arg1, int _edx, undefined4 arg2, int *arg3, int *arg4);
 void __fastcall FUN_0082c620(int *arg1, int _edx, undefined4 arg2, int *arg3, int *arg4, int arg5, int arg6);
 void __fastcall FUN_0082c6d0(int arg1, int _edx, int *arg2);
@@ -50,18 +50,18 @@ void __fastcall FUN_0082fc30(int arg1, int _edx, undefined4 arg2, undefined4 arg
 int FUN_0082fd60(...);
 void __fastcall FUN_0082fd90(int arg1, int _edx, undefined4 *arg2);
 int FUN_0082fdb0(...);
-void __fastcall FUN_0082fe70(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_0082fea0(int arg1, int _edx, int arg2);
+void __fastcall SetBltTiling_0082FE70(int arg1, int _edx, undefined4 *arg2);
+void __fastcall SetAlphaBlend_0082FEA0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_0082fed0(int arg1, int _edx, undefined4 *arg2);
 int FUN_0082ff00(...);
 void __fastcall FUN_0082ff70(int arg1, int _edx, int arg2, int arg3, uint *arg4);
 void __fastcall Suspend_008302A0(int arg1);
-void __fastcall FUN_008302c0(int arg1);
+void __fastcall Resume_008302C0(int arg1);
 int FUN_008306c0(...);
 int FUN_00830710(...);
 undefined4 __fastcall FUN_00831000(int arg1, int _edx, int arg2, int arg3, uint arg4);
 void  FUN_008310b0(uint *arg1, int arg2, int *arg3, undefined4 arg4);
-void __stdcall FUN_00831100(uint *arg1, int arg2, int *arg3, int *arg4);
+void __stdcall RenderGradient_00831100(uint *arg1, int arg2, int *arg3, int *arg4);
 void  FUN_00831200(uint *arg1, int arg2, int *arg3, uint arg4, uint arg5);
 void  FUN_008312d0(uint *arg1, int arg2, int *arg3, int *arg4);
 int FUN_00423320(...);
@@ -103,7 +103,7 @@ extern undefined PTR_FUN_00ac1874;
 extern undefined PTR_FUN_00ac188c;
 
 #pragma code_seg(".text$00831100")
-void __stdcall FUN_00831100(uint *arg1, int arg2, int *arg3, int *arg4)
+void __stdcall RenderGradient_00831100(uint *arg1, int arg2, int *arg3, int *arg4)
 {
     uint *pu1;
     int i2;

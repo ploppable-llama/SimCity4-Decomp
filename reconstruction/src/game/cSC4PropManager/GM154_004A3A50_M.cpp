@@ -14,10 +14,10 @@ struct G154_Cls_004A3A50 {
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual bool V24(G154_List_004A3A50 *l, int a);
     void F004A28A0(G154_List_004A3A50 *l);
-    bool M(int a);
+    bool RemoveLotProps(int a);
 };
 #pragma code_seg(".text$004A3A50")
-bool G154_Cls_004A3A50::M(int a)
+bool G154_Cls_004A3A50::RemoveLotProps(int a)
 {
     G154_List_004A3A50 l;
     l.h = 0;

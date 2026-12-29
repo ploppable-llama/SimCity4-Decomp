@@ -1,5 +1,5 @@
 // flags: o1
-// cGZNamedData::AddString (inferred): append a string to the vector kept
+// cGZNamedData::AddSubstitution (inferred): append a string to the vector kept
 // under a key, creating the map entry when missing (map at +0x4C, as in
 // dec/f131_namedata_nm.cpp / f159_namedata.cpp).
 #include <string.h>
@@ -47,13 +47,13 @@ struct sVecS { char *b, *e, *c; void push_back(const cRZString &s); };   // 0x00
 class cNamedStore
 {
 public:
-	bool AddString(const cIGZString &key, const cIGZString &val);   // 0x0089595D
+	bool AddSubstitution(const cIGZString &key, const cIGZString &val);   // 0x0089595D
 	char pad_0xad[0x4c];
 	TreeD tree;
 };
 
 #pragma code_seg(".text$0089595D")
-bool cNamedStore::AddString(const cIGZString &key, const cIGZString &val)
+bool cNamedStore::AddSubstitution(const cIGZString &key, const cIGZString &val)
 {
 	cStrCopyB k(key);
 	TreeD::iterator it = tree.find((const cRZString &)k);

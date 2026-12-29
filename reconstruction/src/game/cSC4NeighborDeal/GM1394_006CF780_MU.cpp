@@ -17,9 +17,9 @@ struct D_6CF7_006CF780 {
     D_6CF7_006CF780();
 };
 struct X_6CF7_006CF780 { V4 V4 virtual void F8(int*, int*); };
-struct T_6CF7_006CF780 { V16 V4 V1 V1 V1 virtual X_6CF7_006CF780* F23_006CF780(int, int); char F(int a, int b, D_6CF7_006CF780** out); };
+struct T_6CF7_006CF780 { V16 V4 V1 V1 V1 virtual X_6CF7_006CF780* F23_006CF780(int, int); char ProposeDeal(int a, int b, D_6CF7_006CF780** out); };
 #pragma code_seg(".text$006CF780")
-char T_6CF7_006CF780::F(int a, int b, D_6CF7_006CF780** out)
+char T_6CF7_006CF780::ProposeDeal(int a, int b, D_6CF7_006CF780** out)
 {
     D_6CF7_006CF780* d = new D_6CF7_006CF780;
     if (d) d->AddRef();

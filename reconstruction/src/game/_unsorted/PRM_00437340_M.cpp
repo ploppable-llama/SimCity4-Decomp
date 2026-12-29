@@ -25,10 +25,10 @@ struct Disp437_859 {
   int notify(unsigned, unsigned, unsigned, int);
   bool GoTo(void*);
   __forceinline void SetFlags(unsigned fl) { unsigned o = m48; unsigned nw = o | fl; m48 = nw; if (o != nw) { notify(0x4bb2d020, o, nw, 0); m34++; } }
-  bool Fn();
+  bool EnterUDriveIt();
 };
 #pragma code_seg(".text$00437340")
-bool Disp437_859::Fn()
+bool Disp437_859::EnterUDriveIt()
 {
     bool r_43 = false;
     if (vf6())

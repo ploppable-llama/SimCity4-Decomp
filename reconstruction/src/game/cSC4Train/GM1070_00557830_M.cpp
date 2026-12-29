@@ -11,7 +11,7 @@ extern const float DAT_00a81054;
 extern const float DAT_00a81228;
 extern float DAT_00b21cfc;
 extern float DAT_00b21cf8;
-struct C55 {
+struct cSC4Train_00557830 {
     V16 V4 V4 V4 V2 V1 virtual bool S31(int f);
     char pad_0xad[0x58];
     float m5c;
@@ -27,7 +27,7 @@ __forceinline float Clamp55(float v)
     return v;
 }
 #pragma code_seg(".text$00557830")
-float C55::GetSpeedModifier()
+float cSC4Train_00557830::GetSpeedModifier()
 {
     float base = GetSpeedModifier_00505AB0();
     if (m1ec != 0 && !S31(0x40)) {

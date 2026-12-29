@@ -16,10 +16,10 @@ __forceinline Lgt876_004FF6E0** Clear876_004FF6E0(Lgt876_004FF6E0** pp) { Lgt876
 struct Air876_004FF6E0 {
     void* vt; Keys876_004FF6E0 k; char pad_0x8[0x214 - 8]; Lgt876_004FF6E0* lt; char pad_0x218[0x224 - 0x218]; int n; bool on; char pad_u1[3]; float spd; int cnt;
     char Base5056a0_004FF6E0(int cmd, bool d);
-    char Drive(int cmd, bool d);
+    char HandlePlayerDriveCommand(int cmd, bool d);
 };
 #pragma code_seg(".text$004FF6E0")
-char Air876_004FF6E0::Drive(int cmd, bool d)
+char Air876_004FF6E0::HandlePlayerDriveCommand(int cmd, bool d)
 {
     char r = Base5056a0_004FF6E0(cmd, d);
     if (d)

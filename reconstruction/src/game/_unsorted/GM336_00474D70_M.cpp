@@ -1,4 +1,4 @@
-struct G336C_00474D70 {
+struct cSC4GameDataRegistry_00474D70 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
 	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
 	virtual void *Get(int x);
@@ -6,7 +6,7 @@ struct G336C_00474D70 {
 	bool RemoveChildEntry(int x);
 };
 #pragma code_seg(".text$00474D70")
-bool G336C_00474D70::RemoveChildEntry(int x)
+bool cSC4GameDataRegistry_00474D70::RemoveChildEntry(int x)
 {
 	void *p = Get(x);
 	if (p)

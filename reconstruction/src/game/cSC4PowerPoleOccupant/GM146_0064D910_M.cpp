@@ -7,10 +7,10 @@ struct G146S_0064D910 {
     G146R_0064D910 *r;
     char pad_0x8[0x88 - 8];
     G146E_0064D910 *b; G146E_0064D910 *e;
-    void Set(G146R_0064D910 *n);
+    void SetDefaultExemplar(G146R_0064D910 *n);
 };
 #pragma code_seg(".text$0064D910")
-void G146S_0064D910::Set(G146R_0064D910 *n)
+void G146S_0064D910::SetDefaultExemplar(G146R_0064D910 *n)
 {
     if (n != Get()) {
         G146R_0064D910 *old = r;

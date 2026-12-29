@@ -27,10 +27,10 @@ struct G163_B_0042BF70 {
     int f54;
     char pad_0x58[0x5b - 0x58];
     unsigned char f5b;
-    void Announce();
+    void AnnounceMoveIn();
 };
 #pragma code_seg(".text$0042BF70")
-void G163_B_0042BF70::Announce()
+void G163_B_0042BF70::AnnounceMoveIn()
 {
     if (M0e0()) {
         void *m = G163_New_009133DA(0x2c);

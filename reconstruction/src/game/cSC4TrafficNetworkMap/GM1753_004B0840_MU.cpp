@@ -17,11 +17,11 @@ struct Own_4B_004B0840 {
     V4 V4 V4 V1 V1 virtual Obj_4B_004B0840* GetObjs_004B0840(int, int);
     char pad_0xad[0x24];
     HM_4B_004B0840 m;
-    void FUN_004b0840(IUnk_4B_004B0840* p, int a, int b);
+    void UnmarkTrainInCell(IUnk_4B_004B0840* p, int a, int b);
     void FUN_004ae850_004B0840(unsigned key, Val_4B_004B0840* v, int z);
 };
 #pragma code_seg(".text$004B0840")
-void Own_4B_004B0840::FUN_004b0840(IUnk_4B_004B0840* p, int a, int b)
+void Own_4B_004B0840::UnmarkTrainInCell(IUnk_4B_004B0840* p, int a, int b)
 {
     Obj_4B_004B0840* o = GetObjs_004B0840(a, b);
     if (!o) return;

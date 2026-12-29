@@ -27,9 +27,9 @@ int FUN_006b7890(...);
 undefined4  FUN_006b8960();
 undefined4 __fastcall FUN_006b8970(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_006b89f0(int arg1);
-undefined1 __fastcall FUN_006b8a10(int arg1);
+undefined1 __fastcall Shutdown_006B8A10(int arg1);
 int FUN_006b8a40(...);
-undefined4  FUN_006b8aa0(int *arg1);
+undefined4  DoMessage_006B8AA0(int *arg1);
 int FUN_006b8ad0(...);
 undefined4  FUN_006b8b10();
 undefined4 __fastcall FUN_006b8b20(int *arg1, int _edx, uint arg2, int *arg3);
@@ -161,7 +161,7 @@ undefined4 __fastcall FUN_006b7030(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_006b71c0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_006b8970(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_006b89f0(int arg1);
-undefined4  FUN_006b8aa0(int *arg1);
+undefined4  DoMessage_006B8AA0(int *arg1);
 undefined4 __fastcall FUN_006b8b20(int *arg1, int _edx, uint arg2, int *arg3);
 void  ReadTuningParams_006B8C70();
 void __fastcall FUN_006b8d50(int *arg1, int _edx, float *arg2);
@@ -272,7 +272,7 @@ undefined4  FUN_006b8960()
 }
 
 #pragma code_seg(".text$006B8A10")
-undefined1 __fastcall FUN_006b8a10(int arg1)
+undefined1 __fastcall Shutdown_006B8A10(int arg1)
 {
   if (*(char *)(arg1 + 0xc) != '\0') {
     *(undefined1 *)(arg1 + 0xc) = 0;

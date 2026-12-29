@@ -12,7 +12,7 @@ struct Y443_00544300 { V4 V1 virtual W443_00544300 *f14(); };
 struct X443_00544300 { V4 V4 V1 virtual Y443_00544300 *f24(unsigned); };
 struct A443_00544300 { V4 V1 V1 virtual X443_00544300 *f18(); };
 struct P443_00544300 { V1 V1 V1 virtual A443_00544300 *f0c(); };
-struct S443_00544300 {
+struct cSC4PedestrianManager_00544300 {
     V16 V16 V16 V16 V4 V1 V1 virtual void f118_00544300(int, A443_00544300 *, int, int, int, int);
     char pad_0xad[0x38];
     unsigned f3c;
@@ -21,7 +21,7 @@ struct S443_00544300 {
     bool HandleNewBuilding(P443_00544300 *p);
 };
 #pragma code_seg(".text$00544300")
-bool S443_00544300::HandleNewBuilding(P443_00544300 *p)
+bool cSC4PedestrianManager_00544300::HandleNewBuilding(P443_00544300 *p)
 {
     X443_00544300 *a = p->f0c()->f18();
     Y443_00544300 *o1 = a->f24(0xe9aee3dc);

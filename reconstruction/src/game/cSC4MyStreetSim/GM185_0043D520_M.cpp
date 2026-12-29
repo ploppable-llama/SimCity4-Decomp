@@ -20,7 +20,7 @@ struct G185_0043D520 {
     bool M();
 };
 #pragma code_seg(".text$0043D520")
-bool __fastcall G185_0043D520_F(G185_0043D520 *self)
+bool __fastcall CreateMyStreetSimTool_0043D520(G185_0043D520 *self)
 {
     void *m = G185_New_005E55E0(0x30);
     G185T_0043D520 *p = (G185T_0043D520 *)m;

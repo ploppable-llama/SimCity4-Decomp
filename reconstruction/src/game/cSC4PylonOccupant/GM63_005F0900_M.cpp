@@ -6,10 +6,10 @@ struct G63I_005F0900 {
 };
 struct G63O_005F0900 {
 	char pad_0xad[0x68]; char flag; char pad_0x69[0x1a8-0x69]; int a; G63I_005F0900 sub;
-	void F(int x, int y);
+	void SetBitmapInfo(int x, int y);
 };
 #pragma code_seg(".text$005F0900")
-void G63O_005F0900::F(int x, int y)
+void G63O_005F0900::SetBitmapInfo(int x, int y)
 {
 	a = x;
 	sub.M(y);

@@ -18,7 +18,7 @@ void FUN_0059ecb0();
 void FUN_005e5620(u32);
 void FUN_005b17f0(u32);
 void FUN_005b9e70(int,int);
-void FUN_005b9cc0();
+void Shutdown_005B9CC0();
 int __fastcall FUN_005b1c80(int);
 void FUN_005e9220();
 void FUN_005e8c40();
@@ -30,12 +30,12 @@ u32 __fastcall FUN_005b1790(int,int,u32,u32);
 u32 __fastcall FUN_005b1790(int t, int dummy, u32 p2, u32 p3);
 u32 __fastcall FUN_005b1cb0(u32 t, int dummy, u32 p2);
 void __fastcall FUN_005b1cd0(int *t, int dummy, u32 p2);
-void __fastcall FUN_005b21e0(int t, int dummy, int p2);
+void __fastcall Stop_005B21E0(int t, int dummy, int p2);
 u32 __fastcall SetVoidParams_005B2200(int *t, int dummy, int p2, u32 *p3);
 void DestroyParticle_005B2240(u32 *p);
 void __fastcall FUN_005b2440(int t);
 void __fastcall FUN_005b26b0(int t, int dummy, int *p2);
-void __fastcall FUN_005b3820(int t, int dummy, int *p2);
+void __fastcall SetModel_005B3820(int t, int dummy, int *p2);
 
 #pragma code_seg(".text$005B1660")
 int __fastcall FUN_005b1660(int t)

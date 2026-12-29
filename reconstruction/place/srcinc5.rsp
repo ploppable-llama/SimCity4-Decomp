@@ -414,10 +414,10 @@
 /INCLUDE:?Release@f104FileRd@@WCA@AEIXZ
 /INCLUDE:?Release@f104FileRd@@WDA@AEIXZ
 /INCLUDE:?ReleaseAll@cSC4ItemOwner_00576280@@QAEXXZ
-/INCLUDE:?Remove@cS3DList_007E7FB0@@QAE_NPAUcIGZUnknown@@@Z
 /INCLUDE:?Remove@cSC4LuaHost@@WDI@AEXH@Z
 /INCLUDE:?RemoveCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX@Z
 /INCLUDE:?RemoveCol@?$cRZSparseMatrix@PAX@@QAE_NHH@Z
+/INCLUDE:?RemovePersistentViewInputControl@cS3DList_007E7FB0@@QAE_NPAUcIGZUnknown@@@Z
 /INCLUDE:?RemoveRow@?$cRZSparseMatrix@PAX@@QAE_NHH@Z
 /INCLUDE:?Reset@cDDraw@@UAEXXZ
 /INCLUDE:?Rotate@cSC4TileInfoSet_00622B50@@QBEXHPAU1@@Z

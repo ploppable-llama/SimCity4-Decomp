@@ -83,9 +83,9 @@ public:
 	void Shutdown();                                                         // 0x00896293
 
 	uint32_t Release();
-	int GlyphWidth(const char *p, uint32_t n);
+	int CharWidth(const char *p, uint32_t n);
 	int GlyphBearing(const char *p, uint32_t n);
-	int GlyphAdvance(const char *p, uint32_t n);
+	int GetAdvanceWidth(const char *p, uint32_t n);
 
 	char pad4;                // +0x04 -> overlaid below
 	char pad_0xad[3];
@@ -106,7 +106,7 @@ uint32_t cTextFont::Release()
 }
 
 #pragma code_seg(".text$008972BD")
-int cTextFont::GlyphWidth(const char *p, uint32_t n)
+int cTextFont::CharWidth(const char *p, uint32_t n)
 {
 	if (pad4)
 	{
@@ -140,7 +140,7 @@ int cTextFont::GlyphBearing(const char *p, uint32_t n)
 }
 
 #pragma code_seg(".text$00897348")
-int cTextFont::GlyphAdvance(const char *p, uint32_t n)
+int cTextFont::GetAdvanceWidth(const char *p, uint32_t n)
 {
 	if (pad4)
 	{

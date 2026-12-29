@@ -12,10 +12,10 @@ struct G143_004DC230 {
     int a0; int sub; int a8; char init; char pad_0xad[3]; int a10, a14;
     G143Y_004DC230 *p18; G143R_004DC230 *p1c, *p20, *p24, *p28, *p2c;
     char pad_0x30[0x48 - 0x30]; G143X_004DC230 *p48;
-    bool F();
+    bool Shutdown();
 };
 #pragma code_seg(".text$004DC230")
-bool G143_004DC230::F()
+bool G143_004DC230::Shutdown()
 {
     if (init) {
         init = 0;

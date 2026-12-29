@@ -1,0 +1,3 @@
+# COMDATs of src/game/_unsorted/SUB12291120_008D9020_MU.cpp placed at their original addresses (tools/check.py)
+R ?SetIntersection@cRZRect@@QAE_NPBU1@0@Z
+R ?IsEmpty@cRZRect@@QBE_NXZ

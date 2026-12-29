@@ -496,11 +496,11 @@ struct cDbg12_008B6750
 	MapRc_008B6750 m18;
 	char pad_0x20[0x2c - 0x20];
 	RefAF83_008B6750 r2c, r30, r34;
-	bool fn8B6750(cIArg1_008B6750 *a1, cLuaHolder_008B6750 *a2, cIArg3_008B6750 *a3);
+	bool Init(cIArg1_008B6750 *a1, cLuaHolder_008B6750 *a2, cIArg3_008B6750 *a3);
 };
 struct cDbgHost12_008B6750 : cPartA_008B6750, cPartB_008B6750, cDbg12_008B6750 {};
 #pragma code_seg(".text$008B6750")
-bool cDbg12_008B6750::fn8B6750(cIArg1_008B6750 *a1, cLuaHolder_008B6750 *a2, cIArg3_008B6750 *a3)
+bool cDbg12_008B6750::Init(cIArg1_008B6750 *a1, cLuaHolder_008B6750 *a2, cIArg3_008B6750 *a3)
 {
     if (a3->v7() && a2 && a1)
     {

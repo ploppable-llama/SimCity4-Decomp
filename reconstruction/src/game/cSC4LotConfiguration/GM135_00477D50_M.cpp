@@ -12,10 +12,10 @@ struct G135I_00477D50 {
 struct G135C_00477D50 {
 	char pad_0xad[0x58];
 	unsigned *base; int boff;
-	bool Test(int n);
+	bool IsCompatibleWithWealthType(int n);
 };
 #pragma code_seg(".text$00477D50")
-bool G135C_00477D50::Test(int n)
+bool G135C_00477D50::IsCompatibleWithWealthType(int n)
 {
 	G135I_00477D50 it(base, 0);
 	it.Adv(boff + n);

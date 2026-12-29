@@ -67,12 +67,12 @@ struct tMgr
 	bool open;       // +0x44
 	char pad_0x45[0x54 - 0x45];
 	tMap map;        // +0x54
-	bool F4C(const cGZPersistResourceKey &k);
+	bool DoTestForRecord(const cGZPersistResourceKey &k);
 	uint32_t DoGetRecordSize(const cGZPersistResourceKey &k);
-	bool F54(const tKey &k, uint32_t a, uint32_t b);
-	bool F60(cIGZPersistResource *o);
-	bool F68(cIGZPersistResource *o);
-	uint32_t F70(const tKey &k, uint32_t a, uint32_t b);
+	bool DoOpenRecord(const tKey &k, uint32_t a, uint32_t b);
+	bool DoCloseRecord(cIGZPersistResource *o);
+	bool DoAbortRecord(cIGZPersistResource *o);
+	uint32_t DoReadRecord(const tKey &k, uint32_t a, uint32_t b);
 };
 
 class cIGZCriticalSection
@@ -192,7 +192,7 @@ struct tMgr3 : tList
 
 
 #pragma code_seg(".text$0097E61C")
-bool tMgr::F4C(const cGZPersistResourceKey &k)
+bool tMgr::DoTestForRecord(const cGZPersistResourceKey &k)
 {
 	if (open)
 	{
@@ -216,7 +216,7 @@ uint32_t tMgr::DoGetRecordSize(const cGZPersistResourceKey &k)
 }
 
 #pragma code_seg(".text$0097E694")
-bool tMgr::F54(const tKey &k, uint32_t a, uint32_t b)
+bool tMgr::DoOpenRecord(const tKey &k, uint32_t a, uint32_t b)
 {
 	if (open)
 	{
@@ -227,7 +227,7 @@ bool tMgr::F54(const tKey &k, uint32_t a, uint32_t b)
 	return false;
 }
 #pragma code_seg(".text$0097E6D6")
-bool tMgr::F60(cIGZPersistResource *o)
+bool tMgr::DoCloseRecord(cIGZPersistResource *o)
 {
 	if (open)
 	{
@@ -239,7 +239,7 @@ bool tMgr::F60(cIGZPersistResource *o)
 }
 
 #pragma code_seg(".text$0097E723")
-bool tMgr::F68(cIGZPersistResource *o)
+bool tMgr::DoAbortRecord(cIGZPersistResource *o)
 {
 	if (open)
 	{
@@ -251,7 +251,7 @@ bool tMgr::F68(cIGZPersistResource *o)
 }
 
 #pragma code_seg(".text$0097E770")
-uint32_t tMgr::F70(const cGZPersistResourceKey &k, uint32_t a, uint32_t b)
+uint32_t tMgr::DoReadRecord(const cGZPersistResourceKey &k, uint32_t a, uint32_t b)
 {
 	if (open)
 	{

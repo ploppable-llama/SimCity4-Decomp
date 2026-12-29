@@ -59,12 +59,12 @@ bool cQ5F83::QueryInterface(uint32_t iid, void **out)
 
 struct cLoopF83
 {
-	bool RegisterAll(const sEnt3F83 *arr, uint32_t n);   // 0x00929844
-	bool UnregisterAll(const sEnt1F83 *arr, uint32_t n); // 0x00929881
+	bool RegisterCommands(const sEnt3F83 *arr, uint32_t n);   // 0x00929844
+	bool UnregisterCommands(const sEnt1F83 *arr, uint32_t n); // 0x00929881
 };
 
 #pragma code_seg(".text$00929844")
-bool cLoopF83::RegisterAll(const sEnt3F83 *arr, uint32_t n)
+bool cLoopF83::RegisterCommands(const sEnt3F83 *arr, uint32_t n)
 {
 	if (n)
 	{
@@ -80,7 +80,7 @@ bool cLoopF83::RegisterAll(const sEnt3F83 *arr, uint32_t n)
 }
 
 #pragma code_seg(".text$00929881")
-bool cLoopF83::UnregisterAll(const sEnt1F83 *arr, uint32_t n)
+bool cLoopF83::UnregisterCommands(const sEnt1F83 *arr, uint32_t n)
 {
 	if (n)
 	{
@@ -96,7 +96,7 @@ bool cLoopF83::UnregisterAll(const sEnt1F83 *arr, uint32_t n)
 }
 
 #pragma code_seg(".text$009298AE")
-int __cdecl LogfF83(cLogF83 *obj, const char *fmt, int level, ...)
+int __cdecl ExecuteCommandFormatted_009298AE(cLogF83 *obj, const char *fmt, int level, ...)
 {
 	char buf[0x200];
 	va_list ap = (va_list)&level;

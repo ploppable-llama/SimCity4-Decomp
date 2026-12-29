@@ -4,7 +4,7 @@ struct G139C_0070DF90;
 struct G139B_0070DF90 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual G139C_0070DF90 *Sub(); };
 struct G139A_0070DF90 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual G139B_0070DF90 *Get(u32 id); };
 #pragma code_seg(".text$0070DF90")
-u32 __stdcall F0070DF90(G139A_0070DF90 *p, int i)
+u32 __stdcall GetMaxTripCapacity_0070DF90(G139A_0070DF90 *p, int i)
 {
     G139B_0070DF90 *b = p->Get(0x8a0b4100);
     if (b == 0) return 0;

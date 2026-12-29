@@ -10,7 +10,7 @@ struct G193_005B2390 {
 	cRZAutoRefCount<G193X_005B2390> m1ec;
 	float f1f0;
 	float f1f4;
-	bool FUN_008179f0();
+	bool Init_008179F0();
 	bool Init();
 };
 #pragma code_seg(".text$005B2390")
@@ -22,7 +22,7 @@ bool G193_005B2390::Init()
 	f1f0 = p1->s6() * (float)p1->s7();
 	G193X_005B2390 *p2 = m1ec.p;
 	f1f4 = p2->s6() * (float)p2->s8();
-	return FUN_008179f0();
+	return Init_008179F0();
 	}
 	return true;
 }

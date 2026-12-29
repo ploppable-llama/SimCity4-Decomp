@@ -11,7 +11,7 @@ undefined4 __fastcall FUN_006bd4c0(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4 __fastcall FUN_006bd540(int arg1, int _edx, int arg2, int arg3);
 undefined4 __fastcall FUN_006bd5c0(int arg1, int _edx, int arg2, int arg3);
 void  FUN_006bd640(undefined1 *arg1, short arg2, int arg3);
-int __fastcall FUN_006bd700(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+int __fastcall GetLandValueType_006BD700(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_006bd750(int arg1);
 int FUN_006bd810(...);
 int __fastcall FUN_006bd8a0(int *arg1);
@@ -20,8 +20,8 @@ void  FUN_006bd9f0(int arg1);
 void  FUN_006bda30(int *arg1, int *arg2, code *arg3, undefined4 arg4);
 int FUN_006bdd10(...);
 undefined4 __fastcall FUN_006bdd80(int arg1);
-undefined1 __fastcall FUN_006bdd90(int arg1);
-float10 __fastcall FUN_006bdda0(int arg1);
+undefined1 __fastcall GetAverageLandValue_006BDD90(int arg1);
+float10 __fastcall GetModeAltitude_006BDDA0(int arg1);
 int FUN_006bddf0(...);
 int FUN_006bded0(...);
 int FUN_006bdef0(...);
@@ -29,7 +29,7 @@ int FUN_006bdef0(...);
 undefined4 __fastcall FUN_006bdf70(int arg1);
 undefined4 __fastcall FUN_006bf0d0(int arg1, int _edx, int *arg2);
 undefined4  FUN_006bf180();
-int FUN_006bf190(...);
+int QueryInterface_006BF190(...);
 void __fastcall FUN_006bf200(int *arg1);
 void __fastcall FUN_006bf220(int arg1, int _edx, byte arg2);
 void __fastcall GetLocation_006BF2E0(int arg1, int _edx, uint *arg2, uint *arg3);
@@ -43,15 +43,15 @@ void  FUN_006bf430();
 int __fastcall FUN_006bf460(int *arg1);
 void __fastcall FUN_006bf560(int arg1, int _edx, float *arg2);
 int SetAltitude_006BF5C0(...);
-void __fastcall FUN_006bf610(int arg1);
-int __fastcall FUN_006bf630(int arg1);
-void __fastcall FUN_006bf660(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_006bfa00(int arg1, int _edx, char arg2);
-int FUN_006bfa30(...);
+void __fastcall UpdateSlope_006BF610(int arg1);
+int __fastcall GetDaysSinceLastStateChange_006BF630(int arg1);
+void __fastcall SetTravelDesignate_006BF660(int arg1, int _edx, int *arg2);
+undefined4 __fastcall GetBuildingType_006BFA00(int arg1, int _edx, char arg2);
+int GetBuilding_006BFA30(...);
 int FUN_006bfb20(...);
 undefined4 __fastcall FUN_006bfc10(undefined4 arg1, int _edx, byte arg2);
 void __fastcall UpdateZoneType_006BFC40(int arg1);
-int FUN_006bfce0(...);
+int HasJobAccess_006BFCE0(...);
 int __fastcall FUN_006bfe40(int arg1);
 void  FUN_006bfe60(int arg1);
 int GetLotOccupants_006BFF70(...);
@@ -59,8 +59,8 @@ void  FUN_006bfff0(undefined4 *arg1);
 char __fastcall FUN_006c0370(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006c03e0(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
 short __fastcall GetPopulation_006C04A0(int arg1, int _edx, uint arg2);
-undefined2 __fastcall FUN_006c0510(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_006c0550(int arg1);
+undefined2 __fastcall GetTravelPopulation_006C0510(int arg1, int _edx, undefined4 arg2);
+void __fastcall ResetTravelPopulation_006C0550(int arg1);
 int FUN_006c0800(...);
 int FUN_006c08b0(...);
 void __fastcall FUN_006c0900(int *arg1, int _edx, int *arg2);
@@ -161,7 +161,7 @@ undefined4 __fastcall FUN_006bd4c0(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4 __fastcall FUN_006bd540(int arg1, int _edx, int arg2, int arg3);
 undefined4 __fastcall FUN_006bd5c0(int arg1, int _edx, int arg2, int arg3);
 void  FUN_006bd640(undefined1 *arg1, short arg2, int arg3);
-int __fastcall FUN_006bd700(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+int __fastcall GetLandValueType_006BD700(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_006bd750(int arg1);
 int __fastcall FUN_006bd8a0(int *arg1);
 bool __fastcall FUN_006bd8d0(int arg1, int _edx, int *arg2);
@@ -177,10 +177,10 @@ void  FUN_006bf3f0();
 void  FUN_006bf430();
 int __fastcall FUN_006bf460(int *arg1);
 void __fastcall FUN_006bf560(int arg1, int _edx, float *arg2);
-void __fastcall FUN_006bf610(int arg1);
-int __fastcall FUN_006bf630(int arg1);
-void __fastcall FUN_006bf660(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_006bfa00(int arg1, int _edx, char arg2);
+void __fastcall UpdateSlope_006BF610(int arg1);
+int __fastcall GetDaysSinceLastStateChange_006BF630(int arg1);
+void __fastcall SetTravelDesignate_006BF660(int arg1, int _edx, int *arg2);
+undefined4 __fastcall GetBuildingType_006BFA00(int arg1, int _edx, char arg2);
 undefined4 __fastcall FUN_006bfc10(undefined4 arg1, int _edx, byte arg2);
 void __fastcall UpdateZoneType_006BFC40(int arg1);
 int __fastcall FUN_006bfe40(int arg1);
@@ -189,8 +189,8 @@ void  FUN_006bfff0(undefined4 *arg1);
 char __fastcall FUN_006c0370(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006c03e0(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
 short __fastcall GetPopulation_006C04A0(int arg1, int _edx, uint arg2);
-undefined2 __fastcall FUN_006c0510(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_006c0550(int arg1);
+undefined2 __fastcall GetTravelPopulation_006C0510(int arg1, int _edx, undefined4 arg2);
+void __fastcall ResetTravelPopulation_006C0550(int arg1);
 void __fastcall FUN_006c0900(int *arg1, int _edx, int *arg2);
 int __fastcall FUN_006c0ae0(int arg1, int _edx, int arg2);
 int  FUN_006c0b40(int arg1, int arg2, int arg3);
@@ -217,13 +217,13 @@ undefined4 __fastcall FUN_006bdd80(int arg1)
 }
 
 #pragma code_seg(".text$006BDD90")
-undefined1 __fastcall FUN_006bdd90(int arg1)
+undefined1 __fastcall GetAverageLandValue_006BDD90(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x74);
 }
 
 #pragma code_seg(".text$006BDDA0")
-float10 __fastcall FUN_006bdda0(int arg1)
+float10 __fastcall GetModeAltitude_006BDDA0(int arg1)
 {
   return (float10)*(float *)(arg1 + 0xa0);
 }

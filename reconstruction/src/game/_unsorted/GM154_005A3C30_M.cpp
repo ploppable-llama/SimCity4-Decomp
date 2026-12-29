@@ -7,9 +7,9 @@ struct G154_Hold_005A3C30 {
     G154_Obj_005A3C30 **Addr() { if (p) { G154_Obj_005A3C30 *t = p; p = 0; t->Release(); } return &p; }
     ~G154_Hold_005A3C30() { if (p) p->Release(); }
 };
-struct G154_Cls_005A3C30 { bool F(unsigned iid, unsigned a, void **out); };
+struct G154_Cls_005A3C30 { bool CreateInstance(unsigned iid, unsigned a, void **out); };
 #pragma code_seg(".text$005A3C30")
-bool G154_Cls_005A3C30::F(unsigned iid, unsigned a, void **out)
+bool G154_Cls_005A3C30::CreateInstance(unsigned iid, unsigned a, void **out)
 {
     if (iid == 0xea5118b0) {
         G154_Hold_005A3C30 h;

@@ -16,9 +16,9 @@ struct Msg842_004E8990 { Q4 virtual unsigned Type(); Q16 Q8 Q2 Q1 virtual Data84
 struct Sink842_004E8990 { Q8 Q2 Q1 virtual void Post(unsigned id, float a, Obj842_004E8990 *b, int c, int d); };
 struct Sink842b_004E8990 { Q8 Q2 Q1 virtual void Post(unsigned id, Obj842_004E8990 *a, int b, int c, int d); };
 char __cdecl FUN_005fd480_004E8990(void *, unsigned, float *);
-struct AM842_004E8990 { char pad_0xad[0x20]; Sink842_004E8990 *m20; char _HandleRailwayCrossingMessage(Msg842_004E8990 *msg); };
+struct cSC4AudioAmbienceManager_004E8990 { char pad_0xad[0x20]; Sink842_004E8990 *m20; char _HandleRailwayCrossingMessage(Msg842_004E8990 *msg); };
 #pragma code_seg(".text$004E8990")
-char AM842_004E8990::_HandleRailwayCrossingMessage(Msg842_004E8990 *msg)
+char cSC4AudioAmbienceManager_004E8990::_HandleRailwayCrossingMessage(Msg842_004E8990 *msg)
 {
     if (!m20)
         return 1;

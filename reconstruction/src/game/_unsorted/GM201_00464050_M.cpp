@@ -4,10 +4,10 @@ struct G201El_00464050 { int *b, *e, *c; void Resize_00464130(unsigned n, const 
 struct G201Vec_00464050 { G201El_00464050 *b, *e, *c; void Resize_00464300(unsigned n); };
 struct G201T_00464050 {
     int pad[6]; int f18, f1c, f20, f24; float f28, f2c, f30, f34; G201Vec_00464050 f38;
-    void F(int sz);
+    void SetTractSize(int sz);
 };
 #pragma code_seg(".text$00464050")
-void G201T_00464050::F(int sz)
+void G201T_00464050::SetTractSize(int sz)
 {
     if (sz == f18) return;
     f18 = sz;

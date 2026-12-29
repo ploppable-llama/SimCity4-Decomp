@@ -13,10 +13,10 @@ struct G225_00456910 {
     char pad_0x4[0x50 - 4];
     int f50;
     char Chk_00456860(G225S_00456910* s);
-    char Run();
+    char RequestLoadCity();
 };
 #pragma code_seg(".text$00456910")
-char G225_00456910::Run()
+char G225_00456910::RequestLoadCity()
 {
     char r = 0;
     if (f50) {

@@ -1,6 +1,6 @@
 struct G198U_004B9B70 { virtual void d0(); virtual void AddRef(); virtual void Release(); };
 struct G198P_004B9B70 { int x, y; };
-struct G198_004B9B70 {
+struct cSC4ViewInputControlDemolish_004B9B70 {
     char pad_0xad[0x44];
     bool m44;
     char pad_0xad1[3];
@@ -14,7 +14,7 @@ struct G198_004B9B70 {
     bool OnMouseMove(int a0, int a1, int a2);
 };
 #pragma code_seg(".text$004B9B70")
-bool G198_004B9B70::OnMouseMove(int a0, int a1, int a2)
+bool cSC4ViewInputControlDemolish_004B9B70::OnMouseMove(int a0, int a1, int a2)
 {
     G198P_004B9B70 pt;
     bool flag = false;

@@ -2,10 +2,10 @@ struct W111_00675D80 { virtual void a0(); virtual void a1(); virtual void a2(); 
 struct P111_00675D80 {
     char pad_0xad[0x24]; int rect[4]; char pad_0x34[0x68 - 0x34]; W111_00675D80 *w;
     void Base();
-    void Paint();
+    void GZPaint();
 };
 #pragma code_seg(".text$00675D80")
-void P111_00675D80::Paint()
+void P111_00675D80::GZPaint()
 {
     if (w->Test(0x8001)) {
         w->Draw(0, rect, 0);

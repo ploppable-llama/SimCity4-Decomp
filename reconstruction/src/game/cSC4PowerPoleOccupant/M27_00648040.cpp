@@ -15,9 +15,9 @@ int FUN_006482f0(...);
 int FUN_006483c0(...);
 int FUN_00648440(...);
 undefined4 __fastcall FUN_00648460(int arg1);
-undefined4 __fastcall FUN_00648470(int arg1);
+undefined4 __fastcall IsPlaced_00648470(int arg1);
 int FUN_006484b0(...);
-undefined4  FUN_006484c0();
+undefined4  GetModelInstanceOffset_006484C0();
 int FUN_006484d0(...);
 void  FUN_00648580();
 int FUN_006485d0(...);
@@ -39,22 +39,22 @@ int FUN_006489b0(...);
 int FUN_006489f0(...);
 int FUN_00648a90(...);
 undefined4 __fastcall FUN_00648bc0(int *arg1);
-undefined4 __fastcall FUN_00648bf0(int arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall Init_00648BF0(int arg1, int _edx, undefined4 arg2);
 void  FUN_00648e90();
 int FUN_00648ec0(...);
 undefined4  FUN_00648f30(undefined4 arg1);
 undefined4  FUN_00648f40();
 undefined4 __fastcall FUN_00648f50(undefined4 arg1, int _edx, byte arg2);
 int __fastcall FUN_00649190(int arg1);
-void __fastcall FUN_006491e0(int arg1, int _edx, int arg2);
-void __fastcall FUN_00649210(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall SetHighlight_006491E0(int arg1, int _edx, int arg2);
+void __fastcall GetCell_00649210(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 bool __fastcall FUN_00649230(int arg1);
-undefined1 __fastcall FUN_00649240(int arg1);
+undefined1 __fastcall IsPreview_00649240(int arg1);
 undefined4  FUN_00649260();
-void __fastcall FUN_00649270(int arg1);
-void __fastcall FUN_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4);
+void __fastcall Shutdown_00649270(int arg1);
+void __fastcall GetConnectedPoles_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4);
 void __fastcall FUN_006492d0(int arg1, int _edx, int *arg2, int *arg3, undefined1 arg4);
-void __fastcall FUN_00649330(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall GetCell_00649330(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 int QueryInterface_00649350(...);
 undefined1 __fastcall IsPreview_00649390(int arg1);
 void  FUN_006493b0(float *arg1, float *arg2, float *arg3, float *arg4, int arg5, int arg6);
@@ -66,13 +66,13 @@ int FUN_00649a00(...);
 void __fastcall FUN_00649b30(int arg1);
 /* WARNING: Removing unreachable block (ram,0x00649bb2) */ undefined4 __fastcall FUN_00649ba0(int arg1, int _edx, byte arg2, float *arg3);
 int __fastcall FUN_00649d80(int arg1);
-void __fastcall FUN_00649da0(int arg1, int _edx, undefined4 *arg2);
+void __fastcall GetPosition_00649DA0(int arg1, int _edx, undefined4 *arg2);
 uint __fastcall FUN_00649dd0(int *arg1, int _edx, int arg2, undefined4 arg3);
 void __fastcall FUN_00649e60(int arg1, int _edx, int arg2);
 void __fastcall FUN_00649e80(int arg1, int _edx, char *arg2);
 void __fastcall FUN_00649f10(int arg1, int _edx, int arg2);
 int FUN_0064a0f0(...);
-int FUN_0064a140(...);
+int DoMessage_0064A140(...);
 int InitPowerLineControlVariables_0064A170(...);
 int FUN_0064a270(...);
 void  FUN_0064a2e0();
@@ -90,7 +90,7 @@ int FUN_005d9fd0(...);
 int FUN_005e55e0(...);
 int FUN_005e5620(...);
 int FUN_005e8980(...);
-int FUN_005e89c0(...);
+int QueryInterface_005E89C0(...);
 int FUN_005e8cd0(...);
 int FUN_005e9220(...);
 int FUN_005fd480(...);
@@ -169,21 +169,21 @@ extern undefined PTR_PTR_00aa1f38;
 extern undefined PTR_PTR_00aa9b40;
 
 void __fastcall FUN_00648050(int arg1);
-undefined4 __fastcall FUN_00648470(int arg1);
+undefined4 __fastcall IsPlaced_00648470(int arg1);
 void  FUN_00648580();
 void  FUN_006487d0();
 bool __fastcall FUN_00648800(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006488a0(int arg1, int _edx, undefined4 *arg2);
 void  FUN_00648970(undefined4 *arg1);
 undefined4 __fastcall FUN_00648bc0(int *arg1);
-undefined4 __fastcall FUN_00648bf0(int arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall Init_00648BF0(int arg1, int _edx, undefined4 arg2);
 void  FUN_00648e90();
 undefined4  FUN_00648f30(undefined4 arg1);
 undefined4 __fastcall FUN_00648f50(undefined4 arg1, int _edx, byte arg2);
 int __fastcall FUN_00649190(int arg1);
-void __fastcall FUN_006491e0(int arg1, int _edx, int arg2);
-void __fastcall FUN_00649270(int arg1);
-void __fastcall FUN_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4);
+void __fastcall SetHighlight_006491E0(int arg1, int _edx, int arg2);
+void __fastcall Shutdown_00649270(int arg1);
+void __fastcall GetConnectedPoles_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4);
 void __fastcall FUN_006492d0(int arg1, int _edx, int *arg2, int *arg3, undefined1 arg4);
 void  FUN_006493b0(float *arg1, float *arg2, float *arg3, float *arg4, int arg5, int arg6);
 void  FUN_006497e0();
@@ -212,7 +212,7 @@ undefined4 __fastcall FUN_00648460(int arg1)
 }
 
 #pragma code_seg(".text$006484C0")
-undefined4  FUN_006484c0()
+undefined4  GetModelInstanceOffset_006484C0()
 {
   return 0x6000000;
 }
@@ -224,7 +224,7 @@ undefined4  FUN_00648f40()
 }
 
 #pragma code_seg(".text$00649210")
-void __fastcall FUN_00649210(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetCell_00649210(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 200);
   *arg3 = *(undefined4 *)(arg1 + 0xcc);
@@ -238,7 +238,7 @@ bool __fastcall FUN_00649230(int arg1)
 }
 
 #pragma code_seg(".text$00649240")
-undefined1 __fastcall FUN_00649240(int arg1)
+undefined1 __fastcall IsPreview_00649240(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x118);
 }
@@ -250,7 +250,7 @@ undefined4  FUN_00649260()
 }
 
 #pragma code_seg(".text$00649330")
-void __fastcall FUN_00649330(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetCell_00649330(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x44);
   *arg3 = *(undefined4 *)(arg1 + 0x48);
@@ -276,7 +276,7 @@ int __fastcall FUN_00649d80(int arg1)
 }
 
 #pragma code_seg(".text$00649DA0")
-void __fastcall FUN_00649da0(int arg1, int _edx, undefined4 *arg2)
+void __fastcall GetPosition_00649DA0(int arg1, int _edx, undefined4 *arg2)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x98);
   arg2[1] = *(undefined4 *)(arg1 + 0x9c);

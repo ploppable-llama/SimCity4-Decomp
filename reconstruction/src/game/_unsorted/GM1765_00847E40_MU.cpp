@@ -1,7 +1,7 @@
 struct G189S_00847E40_00847E40 { int base; int pitch; };
 struct Span_00847E40 { unsigned v, e; };
 #pragma code_seg(".text$00847E40")
-void __stdcall FUN_00847e40_00847E40(unsigned *sp, int rows, G189S_00847E40_00847E40 *s, unsigned col, unsigned a)
+void __stdcall RenderAlpha_00847E40(unsigned *sp, int rows, G189S_00847E40_00847E40 *s, unsigned col, unsigned a)
 {
     unsigned al = ((a >> 0x1b) + 1) >> 1;
     unsigned crb = col & 0xf0f;

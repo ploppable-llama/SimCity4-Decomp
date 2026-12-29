@@ -1,5 +1,5 @@
 #define D(n) virtual void v##n();
-struct G124_007946A0 {
+struct cSC4WinAnimationRecorder_007946A0 {
  D(0)D(1)D(2)D(3)D(4)D(5)D(6)D(7)D(8)D(9)D(10)D(11)D(12)D(13)D(14)D(15)D(16)D(17)D(18)D(19)D(20)D(21)D(22)D(23)D(24)D(25)D(26)D(27)D(28)D(29)D(30)D(31)D(32)D(33)D(34)D(35)D(36)D(37)D(38)D(39)D(40)D(41)D(42)D(43)D(44)D(45)D(46)D(47)D(48)D(49)D(50)D(51)D(52)D(53)D(54)D(55)D(56)
     virtual void Move(int dx, int dy);
     char pad_0x4[0x144 - 4];
@@ -8,7 +8,7 @@ struct G124_007946A0 {
     bool GZOnMouseMove(int a, int b, int c);
 };
 #pragma code_seg(".text$007946A0")
-bool G124_007946A0::GZOnMouseMove(int a, int b, int c)
+bool cSC4WinAnimationRecorder_007946A0::GZOnMouseMove(int a, int b, int c)
 {
     if (Chk()) {
         int dx = a - x;

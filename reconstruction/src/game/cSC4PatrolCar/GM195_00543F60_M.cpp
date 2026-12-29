@@ -165,10 +165,10 @@ int f40;
 void Base_0052FF60(int a);
 void F_00543D60();
 void F_00543C70();
-void Set(int state);
+void SetDispatchState(int state);
 };
 #pragma code_seg(".text$00543F60")
-void G195X_00543F60::Set(int state)
+void G195X_00543F60::SetDispatchState(int state)
 {
     Base_0052FF60(state);
     if (Has(0x10) == 0) {

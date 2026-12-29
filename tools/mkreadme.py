@@ -253,7 +253,8 @@ def load_original():
     rows = tsv(ORIGINAL) if os.path.exists(ORIGINAL) else []
     if not rows: return None
     r = {k: int(rows[-1][k]) for k in ('functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated')}
-    if not 0 < r['available'] <= r['functions'] or sum(r[k] for k in ('used', 'other', 'generated', 'weak', 'missing')) != r['available']:
+    r['forwarding'] = int(rows[-1].get('forwarding') or 0)
+    if not 0 < r['available'] <= r['functions'] or sum(r[k] for k in ('used', 'other', 'generated', 'weak', 'missing', 'forwarding')) != r['available']:
         raise ValueError('the figures do not add up')
     r['recheck'] = int(rows[-1].get('recheck') or 0)
     return r
@@ -595,7 +596,7 @@ def sec_names(names, original, img):
               % (n(r['available']), n(r['functions']), pct(r['available'], r['functions'])),
               table(['Functions with an original name available', 'Functions', 'Share'],
                     [row('Our source uses it', 'used'), row('Our source has another name', 'other'), row('Our source has a generated name', 'generated'),
-                     row('Our source has a weak name', 'weak'), row('Not integrated yet', 'missing')], right_from=1),
+                     row('Our source has a weak name', 'weak')] + [row('Only passes a call on, made by a tool, gets no name', 'forwarding')] * bool(r['forwarding']) + [row('Not integrated yet', 'missing')], right_from=1),
               'For another %s functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. '
               'How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).' % n(r['estimated'])]
         if r['recheck']:

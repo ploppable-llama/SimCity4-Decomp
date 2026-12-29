@@ -92,11 +92,11 @@ struct Sub42CC_0042CCF0 {
     SpinTimer_0042CCF0 timer;
     __forceinline Full42CC_0042CCF0* Owner_0042CCF0() { return (Full42CC_0042CCF0*)((char*)this - 8); }
     bool Check(int);
-    bool Update(int arg);
+    bool Init(int arg);
 };
 struct Full42CC_0042CCF0 { int a, b; Sub42CC_0042CCF0 s; void Fa40(); void Fc0e0(); void F8970(); };
 #pragma code_seg(".text$0042CCF0")
-bool Sub42CC_0042CCF0::Update(int arg)
+bool Sub42CC_0042CCF0::Init(int arg)
 {
     timer.Start();
     if (!Check(arg))

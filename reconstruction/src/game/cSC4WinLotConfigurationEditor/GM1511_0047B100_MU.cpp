@@ -27,7 +27,7 @@ void  FUN_0047a930_0047B100(undefined1 *arg1, undefined1 *arg2, undefined1 *arg3
 undefined4  FUN_0047aa00_0047B100(int arg1);
 void __fastcall FUN_0047aaf0_0047B100(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_0047ab30_0047B100(int arg1, int _edx, int *arg2);
-uint __fastcall FUN_0047ab70_0047B100(uint arg1);
+uint __fastcall WriteLotData_0047AB70_0047B100(uint arg1);
 int FUN_0047ae20_0047B100(...);
 int  FUN_0047b050_0047B100(int arg1, int arg2);
 void __fastcall FUN_0047b0a0_0047B100(int *arg1);

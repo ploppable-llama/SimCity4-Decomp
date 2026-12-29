@@ -14,7 +14,7 @@ char __cdecl GetB_5FD390(Hold *h, unsigned id, char *out);
 char __cdecl GetU_5FD480(Hold *h, unsigned id, unsigned *out);
 char __cdecl GetV_5FFCC0(Hold *h, unsigned id, Vec3 *out);
 void __cdecl Del_90CF63(void *p);
-struct S_004EA7D0 {
+struct cSC4AudioAmbienceManager_004EA7D0 {
 	char pad_0xad[0x118];
 	Sim *sim;
 	int cnt;
@@ -24,7 +24,7 @@ struct S_004EA7D0 {
 	void HandleInsertOccupant(Occ *o);
 };
 #pragma code_seg(".text$004EA7D0")
-void S_004EA7D0::HandleInsertOccupant(Occ *o)
+void cSC4AudioAmbienceManager_004EA7D0::HandleInsertOccupant(Occ *o)
 {
 	char b;
 	if (GetB_5FD390(o->Props(), 0x29244db, &b) && b) return;

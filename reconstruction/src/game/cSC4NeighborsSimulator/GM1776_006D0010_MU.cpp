@@ -44,10 +44,10 @@ typedef std::list<G230L_AR_006D0010, G230L_Al_006D0010<G230L_AR_006D0010> > G230
 struct G230L_List_006D0010 : G230L_LT_006D0010 { void Clear_00411D70(); };
 struct G230L_X_006D0010 {
     char pad_0xad[0x1c]; G230L_List_006D0010 lst;
-    void Fn_006D0010(unsigned a, unsigned b, G230L_List_006D0010* out);
+    void GetConnectionsOfTypeToCity(unsigned a, unsigned b, G230L_List_006D0010* out);
 };
 #pragma code_seg(".text$006D0010")
-void G230L_X_006D0010::Fn_006D0010(unsigned a, unsigned b, G230L_List_006D0010* out)
+void G230L_X_006D0010::GetConnectionsOfTypeToCity(unsigned a, unsigned b, G230L_List_006D0010* out)
 {
     out->Clear_00411D70();
     for (G230L_LT_006D0010::iterator it = lst.begin(); it != lst.end(); ++it)

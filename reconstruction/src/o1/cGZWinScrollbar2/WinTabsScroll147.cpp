@@ -888,9 +888,9 @@ class cTabsP;
 class cTabsW : public cGZWin
 {
 public:
-	bool InitP();                          // 0x009D6E93
-	bool PlotP();                          // 0x009D72DD
-	bool MouseDownP(int32_t x, int32_t y, uint32_t flags);   // 0x009D6F24
+	bool Init_009D6E93();                          // 0x009D6E93
+	bool GZPaint_009D72DD();                          // 0x009D72DD
+	bool GZOnMouseDownL_009D6F24(int32_t x, int32_t y, uint32_t flags);   // 0x009D6F24
 	cIGZSizedT *objImg;                    // +0xD8
 	uint32_t halfW;                        // +0xDC
 	uint32_t height;                       // +0xE0
@@ -948,7 +948,7 @@ void cTabsP::SetImage(cIGZSizedT *obj)
 }
 
 #pragma code_seg(".text$009D6E93")
-bool cTabsW::InitP()
+bool cTabsW::Init_009D6E93()
 {
 	cGZWin::Init();
 	if (!objSel)
@@ -970,7 +970,7 @@ bool cTabsW::InitP()
 }
 
 #pragma code_seg(".text$009D72DD")
-bool cTabsW::PlotP()
+bool cTabsW::GZPaint_009D72DD()
 {
 	std::list<cTabEntryP>::iterator it = entries.begin();
 	int32_t count = tabCount;
@@ -989,7 +989,7 @@ bool cTabsW::PlotP()
 }
 
 #pragma code_seg(".text$009D6F24")
-bool cTabsW::MouseDownP(int32_t x, int32_t y, uint32_t flags)
+bool cTabsW::GZOnMouseDownL_009D6F24(int32_t x, int32_t y, uint32_t flags)
 {
 	int32_t i = 0;
 	for (std::list<cTabEntryP>::iterator it = entries.begin(); it != entries.end(); ++it, i++)
@@ -1090,7 +1090,7 @@ struct cPtrListT { void RemoveT(cChildQ *const &p); void PushFrontT(cChildQ *con
 class cQW : public cGZWin
 {
 public:
-	bool InitQ();                          // 0x009D6CF6
+	bool Init_009D6CF6();                          // 0x009D6CF6
 	bool LayoutQ();                        // 0x009D7459
 	bool OnClickQ(int32_t x, int32_t y, uint32_t flags);   // 0x009D74F5
 	std::list<cTabEntryP> texts;           // +0xD8
@@ -1114,7 +1114,7 @@ public:
 };
 
 #pragma code_seg(".text$009D6CF6")
-bool cQW::InitQ()
+bool cQW::Init_009D6CF6()
 {
 	cGZWin::Init();
 	if (!objE0)
@@ -1239,24 +1239,24 @@ public:
 	bool CaptureMouse();   // 0x0099BDFE
 	bool HasCapture();     // 0x0099BE0A
 	bool ReleaseMouse();   // 0x0099BE1E
-	bool QIR(uint32_t iid, void **out);                  // 0x009D7D6A
-	bool DoMessageR(cGZMessage &m);                       // 0x009D7F1D
-	bool ShutdownR();                                     // 0x009D8062
+	bool QueryInterface_009D7D6A(uint32_t iid, void **out);                  // 0x009D7D6A
+	bool DoMessage_009D7F1D(cGZMessage &m);                       // 0x009D7F1D
+	bool Shutdown_009D8062();                                     // 0x009D8062
 	static void __cdecl OnTimerR(cRW *w);                 // 0x009D7FDB
 	void CalcSizes();                                     // 0x009D80AD
 	void Relayout();                                      // 0x009D8343
-	void SetAreaR(int32_t l, int32_t t, int32_t r, int32_t b);   // 0x009D8423
+	void SetArea_009D8423(int32_t l, int32_t t, int32_t r, int32_t b);   // 0x009D8423
 	int32_t HitPart(int32_t x, int32_t y);                // 0x009D85BC
-	bool MouseDownR(int32_t x, int32_t y, uint32_t flags);   // 0x009D918A
-	bool MouseUpR(int32_t x, int32_t y, uint32_t flags);     // 0x009D9303
+	bool GZOnMouseDownL_009D918A(int32_t x, int32_t y, uint32_t flags);   // 0x009D918A
+	bool GZOnMouseUpL_009D9303(int32_t x, int32_t y, uint32_t flags);     // 0x009D9303
 	bool MouseMoveR(int32_t x, int32_t y, uint32_t flags);   // 0x009D934D
-	bool InitR();                                           // 0x009D9537
+	bool Init_009D9537();                                           // 0x009D9537
 	void DtorBodyR();                                       // 0x009D8004
 	cRW *DelDtorR(uint32_t flags);                          // 0x009D951B
 };
 
 #pragma code_seg(".text$009D7D6A")
-bool cRW::QIR(uint32_t iid, void **out)
+bool cRW::QueryInterface_009D7D6A(uint32_t iid, void **out)
 {
 	if (iid != 0x4B42DA53)
 		return cGZWin::QueryInterface(iid, out);
@@ -1270,7 +1270,7 @@ __forceinline void Floor147(int32_t &v, int32_t m) { if (v < m) v = m; }
 
 
 #pragma code_seg(".text$009D7F1D")
-bool cRW::DoMessageR(cGZMessage &m)
+bool cRW::DoMessage_009D7F1D(cGZMessage &m)
 {
 	int32_t span = a10 - a14;
 	bool one = true;
@@ -1311,7 +1311,7 @@ void __cdecl cRW::OnTimerR(cRW *w)
 }
 
 #pragma code_seg(".text$009D8062")
-bool cRW::ShutdownR()
+bool cRW::Shutdown_009D8062()
 {
 	cISyncR *s = (cISyncR *)((char *)this + 0x12C);
 	s->m1c();
@@ -1324,7 +1324,7 @@ bool cRW::ShutdownR()
 
 
 #pragma code_seg(".text$009D8423")
-void cRW::SetAreaR(int32_t l, int32_t t, int32_t r, int32_t b)
+void cRW::SetArea_009D8423(int32_t l, int32_t t, int32_t r, int32_t b)
 {
 	if (flags50 & 1)
 		CalcSizes();
@@ -1356,7 +1356,7 @@ public:
 
 
 #pragma code_seg(".text$009D918A")
-bool cRW::MouseDownR(int32_t x, int32_t y, uint32_t flags)
+bool cRW::GZOnMouseDownL_009D918A(int32_t x, int32_t y, uint32_t flags)
 {
 	int32_t part = HitPart(x, y);
 	int32_t step = a10 - a14;
@@ -1396,7 +1396,7 @@ bool cRW::MouseDownR(int32_t x, int32_t y, uint32_t flags)
 }
 
 #pragma code_seg(".text$009D9303")
-bool cRW::MouseUpR(int32_t x, int32_t y, uint32_t flags)
+bool cRW::GZOnMouseUpL_009D9303(int32_t x, int32_t y, uint32_t flags)
 {
 	if (HasCapture())
 	{
@@ -1411,7 +1411,7 @@ bool cRW::MouseUpR(int32_t x, int32_t y, uint32_t flags)
 
 
 #pragma code_seg(".text$009D9537")
-bool cRW::InitR()
+bool cRW::Init_009D9537()
 {
 	if (!IsInitialized())
 	{

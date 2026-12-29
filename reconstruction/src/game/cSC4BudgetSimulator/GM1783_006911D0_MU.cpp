@@ -21,7 +21,7 @@ inline Prop11_006911D0 *NewProp11_006911D0(unsigned id)
     return m ? ((Prop11_006911D0 *)m)->Ctor_005fde50(id) : 0;
 }
 #pragma code_seg(".text$006911D0")
-void __stdcall CopyBudgetItemProperties_006911D0_006911D0(void *src, Props11_006911D0 *dst)
+void __stdcall CopyBudgetItemProperties_006911D0(void *src, Props11_006911D0 *dst)
 {
     VU11_006911D0 a, b, c;
     VF11_006911D0 d;

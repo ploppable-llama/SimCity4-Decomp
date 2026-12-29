@@ -1,12 +1,12 @@
 struct G154_Vec_00707470 { int *b, *e, *c; void Assign_00462C10(const G154_Vec_00707470 *o); };
-struct G154_Cls_00707470 {
+struct cSC4TractDeveloper_00707470 {
     char pad_0xad[0x118];
     G154_Vec_00707470 v;
     unsigned idx;
     void SetActiveStyles(const G154_Vec_00707470 *o);
 };
 #pragma code_seg(".text$00707470")
-void G154_Cls_00707470::SetActiveStyles(const G154_Vec_00707470 *o)
+void cSC4TractDeveloper_00707470::SetActiveStyles(const G154_Vec_00707470 *o)
 {
     unsigned keep = idx;
     unsigned n = o->e - o->b;

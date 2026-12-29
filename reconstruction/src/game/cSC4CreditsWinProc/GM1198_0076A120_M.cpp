@@ -46,9 +46,9 @@ struct Inner76A
     V1 V1 virtual void Release(); virtual void* Slot3(); V16 V1 V1 virtual void Slot22(void* a, const Str76A& b); V1 V1 V1 virtual void Slot26(int a); V1 virtual void Slot28(int a); V4 virtual void Slot33(const char* s);
 };
 struct Sub76A { V16 V16 V16 V4 V1 V1 virtual void Slot54(int a); V16 V16 V16 V4 virtual void Slot107(int a, int b, int c); };
-struct T76A { int p0, p4; Top76A* m8; Inner76A* mc; void InitDialog(); };
+struct cSC4CreditsWinProc { int p0, p4; Top76A* m8; Inner76A* mc; void InitDialog(); };
 #pragma code_seg(".text$0076A120")
-void T76A::InitDialog()
+void cSC4CreditsWinProc::InitDialog()
 {
     X76A* x = m8->W()->Slot35(0xa5d0e13);
     Vw76A* y = x->Slot11();

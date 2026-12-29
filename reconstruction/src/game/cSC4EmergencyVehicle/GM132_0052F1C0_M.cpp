@@ -22,10 +22,10 @@ virtual void p180();virtual void p181();virtual void p182();virtual void p183();
 virtual void p190();virtual void p191();virtual void p192();virtual void p193();
  virtual void Slot308(int);
  void P005535d0(G132C_Ev_0052F1C0*);
- void Handle(G132C_Ev_0052F1C0*);
+ void HandleExitState(G132C_Ev_0052F1C0*);
 };
 #pragma code_seg(".text$0052F1C0")
-void G132C_0052F1C0::Handle(G132C_Ev_0052F1C0 *e)
+void G132C_0052F1C0::HandleExitState(G132C_Ev_0052F1C0 *e)
 {
  if (e) {
   switch (e->type) {

@@ -2,10 +2,10 @@ struct G78B_0052A7A0 { virtual void v0(); virtual void v1(); virtual void v2(); 
 struct G78A_0052A7A0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual G78B_0052A7A0 *V5(); };
 struct G78_0052A7A0 {
 	void Sub_005291C0(G78A_0052A7A0 *);
-	void Run(G78A_0052A7A0 *p, int v);
+	void TreatAutomatonAsGroup(G78A_0052A7A0 *p, int v);
 };
 #pragma code_seg(".text$0052A7A0")
-void G78_0052A7A0::Run(G78A_0052A7A0 *p, int v)
+void G78_0052A7A0::TreatAutomatonAsGroup(G78A_0052A7A0 *p, int v)
 {
 	if (p) {
 		p->V5()->V23(v);

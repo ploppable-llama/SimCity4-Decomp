@@ -64,10 +64,10 @@ struct G120T_00448170_00448170 {
 struct G120_00448170_00448170 {
     char pad_0xad[0xc8];
     G120S_00448170_00448170 t[4];
-    char M(unsigned key, unsigned type);
+    char FindTickableObject(unsigned key, unsigned type);
 };
 #pragma code_seg(".text$00448170")
-char G120_00448170_00448170::M(unsigned key, unsigned type)
+char G120_00448170_00448170::FindTickableObject(unsigned key, unsigned type)
 {
     if (type == (unsigned)-1)
     {

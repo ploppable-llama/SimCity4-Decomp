@@ -244,7 +244,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 undefined4 * __fastcall FUN_00707680(undefined4 *param_1);
 /* WARNING: Unable to track spacebase fully for stack */ undefined4 __fastcall FUN_00707865(int *param_1);
-uint __fastcall FUN_00707950(int param_1, int _edx, int *param_2);
+uint __fastcall Read_00707950(int param_1, int _edx, int *param_2);
 int __fastcall FUN_00707a60(int param_1, int _edx, int *param_2, char param_3);
 void  FUN_00707e60(undefined4 *param_1, int *param_2, int *param_3);
 void  FUN_00707f20(int param_1, int param_2, undefined4 param_3, int param_4, undefined4 param_5);

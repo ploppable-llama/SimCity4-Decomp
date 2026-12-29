@@ -9,7 +9,7 @@ struct G235B_00516EC0 {
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void V38(int *r);
 };
-struct G235_00516EC0 {
+struct cSC4AutomataController_00516EC0 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void V2c(float *a); virtual bool V30(int m);
@@ -18,7 +18,7 @@ struct G235_00516EC0 {
     void GetOccupantBoundingBox(float *a, float *b);
 };
 #pragma code_seg(".text$00516EC0")
-void G235_00516EC0::GetOccupantBoundingBox(float *a, float *b)
+void cSC4AutomataController_00516EC0::GetOccupantBoundingBox(float *a, float *b)
 {
     if (V30(0x20) || V30(0x40)) {
         V2c(a);

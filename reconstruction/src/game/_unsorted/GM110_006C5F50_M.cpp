@@ -10,10 +10,10 @@ struct G110_006C5F50 {
     virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
     virtual void v27(); virtual void v28();
     virtual void S74(G110R_006C5F50 *r, int b);
-    void M(int a, int b);
+    void GetOccupantSlope(int a, int b);
 };
 #pragma code_seg(".text$006C5F50")
-void G110_006C5F50::M(int a, int b)
+void G110_006C5F50::GetOccupantSlope(int a, int b)
 {
     G110R_006C5F50 r;
     S58(a, &r);

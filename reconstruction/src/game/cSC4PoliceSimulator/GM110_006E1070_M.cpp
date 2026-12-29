@@ -15,10 +15,10 @@ struct G110_006E1070 {
     virtual bool S84(int a);
     char pad[0x164 - 0x4];
     G110N_006E1070 *head;
-    bool M(int a);
+    bool IsInJailbreak(int a);
 };
 #pragma code_seg(".text$006E1070")
-bool G110_006E1070::M(int a)
+bool G110_006E1070::IsInJailbreak(int a)
 {
     if (a && S84(a)) {
         G110N_006E1070 *e = head;

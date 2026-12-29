@@ -4,10 +4,10 @@ extern char DAT_00b4bd58[];
 struct G120_00747C90 {
     char pad_0xad[0xbc];
     int idx;
-    long long M(unsigned key);
+    long long GetCostPerBrushApplication(unsigned key);
 };
 #pragma code_seg(".text$00747C90")
-long long G120_00747C90::M(unsigned key)
+long long G120_00747C90::GetCostPerBrushApplication(unsigned key)
 {
     G120It_00747C90 it;
     ((G120Map_00747C90 *)DAT_00b4bd58)->find_00497520(&it, &key);

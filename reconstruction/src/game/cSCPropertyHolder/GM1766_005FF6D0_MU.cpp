@@ -3,10 +3,10 @@ struct KV5F_005FF6D0 { unsigned id; P5F_005FF6D0* p; };
 struct C5F_005FF6D0 { };
 struct V5F_005FF6D0 { KV5F_005FF6D0* b; KV5F_005FF6D0* e; KV5F_005FF6D0 *Ins(KV5F_005FF6D0*, const KV5F_005FF6D0*); };
 KV5F_005FF6D0 *__cdecl LB_5fe940_005FF6D0(KV5F_005FF6D0 *f, KV5F_005FF6D0 *l, const KV5F_005FF6D0 *k, C5F_005FF6D0 c, int *d); // 0x5FE940
-struct H5F_005FF6D0 { char pad_u1[8]; V5F_005FF6D0 v; void Add(P5F_005FF6D0* p, int); };
+struct H5F_005FF6D0 { char pad_u1[8]; V5F_005FF6D0 v; void AddProperty(P5F_005FF6D0* p, int); };
 //<<
 #pragma code_seg(".text$005FF6D0")
-void H5F_005FF6D0::Add(P5F_005FF6D0* p, int)
+void H5F_005FF6D0::AddProperty(P5F_005FF6D0* p, int)
 {
     unsigned id = p->GetID();
     KV5F_005FF6D0 *e = v.e;

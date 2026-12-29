@@ -89,9 +89,9 @@ static __declspec(noinline) int FUN_005e9ca0_005E9CA0(Occ_005E9CA0* o)
     return lvl;
 }
 #pragma code_seg()
-struct Lvl_005E9E40_005E9CA0 { char pad_0xad[0xc]; int m0c; bool Is(Occ_005E9CA0* o); };
+struct Lvl_005E9E40_005E9CA0 { char pad_0xad[0xc]; int m0c; bool IsOccupantIncluded(Occ_005E9CA0* o); };
 #pragma code_seg(".text$005E9E40")
-bool Lvl_005E9E40_005E9CA0::Is(Occ_005E9CA0* o)
+bool Lvl_005E9E40_005E9CA0::IsOccupantIncluded(Occ_005E9CA0* o)
 {
     int l = FUN_005e9ca0_005E9CA0(o);
     return l == m0c;

@@ -5,15 +5,15 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 void __fastcall FUN_0065a810(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4, undefined4 *arg5);
 void __fastcall FUN_0065a880(int *arg1, int _edx, int *arg2, int *arg3);
-void __fastcall FUN_0065a900(int *arg1, int _edx, undefined4 arg2);
+void __fastcall SetNetworkFlag_0065A900(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0065a940(int *arg1, int _edx, undefined4 arg2);
 int FUN_0065a980(...);
 int FUN_0065aa70(...);
-void __fastcall FUN_0065adb0(int arg1, int _edx, undefined4 arg2, undefined1 arg3);
+void __fastcall SetQuadDraw_0065ADB0(int arg1, int _edx, undefined4 arg2, undefined1 arg3);
 void __fastcall FUN_0065add0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0065ae30(int *arg1, int _edx, int *arg2);
 int FUN_0065ae80(...);
-void __fastcall FUN_0065af10(int *arg1);
+void __fastcall ModelStateChanged_0065AF10(int *arg1);
 void  FUN_0065b020(undefined4 *arg1);
 undefined1  FUN_0065b040();
 bool __fastcall FUN_0065b140(int arg1, int _edx, int *arg2);
@@ -81,7 +81,7 @@ int FUN_00661d70(...);
 undefined4 __fastcall FUN_00661dc0(int arg1);
 undefined4 __fastcall FUN_00661e90(int *arg1, int _edx, int arg2);
 undefined1 __fastcall OnMouseDownL_00661EE0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined1 __fastcall FUN_00661f50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
+undefined1 __fastcall OnMouseUpL_00661F50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4 __fastcall OnMouseExit_00661FC0(int arg1);
 int FUN_004495c0(...);
 int FUN_00456a20(...);
@@ -99,7 +99,7 @@ int FUN_005e5620(...);
 int PostOccupantMessage_005E9010(...);
 int FUN_005fafc0(...);
 int FUN_005fafd0(...);
-int FUN_005fb100(...);
+int QueryInterface_005FB100(...);
 int FUN_005fb130(...);
 int FUN_005fb150(...);
 int FUN_005fb190(...);
@@ -175,11 +175,11 @@ extern undefined PTR_FUN_00aaaf20;
 extern undefined PTR_PTR_00aa1f38;
 
 void __fastcall FUN_0065a880(int *arg1, int _edx, int *arg2, int *arg3);
-void __fastcall FUN_0065a900(int *arg1, int _edx, undefined4 arg2);
+void __fastcall SetNetworkFlag_0065A900(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0065a940(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0065add0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0065ae30(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_0065af10(int *arg1);
+void __fastcall ModelStateChanged_0065AF10(int *arg1);
 void  FUN_0065b020(undefined4 *arg1);
 undefined1  FUN_0065b040();
 bool __fastcall FUN_0065b140(int arg1, int _edx, int *arg2);
@@ -216,7 +216,7 @@ undefined4 __fastcall FUN_00660de0(int arg1);
 undefined4 __fastcall FUN_00661dc0(int arg1);
 undefined4 __fastcall FUN_00661e90(int *arg1, int _edx, int arg2);
 undefined1 __fastcall OnMouseDownL_00661EE0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined1 __fastcall FUN_00661f50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
+undefined1 __fastcall OnMouseUpL_00661F50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4 __fastcall OnMouseExit_00661FC0(int arg1);
 
 #pragma code_seg(".text$0065A810")
@@ -233,7 +233,7 @@ void __fastcall FUN_0065a810(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 }
 
 #pragma code_seg(".text$0065ADB0")
-void __fastcall FUN_0065adb0(int arg1, int _edx, undefined4 arg2, undefined1 arg3)
+void __fastcall SetQuadDraw_0065ADB0(int arg1, int _edx, undefined4 arg2, undefined1 arg3)
 {
   *(undefined4 *)(arg1 + 0xfc) = arg2;
   *(undefined1 *)(arg1 + 0x104) = arg3;

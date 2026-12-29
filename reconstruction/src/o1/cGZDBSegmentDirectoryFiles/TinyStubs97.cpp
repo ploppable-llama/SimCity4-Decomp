@@ -128,10 +128,10 @@ struct tQ
 {
 	char pad_0xad[0x1c];
 	char m1c[0x28];
-	int Call(tSubB *p);
+	int GetPath(tSubB *p);
 };
 #pragma code_seg(".text$0097E8A2")
-int tQ::Call(tSubB *p) { return p->m13(m1c); }
+int tQ::GetPath(tSubB *p) { return p->m13(m1c); }
 
 int __cdecl RZAtomicAdd(uint32_t *value, int delta);   // 0x00933015
 
@@ -178,9 +178,9 @@ struct tW : tV { bool F2(uint32_t a, uint32_t b); };
 #pragma code_seg(".text$00979371")
 bool tW::F2(uint32_t a, uint32_t b) { return m27(a, b, 2); }
 
-struct tX { char pad_0xad[4]; bool F3(uint32_t a, uint32_t b);  };
+struct tX { char pad_0xad[4]; bool DoCreateNewRecord(uint32_t a, uint32_t b);  };
 #pragma code_seg(".text$00979383")
-bool tX::F3(uint32_t a, uint32_t b) { return ((tV *)((char *)this - 4))->m27(a, b, 3); }
+bool tX::DoCreateNewRecord(uint32_t a, uint32_t b) { return ((tV *)((char *)this - 4))->m27(a, b, 3); }
 struct tY : FF<18, tRoot> { virtual bool m18(uint32_t a, uint32_t b) = 0; bool F(uint32_t a); };
 #pragma code_seg(".text$00979338")
 bool tY::F(uint32_t a) { return m18(0, a); }

@@ -11,10 +11,10 @@ struct C10_00582F00 {
     int pad[3]; unsigned b0 : 3; unsigned b3 : 1; unsigned brest : 28; char p[0xe4 - 0x10]; V2_10_00582F00 pos; float w; int f0; char p2[0x100 - 0xf4];
     float f100, f104, f108, f10c; char f110;
     __forceinline bool B3_00582F00() const { return b3; }
-    char F(int msg, float* d, int);
+    char SetFloatParams(int msg, float* d, int);
 };
 #pragma code_seg(".text$00582F00")
-char C10_00582F00::F(int msg, float* d, int)
+char C10_00582F00::SetFloatParams(int msg, float* d, int)
 {
     switch (msg)
     {

@@ -3,10 +3,10 @@ struct L67_0067CD20_0067CD20 { V67_0067CD20_0067CD20 Get() const; };   // 0x9753
 struct C67_0067CD20_0067CD20 {
     int vt;
     L67_0067CD20_0067CD20 m;
-    bool GetIt(V67_0067CD20_0067CD20 &out);
+    bool GetKey(V67_0067CD20_0067CD20 &out);
 };
 #pragma code_seg(".text$0067CD20")
-bool C67_0067CD20_0067CD20::GetIt(V67_0067CD20_0067CD20 &out)
+bool C67_0067CD20_0067CD20::GetKey(V67_0067CD20_0067CD20 &out)
 {
     out = m.Get();
     return true;

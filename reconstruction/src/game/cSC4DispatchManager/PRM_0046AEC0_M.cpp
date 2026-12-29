@@ -1,14 +1,14 @@
 struct G158It_0046AEC0 { int a; int id; };
 struct G158N_0046AEC0 { G158N_0046AEC0 *next; G158N_0046AEC0 *prev; G158It_0046AEC0 v; };
 void __cdecl G158Free_0046AEC0(void *p);
-struct G158_0046AEC0 {
+struct cSC4DispatchManager_0046AEC0 {
     int pad[8];
     G158N_0046AEC0 *head;
     bool Sub(G158It_0046AEC0 *item);
     bool RevokeDispatchByID(int id);
 };
 #pragma code_seg(".text$0046AEC0")
-bool G158_0046AEC0::RevokeDispatchByID(int id)
+bool cSC4DispatchManager_0046AEC0::RevokeDispatchByID(int id)
 {
     G158N_0046AEC0 *h;
     h = head;

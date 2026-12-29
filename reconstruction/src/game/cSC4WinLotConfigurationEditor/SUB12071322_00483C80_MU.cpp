@@ -21,7 +21,7 @@ struct Ed981o_00483C80 {
     char pad_u1[0x12c]; char m12c; char pad_0x12d[0x190 - 0x12d]; Cfg981o_00483C80 *m190;
     void SetTitle_00483C80();
     int MessageBoxA_00483C80(const RZStr981o_00483C80 &s, int f);
-    char Read(int id);
+    char ReadLotConfigurationExemplar(int id);
 };
 struct Ref981_00483C80 { Cfg981o_00483C80 *p; Ref981_00483C80 &operator=(Cfg981o_00483C80 *q) { if (q != p) { if (q) q->AddRef(); Cfg981o_00483C80 *old = p; p = q; if (old) old->Release(); } return *this; } };
 #define BODY \
@@ -41,7 +41,7 @@ struct Ref981_00483C80 { Cfg981o_00483C80 *p; Ref981_00483C80 &operator=(Cfg981o
                 MessageBoxA_00483C80(msg, 0); \
             }
 #pragma code_seg(".text$00483C80")
-char Ed981o_00483C80::Read(int id)
+char Ed981o_00483C80::ReadLotConfigurationExemplar(int id)
 {
     char r = false;
     LCM981o_00483C80 *m = DAT_00b43d18_00483C80;

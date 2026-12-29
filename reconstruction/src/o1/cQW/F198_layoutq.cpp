@@ -947,7 +947,7 @@ class cQW : public cGZWin
 {
 public:
 	bool InitQ();                          // 0x009D6CF6
-	bool LayoutQ();                        // 0x009D7459
+	bool GZPaint_009D7459();                        // 0x009D7459
 	bool OnClickQ(int32_t x, int32_t y, uint32_t flags);   // 0x009D74F5
 	std::list<cTabEntryP> texts;           // +0xD8
 	std::list<cChildQ *> objs;             // +0xDC
@@ -972,7 +972,7 @@ public:
 
 
 #pragma code_seg(".text$009D7459")
-bool cQW::LayoutQ()
+bool cQW::GZPaint_009D7459()
 {
 	if (dirty)
 		((cIQ12 *)((char *)this - 4))->m30();

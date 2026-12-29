@@ -1,6 +1,6 @@
-struct G22Q { virtual void s0(); virtual void AddRef(); bool QI(unsigned id, void **out); };
+struct G22Q { virtual void s0(); virtual void AddRef(); bool QueryInterface(unsigned id, void **out); };
 #pragma code_seg(".text$0060C800")
-bool G22Q::QI(unsigned id, void **out)
+bool G22Q::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 1:

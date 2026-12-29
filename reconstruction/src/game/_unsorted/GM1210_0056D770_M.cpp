@@ -40,7 +40,7 @@ int * __fastcall FUN_0056d8b0(int *arg1, int _edx, int *arg2);
 int * __fastcall FUN_0056d920(int *arg1, int _edx, int *arg2);
 int FUN_0056d9a0(...);
 void __fastcall FUN_0056dd20(int arg1);
-int FUN_0056e340(...);
+int HandleEnterState_0056E340(...);
 int FUN_0056f3f0(...);
 int FUN_0056f480(...);
 int FUN_0056f700(...);

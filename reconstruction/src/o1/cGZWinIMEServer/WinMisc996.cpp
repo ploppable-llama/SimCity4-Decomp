@@ -33,14 +33,14 @@ struct Obj
 	bool fn995E6B();
 	bool fn995EA4(bool);
 	void fn995D3D();
-	bool fn998E73(uint32_t, void **);
+	bool QueryInterface_00998E73(uint32_t, void **);
 	bool fn998F83(uint32_t, void **);
-	bool fn993686(uint32_t, void **);
+	bool QueryInterface_00993686(uint32_t, void **);
 	bool QueryInterface_00993872(uint32_t, void **);
 	bool fn996E39(int, int, int, int, int);
 	bool fn996E56(int, int, int, int, int);
 	bool fn996E73(int, int, int, int, int);
-	bool fn996CFB(uint32_t, void **);
+	bool QueryInterface_00996CFB(uint32_t, void **);
 	uint32_t fn996D25(uint32_t);
 };
 #pragma code_seg(".text$00996E39")
@@ -59,7 +59,7 @@ bool Obj::fn996E73(int a, int b, int c, int d, int e)
 	return ((S10 *)this)->s10(4, a, b, c, d, e);
 }
 #pragma code_seg(".text$00996CFB")
-bool Obj::fn996CFB(uint32_t iid, void **out)
+bool Obj::QueryInterface_00996CFB(uint32_t iid, void **out)
 {
 	if (iid == 0x22c2eb1f)
 	{
@@ -70,7 +70,7 @@ bool Obj::fn996CFB(uint32_t iid, void **out)
 	return ((SysSvc *)this)->QueryInterface(iid, out);
 }
 #pragma code_seg(".text$00998E73")
-bool Obj::fn998E73(uint32_t iid, void **out)
+bool Obj::QueryInterface_00998E73(uint32_t iid, void **out)
 {
 	if (iid != 0x37c86704)
 		return ((B9cd1d2 *)this)->QI(iid, out);
@@ -92,7 +92,7 @@ bool Obj::fn998F83(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$00993686")
-bool Obj::fn993686(uint32_t iid, void **out)
+bool Obj::QueryInterface_00993686(uint32_t iid, void **out)
 {
 	if (iid == 0x2ac44a90)
 	{

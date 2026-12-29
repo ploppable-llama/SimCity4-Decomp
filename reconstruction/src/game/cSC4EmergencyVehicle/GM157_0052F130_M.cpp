@@ -7,11 +7,11 @@ struct G157A_0052F130 : G157V_0052F130 {
   char pad_0xad[0x78];
   float f80;
   bool Chk_0055B9B0();
-  bool Run();
+  bool Init();
 };
 extern unsigned DAT_00b21cbc;
 #pragma code_seg(".text$0052F130")
-bool G157A_0052F130::Run()
+bool G157A_0052F130::Init()
 {
   if (sec.B5()) return true;
   if (Chk_0055B9B0()) {

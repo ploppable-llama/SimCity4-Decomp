@@ -1,7 +1,7 @@
 // NEAR MISSES in cSCLua's Lua interface. GetN 0x880570: the original has two copies of the
 // tail (the failure path reloads idx from its argument slot) and schedules mov edi,eax after
 // the SetTop argument setup; every tail shape tried (merged r, early returns) differs.
-// Method7D0/820: the original keeps 0 in ebx across the virtual call (xor ebx,ebx before it).
+// ToDataRegistryNode/820: the original keeps 0 in ebx across the virtual call (xor ebx,ebx before it).
 // Methods of cSCLua's Lua-interface (this = object+0x40) that forward to the Lua
 // base object at +8 (this - 0x38); names inferred.
 typedef unsigned int uint32_t;
@@ -45,8 +45,8 @@ struct LuaObjIfaceB : Fill<0x30 / 4>
 struct Factory2 : Fill<0x12C / 4>
 {
 	virtual int m12c(LuaObjIface *a, int b) = 0;
-	int Method7D0(LuaObjIface *o, int b);   // 0x008807D0
-	int Method820(LuaObjIface *o, int b);   // 0x00880820
+	int ToDataRegistryNode(LuaObjIface *o, int b);   // 0x008807D0
+	int ToDataRegistryValue(LuaObjIface *o, int b);   // 0x00880820
 };
 struct LuaX : Fill<0xC0 / 4>
 {
@@ -72,7 +72,7 @@ struct LuaIface40
 };
 
 #pragma code_seg(".text$008807D0")
-int Factory2::Method7D0(LuaObjIface *o, int b)
+int Factory2::ToDataRegistryNode(LuaObjIface *o, int b)
 {
 	int r = 0;
 	int x = this->m12c(o, b);
@@ -82,7 +82,7 @@ int Factory2::Method7D0(LuaObjIface *o, int b)
 }
 
 #pragma code_seg(".text$00880820")
-int Factory2::Method820(LuaObjIface *o, int b)
+int Factory2::ToDataRegistryValue(LuaObjIface *o, int b)
 {
 	int r = 0;
 	int x = this->m12c(o, b);

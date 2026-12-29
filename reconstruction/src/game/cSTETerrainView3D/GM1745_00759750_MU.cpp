@@ -164,10 +164,10 @@ struct Sub818_00759750 { char pad_0xad[0x6c]; Cell818_00759750* cells; };
 struct View818_00759750 {
     char pad_0xad[0x14];
     Sub818_00759750* sub;
-    void Level(int x, int y, float h);
+    void LevelCell(int x, int y, float h);
 };
 #pragma code_seg(".text$00759750")
-void View818_00759750::Level(int x, int y, float h)
+void View818_00759750::LevelCell(int x, int y, float h)
 {
     if (x < 0)
     {

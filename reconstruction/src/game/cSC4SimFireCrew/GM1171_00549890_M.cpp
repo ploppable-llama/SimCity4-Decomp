@@ -106,7 +106,7 @@ struct Crew {
 	uchar level;
 	void FUN_00546d20(unsigned, void*, int, int, int, int);
 	char FUN_00510360(Key*);
-	char FUN_005444f0();
+	char Init_005444F0();
 	void FUN_00548f10();
 	char Init();
 };
@@ -155,7 +155,7 @@ char Crew::Init()
 					s20.s3(rec->v30);
 			}
 		}
-		r = FUN_005444f0();
+		r = Init_005444F0();
 		if (first)
 			FUN_00548f10();
 		if (DAT_00b43ccc != 0)

@@ -31,10 +31,10 @@ extern G1724MS_007EB8A0_007EB8A0 *gG1724MS_007EB8A0_007EB8A0; // 0x00B43CCC
 struct G1724_007EB8A0_007EB8A0 {
 	char pad_0xad[0x428];
 	G1724H_007EB8A0_007EB8A0 triggers;
-	void Retract(unsigned long id);
+	void RetractGlobalEffectTrigger(unsigned long id);
 };
 #pragma code_seg(".text$007EB8A0")
-void G1724_007EB8A0_007EB8A0::Retract(unsigned long id)
+void G1724_007EB8A0_007EB8A0::RetractGlobalEffectTrigger(unsigned long id)
 {
 	G1724HT_007EB8A0_007EB8A0::iterator it = triggers.find(id);
 	if (it != triggers.end()) {

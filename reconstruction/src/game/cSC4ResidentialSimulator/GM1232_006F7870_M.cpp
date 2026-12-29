@@ -4,13 +4,13 @@
 struct US397b { D4(a) D4(b) D4(c) D4(d) D4(e) D1(f1) D1(f2) virtual unsigned short g(unsigned, unsigned); };
 struct FS397b { D4(a) D4(b) D4(c) D4(d) D4(e) D1(f1) D1(f2) virtual float g(unsigned, unsigned); };
 struct WS397b { D4(a) D4(b) D4(c) virtual unsigned w(); virtual unsigned h(); D4(e) D4(f) virtual float g(unsigned, unsigned); };
-struct T397b {
+struct cSC4ResidentialSimulator_006F7870 {
     D4(a) D4(b) D4(c) D4(d) virtual int cnt();
     char pad_0xad0[0x44]; US397b *a1; US397b *a2; US397b *a3; char pad_0xad1[0x34]; WS397b *w; FS397b *b2; FS397b *b3;
     float GetGlobalHQ();
 };
 #pragma code_seg(".text$006F7870")
-float T397b::GetGlobalHQ()
+float cSC4ResidentialSimulator_006F7870::GetGlobalHQ()
 {
     if (cnt() == 0)
     {

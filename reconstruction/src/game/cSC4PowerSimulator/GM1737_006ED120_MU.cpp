@@ -42,13 +42,13 @@ template <class T, class U> inline bool operator!=(const A158_006ED120<T> &, con
 struct E158_006ED120 { int x; G158O_006ED120_006ED120 *v; };
 typedef std::list<G158O_006ED120_006ED120 *, A158_006ED120<G158O_006ED120_006ED120 *> > OL158_006ED120;
 typedef std::list<E158_006ED120, A158_006ED120<E158_006ED120> > SL158_006ED120;
-struct G158_006ED120_006ED120 {
+struct cSC4PowerSimulator_006ED120 {
     char pad_0xad[0x298];
     SL158_006ED120 l;
     void GetPowerPlants(OL158_006ED120 &out);
 };
 #pragma code_seg(".text$006ED120")
-void G158_006ED120_006ED120::GetPowerPlants(OL158_006ED120 &out)
+void cSC4PowerSimulator_006ED120::GetPowerPlants(OL158_006ED120 &out)
 {
     SL158_006ED120::iterator e = l.end();
     for (SL158_006ED120::iterator it = l.begin(); it != e; ++it) {

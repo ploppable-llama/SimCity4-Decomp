@@ -139,12 +139,12 @@ struct G194W_005FB1D0 {
 };
 extern G194Y_005FB1D0 *DAT_00b43dc4;
 G194S_005FB1D0 *__cdecl FUN_00913c46();
-struct G194_005FB1D0 {
+struct cSC4ViewInputControl_005FB1D0 {
     char pad_0xad[4]; char b4; char pad_0xad1[0xb]; int p10; G194Y_005FB1D0 *p14; G194W_005FB1D0 *p18; G194Y_005FB1D0 *p1c; G194Y_005FB1D0 *p20;
     bool Init();
 };
 #pragma code_seg(".text$005FB1D0")
-bool G194_005FB1D0::Init()
+bool cSC4ViewInputControl_005FB1D0::Init()
 {
     if (!b4) {
         if (!p14 && p10) {

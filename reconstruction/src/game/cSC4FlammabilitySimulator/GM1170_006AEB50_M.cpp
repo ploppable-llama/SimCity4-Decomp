@@ -13,14 +13,14 @@ char __cdecl FUN_005ff510(void *, unsigned, void *);
 void __cdecl FUN_0090cf63(void *);
 void __cdecl FUN_005e5620(void *);
 Curve *__cdecl FUN_005e55e0(unsigned);
-struct S6AE {
+struct cSC4FlammabilitySimulator_006AEB50 {
     char pad_0xad[0x80];
     int m80, m84, m88, m8c, m90, m94, m98, m9c, ma0, ma4;
     Curve *ma8;
     void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$006AEB50")
-void S6AE::ReadSimulatorTunableValues()
+void cSC4FlammabilitySimulator_006AEB50::ReadSimulatorTunableValues()
 {
     Rs *r;
     unsigned key[3];

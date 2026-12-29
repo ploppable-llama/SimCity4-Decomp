@@ -5,10 +5,10 @@ struct G177_E_00610AD0 {
 struct G177_N_00610AD0 {
     char pad_0xad[0x44];
     G177_E_00610AD0 *b, *e;
-    unsigned Map(unsigned v, unsigned char &out);
+    unsigned MapPreviewTexture(unsigned v, unsigned char &out);
 };
 #pragma code_seg(".text$00610AD0")
-unsigned G177_N_00610AD0::Map(unsigned v, unsigned char &out)
+unsigned G177_N_00610AD0::MapPreviewTexture(unsigned v, unsigned char &out)
 {
     G177_E_00610AD0 *p = b; G177_E_00610AD0 *end = e;
     for (; p != end; p++) {

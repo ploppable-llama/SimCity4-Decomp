@@ -4,10 +4,10 @@ struct G193N_00579A60 { G193N_00579A60 *next; G193N_00579A60 *prev; G193E_00579A
 struct G193_00579A60 {
 	char pad_0xad[0xd8];
 	G193N_00579A60 *head;
-	int Count(int *p);
+	int GetFireCountInCellRect(int *p);
 };
 #pragma code_seg(".text$00579A60")
-int G193_00579A60::Count(int *p)
+int G193_00579A60::GetFireCountInCellRect(int *p)
 {
     long cnt = 0;
     G193N_00579A60 * c_174 = *(G193N_00579A60 * volatile*)&head;

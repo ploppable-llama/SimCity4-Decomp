@@ -15,9 +15,9 @@ struct G154_Dst_004A2730 { virtual void v0(); virtual void v1(); virtual void v2
 extern G154_Dst_004A2730 *DAT_00b43ccc;
 extern int DAT_00b21770;
 void *__cdecl G154_New_009133da(unsigned n);
-struct G154_Cls_004A2730 { void PostPropExemplarDataUpdatedMessage(); };
+struct cSC4PropManager_004A2730 { void PostPropExemplarDataUpdatedMessage(); };
 #pragma code_seg(".text$004A2730")
-void G154_Cls_004A2730::PostPropExemplarDataUpdatedMessage()
+void cSC4PropManager_004A2730::PostPropExemplarDataUpdatedMessage()
 {
     G154_Dst_004A2730 *d = DAT_00b43ccc;
     if (d) {

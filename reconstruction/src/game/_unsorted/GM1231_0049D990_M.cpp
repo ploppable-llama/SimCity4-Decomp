@@ -24,7 +24,7 @@ void  FUN_0049d0c0(undefined4 arg1);
 int FUN_0049d5a0(...);
 int FUN_0049d820(...);
 undefined4 __fastcall FUN_0049d910(int *arg1, int _edx, uint arg2, int *arg3);
-void __stdcall FUN_0049d990(undefined4 *arg1, undefined4 *arg2);
+void __stdcall GetOccupantManagerCellSizes_0049D990(undefined4 *arg1, undefined4 *arg2);
 void  FUN_0049d9b0(undefined4 *arg1, undefined4 *arg2);
 void __fastcall GetRegionCellOnOtherSideOfConnection_0049D9D0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void  FUN_0049d9f0(int arg1, int arg2, int *arg3, int *arg4);
@@ -113,7 +113,7 @@ extern undefined PTR_PTR_00a81174;
 
 
 #pragma code_seg(".text$0049D990")
-void __stdcall FUN_0049d990(undefined4 *arg1, undefined4 *arg2)
+void __stdcall GetOccupantManagerCellSizes_0049D990(undefined4 *arg1, undefined4 *arg2)
 {
   *arg1 = 0x42800000;
   *arg2 = 0x42800000;

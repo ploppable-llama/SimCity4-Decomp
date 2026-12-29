@@ -215,7 +215,7 @@ public:
 	virtual void s58();
 	virtual void s59();
 	virtual void s60();
-	virtual int F73A();   // 61
+	virtual int SetMissingBitmapPath();   // 61
 	virtual void s62();
 	virtual void s63();
 	virtual void SetFlagBits(uint32_t mask);
@@ -461,7 +461,7 @@ uint32_t cHW::Get38c()
 }
 
 #pragma code_seg(".text$008FB73A")
-int cHW::F73A()
+int cHW::SetMissingBitmapPath()
 {
 	return ((cSub94 *)((char *)this + 0x94))->v13();
 }

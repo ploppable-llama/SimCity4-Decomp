@@ -21,7 +21,7 @@ class h13RdCore
 {
 public:
 	bool CloseInternal();   // 0x009794BC
-	bool Method794FD();   // 0x009794FD
+	bool AbortInternal();   // 0x009794FD
 private:
 	char pad_0xad00[0x44];
 	unsigned char flag44;     // +0x44
@@ -53,7 +53,7 @@ bool h13RdCore::CloseInternal()
 }
 
 #pragma code_seg(".text$009794FD")
-bool h13RdCore::Method794FD()
+bool h13RdCore::AbortInternal()
 {
 	bool result = false;
 	if (flag44)

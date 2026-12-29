@@ -13,10 +13,10 @@ struct G76S_006BF660 {
 struct G76L_006BF660 {
 	char pad_0xad[0x50];
 	G76S_006BF660 sp;
-	void Set(G76R_006BF660 *n);
+	void SetTravelDesignate(G76R_006BF660 *n);
 };
 #pragma code_seg(".text$006BF660")
-void G76L_006BF660::Set(G76R_006BF660 *n)
+void G76L_006BF660::SetTravelDesignate(G76R_006BF660 *n)
 {
 	if (sp.p != n) sp.Assign(n);
 }

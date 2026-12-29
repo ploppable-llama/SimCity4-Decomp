@@ -149,10 +149,10 @@ struct G200_0052F210 {
     virtual bool V248();
     char pad_0x4[0x2c8 - 4]; char f2c8; char pad_0xad1[3]; int f2cc;
     void Base_00505820();
-    void Reached();
+    void HandleReachedRouteDestination();
 };
 #pragma code_seg(".text$0052F210")
-void G200_0052F210::Reached()
+void G200_0052F210::HandleReachedRouteDestination()
 {
     if (!V7C(0x80)) {
         Base_00505820();

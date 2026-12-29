@@ -1,5 +1,5 @@
 struct G175_Cx_00743550 { void Set(void *p); };
-struct G175_T_00743550 {
+struct cSTETerrain_00743550 {
  virtual void d0();
  virtual void d1();
  virtual void d2();
@@ -74,7 +74,7 @@ struct G175_T_00743550 {
 };
 void G175_Ev_00743550(unsigned id, int a, int b, int c, int d);
 #pragma code_seg(".text$00743550")
-bool G175_T_00743550::SetSeaLevel(float v)
+bool cSTETerrain_00743550::SetSeaLevel(float v)
 {
 	if (v >= -10.1f && v <= 200.1f) {
 		f7c = v;

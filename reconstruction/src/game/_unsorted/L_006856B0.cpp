@@ -7,11 +7,11 @@ struct cGZWin_006856B0
 
 struct cRW_006856B0
 {
-    bool ReleaseMouse(uint32_t, uint32_t, uint32_t);
+    bool GZOnMouseUpL(uint32_t, uint32_t, uint32_t);
 };
 
 #pragma code_seg(".text$006856B0")
-bool cRW_006856B0::ReleaseMouse(uint32_t, uint32_t, uint32_t)
+bool cRW_006856B0::GZOnMouseUpL(uint32_t, uint32_t, uint32_t)
 {
     cGZWin_006856B0::WinMgrCall30();
     return true;

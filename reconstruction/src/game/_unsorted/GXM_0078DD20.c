@@ -269,7 +269,7 @@ void __fastcall FUN_0078ff40(int *param_1);
 void __fastcall FUN_00791360(undefined4 *param_1);
 undefined4 __fastcall FUN_007913a0(int param_1);
 undefined4 __fastcall ShowDialog_00791490(int param_1, int _edx, int param_2);
-undefined4 __fastcall FUN_00793080(int *param_1, int _edx, int param_2, int *param_3);
+undefined4 __fastcall QueryInterface_00793080(int *param_1, int _edx, int param_2, int *param_3);
 void __fastcall FUN_00793150(int param_1);
 undefined4 * __fastcall FUN_007932b0(undefined4 *param_1);
 void __fastcall FUN_00793380(undefined4 *param_1);

@@ -1,8 +1,8 @@
 struct G89Q_A_00514F60 { virtual void s0(); virtual void AddRef(); };
 struct G89Q_B_00514F60 { virtual void b0(); };
-struct G89Q_D_00514F60 : G89Q_A_00514F60, G89Q_B_00514F60 { bool QI(unsigned id, void **out); };
+struct G89Q_D_00514F60 : G89Q_A_00514F60, G89Q_B_00514F60 { bool QueryInterface(unsigned id, void **out); };
 #pragma code_seg(".text$00514F60")
-bool G89Q_D_00514F60::QI(unsigned id, void **out)
+bool G89Q_D_00514F60::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 1:

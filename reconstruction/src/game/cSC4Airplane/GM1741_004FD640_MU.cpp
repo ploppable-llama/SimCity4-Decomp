@@ -9,7 +9,7 @@ struct O4FD_004FD640 {
     int f178; char pad_0x17c[0x1ac - 0x17c];
     float f1ac;
 };
-struct A4FD_004FD640 {
+struct cSC4Airplane_004FD640 {
     char pad_u1[0x4c]; Vec3_4FD_004FD640 pos; char pad_0x58[0x1ec - 0x58];
     int f1ec; char pad_0x1f0[0x228 - 0x1f0];
     bool f228; char pad_0x229[0x2a8 - 0x229];
@@ -22,7 +22,7 @@ struct A4FD_004FD640 {
     char HandleEnterState(O4FD_004FD640 *o);
 };
 #pragma code_seg(".text$004FD640")
-char A4FD_004FD640::HandleEnterState(O4FD_004FD640 *o)
+char cSC4Airplane_004FD640::HandleEnterState(O4FD_004FD640 *o)
 {
     char r = Enter_4fa7d0_004FD640(o);
     if (o && o->type == 0x10) {

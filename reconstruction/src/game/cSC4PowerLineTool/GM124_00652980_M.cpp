@@ -28,10 +28,10 @@ struct G124_00652980 {
     void F651560(int a);
     bool F628BD0(int a, int b);
     void F624610();
-    bool Run(int a, bool b);
+    bool DoNetworkSpecificPlacement(int a, bool b);
 };
 #pragma code_seg(".text$00652980")
-bool G124_00652980::Run(int a, bool b)
+bool G124_00652980::DoNetworkSpecificPlacement(int a, bool b)
 {
     f384 = 0;
     f388 = 0;

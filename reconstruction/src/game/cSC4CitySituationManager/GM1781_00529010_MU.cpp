@@ -6,10 +6,10 @@ struct R8_00529010 { int it; int ok; int x; };
 int __cdecl G220_Sub_005D9FA0_00529010(G220_S_00529010_00529010 *s, void *p);
 struct G220_T_00529010_00529010 {
     char pad[0x9e4]; char f9e4, f9e5; char pad_0x9e6[0xa28 - 0x9e6]; G220_V_00529010_00529010 vec;
-    bool F(G220_S_00529010_00529010 *s);
+    bool Read(G220_S_00529010_00529010 *s);
 };
 #pragma code_seg(".text$00529010")
-bool G220_T_00529010_00529010::F(G220_S_00529010_00529010 *s)
+bool G220_T_00529010_00529010::Read(G220_S_00529010_00529010 *s)
 {
     unsigned short ver;
     s->Rd16(&ver);

@@ -19,10 +19,10 @@ struct Objq_007C2400 {
     V16 V4 V4 V1 virtual void f25_007C2400();
     char pad_0xad[0x118 - 4 * 0 - 0];
     DCq_007C2400* dc;
-    void Draw(int *rc, int tex, float z, int mask, int tflag);
+    void DrawTexturedViewportRectangle(int *rc, int tex, float z, int mask, int tflag);
 };
 #pragma code_seg(".text$007C2400")
-void Objq_007C2400::Draw(int *rc, int tex, float z, int mask, int tflag)
+void Objq_007C2400::DrawTexturedViewportRectangle(int *rc, int tex, float z, int mask, int tflag)
 {
     Vtxq_007C2400 v[4];
     v[0].x = (float)rc[0];

@@ -84,7 +84,7 @@ struct Mgr_489F50_00489F50 {
 struct Size_489F50_00489F50 { float w, h, a, b; };
 extern Mgr_489F50_00489F50 *DAT_00b43d10_00489F50;
 #pragma code_seg(".text$00489F50")
-void __stdcall FUN_00489f50_00489F50(const std::vector<unsigned long> &ids, Size_489F50_00489F50 &out)
+void __stdcall GetMaxFootprintForPropFamilies_00489F50(const std::vector<unsigned long> &ids, Size_489F50_00489F50 &out)
 {
     Mgr_489F50_00489F50 *m = DAT_00b43d10_00489F50;
     out.a = 0;

@@ -56,12 +56,12 @@ struct G178_N_004E6840 {
 struct G178_L_004E6840 {
 	char pad_0xad[0x180];
 	G178_N_004E6840 *head;
-	char Remove(unsigned id);
+	char RemoveFreshnessScore(unsigned id);
 };
 extern G178_Q_004E6840 *DAT_00b21954;
 void __cdecl FUN_0090cf63(void *);
 #pragma code_seg(".text$004E6840")
-char G178_L_004E6840::Remove(unsigned id)
+char G178_L_004E6840::RemoveFreshnessScore(unsigned id)
 {
 	G178_N_004E6840 *n = head->next;
 	for (;;) {

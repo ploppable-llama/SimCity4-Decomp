@@ -66,7 +66,7 @@ int FUN_00545b10(...);
 int FUN_00545d60(...);
 int FUN_00546220(...);
 int Init_0054D790(...);
-int FUN_0054d820(...);
+int HandleNetworkOccupantRemoved_0054D820(...);
 int DoStateTick_00550090(...);
 int FUN_00550190(...);
 int FUN_00553aa0(...);

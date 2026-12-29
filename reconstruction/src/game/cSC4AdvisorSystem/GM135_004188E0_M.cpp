@@ -52,10 +52,10 @@ extern char DAT_00a8299c[];
 struct G135C_004188E0 {
 	char pad_0xad[0x58];
 	G135O_004188E0 *o;
-	bool Set(int a, double d);
+	bool SetGlobalValue(int a, double d);
 };
 #pragma code_seg(".text$004188E0")
-bool G135C_004188E0::Set(int a, double d)
+bool G135C_004188E0::SetGlobalValue(int a, double d)
 {
 	o->v37(DAT_00a8299c);
 	o->v33(a);

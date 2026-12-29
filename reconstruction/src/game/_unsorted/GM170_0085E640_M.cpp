@@ -1,7 +1,7 @@
 #include <string.h>
 #pragma intrinsic(memset)
 #pragma code_seg(".text$0085E640")
-void __stdcall G170AA_0085E640(unsigned *sp, int n, int *surf, int c)
+void __stdcall RenderSolid_0085E640(unsigned *sp, int n, int *surf, int c)
 {
   do {
     unsigned a = sp[0], b = sp[1];

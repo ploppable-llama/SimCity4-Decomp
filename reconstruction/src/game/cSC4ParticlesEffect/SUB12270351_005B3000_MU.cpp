@@ -115,7 +115,7 @@ class cEffectState_005B3000                       // second base (+0x04)
 {
 public:
 	virtual void vfn_0x00_005B3000();
-	bool FUN_005b9cf0_005B3000();
+	bool Start_005B9CF0_005B3000();
 };
 class cSC4ParticlesEffect_005B3000 : public cISC4VisualEffect_005B3000, public cEffectState_005B3000
 {
@@ -151,7 +151,7 @@ void cSC4ParticlesEffect_005B3000::Start(int newTransition)
 {
 	if (newTransition == 0 || description->field_0x18 <= 0 || description->Flag(3))
 	{
-		if (FUN_005b9cf0_005B3000())
+		if (Start_005B9CF0_005B3000())
 		{
 			field_0x120 = 0.0;
 			field_0x128 = 0;

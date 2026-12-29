@@ -1,5 +1,5 @@
 // flags: o1
-// NM 0089854E cFontX_0089854E::SetScale (names inferred)
+// NM 0089854E cFontX_0089854E::SetScaling (names inferred)
 typedef unsigned int uint32_t;
 
 struct cReset_0089854E { void Reset(); };   // 0x008982BA
@@ -10,7 +10,7 @@ void T2K_SetSize(T2KObjM_0089854E *obj, int a, int b, int c, int *rect, int d, i
 class cFontX_0089854E
 {
 public:
-	void SetScale(float sx, float sy);   // 0x0089854E
+	void SetScaling(float sx, float sy);   // 0x0089854E
 	char pad_0xad00[0x38];
 	uint32_t size;           // +0x38
 	uint32_t lineHeight;     // +0x3C
@@ -31,7 +31,7 @@ public:
 };
 
 #pragma code_seg(".text$0089854E")
-void cFontX_0089854E::SetScale(float sx, float sy)
+void cFontX_0089854E::SetScaling(float sx, float sy)
 {
 	if (sx < 0.01f)
 		sx = 0.01f;

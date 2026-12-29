@@ -6,11 +6,11 @@ template<int N> struct Fill : Fill<N-1> { virtual void f(Idx_005572D0<N>) = 0; }
 template<> struct Fill<0> { virtual void f(Idx_005572D0<0>) = 0; };
 struct S_5572D0_005572D0 : Fill<55> {
     virtual G_5572D0_R_005572D0 *s56_005572D0() = 0;
-    void F(unsigned a);
+    void DoCollideTick(unsigned a);
     void G_0055B740_005572D0(unsigned a);
 };
 #pragma code_seg(".text$005572D0")
-void S_5572D0_005572D0::F(unsigned a)
+void S_5572D0_005572D0::DoCollideTick(unsigned a)
 {
     if (DAT_00b43d3c_005572D0->s10())
     {

@@ -13,11 +13,11 @@ struct cOwner_006EB180
     uint8_t pad0[0x20];
     cTarget_006EB180 *target;
 
-    void TailCall();
+    void GetFundingPercent();
 };
 
 #pragma code_seg(".text$006EB180")
-void cOwner_006EB180::TailCall()
+void cOwner_006EB180::GetFundingPercent()
 {
     target->Call();
 }

@@ -131,7 +131,7 @@ struct G14Win2 {
   virtual void pa129(){}
   virtual void Cmd(int a,int b)=0;
 };
-struct G14Sn : G14Win2 { void GZOnMouseDownL(int a,int b,int c); };
+struct cSC4WinSnapshotTaker_007B6610 : G14Win2 { void GZOnMouseDownL(int a,int b,int c); };
 #pragma code_seg(".text$007B6610")
-void G14Sn::GZOnMouseDownL(int a,int b,int c) { Cmd(0xd,c); }
+void cSC4WinSnapshotTaker_007B6610::GZOnMouseDownL(int a,int b,int c) { Cmd(0xd,c); }
 #pragma code_seg()

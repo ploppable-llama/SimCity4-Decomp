@@ -16,10 +16,10 @@ extern float g16_b49aec_006C6230;
 struct C16_006C6230 {
     V16 V16 V4 V1 V1 V1 virtual void s39_006C6230(Lot16_006C6230*, X16_006C6230*, E16_006C6230*, K16_006C6230*, int*);
     char pad_u2[0x2c]; Mg16_006C6230* f30;
-    R16_006C6230* F(Lot16_006C6230* lot, int idx, void* t);
+    R16_006C6230* CreateLotProp(Lot16_006C6230* lot, int idx, void* t);
 };
 #pragma code_seg(".text$006C6230")
-R16_006C6230* C16_006C6230::F(Lot16_006C6230* lot, int idx, void* t)
+R16_006C6230* C16_006C6230::CreateLotProp(Lot16_006C6230* lot, int idx, void* t)
 {
     if (!lot) return 0;
     X16_006C6230* x = lot->s9();

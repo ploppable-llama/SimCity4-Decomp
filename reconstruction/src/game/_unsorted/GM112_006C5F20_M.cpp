@@ -47,10 +47,10 @@ struct G112_006C5F20 {
     virtual void t27();
     virtual void t28();
     virtual int Do(G112_Box_006C5F20 *r, int k);
-    int F(G112_Obj_006C5F20 *o, int k);
+    int GetLotSlope(G112_Obj_006C5F20 *o, int k);
 };
 #pragma code_seg(".text$006C5F20")
-int G112_006C5F20::F(G112_Obj_006C5F20 *o, int k)
+int G112_006C5F20::GetLotSlope(G112_Obj_006C5F20 *o, int k)
 {
     G112_Box_006C5F20 r;
     o->Get(&r);

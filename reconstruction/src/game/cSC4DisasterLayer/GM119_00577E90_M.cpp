@@ -8,10 +8,10 @@ extern G119_A_00577E90 *DAT_00b43cec;
 extern G119_B_00577E90 *DAT_00b43d5c;
 struct G119_S_00577E90 {
     int vp; char pad_0x4[0x3c - 4]; bool on; char pad_u1[3]; unsigned cnt;
-    void End();
+    void DisasterHasEnded();
 };
 #pragma code_seg(".text$00577E90")
-void G119_S_00577E90::End()
+void G119_S_00577E90::DisasterHasEnded()
 {
     if (on) {
         if (cnt >= 1) {

@@ -7,7 +7,7 @@ extern void* vtA_00808BD0[]; extern void* vtB_00808BD0[]; extern void* vtC_00808
 void __fastcall FUN_00975633_00808BD0(void* c);
 Obj_00808BD0* __fastcall FUN_00808ba0_00808BD0(void* c);
 #pragma code_seg(".text$00808BD0")
-char __stdcall FUN_00808bd0_00808BD0(int id, uint a, uint* out)
+char __stdcall CreateInstance_00808BD0(int id, uint a, uint* out)
 {
     Obj_00808BD0* o;
     if (id == 0x29a5d1ec)

@@ -24,10 +24,10 @@ struct W7B_007B6B30 : Fill<102> {
     int lo;              // 0xfc
     int hi;              // 0x100
     bool Init949_007B6B30();
-    bool Draw();
+    bool GZPaint();
 };
 #pragma code_seg(".text$007B6B30")
-bool W7B_007B6B30::Draw()
+bool W7B_007B6B30::GZPaint()
 {
     if (pen)
     {

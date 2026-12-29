@@ -6,10 +6,10 @@ struct S79AE30_0079AE30 {
     char pad_0xad2[0x28];
     int w;
     bool In(int x, int y) const { return x >= 0 && y >= 0 && x < rc.W() && y < rc.H(); }
-    bool F(int x, int y);
+    bool IsPointInWindowWindowCoordinates(int x, int y);
 };
 #pragma code_seg(".text$0079AE30")
-bool S79AE30_0079AE30::F(int x, int y)
+bool S79AE30_0079AE30::IsPointInWindowWindowCoordinates(int x, int y)
 {
     if (!In(x, y))
         return false;

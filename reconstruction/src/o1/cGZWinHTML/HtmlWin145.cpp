@@ -10,7 +10,7 @@ struct cGZWinS
 };
 struct B99b774
 {
-	bool QI(uint32_t iid, void **ppv);   // 0x0099B774
+	bool QueryInterface(uint32_t iid, void **ppv);   // 0x0099B774
 };
 
 struct IfWinS
@@ -600,14 +600,14 @@ struct cSlow
 struct cSubS : SV, cSlow
 {
 	void FAD0E(int w, int h);
-	bool FADE4(int y);
+	bool ScrollToAnchor(int y);
 	void GetDocumentSize(sPt *out);
 	bool SetScrollBarImageVertical(IfObjP *obj, cRZRect *r);
-	bool FAF21(IfObjP *obj, cRZRect *r);
+	bool SetScrollBarImageHorizontal(IfObjP *obj, cRZRect *r);
 };
 struct cHW : cPre, cSubA, cSubB, cHWm
 {
-	bool QI(uint32_t iid, void **ppv);
+	bool QueryInterface(uint32_t iid, void **ppv);
 	void SetFillColor(unsigned char a, unsigned char b, unsigned char c);
 	void F776(bool a);
 	void F88A();
@@ -618,7 +618,7 @@ struct cHW : cPre, cSubA, cSubB, cHWm
 	bool FAC01();
 	bool FAFA2(bool a, bool b);
 	bool FB31A();
-	void F66F(void *p);
+	void SetTextSizeTable(void *p);
 	void SetArea(int a, int b, int c, int d);
 	void F559();   // 0x008FA559
 	void F6F3(bool a, bool b);   // 0x008FA6F3
@@ -626,7 +626,7 @@ struct cHW : cPre, cSubA, cSubB, cHWm
 };
 
 #pragma code_seg(".text$008FA40C")
-bool cHW::QI(uint32_t iid, void **ppv)
+bool cHW::QueryInterface(uint32_t iid, void **ppv)
 {
 	switch (iid)
 	{
@@ -643,7 +643,7 @@ bool cHW::QI(uint32_t iid, void **ppv)
 		*ppv = (cSubA *)this;
 		break;
 	default:
-		return ((B99b774 *)this)->QI(iid, ppv);
+		return ((B99b774 *)this)->QueryInterface(iid, ppv);
 	}
 	AddRef();
 	return true;
@@ -801,7 +801,7 @@ void cSubA::SetGutters(int a, int b, int c, int d)
 
 
 #pragma code_seg(".text$008FADE4")
-bool cSubS::FADE4(int y)
+bool cSubS::ScrollToAnchor(int y)
 {
 	sObjR *o = m70->get34(y);
 	if (o && o->b9)
@@ -890,7 +890,7 @@ void cSubS::GetDocumentSize(sPt *out)
 }
 
 #pragma code_seg(".text$008FB66F")
-void cHW::F66F(void *p)
+void cHW::SetTextSizeTable(void *p)
 {
 	F8FB654(p, (char *)p + 0x1c, (char *)this + 0x12c);
 }

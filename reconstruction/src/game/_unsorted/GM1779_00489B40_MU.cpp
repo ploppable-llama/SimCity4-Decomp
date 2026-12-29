@@ -11,10 +11,10 @@ struct Chk489_00489B40 { virtual void s0_00489B40(); virtual void s1(); virtual 
   virtual void s16_00489B40(); virtual void s17_00489B40(); virtual void s18_00489B40(); virtual void s19_00489B40(); virtual bool Is(int, int); };
 struct M489_00489B40 {
     char pad_0xad[0x14]; Chk489_00489B40 *chk;
-    bool FUN_00489b40(Lot489_00489B40 *lot, int key, E489_00489B40 **out);
+    bool LotConfigurationHasBuildingType(Lot489_00489B40 *lot, int key, E489_00489B40 **out);
 };
 #pragma code_seg(".text$00489B40")
-bool M489_00489B40::FUN_00489b40(Lot489_00489B40 *lot, int key, E489_00489B40 **out)
+bool M489_00489B40::LotConfigurationHasBuildingType(Lot489_00489B40 *lot, int key, E489_00489B40 **out)
 {
     if (out)
         *out = 0;

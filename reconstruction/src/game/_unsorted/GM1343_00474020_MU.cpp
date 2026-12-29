@@ -9,8 +9,8 @@ undefined4  FUN_00473bd0_00474020(undefined4 arg1, undefined4 *arg2);
 uint __fastcall DoValueExchange_00473CE0_00474020(undefined4 arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4);
 int FUN_00473df0_00474020(...);
 undefined4  VisitImmediateChildren_00473E60_00474020(int *arg1, code *arg2, undefined4 arg3);
-undefined4 __fastcall FUN_00473fb0_00474020(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_00474020_00474020(int arg1, int _edx, int *arg2);
+undefined4 __fastcall RemoveNotificationTarget_00473FB0_00474020(int arg1, int _edx, int *arg2);
+undefined4 __fastcall RemoveNotificationTarget_00474020(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00474090_00474020(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_00474150_00474020(int *arg1, int _edx, int *arg2, uint *arg3);
 void __fastcall FUN_004741b0_00474020(int *arg1, int _edx, int arg2, int arg3);
@@ -37,7 +37,7 @@ void  FUN_00475f70_00474020(int arg1, undefined4 *arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_00475fd0_00474020(int *arg1);
 int FUN_004761f0_00474020(...);
 int FUN_00476490_00474020(...);
-int FUN_00476520_00474020(...);
+int Coalesce_00476520_00474020(...);
 int Dispose_004765C0_00474020(...);
 int FUN_004766b0_00474020(...);
 void  FUN_004767d0_00474020(int arg1);
@@ -118,10 +118,10 @@ struct P_00474020_00474020 {
 struct C_00474020_00474020 {
     char pad_0xad[0x40];
     std::list<P_00474020_00474020> l;
-    bool Remove(I_00474020_00474020 *x);
+    bool RemoveNotificationTarget(I_00474020_00474020 *x);
 };
 #pragma code_seg(".text$00474020")
-bool C_00474020_00474020::Remove(I_00474020_00474020 *x)
+bool C_00474020_00474020::RemoveNotificationTarget(I_00474020_00474020 *x)
 {
     std::list<P_00474020_00474020>::iterator it = std::find(l.begin(), l.end(), P_00474020_00474020(x));
     if (it != l.end())

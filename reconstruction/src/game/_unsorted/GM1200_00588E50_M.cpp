@@ -14,10 +14,10 @@ struct G156T_00588E50 {
     int *arr;
     char pad_0x5c[0x10c - 0x5c];
     G156V_00588E50 v;
-    bool F(const char *name, G156D_00588E50 *out);
+    bool GetDynamicParticleDescription(const char *name, G156D_00588E50 *out);
 };
 #pragma code_seg(".text$00588E50")
-bool G156T_00588E50::F(const char *name, G156D_00588E50 *out)
+bool G156T_00588E50::GetDynamicParticleDescription(const char *name, G156D_00588E50 *out)
 {
     int len = strlen(name);
     G156V_00588E50 *s = &v;

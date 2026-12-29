@@ -868,14 +868,14 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool RegisterAcceleratorMsg(uint32_t keyCode, const cGZMessage &msg);
+	virtual bool RegisterAccelerator_009D600F(uint32_t keyCode, const cGZMessage &msg);
 	virtual bool RegisterAccelerator(uint32_t keyCode, uint32_t messageID);
 	virtual bool UnregisterAccelerator(uint32_t keyCode);
 	virtual bool IsAcceleratorPresent(uint32_t keyCode, bool includeModifiers, bool includeKeyUp);
-	virtual bool TestKey(uint32_t keyCode, uint32_t modifiers, bool keyDown, cGZMessage &out);
-	virtual bool TestKeyID(uint32_t keyCode, uint32_t modifiers, bool keyDown, uint32_t &messageID);
-	virtual bool TestMsg(const cGZMessage &input, cGZMessage &out);
-	virtual bool TestMsgID(const cGZMessage &input, uint32_t &messageID);
+	virtual bool TestForAccelerator_009D5F6B(uint32_t keyCode, uint32_t modifiers, bool keyDown, cGZMessage &out);
+	virtual bool TestForAccelerator_009D5E1A(uint32_t keyCode, uint32_t modifiers, bool keyDown, uint32_t &messageID);
+	virtual bool TestForAccelerator_009D5D44(const cGZMessage &input, cGZMessage &out);
+	virtual bool TestForAccelerator_009D5DE4(const cGZMessage &input, uint32_t &messageID);
 	virtual uint32_t GetKeysForAccelerator(uint32_t messageID, uint32_t *outKeys, uint32_t &len);
 	virtual bool ProcessAccelerator(const cGZMessage &data);
 	virtual ~cGZWinKeyAcceleratorF31();
@@ -942,7 +942,7 @@ bool cGZWinKeyAcceleratorF31::Init()
 }
 
 #pragma code_seg(".text$009D600F")
-bool cGZWinKeyAcceleratorF31::RegisterAcceleratorMsg(uint32_t keyCode, const cGZMessage &msg)
+bool cGZWinKeyAcceleratorF31::RegisterAccelerator_009D600F(uint32_t keyCode, const cGZMessage &msg)
 {
 	((cMapF31 *)&accel)->insert(cPairF31(keyCode, msg));
 	return true;
@@ -956,7 +956,7 @@ bool cGZWinKeyAcceleratorF31::RegisterAccelerator(uint32_t keyCode, uint32_t mes
 	msg.data1 = 0;
 	msg.data2 = 0;
 	msg.data3 = 0;
-	return RegisterAcceleratorMsg(keyCode, msg);
+	return RegisterAccelerator_009D600F(keyCode, msg);
 }
 
 #pragma code_seg(".text$009D5F41")
@@ -991,7 +991,7 @@ bool cGZWinKeyAcceleratorF31::IsAcceleratorPresent(uint32_t keyCode, bool includ
 }
 
 #pragma code_seg(".text$009D5F6B")
-bool cGZWinKeyAcceleratorF31::TestKey(uint32_t keyCode, uint32_t modifiers, bool keyDown, cGZMessage &out)
+bool cGZWinKeyAcceleratorF31::TestForAccelerator_009D5F6B(uint32_t keyCode, uint32_t modifiers, bool keyDown, cGZMessage &out)
 {
 	if (keyCode != 0x10 && keyCode != 0x11 && keyCode != 0x12 && modifiers != (uint32_t)-1)
 	{
@@ -1007,10 +1007,10 @@ bool cGZWinKeyAcceleratorF31::TestKey(uint32_t keyCode, uint32_t modifiers, bool
 }
 
 #pragma code_seg(".text$009D5E1A")
-bool cGZWinKeyAcceleratorF31::TestKeyID(uint32_t keyCode, uint32_t modifiers, bool keyDown, uint32_t &messageID)
+bool cGZWinKeyAcceleratorF31::TestForAccelerator_009D5E1A(uint32_t keyCode, uint32_t modifiers, bool keyDown, uint32_t &messageID)
 {
 	cGZMessage m = { 0, 0, 0, 0 };
-	if (TestKey(keyCode, modifiers, keyDown, m))
+	if (TestForAccelerator_009D5F6B(keyCode, modifiers, keyDown, m))
 	{
 		messageID = m.type;
 		return true;
@@ -1019,18 +1019,18 @@ bool cGZWinKeyAcceleratorF31::TestKeyID(uint32_t keyCode, uint32_t modifiers, bo
 }
 
 #pragma code_seg(".text$009D5D44")
-bool cGZWinKeyAcceleratorF31::TestMsg(const cGZMessage &input, cGZMessage &out)
+bool cGZWinKeyAcceleratorF31::TestForAccelerator_009D5D44(const cGZMessage &input, cGZMessage &out)
 {
 	if (input.type == 5 || input.type == 6)
-		return TestKey(input.data1, input.data2, input.type == 5, out);
+		return TestForAccelerator_009D5F6B(input.data1, input.data2, input.type == 5, out);
 	return false;
 }
 
 #pragma code_seg(".text$009D5DE4")
-bool cGZWinKeyAcceleratorF31::TestMsgID(const cGZMessage &input, uint32_t &messageID)
+bool cGZWinKeyAcceleratorF31::TestForAccelerator_009D5DE4(const cGZMessage &input, uint32_t &messageID)
 {
 	cGZMessage m = { 0, 0, 0, 0 };
-	if (TestMsg(input, m))
+	if (TestForAccelerator_009D5D44(input, m))
 	{
 		messageID = m.type;
 		return true;
@@ -1062,7 +1062,7 @@ uint32_t cGZWinKeyAcceleratorF31::GetKeysForAccelerator(uint32_t messageID, uint
 bool cGZWinKeyAcceleratorF31::ProcessAccelerator(const cGZMessage &data)
 {
 	cGZMessage m = { 0, 0, 0, 0 };
-	if (TestMsg(data, m))
+	if (TestForAccelerator_009D5D44(data, m))
 	{
 		if (service)
 			service->PostMsg(&m);

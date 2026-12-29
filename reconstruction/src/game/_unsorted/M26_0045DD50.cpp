@@ -28,10 +28,10 @@ void  FUN_0045eb10(int arg1, int arg2, int arg3, int arg4);
 void __fastcall FUN_0045ebb0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_0045ece0(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5);
 void __fastcall FUN_0045eef0(int arg1, int _edx, int arg2, int arg3, undefined4 arg4, undefined4 arg5);
-float10 __fastcall FUN_0045ef50(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
+float10 __fastcall GetAverageValueInCellRect_0045EF50(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
 float10  FUN_0045f050(int arg1, int arg2, int arg3, int arg4);
 void __fastcall FUN_0045f0f0(int arg1, int _edx, undefined4 arg2);
-float10 __fastcall FUN_0045f210(int arg1, int _edx, int arg2, int arg3);
+float10 __fastcall GetTractValue_0045F210(int arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_0045f230(int arg1, int _edx, int arg2, int arg3, undefined4 arg4);
 float10 __fastcall FUN_0045f250(int arg1, int _edx, int arg2, int arg3);
 float10 __fastcall FUN_0045f280(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
@@ -72,7 +72,7 @@ undefined4 __fastcall FUN_0045e820(int arg1, int _edx, int arg2, int arg3, int a
 void  FUN_0045e910(int arg1, int arg2, int arg3, int arg4);
 void  FUN_0045eb10(int arg1, int arg2, int arg3, int arg4);
 void __fastcall FUN_0045eef0(int arg1, int _edx, int arg2, int arg3, undefined4 arg4, undefined4 arg5);
-float10 __fastcall FUN_0045ef50(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
+float10 __fastcall GetAverageValueInCellRect_0045EF50(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
 float10  FUN_0045f050(int arg1, int arg2, int arg3, int arg4);
 void __fastcall FUN_0045f0f0(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0045f230(int arg1, int _edx, int arg2, int arg3, undefined4 arg4);
@@ -264,7 +264,7 @@ void __fastcall FUN_0045ece0(int arg1, int _edx, int arg2, int arg3, float *arg4
 }
 
 #pragma code_seg(".text$0045F210")
-float10 __fastcall FUN_0045f210(int arg1, int _edx, int arg2, int arg3)
+float10 __fastcall GetTractValue_0045F210(int arg1, int _edx, int arg2, int arg3)
 {
   return (float10)*(float *)(*(int *)(*(int *)(arg1 + 0x38) + arg2 * 0xc) + arg3 * 4);
 }

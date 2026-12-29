@@ -17,11 +17,11 @@ struct G162Cv_006E4410 {
     void Free() { if (b) G162Del_0090cf63(b); }
 };
 bool __cdecl G162Prop_005fd4f0(G162PH_006E4410 *ph, unsigned id, float *out);
-struct G162S_006E4410 {
+struct cSC4PollutionSimulator_006E4410 {
     bool GetCurrentOccupantCondition(G162Occ_006E4410 *occ, float *out);
 };
 #pragma code_seg(".text$006E4410")
-bool G162S_006E4410::GetCurrentOccupantCondition(G162Occ_006E4410 *occ, float *out)
+bool cSC4PollutionSimulator_006E4410::GetCurrentOccupantCondition(G162Occ_006E4410 *occ, float *out)
 {
     *(int *)out = DAT_00b0d408;
     G162PH_006E4410 *ph = occ->Holder();

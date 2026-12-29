@@ -15,7 +15,7 @@ undefined4  FUN_007cb070();
 undefined4 __fastcall FUN_007cb090(undefined4 arg1, int _edx, byte arg2);
 int FUN_007cb530(...);
 int __fastcall FUN_007cb920(int *arg1);
-int FUN_007cb940(...);
+int QueryInterface_007CB940(...);
 void __fastcall FUN_007cb970(int arg1);
 void __fastcall FUN_007cb990(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_007cb9b0(int arg1, int _edx, int arg2, int arg3);

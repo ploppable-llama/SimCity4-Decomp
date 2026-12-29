@@ -21,10 +21,10 @@ struct C51_005110A0 {
     char pad_u1[0x30]; bool m34; char pad_0x35[0xa18 - 0x35];
     E51_005110A0 *vb, *ve; char pad_u2[4]; M51_005110A0 m; char pad_0xa2c[0xa7c - 0xa2c];
     R51_005110A0 *ma7c, *ma80, *ma84;
-    bool Shut();
+    bool Shutdown();
 };
 #pragma code_seg(".text$005110A0")
-bool C51_005110A0::Shut()
+bool C51_005110A0::Shutdown()
 {
     if (m34) {
         s45_005110A0();

@@ -6,10 +6,10 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 void __fastcall GetCellHQ_006F7A10(int arg1, int _edx, uint arg2, uint arg3);
 void __fastcall FUN_006f7a60(int arg1, int _edx, uint arg2, uint arg3, char arg4);
-void __fastcall FUN_006f7ab0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
+void __fastcall GetCellHQByWealth_006F7AB0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 undefined4  FUN_006f7b00(int *arg1, undefined4 *arg2);
 int GetAutoBudget_006F7D70(...);
-void  FUN_006f7da0(int *arg1, undefined4 arg2);
+void  SetAutoBudget_006F7DA0(int *arg1, undefined4 arg2);
 void  FUN_006f7dc0();
 int __fastcall FUN_006f7dd0(int *arg1);
 int FUN_006f7ff0(...);
@@ -21,8 +21,8 @@ int FUN_006f9390(...);
 uint __fastcall EndSchoolStrike_006F9470(int *arg1);
 uint __fastcall FUN_006f94b0(int *arg1);
 undefined4  FUN_006f94f0(int *arg1, int arg2, undefined4 arg3);
-int __fastcall FUN_006f9590(int arg1);
-int __fastcall FUN_006f9600(int arg1);
+int __fastcall GetSchoolBuildingCount_006F9590(int arg1);
+int __fastcall GetHospitalBuildingCount_006F9600(int arg1);
 int FUN_006f9670(...);
 int FUN_006f9730(...);
 int FUN_006f9dd0(...);
@@ -32,7 +32,7 @@ int GetSchoolSystemTotals_006FA240(...);
 int GetHospitalSystemTotals_006FA260(...);
 int FUN_006face0(...);
 int FUN_006fade0(...);
-int FUN_006fae50(...);
+int GetHospitalBuildings_006FAE50(...);
 int FUN_006faec0(...);
 int FUN_006faff0(...);
 int FUN_006fb9f0(...);
@@ -73,7 +73,7 @@ int FUN_005fe210(...);
 int FUN_006e4270(...);
 int FUN_006e5660(...);
 int FUN_006f1570(...);
-int FUN_006f6e60(...);
+int QueryInterface_006F6E60(...);
 int FUN_006f6fc0(...);
 int FUN_006f8570(...);
 int FUN_006fa280(...);
@@ -102,14 +102,14 @@ struct G1258I_006F7A10 {
     virtual void v8(); virtual void v9();
     virtual unsigned S28();
 };
-struct G1258_006F7A10 {
+struct cSC4ResidentialSimulator_006F7A10 {
     char pad_0xad[0x48];
     char f48[0x40];
     G1258I_006F7A10 *g;
     float GetCellHQ(unsigned a, unsigned b);
     float Q_006F6FC0(void *x, void *y, unsigned c, unsigned d);
 };
-float G1258_006F7A10::GetCellHQ(unsigned a, unsigned b)
+float cSC4ResidentialSimulator_006F7A10::GetCellHQ(unsigned a, unsigned b)
 {
     return Q_006F6FC0(&g, f48, a / g->S28(), b / g->S28());
 }

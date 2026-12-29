@@ -7,11 +7,11 @@ struct G173_V_00653CC0 {
 };
 bool __cdecl FUN_005ffb40(G173_O_00653CC0 *o, unsigned iid, G173_V_00653CC0 *v);
 void __cdecl FUN_005fd390(G173_O_00653CC0 *o, unsigned iid, bool *r);
-struct G173_00653CC0 {
+struct cSC4SubwayOccupantFilter_00653CC0 {
     bool IsPropertyHolderIncluded(G173_O_00653CC0 *o);
 };
 #pragma code_seg(".text$00653CC0")
-bool G173_00653CC0::IsPropertyHolderIncluded(G173_O_00653CC0 *o)
+bool cSC4SubwayOccupantFilter_00653CC0::IsPropertyHolderIncluded(G173_O_00653CC0 *o)
 {
     G173_V_00653CC0 v;
     if (FUN_005ffb40(o, 0xe90e25a1, &v)) {

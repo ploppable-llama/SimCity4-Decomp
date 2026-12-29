@@ -16,7 +16,7 @@ undefined4 *  FUN_0073cf40(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3)
 void  FUN_0073cfb0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 undefined4 *  FUN_0073d010(undefined4 *arg1, int arg2, undefined4 *arg3);
 void __fastcall FUN_0073d180(int arg1, int _edx, int *arg2);
-float10 __fastcall FUN_0073d200(int arg1, int _edx, int arg2);
+float10 __fastcall GetWaterDepthAtVertex_0073D200(int arg1, int _edx, int arg2);
 int __fastcall FUN_0073d2b0(int arg1, int _edx, int arg2);
 uint __fastcall FUN_0073d490(int arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_0073d4d0(int arg1, int _edx, int arg2);
@@ -163,7 +163,7 @@ void  FUN_0073cfb0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3)
 }
 
 #pragma code_seg(".text$0073D200")
-float10 __fastcall FUN_0073d200(int arg1, int _edx, int arg2)
+float10 __fastcall GetWaterDepthAtVertex_0073D200(int arg1, int _edx, int arg2)
 {
   return (float10)*(float *)(*(int *)(arg1 + 0x18) + arg2 * 0x24);
 }

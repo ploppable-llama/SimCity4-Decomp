@@ -31,7 +31,7 @@ uint * __fastcall FUN_0048ee50(uint *arg1, int _edx, uint arg2);
 void  FUN_0048eea0(int *arg1, int *arg2, int *arg3);
 void __fastcall FUN_0048eef0(undefined1 *arg1);
 int FUN_0048ef20(...);
-bool __fastcall FUN_0048ef60(int arg1, int _edx, int *arg2);
+bool __fastcall Write_0048EF60(int arg1, int _edx, int *arg2);
 int FUN_0048f290(...);
 undefined4  FUN_0048f490(undefined4 *arg1);
 int FUN_0048f4d0(...);

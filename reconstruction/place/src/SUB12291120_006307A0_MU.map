@@ -1,0 +1,22 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB12291120_006307A0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00AA88F4
+L __real@3d800000
+S __real@4b400000 .rdata$00AA88F8
+L __real@4b400000
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R __real@3c23d70a
+R __real@3f000000
+R ??$__uninitialized_copy@PAUtPieceLine_006307A0@@PAU1@@_STL@@YAPAUtPieceLine_006307A0@@PAU1@00ABU__false_type@0@@Z
+R ??0?$vector@MV?$allocator@M@_STL@@@_STL@@QAE@I@Z
+R ??$__linear_insert@PAMMU?$less@M@_STL@@@_STL@@YAXPAM0MU?$less@M@0@@Z
+R ?_M_insert_overflow@?$vector@MV?$allocator@M@_STL@@@_STL@@IAEXPAMABMABU__true_type@2@I_N@Z
+R ?push_back@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXABM@Z
+R ??$__introsort_loop@PAMMHU?$less@M@_STL@@@_STL@@YAXPAM00HU?$less@M@0@@Z
+R __real@4010000000000000
+R __real@3f800000
+R __real@41800000
+R __real@4f800000
+N __real@41800000 __real@41800000$00A8D45C

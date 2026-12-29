@@ -17,14 +17,14 @@ template <class T, class U> inline bool operator==(const GA_006ACBB0<T>&, const 
 template <class T, class U> inline bool operator!=(const GA_006ACBB0<T>&, const GA_006ACBB0<U>&) { return false; }
 typedef std::list<Obj_006ACBB0*, GA_006ACBB0<Obj_006ACBB0*> > OList_006ACBB0;
 typedef std::vector<bool> BitVec_006ACBB0;
-struct S { virtual void s0_006ACBB0(); virtual void s1(); virtual void s2(); virtual void s3_006ACBB0(); virtual void s4_006ACBB0(); virtual void s5_006ACBB0(); virtual void s6_006ACBB0();
+struct cSC4FirePlaneDispatchSource_006ACBB0 { virtual void s0_006ACBB0(); virtual void s1(); virtual void s2(); virtual void s3_006ACBB0(); virtual void s4_006ACBB0(); virtual void s5_006ACBB0(); virtual void s6_006ACBB0();
   virtual void GetRange_006ACBB0(Obj_006ACBB0* o, int z, unsigned* start, unsigned* len);
   char pad[0x18];
   OList_006ACBB0 list; int f20; unsigned maxBit; void DoOccupantInserted(Obj_006ACBB0* o); };
 void FUN_005fd450_006ACBB0(int d, unsigned id, int* out);
 void FUN_005fe3c0_006ACBB0(int d, unsigned id, unsigned v);
 #pragma code_seg(".text$006ACBB0")
-void S::DoOccupantInserted(Obj_006ACBB0* o)
+void cSC4FirePlaneDispatchSource_006ACBB0::DoOccupantInserted(Obj_006ACBB0* o)
 {
     if (o->GetType() == 0x278128a0)
     {

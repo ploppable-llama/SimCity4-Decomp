@@ -264,7 +264,7 @@ void __fastcall FUN_007a9c20(int param_1, int _edx, undefined4 param_2, undefine
 undefined4 __fastcall GZPaint_007A9D60(int param_1);
 float10  FUN_007aa0e0(double param_1);
 undefined4 __fastcall FUN_007aa2a0(int *param_1, int _edx, int param_2, undefined4 *param_3);
-undefined4 __fastcall FUN_007aa640(int *param_1, int _edx, int param_2, int *param_3);
+undefined4 __fastcall QueryInterface_007AA640(int *param_1, int _edx, int param_2, int *param_3);
 void  FUN_007aa6a0(int *param_1);
 void  FUN_007aaaf0();
 void  FUN_007aab00();
@@ -273,13 +273,13 @@ undefined4 * __fastcall FUN_007aace0(undefined4 *param_1, int _edx, int param_2,
 undefined4 * __fastcall FUN_007aad30(undefined4 *param_1, int _edx, byte param_2);
 undefined4 * __fastcall FUN_007aae10(undefined4 *param_1);
 uint __fastcall FUN_007aaf20(int param_1, int _edx, float param_2, float param_3);
-undefined4 __fastcall FUN_007ab130(int *param_1);
+undefined4 __fastcall GZPaint_007AB130(int *param_1);
 void __fastcall FUN_007ab520(int param_1);
 undefined4 __fastcall FUN_007ab5c0(undefined4 param_1, int _edx, byte param_2);
 void __fastcall FUN_007ab5e0(undefined4 *param_1);
 undefined4 * __fastcall FUN_007ab600(undefined4 *param_1, int _edx, byte param_2);
 undefined4 __fastcall FUN_007ab630(int param_1);
-undefined4 __fastcall FUN_007ab760(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
+undefined4 __fastcall GZOnMouseMove_007AB760(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
 void  FUN_007abb00(undefined4 param_1);
 uint FUN_004495c0();
 uint FUN_004f20a0();

@@ -1,5 +1,5 @@
 struct G136E_00659410 { int a, b, c; };
-struct G136C_00659410 {
+struct cSC4UndergroundNetworkTool_00659410 {
     char pad_0xad[0x98];
     G136E_00659410* b0;
     G136E_00659410* e0;
@@ -8,7 +8,7 @@ struct G136C_00659410 {
     void PropagateSolvedCellsForSmoothing();
 };
 #pragma code_seg(".text$00659410")
-void G136C_00659410::PropagateSolvedCellsForSmoothing()
+void cSC4UndergroundNetworkTool_00659410::PropagateSolvedCellsForSmoothing()
 {
     int n = e0 - b0;
     for (int i = 0; i < n; i++)

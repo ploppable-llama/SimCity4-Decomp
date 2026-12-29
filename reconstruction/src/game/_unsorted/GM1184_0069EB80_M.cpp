@@ -285,7 +285,7 @@ undefined4 * __fastcall FUN_0069e3f0(undefined4 *arg1, int _edx, undefined4 *arg
 undefined4 * __fastcall FUN_0069e440(undefined4 *arg1, int _edx, undefined4 *arg2, undefined1 *arg3);
 void __fastcall FUN_0069e490(int arg1);
 void __fastcall FUN_0069e500(undefined4 *arg1);
-bool  FUN_0069e5b0(...);
+bool  IsBuildingExcluded_0069E5B0(...);
 undefined4 * __fastcall FUN_0069e670(undefined4 *arg1);
 undefined4 * __fastcall FUN_0069e720(int arg1, int _edx, uint *arg2);
 undefined4  FUN_0069e800(...);

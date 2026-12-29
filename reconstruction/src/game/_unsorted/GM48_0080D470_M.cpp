@@ -10,10 +10,10 @@ struct O_0080D470 {
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
     virtual void s18(); virtual void s19();
     virtual R_0080D470 *V50(int a);
-    bool M(int a);
+    bool IsOrdinanceOn(int a);
 };
 #pragma code_seg(".text$0080D470")
-bool O_0080D470::M(int a)
+bool O_0080D470::IsOrdinanceOn(int a)
 {
     R_0080D470 *r = V50(a);
     return r && r->V48();

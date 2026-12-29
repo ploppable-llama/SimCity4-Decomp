@@ -3172,9 +3172,9 @@ void G19Vec_0049FC30_00411840::PB_0049FC30(unsigned** v_0049FC30) {
 }
 
 
-struct G22Q_004A44E0_00411840 { virtual void s0_004A44E0(); virtual void AddRef_004A44E0(); bool QI_004A44E0(unsigned id_004A44E0, void **out_004A44E0); };
+struct G22Q_004A44E0_00411840 { virtual void s0_004A44E0(); virtual void AddRef_004A44E0(); bool QueryInterface(unsigned id_004A44E0, void **out_004A44E0); };
 #pragma code_seg(".text$004A44E0")
-bool G22Q_004A44E0_00411840::QI_004A44E0(unsigned id_004A44E0, void **out_004A44E0)
+bool G22Q_004A44E0_00411840::QueryInterface(unsigned id_004A44E0, void **out_004A44E0)
 {
     switch (id_004A44E0) {
     case 1:

@@ -173,10 +173,10 @@ void *__cdecl G204_New_009133DA(unsigned n);
 extern G204_L_007E6500 *DAT_00b43ccc;
 struct G204_B_007E6500 {
     char pad_0xad[0x324]; int lvl;
-    void Set(int *p);
+    void SetCurrentViewLevelInfo(int *p);
 };
 #pragma code_seg(".text$007E6500")
-void G204_B_007E6500::Set(int *p)
+void G204_B_007E6500::SetCurrentViewLevelInfo(int *p)
 {
     int nw;
     int cur = lvl;

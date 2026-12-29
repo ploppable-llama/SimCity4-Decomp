@@ -39,10 +39,10 @@ struct cKeysF83
 {
 	char pad_0xad[0x24];
 	sNodeF83 *header;      // +0x24
-	void CollectKeys(UVecF83 *out);   // 0x0092AAD8
+	void EnumerateCommands(UVecF83 *out);   // 0x0092AAD8
 };
 #pragma code_seg(".text$0092AAD8")
-void cKeysF83::CollectKeys(UVecF83 *out)
+void cKeysF83::EnumerateCommands(UVecF83 *out)
 {
 	sNodeF83 *e = header;
 	for (sNodeF83 *n = e->left; n != e; n = TreeNextF83(n))

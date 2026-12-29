@@ -178,10 +178,10 @@ struct G146P_00544580_00544580 {
     virtual void V2c0_00544580();
     char pad_0xad[0x20];
     unsigned char H(int a, int b);
-    unsigned char Tick(int a, int b);
+    unsigned char DoAnimationTick(int a, int b);
 };
 #pragma code_seg(".text$00544580")
-unsigned char G146P_00544580_00544580::Tick(int a, int b)
+unsigned char G146P_00544580_00544580::DoAnimationTick(int a, int b)
 {
     unsigned char flag = Flag(0x20);
     unsigned char r = H(a, b);

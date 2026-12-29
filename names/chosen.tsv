@@ -1030,3 +1030,1146 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-29	009986ED	Obj::f9986ED	Obj::SetSystemBMP	cGZWinCtrlMgr::SetSystemBMP	archive pair	likely	0.969	1.f1a7.2
 2026-12-29	00998842	Obj::f998842	Obj::SetFontMapping	cGZWinCtrlMgr::SetFontMapping	archive pair	likely	0.969	1.f1a7.2
 2026-12-29	009D7D97	cGZWin::Slot054	cGZWin::SetArea	cGZWin::SetArea	one Mac pairing and header	certain	0.989	1.f1a7.2
+2026-12-29	00428C20	FUN_00428c20	Shutdown_00428C20	cSC4MySim::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00437340	Disp437_859::Fn	Disp437_859::EnterUDriveIt	cSC4MySimDispatch::EnterUDriveIt	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00439380	G60_00439380_00439380::M	G60_00439380_00439380::OnKeyDown	cSC4MySimInputControlDispatch::OnKeyDown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0043D170	C_0043D170::M	C_0043D170::Init	cSC4MyStreetSim::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0043D520	G185_0043D520_F	CreateMyStreetSimTool_0043D520	cSC4MyStreetSim::CreateMyStreetSimTool	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00441090	d26G_00441090	GetCause_00441090	cSC4DisasterInstanceFire::GetCause	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00442340	T_442_00442340::FUN_00442340	T_442_00442340::HandleCatalogView	cSC4TutorialUIWinProc::HandleCatalogView	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00447F70	G44H::F	G44H::StepAnimationSystem	cSC4AnimationTickManager::StepAnimationSystem	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00447FD0	G110_00447FD0::M	G110_00447FD0::SetNewPriority	cSC4AnimationTickManager::SetNewPriority	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00448170	G120_00448170_00448170::M	G120_00448170_00448170::FindTickableObject	cSC4AnimationTickManager::FindTickableObject	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004487F0	Am_004487F0::FUN_004487F0	Am_004487F0::DoAnimationTick	cSC4AnimationTickManager::DoAnimationTick	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00454370	G66N_0_00454370::F	G66N_0_00454370::RequestNewCity	cSC4App::RequestNewCity	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00454DA0	T_00454DA0::F	T_00454DA0::SaveCity	cSC4App::SaveCity	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004559E0	H4559_004559E0::F	H4559_004559E0::DoMessage	cSC4App::DoMessage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0045EF50	G397b_0045EF50_0045EF50::F	G397b_0045EF50_0045EF50::GetAverageValueInCellRect	cSC4SimGrid::GetAverageValueInCellRect	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0045F130	T0045F130_0045F130::S	T0045F130_0045F130::Write	cSC4SimGrid::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0045F210	FUN_0045f210	GetTractValue_0045F210	cSC4SimGrid::GetTractValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00464050	G201T_00464050::F	G201T_00464050::SetTractSize	cSC4SimGrid::SetTractSize	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00466730	OF::F	OF::IsOccupantIncluded	cSC4DemolitionOccupantFilter::IsOccupantIncluded	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00469680	C469_00469680::F	C469_00469680::CanDispatch	cSC4DispatchManager::CanDispatch	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0046F780	G98_0046F780	IsExpansionPackInstalled_0046F780	cSC4FeatureManager::IsExpansionPackInstalled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00470130	FUN_00470130	Write_00470130	cSC4FireOccupant::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00470210	G38H::M	G38H::GetPosition	cSC4FireOccupant::GetPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00489720	FUN_00489720	GetLotConfigurationMap_00489720	cSC4LotConfigurationManager::GetLotConfigurationMap	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00489730	FUN_00489730	GetLotConfigurationFamilyIDSet_00489730	cSC4LotConfigurationManager::GetLotConfigurationFamilyIDSet	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004897F0	G143_004897F0::F	G143_004897F0::Shutdown	cSC4LotConfigurationManager::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00489B40	M489_00489B40::FUN_00489b40	M489_00489B40::LotConfigurationHasBuildingType	cSC4LotConfigurationManager::LotConfigurationHasBuildingType	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00489F50	FUN_00489f50_00489F50	GetMaxFootprintForPropFamilies_00489F50	cSC4LotConfigurationManager::GetMaxFootprintForPropFamilies	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0048A2D0	G129_Cls_0048A2D0::F	G129_Cls_0048A2D0::RemoveLotConfiguration	cSC4LotConfigurationManager::RemoveLotConfiguration	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0048A320	F0048A320	GetLotConfiguration_0048A320	cSC4LotConfigurationManager::GetLotConfiguration	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0048B860	FUN_0048b860_0048B860	GetMaxFootprintForFloraFamilies_0048B860	cSC4LotConfigurationManager::GetMaxFootprintForFloraFamilies	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0048EF60	FUN_0048ef60	Write_0048EF60	cSC4ModelMaker::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0049C790	G40W::M	G40W::OnKeyDown	cSC4ObliterateCity::OnKeyDown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0049D990	FUN_0049d990	GetOccupantManagerCellSizes_0049D990	cSC4OccupantManager::GetOccupantManagerCellSizes	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0049ECF0	T11_0049ECF0::F	T11_0049ECF0::Write	cSC4OccupantManager::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A2120	G59A_004A2120::F004A2120	G59A_004A2120::AddStreetProp	cSC4PropManager::AddStreetProp	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A2370	G220_S_004A2370::F	G220_S_004A2370::Shutdown	cSC4PropManager::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A2430	G46R_004A2430::Fn	G46R_004A2430::Write	cSC4PropManager::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A2670	G60_004A2670::M	G60_004A2670::AddLotProp	cSC4PropManager::AddLotProp	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A27C0	T_4A27_004A27C0::F	T_4A27_004A27C0::RemoveBuildingProp	cSC4PropManager::RemoveBuildingProp	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A2DD0	G47_004A2DD0::F	G47_004A2DD0::IsPropTypeValid	cSC4PropManager::IsPropTypeValid	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A2E90	F697EF0_004A2E90	GetPropTypesByFamily_004A2E90	cSC4PropManager::GetPropTypesByFamily	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A2F80	F_004A2F80_004A2F80	IsPropInFamily_004A2F80	cSC4PropManager::IsPropInFamily	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A2FF0	F004A2FF0	GetPropProfilePtr_004A2FF0	cSC4PropManager::GetPropProfilePtr	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A3750	G51A_X::F	G51A_X::GetPropProfile	cSC4PropManager::GetPropProfile	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A3770	G230K_X_004A3770::Fn_004A3770	G230K_X_004A3770::GetBuildingProps	cSC4PropManager::GetBuildingProps	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A3A50	G154_Cls_004A3A50::M	G154_Cls_004A3A50::RemoveLotProps	cSC4PropManager::RemoveLotProps	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A7660	FUN_004a7660	GetIncome_004A7660	cSC4RegionalCity::GetIncome	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A76E0	FUN_004a76e0	IsTutorial_004A76E0	cSC4RegionalCity::IsTutorial	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A7830	G175_T_004A7830::F	G175_T_004A7830::Init	cSC4RegionalCity::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A78A0	FUN_004a78a0	SetupPreferences_004A78A0	cSC4RegionalCity::SetupPreferences	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A9860	G62j_004A9860::Fn	G62j_004A9860::ExtrapolateGrowth	cSC4RegionalCity::ExtrapolateGrowth	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A9EE0	gm54O004A9EE0_004A9EE0::F004A9EE0	gm54O004A9EE0_004A9EE0::GetExported	cSC4RegionalCity::GetExported	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A9F00	C_004A9F00::M	C_004A9F00::SetExported	cSC4RegionalCity::SetExported	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A9F40	GM55B_004A9F40::f	GM55B_004A9F40::GetImported	cSC4RegionalCity::GetImported	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A9FA0	G56B_004A9FA0::F004A9FA0	G56B_004A9FA0::GetProduced	cSC4RegionalCity::GetProduced	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004A9FC0	G47_004A9FC0::F	G47_004A9FC0::SetProduced	cSC4RegionalCity::SetProduced	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004AA000	G57_004AA000::W004AA000	G57_004AA000::GetDemanded	cSC4RegionalCity::GetDemanded	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004AA020	C_004AA020::M	C_004AA020::SetDemanded	cSC4RegionalCity::SetDemanded	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004AA0C0	G39P::F	G39P::GetLocalDeals	cSC4RegionalCity::GetLocalDeals	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABA70	FUN_004aba70	GetPosition_004ABA70	cSC4RegionalCity::GetPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABA90	FUN_004aba90	GetCitySize_004ABA90	cSC4RegionalCity::GetCitySize	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABAB0	FUN_004abab0	SetCitySize_004ABAB0	cSC4RegionalCity::SetCitySize	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABB10	G27C::g	G27C::GetLastLanguageAndCountry	cSC4RegionalCity::GetLastLanguageAndCountry	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABB50	G27C_004abb50::f	G27C_004abb50::SetCitySaveFilePath	cSC4RegionalCity::SetCitySaveFilePath	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABB80	G25A_004abb80::F	G25A_004abb80::SetCityName	cSC4RegionalCity::SetCityName	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABB90	G51S_004ABB90::F	G51S_004ABB90::GetMayorName	cSC4RegionalCity::GetMayorName	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABBC0	G49B_004ABB30::M004ABBC0	G49B_004ABB30::GetUtilityAdvisorName	cSC4RegionalCity::GetUtilityAdvisorName	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABBE0	G27C_004abbe0::f	G27C_004abbe0::SetUtilityAdvisorName	cSC4RegionalCity::SetUtilityAdvisorName	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABBF0	G50_004ABBF0::F	G50_004ABBF0::GetCityDescription	cSC4RegionalCity::GetCityDescription	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABC60	FUN_004abc60	GetWorldPosition_004ABC60	cSC4RegionalCity::GetWorldPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ABCA0	d26F_004ABCA0	GetWorldBaseElevation_004ABCA0	cSC4RegionalCity::GetWorldBaseElevation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004ADAE0	FUN_004adae0_004ADAE0	GetBoundingBox_004ADAE0	cSC4ToxicOccupant::GetBoundingBox	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004AE000	F004AE000	IsIntersection_004AE000	cSC4TrafficNetworkMap::IsIntersection	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004AE0C0	G59J_004AE0C0::F004AE0C0	G59J_004AE0C0::SafeGetTileInfoAtCell	cSC4TrafficNetworkMap::SafeGetTileInfoAtCell	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004AE0F0	M_G4AE_004AE0F0::F	M_G4AE_004AE0F0::GetTileInfoByNetwork	cSC4TrafficNetworkMap::GetTileInfoByNetwork	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004B06F0	Grid_004B06F0::Fn	Grid_004B06F0::CheckIntersection	cSC4TrafficNetworkMap::CheckIntersection	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004B0840	Own_4B_004B0840::FUN_004b0840	Own_4B_004B0840::UnmarkTrainInCell	cSC4TrafficNetworkMap::UnmarkTrainInCell	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004B3AC0	A4B3AC0::G	A4B3AC0::GetTileInfoAtCell	cSC4TrafficNetworkMap::GetTileInfoAtCell	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004B4000	S_4B4000::FUN_004b4000	S_4B4000::Shutdown	cSC4TrafficNetworkMap::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004B8720	G167V_4B8720_004B8720::F	G167V_4B8720_004B8720::OnMouseDownL	cSC4ViewInputControlCitySituations::OnMouseDownL	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004D8830	S_004D8830_004D8830::F	S_004D8830_004D8830::OnCharacter	cSC4ViewInputControlSignTool::OnCharacter	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004DC230	G143_004DC230::F	G143_004DC230::Shutdown	cSC4ZoneManager::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004DC340	FUN_004dc340_004DC340	GetTextureForZone_004DC340	cSC4ZoneManager::GetTextureForZone	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004DCD10	d26G_004DCD10	GetZoneDisplayAlpha_004DCD10	cSC4ZoneManager::GetZoneDisplayAlpha	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004E15A0	F004E15A0_004E15A0	SetParamThrottle_004E15A0	cSC4AudioAEMSEventSystem::SetParamThrottle	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004E1610	F004E1610_004E1610	SetParamWobble_004E1610	cSC4AudioAEMSEventSystem::SetParamWobble	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004E18B0	FUN_004e18b0_004E18B0	UnloadSoundBank_004E18B0	cSC4AudioAEMSEventSystem::UnloadSoundBank	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004E1E10	Sub15_004E1E10::F	Sub15_004E1E10::LoadSoundBank	cSC4AudioAEMSEventSystem::LoadSoundBank	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004EA510	FUN_004ea510	GetServiceTickPriority_004EA510	cIGZSystemService::GetServiceTickPriority	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004F0440	G1329X_004F0440_004F0440::F	G1329X_004F0440_004F0440::IsOccupantIncluded	cSC4AudioEventHandlerDisasterFire::IsOccupantIncluded	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004F6240	d26G_004F6240	IsServiceRunning_004F6240	cSC4AudioScapeManager::IsServiceRunning	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004FAAF0	X_4FA::Fn	X_4FA::Dispatch	cSC4AircraftManager::Dispatch	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004FB5B0	FUN_004fb5b0	Write_004FB5B0	cSC4AircraftManager::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	004FD2C0	FUN_004fd2c0	Shutdown_004FD2C0	cSC4Airplane::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00505060	d26C_00505060	GetGZCLSID_00505060	cSC4Ambulance::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00505580	FUN_00505580	GetBoundingBox_00505580	cSC4Automaton::GetBoundingBox	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00505860	G33E::Z	G33E::HandleDispatched	cSC4Automaton::HandleDispatched	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0050C6A0	S842c_0050C6A0::F	S842c_0050C6A0::HandleNewBuilding	cSC4AutomataManager::HandleNewBuilding	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0050EC10	FUN_0050ec10	RegisterInGameDataRegistry_0050EC10	cSC4Automaton::RegisterInGameDataRegistry	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00514CA0	C111_00514CA0::Go	C111_00514CA0::AddControllerFromTemplateName	cSC4AutomataControllerManager::AddControllerFromTemplateName	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00516800	G110_00516800::M	G110_00516800::ReleaseControllerList	cSC4AutomataControllerManager::ReleaseControllerList	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00517000	FUN_00517000	Shutdown_00517000	cSC4AutomataGenerator::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00518220	d26C_00518220	GetControllerType_00518220	cSC4AutomataAttractor::GetControllerType	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00518310	G31Y::F518310	G31Y::GetRadius	cSC4AutomataGenerator::GetRadius	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00518A00	G38U::M	G38U::SetAutomataGroups	cSC4AutomataAttractor::SetAutomataGroups	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0051A300	d26C_0051A300	GetGZCLSID_0051A300	cSC4AutomataControllerManager::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0051A520	gm54A0051A520_0051A520::F0051A520	gm54A0051A520_0051A520::RemoveControllers	cSC4AutomataControllerManager::RemoveControllers	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0051B1C0	B51B1C0::R	B51B1C0::Release	cSC4AutomataControllerManager::Release	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0051C030	G110_0051C030_0051C030::M	G110_0051C030_0051C030::HandleExitState	cSC4AutomataAttractor::HandleExitState	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0051CF90	G56C_0051CF90::F0051CF90	G56C_0051CF90::GetControllerTemplate	cSC4AutomataScriptSystem::GetControllerTemplate	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00520050	d26C_00520050	GetGZCLSID_00520050	cSC4AutomataScriptSystem::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00520070	d26L_00520070	GetControllerTemplateMap_00520070	cSC4AutomataScriptSystem::GetControllerTemplateMap	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005200A0	d26L_005200A0	GetSpecialFilterOccupantGroups_005200A0	cSC4AutomataScriptSystem::GetSpecialFilterOccupantGroups	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005200B0	d26L_005200B0	GetTrackBuildingGroups_005200B0	cSC4AutomataScriptSystem::GetTrackBuildingGroups	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005208A0	G143Tgt_005208A0::M	G143Tgt_005208A0::Shutdown	cSC4AutomataScriptSystem::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005274E0	d26C_005274E0	GetGZCLSID_005274E0	cSC4CitySituationManager::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00529010	G220_T_00529010_00529010::F	G220_T_00529010_00529010::Read	cSC4CitySituationManager::Read	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00532240	d26C_00532240	GetGZCLSID_00532240	cSC4Vehicle::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005329B0	Veh9B0_005329B0::F	Veh9B0_005329B0::HandleDispatched	cSC4EmergencyVehicle::HandleDispatched	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005338E0	d26C_005338E0	GetGZCLSID_005338E0	cSC4FireTruck::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0053C830	d26C_0053C830	GetGZCLSID_0053C830	cSC4Helicopter::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00544280	d26C_00544280	GetGZCLSID_00544280	cSC4PatrolCar::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00544410	G47E_00544410::F	G47E_00544410::HandleTuningParametersChanged	cSC4PedestrianManager::HandleTuningParametersChanged	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005444F0	G52_005444F0::Go	G52_005444F0::Init	cSC4Pedestrian::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00545450	G197Sec_00545450::F	G197Sec_00545450::DoMessage	cSC4PedestrianManager::DoMessage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00547880	d26C_00547880	GetGZCLSID_00547880	cSC4RiotPolice::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005563C0	C56_005563C0::F	C56_005563C0::Shutdown	cSC4TrailerVehicle::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00556E50	d26C_00556E50	GetGZCLSID_00556E50	cSC4TrailerVehicle::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005572D0	S_5572D0_005572D0::F	S_5572D0_005572D0::DoCollideTick	cSC4TrainCar::DoCollideTick	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0055B390	d26C_0055B390	GetGZCLSID_0055B390	cSC4Train::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0055DF50	A_DF5_0055DF50::F	A_DF5_0055DF50::GetSpeedModifier	cSC4Vehicle::GetSpeedModifier	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00566C60	G167D_566C60_00566C60::F	G167D_566C60_00566C60::OnKeyDown	cSC4ViewInputControlPlayerDrive::OnKeyDown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0056DC60	d26C_0056DC60	GetGZCLSID_0056DC60	cSC4Watercraft::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00576E50	d26C_00576E50	GetID_00576E50	cSC4DisasterManagerEffect::GetID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00576F60	G56C_00576F60::F00576F60	G56C_00576F60::GetLocation	cSC4DisasterInstanceEarthquake::GetLocation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00577D30	G162X_00577D30::F	G162X_00577D30::UnregisterDisasterLocations	cSC4DisasterLayer::UnregisterDisasterLocations	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00577DE0	G172H_00577DE0::F	G172H_00577DE0::UnregisterDisasterLocationByOccupant	cSC4DisasterLayer::UnregisterDisasterLocationByOccupant	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00578FC0	S578_00578FC0::F	S578_00578FC0::DisasterHasBegun	cSC4DisasterLayer::DisasterHasBegun	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005790C0	G61Q_005790C0::M_005790C0	G61Q_005790C0::QueryInterface	cSC4DisasterManagerFire::QueryInterface	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00579150	G57_00579150::W00579150	G57_00579150::AttemptDisasterStart	cSC4DisasterManagerFire::AttemptDisasterStart	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005793E0	F005793E0	GetManager_005793E0	cSC4DisasterInstanceFire::GetManager	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0057B850	G272S_0057B850::F	G272S_0057B850::SetCause	cSC4DisasterManagerFire::SetCause	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0057B8C0	G218S_0057B8C0::F	G218S_0057B8C0::GetCause	cSC4DisasterManagerFire::GetCause	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0057C020	d26C_0057C020	GetID_0057C020	cSC4DisasterManagerPipeBurst::GetID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0057C160	G61H_0057C160::M_0057C160	G61H_0057C160::Shutdown	cSC4DisasterManagerPipeBurst::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0057EAF0	d26C_0057EAF0	GetID_0057EAF0	cSC4DisasterManagerToxic::GetID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0057F310	G61Q2_0057F310::M_0057F310	G61Q2_0057F310::QueryInterface	cSC4DisasterManagerVolcano::QueryInterface	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00580B00	G144_00580B00::F	G144_00580B00::OnMouseExit	cSC4ViewInputControlTorch::OnMouseExit	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00581530	G57_00581530::W00581530	G57_00581530::Stop	cSC4BrushEffect::Stop	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00582040	G63O_00582040::F	G63O_00582040::SetVoidParams	cSC4DecalEffect::SetVoidParams	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00582F00	C10_00582F00::F	C10_00582F00::SetFloatParams	cSC4DecalEffect::SetFloatParams	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00588E50	G156T_00588E50::F	G156T_00588E50::GetDynamicParticleDescription	cSC4EffectsCollection::GetDynamicParticleDescription	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0058BF30	S_0058BF30_0058BF30::F	S_0058BF30_0058BF30::AddDecalDescription	cSC4EffectsCollection::AddDecalDescription	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0058D840	G40C_0058d840::M	G40C_0058d840::AddRef	cSC4EffectsManager::AddRef	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0058FD40	FUN_0058fd40	GetEffectMaps_0058FD40	cSC4EffectsManager::GetEffectMaps	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0058FD50	FUN_0058fd50	GetTallestBuildingAltitude_0058FD50	cSC4EffectsManager::GetTallestBuildingAltitude	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005A3C30	G154_Cls_005A3C30::F	G154_Cls_005A3C30::CreateInstance	cSC4EffectsResourceFactory::CreateInstance	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005A6200	F5A6200	DestroyParticle_005A6200	cSC4GeometrySourcedParticlesEffect::DestroyParticle	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005AC040	C_005AC040::f_005AC040	C_005AC040::SetVoidParams	cSC4ModelBasedParticlesEffect::SetVoidParams	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005AC140	G39P::F	G39P::Shutdown	cSC4ModelBasedParticlesEffect::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005B21E0	G50_005B21E0::F	G50_005B21E0::Stop	cSC4ParticlesEffect::Stop	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005B3820	C5B_005B3820::F	C5B_005B3820::SetModel	cSC4ParticlesEffect::SetModel	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005B9CC0	A5B9CC0::F	A5B9CC0::Shutdown	cSCParticleSimulatorBase::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005B9CF0	FUN_005b9cf0	Start_005B9CF0	cSCParticleSimulatorBase::Start	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005B9D20	FUN_005b9d20	IsStarted_005B9D20	cSCParticleSimulatorBase::IsStarted	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005B9DD0	G43X::M	G43X::FinalRelease	cSCParticleSimulatorBase::FinalRelease	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005B9F80	FUN_005b9f80	AddParticle_005B9F80	cSCParticleSimulatorBase::AddParticle	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005CA7D0	G50_005CA7D0::F	G50_005CA7D0::GetPosition	cSC4ConstructionOccupant::GetPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005CA820	FUN_005ca820	GetBoundingBox_005CA820	cSC4ConstructionOccupant::GetBoundingBox	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D15E0	S111_005D15E0::Go	S111_005D15E0::GetGZSerializable	cSC4DBSegmentIStream::GetGZSerializable	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D1930	G247_005D1930::Fn	G247_005D1930::GetSint8	cSC4DBSegmentIStream::GetSint8	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D1AE0	G247_005D1AE0::Fn	G247_005D1AE0::GetFloat64	cSC4DBSegmentIStream::GetFloat64	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D1C30	FUN_005d1c30	IsOpen_005D1C30	cSC4DBSegmentIStream::IsOpen	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D4B90	G214_C_005D4B90::F	G214_C_005D4B90::SimulationBegin	cSC4Demand::SimulationBegin	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D4C40	FUN_005d4c40	QuerySupplyValue_005D4C40	cSC4Demand::QuerySupplyValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D4C50	FUN_005d4c50	QueryDemandValue_005D4C50	cSC4Demand::QueryDemandValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D4C60	FUN_005d4c60	AddToSupplyValue_005D4C60	cSC4Demand::AddToSupplyValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D4C70	FUN_005d4c70	AddToDemandValue_005D4C70	cSC4Demand::AddToDemandValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D4CA0	FUN_005d4ca0	SetActiveDemandMax_005D4CA0	cSC4Demand::SetActiveDemandMax	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D4CF0	G136C_005D4CF0::F	G136C_005D4CF0::EndOfCycle	cSC4Demand::EndOfCycle	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D4E60	FUN_005d4e60	CalculateActiveDemand_005D4E60	cSC4Demand::CalculateActiveDemand	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D7E20	C_5D7E::F	C_5D7E::OnTick	cSC4GlyphTextureManager::OnTick	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005D9120	GM_005D9120::FUN_005d9120	GM_005D9120::GetGlyphTexture	cSC4GlyphTextureManager::GetGlyphTexture	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005DED20	C_005DED20::M	C_005DED20::GetPosition	cSC4LotBaseTextureOccupant::GetPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005DEE00	G62P_005DEE00::Fn	G62P_005DEE00::UnloadModels	cSC4LotBaseTextureOccupant::UnloadModels	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E0630	FUN_005e0630	GetUsage_005E0630	cSC4LotBaseTextureOccupant::GetUsage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E2C10	FUN_005e2c10	SetPosition_005E2C10	cSC4LotRetainingWallOccupant::SetPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E8320	Slf_005E8320::FUN_005e8320	Slf_005E8320::InitEffectsList	cSC4ModelRegEffects::InitEffectsList	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E8AE0	FUN_005e8ae0	CanRemove_005E8AE0	cSC4Occupant::CanRemove	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E8BC0	FUN_005e8bc0	IsFlagSet_005E8BC0	cSC4Occupant::IsFlagSet	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E8BF0	G42B::F	G42B::GetOccupantManagerBBox	cSC4Occupant::GetOccupantManagerBBox	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E8C20	FUN_005e8c20	SetOccupantManagerBBox_005E8C20	cSC4Occupant::SetOccupantManagerBBox	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E8E20	Q5E8E20_005E8E20::F	Q5E8E20_005E8E20::GetBoundingCityCells	cSC4Occupant::GetBoundingCityCells	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E9740	FUN_005e9740	IsOccupantTypeIncluded_005E9740	cSC4OccupantTypeFilter::IsOccupantTypeIncluded	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E9BD0	G159_F_005E9BD0::F	G159_F_005E9BD0::IsOccupantIncluded	cSC4NetworkOccupantFilter::IsOccupantIncluded	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005E9E60	G104F_005E9E60::F	G104F_005E9E60::Write	cSC4ViewLevelOccupantFilter::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005EBBF0	FUN_005ebbf0	GetModelCount_005EBBF0	cSC43DPlaceableObject::GetModelCount	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005EE790	G110_005EE790::M	G110_005EE790::Shutdown	cSC4PropOccupantVisualEffect::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F08C0	FUN_005f08c0	GetBoundingBox_005F08C0	cSC4PylonOccupant::GetBoundingBox	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F0900	G63O_005F0900::F	G63O_005F0900::SetBitmapInfo	cSC4PylonOccupant::SetBitmapInfo	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F0CA0	FUN_005f0ca0	SetUIState_005F0CA0	cSC4PylonOccupant::SetUIState	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F0D00	FUN_005f0d00	SetDispatchType_005F0D00	cSC4PylonOccupant::SetDispatchType	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F0F00	G109C_005F0F00::F	G109C_005F0F00::GetPosition	cSC4PylonOccupant::GetPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F1A20	FUN_005f1a20	SetCallNumber_005F1A20	cSC4PylonOccupant::SetCallNumber	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F1A60	FUN_005f1a60	GetDragState_005F1A60	cSC4PylonOccupant::GetDragState	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F5080	G129_C_005F5080::F	G129_C_005F5080::Write	cSC4SignpostOccupant::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F5920	G49B_005F5920::M	G49B_005F5920::GetText	cSC4SignpostOccupant::GetText	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F7B50	G198_005F7B50::F	G198_005F7B50::SetTextColor	cSC4TextDecalOccupant::SetTextColor	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F7D60	FUN_005f7d60	SetOrientation_005F7D60	cSC4TextDecalOccupant::SetOrientation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F7DB0	G143_005F7DB0::F	G143_005F7DB0::Write	cSC4TextDecalOccupant::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005F8410	G50_005F8410::F	G50_005F8410::GetText	cSC4TextDecalOccupant::GetText	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	005FFED0	FUN_005ffed0	GetHTMLCleanMode_005FFED0	cSCStringDetokenizer::GetHTMLCleanMode	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00600410	G114R_00600410::M	G114R_00600410::AddUnknownTokenReplacementMethod	cSCStringDetokenizer::AddUnknownTokenReplacementMethod	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0060D030	FUN_0060d030	GetZoneTypeForNetwork_0060D030	cSC4NetworkLotManager::GetZoneTypeForNetwork	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0061D040	FUN_0061d040	IsSupportPylonPresent_0061D040	cSC4NetworkOccupantWithPreBuiltModel::IsSupportPylonPresent	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0062C900	G33D::Z	G33D::UpdateOnZoneChange	cSC4NetworkTool::UpdateOnZoneChange	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00647170	C70_00652AA0_00647170_005E06D0::M_00647170	C70_00652AA0_00647170_005E06D0::QueryInterface	cSC4NetworkTunnelOccupant::QueryInterface	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006471C0	G52_006471C0::Go	G52_006471C0::Init	cSC4NetworkTunnelOccupant::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00648470	G31C::F	G31C::IsPlaced	cSC4UndergroundOccupant::IsPlaced	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006484C0	FUN_006484c0	GetModelInstanceOffset_006484C0	cSC4PipeOccupant::GetModelInstanceOffset	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00648BF0	G45P1::F	G45P1::Init	cSC4PipeOccupant::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006491E0	G39P::F	G39P::SetHighlight	cSC4PowerPoleOccupant::SetHighlight	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00649210	FUN_00649210	GetCell_00649210	cSC4PowerPoleOccupant::GetCell	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00649240	FUN_00649240	IsPreview_00649240	cSC4PowerPoleOccupant::IsPreview	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00649270	G56C_00649270::F00649270	G56C_00649270::Shutdown	cSC4PowerLineOccupant::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00649290	FUN_00649290_00649290	GetConnectedPoles_00649290	cSC4PowerLineOccupant::GetConnectedPoles	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00649330	FUN_00649330	GetCell_00649330	cSC4PowerLineOccupant::GetCell	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00649DA0	FUN_00649da0	GetPosition_00649DA0	cSC4PowerPoleOccupant::GetPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0064DD60	FUN_0064dd60_0064DD60	GetCostOfDemolition_0064DD60	cSC4PowerPoleOccupant::GetCostOfDemolition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00652CE0	FUN_00652ce0	GetModelInstanceOffset_00652CE0	cSC4SubwayOccupant::GetModelInstanceOffset	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006537A0	G63O_006537A0::F	G63O_006537A0::Init	cSC4SubwayOccupant::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00657740	T_00657740::F	T_00657740::CreateNetworkOccupant	cSC4UndergroundNetworkTool::CreateNetworkOccupant	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0065A720	FUN_0065a720	GetPosition_0065A720	cSC4UndergroundOccupant::GetPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0065A900	G57_0065A900::W0065A900	G57_0065A900::SetNetworkFlag	cSC4UndergroundOccupant::SetNetworkFlag	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0065ADB0	FUN_0065adb0	SetQuadDraw_0065ADB0	cSC4UndergroundOccupant::SetQuadDraw	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00669250	FUN_00669250	AsIGZWin_00669250	cSCExemplarResourceView::AsIGZWin	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00680910	G36A1_00680910::F	G36A1_00680910::ErrorString	cFileParser::ErrorString	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00680930	H_680930_00680930::F	H_680930_00680930::SetParser	cFileParser::SetParser	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006809C0	FUN_006809c0	NumInputFiles_006809C0	cFileParser::NumInputFiles	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00683260	FUN_00683260	GetGZCLSID_00683260	cSCResKeyTable::GetGZCLSID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00688100	T_00688100::F	T_00688100::GetValue	cSCStringEntryView::GetValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006881D0	S_006881D0::F	S_006881D0::Init	cSCSint64TextEntryView::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006886A0	T::F	T::GetValue_006886A0	cSCUint32TextEntryView::GetValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006889C0	T::F	T::GetValue_006889C0	cSCSint32TextEntryView::GetValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00689020	T::F	T::GetValue_00689020	cSCSint8TextEntryView::GetValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006891D0	S006891D0::F	S006891D0::Init	cSCUint8TextEntryView::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00689360	T::F	T::GetValue_00689360	cSCUint8TextEntryView::GetValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006896A0	T::F	T::GetValue_006896A0	cSCFloat32TextEntryView::GetValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00689940	T9_00689940::F	T9_00689940::GetValue	cSCUint32SpinnerEntryView::GetValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0068BAC0	FUN_0068bac0	GetMayorRating_0068BAC0	cSC4AuraSimulator::GetMayorRating	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0068FD00	FUN_0068fd00	GetSimulatorType_0068FD00	cSC4BudgetSimulator::GetSimulatorType	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0068FD10	FUN_0068fd10	GetTotalFunds_0068FD10	cSC4BudgetSimulator::GetTotalFunds	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0068FD70	G40S::M	G40S::SetTaxRate	cSC4BudgetSimulator::SetTaxRate	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0068FDE0	G104B_0068FDE0::F	G104B_0068FDE0::GetWeightedAssessedTaxValue	cSC4BudgetSimulator::GetWeightedAssessedTaxValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0068FF50	O1330_0068FF50_0068FF50::F	O1330_0068FF50_0068FF50::GetFullCostOfLoan	cSC4BudgetSimulator::GetFullCostOfLoan	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00690990	K690990_00690990::Go	K690990_00690990::GetTotalMonthlyExpense	cSC4BudgetSimulator::GetTotalMonthlyExpense	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00690CB0	FUN_00690cb0	Shutdown_00690CB0	cSC4BudgetSimulator::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006911D0	CopyBudgetItemProperties_006911D0_006911D0	CopyBudgetItemProperties_006911D0	cSC4BudgetSimulator::CopyBudgetItemProperties	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00691880	G170L_B_00691880::F00691880	G170L_B_00691880::GetBudgetItemForPurpose	cSC4BudgetSimulator::GetBudgetItemForPurpose	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006919B0	G197B_006919B0::F	G197B_006919B0::RemoveBudgetItemFromBudget	cSC4BudgetSimulator::RemoveBudgetItemFromBudget	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00694250	FUN_00694250	GetLoanTimeInMonths_00694250	cSC4BudgetSimulator::GetLoanTimeInMonths	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00694280	FUN_00694280	SetTotalMonthlyExpense_00694280	cSC4BudgetSimulator::SetTotalMonthlyExpense	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006942A0	FUN_006942a0	SetTotalYearlyExpense_006942A0	cSC4BudgetSimulator::SetTotalYearlyExpense	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006942E0	FUN_006942e0	SetTotalYearlyIncome_006942E0	cSC4BudgetSimulator::SetTotalYearlyIncome	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00695430	BD842_00695430::F	BD842_00695430::IsSuitableForConstruction	cSC4BuildingDevelopmentSimulator::IsSuitableForConstruction	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00695910	cOwner_00695910::method	cOwner_00695910::GetTotalConstructionResources	cSC4BuildingDevelopmentSimulator::GetTotalConstructionResources	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00695980	G110_00695980::M	G110_00695980::ReleaseConstructionResources	cSC4BuildingDevelopmentSimulator::ReleaseConstructionResources	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00696040	G64_00696040::F	G64_00696040::GetStagePopulationMultiplier	cSC4BuildingDevelopmentSimulator::GetStagePopulationMultiplier	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00698D60	F00698D60	GetDeveloperType_00698D60	cSC4BuildingDevelopmentSimulator::GetDeveloperType	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0069A210	FUN_0069a210	Shutdown_0069A210	cSC4BuildingDevelopmentSimulator::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0069E5B0	C_0069E5B0_00493700::F	C_0069E5B0_00493700::IsBuildingExcluded	cSC4CivicBuildingSimulator::IsBuildingExcluded	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0069E5D0	FUN_0069e5d0	GetLandmarkCount_0069E5D0	cSC4CivicBuildingSimulator::GetLandmarkCount	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0069E9F0	G126T_0069E9F0::Fn_0069E9F0	G126T_0069E9F0::UpdateConditionalBuildingStatus	cSC4CivicBuildingSimulator::UpdateConditionalBuildingStatus	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0069F9A0	G61D_0069F9A0::M_0069F9A0	G61D_0069F9A0::GetVisualsCreated	cSC4CrimeSimulator::GetVisualsCreated	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006A3E60	G213_006A3E60::F	G213_006A3E60::GetJobsBySensus	cSC4DemandSimulator::GetJobsBySensus	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006A5F80	T6A5F80::F	T6A5F80::GetLocalPopulationSummary	cSC4DemandSimulator::GetLocalPopulationSummary	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006AC970	G67_006AC970::F	G67_006AC970::Read	cSC4FirePlaneDispatchSource::Read	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006ACF80	F_006ACF80_006ACF80	IsFireStation_006ACF80	cSC4FireProtectionSimulator::IsFireStation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006AD5B0	G41_006AD5B0	GetDispatchAutomataProperties_006AD5B0	cSC4FireProtectionSimulator::GetDispatchAutomataProperties	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006AE450	FUN_006ae450	GetAverageFlammability_006AE450	cSC4FlammabilitySimulator::GetAverageFlammability	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006AE830	Read_006AE830_006AE830	Read_006AE830	cSC4FlammabilitySimulator::Read	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006AFEE0	FUN_006afee0	Write_006AFEE0	cSC4FloraSimulator::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006AFFE0	FUN_006affe0	Read_006AFFE0	cSC4FloraSimulator::Read	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006B39F0	G144_006B39F0::F	G144_006B39F0::Read	cSC4GrowthDeveloper::Read	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006B8A10	FUN_006b8a10	Shutdown_006B8A10	cSC4IndustrialSimulator::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006B8AA0	F006B8AA0	DoMessage_006B8AA0	cSC4IndustrialSimulator::DoMessage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006BD700	G110_006BD700::M	G110_006BD700::GetLandValueType	cSC4LandValueSimulator::GetLandValueType	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006BDD90	FUN_006bdd90	GetAverageLandValue_006BDD90	cSC4LandValueSimulator::GetAverageLandValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006BDDA0	FUN_006bdda0	GetModeAltitude_006BDDA0	cSC4LandValueSimulator::GetModeAltitude	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C3CF0	G58O_006C3CF0::F	G58O_006C3CF0::GetPositionForBuilding	cSC4LotDeveloper::GetPositionForBuilding	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C3D30	G60_006C3D30	AbandonBuilding_006C3D30	cSC4LotDeveloper::AbandonBuilding	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C3E10	C121_006C3E10::F	C121_006C3E10::GetFoundationByOccupant	cSC4LotDeveloper::GetFoundationByOccupant	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C3E70	G112_006C3E70::F	G112_006C3E70::GetLotFoundation	cSC4LotDeveloper::GetLotFoundation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C3EB0	G114W_006C3EB0::M	G114W_006C3EB0::RemoveLotFoundation	cSC4LotDeveloper::RemoveLotFoundation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C4310	G156_B_006C4310::F	G156_B_006C4310::GetTerrainAltitudeByVertex	cSC4LotDeveloper::GetTerrainAltitudeByVertex	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C44B0	G123_Dev_006C44B0::F	G123_Dev_006C44B0::LevelBorderingVertices	cSC4LotDeveloper::LevelBorderingVertices	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C4590	G199L_006C4590::F	G199L_006C4590::GetOccupantCellCoverage	cSC4LotDeveloper::GetOccupantCellCoverage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C54E0	G145_006C54E0::F	G145_006C54E0::RemoveFoundation	cSC4LotDeveloper::RemoveFoundation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C5590	G198_006C5590::F	G198_006C5590::IsLotObjectFoundationRequired	cSC4LotDeveloper::IsLotObjectFoundationRequired	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C5CC0	G112_006C5CC0::F	G112_006C5CC0::IsLotFlat	cSC4LotDeveloper::IsLotFlat	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C5F20	G112_006C5F20::F	G112_006C5F20::GetLotSlope	cSC4LotDeveloper::GetLotSlope	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C5F50	G110_006C5F50::M	G110_006C5F50::GetOccupantSlope	cSC4LotDeveloper::GetOccupantSlope	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C6230	C16_006C6230::F	C16_006C6230::CreateLotProp	cSC4LotDeveloper::CreateLotProp	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C7320	G104D_006C7320::F	G104D_006C7320::RemoveLotFromItsBusinessUnit	cSC4LotDeveloper::RemoveLotFromItsBusinessUnit	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C9100	C::F006C9100	C::GetFirstBuilding	cSC4LotDeveloper::GetFirstBuilding	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C9480	T13_006C9480::F	T13_006C9480::GetFoundationByStandardCityCell	cSC4LotDeveloper::GetFoundationByStandardCityCell	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006C95E0	S_006C95E0::F	S_006C95E0::GetFoundationByPosition	cSC4LotDeveloper::GetFoundationByPosition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006CB760	S_006CB760_006CB760::F	S_006CB760_006CB760::GetLotConfigurationObjectOccupant	cSC4LotDeveloper::GetLotConfigurationObjectOccupant	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006CB940	G113S_006CB940::M	G113S_006CB940::RemoveBuildingZotProp	cSC4LotDeveloper::RemoveBuildingZotProp	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006CC880	C7::F	C7::UpdateLotElements	cSC4LotDeveloper::UpdateLotElements	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006CE400	FUN_006ce400	Write_006CE400	cSC4NeighborDeal::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006CF180	gm1304_T_6CF180::Fn	gm1304_T_6CF180::GetCityOnOtherSideOfConnection	cSC4NeighborConnection::GetCityOnOtherSideOfConnection	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006CF250	FUN_006cf250	Repair_006CF250	cSC4NeighborConnection::Repair	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006CF780	T_6CF7_006CF780::F	T_6CF7_006CF780::ProposeDeal	cSC4NeighborsSimulator::ProposeDeal	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006CFD70	FUN_006cfd70	MarkDealsDirty_006CFD70	cSC4NeighborsSimulator::MarkDealsDirty	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D0010	G230L_X_006D0010::Fn_006D0010	G230L_X_006D0010::GetConnectionsOfTypeToCity	cSC4NeighborsSimulator::GetConnectionsOfTypeToCity	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D1E00	TS_006D1E00::FUN_006d1e00	TS_006D1E00::GetConnectedCities	cSC4NeighborsSimulator::GetConnectedCities	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D2870	K6D2_T_006D2870::Fn	K6D2_T_006D2870::AddDeal	cSC4NeighborsSimulator::AddDeal	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D4670	G40E::M	G40E::FindDealsAll	cSC4NeighborsSimulator::FindDealsAll	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D46F0	FUN_006d46f0	GetConnectionCell_006D46F0	cSC4NeighborConnection::GetConnectionCell	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D4710	FUN_006d4710	GetRegionCellOnOtherSideOfConnection_006D4710	cSC4NeighborConnection::GetRegionCellOnOtherSideOfConnection	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D4730	G37F1::G	G37F1::GetVisitedThisCycle	cSC4NeighborConnection::GetVisitedThisCycle	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D4740	FUN_006d4740	SetVisitedThisCycle_006D4740	cSC4NeighborConnection::SetVisitedThisCycle	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D4770	FUN_006d4770	SetIsActive_006D4770	cSC4NeighborConnection::SetIsActive	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D5170	G46Y_006D5170::Fn	G46Y_006D5170::Write	cSC4ParkManager::Write	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006D51B0	G41Q::M	G41Q::Read	cSC4ParkManager::Read	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006E01A0	G57_006E01A0::W006E01A0	G57_006E01A0::GetJails	cSC4PoliceSimulator::GetJails	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006E01C0	F_006E01C0_006E01C0	IsPoliceStation_006E01C0	cSC4PoliceSimulator::IsPoliceStation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006E08A0	G61E_006E08A0::M_006E08A0	G61E_006E08A0::GetJailbreakBuildings	cSC4PoliceSimulator::GetJailbreakBuildings	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006E0940	C412k_006E0940::F	C412k_006E0940::GetOccupantCoverage	cSC4PoliceSimulator::GetOccupantCoverage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006E1070	G110_006E1070::M	G110_006E1070::IsInJailbreak	cSC4PoliceSimulator::IsInJailbreak	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006E1A00	Q6E_T_006E1A00::F	Q6E_T_006E1A00::GetStrikingStations	cSC4PoliceSimulator::GetStrikingStations	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006E8FB0	G45E::F	G45E::FinalRelease	cSC4PortDeveloper::FinalRelease	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006F0E10	FUN_006f0e10_006F0E10	GetRequestedShare_006F0E10	cSC4WealthRequester::GetRequestedShare	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006F1080	G97B_006F1080::Rm	G97B_006F1080::RemovePropRequester	cSC4PropDeveloper::RemovePropRequester	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006F1210	G110_006F1210::M	G110_006F1210::ShowSignsAndLabels	cSC4PropDeveloper::ShowSignsAndLabels	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006F2BF0	G58_006F2BF0::F	G58_006F2BF0::ToggleSignsAndLabels	cSC4PropDeveloper::ToggleSignsAndLabels	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006F2C10	FUN_006f2c10	AreSignsAndLabelsVisible_006F2C10	cSC4PropDeveloper::AreSignsAndLabelsVisible	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	006F5A80	G198_006F5A80::F	G198_006F5A80::CanDispatch	cSC4ProtectionSimulator::CanDispatch	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007024A0	F007024A0	GetSimStartDate_007024A0	cSC4Simulator::GetSimStartDate	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00702580	G44Y::F	G44Y::EmergencyResume	cSC4Simulator::EmergencyResume	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007026F0	G50_007026F0::F	G50_007026F0::GetAnimationTimeDilation	cSC4Simulator::GetAnimationTimeDilation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00703D80	G104A_00703D80::Any	G104A_00703D80::IsAnyPaused	cSC4Simulator::IsAnyPaused	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00703FB0	G42W::F	G42W::RemoveAllAgents	cSC4Simulator::RemoveAllAgents	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00707950	W338::Fn	W338::Read	cSC4TractDeveloper::Read	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0070DF90	F0070DF90	GetMaxTripCapacity_0070DF90	cSC4TrafficSimulator::GetMaxTripCapacity	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007143B0	C_714_007143B0::F	C_714_007143B0::GetOccupantCountForAllSubnetworks	cSC4TrafficSimulator::GetOccupantCountForAllSubnetworks	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0071FFB0	FUN_0071ffb0	GetTripScale_0071FFB0	cSC4TrafficSimulator::GetTripScale	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0071FFC0	FUN_0071ffc0	GetTripScaleForDisplay_0071FFC0	cSC4TrafficSimulator::GetTripScaleForDisplay	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0071FFD0	FUN_0071ffd0	GetLastMonthlyIncome_0071FFD0	cSC4TrafficSimulator::GetLastMonthlyIncome	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0071FFF0	FUN_0071fff0	GetFerryTerminalCount_0071FFF0	cSC4TrafficSimulator::GetFerryTerminalCount	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00720000	FUN_00720000	GetTrafficStats_00720000	cSC4TrafficSimulator::GetTrafficStats	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00720010	FUN_00720010	GetDesiredLotInsertionPoint_00720010	cSC4TrafficSimulator::GetDesiredLotInsertionPoint	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00734D00	FUN_00734d00	Release_00734D00	cSTEChangeTerrainUI::Release	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0073D200	FUN_0073d200	GetWaterDepthAtVertex_0073D200	cSTESurfaceWater::GetWaterDepthAtVertex	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0073D210	G214_W_0073D210::F	G214_W_0073D210::GetWaterDepthForCell	cSTESurfaceWater::GetWaterDepthForCell	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0073D4F0	W_d4f0_0073D4F0::F	W_d4f0_0073D4F0::AltitudeAtWhichFloodingWillOccur	cSTESurfaceWater::AltitudeAtWhichFloodingWillOccur	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00741180	G60_00741180::M	G60_00741180::FlipInternalTriangulation	cSTETerrain::FlipInternalTriangulation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007411F0	G59V_007411F0::F007411F0	G59V_007411F0::FlipExternalTriangulation	cSTETerrain::FlipExternalTriangulation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00741420	G226_Ter741420_00741420::F_00741420	G226_Ter741420_00741420::GetAltitudeAtNearestGrid	cSTETerrain::GetAltitudeAtNearestGrid	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007415D0	G98_007415D0	GetBrushExemplarID_007415D0	cSTETerrain::GetBrushExemplarID	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007415F0	FUN_007415f0_007415F0	GetCellCornerAltitudes_007415F0	cSTETerrain::GetCellCornerAltitudes	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00741750	FUN_00741750	GetPlumbingInfoDisplayState_00741750	cSTETerrain::GetPlumbingInfoDisplayState	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007417D0	FUN_007417d0	GetVertexNormal_007417D0	cSTETerrain::GetVertexNormal	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00741810	FUN_00741810	GetView_00741810	cSTETerrain::GetView	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00742000	G231_00742000_00742000::F	G231_00742000_00742000::SetTerrainCellFlags	cSTETerrain::SetTerrainCellFlags	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007420B0	FUN_007420b0	StartAccumulatingTextureUpdates_007420B0	cSTETerrain::StartAccumulatingTextureUpdates	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00742930	G114V_00742930::M	G114V_00742930::DoLighting	cSTETerrain::DoLighting	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00742A00	X_742_00742A00::F	X_742_00742A00::GetAltitudes	cSTETerrain::GetAltitudes	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00744030	G158_00744030_00744030::F	G158_00744030_00744030::CellHasLand	cSTETerrain::CellHasLand	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00744980	C_00744980::M	C_00744980::GetWaterLevel	cSTETerrain::GetWaterLevel	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00747C90	G120_00747C90::M	G120_00747C90::GetCostPerBrushApplication	cSTETerrain::GetCostPerBrushApplication	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00749540	DoPostCityInit_00749540_00749540	DoPostCityInit_00749540	cSTETerrain::DoPostCityInit	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0074C5C0	F74C5C0	CellWidth_0074C5C0	cSTETerrain::CellWidth	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0074C5D0	FUN_0074c5d0	GetVertIndex_0074C5D0	cSTETerrain::GetVertIndex	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0074C5E0	FUN_0074c5e0	GetVertex_0074C5E0	cSTETerrain::GetVertex	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0074C660	G43AA	GetDefaultTerrainRaiseLowerAmount_0074C660	cSTETerrain::GetDefaultTerrainRaiseLowerAmount	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0074C670	FUN_0074c670	MinHeight_0074C670	cSTETerrain::MinHeight	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0074C680	FUN_0074c680	MaxHeight_0074C680	cSTETerrain::MaxHeight	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0074C690	G44G::F	G44G::MinAllowedHeight	cSTETerrain::MinAllowedHeight	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0074C6A0	G45_0074C6A0	MaxAllowedHeight_0074C6A0	cSTETerrain::MaxAllowedHeight	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0074C6F0	FUN_0074c6f0	IsAccumulatingTextureUpdates_0074C6F0	cSTETerrain::IsAccumulatingTextureUpdates	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00751ED0	cOuter_00751ED0::FUN_00751ED0	cOuter_00751ED0::ClearCurrentSelections	cSTETerrainView3D::ClearCurrentSelections	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007568E0	FUN_007568e0	IsWaterGlareEnabled_007568E0	cSTETerrainView3D::IsWaterGlareEnabled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00762570	FUN_00762570	Init_00762570	cGZWinKnob::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00762BF0	G201T_00762BF0::F	G201T_00762BF0::Init	cSC4AdvisorPopupTracker::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00764820	FUN_00764820	IsVisible_00764820	cSC4BudgetUIWinProc::IsVisible	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00764830	FUN_00764830	Update_00764830	cSC4BudgetUIWinProc::Update	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0078D030	G49B_0078D030::M0078D030	G49B_0078D030::Shutdown	cSC4UIHTMLHook::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00792F50	G179_C_00792F50::Proc	G179_C_00792F50::DoWinProcMessage	cSC4VideoPreferencesWinProc::DoWinProcMessage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0079A280	G109C_0079A280::F	G109C_0079A280::Init	cSC4WinCatalogView::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0079AE30	S79AE30_0079AE30::F	S79AE30_0079AE30::IsPointInWindowWindowCoordinates	cSC4WinTertiaryMenuFrame::IsPointInWindowWindowCoordinates	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0079B730	FUN_0079b730	GetEnabled_0079B730	cSC4CatalogItem::GetEnabled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0079BAA0	G39Sec::F	G39Sec::GZOnMouseExit	cSC4WinCatalogView::GZOnMouseExit	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0079BC70	FUN_0079bc70_0079BC70	DoMessage_0079BC70	cSC4CheatCodeEntryDialog::DoMessage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0079C550	FUN_0079c550_0079C550	GZOnMouseDownR_0079C550	cSC4CheatCodeEntryDialog::GZOnMouseDownR	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0079D460	GZOnMouseDownL_0079D460_0079D460	GZOnMouseDownL_0079D460	cSC4WinIntroVideoScreen::GZOnMouseDownL	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	007A70C0	FUN_007a70c0	SetDefaultZoneColorToTrans_007A70C0	cSC4WinMiniMap::SetDefaultZoneColorToTrans	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007A9D60	GZPaint_007A9D60_007A9D60	GZPaint_007A9D60	cSC4WinRegionClouds::GZPaint	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	007BFA30	G156T_007BFA30::F	G156T_007BFA30::GZOnKeyDown	cWinBMPView::GZOnKeyDown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C1920	FUN_007c1920	GetViewportSize_007C1920	cSC43DRender::GetViewportSize	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C1940	FUN_007c1940	SetViewportSize_007C1940	cSC43DRender::SetViewportSize	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C1960	FUN_007c1960	SetSubpixelImageBias_007C1960	cSC43DRender::SetSubpixelImageBias	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C1A50	G40Y::M	G40Y::Set3DCameraView	cSC43DRender::Set3DCameraView	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C1A90	G36Q::F	G36Q::Set2DCameraView	cSC43DRender::Set2DCameraView	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C22B0	G56C_007C22B0::F007C22B0	G56C_007C22B0::SetZoom	cSC43DRender::SetZoom	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C22D0	cOwner_007C22D0::FUN_007c22d0	cOwner_007C22D0::ZoomIn	cSC43DRender::ZoomIn	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C22E0	cOwner_007C22E0::Func	cOwner_007C22E0::ZoomOut	cSC43DRender::ZoomOut	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C2320	cOwner_007C2320::FUN_007c2320	cOwner_007C2320::SetZoomAndRotation	cSC43DRender::SetZoomAndRotation	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C2330	FUN_007c2330	GetShakeOffsets_007C2330	cSC43DRender::GetShakeOffsets	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C2350	FUN_007c2350	SetViewportClearColor_007C2350	cSC43DRender::SetViewportClearColor	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C25F0	FUN_007c25f0	GetBackgroundPicture_007C25F0	cSC43DRender::GetBackgroundPicture	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C2750	FUN_007c2750	GetBackingStoreEnabled_007C2750	cSC43DRender::GetBackingStoreEnabled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C2760	gm66_007C2760	SetBackingStoreEnabled_007C2760	cSC43DRender::SetBackingStoreEnabled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C2C00	FUN_007c2c00	GetViewFogEnabled_007C2C00	cSC43DRender::GetViewFogEnabled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C2C30	FUN_007c2c30	GetLightingEnabled_007C2C30	cSC43DRender::GetLightingEnabled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C2CD0	G37F2::S	G37F2::BorrowRenderSystem	cSC43DRender::BorrowRenderSystem	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007C7DD0	G40W::M	G40W::ForceFullRedraw	cSC43DRender::ForceFullRedraw	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007CA180	FUN_007ca180	IsModelInserted_007CA180	cSC43DRender::IsModelInserted	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007CA200	R3_007CA200::FUN_007ca200	R3_007CA200::InsertModel	cSC43DRender::InsertModel	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007E68D0	W::F	W::GZOnMouseDownL	cSC4View3DWin::GZOnMouseDownL	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	007E97F0	Release_007E97F0_007E97F0	Release_007E97F0	cSC4ToolTipManager::Release	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00808B20	G138_00808B20_00808B20::F	G138_00808B20_00808B20::SerialRead	cS3DResSpriteAnimFactory::SerialRead	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00808BD0	FUN_00808bd0_00808BD0	CreateInstance_00808BD0	cS3DResSpriteAnimFactory::CreateInstance	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008092F0	G104O_008092F0::F	G104O_008092F0::SetGDriver	cS3DTextureBindingFactory::SetGDriver	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008093A0	G235Sec_008093A0::F	G235Sec_008093A0::Init	cS3DTextureBindingFactory::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080A590	FUN_0080a590	FlushFreePool_0080A590	cS3DTextureBindingFactory::FlushFreePool	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080D3E0	G46O_0080D3E0::Fn	G46O_0080D3E0::IsOrdinanceEnabled	cSC4OrdinanceSimulator::IsOrdinanceEnabled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080D440	G47P_0080D440::F	G47P_0080D440::IsOrdinanceAvailable	cSC4OrdinanceSimulator::IsOrdinanceAvailable	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080D470	O_0080D470::M	O_0080D470::IsOrdinanceOn	cSC4OrdinanceSimulator::IsOrdinanceOn	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080D4E0	O_0080D4E0::M	O_0080D4E0::GetOrdinanceIDByName	cSC4OrdinanceSimulator::GetOrdinanceIDByName	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080D500	FUN_0080d500	GetOrdinanceMonthlyExpense_0080D500	cSC4OrdinanceSimulator::GetOrdinanceMonthlyExpense	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080D510	FUN_0080d510	GetOrdinanceMonthlyIncome_0080D510	cSC4OrdinanceSimulator::GetOrdinanceMonthlyIncome	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080D550	Y331_0080D550::F	Y331_0080D550::Shutdown	cSC4OrdinanceSimulator::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080DAE0	G148_C_0080DAE0::F	G148_C_0080DAE0::GetOrdinanceAvailableCount	cSC4OrdinanceSimulator::GetOrdinanceAvailableCount	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080DD70	FUN_0080dd70	GetCumulativeOffset_0080DD70	cSC4OrdinanceSimulator::GetCumulativeOffset	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080DEB0	H::F	H::GetCumulativeFactor	cSC4OrdinanceSimulator::GetCumulativeFactor	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0080E130	G220_T_0080E130_0080E130::F	G220_T_0080E130_0080E130::RemoveOrdinance	cSC4OrdinanceSimulator::RemoveOrdinance	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008179F0	cThing_008179F0::f	cThing_008179F0::Init	cSCParticleSimulatorBase::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0081E860	FUN_0081e860	Release_0081E860	cRZNetCommandGenerator::Release	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0081E8C0	G134C_0081E8C0::F	G134C_0081E8C0::Shutdown	cRZNetCommandGenerator::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0081F980	G64_0081F980::F	G64_0081F980::SetSocketStyle	cRZNetSocket::SetSocketStyle	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0081F9C0	G60_C_0081F9C0::G60_0081F9C0	G60_C_0081F9C0::GetMyAddress	cRZNetSocket::GetMyAddress	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0081F9E0	G59G_0081F9E0::F0081F9E0	G59G_0081F9E0::GetMyPeerAddress	cRZNetSocket::GetMyPeerAddress	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0081FA00	G62J_0081FA00::Fn	G62J_0081FA00::SetMyAddress	cRZNetSocket::SetMyAddress	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0081FA60	G235_0081FA60_0081FA60::F	G235_0081FA60_0081FA60::IsReadableAndOrWritable	cRZNetSocket::IsReadableAndOrWritable	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0081FB80	FUN_0081fb80	Accept_0081FB80	cRZNetStreamSocket::Accept	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00820540	gm1273_Sock_00820540::F_00820540	gm1273_Sock_00820540::GetSocketAddress	cRZNetSocket::GetSocketAddress	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008264B0	FUN_008264b0	IsStarted_008264B0	cSC4DecalEffect::IsStarted	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082ACF0	FUN_0082acf0	GetDescription_0082ACF0	cSC4CatalogItem::GetDescription	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082B980	CreatePrivateBuffer_0082B980_0082B980	CreatePrivateBuffer_0082B980	cGZDrawSystem::CreatePrivateBuffer	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0082BD90	RegisterBufferCache_0082BD90_0082BD90_0082BD90	RegisterBufferCache_0082BD90	cGZDrawSystem::RegisterBufferCache	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0082BFC0	G41B::M	G41B::SetColor	cGZDrawContext::SetColor	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082C1F0	FUN_0082c1f0	GetTransformStackDepth_0082C1F0	cGZDrawContext::GetTransformStackDepth	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082C220	G109C_0082C220::F	G109C_0082C220::SetColor	cGZDrawContext::SetColor	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082C290	G50_0082C290::F	G50_0082C290::SetBltModulate	cGZDrawContext::SetBltModulate	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082C2B0	G51X::F	G51X::SetAntialiasing	cGZDrawContext::SetAntialiasing	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082C350	G50_0082C350::F	G50_0082C350::ClearGradient	cGZDrawContext::ClearGradient	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082C420	G114P_0082C420::M	G114P_0082C420::ClearBltTiling	cGZDrawContext::ClearBltTiling	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082C500	G40H::M	G40H::Resume	cGZDrawContext::Resume	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082CFE0	cHtmlContainer_0082CFE0::Slot0	cHtmlContainer_0082CFE0::PushTransform	cGZDrawContext::PushTransform	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082FE70	G61K_0082FE70::M_0082FE70	G61K_0082FE70::SetBltTiling	cGZDrawContextRenderToBuffer::SetBltTiling	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0082FEA0	FUN_0082fea0	SetAlphaBlend_0082FEA0	cGZDrawContextRenderToBuffer::SetAlphaBlend	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008302C0	G50_008302C0::F	G50_008302C0::Resume	cGZDrawContextRenderToBuffer::Resume	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008302E0	T_008302E0_008302E0::A_008302E0	T_008302E0_008302E0::DrawPreclippedSpanList	cGZDrawContextRenderToBuffer::DrawPreclippedSpanList	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00831100	FUN_00831100	RenderGradient_00831100	cSpanRender1555::RenderGradient	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00831470	G208_00831470	RenderBlt_00831470	cSpanRender1555::RenderBlt	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0083E210	G208_0083E210	RenderBlt_0083E210	cSpanRender565::RenderBlt	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00847D30	FUN_00847d30_00847D30	RenderGradient_00847D30	cSpanRender4444::RenderGradient	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00847E40	FUN_00847e40_00847E40	RenderAlpha_00847E40	cSpanRender4444::RenderAlpha	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008480C0	G208_008480C0	RenderBlt_008480C0	cSpanRender4444::RenderBlt	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008551D0	G208_008551D0	RenderBlt_008551D0	cSpanRender8888::RenderBlt	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0085E640	G170AA_0085E640	RenderSolid_0085E640	cSpanRender8::RenderSolid	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0085E740	FUN_0085e740	RenderAlphaGradient_0085E740	cSpanRender8::RenderAlphaGradient	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0085E750	G208_0085E750	RenderBlt_0085E750	cSpanRender8::RenderBlt	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00880340	W880340	PushNumber_00880340	cSCLua::PushNumber	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00880480	LuaIface40::Method480	LuaIface40::Ref	cSCLua::Ref	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008807D0	Factory2::Method7D0	Factory2::ToDataRegistryNode	cSCLua::ToDataRegistryNode	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00880820	Factory2::Method820	Factory2::ToDataRegistryValue	cSCLua::ToDataRegistryValue	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008AE7D0	Obj4::fn8AE7D0	Obj4::QueryInterface_008AE7D0	cGZLuaScriptServer::QueryInterface	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008AE810	Obj4::fn8AE810	Obj4::Release_008AE810	cGZLuaScriptServer::Release	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008AEDE0	Obj9::fn8AEDE0	Obj9::Init_008AEDE0	cGZWinLuaScriptConsole::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008AEF30	Obj9::fn8AEF30	Obj9::Shutdown_008AEF30	cGZWinLuaScriptConsole::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008AFA90	Obj9::fn8AFA90	Obj9::Init_008AFA90	cGZWinLuaScriptViewGeneral::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B01C0	Obj12::fn8B01C0	Obj12::Shutdown	cGZLuaScriptServer::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B0410	Obj11::fn8B0410	Obj11::GetScriptInfo	cGZLuaScriptServer::GetScriptInfo	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B04A0	Obj11::fn8B04A0	Obj11::GetScriptAutoYieldEnabled	cGZLuaScriptServer::GetScriptAutoYieldEnabled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B1A80	cHost8B1A80::Fn8B1A80	cHost8B1A80::RunScriptFile	cGZLuaScriptServer::RunScriptFile	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B4E60	Obj15::fn8B4E60	Obj15::GetBreakpointExists	cGZLuaScriptServer::GetBreakpointExists	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B4F60	Obj15::fn8B4F60	Obj15::ToggleBreakpointExists	cGZLuaScriptServer::ToggleBreakpointExists	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B5000	Obj15::fn8B5000	Obj15::GetBreakpointEnabled	cGZLuaScriptServer::GetBreakpointEnabled	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B5110	Obj15::fn8B5110	Obj15::GetBreakpointCondition	cGZLuaScriptServer::GetBreakpointCondition	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B59B0	Obj13::fn8B59B0	Obj13::AsIGZCommandGenerator	cGZLua5CommandGenerator::AsIGZCommandGenerator	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B6750	cDbg12_008B6750::fn8B6750	cDbg12_008B6750::Init	cGZLua5CommandGenerator::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008B8750	cSL94::V94	cSL94::CloneTag	cGZLua5Thread::CloneTag	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008FADE4	cSubS::FADE4	cSubS::ScrollToAnchor	cGZWinHTML::ScrollToAnchor	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008FAF21	cSubS::FAF21	cSubS::SetScrollBarImageHorizontal	cGZWinHTML::SetScrollBarImageHorizontal	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008FB66F	cHW::F66F	cHW::SetTextSizeTable	cGZWinHTML::SetTextSizeTable	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008FB73A	cHW::F73A	cHW::SetMissingBitmapPath	cGZWinHTML::SetMissingBitmapPath	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	008FFF4E	cPVIf4::F8FFF4E	cPVIf4::DoMessage	cHTMLDocument::DoMessage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00937875	cCallA8::Call	cCallA8::Pause	cHitMan::Pause	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0093EAA1	cSndTrack2D5_0093EAA1::Slot07	cSndTrack2D5_0093EAA1::SetTrackDef	cHitTrackPlayer::SetTrackDef	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00943C46	cClass7B1ACFCD::S8	cClass7B1ACFCD::Choose	cHitList::Choose	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00979383	tX::F3	tX::DoCreateNewRecord	cGZDBSegmentDirectoryFiles::DoCreateNewRecord	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0097942D	cBDD9D7A5Base::Unknown03	cBDD9D7A5Base::IsFileNameValid	cGZFileNameToResKeyConverterDefault::IsFileNameValid	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009794FD	h13RdCore::Method794FD	h13RdCore::AbortInternal	cGZDBSDFRecord::AbortInternal	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0097E61C	tMgr::F4C	tMgr::DoTestForRecord	cGZPersistDBSegmentMultiPackedFiles::DoTestForRecord	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0097E694	tMgr::F54	tMgr::DoOpenRecord	cGZPersistDBSegmentMultiPackedFiles::DoOpenRecord	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0097E6D6	tMgr::F60	tMgr::DoCloseRecord	cGZPersistDBSegmentMultiPackedFiles::DoCloseRecord	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0097E723	tMgr::F68	tMgr::DoAbortRecord	cGZPersistDBSegmentMultiPackedFiles::DoAbortRecord	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0097E770	tMgr::F70	tMgr::DoReadRecord	cGZPersistDBSegmentMultiPackedFiles::DoReadRecord	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	0097E8A2	tQ::Call	tQ::GetPath	cGZPersistDBSegmentMultiPackedFiles::GetPath	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988BE0	W988BE0	GenericBufferClip_00988BE0	cGZAlphaBlt::GenericBufferClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988C90	W988C90	AlphaSurfaceFromFile_00988C90	cGZAlphaBlt::AlphaSurfaceFromFile	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988CB0	W988CB0	MaskSurfaceFromFile_00988CB0	cGZAlphaBlt::MaskSurfaceFromFile	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988CC0	W988CC0	AlphaBltNoClip_00988CC0	cGZAlphaBlt::AlphaBltNoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988CF0	W988CF0	AlphaBltConstAlphaNoClip_00988CF0	cGZAlphaBlt::AlphaBltConstAlphaNoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988D20	W988D20	AlphaBltConstSourceNoClip_00988D20	cGZAlphaBlt::AlphaBltConstSourceNoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988D80	W988D80	ShadowBlitConstAlphaNoClip_00988D80	cGZAlphaBlt::ShadowBlitConstAlphaNoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988DB0	W988DB0	BrightBlitConstAlphaNoClip_00988DB0	cGZAlphaBlt::BrightBlitConstAlphaNoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988DE0	W988DE0	ShadeBltNoClip_00988DE0	cGZAlphaBlt::ShadeBltNoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988E20	W988E20	ShadeBltWithAdditionalAlphaNoClip_00988E20	cGZAlphaBlt::ShadeBltWithAdditionalAlphaNoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988E50	W988E50	ShadeBltStretchWithAdditionalAlphaNoClip_00988E50	cGZAlphaBlt::ShadeBltStretchWithAdditionalAlphaNoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988E80	W988E80	AlphaBltSelfAlphaNoClip_00988E80	cGZAlphaBlt::AlphaBltSelfAlphaNoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00988EA0	W988EA0	AlphaBltHalfAlphaVariableSource1ConstSource2NoClip_00988EA0	cGZAlphaBlt::AlphaBltHalfAlphaVariableSource1ConstSource2NoClip	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009895F0	W9895F0	AlphaBlt_009895F0	cGZAlphaBlt::AlphaBlt	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00989620	W989620	AlphaBltConstAlpha_00989620	cGZAlphaBlt::AlphaBltConstAlpha	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00989650	W989650	AlphaBltConstSource_00989650	cGZAlphaBlt::AlphaBltConstSource	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009896B0	W9896B0	ShadowBlitConstAlpha_009896B0	cGZAlphaBlt::ShadowBlitConstAlpha	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009896E0	W9896E0	BrightBlitConstAlpha_009896E0	cGZAlphaBlt::BrightBlitConstAlpha	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00989710	W989710	ShadeBlt_00989710	cGZAlphaBlt::ShadeBlt	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00989740	W989740	ShadeBltStretch_00989740	cGZAlphaBlt::ShadeBltStretch	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00989770	W989770	ShadeBltWithAdditionalAlpha_00989770	cGZAlphaBlt::ShadeBltWithAdditionalAlpha	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009897A0	W9897A0	ShadeBltStretchWithAdditionalAlpha_009897A0	cGZAlphaBlt::ShadeBltStretchWithAdditionalAlpha	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009897D0	W9897D0	AlphaBltSelfAlpha_009897D0	cGZAlphaBlt::AlphaBltSelfAlpha	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00989800	W989800	AlphaBltHalfAlphaVariableSource1ConstSource2_00989800	cGZAlphaBlt::AlphaBltHalfAlphaVariableSource1ConstSource2	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00990DF0	Obj::fn990DF0	Obj::Init	cGZBufferSimGLCache::Init	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00990E40	Obj::fn990E40	Obj::Shutdown	cGZBufferSimGLCache::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00993686	Obj::fn993686	Obj::QueryInterface_00993686	cGZWinIMEComposition::QueryInterface	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009936CE	Obj::fn9936CE	Obj::GetCompositionFontColor	cGZWinIMEComposition::GetCompositionFontColor	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00993704	Obj::fn993704	Obj::SetCompositionFontColor	cGZWinIMEComposition::SetCompositionFontColor	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009937E3	Obj::fn9937E3	Obj::SetCompositionFlags	cGZWinIMEComposition::SetCompositionFlags	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009940AA	SubG::f9940AA	SubG::DoMessage	cGZWinIMEComposition::DoMessage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00994992	SubF_00994992::f994992	SubF_00994992::DoMessage	cGZWinIMECandidateList::DoMessage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00994EC0	WinB::f994EC0	WinB::SetCaption	cGZWinTextEdit::SetCaption	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00996CFB	Obj::fn996CFB	Obj::QueryInterface_00996CFB	cGZWinCtrlMgr::QueryInterface	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009977A9	WinD::f9977A9	WinD::CreateCtrl	cGZWinCtrlMgr::CreateCtrl	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009977F2	WinList::f9977F2	WinList::RemoveCtrlCreator	cGZWinCtrlMgr::RemoveCtrlCreator	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00997A30	ImeH::f997A30	ImeH::Shutdown	cGZWinCtrlMgr::Shutdown	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00997B70	Obj::f997B70	Obj::SystemBMP	cGZWinCtrlMgr::SystemBMP	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00997BC4	Obj::f997BC4	Obj::DefaultText	cGZWinCtrlMgr::DefaultText	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00997BDF	Obj::f997BDF	Obj::GetFontMapping	cGZWinCtrlMgr::GetFontMapping	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009987C5	Obj::f9987C5	Obj::SetDefaultText	cGZWinCtrlMgr::SetDefaultText	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00998E73	Obj::fn998E73	Obj::QueryInterface_00998E73	cGZWinGenTitleBar::QueryInterface	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009B29FC	cF173Win::V157	cF173Win::DrawGraphData	cGZBarGraph::DrawGraphData	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009BD278	cSubSB_009BD278::BD278	cSubSB_009BD278::SetScrollBarImageVertical	cGZWinTextEdit::SetScrollBarImageVertical	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009BD2F9	cSubSB_009BD278::BD2F9	cSubSB_009BD278::SetScrollBarImageHorizontal	cGZWinTextEdit::SetScrollBarImageHorizontal	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	009D9EA8	cNotifierF31::Slot3	cNotifierF31::DoMessage	cGZWinToolTipMgr::DoMessage	archive pair	likely	0.969	1.f1a7.3
+2026-12-29	00418640	X173_00418640::QI	X173_00418640::QueryInterface	cSC4AdvisorSystem::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00418780	G71_00418780::Get	G71_00418780::GetAdvicePopupPriorityThreshold	cSC4AdvisorSystem::GetAdvicePopupPriorityThreshold	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004188E0	G135C_004188E0::Set	G135C_004188E0::SetGlobalValue	cSC4AdvisorSystem::SetGlobalValue	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00418C10	G1725H418_00418C10::Top	G1725H418_00418C10::GetContextAdvice	cSC4AdvisorSystem::GetContextAdvice	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00418C30	d26Hld::At_418C30	d26Hld::GetDataTag	cSC4AdvisorSystem::GetDataTag	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00418CE0	d26Hld_418CE0_00418CE0::Pop_418CE0	d26Hld_418CE0_00418CE0::PopContextAdvice	cSC4AdvisorSystem::PopContextAdvice	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00419070	S131_00419070::Get	S131_00419070::GetAdvisor	cSC4AdvisorSystem::GetAdvisor	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004190B0	O1319k_004190B0::Push	O1319k_004190B0::PushEvent	cSC4AdvisorSystem::PushEvent	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004197E0	G87_Mgr_004197E0_00418A80::Add_004197E0	G87_Mgr_004197E0_00418A80::AddAdvisor	cSC4AdvisorSystem::AddAdvisor	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00419840	G1748C_419840_00419840::Push	G1748C_419840_00419840::PushContextAdvice	cSC4AdvisorSystem::PushContextAdvice	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0041A3B0	C41_0041A3B0::Hide	C41_0041A3B0::Shutdown	cSC4AdvisorSystem::Shutdown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0041D400	G188G_0041D400::QI	G188G_0041D400::QueryInterface	cSC4AdvisorUIAdvisorWinProc::QueryInterface	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0041D460	PatR0041D460::Rel	PatR0041D460::Release	cSC4AdvisorUIAdvisorWinProc::Release	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	004200A0	G82_004200A0::SetFlag	G82_004200A0::Enable	cSC4AdvisorUIImageWinProc::Enable	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004239D0	Outer_004239D0::Run	Outer_004239D0::Init	cSC4CitySituationAdvice::Init	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00424B00	G126C_00424B00::QI_00424B00	G126C_00424B00::QueryInterface	cSC4MySim::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00424D00	d26Fl_00424D00::Msg_424D00	d26Fl_00424D00::GetHQAsText	cSC4MySim::GetHQAsText	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00425D70	G96M_00425D70::Change	G96M_00425D70::ChangeJob	cSC4MySim::ChangeJob	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0042BF70	G163_B_0042BF70::Announce	G163_B_0042BF70::AnnounceMoveIn	cSC4MySim::AnnounceMoveIn	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0042CCF0	Sub42CC_0042CCF0::Update	Sub42CC_0042CCF0::Init	cSC4MySim::Init	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0042DC90	This836k_0042DC90::Sim	This836k_0042DC90::simulate_day	cSC4MySim::simulate_day	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0043B200	cPathHolder_0043B200::Check	cPathHolder_0043B200::FindTheSimsInstallation	cSC4MySimPool::FindTheSimsInstallation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0043BBD0	G96T_0043BBD0::Get	G96T_0043BBD0::GetMySimTemplates	cSC4MySimPool::GetMySimTemplates	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0043E8B0	Ctrl::OnMove	Ctrl::OnMouseMove	cSC4MyStreetSimInputControl::OnMouseMove	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0043F3C0	G89P_D_0043F3C0::Filter	G89P_D_0043F3C0::FilterMessage	cSC4TutorialSystem::FilterMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0043F490	G130T_0043F490::Get_0043F490	G130T_0043F490::GetScriptingContext	cSC4TutorialSystem::GetScriptingContext	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0043F650	cThing_0043F650::IsSet	cThing_0043F650::IsTutorial	cSC4TutorialSystem::IsTutorial	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00443B40	G147T_00443B40_00443B40::Reset	G147T_00443B40_00443B40::ResetTutorialNumAndIndex	cSC4TutorialUIWinProc::ResetTutorialNumAndIndex	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00456910	G225_00456910::Run	G225_00456910::RequestLoadCity	cSC4App::RequestLoadCity	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0046A4E0	G21D_0046A4E0::End	G21D_0046A4E0::EndDispatchTool	cSC4DispatchManager::EndDispatchTool	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0046FE30	cD46FE30::QI	cD46FE30::QueryInterface	cSC4FireOccupant::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004737E0	G1700S_004737E0_004737E0::Send	G1700S_004737E0_004737E0::MessageSend	cSC4MessageServer2::MessageSend	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00473A40	T473A40_00473A40::QI	T473A40_00473A40::QueryInterface	cSC4GameDataRegistry::QueryInterface	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00473AE0	gm12Chk	IsNodeEntry_00473AE0	cSC4GameDataRegistry::IsNodeEntry	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00473B00	cHitMan::ControlGroup	cHitMan::GetEntryName	cSC4GameDataRegistry::GetEntryName	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00473F00	G224E_S_00473F00::Has	G224E_S_00473F00::IsValidEntry	cSC4GameDataRegistry::IsValidEntry	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00473FB0	C_00473FB0_00473FB0::Remove	C_00473FB0_00473FB0::RemoveNotificationTarget	cSC4GameDataRegistry::RemoveNotificationTarget	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00474020	C_00474020_00474020::Remove	C_00474020_00474020::RemoveNotificationTarget	cSC4GameDataRegistry::RemoveNotificationTarget	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00474270	C47::Get	C47::GetEntryID	cSC4GameDataRegistry::GetEntryID	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00474DA0	C474::Get	C474::RemoveChildEntry	cSC4GameDataRegistry::RemoveChildEntry	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00476520	Hist_00476520::CoalesceHistory	Hist_00476520::Coalesce	cSC4HistoryWarehouse::Coalesce	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00477A90	G119_L_00477A90::Has	G119_L_00477A90::BelongsToFamily	cSC4LotConfiguration::BelongsToFamily	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00477D50	G135C_00477D50::Test	G135C_00477D50::IsCompatibleWithWealthType	cSC4LotConfiguration::IsCompatibleWithWealthType	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0047AB70	G69_0047AB70::Write	G69_0047AB70::WriteLotData	cSC4WinLotConfigurationEditor::WriteLotData	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0047EFF0	G91_0047EFF0_0047EFF0::GetPath	G91_0047EFF0_0047EFF0::GetDefaultPath	cSC4WinLotConfigurationEditor::GetDefaultPath	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00483C80	Ed981o_00483C80::Read	Ed981o_00483C80::ReadLotConfigurationExemplar	cSC4WinLotConfigurationEditor::ReadLotConfigurationExemplar	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0048BCF0	cSC4LotConfigurationManager_0048BCF0::CreateGeneric	cSC4LotConfigurationManager_0048BCF0::CreateGenericLotConfiguration	cSC4LotConfigurationManager::CreateGenericLotConfiguration	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00497290	G22Na::Msg	G22Na::DoMessage	cSC4Nation::DoMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00497570	Obj497_00497570::Get	Obj497_00497570::GetEconomyModifier	cSC4Nation::GetEconomyModifier	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00497730	cThing_00497730::Get	cThing_00497730::GetRegionCount	cSC4Nation::GetRegionCount	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00497740	cThing_00497740::Get	cThing_00497740::GetRegion	cSC4Nation::GetRegion	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00497770	cThing_00497770::Get	cThing_00497770::GetActiveRegion	cSC4Nation::GetActiveRegion	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00497EE0	Nation7EE0_00497EE0::Add	Nation7EE0_00497EE0::AddNewRegion	cSC4Nation::AddNewRegion	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0049AEF0	G185_H_0049AEF0::Run	G185_H_0049AEF0::GetDefaultPath	cSC4WinNetworkLotEditor::GetDefaultPath	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004A2340	gm54R004A2340_004A2340::Rel004A2340	gm54R004A2340_004A2340::Release	cSC4PropManager::Release	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	004A44E0	G22Q_004A44E0_00411840::QI_004A44E0	G22Q_004A44E0_00411840::QueryInterface	cSC4Region::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004A4C20	G11E1::Get	G11E1::GetCityLocations	cSC4Region::GetCityLocations	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004A4CA0	cThing_004A4CA0::Get	cThing_004A4CA0::GetBaseTerrainHeight	cSC4Region::GetBaseTerrainHeight	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004A4CB0	cThing_004A4CB0::SetValue	cThing_004A4CB0::SetBaseTerrainType	cSC4Region::SetBaseTerrainType	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004A9110	G81_004A9110_004A9110::Update	G81_004A9110_004A9110::UpdateLocalDeals	cSC4RegionalCity::UpdateLocalDeals	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004AE200	cSC4TrafficNetworkMap_004AE200::OrderEdgesByWeight	cSC4TrafficNetworkMap_004AE200::ChooseWeightedEdge	cSC4TrafficNetworkMap::ChooseWeightedEdge	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004B7EC0	cThing_004B7EC0::Wrapper	cThing_004B7EC0::OnMouseUpR	cSC4ViewInputControlCityScroll::OnMouseUpR	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004B8480	G20Ctl::QI	G20Ctl::QueryInterface	cSC4ViewInputControlCitySituations::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	004B85B0	G96V_004B85B0::Msg	G96V_004B85B0::DoMessage	cSC4ViewInputControlCitySituations::DoMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004B9020	G71_004B9020::Exit	G71_004B9020::OnMouseExit	cSC4ViewInputControlDemolish::OnMouseExit	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004B9AE0	D9AE0::OnDown	D9AE0::OnMouseDownL	cSC4ViewInputControlDemolish::OnMouseDownL	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004BAF20	G87_C_004BAF20::Set_004BAF20	G87_C_004BAF20::SetTerrainControlledEffectState	cSC4ViewInputControlEffect::SetTerrainControlledEffectState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004BB980	G95_004BB980::Up	G95_004BB980::OnMouseUpL	cSC4ViewInputControlFlora::OnMouseUpL	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004BDCE0	G146V_004BDCE0::Down	G146V_004BDCE0::OnMouseDownL	cSC4ViewInputControlLevelTerrain::OnMouseDownL	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004D7790	G87_C_004D7790::Shut_004D7790	G87_C_004D7790::Shutdown	cSC4ViewInputControlSignLabelDemolish::Shutdown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004D7AF0	G82_004D7AF0::QI	G82_004D7AF0::QueryInterface	cSC4ViewInputControlSignTool::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004D9720	G17Sc_004D9720_004D9720::Exit	G17Sc_004D9720_004D9720::OnMouseExit	cSC4ViewInputControlTerrainScrubber::OnMouseExit	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004D9970	G171_T_004D9970_004D9970::Up	G171_T_004D9970_004D9970::OnMouseUpL	cSC4ViewInputControlTerrainScrubber::OnMouseUpL	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004E0970	C4E_004E0970::Shut	C4E_004E0970::Shutdown	cWinSC4App::Shutdown	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	004E4A60	cThing_004E4A60::Set	cThing_004E4A60::Enable	cSC4AudioAmbienceLayer::Enable	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004E4A70	G52_004F7B70_004E4A70_006138B0::QI_004E4A70	G52_004F7B70_004E4A70_006138B0::QueryInterface	cSC4AudioAmbienceLayer::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004E4BD0	G92X_004E4BD0::Ins	G92X_004E4BD0::InsertOccupant	cSC4AudioAmbienceLayer::InsertOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004E4C40	G88X_004E4C40::Move	G88X_004E4C40::MoveOccupant	cSC4AudioAmbienceLayer::MoveOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004E5110	AL_4E5110_004E5110::Check	AL_4E5110_004E5110::CanHandle	cSC4AudioAmbienceLayer::CanHandle	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004E6840	G178_L_004E6840::Remove	G178_L_004E6840::RemoveFreshnessScore	cSC4AudioAmbienceLayer::RemoveFreshnessScore	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004F4280	AP3Proc::DoMsg	AP3Proc::DoWinProcMessage	cSC4AudioPreferencesWinProc::DoWinProcMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004F5210	D226_004F5210::QI	D226_004F5210::QueryInterface	cSC4AudioScapeManager::QueryInterface	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	004F57B0	G186M_004F57B0::Find	G186M_004F57B0::GetGroupPositions	cSC4AudioScapeManager::GetGroupPositions	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	004F65C0	G96M_004F65C0::Find	G96M_004F65C0::ClearLayer	cSC4AudioScapeManager::ClearLayer	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	004F6A00	Manager_004F6A00::Remove	Manager_004F6A00::DestroyLayer	cSC4AudioScapeManager::DestroyLayer	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	004F6B30	cSC4AudioScapeManager_004F6B30::UpdateInstance	cSC4AudioScapeManager_004F6B30::RemoveInstance	cSC4AudioScapeManager::RemoveInstance	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	004F7850	G127_ASM_004F58B0::MatchLayers	G127_ASM_004F58B0::GetDistributedGroupPositionsAvgIntersected	cSC4AudioScapeManager::GetDistributedGroupPositionsAvgIntersected	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	004F7AF0	G132O_004F7AF0::Get	G132O_004F7AF0::GetDistributedGroupPositionsAvg	cSC4AudioScapeManager::GetDistributedGroupPositionsAvg	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	004FA740	Cls_004FA740_005FFE60::QI_004FA740	Cls_004FA740_005FFE60::QueryInterface	cSC4AircraftManager::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	004FA7A0	Cls_004FA7A0_005FFE60::QI_004FA7A0	Cls_004FA7A0_005FFE60::QueryInterface	cSC4Aircraft::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004FA7D0	g88Heli_004FA7D0::AircraftHandleEnterState	g88Heli_004FA7D0::HandleEnterState_004FA7D0	cSC4Aircraft::HandleEnterState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004FA830	G11E3::Exit	G11E3::HandleExitState	cSC4Aircraft::HandleExitState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004FBC20	cThing::GetByte	cThing::GetMinZoom	cSC4AutomataManager::GetMinZoom	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	004FF6E0	Air876_004FF6E0::Drive	Air876_004FF6E0::HandlePlayerDriveCommand	cSC4Airplane::HandlePlayerDriveCommand	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00505510	cThing::Increment	cThing::AddRef_00505510	cSC4AutomataManager::AddRef	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	005056A0	G196A_005056A0::Drive	G196A_005056A0::HandlePlayerDriveCommand	cSC4Automaton::HandlePlayerDriveCommand	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00505940	G82_00505940::Update	G82_00505940::UpdateEffects	cSC4Automaton::UpdateEffects	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00507AC0	F00507AC0_89N_00507AC0	IsAutomatonOnscreen_00507AC0	cSC4AutomataManager::IsAutomatonOnscreen	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005093A0	Au79_005093A0::Light	Au79_005093A0::InitLighting	cSC4Automaton::InitLighting	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005096B0	Walker_005096B0::UpdateRoute	Walker_005096B0::UpdateAttraction	cSC4Automaton::UpdateAttraction	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0050A930	AM::SetFollow	AM::SetCameraFollow	cSC4AutomataManager::SetCameraFollow	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0050AFD0	Sel0050AFD0_0050AFD0::Run	Sel0050AFD0_0050AFD0::UpdateGhostModel	cSC4Automaton::UpdateGhostModel	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0050C300	G77_0050C300::Has	G77_0050C300::CanCreateGroup	cSC4AutomataManager::CanCreateGroup	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0050E3F0	cSC4Automaton_0050E3F0::EndState	cSC4Automaton_0050E3F0::HandleExitState	cSC4Automaton::HandleExitState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00510690	cSC4AutomataManager_00510690::CreateAutomaton	cSC4AutomataManager_00510690::CreateAutomatonInternal	cSC4AutomataManager::CreateAutomatonInternal	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005110A0	C51_005110A0::Shut	C51_005110A0::Shutdown	cSC4AutomataManager::Shutdown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00514F60	G89Q_D_00514F60::QI	G89Q_D_00514F60::QueryInterface	cSC4AutomataController::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00517EF0	cThing_00517EF0::Set	cThing_00517EF0::SetLifetime	cSC4AutomataController::SetLifetime	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00517F40	G15P_00517f40::Set	G15P_00517f40::SetOccupant	cSC4AutomataController::SetOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00518330	cThing::Wrapper	cThing::IsTickable	cSC4AutomataController::IsTickable	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005198A0	cSC4AutomataGenerator::Generate	cSC4AutomataGenerator::TriggerGenerator	cSC4AutomataGenerator::TriggerGenerator	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0051BCE0	G195A_0051BCE0_0051BCE0::Exit	G195A_0051BCE0_0051BCE0::HandleExitState	cSC4AutomataController::HandleExitState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00520AC0	Sys_520_00520AC0::Create	Sys_520_00520AC0::CreateControllerTemplate	cSC4AutomataScriptSystem::CreateControllerTemplate	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00523F20	G78_00523F20::Run	G78_00523F20::Init	cSC4Blimp::Init	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005246B0	G180_C_005246B0::QI	G180_C_005246B0::QueryInterface	cSC4CitySituationManager::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00524750	cThing::Inc	cThing::AddRef_00524750	cSC4AudioScapeManager::AddRef	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	00524BB0	G88X_00524BB0::Set	G88X_00524BB0::GetSituationMoney	cSC4CitySituationManager::GetSituationMoney	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00525DC0	S525_00525DC0::Initiate	S525_00525DC0::InitiateSituationForOccupant	cSC4CitySituationManager::InitiateSituationForOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00526320	T_00526320::Get	T_00526320::GetMissionSuccessCount	cSC4CitySituationManager::GetMissionSuccessCount	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0052A7A0	G78_0052A7A0::Run	G78_0052A7A0::TreatAutomatonAsGroup	cSC4CitySituationManager::TreatAutomatonAsGroup	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0052F130	G157A_0052F130::Run	G157A_0052F130::Init	cSC4EmergencyVehicle::Init	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0052F1C0	G132C_0052F1C0::Handle	G132C_0052F1C0::HandleExitState	cSC4EmergencyVehicle::HandleExitState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0052F210	G200_0052F210::Reached	G200_0052F210::HandleReachedRouteDestination	cSC4EmergencyVehicle::HandleReachedRouteDestination	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0052F330	G77_0052F330::Ret	G77_0052F330::ReturnToSourceOccupant	cSC4EmergencyVehicle::ReturnToSourceOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0052F490	C_52F_0052F490::Plain	C_52F_0052F490::DoStateTick	cSC4EmergencyVehicle::DoStateTick	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0052F730	G72_0052F730::Upd	G72_0052F730::UpdateAttraction	cSC4EmergencyVehicle::UpdateAttraction	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0052F780	G81_0052F780::HandleCmd	G81_0052F780::HandlePlayerDriveCommand	cSC4EmergencyVehicle::HandlePlayerDriveCommand	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00532290	G1017l_Veh::GetText	G1017l_Veh::GetDebugExtraText	cSC4EmergencyVehicle::GetDebugExtraText	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00532D80	T17_00532D80::Handle	T17_00532D80::HandlePlayerDriveCommand	cSC4FireTruck::HandlePlayerDriveCommand	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005335F0	C5335_005335F0::Update	C5335_005335F0::DoHandlingEventTick	cSC4FireTruck::DoHandlingEventTick	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00538330	Heli_00538330::Up	Heli_00538330::UpdateEffects	cSC4Helicopter::UpdateEffects	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0053C5E0	H53_0053C5E0::Tick	H53_0053C5E0::DoAnimationTick	cSC4Helicopter::DoAnimationTick	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0053CFA0	G87_C_0053CFA0::QI_0053CFA0	G87_C_0053CFA0::QueryInterface	cSC4PathInfo::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0053D030	G88X_0053D030::Pack	G88X_0053D030::GetPathLength	cSC4PathInfo::GetPathLength	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0053D0A0	G15T::Get	G15T::IsIntersection	cSC4PathInfo::IsIntersection	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0053E870	G991_PI_0053E870_0053E870::GetPathsToExitEdge	G991_PI_0053E870_0053E870::GetPathsFromEntryEdge	cSC4PathInfo::GetPathsFromEntryEdge	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0053EBB0	M__0053EBB0::Visit	M__0053EBB0::InitializeNetworkConnectionBitmap	cSC4PathInfo::InitializeNetworkConnectionBitmap	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005403A0	cThing_005403A0::IsFlag	cThing_005403A0::UseElevation	cSC4PathInfo::UseElevation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00542800	G91F_00542800::Create	G91F_00542800::CreateInstance	cSC4PathInfoFactory::CreateInstance	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00543B40	G19C::Rest	G19C::DoStateTick	cSC4PatrolCar::DoStateTick	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00543B80	G77_00543B80::Handle	G77_00543B80::HandleExitState	cSC4PatrolCar::HandleExitState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00543E80	G69_00543E80::Enter	G69_00543E80::HandleEnterState	cSC4PatrolCar::HandleEnterState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00543F60	G195X_00543F60::Set	G195X_00543F60::SetDispatchState	cSC4PatrolCar::SetDispatchState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005444C0	Cls_005444C0_005FFE60::QI_005444C0	Cls_005444C0_005FFE60::QueryInterface	cSC4PedestrianManager::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	00544580	G146P_00544580_00544580::Tick	G146P_00544580_00544580::DoAnimationTick	cSC4Pedestrian::DoAnimationTick	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005445F0	G78_005445F0::Run	G78_005445F0::HandleExitState	cSC4Pedestrian::HandleExitState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00544620	Pe79_00544620::Recalc	Pe79_00544620::RecalculatePathOffset	cSC4Pedestrian::RecalculatePathOffset	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00544860	G93Ped_00544860::Shut	G93Ped_00544860::Shutdown	cSC4PedestrianManager::Shutdown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0054A660	G226_Win54_0054A660::Paint_0054A660	G226_Win54_0054A660::DoPaint	cSC4SituationUIImageWinProc::DoPaint	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0054D690	G17M::Remove	G17M::RemoveAutomaton	cSC4TrafficAutomataManager::RemoveAutomaton	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0054D820	cThing::Update	cThing::HandleNetworkOccupantRemoved	cSC4TrafficAutomaton::HandleNetworkOccupantRemoved	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0054D830	G18TA::Exit	G18TA::HandleExitNetwork	cSC4TrafficAutomaton::HandleExitNetwork	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0054E050	TA::Tick	TA::DoAnimationTick	cSC4TrafficAutomaton::DoAnimationTick	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0054E3D0	G78_0054E3D0::Run	G78_0054E3D0::DoStopAtStationTick	cSC4TrafficAutomaton::DoStopAtStationTick	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0054E920	cSC4PathAutomaton_0054E920::StartPath	cSC4PathAutomaton_0054E920::StartTrip	cSC4TrafficAutomaton::StartTrip	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00553370	TAM55_00553370::Populate	TAM55_00553370::PopulateCrimeLayer	cSC4TrafficAutomataManager::PopulateCrimeLayer	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005554E0	AutoMgr::Populate	AutoMgr::PopulateNetworkOccupant	cSC4TrafficAutomataManager::PopulateNetworkOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00555A60	Cls_00555A60_005FFE60::QI_00555A60	Cls_00555A60_005FFE60::QueryInterface	cSC4TrailerVehicle::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00556380	G191_00556380_00556380_00556380::AddType	G191_00556380_00556380_00556380::AddTrailer	cSC4TrailerVehicle::AddTrailer	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00556C30	Trl_00556C30::ReadT	Trl_00556C30::Read_00556C30	cSC4TrailerVehicle::Read	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005570C0	KHTrain::Translate	KHTrain::TranslatePlayerDriveCommands	cSC4Train::TranslatePlayerDriveCommands	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00557620	G22Tr::Exit	G22Tr::HandleExitState	cSC4Train::HandleExitState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00558FA0	Tr_53c_00558FA0::BaseChoose	Tr_53c_00558FA0::ChooseNewDestination	cSC4Train::ChooseNewDestination	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0055AAD0	Trl_55AAD0_0055AAD0::ReadT	Trl_55AAD0_0055AAD0::Read_0055AAD0	cSC4Train::Read	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0055B410	G15Q::Handle	G15Q::HandleTuningParametersChanged	cSC4VehicleManager::HandleTuningParametersChanged	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0055B630	Cls_0055B630_005FFE60::QI_0055B630	Cls_0055B630_005FFE60::QueryInterface	cSC4VehicleManager::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0055B660	Cls_0055B660_005FFE60::QI_0055B660	Cls_0055B660_005FFE60::QueryInterface	cSC4Vehicle::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0055B690	G80X_0055B690::Recalc	G80X_0055B690::RecalculatePathOffset	cSC4Vehicle::RecalculatePathOffset	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0055BE90	G202V_0055BE90::Handle	G202V_0055BE90::HandleNetworkOccupantRemoved	cSC4Vehicle::HandleNetworkOccupantRemoved	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0055DD50	Veh_0055DD50::Update	Veh_0055DD50::UpdateMotionBlur	cSC4Vehicle::UpdateMotionBlur	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00562C10	G336T_00562C10_00562C10::Run	G336T_00562C10_00562C10::AddAutomaton	cSC4VehicleManager::AddAutomaton	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00562E20	G171_W_00562E20::On	G171_W_00562E20::DoWinProcMessage	cSC4ViewInputControlPlayerDrive::DoWinProcMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00566E30	Cls_00566E30_005FFE60::QI_00566E30	Cls_00566E30_005FFE60::QueryInterface	cSC4WatercraftManager::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	00566F30	Cls_00566F30_005FFE60::QI_00566F30	Cls_00566F30_005FFE60::QueryInterface	cSC4Watercraft::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00568F30	G202M_00568F30::Create	G202M_00568F30::CreateAutomaton	cSC4WatercraftManager::CreateAutomaton	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0056E340	Ctl56_0056E340::DoMessage	Ctl56_0056E340::HandleEnterState	cSC4Watercraft::HandleEnterState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00572CF0	cSC4Automaton_00572CF0::Simulate	cSC4Automaton_00572CF0::DoAnimationTick	cSC4Watercraft::DoAnimationTick	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005744A0	G146W_005744A0::Shut	G146W_005744A0::Shutdown	cSC4WatercraftManager::Shutdown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005775E0	G166M_Sec_005775E0::Find	G166M_Sec_005775E0::GetMostRecentDisasterLocation	cSC4DisasterLayer::GetMostRecentDisasterLocation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00577E90	G119_S_00577E90::End	G119_S_00577E90::DisasterHasEnded	cSC4DisasterLayer::DisasterHasEnded	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00579A60	G193_00579A60::Count	G193_00579A60::GetFireCountInCellRect	cSC4DisasterInstanceFire::GetFireCountInCellRect	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0057A7D0	FireSim_0057A7D0::StartFire	FireSim_0057A7D0::Ignite	cSC4DisasterInstanceFire::Ignite	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0057B7B0	G96F_0057B7B0::Burn	G96F_0057B7B0::BurnDownFire	cSC4DisasterInstanceFire::BurnDownFire	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0057D040	cSC4DisasterManagerPipeBurst_0057D040::CreateRandomDisaster	cSC4DisasterManagerPipeBurst_0057D040::AttemptDisasterStart	cSC4DisasterManagerPipeBurst::AttemptDisasterStart	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0057F220	G78_0057F220::Run	G78_0057F220::AttemptDisasterStart	cSC4DisasterManagerToxic::AttemptDisasterStart	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0057F260	G166H_Obj_0057F260::OnMsg	G166H_Obj_0057F260::OnStandardMessage	cSC4DisasterManagerToxic::OnStandardMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0057F550	G77_0057F550::Get	G77_0057F550::GetLavaHeightByCityCell	cSC4DisasterInstanceVolcano::GetLavaHeightByCityCell	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0057FCE0	G57F_Quake_0057FCE0::CreateFx	G57F_Quake_0057FCE0::CreateParticleEffect	cSC4DisasterInstanceVolcano::CreateParticleEffect	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00580300	G93Dis_00580300::Shut	G93Dis_00580300::Shutdown	cSC4ViewInputControlEffectDisaster::Shutdown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00580370	G91_00580370::MouseUp	G91_00580370::OnMouseUpL	cSC4ViewInputControlEffectDisaster::OnMouseUpL	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00583990	G20Part::Set	G20Part::SetFloatParams	cSC4DynamicParticleEffect::SetFloatParams	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00584170	G164E_00584170::SetVoid	G164E_00584170::SetVoidParams	cSC4DynamicParticleEffect::SetVoidParams	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00588810	G80X_00588810::SetCam	G80X_00588810::SetCameraParams	cSC4EffectsCollection::SetCameraParams	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0058B500	G162Coll_0058B500::Get	G162Coll_0058B500::GetEffectDescription	cSC4EffectsCollection::GetEffectDescription	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0058BEF0	G78_0058BEF0::Run	G78_0058BEF0::BeginCollection	cSC4EffectsCollection::BeginCollection	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0058D9E0	G308_C::QI	G308_C::QueryInterface	cSC4EffectsManager::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005939B0	Mgr_005939B0::Create	Mgr_005939B0::CreateVisualEffect	cSC4EffectsManager::CreateVisualEffect	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005CA7A0	G73Q_005CA7A0::QI_005CA7A0	G73Q_005CA7A0::QueryInterface	cSC4ConstructionOccupant::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005D7B40	cThing_005D7B40::Increment	cThing_005D7B40::AddRef	cSC4GlyphTextureManager::AddRef	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	005E89C0	G96X_005E89C0::QI	G96X_005E89C0::QueryInterface	cSC4Occupant::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005E8B90	cThing_005E8B90::SetByte	cThing_005E8B90::SetAllFlags	cSC4Occupant::SetAllFlags	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005E90E0	G152_B_005E90E0::Set	G152_B_005E90E0::SetHighlight	cSC4Occupant::SetHighlight	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005E96E0	G117J_005E96E0_005E96E0::Inc	G117J_005E96E0_005E96E0::IsPropertyHolderIncluded	cSC4DefaultOccupantFilter::IsPropertyHolderIncluded	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005E9E40	Lvl_005E9E40_005E9CA0::Is	Lvl_005E9E40_005E9CA0::IsOccupantIncluded	cSC4ViewLevelOccupantFilter::IsOccupantIncluded	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005EBD20	G21Q005EBD20::QI	G21Q005EBD20::QueryInterface	cSC43DPlaceableObject::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005EC110	G89D_005EC110::Set	G89D_005EC110::SetOverlaysVisible	cSC43DPlaceableObject::SetOverlaysVisible	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005EC960	D121_005EC960::QI	D121_005EC960::QueryInterface	cSC4PropOccupant::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	005EC9E0	G53A_005EC9E0::Set	G53A_005EC9E0::SetOrientation	cSC4PropOccupant::SetOrientation	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	005ECAE0	cThing_005ECAE0::SetByte	cThing_005ECAE0::SetPropUsage	cSC4PropOccupant::SetPropUsage	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	005ECB10	G142_005ECB10::QI	G142_005ECB10::QueryInterface	cSC4PropOccupantTerrainDecal::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005ECC70	G26Q::QI	G26Q::QueryInterface	cSC4PropOccupantAutomataController::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005EEFF0	cPO::SetRange	cPO::SetSimulatorDateRange	cSC4PropOccupant::SetSimulatorDateRange	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	005EF220	G93Prop_005EF220::SetPos	G93Prop_005EF220::SetPosition	cSC4PropOccupantVisualEffect::SetPosition	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005F12A0	G22Sec::SetVis	G22Sec::SetVisibility	cSC4PylonOccupant::SetVisibility	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005F47C0	G20Q::QI	G20Q::QueryInterface	cSC4ScriptServiceResourceFactory::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005F4870	G226_Get_005F4870	GZUIScriptLoadBuffer_005F4870	cSC4ScriptServiceResourceFactory::GZUIScriptLoadBuffer	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005F48B0	gm1290_Fac_5F4::Load	gm1290_Fac_5F4::GZUIScriptLoadString	cSC4ScriptServiceResourceFactory::GZUIScriptLoadString	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005F7650	G67_005F7650::QI	G67_005F7650::QueryInterface	cSC4TextDecalOccupant::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005F8AE0	T388h_005F8AE0_005F8AE0::DoMessage	T388h_005F8AE0_005F8AE0::GZOnKeyDown	cSC4WinGridPopupStringListMenu::GZOnKeyDown	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	005FB100	G21Q005FB100::QI	G21Q005FB100::QueryInterface	cSC4ViewInputControl::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005FD310	G132J::QI	G132J::QueryInterface	cSCExemplarPropertyHolder::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005FEB20	G65C_005FEB20::Has	G65C_005FEB20::HasProperty	cSCPropertyHolder::HasProperty	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005FEC20	G1735_EC20_005FEC20::Has	G1735_EC20_005FEC20::HasProperty	cSCExemplarPropertyHolder::HasProperty	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005FF160	G130H_005FF160::Compact_005FF160	G130H_005FF160::CompactProperties	cSCPropertyHolder::CompactProperties	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	005FF6D0	H5F_005FF6D0::Add	H5F_005FF6D0::AddProperty	cSCPropertyHolder::AddProperty	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0060C800	G22Q::QI	G22Q::QueryInterface	cSC4NetworkLot::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00610020	S61_00610020::Get	S61_00610020::GetLotConfigurationObjectArray	cSC4NetworkLot::GetLotConfigurationObjectArray	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00610540	G15A::IsOcc	G15A::IsOccupantSubwayStation	cSC4NetworkManager::IsOccupantSubwayStation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00610550	G24Find	FindPipeOccupant_00610550	cSC4NetworkManager::FindPipeOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00610750	D121_00610750::QI	D121_00610750::QueryInterface	cSC4NetworkManager::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00610AD0	G177_N_00610AD0::Map	G177_N_00610AD0::MapPreviewTexture	cSC4NetworkManager::MapPreviewTexture	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00611530	cSC4NetworkManager_00611530::Auto	cSC4NetworkManager_00611530::AutoconnectLotNodes	cSC4NetworkManager::AutoconnectLotNodes	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006122B0	S61::Register	S61::RegisterConstructionCrew	cSC4NetworkManager::RegisterConstructionCrew	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00612480	G87_C_00612480::Add_00612480	G87_C_00612480::AddToRetrofitList	cSC4NetworkManager::AddToRetrofitList	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00612780	G164N_00612780_00612780::Get	G164N_00612780_00612780::GetAllIntersectionPieces	cSC4NetworkManager::GetAllIntersectionPieces	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00619320	G74L_Net_00619320::Connects	G74L_Net_00619320::ConnectsToNeighbor	cSC4NetworkOccupant::ConnectsToNeighbor	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0061A090	G130C_0061A090::Set_0061A090	G130C_0061A090::SetConnectionPathIDOverride	cSC4NetworkOccupant::SetConnectionPathIDOverride	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0061B490	G119_Q_0061B490::SetQuad	G119_Q_0061B490::SetQuadDraw	cSC4NetworkOccupant::SetQuadDraw	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00623CE0	SetQuadTrianglesToDraw990	SetQuadTrianglesToDraw_00623CE0	cSC4NetworkTool::SetQuadTrianglesToDraw	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00625580	G200_00625580::Clear	G200_00625580::ClearCellPreviews	cSC4NetworkTool::ClearCellPreviews	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00625640	Tool_00625640::Cost	Tool_00625640::GetCostOfSolution	cSC4NetworkTool::GetCostOfSolution	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0062BF60	GetLocaleString_0062BF60	GetFailureReasonString_0062BF60	cSC4NetworkTool::GetFailureReasonString	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0062D450	cSC4NetworkTool_0062D450::CompleteIntersections	cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections	cSC4NetworkTool::QueryUserForPotentialIntersections	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0063BDC0	Tool_0063BDC0_0063BDC0::All	Tool_0063BDC0_0063BDC0::PlaceAllSegments	cSC4NetworkTool::PlaceAllSegments	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00644F40	G165_QI_00644F40::QI	G165_QI_00644F40::QueryInterface	cSC4NetworkToolUI::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006452E0	cOwner_006452E0::Wrapper	cOwner_006452E0::ViewInputControlId	cSC4NetworkToolUI::ViewInputControlId	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006452F0	cOwner_006452F0::Tail	cOwner_006452F0::CursorId	cSC4NetworkToolUI::CursorId	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00645310	G21T::Enter	G21T::EnterUI	cSC4NetworkToolUI::EnterUI	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00645340	G22L::Leave	G22L::LeaveUI	cSC4NetworkToolUI::LeaveUI	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00646A80	G82_00646A80_00646A80::Msg	G82_00646A80_00646A80::DoMessage	cSC4NetworkToolUI::DoMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0064A140	G76W_0064A140::Msg	G76W_0064A140::DoMessage	cSC4PowerPoleOccupant::DoMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0064C6C0	PPO_0064C6C0::ChangeZoom	PPO_0064C6C0::ChangeZoomLevel	cSC4PowerPoleOccupant::ChangeZoomLevel	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0064D910	G146S_0064D910::Set	G146S_0064D910::SetDefaultExemplar	cSC4PowerPoleOccupant::SetDefaultExemplar	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0064F2B0	C64F_0064F2B0::DrawRanges	C64F_0064F2B0::SetTerrainHilight	cSC4PowerLineTool::SetTerrainHilight	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0064F570	G91_0064F570_0064F570::Fail	G91_0064F570_0064F570::GetFailureReasonString	cSC4PowerLineTool::GetFailureReasonString	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00652980	G124_00652980::Run	G124_00652980::DoNetworkSpecificPlacement	cSC4PowerLineTool::DoNetworkSpecificPlacement	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00657BE0	G192T_00657BE0::Clear	G192T_00657BE0::ClearCellPreviews	cSC4UndergroundNetworkTool::ClearCellPreviews	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00657DA0	UN7Tool_00657DA0_00657DA0::Create	UN7Tool_00657DA0_00657DA0::CreateCellInfosForCurrentPlacementTiles	cSC4UndergroundNetworkTool::CreateCellInfosForCurrentPlacementTiles	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00659470	G93Tool_00659470::Test	G93Tool_00659470::TestForAutoConnectOccupant	cSC4UndergroundNetworkTool::TestForAutoConnectOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006597E0	cSC4UndergroundNetworkTool_006597E0::PreviewCell	cSC4UndergroundNetworkTool_006597E0::AddCellPreview	cSC4UndergroundNetworkTool::AddCellPreview	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0065A200	OccB_0065A200::Zip	OccB_0065A200::GetZipperPieceType	cSC4UndergroundOccupant::GetZipperPieceType	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0065AF10	G192T_0065AF10_0065AF10::Update	G192T_0065AF10_0065AF10::ModelStateChanged	cSC4UndergroundOccupant::ModelStateChanged	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00661F50	G91_00661F50::MouseUp	G91_00661F50::OnMouseUpL	cSC4ViewInputControlNetworkTool::OnMouseUpL	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00664BA0	G24Cp::OnMouseUpL	G24Cp::GZOnMouseUpL	cGZWinColorPicker2::GZOnMouseUpL	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	00667940	G306T_00667940::Reg_00667940	G306T_00667940::Init	cSCExemplarCache::Init	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00669270	G88X_00669270::QI	G88X_00669270::QueryInterface	cSCExemplarResourceView::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00669990	cSCExemplarResourceView_00669990::ReloadProperties	cSCExemplarResourceView_00669990::revertResource	cSCExemplarResourceView::revertResource	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0066B110	Q388k_0066B110::QI	Q388k_0066B110::QueryInterface	cSCHappinessCurveEntryView::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0066B190	G84X_0066B190::QI	G84X_0066B190::QueryInterface	cSCGeneralResponseCurveEntryView::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0066CDB0	G89K_D_0066CDB0::add	G89K_D_0066CDB0::addPoint	cSCHappinessCurveEntryView::addPoint	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0066F740	TS_0066F740_0066F740::DoMessage	TS_0066F740_0066F740::GZOnCommand	cSCPropertyView::GZOnCommand	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00675D80	P111_00675D80::Paint	P111_00675D80::GZPaint	cSCEditValueDlg::GZPaint	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00677510	cSetCommand::Execute	cSetCommand::Parse	cSetCommand::Parse	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0067C430	W67_0067C380::Set	W67_0067C380::SetParent	cSCResExemplarCohort::SetParent	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0067CD20	C67_0067CD20_0067CD20::GetIt	C67_0067CD20_0067CD20::GetKey	cSCResExemplarCohort::GetKey	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0067D820	G80F_0067D820::Create	G80F_0067D820::CreateInstance	cSCResExemplarFactory::CreateInstance	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00682230	G92A_00682230::Cmd	G92A_00682230::GZOnCommand	cSCResKeyInputView::GZOnCommand	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00683270	G11E8::QI	G11E8::QueryInterface	cSCResKeyEnumerator::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006849E0	G68_006849E0::OnCmd	G68_006849E0::GZOnCommand	cSCResKeyTableEntryView::GZOnCommand	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	00685610	G108C_00685610::OnDown	G108C_00685610::GZOnMouseDownL	cSCResourceCatalogView::GZOnMouseDownL	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00685660	G106V_00685660::OnMouseMove	G106V_00685660::GZOnMouseMove	cSCResourceCatalogView::GZOnMouseMove	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	006856B0	cRW_006856B0::ReleaseMouse	cRW_006856B0::GZOnMouseUpL	cSCResourceCatalogView::GZOnMouseUpL	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00685CF0	G82_00685CF0::Refresh	G82_00685CF0::RefreshKeyList	cSCResourceCatalogView::RefreshKeyList	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00688370	cSC4ValueDialog_00688370::Apply	cSC4ValueDialog_00688370::GetValue	cSCSint64TextEntryView::GetValue	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00698DE0	L12Sim_00698DE0::Create	L12Sim_00698DE0::AddNewBuildingOccupant	cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0069EA50	G145D_0069EA50::QI	G145D_0069EA50::QueryInterface	cSC4CommercialSimulator::QueryInterface	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0069F430	G88X_0069F430::Get	G88X_0069F430::GetCrimeHotspot	cSC4CrimeSimulator::GetCrimeHotspot	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0069F710	G142_0069F710::Req	G142_0069F710::GetRequestedShare	cSC4CrimeSimulator::GetRequestedShare	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006A96C0	G_006A96C0::QI	G_006A96C0::QueryInterface	cSC4DepartmentBudget::QueryInterface	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	006A9730	G28R006A9730::Rel	G28R006A9730::Release	cSC4DepartmentBudget::Release	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	006AC550	G151_B_006AC550::QI	G151_B_006AC550::QueryInterface	cSC4FirePlaneDispatchSource::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006AD060	G157B_006AD060::Strike	G157B_006AD060::BeginStrike	cSC4FireProtectionSimulator::BeginStrike	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006AD170	G69_006AD170::Set	G69_006AD170::ProtectionSetStationBaseCallNumber	cSC4FireProtectionSimulator::ProtectionSetStationBaseCallNumber	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006AD190	G69_006AD170_006AD190_005E06D0::Set_006AD190	G69_006AD170_006AD190_005E06D0::ProtectionSetStationAvailabilityFlags	cSC4FireProtectionSimulator::ProtectionSetStationAvailabilityFlags	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006AD1E0	G130C_006AD1E0::Shut_006AD1E0	G130C_006AD1E0::Shutdown	cSC4FireProtectionSimulator::Shutdown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006AD7C0	FPS::GetEffect	FPS::ProtectionGetStationEffect	cSC4FireProtectionSimulator::ProtectionGetStationEffect	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006AFC60	G22Fs::Dem	G22Fs::DemolishFloraOccupant	cSC4FloraSimulator::DemolishFloraOccupant	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006B07B0	FloraSim990::GetBest	FloraSim990::GetBestFloraTypeForLocation	cSC4FloraSimulator::GetBestFloraTypeForLocation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006B0FC0	G77_006B0FC0::Valid	G77_006B0FC0::IsFloraTypeValid	cSC4FloraSimulator::IsFloraTypeValid	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006B0FF0	G118C_006B0FF0::Valid	G118C_006B0FF0::IsFloraFamilyTypeValid	cSC4FloraSimulator::IsFloraFamilyTypeValid	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006B1040	Fl79_006B1040::Get	Fl79_006B1040::GetStaticFloraData	cSC4FloraSimulator::GetStaticFloraData	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006BF190	G148_C_006BF190::QI	G148_C_006BF190::QueryInterface	cSC4Lot::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006BF610	G71_006BF610::Upd	G71_006BF610::UpdateSlope	cSC4Lot::UpdateSlope	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006BF630	G18Lot::Days	G18Lot::GetDaysSinceLastStateChange	cSC4Lot::GetDaysSinceLastStateChange	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006BF660	G76L_006BF660::Set	G76L_006BF660::SetTravelDesignate	cSC4Lot::SetTravelDesignate	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006BF9B0	G130L_006BF9B0::Cap_006BF9B0	G130L_006BF9B0::GetCapacity	cSC4Lot::GetCapacity	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006BFA00	G80X_006BFA00::Get	G80X_006BFA00::GetBuildingType	cSC4Lot::GetBuildingType	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006BFA30	G155_006BFA30::Get	G155_006BFA30::GetBuilding	cSC4Lot::GetBuilding	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006BFCE0	G78_006BFCE0::Run	G78_006BFCE0::HasJobAccess	cSC4Lot::HasJobAccess	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C0510	G92X_006C0510::Get	G92X_006C0510::GetTravelPopulation	cSC4Lot::GetTravelPopulation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C0550	L121_006C0550::Reset	L121_006C0550::ResetTravelPopulation	cSC4Lot::ResetTravelPopulation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C1940	G229S_Lot_006C1940::Set_006C1940	G229S_Lot_006C1940::SetPopulation	cSC4Lot::SetPopulation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C1D10	G155_006C1D10::Check	G155_006C1D10::HasOrganicRoadAccess	cSC4Lot::HasOrganicRoadAccess	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C20A0	cThing_006C20A0::SetByte	cThing_006C20A0::SetFacing	cSC4Lot::SetFacing	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C20E0	cOwner_006C20E0::target	cOwner_006C20E0::HasRoadAccess	cSC4Lot::HasRoadAccess	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C20F0	cThing_006C20F0::GetValue	cThing_006C20F0::GetZoneType	cSC4Lot::GetZoneType	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C2110	cThing_006C2110::GetValue	cThing_006C2110::GetCondition	cSC4Lot::GetCondition	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C2120	cThing_006C2120::GetFlag	cThing_006C2120::GetVerticesAreLocked	cSC4Lot::GetVerticesAreLocked	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C2150	cThing_006C2150::Check	cThing_006C2150::IsInLivableState	cSC4Lot::IsInLivableState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C21A0	cThing_006C21A0::GetFlag	cThing_006C21A0::GetNeedsPower	cSC4Lot::GetNeedsPower	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C21F0	cThing_006C21F0::Get	cThing_006C21F0::GetOccupantWealth	cSC4Lot::GetOccupantWealth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C2220	cThing_006C2220::GetFlag	cThing_006C2220::IsHistorical	cSC4Lot::IsHistorical	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C2250	cThing_006C2250::Get	cThing_006C2250::GetVacateReason	cSC4Lot::GetVacateReason	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C26D0	LotSC_006C26D0::SetCond	LotSC_006C26D0::SetCondition	cSC4Lot::SetCondition	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006C4190	G16Bmp_006C4190_006BD9F0::FreeMemory_006C4190	G16Bmp_006C4190_006BD9F0::UpdateLotRetainingWalls	cSC4LotDeveloper::UpdateLotRetainingWalls	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006CC1D0	G156D_006CC1D0::Demolish	G156D_006CC1D0::StartDemolishLot	cSC4LotDeveloper::StartDemolishLot	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006CE140	G17D::Get	G17D::GetExpirationDate	cSC4NeighborDeal::GetExpirationDate	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006CE160	G73N_006CE160::SetE	G73N_006CE160::SetExpirationDate	cSC4NeighborDeal::SetExpirationDate	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006CE1E0	G73N_006CE160_006CE1E0::SetS	G73N_006CE160_006CE1E0::SetSuspensionDate	cSC4NeighborDeal::SetSuspensionDate	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006CE250	cThing_006CE250::Set	cThing_006CE250::SetLastIncAmount	cSC4NeighborDeal::SetLastIncAmount	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006CE260	G88X_006CE260::QI	G88X_006CE260::QueryInterface	cSC4NeighborDeal::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006CE2E0	G291D_006CE2E0::Load_006CE2E0	G291D_006CE2E0::Copy	cSC4NeighborDeal::Copy	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006CF360	G177_T_006CF360::Upd	G177_T_006CF360::UpdateState	cSC4NeighborDeal::UpdateState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006D5D20	G21Q006D5D20::QI	G21Q006D5D20::QueryInterface	cSC4PathFinder::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006D6030	G24PF::Get	G24PF::GetTripLengthScaledForDisplay	cSC4PathFinder::GetTripLengthScaledForDisplay	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006D6D20	cThing_006D6D20::Clear	cThing_006D6D20::ClearAllFlags	cSC4PathFinder::ClearAllFlags	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006D6D80	cThing_006D6D80::Clear	cThing_006D6D80::ClearAllDestinationFlags	cSC4PathFinder::ClearAllDestinationFlags	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006D6DD0	cThing_006D6DD0::Reset	cThing_006D6DD0::ClearAllTravelTypeFlags	cSC4PathFinder::ClearAllTravelTypeFlags	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006D6DF0	cThing_006D6DF0::SetField	cThing_006D6DF0::SetMaxTripLength	cSC4PathFinder::SetMaxTripLength	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006D6E80	cThing_006D6E80::Clear	cThing_006D6E80::Reset	cSC4PathFinder::Reset	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006D7070	cPathFinder_006D7070::GetPath	cPathFinder_006D7070::GetCompressedRoute	cSC4PathFinder::GetCompressedRoute	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006DF760	cThing_006DF760::Compare	cThing_006DF760::CanHandleDispatchType	cSC4FirePlaneDispatchSource::CanHandleDispatchType	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006DF770	G96S_006DF770::Get	G96S_006DF770::GetDispatchesAtStation	cSC4PoliceHelicopterDispatchSource::GetDispatchesAtStation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006DFA00	cBits_006DFA00_006DFA00::Next	cBits_006DFA00_006DFA00::DispatchFromStation	cSC4PoliceHelicopterDispatchSource::DispatchFromStation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006DFB60	gm1276_Sim_6DFB60::DispatchNearest	gm1276_Sim_6DFB60::DispatchFromNearestStation	cSC4FirePlaneDispatchSource::DispatchFromNearestStation	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E02D0	G69_006AD170_006E02D0_005E06D0::Set_006E02D0	G69_006AD170_006E02D0_005E06D0::ProtectionSetStationBaseCallNumber	cSC4PoliceSimulator::ProtectionSetStationBaseCallNumber	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E02F0	G69_006AD170_006E02F0_005E06D0::Set_006E02F0	G69_006AD170_006E02F0_005E06D0::ProtectionSetStationAvailabilityFlags	cSC4PoliceSimulator::ProtectionSetStationAvailabilityFlags	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E0610	G200_006E0610::End	G200_006E0610::ProtectionEndOfCycle	cSC4PoliceSimulator::ProtectionEndOfCycle	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E0830	G93Pol_006E0830::End	G93Pol_006E0830::EndStrike	cSC4PoliceSimulator::EndStrike	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E2CD0	D216_006E2CD0::QI	D216_006E2CD0::QueryInterface	cSC4PollutionSimulator::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E2DD0	G21Pl::Cap	G21Pl::GetIncineratorCurrentCapacity	cSC4PollutionSimulator::GetIncineratorCurrentCapacity	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E2DF0	G22Po::Cap	G22Po::GetWasteToEnergyCurrentCapacity	cSC4PollutionSimulator::GetWasteToEnergyCurrentCapacity	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E2E10	G20Pol_006E2E10_006BD9F0::GetCap_006E2E10	G20Pol_006E2E10_006BD9F0::GetWaterTreatmentMaxCapacity	cSC4PollutionSimulator::GetWaterTreatmentMaxCapacity	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E2E30	G22Po_006E2E30_006BD9F0::Cap_006E2E30	G22Po_006E2E30_006BD9F0::GetWaterTreatmentCurrentCapacity	cSC4PollutionSimulator::GetWaterTreatmentCurrentCapacity	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E2E50	G20Pol::GetCap	G20Pol::GetWaterTreatmentUsedCapacity	cSC4PollutionSimulator::GetWaterTreatmentUsedCapacity	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E2ED0	G102Y_006E2ED0::IsRad	G102Y_006E2ED0::IsRadioactive	cSC4PollutionSimulator::IsRadioactive	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E2FF0	cThing_006E2FF0::Check	cThing_006E2FF0::IsGarbageUncollected	cSC4PollutionSimulator::IsGarbageUncollected	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E3020	cThing_006E3020::GetValue	cThing_006E3020::GetAverageGarbageValue	cSC4PollutionSimulator::GetAverageGarbageValue	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E3070	G130P_006E3070::Set_006E3070	G130P_006E3070::SetAirValue	cSC4PollutionSimulator::SetAirValue	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E30F0	G151_B_006E30F0::Set	G151_B_006E30F0::SetGarbageValue	cSC4PollutionSimulator::SetGarbageValue	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E3250	G200_006E3250::Add	G200_006E3250::GarbagePutInLandfill	cSC4PollutionSimulator::GarbagePutInLandfill	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E3720	G109V_006E3720_006E3720::Cap	G109V_006E3720_006E3720::GetRecyclingCenterCurrentCapacity	cSC4PollutionSimulator::GetRecyclingCenterCurrentCapacity	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E3770	G166A_Sim_006E3770::Eff	G166A_Sim_006E3770::GetCurrentOccupantEfficiency	cSC4PollutionSimulator::GetCurrentOccupantEfficiency	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E3BC0	G186S_006E3BC0::GetShare	G186S_006E3BC0::GetRequestedShare	cSC4PollutionSimulator::GetRequestedShare	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E4F20	cThing_006E4F20::Get	cThing_006E4F20::GetGarbageAbductedPrevMonth	cSC4PollutionSimulator::GetGarbageAbductedPrevMonth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E4F30	cThing_006E4F30::GetValue	cThing_006E4F30::GetGarbageProducedPrevMonth	cSC4PollutionSimulator::GetGarbageProducedPrevMonth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E4F40	cOwner_006E4F40::GetPair	cOwner_006E4F40::GetGarbageImportedPrevMonth	cSC4PollutionSimulator::GetGarbageImportedPrevMonth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E4F50	cThing_006E4F50::Get	cThing_006E4F50::GetGarbageExportedPrevMonth	cSC4PollutionSimulator::GetGarbageExportedPrevMonth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E4F60	cThing_006E4F60::Get	cThing_006E4F60::GetGarbageRecycledPrevMonth	cSC4PollutionSimulator::GetGarbageRecycledPrevMonth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E4F70	cThing_006E4F70::Get	cThing_006E4F70::GetGarbageIncineratedPrevMonth	cSC4PollutionSimulator::GetGarbageIncineratedPrevMonth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E4F80	cOwner_006E4F80::Get	cOwner_006E4F80::GetGarbageConvertedToEnergyPrevMonth	cSC4PollutionSimulator::GetGarbageConvertedToEnergyPrevMonth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E4F90	cThing_006E4F90::Get	cThing_006E4F90::GetGarbageLandfilledPrevMonth	cSC4PollutionSimulator::GetGarbageLandfilledPrevMonth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E8FD0	D121_006E8FD0::QI	D121_006E8FD0::QueryInterface	cSC4PortDeveloper::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006E94C0	G1748C_6E94C0_006E94C0::Count	G1748C_6E94C0_006E94C0::GetNumPorts	cSC4PortDeveloper::GetNumPorts	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EA2F0	CA::GetAll	CA::GetAllPortLots	cSC4PortDeveloper::GetAllPortLots	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EABC0	G155_006EABC0::QI	G155_006EABC0::QueryInterface	cSC4PowerSimulator::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EAC90	G95P_006EAC90::Cell	G95P_006EAC90::CellToPosition	cSC4PowerSimulator::CellToPosition	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EAD50	cThing_006EAD50::Forward	cThing_006EAD50::GetSupplyValue	cSC4PowerSimulator::GetSupplyValue	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EB070	Sim70_006EB070::Notify	Sim70_006EB070::IsPowered	cSC4PowerSimulator::IsPowered	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EB0D0	G96Pow_006EB0D0	GetOccupantPowerConsumed_006EB0D0	cSC4PowerSimulator::GetOccupantPowerConsumed	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EB110	G69_006AD170_006EB110_005E06D0::Set_006EB110	G69_006AD170_006EB110_005E06D0::GetOccupantMaxPowerProduced	cSC4PowerSimulator::GetOccupantMaxPowerProduced	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EB150	G18Pow::Strike	G18Pow::GetStrikeLength	cSC4PowerSimulator::GetStrikeLength	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EB180	cOwner_006EB180::TailCall	cOwner_006EB180::GetFundingPercent	cSC4PowerSimulator::GetFundingPercent	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EB2F0	G140U_Sim_006DA640_006EB2F0::GetOccupantMonthlyUpkeepCost_006DA640_006EB2F0	G140U_Sim_006DA640_006EB2F0::GetMonthlyPowerGenerationCost	cSC4PowerSimulator::GetMonthlyPowerGenerationCost	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006EB3D0	G87_C_006EB3D0::Pow_006EB3D0	G87_C_006EB3D0::IsOccupantPowered	cSC4PowerSimulator::IsOccupantPowered	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006F0E30	G89Q_D_006F0E30::QI	G89Q_D_006F0E30::QueryInterface	cSC4WealthRequester::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006F4DB0	G167PD_6F4DB0_006F4DB0::Upd	G167PD_6F4DB0_006F4DB0::UpdateAllOptionalProps	cSC4PropDeveloper::UpdateAllOptionalProps	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006F5B00	gm12PS::GetMax	gm12PS::GetMaxPossibleDispatchCount	cSC4ProtectionSimulator::GetMaxPossibleDispatchCount	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006F6E60	G145D_006F6E60::QI	G145D_006F6E60::QueryInterface	cSC4ResidentialSimulator::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	006F6F10	cThing_006F6F10::Query	cThing_006F6F10::SchoolIsOnStrike	cSC4ResidentialSimulator::SchoolIsOnStrike	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006F6F20	cThing_006F6F20::IsSet	cThing_006F6F20::HealthIsOnStrike	cSC4ResidentialSimulator::HealthIsOnStrike	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006F7AB0	G124_006F7AB0::Run	G124_006F7AB0::GetCellHQByWealth	cSC4ResidentialSimulator::GetCellHQByWealth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006F7DA0	G69_006F7DA0::Set	G69_006F7DA0::SetAutoBudget	cSC4ResidentialSimulator::SetAutoBudget	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006F9590	G272_006F9590::Total	G272_006F9590::GetSchoolBuildingCount	cSC4ResidentialSimulator::GetSchoolBuildingCount	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006F9600	G142_006F9600::Total	G142_006F9600::GetHospitalBuildingCount	cSC4ResidentialSimulator::GetHospitalBuildingCount	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006FAE50	G124_006FAE50::Run	G124_006FAE50::GetHospitalBuildings	cSC4ResidentialSimulator::GetHospitalBuildings	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006FCF30	RS938a::Get	RS938a::GetAverageEQGrid	cSC4ResidentialSimulator::GetAverageEQGrid	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006FCFD0	RS938b::Get	RS938b::GetAverageHQGrid	cSC4ResidentialSimulator::GetAverageHQGrid	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006FEA60	cThing_006FEA60::SetValue	cThing_006FEA60::SetGlobalAutoBudgetForSchools	cSC4ResidentialSimulator::SetGlobalAutoBudgetForSchools	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	006FEA80	cThing_006FEA80::SetByte	cThing_006FEA80::SetGlobalAutoBudgetForHospitals	cSC4ResidentialSimulator::SetGlobalAutoBudgetForHospitals	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00700F20	G11E5::Send	G11E5::SendAdvisorUpgradeMessage	cSC4SeaportDeveloper::SendAdvisorUpgradeMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00700FA0	G90B_00700FA0::Update	G90B_00700FA0::UpdateBudget	cSC4AirportDeveloper::UpdateBudget	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00701F70	G195T_00701F70::Tick	G195T_00701F70::DoMonthlyTick	cSC4SeaportDeveloper::DoMonthlyTick	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007026D0	G14Sim::Set	G14Sim::SetSimSpeed	cSC4Simulator::SetSimSpeed	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0070D7E0	G180_C_0070D7E0::QI	G180_C_0070D7E0::QueryInterface	cSC4TrafficSimulator::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00725680	G76W_00725680::Get	G76W_00725680::GetCurrentSeasonMonth	cSC4WeatherSimulator::GetCurrentSeasonMonth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007256F0	G20Weather::Get	G20Weather::GetHumidity	cSC4WeatherSimulator::GetHumidity	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00725710	cTarget_00725710::CallSlot22	cTarget_00725710::GetWindAtCell	cSC4WeatherSimulator::GetWindAtCell	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00725720	D216_00725720::QI	D216_00725720::QueryInterface	cSC4WeatherSimulator::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00725940	G146T_00725940::Shut	G146T_00725940::Shutdown	cSC4WeatherSimulator::Shutdown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00725A00	G71_00725A00::Get	G71_00725A00::GetAmbientWind	cSC4WeatherSimulator::GetAmbientWind	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00726150	G228_00726150::Get	G228_00726150::GetMoistureValue	cSC4WeatherSimulator::GetMoistureValue	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00747720	cWaterGrid::AddTestWater	cWaterGrid::StartFlood	cSTETerrain::StartFlood	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0074ED40	Ter833g::Reconcile	Ter833g::ReconcileEdgesWithNeighboringCities	cSTETerrain::ReconcileEdgesWithNeighboringCities	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00752940	TV::DrawQuad	TV::DrawTexturedTerrainQuad	cSTETerrainView3D::DrawTexturedTerrainQuad	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00759750	View818_00759750::Level	View818_00759750::LevelCell	cSTETerrainView3D::LevelCell	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00762D30	Sub_762_00762D30::DoMsg	Sub_762_00762D30::DoWinProcMessage	cSC4AdvisorPopupTracker::DoWinProcMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00768670	G196W_00768670_00768670::Show	G196W_00768670_00768670::ShowWindow	cSC4BudgetUIWinProc::ShowWindow	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007693E0	G21Q::QI	G21Q::QueryInterface	cSC4BuildingSelectWinProc::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0076A0C0	G93Cr_0076A0C0::Msg	G93Cr_0076A0C0::DoWinProcMessage	cSC4CreditsWinProc::DoWinProcMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00777C90	G76W_00777C90::On	G76W_00777C90::GZOnButtonActivate	cSC4DialogWinProcBase::GZOnButtonActivate	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0078C200	G68_0079A040_0078C200_005E06D0::QI_0078C200	G68_0079A040_0078C200_005E06D0::QueryInterface	cSC4PanelUIWinProc::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0078CF80	G68S_0078CF80::QI	G68S_0078CF80::QueryInterface	cSC4UIHTMLHook::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00793080	G262A_00793080_00793080::QI	G262A_00793080_00793080::QueryInterface	cSC4WinAdviceList::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00793ED0	AlertBorder_ED0_00793ED0::QI	AlertBorder_ED0_00793ED0::QueryInterface	cSC4WinAlertBorder::QueryInterface	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00794100	G224G_S_00794100::Paint	G224G_S_00794100::GZPaint	cSC4WinAlertBorder::GZPaint	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	00794220	G15A::Up	G15A::GZOnMouseUpL	cSC4WinResizableOutline::GZOnMouseUpL	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	00794BF0	cSC4WinResizableOutline_00794BF0::DrawFrame	cSC4WinResizableOutline_00794BF0::GZPaint	cSC4WinResizableOutline::GZPaint	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	00797F50	Cls_00797F50_007616E0::QI_00797F50	Cls_00797F50_007616E0::QueryInterface	cSC4WinCalloutBox::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0079A040	G68_0079A040::QI	G68_0079A040::QueryInterface	cSC4CatalogItem::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0079A7D0	G21Cv::SetStyle	G21Cv::SetTextFontStyle	cSC4WinCatalogView::SetTextFontStyle	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0079B050	G22Fr::Get	G22Fr::GetContentRect	cSC4WinTertiaryMenuFrame::GetContentRect	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0079BA40	G1748F_79BA40_0079BA40::Move	G1748F_79BA40_0079BA40::GZOnMouseMove	cSC4WinCatalogView::GZOnMouseMove	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0079BAB0	G85_0079BAB0::QI	G85_0079BAB0::QueryInterface	cSC4CheatCodeEntryDialog::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0079C400	Dlg77_0079C400::OnKeyDown	Dlg77_0079C400::GZOnKeyDown	cSC4CheatCodeEntryDialog::GZOnKeyDown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0079CF20	G85_0079CF20::QI	G85_0079CF20::QueryInterface	cSC4WinIntroVideoScreen::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0079D490	Screen::Paint	Screen::GZPaint	cSC4WinIntroVideoScreen::GZPaint	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0079D670	G78_0079D670::Run	G78_0079D670::Shutdown	cSC4WinLoadHeightField::Shutdown	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0079DCE0	G130W_0079DCE0::QI_0079DCE0	G130W_0079DCE0::QueryInterface	cSC4WinMapView::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007A6290	MV878_0079E5A0::Show878	MV878_0079E5A0::ShowWindow	cSC4WinMapView::ShowWindow	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007A7720	G68_007A7720::Down	G68_007A7720::GZOnMouseDownL	cSC4WinMiniMap::GZOnMouseDownL	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007AA640	G90Q_007AA640::QI	G90Q_007AA640::QueryInterface	cSC4WinRegionScreen::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007AB130	cSC4WinRegionScroll_007AB130::Plot	cSC4WinRegionScroll_007AB130::GZPaint	cSC4WinRegionScroll::GZPaint	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	007AB760	G81_007AB760::OnMouseMove	G81_007AB760::GZOnMouseMove	cSC4WinRegionScreen::GZOnMouseMove	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007AB790	G76W_007AB790::Run	G76W_007AB790::GZOnMouseDownR	cSC4WinRegionScreen::GZOnMouseDownR	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007AD3B0	G119_W_007AD3B0::OnR	G119_W_007AD3B0::GZOnMouseDownR	cSC4WinRegionScroll::GZOnMouseDownR	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	007B6AD0	G87_C_007B6AD0_007B6AD0::Move_007B6AD0	G87_C_007B6AD0_007B6AD0::GZOnMouseMove	cSC4WinSnapshotTaker::GZOnMouseMove	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	007B6B30	W7B_007B6B30::Draw	W7B_007B6B30::GZPaint	cSC4WinSnapshotTaker::GZPaint	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	007B6FF0	G224N_S_007B6FF0::OnKeyDown	G224N_S_007B6FF0::GZOnKeyDown	cSC4WinSnapshotTaker::GZOnKeyDown	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	007BE0E0	G93Snap_007BE0E0::Msg	G93Snap_007BE0E0::DoMessage	cSC4WinSnapshotTaker::DoMessage	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	007BE180	G95_007BE180::QI	G95_007BE180::QueryInterface	cSC4WinSplashScreen::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	007BF670	TB843_007BF670::Set	TB843_007BF670::SetDataSource	cSC4WinTrendBar::SetDataSource	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007BFB30	G81_007BFB30::OnMouseDownL	G81_007BFB30::GZOnMouseDownL	cWinBMPView::GZOnMouseDownL	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007BFB60	Wn79_007BFB60::Down	Wn79_007BFB60::GZOnMouseDownR	cWinBMPView::GZOnMouseDownR	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007BFBA0	G69_007BFBA0::Up	G69_007BFBA0::GZOnMouseUpR	cWinBMPView::GZOnMouseUpR	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007BFEE0	G87_C_007BFEE0::QI_007BFEE0	G87_C_007BFEE0::QueryInterface	cWinBMPView::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007C1980	G87_R_007C1980::Set_007C1980	G87_R_007C1980::SetCamera	cSC43DRender::SetCamera	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007C1AC0	G91_007C1AC0::SetView	G91_007C1AC0::SetUICameraView	cSC43DRender::SetUICameraView	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007C2400	Objq_007C2400::Draw	Objq_007C2400::DrawTexturedViewportRectangle	cSC43DRender::DrawTexturedViewportRectangle	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007C2570	G141R_007C2570::Take	G141R_007C2570::TakeSnapshot	cSC43DRender::TakeSnapshot	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007C2610	G225_007C2610::Set	G225_007C2610::SetBackgroundPicture	cSC43DRender::SetBackgroundPicture	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007C2D50	G20Rn::Stats	G20Rn::GetStatsString1	cSC43DRender::GetStatsString1	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007C3BE0	G119_D_007C3BE0::Set	G119_D_007C3BE0::SetGDriver	cSC43DRender::SetGDriver	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007CB940	G21Q007CB940::QI	G21Q007CB940::QueryInterface	cSC4CameraControl::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007D0420	G95_007D0420::Log	G95_007D0420::LogConfigurationToFile	cSC4ConfigRuleManager::LogConfigurationToFile	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E5630	D216_007E5630::QI	D216_007E5630::QueryInterface	cSC4View3DWin::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E5700	G21K::Set	G21K::SetKeyAccelerator	cSC4View3DWin::SetKeyAccelerator	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E5740	G72_007E5740::Stop	G72_007E5740::ScrollStop	cSC4View3DWin::ScrollStop	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E57C0	G22V::Get	G22V::GetCurrentViewFilterInfo	cSC4View3DWin::GetCurrentViewFilterInfo	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E5800	G17W2::SetLevel	G17W2::SetCurrentViewLevel	cSC4View3DWin::SetCurrentViewLevel	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E5820	G11VW::RemoveAll	G11VW::RemoveAllViewInputControls	cSC4View3DWin::RemoveAllViewInputControls	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E5840	G122_007E5840::Pick	G122_007E5840::PickTerrain	cSC4View3DWin::PickTerrain	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E5D20	G21Vw::Close	G21Vw::CloseSecondaryMenu	cSC4View3DWin::CloseSecondaryMenu	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E5E90	G152W_007E5E90::Close	G152W_007E5E90::CloseTertiaryMenu	cSC4View3DWin::CloseTertiaryMenu	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E6270	G71_007E6270::Rot	G71_007E6270::RotateRight	cSC4View3DWin::RotateRight	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E6500	G204_B_007E6500::Set	G204_B_007E6500::SetCurrentViewLevelInfo	cSC4View3DWin::SetCurrentViewLevelInfo	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E65E0	E7E_007E65E0_007E65E0::Back	E7E_007E65E0_007E65E0::GetCurrentViewInputControl	cSC4View3DWin::GetCurrentViewInputControl	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E6600	cKeyHandlerList_007E6600::OnChar	cKeyHandlerList_007E6600::GZOnCharacter	cSC4View3DWin::GZOnCharacter	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E6A00	cSC4View3DWin_007E6A00_007E6A00::OnMouseDownR	cSC4View3DWin_007E6A00_007E6A00::GZOnMouseDownR	cSC4View3DWin::GZOnMouseDownR	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E77F0	G71_007E77F0::Hide	G71_007E77F0::HideMissionStatusPanel	cSC4View3DWin::HideMissionStatusPanel	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E7FB0	cS3DList_007E7FB0::Remove	cS3DList_007E7FB0::RemovePersistentViewInputControl	cSC4View3DWin::RemovePersistentViewInputControl	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E90F0	G96W_007E90F0::Set3D	G96W_007E90F0::SetCursorTextPosition3D	cSC4View3DWin::SetCursorTextPosition3D	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007E96E0	G195T_007E96E0_007E96E0::Exit	G195T_007E96E0_007E96E0::GZOnMouseExit	cSC4View3DWin::GZOnMouseExit	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007EB850	G77_007EB850::Has	G77_007EB850::GetGlobalEffectTriggerState	cSC4View3DWin::GetGlobalEffectTriggerState	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007EB8A0	G1724_007EB8A0_007EB8A0::Retract	G1724_007EB8A0_007EB8A0::RetractGlobalEffectTrigger	cSC4View3DWin::RetractGlobalEffectTrigger	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007EBD70	cSC4View3DWin_007EBD70::InvokeCatalogItemCommand	cSC4View3DWin_007EBD70::SetCurrentViewInputControl	cSC4View3DWin::SetCurrentViewInputControl	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	007ECCE0	G202V_007ECCE0_007ECCE0::Assert	G202V_007ECCE0_007ECCE0::AssertGlobalEffectTrigger	cSC4View3DWin::AssertGlobalEffectTrigger	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00800C50	GetStatsString_	GetStatsString_00800C50	cS3DMaterialManager::GetStatsString	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00809260	G179_T_00809260::Stats	G179_T_00809260::GetStatsString	cS3DTextureBindingFactory::GetStatsString	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0080BCA0	cThing_0080BCA0::Get	cThing_0080BCA0::GetMonthlyAdjustedIncome	cSC4OrdinanceSimple::GetMonthlyAdjustedIncome	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0080CAB0	G93Ord_0080CAB0::Check	G93Ord_0080CAB0::CheckConditions	cSC4OrdinanceSimple::CheckConditions	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0080E000	G88S_0080E000::Msg	G88S_0080E000::DoMessage	cSC4OrdinanceSimulator::DoMessage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0081E800	G136C_0081E800::QI	G136C_0081E800::QueryInterface	cRZNetCommandGenerator::QueryInterface	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008205E0	Sock_008205E0::Avail	Sock_008205E0::GetWaitingDataSize	cRZNetSocket::GetWaitingDataSize	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0082B890	Cls_0082B890_007616E0::QI_0082B890	Cls_0082B890_007616E0::QueryInterface	cGZDrawSystem::QueryInterface	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00880760	LuaIface40::ToTypedUserData	LuaIface40::ToDataRegistryEntryID	cSCLua::ToDataRegistryEntryID	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00883950	d17Dev_00883950::Capture	d17Dev_00883950::CopyColorBuffer	cGDriver::CopyColorBuffer	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0089595D	cNamedStore::AddString	cNamedStore::AddSubstitution	cGZFontSys::AddSubstitution	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008962A9	cFont::SetFlags	cFont::SetStyle	cGZFont::SetStyle	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896654	cFont::SetMode	cFont::SetAntialiasing	cGZFont::SetAntialiasing	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896662	cFont::GetF54	cFont::GetAntialiasingGammaCorrection	cGZFont::GetAntialiasingGammaCorrection	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896666	cFont::GetF58	cFont::GetAntialiasingSharpness	cGZFont::GetAntialiasingSharpness	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0089666A	cFont::GetM7c	cFont::GetCodePage	cGZFont::GetCodePage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896678	cFont::SetM7c	cFont::SetCodePage	cGZFont::SetCodePage	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896684	cFont::IsTwo	cFont::IsCharEncodingAvailable	cGZFont::IsCharEncodingAvailable	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896692	cFont::GetF68	cFont::GetScaling	cGZFont::GetScaling	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008966A7	cFont::GetF70	cFont::GetAdvanceScaling	cGZFont::GetAdvanceScaling	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008966BB	cFont::GetM74	cFont::GetSpacingAdjustment	cGZFont::GetSpacingAdjustment	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008966D0	cFont::SetM74	cFont::SetSpacingAdjustment	cGZFont::SetSpacingAdjustment	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008966EB	cFont::Sum7c	cFont::GetLineHeight	cGZFont::GetLineHeight	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008966F2	cFont::Get3c	cFont::CharHeight	cGZFont::CharHeight	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008966F8	cFont::Sum84	cFont::GetSizeAboveBaseline	cGZFont::GetSizeAboveBaseline	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896702	cFontLike::Descent	cFontLike::GetSizeBelowBaseline	cGZFont::GetSizeBelowBaseline	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896808	cTextFont::FitText	cTextFont::CalculateCharsToFitInWidth	cGZFont::CalculateCharsToFitInWidth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896886	cTextFont::CountChars	cTextFont::CalculateNumberOfLines	cGZFont::CalculateNumberOfLines	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008968EB	cTextFont::FindFitting	cTextFont::CalculateWidthOfLines	cGZFont::CalculateWidthOfLines	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896957	cTextFont::Measure	cTextFont::CalculateTextArea	cGZFont::CalculateTextArea	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008969F2	cTextFont::MeasureLine	cTextFont::TextArea	cGZFont::TextArea	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896B45	cTextFont::SetListener	cTextFont::SetRenderer	cGZFont::SetRenderer	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896B8E	cTextFont::Push	cTextFont::LockSurfaceForFontUse	cGZFont::LockSurfaceForFontUse	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00896BC2	cTextFont::Pop	cTextFont::UnlockSurfaceForFontUse	cGZFont::UnlockSurfaceForFontUse	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008972BD	cTextFont::GlyphWidth	cTextFont::CharWidth	cGZFont::CharWidth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	00897348	cTextFont::GlyphAdvance	cTextFont::GetAdvanceWidth	cGZFont::GetAdvanceWidth	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008982E1	cFontX::Close	cFontX::Shutdown	cGZFont::Shutdown	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	0089854E	cFontX_0089854E::SetScale	cFontX_0089854E::SetScaling	cGZFont::SetScaling	both Mac pairings	certain	0.980	1.f1a7.3
+2026-12-29	008FA40C	cHW::QI	cHW::QueryInterface	cGZWinHTML::QueryInterface	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	008FB3F5	cHWTop5_008FB3F5::Draw	cHWTop5_008FB3F5::GZPaint	cGZWinHTML::GZPaint	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009229F3	cMgr78::IsDataTypeAvailable	cMgr78::IsClipboardDataTypeAvailable	cGZClipboardManager::IsClipboardDataTypeAvailable	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00922A66	cMgr78_00922A66::GetAvailableTypes	cMgr78_00922A66::GetAvailableClipboardDataTypes	cGZClipboardManager::GetAvailableClipboardDataTypes	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00922AFA	cMgr78::GetClipboardWithType	cMgr78::GetClipboardWithDataTypeAvailable	cGZClipboardManager::GetClipboardWithDataTypeAvailable	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00922B4B	cMgr78::GetData	cMgr78::GetClipboardData	cGZClipboardManager::GetClipboardData	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00922BCA	cMgr78::SetData	cMgr78::SetClipboardData	cGZClipboardManager::SetClipboardData	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00922C3B	cMgr78::Clear	cMgr78::ClearClipboard	cGZClipboardManager::ClearClipboard	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0092314F	cMgr78_0092314F::RemoveClipboardID	cMgr78_0092314F::RemoveClipboard	cGZClipboardManager::RemoveClipboard	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00929844	cLoopF83::RegisterAll	cLoopF83::RegisterCommands	cGZCommandServer::RegisterCommands	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00929881	cLoopF83::UnregisterAll	cLoopF83::UnregisterCommands	cGZCommandServer::UnregisterCommands	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009298AE	LogfF83	ExecuteCommandFormatted_009298AE	cGZCommandServer::ExecuteCommandFormatted	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00929979	cRefsF83::Clear	cRefsF83::Shutdown_00929979	cGZStringCommandGenerator::Shutdown	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00929B92	cFwd2F83::SetRef	cFwd2F83::SetCommandDispatcher	cGZCommandServer::SetCommandDispatcher	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00929EE0	cFindF83::FindIt	cFindF83::GetCommandID	cGZCommandServer::GetCommandID	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0092A1F6	cMapBF83::GetStrs	cMapBF83::GetCommandInfo	cGZCommandServer::GetCommandInfo	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0092A236	cNotifyF83::RemoveObserver	cNotifyF83::UnregisterCommandGenerator	cGZCommandServer::UnregisterCommandGenerator	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0092A982	cLazy2F83::Create	cLazy2F83::Init	cGZCommandServer::Init	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0092A9F8	CreateNodeF83	CreateCommandParameterSet_0092A9F8	cGZCommandServer::CreateCommandParameterSet	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0092AA4A	cTokF83::Parse	cTokF83::GetCommandIDFromCommandString	cGZCommandServer::GetCommandIDFromCommandString	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0092AAD8	cKeysF83::CollectKeys	cKeysF83::EnumerateCommands	cGZCommandServer::EnumerateCommands	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0092AB0B	cNotifyF83::AddObserver	cNotifyF83::RegisterCommandGenerator	cGZCommandServer::RegisterCommandGenerator	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0092AD10	cRegF83::SetLocalName	cRegF83::RegisterCommandParameterInfo	cGZCommandServer::RegisterCommandParameterInfo	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0092AD88	cRegF83::Unregister	cRegF83::UnregisterCommand	cGZCommandServer::UnregisterCommand	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0092B075	cRegF83::Register	cRegF83::RegisterCommand	cGZCommandServer::RegisterCommand	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0092B36F	sTextOut191::HexDump	sTextOut191::SetVoid	cRZTextOStream::SetVoid	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0092B9EE	sFail191::Bad	sFail191::GetError	cRZOFStream::GetError	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	00934F05	cF99LogPrim::Flush	cF99LogPrim::OnTick	cService::OnTick	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0093FF38	cAdRef::DecSlot7	cAdRef::Release	cHitResourceFactory::Release	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	0094C47C	cSib::AddRefX	cSib::AddRef	cGZFontSys::AddRef	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	0099B774	cGZWin_0099B774::QI99B774	cGZWin_0099B774::QueryInterface	cGZWin::QueryInterface	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009B008D	cGZWinBtn::GetGutters2	cGZWinBtn::GetGutters_009B008D	cGZWinBtn::GetGutters	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009B0F9E	cGZWinBtn::SetGutters4	cGZWinBtn::SetGutters_009B0F9E	cGZWinBtn::SetGutters	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009B5E8B	cPieWinS1::ShutdownS1	cPieWinS1::Shutdown	cGZLineGraph::Shutdown	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009B621D	cF173PieBase::ShutdownF	cF173PieBase::Shutdown	cGZBarGraph::Shutdown	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009B625F	cPieWinS2::ShutdownS2	cPieWinS2::Shutdown	cGZScatterGraph::Shutdown	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009B6557	cPieWinS3::ShutdownS3	cPieWinS3::Shutdown	cGZPieGraph::Shutdown	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D5D44	cGZWinKeyAcceleratorF31::TestMsg	cGZWinKeyAcceleratorF31::TestForAccelerator_009D5D44	cRZWinKeyAccelerator::TestForAccelerator	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D5DE4	cGZWinKeyAcceleratorF31::TestMsgID	cGZWinKeyAcceleratorF31::TestForAccelerator_009D5DE4	cRZWinKeyAccelerator::TestForAccelerator	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D5E1A	cGZWinKeyAcceleratorF31::TestKeyID	cGZWinKeyAcceleratorF31::TestForAccelerator_009D5E1A	cRZWinKeyAccelerator::TestForAccelerator	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D5F6B	cGZWinKeyAcceleratorF31::TestKey	cGZWinKeyAcceleratorF31::TestForAccelerator_009D5F6B	cRZWinKeyAccelerator::TestForAccelerator	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D600F	cGZWinKeyAcceleratorF31::RegisterAcceleratorMsg	cGZWinKeyAcceleratorF31::RegisterAccelerator_009D600F	cRZWinKeyAccelerator::RegisterAccelerator	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D6CF6	cQW::InitQ	cQW::Init_009D6CF6	cGZWinFolders::Init	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D6E93	cTabsW::InitP	cTabsW::Init_009D6E93	cGZWinFolderRow::Init	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D6F24	cTabsW::MouseDownP	cTabsW::GZOnMouseDownL_009D6F24	cGZWinFolderRow::GZOnMouseDownL	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009D72DD	cTabsW::PlotP	cTabsW::GZPaint_009D72DD	cGZWinFolderRow::GZPaint	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009D7459	cQW::LayoutQ	cQW::GZPaint_009D7459	cGZWinFolders::GZPaint	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009D74F5	cQW_009D74F5::OnClickQ	cQW_009D74F5::GZOnMouseDownL_009D74F5	cGZWinFolders::GZOnMouseDownL	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009D7D6A	cRW::QIR	cRW::QueryInterface_009D7D6A	cGZWinScrollbar2::QueryInterface	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D7EF3	cTickerH5::Clear7EF3	cTickerH5::GZOnMouseExit	cGZWinScrollbar2::GZOnMouseExit	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009D7F1D	cRW::DoMessageR	cRW::DoMessage_009D7F1D	cGZWinScrollbar2::DoMessage	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D8062	cRW::ShutdownR	cRW::Shutdown_009D8062	cGZWinScrollbar2::Shutdown	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009D8423	cRW::SetAreaR	cRW::SetArea_009D8423	cGZWinScrollbar2::SetArea	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D918A	cRW::MouseDownR	cRW::GZOnMouseDownL_009D918A	cGZWinScrollbar2::GZOnMouseDownL	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D9303	cRW::MouseUpR	cRW::GZOnMouseUpL_009D9303	cGZWinScrollbar2::GZOnMouseUpL	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D934D	cRW_009D934D::MouseMoveR	cRW_009D934D::GZOnMouseMove_009D934D	cGZWinScrollbar2::GZOnMouseMove	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009D9537	cRW::InitR	cRW::Init_009D9537	cGZWinScrollbar2::Init	both Mac pairings and header	certain		1.f1a7.3
+2026-12-29	009DA7A1	cWinMgr120::Shutdown9DA7A1	cWinMgr120::Shutdown	cGZWinMgrW32::Shutdown	one Mac pairing and header	certain	0.989	1.f1a7.3
+2026-12-29	009DAA1C	cWinMgr120::Init9DAA1C	cWinMgr120::Init	cGZWinMgrW32::Init	both Mac pairings and header	certain		1.f1a7.3

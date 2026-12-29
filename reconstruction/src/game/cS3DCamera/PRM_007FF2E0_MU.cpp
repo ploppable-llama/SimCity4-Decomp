@@ -32,7 +32,7 @@ undefined4  FUN_00800bf0_007FF2E0();
 int FUN_00800c00_007FF2E0(...);
 void  FUN_00800c30_007FF2E0();
 void  FUN_00800c40_007FF2E0();
-void  FUN_00800c50_007FF2E0(int *arg1);
+void  GetStatsString_00800C50_007FF2E0(int *arg1);
 int FUN_00800c70_007FF2E0(...);
 void  FUN_00800c80_007FF2E0();
 void  FUN_00800c90_007FF2E0();

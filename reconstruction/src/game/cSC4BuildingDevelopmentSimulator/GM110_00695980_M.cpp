@@ -13,10 +13,10 @@ struct G110V_00695980 {
 struct G110_00695980 {
     char pad_0xad[0x70];
     G110V_00695980 *p;
-    void M(unsigned short a);
+    void ReleaseConstructionResources(unsigned short a);
 };
 #pragma code_seg(".text$00695980")
-void G110_00695980::M(unsigned short a)
+void G110_00695980::ReleaseConstructionResources(unsigned short a)
 {
     p->S44((float)-(int)a);
     p->S78();

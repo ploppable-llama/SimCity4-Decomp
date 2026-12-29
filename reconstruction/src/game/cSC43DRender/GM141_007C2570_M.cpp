@@ -39,10 +39,10 @@ struct G141R_007C2570 {
     virtual int V21();
     virtual int V22();
     virtual bool Get(G141Img_007C2570** out, void* arg);
-    bool Take(void* a, void* b);
+    bool TakeSnapshot(void* a, void* b);
 };
 #pragma code_seg(".text$007C2570")
-bool G141R_007C2570::Take(void* a, void* b) {
+bool G141R_007C2570::TakeSnapshot(void* a, void* b) {
     G141Img_007C2570* img = 0;
     bool r = false;
     if (Get(&img, b)) {

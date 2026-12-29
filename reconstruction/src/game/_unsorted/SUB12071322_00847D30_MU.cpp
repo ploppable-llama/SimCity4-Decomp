@@ -1,5 +1,5 @@
 #pragma code_seg(".text$00847D30")
-void __stdcall FUN_00847d30_00847D30(unsigned *spans, int n, int *dst, int *m)
+void __stdcall RenderGradient_00847D30(unsigned *spans, int n, int *dst, int *m)
 {
     int du = m[4] >> 4;
     int dv = m[5];

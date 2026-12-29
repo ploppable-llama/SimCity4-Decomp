@@ -94,7 +94,7 @@ public:
 inline int RoundToInt_0057A7D0(float f) { f += 12582912.0f; return *(int *)&f - 0x4B400000; }
 struct B0_0057A7D0 { virtual void b0_0057A7D0(); };
 struct B1_0057A7D0 { virtual void b1_0057A7D0(); };
-struct Starter_0057A7D0 { virtual bool StartFire(Occ_0057A7D0 *occ, bool force, unsigned long id, bool first); };
+struct Starter_0057A7D0 { virtual bool Ignite(Occ_0057A7D0 *occ, bool force, unsigned long id, bool first); };
 struct FireSim_0057A7D0 : B0_0057A7D0, B1_0057A7D0, Starter_0057A7D0, Base3_0057A7D0 {
     char p10[0x18 - 0x10];
     Rng_0057A7D0 rng;
@@ -116,7 +116,7 @@ struct FireSim_0057A7D0 : B0_0057A7D0, B1_0057A7D0, Starter_0057A7D0, Base3_0057
     Fire_0057A7D0 *Rekindle_0057A7D0(Occ_0057A7D0 *occ);
     void Register_0057A7D0(FireSub_0057A7D0 *s, bool b);
     void Update_0057A7D0();
-    bool StartFire(Occ_0057A7D0 *occ, bool force, unsigned long id, bool first);
+    bool Ignite(Occ_0057A7D0 *occ, bool force, unsigned long id, bool first);
 
 	unsigned long GetFlammability_0057A7D0(Occ_0057A7D0 *occ)
 	{
@@ -126,7 +126,7 @@ struct FireSim_0057A7D0 : B0_0057A7D0, B1_0057A7D0, Starter_0057A7D0, Base3_0057
 	}
 };
 #pragma code_seg(".text$0057A7D0")
-bool FireSim_0057A7D0::StartFire(Occ_0057A7D0 *occ, bool force, unsigned long id, bool first)
+bool FireSim_0057A7D0::Ignite(Occ_0057A7D0 *occ, bool force, unsigned long id, bool first)
 {
 	unsigned long type = occ->GetType();
 	if (!force && !g_sim_0057A7D0->IsDisasterAllowed() && g_sim_0057A7D0->IsPaused())

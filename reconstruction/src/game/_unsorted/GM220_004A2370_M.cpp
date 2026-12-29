@@ -6,10 +6,10 @@ extern char DAT_00b43cb0[];
 struct G220_S_004A2370 {
     void *vp; char pad_0xad[8]; char flag; char pad_0xad2[3];
     int a; G220_R_004A2370 *f14, *f18, *f1c, *f20, *f24;
-    bool F();
+    bool Shutdown();
 };
 #pragma code_seg(".text$004A2370")
-bool G220_S_004A2370::F()
+bool G220_S_004A2370::Shutdown()
 {
     if (flag) {
         flag = 0;

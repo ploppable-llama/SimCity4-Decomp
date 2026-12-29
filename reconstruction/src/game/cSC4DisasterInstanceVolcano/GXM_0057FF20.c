@@ -242,7 +242,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_0057f310(int *param_1, int _edx, int param_2, undefined4 *param_3);
+undefined4 __fastcall QueryInterface_0057F310(int *param_1, int _edx, int param_2, undefined4 *param_3);
 void __fastcall FUN_0057f520(int *param_1);
 int * __fastcall FUN_0057f600(int *param_1);
 undefined4 * __fastcall FUN_0057f680(undefined4 *param_1, int _edx, byte param_2);
@@ -269,7 +269,7 @@ undefined4 __fastcall FUN_00580840(int param_1);
 undefined4 __fastcall OnMouseDownL_005808B0(int *param_1, int _edx, undefined4 param_2, undefined4 param_3);
 undefined4 __fastcall OnMouseUpL_005809D0(int *param_1, int _edx, undefined4 param_2, undefined4 param_3);
 undefined4 __fastcall OnMouseMove_00580A30(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
-undefined4 __fastcall FUN_00580b00(int param_1);
+undefined4 __fastcall OnMouseExit_00580B00(int param_1);
 undefined4 * __fastcall FUN_00580ba0(undefined4 *param_1, int _edx, int *param_2);
 undefined4 * __fastcall FUN_00580c20(undefined4 *param_1);
 undefined4 __fastcall FUN_00580e90(undefined4 param_1);

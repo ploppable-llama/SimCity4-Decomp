@@ -1,5 +1,5 @@
 // flags: o1
-// cGZClipboardManager::RemoveClipboardID (vtable 0x00ACFEE0): id -1 removes every clipboard.
+// cGZClipboardManager::RemoveClipboard (vtable 0x00ACFEE0): id -1 removes every clipboard.
 #include "gzcom.h"
 #include "cIGZString.h"
 #include <map>
@@ -74,7 +74,7 @@ public:
 	virtual cIGZClipboard78_0092314F *GetClipboard_0092314F(uint32_t id);      // 6  0x009230A8
 	virtual uint32_t GetClipboards_0092314F(cIGZClipboard78_0092314F **arr, uint32_t *count);   // 7  0x00922974
 	virtual bool AddClipboard_0092314F(cIGZClipboard78_0092314F *c);           // 8  0x009233DC
-	virtual bool RemoveClipboardID(uint32_t id);             // 9  0x0092314F
+	virtual bool RemoveClipboard(uint32_t id);             // 9  0x0092314F
 	virtual bool RemoveClipboard_0092314F(cIGZClipboard78_0092314F *c);        // 10 0x009230E4
 	virtual bool IsDataTypeAvailable_0092314F(uint32_t type, uint32_t id);                 // 11 0x009229F3
 	virtual uint32_t GetAvailableTypes_0092314F(uint32_t *arr, uint32_t *count, uint32_t id);  // 12 0x00922A66
@@ -100,7 +100,7 @@ public:
 };
 
 #pragma code_seg(".text$0092314F")
-bool cMgr78_0092314F::RemoveClipboardID(uint32_t id)
+bool cMgr78_0092314F::RemoveClipboard(uint32_t id)
 {
     cRZCriticalSectionHolder h(CS_0092314F());
     if (id == 0xFFFFFFFF)

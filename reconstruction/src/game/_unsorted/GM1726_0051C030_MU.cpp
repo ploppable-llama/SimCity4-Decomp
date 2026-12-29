@@ -38,11 +38,11 @@ struct G110L_0051C030_0051C030 {
 struct G110_0051C030_0051C030 {
     char pad_0xad[0x44];
     G110L_0051C030_0051C030 l;
-    void M(G110O_0051C030_0051C030 *o, int b);
+    void HandleExitState(G110O_0051C030_0051C030 *o, int b);
     void H_0051BCE0_0051C030(G110O_0051C030_0051C030 *o, int b);
 };
 #pragma code_seg(".text$0051C030")
-void G110_0051C030_0051C030::M(G110O_0051C030_0051C030 *o, int b)
+void G110_0051C030_0051C030::HandleExitState(G110O_0051C030_0051C030 *o, int b)
 {
 if (!l.empty()) { G110I_0051C030_0051C030 it = std::find(l.begin(), l.end(), o); if (it != l.end()) { l.erase(it.n); o->Rel(); } }
     H_0051BCE0_0051C030(o, b);

@@ -4,7 +4,7 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 int FUN_006c7280(...);
-void __fastcall FUN_006c7320(int arg1, int _edx, int *arg2);
+void __fastcall RemoveLotFromItsBusinessUnit_006C7320(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006c77d0(int *arg1, int _edx, int *arg2);
 int  FUN_006c7860(undefined4 arg1, int *arg2);
 undefined4 __fastcall NeedsAnchorBuilding_006C7A70(int arg1, int _edx, undefined4 *arg2, int arg3);
@@ -20,7 +20,7 @@ void  FUN_006c9a40(int *arg1);
 void __fastcall FUN_006ca8a0(int *arg1, int _edx, int *arg2, int *arg3);
 undefined4 __fastcall FUN_006cae30(int arg1, int _edx, int *arg2, undefined4 arg3);
 int FUN_006cb260(...);
-void  FUN_006cb940(int *arg1);
+void  RemoveBuildingZotProp_006CB940(int *arg1);
 void __fastcall FUN_006cbd60(int arg1, int _edx, int arg2);
 void __fastcall FUN_006cbe50(int arg1, int _edx, int arg2);
 int FUN_006cce30(...);
@@ -39,14 +39,14 @@ void __fastcall GetRegionCellOnCitySideOfConnection_006CE0B0(int arg1, int _edx,
 void __fastcall SetRegionCellOnOtherSideOfConnection_006CE0D0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined8 __fastcall GetCost_006CE110(int arg1);
 void  FUN_006ce120(int *arg1);
-void  FUN_006ce160(int *arg1);
+void  SetExpirationDate_006CE160(int *arg1);
 void  FUN_006ce1a0(int *arg1);
-void  FUN_006ce1e0(int *arg1);
+void  SetSuspensionDate_006CE1E0(int *arg1);
 bool __fastcall CheckFlagsAnd_006CE200(int arg1, int _edx, uint arg2);
 bool __fastcall CheckFlagsOr_006CE220(int arg1, int _edx, uint arg2);
-int FUN_006ce260(...);
+int QueryInterface_006CE260(...);
 int __fastcall FUN_006ce2c0(int arg1);
-bool __fastcall FUN_006ce400(int arg1, int _edx, int *arg2);
+bool __fastcall Write_006CE400(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006ce610(int *arg1);
 undefined4 __fastcall FUN_006ce640(int *arg1);
 bool  FUN_006ce6a0(int arg1, int arg2);
@@ -54,12 +54,12 @@ int __fastcall FUN_006ce770(int *arg1);
 undefined4  FUN_006cede0(undefined4 arg1, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_006cf030(undefined4 arg1, undefined4 arg2);
 bool __fastcall FUN_006cf080(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_006cf180(int arg1);
-void __fastcall FUN_006cf250(int arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall GetCityOnOtherSideOfConnection_006CF180(int arg1);
+void __fastcall Repair_006CF250(int arg1, int _edx, undefined4 arg2);
 int FUN_006cf270(...);
 int FUN_006cf2f0(...);
 undefined4 __fastcall FUN_006cf330(int arg1);
-void __fastcall FUN_006cf360(int *arg1);
+void __fastcall UpdateState_006CF360(int *arg1);
 int Clone_006CF3E0(...);
 int FUN_006cf660(...);
 int * __fastcall FUN_006cf6b0(int arg1, int _edx, int arg2, int arg3, int arg4);
@@ -73,10 +73,10 @@ int FUN_006cfac0(...);
 bool __fastcall FUN_006cfb60(int arg1, int _edx, int *arg2);
 int FUN_006cfca0(...);
 void __fastcall FUN_006cfd30(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_006cfd70(int arg1);
+void __fastcall MarkDealsDirty_006CFD70(int arg1);
 void __fastcall FUN_006cff00(int arg1, int _edx, undefined4 *arg2);
 int FUN_006cff30(...);
-int FUN_006d0010(...);
+int GetConnectionsOfTypeToCity_006D0010(...);
 int FUN_006d0100(...);
 int FUN_006d0760(...);
 int FUN_006d0840(...);
@@ -175,7 +175,7 @@ extern undefined PTR_PTR_00a80784;
 extern undefined PTR_PTR_00a81174;
 extern undefined PTR_PTR_00ab1cb0;
 
-void __fastcall FUN_006c7320(int arg1, int _edx, int *arg2);
+void __fastcall RemoveLotFromItsBusinessUnit_006C7320(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006c77d0(int *arg1, int _edx, int *arg2);
 int  FUN_006c7860(undefined4 arg1, int *arg2);
 undefined4 __fastcall NeedsAnchorBuilding_006C7A70(int arg1, int _edx, undefined4 *arg2, int arg3);
@@ -185,7 +185,7 @@ void __fastcall EndDemolishLot_006C90A0(int arg1, int _edx, int *arg2);
 void  FUN_006c9a40(int *arg1);
 void __fastcall FUN_006ca8a0(int *arg1, int _edx, int *arg2, int *arg3);
 undefined4 __fastcall FUN_006cae30(int arg1, int _edx, int *arg2, undefined4 arg3);
-void  FUN_006cb940(int *arg1);
+void  RemoveBuildingZotProp_006CB940(int *arg1);
 void __fastcall FUN_006cbd60(int arg1, int _edx, int arg2);
 void __fastcall FUN_006cbe50(int arg1, int _edx, int arg2);
 void __fastcall FUN_006ccef0(int *arg1, int _edx, undefined4 arg2, int *arg3, int arg4, undefined4 arg5);
@@ -194,11 +194,11 @@ undefined4 __fastcall FUN_006cdf00(int *arg1, int _edx, uint arg2, int *arg3);
 bool __fastcall FUN_006cdf80(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 int __fastcall FUN_006ce060(int arg1);
 void  FUN_006ce120(int *arg1);
-void  FUN_006ce160(int *arg1);
+void  SetExpirationDate_006CE160(int *arg1);
 void  FUN_006ce1a0(int *arg1);
-void  FUN_006ce1e0(int *arg1);
+void  SetSuspensionDate_006CE1E0(int *arg1);
 int __fastcall FUN_006ce2c0(int arg1);
-bool __fastcall FUN_006ce400(int arg1, int _edx, int *arg2);
+bool __fastcall Write_006CE400(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006ce610(int *arg1);
 undefined4 __fastcall FUN_006ce640(int *arg1);
 bool  FUN_006ce6a0(int arg1, int arg2);
@@ -206,9 +206,9 @@ int __fastcall FUN_006ce770(int *arg1);
 undefined4  FUN_006cede0(undefined4 arg1, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_006cf030(undefined4 arg1, undefined4 arg2);
 bool __fastcall FUN_006cf080(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_006cf180(int arg1);
+undefined4 __fastcall GetCityOnOtherSideOfConnection_006CF180(int arg1);
 undefined4 __fastcall FUN_006cf330(int arg1);
-void __fastcall FUN_006cf360(int *arg1);
+void __fastcall UpdateState_006CF360(int *arg1);
 int * __fastcall FUN_006cf6b0(int arg1, int _edx, int arg2, int arg3, int arg4);
 int * __fastcall FUN_006cf720(int arg1, int _edx, int arg2, int arg3);
 longlong __fastcall FUN_006cf860(int arg1);
@@ -280,7 +280,7 @@ bool __fastcall CheckFlagsOr_006CE220(int arg1, int _edx, uint arg2)
 }
 
 #pragma code_seg(".text$006CF250")
-void __fastcall FUN_006cf250(int arg1, int _edx, undefined4 arg2)
+void __fastcall Repair_006CF250(int arg1, int _edx, undefined4 arg2)
 {
   FUN_006ce820(*(undefined4 *)(arg1 + 0x28),*(undefined4 *)(arg1 + 0x2c),arg1 + 0x30,
                arg1 + 0x34,arg2);
@@ -288,7 +288,7 @@ void __fastcall FUN_006cf250(int arg1, int _edx, undefined4 arg2)
 }
 
 #pragma code_seg(".text$006CFD70")
-void __fastcall FUN_006cfd70(int arg1)
+void __fastcall MarkDealsDirty_006CFD70(int arg1)
 {
   *(undefined1 *)(arg1 + 0x3c) = 1;
   return;

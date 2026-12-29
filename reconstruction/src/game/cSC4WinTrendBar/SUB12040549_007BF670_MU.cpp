@@ -28,11 +28,11 @@ struct TB843_007BF670 {
     char pad_0xe8[0xf8 - 0xe8];
     Curve_007BF670 curve;
     void Update_007BF670(float v);
-    void Set(unsigned id, float a2, float a3_007BF670);
+    void SetDataSource(unsigned id, float a2, float a3_007BF670);
 };
 //@@block 007BF670
 #pragma code_seg(".text$007BF670")
-void TB843_007BF670::Set(unsigned id_, float a2, float a3_007BF670)
+void TB843_007BF670::SetDataSource(unsigned id_, float a2, float a3_007BF670)
 {
     id = id_;
     rate = 0.5f;

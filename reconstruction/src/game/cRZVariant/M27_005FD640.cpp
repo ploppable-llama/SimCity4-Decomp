@@ -45,25 +45,25 @@ int FUN_005fe980(...);
 int FUN_005fe9e0(...);
 int * __fastcall FUN_005fea70(int *arg1, int _edx, int *arg2);
 int __fastcall FUN_005fead0(int arg1, int _edx, int arg2);
-int FUN_005feb20(...);
+int HasProperty_005FEB20(...);
 int FUN_005feb70(...);
 int RemoveProperty_005FEBC0(...);
-int FUN_005fec20(...);
+int HasProperty_005FEC20(...);
 int FUN_005feda0(...);
 void __fastcall FUN_005ff0c0(int *arg1);
 int FUN_005ff120(...);
 int FUN_005ff150(...);
-int FUN_005ff160(...);
+int CompactProperties_005FF160(...);
 int FUN_005ff1c0(...);
 int FUN_005ff220(...);
 int FUN_005ff250(...);
 void __fastcall RemoveAllProperties_005FF3C0(int arg1);
 int FUN_005ff3e0(...);
 int FUN_005ff5d0(...);
-int FUN_005ff6d0(...);
+int AddProperty_005FF6D0(...);
 int FUN_005ffe60(...);
 int __fastcall FUN_005ffe90(int *arg1);
-undefined1 __fastcall FUN_005ffed0(int arg1);
+undefined1 __fastcall GetHTMLCleanMode_005FFED0(int arg1);
 void  FUN_006000b0(int arg1);
 int FUN_006000f0(...);
 void  FUN_00600150(undefined4 arg1, undefined4 arg2);
@@ -72,7 +72,7 @@ int FUN_00600200(...);
 void __fastcall FUN_006002b0(int *arg1, int _edx, int arg2, int arg3);
 undefined4  FUN_00600370(undefined4 arg1);
 int FUN_006003d0(...);
-int FUN_00600410(...);
+int AddUnknownTokenReplacementMethod_00600410(...);
 int FUN_00600450(...);
 int FUN_006004b0(...);
 int FUN_00600520(...);
@@ -205,7 +205,7 @@ void __fastcall EnumProperties_005FDA50(int arg1, int _edx, code *arg2, undefine
 }
 
 #pragma code_seg(".text$005FFED0")
-undefined1 __fastcall FUN_005ffed0(int arg1)
+undefined1 __fastcall GetHTMLCleanMode_005FFED0(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x2c);
 }

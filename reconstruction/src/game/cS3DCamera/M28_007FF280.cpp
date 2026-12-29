@@ -31,7 +31,7 @@ undefined4  FUN_00800bf0();
 int FUN_00800c00(...);
 void  FUN_00800c30();
 void  FUN_00800c40();
-void  FUN_00800c50(int *arg1);
+void  GetStatsString_00800C50(int *arg1);
 int FUN_00800c70(...);
 void  FUN_00800c80();
 void  FUN_00800c90();
@@ -126,7 +126,7 @@ void __fastcall FUN_00800650(int *arg1, int _edx, undefined4 arg2, undefined4 ar
 undefined4  FUN_00800670(undefined4 *arg1, int arg2, int arg3);
 void  FUN_00800c30();
 void  FUN_00800c40();
-void  FUN_00800c50(int *arg1);
+void  GetStatsString_00800C50(int *arg1);
 void  FUN_00800c80();
 void  FUN_00800c90();
 void  FUN_00800cb0();

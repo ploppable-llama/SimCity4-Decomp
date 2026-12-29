@@ -38,7 +38,7 @@ int FUN_00675f50();
 bool __fastcall HasVisualEffect_005916C0(int t, int dummy, char *s);
 u32 FUN_005919b0();
 void __fastcall FUN_005921b0(int t);
-u32 __fastcall FUN_005939b0(int t, int dummy, char *s, u32 *out);
+u32 __fastcall CreateVisualEffect_005939B0(int t, int dummy, char *s, u32 *out);
 u32 __fastcall FUN_00593ae0(int t, int dummy, int p2, int p3, u32 *out);
 void __fastcall FUN_00593b90(int t);
 int FUN_00595000(int a, int b, int c);

@@ -1,5 +1,7 @@
 // flags: o1
-// T2K hinting interpreter: opcode handler table init (names inferred).
+// Origin: Type Solutions T2K font scaler (names inferred). Licence unknown, probably proprietary; written from the
+// binary, no T2K source was opened.
+// Hinting interpreter: fills the opcode handler table and the two constant tables behind it.
 typedef void (*Fn)();
 void H8AD364(); void H8AD396(); void H8AD9EC(); void H8ADB27();
 void H8AB4CE();
@@ -264,12 +266,76 @@ static void InitTab(Fn *p)
 	for (i = 0; i < 32; i++)
 		p[i] = H8ADB27;
 }
-#pragma code_seg()
-
-// (InitConsts 0x8AE57B, its real caller, still differs: dec/f167_tab_nm.cpp)
-// The anchor keeps the file-static InitTab referenced with its calling convention.
-template <int N> struct cInitTabAnchor
+#pragma code_seg(".text$008AE57B")
+// Returns a pointer to the last int written (not past it): the function ends with it in eax. The only known caller,
+// 008A6CF5, ignores the value.
+int *__cdecl InitConsts(Ctx *c)
 {
-	static __declspec(noinline) void Run(Ctx *c) { InitTab(c->tab); }
-};
-template struct cInitTabAnchor<0>;
+    InitTab(c->tab);
+    c->p0 = (int *)(c->tab + 0x100);
+    c->p1 = (short *)(c->p0 + 40);
+    int *a = c->p0;
+    short *b = c->p1;
+    *a++ = 0x0;
+    *a++ = 0x40000000;
+    *b++ = 0x40;
+    *a++ = 0xD2BEC333;
+    *a++ = 0x2D413CCD;
+    *b++ = 0x5B;
+    *a++ = 0xE360DA3A;
+    *a++ = 0x393E4B8B;
+    *b++ = 0x8F;
+    *a++ = 0xEBC2EC9E;
+    *a++ = 0x3CB73A27;
+    *b++ = 0xCA;
+    *a++ = 0xDC7FCAC0;
+    *a++ = 0x35404FE1;
+    *b++ = 0xE7;
+    *a++ = 0xF07A4BDC;
+    *a++ = 0x3E16D092;
+    *b++ = 0x108;
+    *a++ = 0xD999999A;
+    *a++ = 0x33333333;
+    *b++ = 0x140;
+    *a++ = 0xF372D54F;
+    *a++ = 0x3EC1D573;
+    *b++ = 0x146;
+    *a++ = 0xE83B229A;
+    *a++ = 0x3B6C2980;
+    *b++ = 0x159;
+    *a++ = 0xDF128065;
+    *a++ = 0x36E12A02;
+    *b++ = 0x175;
+    *a++ = 0xF57A7CAC;
+    *a++ = 0x3F2113FB;
+    *b++ = 0x185;
+    *a++ = 0xD804FF10;
+    *a++ = 0x31F9C12C;
+    *b++ = 0x19A;
+    *a++ = 0xF6F2F3D7;
+    *a++ = 0x3F5B551F;
+    *b++ = 0x1C5;
+    *a++ = 0xEE6AF813;
+    *a++ = 0x3D899BBD;
+    *b++ = 0x1D2;
+    *a++ = 0xE6CA06B6;
+    *a++ = 0x3AD345AD;
+    *b++ = 0x1E7;
+    *a++ = 0xD7073803;
+    *a++ = 0x312A8996;
+    *b++ = 0x1F4;
+    *a++ = 0xE03F4277;
+    *a++ = 0x37914BAF;
+    *b++ = 0x204;
+    *a++ = 0xF80FD09E;
+    *a++ = 0x3F817B11;
+    *b++ = 0x204;
+    *a++ = 0xE987318B;
+    *a++ = 0x3BECD137;
+    *b++ = 0x223;
+    *a = 0x3414358E;
+    *b = 0x227;
+    return a;
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6

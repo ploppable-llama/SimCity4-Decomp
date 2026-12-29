@@ -8,7 +8,7 @@ void __fastcall FUN_007a71f0(int arg1, int _edx, int *arg2);
 int FUN_007a72b0(...);
 bool __fastcall FUN_007a7570(int *arg1, int _edx, int arg2, int arg3);
 int FUN_007a75d0(...);
-undefined4 __fastcall FUN_007a7720(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall GZOnMouseDownL_007A7720(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_007a7770(...);
 int FUN_007a77e0(...);
 int FUN_007a7840(...);
@@ -129,7 +129,7 @@ extern undefined PTR_PTR_00ab8318;
 extern undefined PTR_PTR_00ab889c;
 
 void __fastcall FUN_007a71f0(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_007a7720(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall GZOnMouseDownL_007A7720(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ uint  FUN_007a7970(undefined4 *arg1);
 void  FUN_007a8a40();
 void  FUN_007a8a50();

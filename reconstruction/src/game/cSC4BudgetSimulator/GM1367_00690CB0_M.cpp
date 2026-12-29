@@ -391,9 +391,9 @@ int * __fastcall FUN_0068e580(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0068e6b0(int arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0068f190(int arg1, int _edx, int arg2);
 void __fastcall GetCurrentBorrowingLimit_0068FDA0(int arg1);
-undefined8 __fastcall FUN_0068fde0(int arg1, int _edx, int arg2);
+undefined8 __fastcall GetWeightedAssessedTaxValue_0068FDE0(int arg1, int _edx, int arg2);
 void __fastcall FUN_0068fe10(int arg1);
-void __fastcall FUN_0068ff50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall GetFullCostOfLoan_0068FF50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_0068ff80(int *arg1, int _edx, undefined4 *arg2);
 undefined4  FUN_0068ffb0(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
 undefined4  FUN_00690030(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
@@ -402,16 +402,16 @@ void __fastcall ShowBudgetWindow_00690330(int arg1);
 undefined1 *  FUN_00690ae0(undefined1 *arg1, undefined4 arg2);
 int * __fastcall FUN_00690b90(int *arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_00690c50(undefined4 *arg1, int _edx, int arg2, undefined8 *arg3);
-char __fastcall FUN_00690cb0(int arg1);
+char __fastcall Shutdown_00690CB0(int arg1);
 void __fastcall DoBudgetGroupChanged_00690E80(int *arg1);
 undefined4 __fastcall FUN_00691000(int arg1);
 void __fastcall FUN_00691410(int *arg1, int _edx, int *arg2);
 int * __fastcall FUN_00691450(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_00691500(int *arg1, int _edx, uint arg2, undefined8 *arg3);
 /* WARNING: Removing unreachable block (ram,0x00691776) */ undefined4 __fastcall FUN_006916f0(int *arg1, int _edx, int arg2);
-undefined4 __fastcall FUN_00691880(int *arg1, int _edx, undefined4 *arg2);
+undefined4 __fastcall GetBudgetItemForPurpose_00691880(int *arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00691910(int *arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_006919b0(int *arg1, int _edx, undefined4 arg2);
+void __fastcall RemoveBudgetItemFromBudget_006919B0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_00691a50(int arg1, int _edx, int arg2, uint arg3, undefined4 *arg4);
 int * __fastcall FUN_00691b50(int arg1, int _edx, int *arg2);
 /* WARNING: Removing unreachable block (ram,0x00691d17) */ void __fastcall FUN_00691d00(int arg1, int _edx, int arg2, int *arg3);
@@ -560,7 +560,7 @@ struct It690 {
     bool operator!=(const It690& o) const { return _M_node != o._M_node; }
 };
 #pragma code_seg(".text$00690CB0")
-char __fastcall FUN_00690cb0(int arg1)
+char __fastcall Shutdown_00690CB0(int arg1)
 {
     int *pi1;
     int i2;

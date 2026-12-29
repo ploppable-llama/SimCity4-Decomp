@@ -28,13 +28,13 @@ struct F4B_004BDA40 {
     operator O4B_004BDA40 *() const { return p; }
     void Reset() { if (p) { O4B_004BDA40 *t = p; p = 0; t->Release(); } }
 };
-struct C4B_004BDA40 {
+struct cSC4ViewInputControlLabelTool_004BDA40 {
     char pad_u1[0x2c]; int state; F4B_004BDA40 obj;
     bool Check(O4B_004BDA40 *o);
     bool OnMouseUpL(int a, int b, int c);
 };
 #pragma code_seg(".text$004BDA40")
-bool C4B_004BDA40::OnMouseUpL(int a, int b, int c)
+bool cSC4ViewInputControlLabelTool_004BDA40::OnMouseUpL(int a, int b, int c)
 {
     if (state == 1) {
         if (!Check(obj)) {

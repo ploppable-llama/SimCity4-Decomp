@@ -35,9 +35,9 @@ __forceinline void Fmt1(Ref1*& text, Ref1*& src) {
     if (tmp) tmp->Release();
   }
 }
-struct U1 { char pad_u1[0xbc]; unsigned mbc; void update_occupant_variables(); };
+struct cSC4AdvisorUtility_00421030 { char pad_u1[0xbc]; unsigned mbc; void update_occupant_variables(); };
 #pragma code_seg(".text$00421030")
-void U1::update_occupant_variables()
+void cSC4AdvisorUtility_00421030::update_occupant_variables()
 {
     Was1* ws = DAT_00b43d9c;
     Wat1* wa = DAT_00b43d94;

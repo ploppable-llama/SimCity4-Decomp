@@ -54,10 +54,10 @@ struct G171_T_004D9970_004D9970 {
   void Echo_004D9970(int z);
   void EchoPos_004D9970(const P4_004D9970 &p, bool v);
   void ReleaseCap_004D9970();
-  bool Up(int a, int b, int c);
+  bool OnMouseUpL(int a, int b, int c);
 };
 #pragma code_seg(".text$004D9970")
-bool G171_T_004D9970_004D9970::Up(int a, int b, int c)
+bool G171_T_004D9970_004D9970::OnMouseUpL(int a, int b, int c)
 {
   if (!b64_004D9970) return false;
   Proc_004D9970(1);

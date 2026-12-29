@@ -78,11 +78,11 @@ class cPVIf4
 {
 public:
 	virtual void i0();
-	bool F8FFF4E(cMsgQ *m);
+	bool DoMessage(cMsgQ *m);
 };
 
 #pragma code_seg(".text$008FFF4E")
-bool cPVIf4::F8FFF4E(cMsgQ *m)
+bool cPVIf4::DoMessage(cMsgQ *m)
 {
 	if (m->GetType() != 0x75758483)
 		return false;

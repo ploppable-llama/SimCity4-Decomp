@@ -6,10 +6,10 @@ struct G123_Ifc_006C44B0 {
 struct G123_Dev_006C44B0 {
     char pad_0xad[0x20];
     G123_Ifc_006C44B0 *p20;
-    int F(int *r, int a2, int a3, int a4);
+    int LevelBorderingVertices(int *r, int a2, int a3, int a4);
 };
 #pragma code_seg(".text$006C44B0")
-int G123_Dev_006C44B0::F(int *r, int a2, int a3, int a4)
+int G123_Dev_006C44B0::LevelBorderingVertices(int *r, int a2, int a3, int a4)
 {
     return p20->M24(1, 1, r[0], r[1], r[2] + 1, r[3] + 1, a2, a4, 5, 0);
 }

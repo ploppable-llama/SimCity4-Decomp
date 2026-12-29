@@ -22,9 +22,9 @@ struct Rb227_006B23A0 {
     }
 };
 extern Rb227_006B23A0* DAT_00b49050;
-struct Fs227_006B23A0 { int GetFloraTypesByFilter(Hs227_006B23A0* s, Fl227_006B23A0* f); };
+struct cSC4FloraSimulator_006B23A0 { int GetFloraTypesByFilter(Hs227_006B23A0* s, Fl227_006B23A0* f); };
 #pragma code_seg(".text$006B23A0")
-int Fs227_006B23A0::GetFloraTypesByFilter(Hs227_006B23A0* s, Fl227_006B23A0* f)
+int cSC4FloraSimulator_006B23A0::GetFloraTypesByFilter(Hs227_006B23A0* s, Fl227_006B23A0* f)
 {
     int n = 0;
     Rb227_006B23A0* p = DAT_00b49050->left;

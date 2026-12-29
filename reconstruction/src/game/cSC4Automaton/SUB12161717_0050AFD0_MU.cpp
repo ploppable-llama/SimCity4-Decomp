@@ -43,10 +43,10 @@ struct Sel0050AFD0_0050AFD0 {
     V64 V16 V16 V16 V4 V4 V4 V1 V1 virtual void v300_0050AFD0(); virtual void v304_0050AFD0();
     Sub_0050AFD0 sub; char p8[0x38]; int m40; int p44; int m48; char p4c[0x80]; Ob_0050AFD0* mcc; Proc_0050AFD0 md0; char pd4[0x3c];
     ObVec_0050AFD0 obs;
-    void Run();
+    void UpdateGhostModel();
 };
 #pragma code_seg(".text$0050AFD0")
-void Sel0050AFD0_0050AFD0::Run()
+void Sel0050AFD0_0050AFD0::UpdateGhostModel()
 {
     if (sub.kind() == 0x496e5783 && sub.kind() == 0x897f7ec2)
         return;

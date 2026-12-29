@@ -1,4 +1,4 @@
 # COMDATs of src/game/cSC4View3DWin/SUB12102000_007E7FB0_MU.cpp placed at their original addresses (tools/check.py)
-S ?Remove@cS3DList_007E7FB0@@QAE_NPAUcIGZUnknown@@@Z .text$007E7FB0
-K ?Remove@cS3DList_007E7FB0@@QAE_NPAUcIGZUnknown@@@Z
+S ?RemovePersistentViewInputControl@cS3DList_007E7FB0@@QAE_NPAUcIGZUnknown@@@Z .text$007E7FB0
+K ?RemovePersistentViewInputControl@cS3DList_007E7FB0@@QAE_NPAUcIGZUnknown@@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

@@ -4,7 +4,7 @@
 extern uint64_t DAT_00b46770;
 
 #pragma code_seg(".text$0064DD60")
-uint64_t FUN_0064dd60_0064DD60()
+uint64_t GetCostOfDemolition_0064DD60()
 {
     return DAT_00b46770;
 }

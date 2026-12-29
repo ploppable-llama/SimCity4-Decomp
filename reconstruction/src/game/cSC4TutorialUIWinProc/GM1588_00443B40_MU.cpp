@@ -26,10 +26,10 @@ struct G147T_00443B40_00443B40 {
 	char pad_0x34[0x48 - 0x34];
 	int *b48, *b4c;
 	void Fn_004439f0_00443B40();
-	int Reset(int a, int b);
+	int ResetTutorialNumAndIndex(int a, int b);
 };
 #pragma code_seg(".text$00443B40")
-int G147T_00443B40_00443B40::Reset(int a, int b)
+int G147T_00443B40_00443B40::ResetTutorialNumAndIndex(int a, int b)
 {
     {
         G147X_00443B40_00443B40 *c_67;

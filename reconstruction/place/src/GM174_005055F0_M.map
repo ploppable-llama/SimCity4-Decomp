@@ -1,3 +1,3 @@
 # COMDATs of src/game/cSC4Automaton/GM174_005055F0_M.cpp placed at their original addresses (tools/check.py)
-S ?kGrav@?1??DoPlopJumpTick@G174_A_005055F0@@QAE_NM@Z@4UG174_K_005055F0@@A .bss$00B22740
-S ?$S1@?1??DoPlopJumpTick@G174_A_005055F0@@QAE_NM@Z@4IA .bss$00B22744
+S ?kGrav@?1??DoPlopJumpTick@cSC4Automaton_005055F0@@QAE_NM@Z@4UG174_K_005055F0@@A .bss$00B22740
+S ?$S1@?1??DoPlopJumpTick@cSC4Automaton_005055F0@@QAE_NM@Z@4IA .bss$00B22744

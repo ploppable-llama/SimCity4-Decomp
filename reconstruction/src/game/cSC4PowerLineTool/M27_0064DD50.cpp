@@ -19,7 +19,7 @@ int * __fastcall FUN_0064bc00(int *arg1, int _edx, int *arg2);
 int FUN_0064be50(...);
 int FUN_0064bfd0(...);
 void __fastcall FUN_0064c470(int arg1);
-int FUN_0064c6c0(...);
+int ChangeZoomLevel_0064C6C0(...);
 int FUN_0064cf40(...);
 int FUN_0064cfa0(...);
 void __fastcall FUN_0064d020(uint *arg1, int _edx, uint arg2, undefined4 arg3, undefined4 arg4, uint arg5, char arg6);
@@ -30,7 +30,7 @@ int FUN_0064d2d0(...);
 int FUN_0064d360(...);
 int FUN_0064d3d0(...);
 void  FUN_0064d450(int arg1, int arg2);
-void __fastcall FUN_0064d910(int *arg1, int _edx, int *arg2);
+void __fastcall SetDefaultExemplar_0064D910(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_0064d990(int *arg1, int _edx, uint arg2, undefined4 arg3);
 void __fastcall FUN_0064dae0(int arg1, int _edx, undefined4 arg2);
 int FUN_0064db30(...);
@@ -46,7 +46,7 @@ undefined1 __fastcall Shutdown_0064F0D0(int arg1);
 int __fastcall FUN_0064f0f0(int arg1);
 void  FUN_0064f140(int arg1, int arg2);
 int __fastcall FUN_0064f230(int arg1, int _edx, int arg2, int arg3);
-void __fastcall FUN_0064f2b0(int arg1, int _edx, int arg2);
+void __fastcall SetTerrainHilight_0064F2B0(int arg1, int _edx, int arg2);
 void __fastcall FUN_0064f3f0(int arg1);
 void  FUN_0064f5d0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 int FUN_0064f610(...);
@@ -72,7 +72,7 @@ undefined4 __fastcall FUN_00650560(undefined4 arg1, int _edx, byte arg2);
 int FUN_00650580(...);
 void __fastcall FUN_006505d0(int arg1);
 int FUN_00650760(...);
-int FUN_00652980(...);
+int DoNetworkSpecificPlacement_00652980(...);
 undefined4  FUN_00652a70();
 void __fastcall FUN_00652a80(int arg1);
 int FUN_00652aa0(...);
@@ -80,7 +80,7 @@ int FUN_00652b60(...);
 int FUN_00652c30(...);
 int FUN_00652cb0(...);
 int FUN_00652cd0(...);
-undefined4  FUN_00652ce0();
+undefined4  GetModelInstanceOffset_00652CE0();
 int FUN_00652d00(...);
 float10 __fastcall FUN_00652d70(int arg1, int _edx, float arg2, float arg3);
 int FUN_00408480(...);
@@ -110,7 +110,7 @@ int FUN_00620820(...);
 int FUN_006240d0(...);
 int FUN_006244b0(...);
 int FUN_00624610(...);
-int FUN_00625580(...);
+int ClearCellPreviews_00625580(...);
 int FUN_00626d30(...);
 int FUN_00628bd0(...);
 int FUN_0062c5f0(...);
@@ -213,14 +213,14 @@ int * __fastcall FUN_0064bc00(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_0064c470(int arg1);
 void __fastcall FUN_0064d020(uint *arg1, int _edx, uint arg2, undefined4 arg3, undefined4 arg4, uint arg5, char arg6);
 void  FUN_0064d450(int arg1, int arg2);
-void __fastcall FUN_0064d910(int *arg1, int _edx, int *arg2);
+void __fastcall SetDefaultExemplar_0064D910(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_0064d990(int *arg1, int _edx, uint arg2, undefined4 arg3);
 void __fastcall FUN_0064dae0(int arg1, int _edx, undefined4 arg2);
 void  FUN_0064e340();
 int __fastcall FUN_0064f0f0(int arg1);
 void  FUN_0064f140(int arg1, int arg2);
 int __fastcall FUN_0064f230(int arg1, int _edx, int arg2, int arg3);
-void __fastcall FUN_0064f2b0(int arg1, int _edx, int arg2);
+void __fastcall SetTerrainHilight_0064F2B0(int arg1, int _edx, int arg2);
 void __fastcall FUN_0064f3f0(int arg1);
 void  FUN_0064f5d0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 undefined4 * __fastcall FUN_0064f710(undefined4 *arg1, int _edx, undefined4 *arg2);
@@ -289,7 +289,7 @@ undefined4  FUN_00652a70()
 }
 
 #pragma code_seg(".text$00652CE0")
-undefined4  FUN_00652ce0()
+undefined4  GetModelInstanceOffset_00652CE0()
 {
   return 0x7000000;
 }

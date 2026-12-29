@@ -9,10 +9,10 @@ struct O56_005563C0 {
 struct C56_005563C0 {
     char pad_0xad[0x2c4]; O56_005563C0 **b, **e; char pad_0xad2[0x10]; R56_005563C0 *obj;
     bool Base_005602F0();
-    bool F();
+    bool Shutdown();
 };
 #pragma code_seg(".text$005563C0")
-bool C56_005563C0::F()
+bool C56_005563C0::Shutdown()
 {
     bool r = Base_005602F0();
     if (obj) {

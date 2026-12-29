@@ -194,7 +194,7 @@ class cWaterGrid
 public:
 	void CopyLevels(const sWaterRect *area);   // 0x00744DE0
 	void Step();                               // 0x007467F0
-	void AddTestWater();                       // 0x00747720
+	void StartFlood();                       // 0x00747720
 
 private:
 	char pad_0x00[0x24];
@@ -225,7 +225,7 @@ void cWaterGrid::CopyLevels(const sWaterRect *area)
 }
 
 #pragma code_seg(".text$00747720")
-void cWaterGrid::AddTestWater()
+void cWaterGrid::StartFlood()
 {
 	CopyLevels(&mArea);
 	mStep = 0;

@@ -73,14 +73,14 @@ public:
 	virtual void vfn_0x214_0054E920(); virtual void vfn_0x218_0054E920(); virtual void vfn_0x21c_0054E920(); virtual void vfn_0x220_0054E920(); virtual void vfn_0x224_0054E920(); virtual void vfn_0x228_0054E920(); virtual void vfn_0x22c_0054E920();
 	virtual int Random_0054E920();                            // +0x230
 
-	bool StartPath(cNetworkOccupant_0054E920 *occupant, uint32_t key, bool search);
+	bool StartTrip(cNetworkOccupant_0054E920 *occupant, uint32_t key, bool search);
 private:
 	char pad_0x4[0x1e4 - 4];
 	int mKind;                                       // +0x1e4
 };
 
 #pragma code_seg(".text$0054E920")
-bool cSC4PathAutomaton_0054E920::StartPath(cNetworkOccupant_0054E920 *occupant, uint32_t key, bool search)
+bool cSC4PathAutomaton_0054E920::StartTrip(cNetworkOccupant_0054E920 *occupant, uint32_t key, bool search)
 {
 	bool started = false;
 	cPathSet_0054E920 *paths = occupant->GetPaths();

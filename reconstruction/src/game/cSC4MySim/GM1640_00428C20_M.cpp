@@ -347,7 +347,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned unsign
 void __fastcall FUN_00425b80(undefined4 arg1);
 /* WARNING: Removing unreachable block (ram,0x00425bff) */ void __stdcall FUN_00425bd0(undefined4 arg1);
 undefined1 __fastcall FUN_00425ca0(int arg1, int _edx, int *arg2, char arg3);
-undefined1  FUN_00425d70(int *arg1);
+undefined1  ChangeJob_00425D70(int *arg1);
 void __fastcall FUN_00425ea0(int arg1);
 void __fastcall FUN_00426330(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_004265d0(int arg1, int _edx, undefined4 *arg2);
@@ -359,7 +359,7 @@ undefined4 __fastcall FUN_004272b0(int arg1, int _edx, int *arg2);
 void __cdecl FUN_00427670(int *arg1);
 void __fastcall FUN_004286c0(int arg1);
 undefined4 __fastcall FUN_00428970(int arg1);
-void __fastcall FUN_00428c20(int arg1);
+void __fastcall Shutdown_00428C20(int arg1);
 void __fastcall FUN_00429080(int arg1);
 void __fastcall FUN_004293b0(int arg1);
 void __fastcall FUN_00429590(int *arg1);
@@ -560,7 +560,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct T1149 { void Rel(); };
 struct M426 { void FUN_00426000(); void FUN_00426a60(int); void FUN_0040ed30(); };
 #pragma code_seg(".text$00428C20")
-void __fastcall FUN_00428c20(int arg1)
+void __fastcall Shutdown_00428C20(int arg1)
 {
     undefined4 c_240;
     int *c_276;

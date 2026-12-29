@@ -27,7 +27,7 @@ struct cFwd2F83
 	RefBF83 r30;
 	char pad_0xad2[4];
 	void *p38;
-	bool SetRef(void *q);                                       // 0x00929B92
+	bool SetCommandDispatcher(void *q);                                       // 0x00929B92
 	int ExecuteCommand_00929BA8(unsigned a, unsigned b, unsigned c);               // 0x00929BA8
 	int ExecuteCommand_00929BBA(unsigned a, unsigned b, unsigned c);               // 0x00929BBA
 	bool ConvertStringToCommand(unsigned a, unsigned b, unsigned c, unsigned d); // 0x00929BCC
@@ -36,7 +36,7 @@ struct cFwd2F83
 };
 
 #pragma code_seg(".text$00929B92")
-bool cFwd2F83::SetRef(void *q)
+bool cFwd2F83::SetCommandDispatcher(void *q)
 {
 	if (r30.p != q)
 		r30.Assign(q);
@@ -108,7 +108,7 @@ struct cRefsF83
 	RefAF83 r10, r14;
 	RefBF83 r18;
 	bool Init();      // 0x0092994D
-	bool Clear();     // 0x00929979
+	bool Shutdown_00929979();     // 0x00929979
 	bool Clear2();    // 0x00929A90
 };
 struct IRel : FillF83<4> { virtual void Rel() = 0; };
@@ -123,7 +123,7 @@ bool cRefsF83::Init()
 	return true;
 }
 #pragma code_seg(".text$00929979")
-bool cRefsF83::Clear()
+bool cRefsF83::Shutdown_00929979()
 {
 	r8.Assign(0);
 	((RefAF83 *)&r18)->Assign(0);

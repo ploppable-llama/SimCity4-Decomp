@@ -5,12 +5,12 @@ struct G63Z_006BFC40 {
 	virtual unsigned char Q(unsigned a, unsigned b);
 };
 extern G63Z_006BFC40 *DAT_00b43d14;
-struct G63O_006BFC40 {
+struct cSC4Lot_006BFC40 {
 	char pad_0xad[0x7a]; unsigned char a, b; char pad_0xad2[5]; unsigned char r;
 	void UpdateZoneType();
 };
 #pragma code_seg(".text$006BFC40")
-void G63O_006BFC40::UpdateZoneType()
+void cSC4Lot_006BFC40::UpdateZoneType()
 {
 	r = DAT_00b43d14->Q(a, b);
 }

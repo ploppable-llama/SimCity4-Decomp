@@ -10,9 +10,9 @@ struct Str_004A5120 { void *vt; char *b, *e, *c; int z; };
 #define SFREE(s) s.vt = (void *)0xa80810; if (s.b) Free_0090CF63(s.b);
 struct P_004A5120 { D1(a0) virtual void V1(); virtual void V2(); D1(a3) D8(b) D4(c) D4(d) D4(e) D4(f) D1(h0) D1(h1) D1(h2) virtual void V31(Str_004A5120 *); };
 void __cdecl Fn_0091A1A6(Str_004A5120 *s);
-struct T_004A5120 { D8(a) D4(b) D1(c0) virtual void V13(P_004A5120 **); void DeleteCity(P_004A5120 **a); };
+struct cSC4Region_004A5120 { D8(a) D4(b) D1(c0) virtual void V13(P_004A5120 **); void DeleteCity(P_004A5120 **a); };
 #pragma code_seg(".text$004A5120")
-void T_004A5120::DeleteCity(P_004A5120 **a)
+void cSC4Region_004A5120::DeleteCity(P_004A5120 **a)
 {
     P_004A5120 *p = *(P_004A5120 **)*a;
     if (p) p->V1();

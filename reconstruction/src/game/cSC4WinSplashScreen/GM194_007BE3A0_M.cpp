@@ -35,7 +35,7 @@ struct G194M_007BE3A0 {
     virtual void S18(int a, void *b);
 };
 G194S_007BE3A0 *__cdecl FUN_00913c1a();
-struct G194_007BE3A0 {
+struct cSC4WinSplashScreen {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -135,7 +135,7 @@ struct G194_007BE3A0 {
     bool GZPaint();
 };
 #pragma code_seg(".text$007BE3A0")
-bool G194_007BE3A0::GZPaint()
+bool cSC4WinSplashScreen::GZPaint()
 {
     G194R_007BE3A0 *ref;
     if (!f110) {

@@ -137,10 +137,10 @@ struct G192T_00657BE0 {
   char pad_0x4c[0x208-0x4c]; int f208;
   char pad_0x20c[0x384-0x20c]; G192N_00657BE0 *l384, *l388;
   void F625580();
-  void Clear();
+  void ClearCellPreviews();
 };
 #pragma code_seg(".text$00657BE0")
-void G192T_00657BE0::Clear()
+void G192T_00657BE0::ClearCellPreviews()
 {
   G192N_00657BE0 *h = l384;
   for (G192N_00657BE0 *n = h->next; n != h; n = n->next) {

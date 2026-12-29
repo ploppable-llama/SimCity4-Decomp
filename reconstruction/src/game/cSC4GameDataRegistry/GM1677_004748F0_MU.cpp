@@ -239,14 +239,14 @@ typedef unsigned int dword_004748F0; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_004737e0_004748F0(int arg1, int _edx, int *arg2);
+undefined4 __fastcall MessageSend_004737E0_004748F0(int arg1, int _edx, int *arg2);
 undefined4  FUN_00473830_004748F0(...);
 void  FUN_00473a17_004748F0(...);
-undefined4 __fastcall FUN_00473a40_004748F0(int *arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_00473A40_004748F0(int *arg1, int _edx, int arg2, undefined4 *arg3);
 undefined4  FUN_00473bf0_004748F0(undefined4 *arg1);
 void __fastcall FUN_00473d40_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_00473df0_004748F0(int *arg1, code *arg2, undefined4 arg3);
-undefined4 __fastcall FUN_00474270_004748F0(int arg1, int _edx, undefined4 *arg2);
+undefined4 __fastcall GetEntryID_00474270_004748F0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00474350_004748F0(int *arg1);
 undefined4 * __fastcall FUN_004743e0_004748F0(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
 undefined4 * __fastcall FUN_00474460_004748F0(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
@@ -258,7 +258,7 @@ undefined4 * __fastcall FUN_004748f0_004748F0(undefined4 *arg1);
 int __fastcall FUN_00474a50_004748F0(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, undefined4 arg5);
 int * __fastcall FUN_00474b30_004748F0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 *arg5, int arg6);
 int * __fastcall FUN_00474c50_004748F0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 *arg5, int arg6);
-uint __fastcall FUN_00474da0_004748F0(uint arg1);
+uint __fastcall RemoveChildEntry_00474DA0_004748F0(uint arg1);
 undefined4  FUN_00474de0_004748F0(int arg1, code *arg2, undefined4 arg3);
 undefined4 __fastcall FUN_00474f70_004748F0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00475030_004748F0(int arg1, int _edx, int *arg2);
@@ -274,7 +274,7 @@ undefined4 __fastcall FUN_00476160_004748F0(int arg1, int _edx, undefined4 arg2,
 uint __fastcall FUN_004761f0_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
 undefined4 __fastcall FUN_00476280_004748F0(int *arg1, int _edx, undefined4 arg2, uint arg3, undefined4 arg4, float *arg5, float *arg6, float *arg7);
 uint __fastcall FUN_00476490_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-uint __fastcall FUN_00476520_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
+uint __fastcall Coalesce_00476520_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 undefined4 __fastcall Dispose_004765C0_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 uint FUN_00407fa0_004748F0(...);
 uint FUN_004081d0_004748F0(...);

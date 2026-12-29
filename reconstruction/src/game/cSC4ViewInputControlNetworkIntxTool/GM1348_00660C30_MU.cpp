@@ -44,13 +44,13 @@ struct G143V_00660C30_00660C30 {
     virtual void Send(int a, unsigned id, int b, int c, int d);
 };
 extern G143V_00660C30_00660C30 *DAT_00b43cb8_00660C30;
-struct G143_00660C30_00660C30 {
+struct cSC4ViewInputControlNetworkIntxTool_00660C30 {
     char pad_0xad[0x3c]; G143U_00660C30_00660C30 *p3c; char pad_0x40[0x88 - 0x40]; char f88;
     void Base_005FB150_00660C30();
     char OnMouseUpL(int a, int b, int c);
 };
 #pragma code_seg(".text$00660C30")
-char G143_00660C30_00660C30::OnMouseUpL(int a, int b, int c)
+char cSC4ViewInputControlNetworkIntxTool_00660C30::OnMouseUpL(int a, int b, int c)
 {
     Base_005FB150_00660C30();
     if (p3c && !p3c->Check())

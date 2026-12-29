@@ -622,13 +622,13 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10_006D46F0;
 undefined4  FUN_006d38d0();
 void __fastcall FUN_006d4640(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_006d4670(int arg1);
+void __fastcall FindDealsAll_006D4670(int arg1);
 int FUN_006d4680(...);
-void __fastcall FUN_006d46f0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_006d4710(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-byte __fastcall FUN_006d4730(int arg1);
-void __fastcall FUN_006d4740(int arg1, int _edx, char arg2);
-void __fastcall FUN_006d4770(int arg1, int _edx, char arg2);
+void __fastcall GetConnectionCell_006D46F0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall GetRegionCellOnOtherSideOfConnection_006D4710(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+byte __fastcall GetVisitedThisCycle_006D4730(int arg1);
+void __fastcall SetVisitedThisCycle_006D4740(int arg1, int _edx, char arg2);
+void __fastcall SetIsActive_006D4770(int arg1, int _edx, char arg2);
 int __fastcall GetDirectoryName_006D4790(int arg1);
 void __fastcall FUN_006d4820(int arg1, int _edx, undefined4 *arg2);
 int FUN_006d4b90(...);
@@ -637,7 +637,7 @@ int FUN_006d4c10(...);
 undefined4  FUN_006d5050();
 undefined4 __fastcall FUN_006d5060(int *arg1, int _edx, uint arg2, int *arg3);
 int __fastcall FUN_006d5140(int *arg1);
-bool __fastcall FUN_006d5170(int arg1, int _edx, int *arg2);
+bool __fastcall Write_006D5170(int arg1, int _edx, int *arg2);
 int FUN_006d5200(...);
 int FUN_006d5380(...);
 int FUN_006d57d0(...);
@@ -646,12 +646,12 @@ void __fastcall FUN_006d58b0(int arg1);
 int FUN_006d5ae0(...);
 int FUN_006d5c50(...);
 undefined4 __fastcall FUN_006d5cf0(int arg1, int _edx, uint arg2, uint arg3);
-int FUN_006d5d20(...);
+int QueryInterface_006D5D20(...);
 undefined4 __fastcall FUN_006d5d50(int *arg1);
 void  FUN_006d5df0(int arg1, undefined1 *arg2, ushort *arg3, ushort *arg4);
 float10_006D46F0  FUN_006d5e50(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
 char  FUN_006d6000(int arg1, int arg2, int arg3, int arg4);
-float10_006D46F0 __fastcall FUN_006d6030(int arg1);
+float10_006D46F0 __fastcall GetTripLengthScaledForDisplay_006D6030(int arg1);
 void __fastcall FUN_006d6040(int arg1);
 void  FUN_006d6130(undefined2 *arg1, undefined2 *arg2, undefined2 *arg3);
 float10_006D46F0 __fastcall FUN_006d6160(int arg1, int _edx, int arg2, int arg3);
@@ -731,17 +731,17 @@ extern undefined PTR_PTR_00ab1800_006D46F0;
 extern undefined PTR_PTR_00ab1e7c_006D46F0;
 undefined4  FUN_006d38d0();
 void __fastcall FUN_006d4640(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_006d4670(int arg1);
-byte __fastcall FUN_006d4730(int arg1);
+void __fastcall FindDealsAll_006D4670(int arg1);
+byte __fastcall GetVisitedThisCycle_006D4730(int arg1);
 undefined4 __fastcall FUN_006d5060(int *arg1, int _edx, uint arg2, int *arg3);
 int __fastcall FUN_006d5140(int *arg1);
-bool __fastcall FUN_006d5170(int arg1, int _edx, int *arg2);
+bool __fastcall Write_006D5170(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006d58b0(int arg1);
 undefined4 __fastcall FUN_006d5d50(int *arg1);
 void  FUN_006d5df0(int arg1, undefined1 *arg2, ushort *arg3, ushort *arg4);
 float10_006D46F0  FUN_006d5e50(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
 char  FUN_006d6000(int arg1, int arg2, int arg3, int arg4);
-float10_006D46F0 __fastcall FUN_006d6030(int arg1);
+float10_006D46F0 __fastcall GetTripLengthScaledForDisplay_006D6030(int arg1);
 void  FUN_006d6130(undefined2 *arg1, undefined2 *arg2, undefined2 *arg3);
 float10_006D46F0 __fastcall FUN_006d6160(int arg1, int _edx, int arg2, int arg3);
 int __fastcall FUN_006d61b0(int *arg1);
@@ -759,21 +759,21 @@ void __fastcall FUN_006d6e10(int arg1, int _edx, undefined4 arg2, undefined4 arg
 void __fastcall FUN_006d6e40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 uint * __fastcall FUN_006d6fd0(int arg1, int _edx, uint *arg2);
 #pragma code_seg(".text$006D46F0")
-void __fastcall FUN_006d46f0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetConnectionCell_006D46F0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x28);
   *arg3 = *(undefined4 *)(arg1 + 0x2c);
   return;
 }
 #pragma code_seg(".text$006D4710")
-void __fastcall FUN_006d4710(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetRegionCellOnOtherSideOfConnection_006D4710(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x30);
   *arg3 = *(undefined4 *)(arg1 + 0x34);
   return;
 }
 #pragma code_seg(".text$006D4740")
-void __fastcall FUN_006d4740(int arg1, int _edx, char arg2)
+void __fastcall SetVisitedThisCycle_006D4740(int arg1, int _edx, char arg2)
 {
   if (arg2 != '\0') {
     *(byte *)(arg1 + 0x38) = *(byte *)(arg1 + 0x38) | 1;
@@ -783,7 +783,7 @@ void __fastcall FUN_006d4740(int arg1, int _edx, char arg2)
   return;
 }
 #pragma code_seg(".text$006D4770")
-void __fastcall FUN_006d4770(int arg1, int _edx, char arg2)
+void __fastcall SetIsActive_006D4770(int arg1, int _edx, char arg2)
 {
   if (arg2 == '\0') {
     *(byte *)(arg1 + 0x38) = *(byte *)(arg1 + 0x38) | 2;

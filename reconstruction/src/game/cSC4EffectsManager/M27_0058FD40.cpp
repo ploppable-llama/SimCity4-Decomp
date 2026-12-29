@@ -11,7 +11,7 @@ typedef unsigned int u32;
 extern "C" { void* FUN_0090cf54(u32); void FUN_0090cf63(void*); }
 extern int* DAT_00b43ccc;
 void FUN_008eba60();
-void FUN_0058bef0();
+void BeginCollection_0058BEF0();
 void FUN_0058f4b0(u32*,u32*,u32,u32,u32);
 void FUN_0058f0f0(u32*,u32*,u32,int,int);
 void FUN_0058e1d0(u32*,int,int,u32,u32,u32);
@@ -30,10 +30,10 @@ void FUN_0058f9d0(float *a, float *b, float *c, u32 d, u32 e);
 void __fastcall FUN_0058fa60(u32 *p);
 
 #pragma code_seg(".text$0058FD40")
-u32 __fastcall FUN_0058fd40(int t) { return P(t,0xd98); }
+u32 __fastcall GetEffectMaps_0058FD40(int t) { return P(t,0xd98); }
 
 
 #pragma code_seg(".text$0058FD50")
-float __fastcall FUN_0058fd50(int t) { return *(float*)(t + 0xda0); }
+float __fastcall GetTallestBuildingAltitude_0058FD50(int t) { return *(float*)(t + 0xda0); }
 
 #pragma code_seg()

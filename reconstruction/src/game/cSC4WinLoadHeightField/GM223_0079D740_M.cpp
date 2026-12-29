@@ -6,7 +6,7 @@ struct G223O_0079D740 { virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
     virtual void v17(); virtual void Get(int *out); };
-struct G223W_0079D740 {
+struct cSC4WinLoadHeightField_0079D740 {
     virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5();
     virtual G223M_0079D740 *Mgr();
     char pad_0x4[0xd8 - 4]; G223O_0079D740 *o;
@@ -14,7 +14,7 @@ struct G223W_0079D740 {
     bool DoMessage(G223Msg_0079D740 *m);
 };
 #pragma code_seg(".text$0079D740")
-bool G223W_0079D740::DoMessage(G223Msg_0079D740 *m)
+bool cSC4WinLoadHeightField_0079D740::DoMessage(G223Msg_0079D740 *m)
 {
     int xa[5];
 #define x xa[0]

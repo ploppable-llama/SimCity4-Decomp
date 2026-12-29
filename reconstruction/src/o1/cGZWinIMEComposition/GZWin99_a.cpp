@@ -44,7 +44,7 @@ struct Src { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
 struct WinB : S0C4
 {
 	void f994E8C(Src *s, uint32_t x);
-	void f994EC0(uint32_t a);
+	void SetCaption(uint32_t a);
 };
 #pragma code_seg(".text$00994E8C")
 void WinB::f994E8C(Src *s, uint32_t x)
@@ -52,7 +52,7 @@ void WinB::f994E8C(Src *s, uint32_t x)
 	m(s->g18(), s->g1c(), x);
 }
 #pragma code_seg(".text$00994EC0")
-void WinB::f994EC0(uint32_t a)
+void WinB::SetCaption(uint32_t a)
 {
 	AT(S0C0, 0xd8)->m(a, 0);
 }

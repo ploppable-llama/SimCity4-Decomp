@@ -4,13 +4,13 @@ struct G148_V_00477B60 {
     int size() const { return e - b; }
     G148_E_00477B60& operator[](unsigned i) { return b[i]; }
 };
-struct G148_C_00477B60 {
+struct cSC4LotConfiguration_00477B60 {
     char pad_0xad[0x90];
     G148_V_00477B60 v;
     bool HasObjectsOfType(long t);
 };
 #pragma code_seg(".text$00477B60")
-bool G148_C_00477B60::HasObjectsOfType(long t)
+bool cSC4LotConfiguration_00477B60::HasObjectsOfType(long t)
 {
     unsigned i = 0;
     int n = v.size();

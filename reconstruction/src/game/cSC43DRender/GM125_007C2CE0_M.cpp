@@ -1,6 +1,6 @@
 struct G125H_007C2CE0 { void Set(int); };
 struct G125Z_007C2CE0 { void Fin(); };
-struct G125R_007C2CE0 {
+struct cSC43DRender_007C2CE0 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); 
     virtual void A();
     virtual void B();
@@ -16,7 +16,7 @@ struct G125R_007C2CE0 {
     bool ReturnRenderSystem();
 };
 #pragma code_seg(".text$007C2CE0")
-bool G125R_007C2CE0::ReturnRenderSystem()
+bool cSC43DRender_007C2CE0::ReturnRenderSystem()
 {
     f4c = 0;
     h->Set(5);

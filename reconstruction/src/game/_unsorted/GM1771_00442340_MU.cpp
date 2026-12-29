@@ -25,10 +25,10 @@ struct T_442_00442340 {
     char pad_0x3a[0x48 - 0x3a];
     L_442_00442340 **m48;
     void FUN_00442200_00442340(int a, int v, int b, P_442_00442340 *p, P_442_00442340 *q);
-    void FUN_00442340(P_442_00442340 *p);
+    void HandleCatalogView(P_442_00442340 *p);
 };
 #pragma code_seg(".text$00442340")
-void T_442_00442340::FUN_00442340(P_442_00442340 *p)
+void T_442_00442340::HandleCatalogView(P_442_00442340 *p)
 {
 //<<
     U_442_00442340 *cur = m34;

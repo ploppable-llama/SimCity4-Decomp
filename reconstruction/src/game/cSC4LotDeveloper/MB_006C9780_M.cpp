@@ -325,10 +325,10 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_006c5f20(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_006c5f50(int *arg1, int _edx, undefined4 arg2);
+void __fastcall GetLotSlope_006C5F20(int *arg1, int _edx, int *arg2);
+void __fastcall GetOccupantSlope_006C5F50(int *arg1, int _edx, undefined4 arg2);
 uint  FUN_006c60c0(int *arg1, int *arg2);
-int * __fastcall FUN_006c6230(int *arg1, int _edx, int *arg2, int arg3);
+int * __fastcall CreateLotProp_006C6230(int *arg1, int _edx, int *arg2, int arg3);
 void  FUN_006c6570(undefined4 *arg1, int arg2, undefined4 arg3, int arg4, int arg5, undefined4 *arg6, undefined4 *arg7, undefined4 arg8, int arg9, undefined4 *arg10, undefined4 *arg11, undefined4 *arg12, int arg13);
 void  FUN_006c6630(undefined4 *arg1, undefined4 *arg2, undefined4 arg3, undefined4 *arg4, int arg5, int arg6, int arg7, undefined4 arg8, int arg9, undefined4 *arg10, undefined4 *arg11, undefined4 *arg12, int arg13);
 void  FUN_006c68c0(undefined4 *arg1, undefined4 arg2, int arg3, int arg4, undefined4 *arg5);
@@ -357,9 +357,9 @@ void __fastcall FUN_006c8c50(int *arg1, int _edx, int arg2, undefined4 arg3, und
 undefined4  FUN_006c8df0(...);
 void __fastcall FUN_006c8e10(int arg1, int _edx, int *arg2, undefined4 arg3);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ void __fastcall FUN_006c8f80(int arg1, int _edx, undefined4 *arg2);
-undefined1 * __fastcall FUN_006c9100(int arg1, int _edx, int *arg2);
+undefined1 * __fastcall GetFirstBuilding_006C9100(int arg1, int _edx, int *arg2);
 uint __fastcall FUN_006c91f0(int *arg1);
-int * __fastcall FUN_006c9480(int arg1, int _edx, int arg2, undefined4 *arg3, int *arg4);
+int * __fastcall GetFoundationByStandardCityCell_006C9480(int arg1, int _edx, int arg2, undefined4 *arg3, int *arg4);
 undefined1 __fastcall FUN_006c9780(int arg1);
 void __fastcall FUN_006c9ad0(int *arg1, int _edx, int *arg2);
 uint FUN_00411870(...);

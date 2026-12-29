@@ -360,7 +360,7 @@ uint FUN_00508d00(...);
 uint FUN_005101d0(...);
 uint FUN_00510360(...);
 uint FUN_00513ff0(...);
-uint FUN_005444f0(...);
+uint Init_005444F0(...);
 uint FUN_005447b0(...);
 uint FUN_00545130(...);
 uint FUN_00545f20(...);

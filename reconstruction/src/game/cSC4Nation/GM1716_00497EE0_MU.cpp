@@ -10,10 +10,10 @@ struct Ref7EE0_00497EE0 {
 struct Nation7EE0_00497EE0 {
     char pad_0xad[0x14];
     std::vector<Ref7EE0_00497EE0> v;
-    int Add(int a);
+    int AddNewRegion(int a);
 };
 #pragma code_seg(".text$00497EE0")
-int Nation7EE0_00497EE0::Add(int a)
+int Nation7EE0_00497EE0::AddNewRegion(int a)
 {
     v.push_back(Ref7EE0_00497EE0(Create7EE0_00497EE0(a)));
     return v.size() - 1;

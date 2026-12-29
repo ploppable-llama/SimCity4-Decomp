@@ -8,10 +8,10 @@ struct cObj_006DFA00_006DFA00 { V4 V1 V1 virtual cIPropHolder_006DFA00_006DFA00 
 extern bool FUN_005fe3c0_006DFA00_006DFA00(cIPropHolder_006DFA00_006DFA00 *h, unsigned id, unsigned v);
 struct cBits_006DFA00_006DFA00 {
     V4 V1 V1 V1 virtual void Get(cObj_006DFA00_006DFA00 *o, unsigned *mask, unsigned *base, unsigned *count);
-    bool Next(cObj_006DFA00_006DFA00 *o, unsigned *pIdx);
+    bool DispatchFromStation(cObj_006DFA00_006DFA00 *o, unsigned *pIdx);
 };
 #pragma code_seg(".text$006DFA00")
-bool cBits_006DFA00_006DFA00::Next(cObj_006DFA00_006DFA00 *o, unsigned *pIdx)
+bool cBits_006DFA00_006DFA00::DispatchFromStation(cObj_006DFA00_006DFA00 *o, unsigned *pIdx)
 {
     unsigned base = 0;
     unsigned mask;

@@ -1,4 +1,4 @@
-struct G206A_004A7680 {
+struct cSC4RegionalCity_004A7680 {
  virtual void p0();
  virtual void p1();
  virtual void p2();
@@ -63,7 +63,7 @@ struct G206A_004A7680 {
  double GetCommodityBalance(int x);
 };
 #pragma code_seg(".text$004A7680")
-double G206A_004A7680::GetCommodityBalance(int x)
+double cSC4RegionalCity_004A7680::GetCommodityBalance(int x)
 {
     return (s58(x) + s56(x)) - (s54(x) + s60(x));
 }

@@ -100,10 +100,10 @@ extern int DAT_00aa7a28_00611530[];
 struct cSC4NetworkManager_00611530
 {
     V4 V1 virtual Bld_00611530* Get(int, int);
-    void Auto(Lot_00611530*, Lst_00611530*);
+    void AutoconnectLotNodes(Lot_00611530*, Lst_00611530*);
 };
 #pragma code_seg(".text$00611530")
-void cSC4NetworkManager_00611530::Auto(Lot_00611530* lot, Lst_00611530* list)
+void cSC4NetworkManager_00611530::AutoconnectLotNodes(Lot_00611530* lot, Lst_00611530* list)
 {
     {
         RP_00611530 a1_00611530((Ref_00611530*)new ORF_00611530(0x1f4f));

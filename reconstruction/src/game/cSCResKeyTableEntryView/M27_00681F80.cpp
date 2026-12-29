@@ -32,14 +32,14 @@ void __fastcall GZOnKeyDown_00682100(int *arg1, int _edx, undefined4 arg2, undef
 void __fastcall FUN_00682120(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void  FUN_00682140(undefined4 *arg1);
 void __fastcall FUN_006821f0(int arg1);
-uint __fastcall FUN_00682230(int *arg1, int _edx, int arg2, int arg3);
+uint __fastcall GZOnCommand_00682230(int *arg1, int _edx, int arg2, int arg3);
 int FUN_00682330(...);
 void __fastcall FUN_006823d0(int arg1);
 int FUN_006824a0(...);
 int FUN_006826e0(...);
 int FUN_00683220(...);
-undefined4  FUN_00683260();
-int FUN_00683270(...);
+undefined4  GetGZCLSID_00683260();
+int QueryInterface_00683270(...);
 void __fastcall FUN_006832a0(int arg1, int _edx, int arg2, undefined4 *arg3);
 void __fastcall FUN_006832d0(int *arg1, int _edx, uint arg2, undefined4 *arg3);
 void __fastcall FUN_00683310(int *arg1, int _edx, int *arg2);
@@ -75,7 +75,7 @@ int FUN_006841b0(...);
 undefined4 __fastcall FUN_00684240(undefined4 arg1, int _edx, byte arg2);
 undefined4 __fastcall FUN_00684720(int *arg1, int _edx, undefined4 arg2);
 int FUN_00684790(...);
-uint  FUN_006849e0(int arg1, undefined4 arg2);
+uint  GZOnCommand_006849E0(int arg1, undefined4 arg2);
 int FUN_00684a00(...);
 void  FUN_00684c90(int *arg1, int *arg2, char arg3, char arg4);
 int FUN_00684e70(...);
@@ -130,7 +130,7 @@ int FUN_00915eb5(...);
 int FUN_009166d4(...);
 int FUN_009457c6(...);
 int FUN_00949ade(...);
-int FUN_0099b774(...);
+int QueryInterface_0099B774(...);
 int FUN_0099d2fe(...);
 int FUN_0099d938(...);
 int FUN_0099e1a2(...);
@@ -177,7 +177,7 @@ void __fastcall GZOnKeyDown_00682100(int *arg1, int _edx, undefined4 arg2, undef
 void __fastcall FUN_00682120(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void  FUN_00682140(undefined4 *arg1);
 void __fastcall FUN_006821f0(int arg1);
-uint __fastcall FUN_00682230(int *arg1, int _edx, int arg2, int arg3);
+uint __fastcall GZOnCommand_00682230(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_006823d0(int arg1);
 void __fastcall FUN_006832d0(int *arg1, int _edx, uint arg2, undefined4 *arg3);
 void __fastcall FUN_00683310(int *arg1, int _edx, int *arg2);
@@ -191,7 +191,7 @@ void __fastcall Shutdown_00683DC0(int *arg1);
 void __fastcall FUN_00683ff0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006840e0(int *arg1);
 undefined4 __fastcall FUN_00684720(int *arg1, int _edx, undefined4 arg2);
-uint  FUN_006849e0(int arg1, undefined4 arg2);
+uint  GZOnCommand_006849E0(int arg1, undefined4 arg2);
 void  FUN_00684c90(int *arg1, int *arg2, char arg3, char arg4);
 void  FUN_006856c0(undefined4 *arg1);
 void __fastcall FUN_00685840(int arg1, int _edx, undefined4 arg2);
@@ -206,7 +206,7 @@ undefined4 __fastcall FUN_00681f80(int arg1, int _edx, int *arg2)
 }
 
 #pragma code_seg(".text$00683260")
-undefined4  FUN_00683260()
+undefined4  GetGZCLSID_00683260()
 {
   return 0x67336285;
 }

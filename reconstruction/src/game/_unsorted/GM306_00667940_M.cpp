@@ -7,9 +7,9 @@ G306M_00667940 *__cdecl F8793EC();
 struct G306P_00667940 { char pad_0xad[0x28]; };
 struct G306S_00667940 { int x; };
 struct G306T_00667940 : G306P_00667940, G306S_00667940 {
-  bool Reg_00667940(); };
+  bool Init(); };
 #pragma code_seg(".text$00667940")
-bool G306T_00667940::Reg_00667940()
+bool G306T_00667940::Init()
 {
     G306R_00667940 r;
     r.p = 0;

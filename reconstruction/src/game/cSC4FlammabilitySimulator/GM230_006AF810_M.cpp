@@ -19,7 +19,7 @@ struct G230F_S_006AF810 { virtual void s0(); virtual void s1(); virtual void s2(
     virtual void M30(unsigned id, unsigned v); };
 extern G230F_S_006AF810 *DAT_00b43dc0;
 unsigned __cdecl G230F_Copy_006143E0(unsigned a, unsigned b, unsigned c, void* d, int e);
-struct G230F_C_006AF810 {
+struct cSC4FlammabilitySimulator_006AF810 {
     char pad_0xad[0x40]; G230F_L_006AF810 *l;
     char pad_0x44[0x60 - 0x44]; unsigned char f60; char pad_0xad3[7];
     int f68; int f6c; unsigned f70; unsigned f74;
@@ -28,7 +28,7 @@ struct G230F_C_006AF810 {
     void Fn_006AF150();
 };
 #pragma code_seg(".text$006AF810")
-void G230F_C_006AF810::EndOfCycle()
+void cSC4FlammabilitySimulator_006AF810::EndOfCycle()
 {
     if (f6c != 0) f60 = (unsigned char)(f68 / f6c); else f60 = 0;
     f6c = 0;

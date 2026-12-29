@@ -40,7 +40,7 @@ int FUN_007c7070(...);
 int FUN_007c7310(...);
 /* WARNING: Removing unreachable block (ram,0x007c73d0) */ /* WARNING: Removing unreachable block (ram,0x007c77b7) */ /* WARNING: Removing unreachable block (ram,0x007c73fd) */ /* WARNING: Removing unreachable block (ram,0x007c7400) */ void __fastcall FUN_007c7370(int arg1);
 int FUN_007c7830(...);
-int FUN_007c7dd0(...);
+int ForceFullRedraw_007C7DD0(...);
 int FUN_007c7e20(...);
 void __fastcall StopScreenShake_007C8630(int arg1, int _edx, float arg2);
 int FUN_007c86d0(...);
@@ -61,7 +61,7 @@ void  FUN_007c9ff0();
 void  FUN_007ca000();
 void  FUN_007ca010();
 int FUN_007ca020(...);
-undefined4 __fastcall FUN_007ca180(int arg1, int _edx, int *arg2);
+undefined4 __fastcall IsModelInserted_007CA180(int arg1, int _edx, int *arg2);
 char __fastcall FUN_007ca3d0(int arg1, int _edx, int *arg2);
 int FUN_00407990(...);
 int FUN_00464760(...);
@@ -178,7 +178,7 @@ void  FUN_007c9fe0();
 void  FUN_007c9ff0();
 void  FUN_007ca000();
 void  FUN_007ca010();
-undefined4 __fastcall FUN_007ca180(int arg1, int _edx, int *arg2);
+undefined4 __fastcall IsModelInserted_007CA180(int arg1, int _edx, int *arg2);
 char __fastcall FUN_007ca3d0(int arg1, int _edx, int *arg2);
 
 #pragma code_seg(".text$007C56D0")

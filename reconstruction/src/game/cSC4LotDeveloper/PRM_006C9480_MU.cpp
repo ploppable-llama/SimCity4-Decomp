@@ -101,10 +101,10 @@ struct Qs13_006C9480 { D32_006C9480(q) D4_006C9480(r) D4_006C9480(s) virtual voi
 struct T13_006C9480 {
     char pad_0xad[0x28];
     Qs13_006C9480 *q;
-    Ob13b_006C9480 *F(unsigned a1_006C9480, int a2, int a3);
+    Ob13b_006C9480 *GetFoundationByStandardCityCell(unsigned a1_006C9480, int a2, int a3);
 };
 #pragma code_seg(".text$006C9480")
-Ob13b_006C9480 *T13_006C9480::F(unsigned a1_006C9480, int a2, int a3)
+Ob13b_006C9480 *T13_006C9480::GetFoundationByStandardCityCell(unsigned a1_006C9480, int a2, int a3)
 {
     Ob13b_006C9480 *res = 0;
     K13_006C9480 r2_006C9480(a2, a3);

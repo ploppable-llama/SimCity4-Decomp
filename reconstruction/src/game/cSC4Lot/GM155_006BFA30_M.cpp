@@ -6,10 +6,10 @@ struct G155_006BFA30 {
     unsigned char c20, c21, c22, c23;
     char pad_0x24[0x3c - 0x24];
     int f3c;
-    G155Rel_006BFA30 *Get();
+    G155Rel_006BFA30 *GetBuilding();
 };
 #pragma code_seg(".text$006BFA30")
-G155Rel_006BFA30 *G155_006BFA30::Get()
+G155Rel_006BFA30 *G155_006BFA30::GetBuilding()
 {
     G155Rel_006BFA30 *out = 0;
     if (f3c) {

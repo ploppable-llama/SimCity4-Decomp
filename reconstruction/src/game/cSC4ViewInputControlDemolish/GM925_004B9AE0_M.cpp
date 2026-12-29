@@ -22,22 +22,22 @@ int FUN_004b7dc0(...);
 void __fastcall FUN_004b7e70(int arg1);
 void __fastcall ReadTunableValues_004B8220(int arg1);
 void __fastcall FUN_004b82f0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_004b8480(undefined4 arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_004B8480(undefined4 arg1, int _edx, int arg2, undefined4 *arg3);
 int FUN_004b84b0(...);
-undefined4 __fastcall FUN_004b85b0(int arg1, int _edx, int *arg2);
+undefined4 __fastcall DoMessage_004B85B0(int arg1, int _edx, int *arg2);
 uint __fastcall OnMouseMove_004B8620(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_004b8690(...);
 void __fastcall FUN_004b86f0(int arg1);
-int FUN_004b8720(...);
+int OnMouseDownL_004B8720(...);
 int FUN_004b8790(...);
 void __fastcall FUN_004b8860(undefined4 *arg1);
 int FUN_004b8ed0(...);
-int FUN_004b9020(...);
+int OnMouseExit_004B9020(...);
 int FUN_004b9040(...);
 int FUN_004b9070(...);
 void __fastcall FUN_004b91e0(int arg1);
 void __fastcall FUN_004b9250(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_004b9ae0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall OnMouseDownL_004B9AE0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_004b9d60(int arg1, undefined4 arg2);
 int FUN_004b9de0(...);
 int __fastcall Release_004B9E20(int *arg1);
@@ -72,7 +72,7 @@ int FUN_005d17c0(...);
 int FUN_005e5620(...);
 int FUN_005fafc0(...);
 int FUN_005fb0c0(...);
-int FUN_005fb100(...);
+int QueryInterface_005FB100(...);
 int FUN_005fb130(...);
 int FUN_005fb150(...);
 int Init_005FB1D0(...);
@@ -129,10 +129,10 @@ struct D9AE0 {
     char SetCapture();
     char DoLotPick(int, int, int *);
     void Upd();
-    char OnDown(int a, int b, int c);
+    char OnMouseDownL(int a, int b, int c);
 };
 #pragma code_seg(".text$004B9AE0")
-char D9AE0::OnDown(int a, int b, int c)
+char D9AE0::OnMouseDownL(int a, int b, int c)
 {
     picked = DoCellPick(a, b, &r58);
     if (picked)

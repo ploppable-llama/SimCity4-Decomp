@@ -23,9 +23,9 @@ struct d26MapR_00418CE0 {
 struct d26ElemV_00418CE0 { d26Rc_00418CE0 *p; int a, b, c; };
 
 struct d26Ptr_418CE0_00418CE0 { d26Rc_00418CE0 *p; ~d26Ptr_418CE0_00418CE0() { if (p) p->Release(); } };
-struct d26Hld_418CE0_00418CE0 { char pad_0xad[0x74]; std::vector<d26Ptr_418CE0_00418CE0> v; d26Rc_00418CE0 *Pop_418CE0(); };
+struct d26Hld_418CE0_00418CE0 { char pad_0xad[0x74]; std::vector<d26Ptr_418CE0_00418CE0> v; d26Rc_00418CE0 *PopContextAdvice(); };
 #pragma code_seg(".text$00418CE0")
-d26Rc_00418CE0 *d26Hld_418CE0_00418CE0::Pop_418CE0()
+d26Rc_00418CE0 *d26Hld_418CE0_00418CE0::PopContextAdvice()
 {
     if (!v.empty())
     {

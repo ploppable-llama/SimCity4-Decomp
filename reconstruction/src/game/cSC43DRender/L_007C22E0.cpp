@@ -10,11 +10,11 @@ struct cOwner_007C22E0
     uint8_t pad0[0x8c];
     cTarget_007C22E0 *target;
 
-    void Func();
+    void ZoomOut();
 };
 
 #pragma code_seg(".text$007C22E0")
-void cOwner_007C22E0::Func()
+void cOwner_007C22E0::ZoomOut()
 {
     target->Func2();
 }

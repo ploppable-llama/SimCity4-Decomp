@@ -18,10 +18,10 @@ struct Msg { uint id; int a, b, c; };
 struct Screen {
     V16 virtual void s16(IP *); V64 V4 V4 V1 V1 virtual void s91();
     char pad_u1[0xd8]; IP *mdc; IP *me0; int me4; Timer me8; char pad_0xf8[8]; int m100;
-    char Paint();
+    char GZPaint();
 };
 #pragma code_seg(".text$0079D490")
-char Screen::Paint() {
+char Screen::GZPaint() {
     if (m100 == 0) m100 = 2;
     IO *o;
     if (FUN_00913c1a()->s0(0xc47b747c, &o)) {

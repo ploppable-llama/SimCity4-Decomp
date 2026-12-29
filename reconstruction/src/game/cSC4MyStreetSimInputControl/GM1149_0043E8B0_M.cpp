@@ -37,10 +37,10 @@ struct Ctrl {
     View* view;
     char pad_0xad20[0xc];
     Ref hit;
-    char OnMove(int, int, int);
+    char OnMouseMove(int, int, int);
 };
 #pragma code_seg(".text$0043E8B0")
-char Ctrl::OnMove(int mx, int my, int flags)
+char Ctrl::OnMouseMove(int mx, int my, int flags)
 {
     Ctrl* self = this;
     IOcc* occ = 0;

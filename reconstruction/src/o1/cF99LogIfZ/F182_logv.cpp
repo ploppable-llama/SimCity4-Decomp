@@ -177,7 +177,7 @@ struct cF99LogPrim
 {
 	void VLog(const char *group, int level, const char *fmt, char *ap);   // 0x00934F88
 	void Log3(const char *group, int level, const char *msg);   // 0x00934A6E
-	bool Flush(u32);   // 0x00934F05
+	bool OnTick(u32);   // 0x00934F05
 	unsigned char pad_0xad[0x24];
 	cF99RecList q;   // +0x24
 	unsigned char pad_0x28[0x48 - 0x28];
@@ -253,7 +253,7 @@ bool cF99LogIfZ::RemoveBackend(const char *name)
 }
 
 #pragma code_seg(".text$00934F05")
-bool cF99LogPrim::Flush(u32)
+bool cF99LogPrim::OnTick(u32)
 {
 	((cF99LockI *)&lockVp)->Lock();
 	for (;;)

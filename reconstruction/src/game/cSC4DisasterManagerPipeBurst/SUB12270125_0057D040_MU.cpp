@@ -108,19 +108,19 @@ public:
 class cISC4DisasterManager_0057D040
 {
 public:
-	virtual void *CreateRandomDisaster();
+	virtual void *AttemptDisasterStart();
 };
 class cSC4DisasterManagerPipeBurst_0057D040 : public cSC4DisasterManagerBase_0057D040, public cISC4DisasterManager_0057D040
 {
 public:
-	virtual void *CreateRandomDisaster();
+	virtual void *AttemptDisasterStart();
 	void *CreateDisaster_0057D040(cISC4Occupant_0057D040 *occupant);   // 0x0057CF90
 	char pad_0x0c[0x24 - 0x0c];
 	uint32_t occupantType;                           // +0x24
 };
 
 #pragma code_seg(".text$0057D040")
-void *cSC4DisasterManagerPipeBurst_0057D040::CreateRandomDisaster()
+void *cSC4DisasterManagerPipeBurst_0057D040::AttemptDisasterStart()
 {
 	cISC4City_0057D040 *city = gCity_0057D040;
 	int countX = city->CellCountX();

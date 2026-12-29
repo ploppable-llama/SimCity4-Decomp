@@ -26,9 +26,9 @@ struct VS7_00486930 : std::vector<cRZString> { void Push_004522F0(const Tmp7_004
 struct Y7_00486930 { V16 V16 V16 V4 V4 V4 V1 virtual void s61(void*, int*, int*); };
 struct X138_00486930 { V1 V1 V1 virtual Y7_00486930* s3(); };
 struct X47_00486930 { V16 V16 V4 V1 virtual void s37(void*); };
-struct Ed7_00486930;
-extern "C" int __cdecl popup7_5f9f10_00486930(Ed7_00486930*, int, int, VS7_00486930*, int, int);
-struct Ed7_00486930 {
+struct cSC4WinLotConfigurationEditor_00486930;
+extern "C" int __cdecl popup7_5f9f10_00486930(cSC4WinLotConfigurationEditor_00486930*, int, int, VS7_00486930*, int, int);
+struct cSC4WinLotConfigurationEditor_00486930 {
     V64 V16 V4 V4 V4 virtual void s92_00486930();
     X47_00486930* x4; char pad_0x8[0x12c - 8]; char b12c; char pad_0x12d[0x138 - 0x12d]; X138_00486930* x138;
     int Present();
@@ -41,7 +41,7 @@ struct Ed7_00486930 {
     void DoLotFoundationMenu(int a1, int a2);
 };
 #pragma code_seg(".text$00486930")
-void Ed7_00486930::DoLotFoundationMenu(int a1, int a2)
+void cSC4WinLotConfigurationEditor_00486930::DoLotFoundationMenu(int a1, int a2)
 {
     VS7_00486930 items;
     const Al7_00486930 &al = *(Al7_00486930 *)&a2;

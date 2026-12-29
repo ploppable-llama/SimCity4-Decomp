@@ -28,7 +28,7 @@ char FUN_005fd4b0_0080CDE0(void*, unsigned int, void*);
 char FUN_005fd4f0_0080CDE0(void*, unsigned int, void*);
 char FUN_005fd390_0080CDE0(void*, unsigned int, void*);
 int FUN_0090f574_0080CDE0(void*, const char*, ...);
-struct TS_0080CDE0_0080CDE0 {
+struct cSC4OrdinanceSimple_0080CDE0 {
   V16 V4 V4 V4 V1 V1 virtual void a30_0080CDE0(void*);
   int p4; char props[0x14]; int f1c; char pad_0x20[0x18]; int f38;
   int v3c; char* f40; char* f44; char pad_0x48[8];
@@ -37,7 +37,7 @@ struct TS_0080CDE0_0080CDE0 {
   char FromData(void* stream);
 };
 #pragma code_seg(".text$0080CDE0")
-char TS_0080CDE0_0080CDE0::FromData(void* stream)
+char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
 {
     char r = 0;
     Iface_0080CDE0* out = 0;

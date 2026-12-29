@@ -35,7 +35,7 @@ void __fastcall FUN_0046a020(int arg1);
 int FUN_0046a050(...);
 bool __fastcall FUN_0046a250(int arg1, int _edx, int *arg2);
 int DoMessage_0046A320(...);
-int FUN_0046a4e0(...);
+int EndDispatchTool_0046A4E0(...);
 int FUN_0046a510(...);
 void __fastcall FUN_0046a5d0(int arg1, int _edx, int arg2);
 int FUN_0046a7b0(...);

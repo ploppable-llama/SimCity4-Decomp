@@ -48,10 +48,10 @@ struct cSC4AudioScapeManager_004F6B30
     AsLock_004F6B30 lock;
     char pad_0x48[0x54 - 0x48];
     std::list<AsGroup_004F6B30 *> groups;
-    bool UpdateInstance(int id, int x);
+    bool RemoveInstance(int id, int x);
 };
 #pragma code_seg(".text$004F6B30")
-bool cSC4AudioScapeManager_004F6B30::UpdateInstance(int id, int x)
+bool cSC4AudioScapeManager_004F6B30::RemoveInstance(int id, int x)
 {
     AsGuard_004F6B30 guard(&lock);
     std::list<AsGroup_004F6B30 *>::iterator gend = groups.end();

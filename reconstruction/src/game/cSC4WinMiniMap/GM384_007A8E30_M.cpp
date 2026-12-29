@@ -1,4 +1,4 @@
-struct W_007A8E30 {
+struct cSC4WinMiniMap_007A8E30 {
     char p[0xe4]; int f;
     char q[0x114 - 0xe8]; int g;
     void A_0099c837(int, int, int, int);
@@ -6,7 +6,7 @@ struct W_007A8E30 {
     void SetArea(int a, int b, int c, int d);
 };
 #pragma code_seg(".text$007A8E30")
-void W_007A8E30::SetArea(int a, int b, int c, int d)
+void cSC4WinMiniMap_007A8E30::SetArea(int a, int b, int c, int d)
 {
     A_0099c837(a, b, c, d);
     int w = c - a;

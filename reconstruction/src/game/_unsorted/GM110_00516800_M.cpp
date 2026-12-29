@@ -2,10 +2,10 @@ struct G110O_00516800 { virtual void v0(); virtual void v1(); virtual void Rel()
 struct G110N_00516800 { G110N_00516800 *next; G110N_00516800 *prev; G110O_00516800 *obj; };
 void __cdecl G110_free_90CF63(void *p);
 struct G110_00516800 {
-    void M(G110N_00516800 **l);
+    void ReleaseControllerList(G110N_00516800 **l);
 };
 #pragma code_seg(".text$00516800")
-void G110_00516800::M(G110N_00516800 **l)
+void G110_00516800::ReleaseControllerList(G110N_00516800 **l)
 {
     G110N_00516800 *n = (*l)->next;
     while (n != *l) {

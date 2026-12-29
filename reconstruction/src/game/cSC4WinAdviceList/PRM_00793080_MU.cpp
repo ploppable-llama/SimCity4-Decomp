@@ -3,10 +3,10 @@ struct G262A_00793080_00793080 {
     virtual void q0_00793080(); virtual void AddRef();
     char pad_0x4[0xd8 - 4];
     G262B_00793080_00793080 sec;
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
 };
 #pragma code_seg(".text$00793080")
-bool G262A_00793080_00793080::QI(unsigned id, void **out)
+bool G262A_00793080_00793080::QueryInterface(unsigned id, void **out)
 {
     switch (id)
     {

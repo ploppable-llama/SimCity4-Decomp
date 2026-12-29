@@ -17,7 +17,7 @@ public:
 class cPieWinS1 : public cPieShutBase
 {
 public:
-	bool ShutdownS1();   // 0x009B5E8B
+	bool Shutdown();   // 0x009B5E8B
 	uint8_t gap[0x258 - 4];
 	cIGZUnknown *obj258;
 };
@@ -25,7 +25,7 @@ public:
 class cPieWinS2 : public cPieShutBase
 {
 public:
-	bool ShutdownS2();   // 0x009B625F
+	bool Shutdown();   // 0x009B625F
 	uint8_t gap[0x24C - 4];
 	cIGZUnknown *obj24C;
 };
@@ -33,7 +33,7 @@ public:
 class cPieWinS3 : public cPieShutBase
 {
 public:
-	bool ShutdownS3();   // 0x009B6557
+	bool Shutdown();   // 0x009B6557
 	uint8_t gap[0x258 - 4];
 	cIGZUnknown *obj258;
 	cIGZUnknown *obj25C;
@@ -42,7 +42,7 @@ public:
 };
 
 #pragma code_seg(".text$009B5E8B")
-bool cPieWinS1::ShutdownS1()
+bool cPieWinS1::Shutdown()
 {
 	if (obj258)
 	{
@@ -53,7 +53,7 @@ bool cPieWinS1::ShutdownS1()
 }
 
 #pragma code_seg(".text$009B625F")
-bool cPieWinS2::ShutdownS2()
+bool cPieWinS2::Shutdown()
 {
 	if (obj24C)
 	{
@@ -64,7 +64,7 @@ bool cPieWinS2::ShutdownS2()
 }
 
 #pragma code_seg(".text$009B6557")
-bool cPieWinS3::ShutdownS3()
+bool cPieWinS3::Shutdown()
 {
 	if (obj260)
 	{

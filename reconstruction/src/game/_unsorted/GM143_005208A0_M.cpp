@@ -17,10 +17,10 @@ struct G143Tgt_005208A0 {
     char pad_0xad11[7];
     G143O_005208A0 *obj;
     void A_00520120(); void B_005201D0();
-    bool M();
+    bool Shutdown();
 };
 #pragma code_seg(".text$005208A0")
-bool G143Tgt_005208A0::M()
+bool G143Tgt_005208A0::Shutdown()
 {
     if (on) {
         G143Hold_005208A0 h;

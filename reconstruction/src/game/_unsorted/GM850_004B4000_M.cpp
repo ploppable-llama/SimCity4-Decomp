@@ -24,10 +24,10 @@ struct S_4B4000 {
     void FUN_004b36e0();
     void FUN_004b3ce0();
     void FUN_004b3580();
-    bool FUN_004b4000();
+    bool Shutdown();
 };
 #pragma code_seg(".text$004B4000")
-bool S_4B4000::FUN_004b4000()
+bool S_4B4000::Shutdown()
 {
     if (on) {
         FUN_004b3b40();

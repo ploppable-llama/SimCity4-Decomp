@@ -22,7 +22,7 @@ struct O {
 };
 struct Q_006CAFC0 { V4 V1 V1 V1 virtual char s7(int a, unsigned char b); };
 struct P { V4 V4 V4 V1 virtual Q_006CAFC0* s13(); };
-struct TS_006CAFC0_006CAFC0 {
+struct cSC4LotDeveloper_006CAFC0 {
     char pad[0x54];
     P* f54;
     bool TestTravel(O* lot, int* mode, int a3, int a4);
@@ -31,7 +31,7 @@ struct TS_006CAFC0_006CAFC0 {
     char FUN_006c9780_006CAFC0(O* lot, int id);
 };
 #pragma code_seg(".text$006CAFC0")
-bool TS_006CAFC0_006CAFC0::TestTravel(O* lot, int* mode, int a3, int a4)
+bool cSC4LotDeveloper_006CAFC0::TestTravel(O* lot, int* mode, int a3, int a4)
 {
     int type = lot->s33();
     bool c1;

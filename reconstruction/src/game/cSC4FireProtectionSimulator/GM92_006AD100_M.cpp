@@ -3,9 +3,9 @@ struct X92_006AD100 { virtual void v0(); virtual void AddRef(); virtual void Rel
 struct S92_006AD100 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void V4(X92_006AD100 *x, int z); };
 
 void *__cdecl N92_006AD100(unsigned n);
-struct G92C_006AD100 { char pad_u1[0x70]; S92_006AD100 *s; char pad_0x74[0xa4-0x74]; bool on; int f; bool EndStrike(); };
+struct cSC4FireProtectionSimulator_006AD100 { char pad_u1[0x70]; S92_006AD100 *s; char pad_0x74[0xa4-0x74]; bool on; int f; bool EndStrike(); };
 #pragma code_seg(".text$006AD100")
-bool G92C_006AD100::EndStrike()
+bool cSC4FireProtectionSimulator_006AD100::EndStrike()
 {
     if (on) {
         on = false;

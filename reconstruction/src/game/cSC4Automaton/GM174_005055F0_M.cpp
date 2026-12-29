@@ -1,7 +1,7 @@
 struct G174_Mv_005055F0 { char pad_0xad[0x28]; float lim; float vel; };
 struct G174_K_005055F0 { float v; G174_K_005055F0(float x) { v = x; } };
 struct G174_V3_005055F0 { float x, y, z; };
-struct G174_A_005055F0 {
+struct cSC4Automaton_005055F0 {
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();
     virtual void Move(G174_V3_005055F0* v, int f);
     virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual void b30();
@@ -13,7 +13,7 @@ struct G174_A_005055F0 {
     bool DoPlopJumpTick(float dt);
 };
 #pragma code_seg(".text$005055F0")
-bool G174_A_005055F0::DoPlopJumpTick(float dt)
+bool cSC4Automaton_005055F0::DoPlopJumpTick(float dt)
 {
     static G174_K_005055F0 kGrav(-5.5555563e-05f);
     if (Chk(1)) return false;

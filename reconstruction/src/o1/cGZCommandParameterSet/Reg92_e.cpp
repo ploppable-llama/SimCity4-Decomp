@@ -48,7 +48,7 @@ cNodeF83 *cNodeF83::Del(unsigned f)
 	return this;
 }
 #pragma code_seg(".text$0092A9F8")
-void __stdcall CreateNodeF83(IAddRefF83 **out)
+void __stdcall CreateCommandParameterSet_0092A9F8(IAddRefF83 **out)
 {
 	void *m = ::operator new(0x28);
 	cNodeF83 *p = m ? ((cNodeF83 *)m)->Ctor() : 0;

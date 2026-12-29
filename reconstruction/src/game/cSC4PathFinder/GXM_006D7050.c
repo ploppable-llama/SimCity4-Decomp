@@ -244,7 +244,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void __fastcall FUN_006d4c10(int param_1);
 void __fastcall FUN_006d50e0(int param_1, int _edx, int *param_2);
-uint __fastcall FUN_006d51b0(int param_1, int _edx, int *param_2);
+uint __fastcall Read_006D51B0(int param_1, int _edx, int *param_2);
 void __fastcall FUN_006d5200(int *param_1, int _edx, int *param_2);
 void __fastcall FUN_006d5280(int param_1, int _edx, int *param_2);
 void  FUN_006d5380(int *param_1);
@@ -257,7 +257,7 @@ undefined4 * __fastcall FUN_006d5860(undefined4 *param_1, int _edx, byte param_2
 undefined4  FUN_006d5ae0();
 undefined4 __fastcall FUN_006d5b00(int param_1);
 undefined4  FUN_006d5c50(int *param_1);
-undefined4 __fastcall FUN_006d5d20(int *param_1, int _edx, int param_2, undefined4 *param_3);
+undefined4 __fastcall QueryInterface_006D5D20(int *param_1, int _edx, int param_2, undefined4 *param_3);
 uint __fastcall FUN_006d5d80(int param_1, int _edx, undefined4 param_2, byte param_3);
 void __fastcall FUN_006d64b0(undefined4 *param_1, int _edx, int *param_2);
 int * __fastcall FUN_006d68b0(int *param_1, int _edx, int *param_2);
@@ -267,7 +267,7 @@ undefined4 * __fastcall FUN_006d6c30(undefined4 *param_1, int _edx, undefined4 *
 void __fastcall FUN_006d6ca0(undefined4 *param_1);
 void __fastcall FUN_006d6ed0(int *param_1, int _edx, undefined2 *param_2, undefined2 *param_3, undefined4 param_4, uint param_5, char param_6);
 undefined4 __fastcall FUN_006d7050(undefined4 param_1, int _edx, byte param_2);
-/* WARNING: Removing unreachable block (ram,0x006d7093) */ void __fastcall FUN_006d7070(int param_1, int _edx, undefined4 *param_2, uint *param_3);
+/* WARNING: Removing unreachable block (ram,0x006d7093) */ void __fastcall GetCompressedRoute_006D7070(int param_1, int _edx, undefined4 *param_2, uint *param_3);
 undefined1 __fastcall FUN_006d7960(int param_1, int _edx, uint param_2, uint param_3, int *param_4, int param_5);
 undefined4 __fastcall FUN_006d7e50(int param_1);
 void __fastcall FUN_006d8710(int param_1);

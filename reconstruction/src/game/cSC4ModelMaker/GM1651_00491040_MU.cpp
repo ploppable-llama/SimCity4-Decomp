@@ -23,12 +23,12 @@ struct Model_00491040 {
 char __cdecl FUN_004965b0_00491040(Occ_00491040 *);
 char __cdecl FUN_005fd4f0_00491040(void *, unsigned, void *);
 Model_00491040 *__cdecl FUN_005d5500_00491040(unsigned);
-struct S491_00491040 {
+struct cSC4ModelMaker_00491040 {
     char FUN_00490c70_00491040(Occ_00491040 *, int, int, int);
     char LoadFoundationModels(Occ_00491040 *o, int a1, int a2, int a3);
 };
 #pragma code_seg(".text$00491040")
-char S491_00491040::LoadFoundationModels(Occ_00491040 *o, int a1, int a2, int a3)
+char cSC4ModelMaker_00491040::LoadFoundationModels(Occ_00491040 *o, int a1, int a2, int a3)
 {
     if (!FUN_004965b0_00491040(o))
     {

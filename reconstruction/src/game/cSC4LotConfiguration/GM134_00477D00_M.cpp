@@ -9,13 +9,13 @@ struct G134It_00477D00 {
         if ((int)o < 0) { o += 32; --p; }
     }
 };
-struct G134C_00477D00 {
+struct cSC4LotConfiguration_00477D00 {
     char pad_0xad[0x44];
     G134It_00477D00 beg;
     bool IsCompatibleWithZoneType(int i);
 };
 #pragma code_seg(".text$00477D00")
-bool G134C_00477D00::IsCompatibleWithZoneType(int i)
+bool cSC4LotConfiguration_00477D00::IsCompatibleWithZoneType(int i)
 {
     G134It_00477D00 it = beg;
     it.Add(i);

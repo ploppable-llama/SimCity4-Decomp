@@ -7,7 +7,7 @@ struct G163_Q_00771550 { virtual void v0(); virtual void v1(); virtual void v2()
 struct G163_M_00771550 { virtual void v0(); virtual void v1(); virtual void v2(); virtual G163_R_00771550 *List(); };
 struct G163_SP_00771550 { G163_R_00771550 *p; G163_SP_00771550(G163_R_00771550 *o) { p = o; if (p) p->AddRef(); } G163_SP_00771550(const G163_SP_00771550 &o); };
 void __cdecl G163_Set_009AFCFE(G163_Y_00771550 *w, unsigned id, int a, int b);
-struct G163_S_00771550 {
+struct cSC4MySimWinProc_00771550 {
     char pad_0xad[0x10];
     G163_Q_00771550 *q;
     char pad_0xad1[4];
@@ -23,7 +23,7 @@ struct G163_S_00771550 {
     void SetMySimLargeWindow();
 };
 #pragma code_seg(".text$00771550")
-void G163_S_00771550::SetMySimLargeWindow()
+void cSC4MySimWinProc_00771550::SetMySimLargeWindow()
 {
     G163_Y_00771550 *a = q->X()->Y();
     G163_Y_00771550 *b = q->X()->Y();

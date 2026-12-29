@@ -21,10 +21,10 @@ struct DateRange475_00476520 {
 struct Hist_00476520 {
     char pad_0x0[0xc];
     HMap_00476520 map;
-    bool CoalesceHistory(unsigned long key, const cIGZDate_00476520 &from, const cIGZDate_00476520 &to, int how);
+    bool Coalesce(unsigned long key, const cIGZDate_00476520 &from, const cIGZDate_00476520 &to, int how);
 };
 #pragma code_seg(".text$00476520")
-bool Hist_00476520::CoalesceHistory(unsigned long key, const cIGZDate_00476520 &from, const cIGZDate_00476520 &to, int how)
+bool Hist_00476520::Coalesce(unsigned long key, const cIGZDate_00476520 &from, const cIGZDate_00476520 &to, int how)
 {
     HMap_00476520::iterator it = map.find(key);
     if (it == map.end())

@@ -7,12 +7,12 @@ struct G152P_0061BA90 { virtual void a0(); virtual void a1(); virtual void a2();
     virtual G152T_0061BA90 *Get(unsigned iid); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
     virtual void Set(unsigned iid, G152X_0061BA90 *x, int f); };
 void *__cdecl G152New_005E55E0(unsigned n);
-struct G152C_0061BA90 {
+struct cSC4NetworkOccupant_0061BA90 {
     char pad_0xad[0xc]; G152P_0061BA90 sub;
     void SetComplexPieceOrigin(unsigned lo, unsigned hi);
 };
 #pragma code_seg(".text$0061BA90")
-void G152C_0061BA90::SetComplexPieceOrigin(unsigned lo, unsigned hi)
+void cSC4NetworkOccupant_0061BA90::SetComplexPieceOrigin(unsigned lo, unsigned hi)
 {
     unsigned v = (hi << 16) + lo;
     G152T_0061BA90 *t = sub.Get(0x4835c6ab);

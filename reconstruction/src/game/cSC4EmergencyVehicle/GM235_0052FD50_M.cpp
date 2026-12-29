@@ -168,7 +168,7 @@ struct G235B_0052FD50 {
     virtual void v164();
     virtual bool V294();
 };
-struct G235_0052FD50 : G235B_0052FD50 {
+struct cSC4EmergencyVehicle_0052FD50 : G235B_0052FD50 {
     char pad_0x4[0xb0 - 4]; G235P_0052FD50 b0; char pad_0xb4[0x1ec - 0xb4]; int m1ec;
     char pad_0x1f0[0x22c - 0x1f0]; int m22c; char pad_0x230[0x23c - 0x230]; int m23c;
     void F_00550190(int a);
@@ -177,7 +177,7 @@ struct G235_0052FD50 : G235B_0052FD50 {
     bool DoEnRouteTick(int a);
 };
 #pragma code_seg(".text$0052FD50")
-bool G235_0052FD50::DoEnRouteTick(int a)
+bool cSC4EmergencyVehicle_0052FD50::DoEnRouteTick(int a)
 {
     if (!V15c() && m1ec) {
         if (V7c(0x2000)) F_00550190(a);

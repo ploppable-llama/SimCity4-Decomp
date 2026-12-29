@@ -381,7 +381,7 @@ undefined4 __fastcall FUN_004dbaf0(int arg1, int _edx, undefined4 arg2, undefine
 void __fastcall FUN_004dbd40(int arg1);
 undefined4 __fastcall FUN_004dbe40(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, uint arg4);
 undefined4 __fastcall FUN_004dc110(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_004dc230(int arg1);
+undefined4 __fastcall Shutdown_004DC230(int arg1);
 /* WARNING: Type propagation algorithm not settling */ void __fastcall FUN_004dc460(int arg1);
 undefined4 __fastcall FUN_004dca70(int arg1, int _edx, int *arg2);
 void __fastcall FUN_004dcb40(int *arg1, int _edx, int *arg2, int arg3, int arg4, undefined2 *arg5, int arg6);

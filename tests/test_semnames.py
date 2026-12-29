@@ -55,6 +55,10 @@ class Rules(unittest.TestCase):
         self.assertEqual(rules.classify('x0', 'local', 'int', None, ('x0', 'y0'))[0], 'chosen')
         self.assertEqual(rules.classify('x0', 'local', 'int', None, ('x0', 'k'))[0], 'generated')
 
+    def test_files_of_forwarding_functions(self):
+        for path, there in (('src/game/x/GTHK_Thunks_O2.cpp', True), ('src/o1/x/TK_thunks_o1.cpp', True), ('src/game/x/SCLuaThunksAsm.cpp', False)):
+            self.assertEqual(bool(rules.FORWARDING.search(path)), there, path)
+
     def test_every_rule_has_a_reason(self):
         for n in 'FUN_00412345 iVar3 _edx arg1 unknown p qx tmp blk2 count'.split():
             self.assertIn(rules.classify(n, 'local'), rules.REASON)
@@ -196,6 +200,11 @@ class Original(unittest.TestCase):
         for k, there in (('', False), ('0', False), ('3', True)):
             text = mkreadme.sec_names({}, self.load(self.HEAD + ' recheck', self.ROW + ' ' + k), 'img')
             self.assertEqual('should be looked at again' in text, there, k)
+
+    def test_forwarding_functions_have_their_own_row(self):
+        text = mkreadme.sec_names({}, self.load(self.HEAD + ' recheck forwarding', self.ROW.replace(' 15 4 ', ' 12 4 ') + ' 0 3'), 'img')
+        self.assertIn('gets no name | 3 |', text)
+        self.assertNotIn('gets no name', mkreadme.sec_names({}, self.load(self.HEAD, self.ROW), 'img'))
 
     def test_bad_figures_are_refused(self):
         with self.assertRaises(ValueError):

@@ -6,11 +6,11 @@ struct cThing_006D6DD0
     uint16_t field64;
     uint16_t field66;
 
-    void Reset();
+    void ClearAllTravelTypeFlags();
 };
 
 #pragma code_seg(".text$006D6DD0")
-void cThing_006D6DD0::Reset()
+void cThing_006D6DD0::ClearAllTravelTypeFlags()
 {
     field66 = 0;
     field64 = 0;

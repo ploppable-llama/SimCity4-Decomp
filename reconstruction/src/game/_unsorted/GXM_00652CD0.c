@@ -260,7 +260,7 @@ undefined4 __fastcall FUN_00650630(int param_1);
 void __fastcall FUN_00650760(int param_1, int _edx, int param_2, char param_3, undefined4 param_4, undefined4 *param_5);
 /* WARNING: Removing unreachable block (ram,0x00651fdb) */ /* WARNING: Removing unreachable block (ram,0x00651fe0) */ void __fastcall FUN_00651560(int param_1);
 /* WARNING: Removing unreachable block (ram,0x00652219) */ /* WARNING: Removing unreachable block (ram,0x00652220) */ void __fastcall FUN_006520c0(int *param_1, int _edx, uint param_2, uint param_3, uint param_4, uint param_5, int param_6, int param_7, int param_8, int *param_9, undefined4 param_10, int *param_11);
-undefined4 __fastcall FUN_00652980(int *param_1, int _edx, undefined4 param_2, char param_3);
+undefined4 __fastcall DoNetworkSpecificPlacement_00652980(int *param_1, int _edx, undefined4 param_2, char param_3);
 undefined4 __fastcall FUN_00652aa0(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4 * __fastcall FUN_00652b60(undefined4 *param_1, int _edx, byte param_2);
 undefined1  FUN_00652bd0(undefined4 *param_1);

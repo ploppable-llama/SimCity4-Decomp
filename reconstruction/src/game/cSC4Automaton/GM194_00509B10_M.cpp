@@ -82,11 +82,11 @@ struct G194T_00509B10 {
 };
 struct G194V_00509B10 { int x, y, z; };
 int __cdecl FUN_0051d120(int);
-struct G194_00509B10 {
+struct cSC4Automaton_00509B10 {
     static bool sAttachAnim(int a1, G194O2_00509B10 *o2, int a3, G194O_00509B10 *o);
 };
 #pragma code_seg(".text$00509B10")
-bool G194_00509B10::sAttachAnim(int a1, G194O2_00509B10 *o2, int a3, G194O_00509B10 *o)
+bool cSC4Automaton_00509B10::sAttachAnim(int a1, G194O2_00509B10 *o2, int a3, G194O_00509B10 *o)
 {
     G194P_00509B10 *p = o->S48(o->S20(a1));
     G194R_00509B10 *ref = 0;

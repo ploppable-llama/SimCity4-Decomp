@@ -18,10 +18,10 @@ struct G110_006F1210 {
     unsigned char on;
     char pad_0xad2[3];
     G110N_006F1210 *head;
-    void M(unsigned char b);
+    void ShowSignsAndLabels(unsigned char b);
 };
 #pragma code_seg(".text$006F1210")
-void G110_006F1210::M(unsigned char b)
+void G110_006F1210::ShowSignsAndLabels(unsigned char b)
 {
     if (b == on) return;
     G110N_006F1210 *e = head;

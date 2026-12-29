@@ -10,42 +10,42 @@ int FUN_007c1850(...);
 undefined4 __fastcall FUN_007c1870(int *arg1);
 undefined4 __fastcall FUN_007c1890(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4 __fastcall FUN_007c1910(int arg1);
-void __fastcall FUN_007c1920(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_007c1940(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_007c1960(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_007c1980(int arg1, int _edx, int *arg2);
+void __fastcall GetViewportSize_007C1920(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall SetViewportSize_007C1940(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall SetSubpixelImageBias_007C1960(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall SetCamera_007C1980(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007c1a00(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c1a50(int arg1);
-void __fastcall FUN_007c1a90(int arg1);
-void __fastcall FUN_007c1ac0(int arg1);
+void __fastcall Set3DCameraView_007C1A50(int arg1);
+void __fastcall Set2DCameraView_007C1A90(int arg1);
+void __fastcall SetUICameraView_007C1AC0(int arg1);
 void __fastcall FUN_007c1b30(int arg1, int _edx, float *arg2, float *arg3, float *arg4, int arg5);
 void __fastcall FUN_007c1e10(int arg1, int _edx, float *arg2);
 void __fastcall FUN_007c1ef0(int arg1, int _edx, float *arg2);
 void __fastcall FUN_007c1fd0(int arg1, int _edx, float *arg2, int arg3);
 void __fastcall FUN_007c20e0(int arg1, int _edx, int arg2, int arg3, float *arg4);
 uint __fastcall FUN_007c2220(int *arg1, int _edx, int arg2, int arg3, undefined4 arg4, undefined4 arg5);
-void  FUN_007c22b0(int arg1);
-void __fastcall FUN_007c2330(int arg1, int _edx, float *arg2, float *arg3);
-void __fastcall FUN_007c2350(int arg1, int _edx, undefined4 *arg2);
+void  SetZoom_007C22B0(int arg1);
+void __fastcall GetShakeOffsets_007C2330(int arg1, int _edx, float *arg2, float *arg3);
+void __fastcall SetViewportClearColor_007C2350(int arg1, int _edx, undefined4 *arg2);
 undefined4 __fastcall FUN_007c2390(int arg1);
-void __fastcall FUN_007c2400(int *arg1, int _edx, int *arg2, undefined4 arg3, float arg4, undefined4 arg5, undefined4 arg6);
+void __fastcall DrawTexturedViewportRectangle_007C2400(int *arg1, int _edx, int *arg2, undefined4 arg3, float arg4, undefined4 arg5, undefined4 arg6);
 int FUN_007c2530(...);
-undefined1 __fastcall FUN_007c2570(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_007c25f0(int arg1, int _edx, undefined1 *arg2);
-undefined4 __fastcall FUN_007c2610(int arg1, int _edx, int *arg2, undefined1 arg3);
+undefined1 __fastcall TakeSnapshot_007C2570(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall GetBackgroundPicture_007C25F0(int arg1, int _edx, undefined1 *arg2);
+undefined4 __fastcall SetBackgroundPicture_007C2610(int arg1, int _edx, int *arg2, undefined1 arg3);
 undefined4 __fastcall FUN_007c26d0(int arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4, undefined1 arg5);
-undefined1  FUN_007c2750();
-void  FUN_007c2760(char arg1);
+undefined1  GetBackingStoreEnabled_007C2750();
+void  SetBackingStoreEnabled_007C2760(char arg1);
 bool  FUN_007c2790();
 int FUN_007c2910(...);
 int FUN_007c2ac0(...);
-undefined1 __fastcall FUN_007c2c00(int arg1);
-undefined1 __fastcall FUN_007c2c30(int arg1);
+undefined1 __fastcall GetViewFogEnabled_007C2C00(int arg1);
+undefined1 __fastcall GetLightingEnabled_007C2C30(int arg1);
 undefined4 __fastcall FUN_007c2c40(int *arg1, int _edx, char arg2);
 undefined4 __fastcall FUN_007c2c70(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c2cd0(int arg1);
+void __fastcall BorrowRenderSystem_007C2CD0(int arg1);
 undefined4 __fastcall ReturnRenderSystem_007C2CE0(int *arg1);
-int FUN_007c2d50(...);
+int GetStatsString1_007C2D50(...);
 void __fastcall GetStatsString2_007C2DB0(int arg1, int _edx, int *arg2);
 void  FUN_007c2e10();
 void __fastcall FUN_007c2e50(undefined4 *arg1, int _edx, undefined4 arg2, undefined1 arg3, undefined1 arg4, undefined4 *arg5, undefined4 *arg6);
@@ -61,7 +61,7 @@ void  FUN_007c3950(int arg1, int arg2, int arg3);
 void  FUN_007c3a10(int arg1, int arg2, int arg3);
 void __fastcall FUN_007c3ad0(undefined4 *arg1, int _edx, undefined4 *arg2);
 void  FUN_007c3b60(int *arg1);
-int FUN_007c3be0(...);
+int SetGDriver_007C3BE0(...);
 void __fastcall FUN_007c3c60(int arg1, int _edx, int *arg2);
 int FUN_00423320(...);
 int FUN_00462c10(...);
@@ -124,28 +124,28 @@ int  FUN_007c0cb0(uint arg1, int arg2, int arg3);
 int * __fastcall FUN_007c0e70(int *arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_007c1870(int *arg1);
 undefined4 __fastcall FUN_007c1890(int *arg1, int _edx, uint arg2, int *arg3);
-void __fastcall FUN_007c1980(int arg1, int _edx, int *arg2);
+void __fastcall SetCamera_007C1980(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007c1a00(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c1a50(int arg1);
-void __fastcall FUN_007c1a90(int arg1);
-void __fastcall FUN_007c1ac0(int arg1);
+void __fastcall Set3DCameraView_007C1A50(int arg1);
+void __fastcall Set2DCameraView_007C1A90(int arg1);
+void __fastcall SetUICameraView_007C1AC0(int arg1);
 void __fastcall FUN_007c1b30(int arg1, int _edx, float *arg2, float *arg3, float *arg4, int arg5);
 void __fastcall FUN_007c1e10(int arg1, int _edx, float *arg2);
 void __fastcall FUN_007c1ef0(int arg1, int _edx, float *arg2);
 void __fastcall FUN_007c1fd0(int arg1, int _edx, float *arg2, int arg3);
 void __fastcall FUN_007c20e0(int arg1, int _edx, int arg2, int arg3, float *arg4);
 uint __fastcall FUN_007c2220(int *arg1, int _edx, int arg2, int arg3, undefined4 arg4, undefined4 arg5);
-void  FUN_007c22b0(int arg1);
+void  SetZoom_007C22B0(int arg1);
 undefined4 __fastcall FUN_007c2390(int arg1);
-void __fastcall FUN_007c2400(int *arg1, int _edx, int *arg2, undefined4 arg3, float arg4, undefined4 arg5, undefined4 arg6);
-undefined1 __fastcall FUN_007c2570(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_007c2610(int arg1, int _edx, int *arg2, undefined1 arg3);
+void __fastcall DrawTexturedViewportRectangle_007C2400(int *arg1, int _edx, int *arg2, undefined4 arg3, float arg4, undefined4 arg5, undefined4 arg6);
+undefined1 __fastcall TakeSnapshot_007C2570(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall SetBackgroundPicture_007C2610(int arg1, int _edx, int *arg2, undefined1 arg3);
 undefined4 __fastcall FUN_007c26d0(int arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4, undefined1 arg5);
-void  FUN_007c2760(char arg1);
+void  SetBackingStoreEnabled_007C2760(char arg1);
 bool  FUN_007c2790();
 undefined4 __fastcall FUN_007c2c40(int *arg1, int _edx, char arg2);
 undefined4 __fastcall FUN_007c2c70(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c2cd0(int arg1);
+void __fastcall BorrowRenderSystem_007C2CD0(int arg1);
 undefined4 __fastcall ReturnRenderSystem_007C2CE0(int *arg1);
 void  FUN_007c2e10();
 void __fastcall FUN_007c2e50(undefined4 *arg1, int _edx, undefined4 arg2, undefined1 arg3, undefined1 arg4, undefined4 *arg5, undefined4 *arg6);
@@ -168,7 +168,7 @@ undefined4 __fastcall FUN_007c1910(int arg1)
 }
 
 #pragma code_seg(".text$007C1920")
-void __fastcall FUN_007c1920(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetViewportSize_007C1920(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x68);
   *arg3 = *(undefined4 *)(arg1 + 0x6c);
@@ -176,7 +176,7 @@ void __fastcall FUN_007c1920(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 }
 
 #pragma code_seg(".text$007C1940")
-void __fastcall FUN_007c1940(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetViewportSize_007C1940(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x68) = arg2;
   *(undefined4 *)(arg1 + 0x6c) = arg3;
@@ -186,7 +186,7 @@ void __fastcall FUN_007c1940(int arg1, int _edx, undefined4 arg2, undefined4 arg
 }
 
 #pragma code_seg(".text$007C1960")
-void __fastcall FUN_007c1960(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetSubpixelImageBias_007C1960(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x80) = arg2;
   *(undefined4 *)(arg1 + 0x84) = arg3;
@@ -194,7 +194,7 @@ void __fastcall FUN_007c1960(int arg1, int _edx, undefined4 arg2, undefined4 arg
 }
 
 #pragma code_seg(".text$007C2330")
-void __fastcall FUN_007c2330(int arg1, int _edx, float *arg2, float *arg3)
+void __fastcall GetShakeOffsets_007C2330(int arg1, int _edx, float *arg2, float *arg3)
 {
   *arg2 = (float)*(int *)(arg1 + 600);
   *arg3 = (float)*(int *)(arg1 + 0x25c);
@@ -202,7 +202,7 @@ void __fastcall FUN_007c2330(int arg1, int _edx, float *arg2, float *arg3)
 }
 
 #pragma code_seg(".text$007C2350")
-void __fastcall FUN_007c2350(int arg1, int _edx, undefined4 *arg2)
+void __fastcall SetViewportClearColor_007C2350(int arg1, int _edx, undefined4 *arg2)
 {
   *(undefined1 *)(arg1 + 0x1a0) = 0;
   *(undefined4 *)(arg1 + 0x1a8) = *arg2;
@@ -213,7 +213,7 @@ void __fastcall FUN_007c2350(int arg1, int _edx, undefined4 *arg2)
 }
 
 #pragma code_seg(".text$007C25F0")
-undefined4 __fastcall FUN_007c25f0(int arg1, int _edx, undefined1 *arg2)
+undefined4 __fastcall GetBackgroundPicture_007C25F0(int arg1, int _edx, undefined1 *arg2)
 {
   if (arg2 != (undefined1 *)0x0) {
     *arg2 = *(undefined1 *)(arg1 + 0x60);
@@ -222,19 +222,19 @@ undefined4 __fastcall FUN_007c25f0(int arg1, int _edx, undefined1 *arg2)
 }
 
 #pragma code_seg(".text$007C2750")
-undefined1  FUN_007c2750()
+undefined1  GetBackingStoreEnabled_007C2750()
 {
   return DAT_00b0dc19;
 }
 
 #pragma code_seg(".text$007C2C00")
-undefined1 __fastcall FUN_007c2c00(int arg1)
+undefined1 __fastcall GetViewFogEnabled_007C2C00(int arg1)
 {
   return *(undefined1 *)(arg1 + 0xe9);
 }
 
 #pragma code_seg(".text$007C2C30")
-undefined1 __fastcall FUN_007c2c30(int arg1)
+undefined1 __fastcall GetLightingEnabled_007C2C30(int arg1)
 {
   return *(undefined1 *)(arg1 + 0xe8);
 }

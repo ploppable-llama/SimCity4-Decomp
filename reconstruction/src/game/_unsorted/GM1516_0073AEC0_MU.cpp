@@ -269,8 +269,8 @@ void __fastcall FUN_0073cb60_0073AEC0(int arg1, int _edx, int *arg2, int *arg3, 
 undefined4 __fastcall FUN_0073cd50_0073AEC0(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_0073cef0_0073AEC0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4 __fastcall FUN_0073d090_0073AEC0(int arg1, int _edx, undefined4 arg2);
-float10_0073AEC0 __fastcall FUN_0073d210_0073AEC0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-float10_0073AEC0 __fastcall FUN_0073d4f0_0073AEC0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+float10_0073AEC0 __fastcall GetWaterDepthForCell_0073D210_0073AEC0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+float10_0073AEC0 __fastcall AltitudeAtWhichFloodingWillOccur_0073D4F0_0073AEC0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_0073d850_0073AEC0(int *arg1);
 void __fastcall Write_0073DD40_0073AEC0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0073ddc0_0073AEC0(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, uint arg5, char arg6);

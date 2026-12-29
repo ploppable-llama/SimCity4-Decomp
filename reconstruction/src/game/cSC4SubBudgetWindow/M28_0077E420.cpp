@@ -53,7 +53,7 @@ int FUN_0077e550(...);
 int FUN_0077e5a0(...);
 int FUN_007862b0(...);
 int FUN_00786530(...);
-int FUN_0078c200(...);
+int QueryInterface_0078C200(...);
 int FUN_0078c340(...);
 int FUN_0078c3a0(...);
 undefined4 __fastcall FUN_0078c510(int *arg1, int _edx, int *arg2, int *arg3);

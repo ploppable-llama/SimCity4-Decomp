@@ -10,7 +10,7 @@ struct D_004FA9E0_004FA9E0_004FA9E0 : B_004FA9E0_004FA9E0_004FA9E0 {
     static void *operator new(unsigned n) { return New_004FA9E0_5e55e0_004FA9E0_004FA9E0(n); }
 };
 extern void *DAT_00b21af4_004FA9E0_004FA9E0;
-struct M_004FA9E0_004FA9E0_004FA9E0 {
+struct cSC4AircraftManager {
     virtual void v0_004FA9E0_004FA9E0(); virtual void v1_004FA9E0_004FA9E0(); virtual void v2_004FA9E0_004FA9E0(); virtual void v3(); virtual void v4(); virtual void v5_004FA9E0_004FA9E0();
     virtual void v6_004FA9E0_004FA9E0(); virtual void v7_004FA9E0_004FA9E0(); virtual void v8_004FA9E0_004FA9E0(); virtual void v9_004FA9E0_004FA9E0(); virtual void v10_004FA9E0_004FA9E0(); virtual void v11_004FA9E0_004FA9E0();
     virtual void v12_004FA9E0_004FA9E0(); virtual void v13_004FA9E0_004FA9E0(); virtual void v14_004FA9E0_004FA9E0(); virtual void v15_004FA9E0_004FA9E0(); virtual void v16_004FA9E0_004FA9E0(); virtual void v17_004FA9E0_004FA9E0();
@@ -25,7 +25,7 @@ struct M_004FA9E0_004FA9E0_004FA9E0 {
     bool Init();
 };
 #pragma code_seg(".text$004FA9E0")
-bool M_004FA9E0_004FA9E0_004FA9E0::Init()
+bool cSC4AircraftManager::Init()
 {
     if (!inited) {
         Init_005066B0_004FA9E0_004FA9E0();

@@ -4,10 +4,10 @@ extern G130S_0043F490 *DAT_00b43cec;
 struct G130T_0043F490 {
     char pad_0xad[0x30];
     G130R_0043F490 *ctx;
-    G130R_0043F490 *Get_0043F490();
+    G130R_0043F490 *GetScriptingContext();
 };
 #pragma code_seg(".text$0043F490")
-G130R_0043F490 *G130T_0043F490::Get_0043F490()
+G130R_0043F490 *G130T_0043F490::GetScriptingContext()
 {
     if (!ctx) {
         G130R_0043F490 *n = DAT_00b43cec->Sub()->Get();

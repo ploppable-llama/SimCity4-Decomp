@@ -13,9 +13,9 @@ struct Pv_00688100 { virtual bool V0(unsigned, Q_00688100 **); };
 struct A_00688100 { D32(a) D1(b0) D1(b1) virtual Pv_00688100 *V34(unsigned); };
 struct B_00688100 { D32(a) D16(b) D8(c) virtual void V56(Str_00688100 *); };
 struct Arg_00688100 { D4(a) D1(b0) D1(b1) virtual void V6(B_00688100 *); };
-struct T_00688100 { void F(Arg_00688100 *arg); };
+struct T_00688100 { void GetValue(Arg_00688100 *arg); };
 #pragma code_seg(".text$00688100")
-void T_00688100::F(Arg_00688100 *arg)
+void T_00688100::GetValue(Arg_00688100 *arg)
 {
     Str_00688100 s; SINIT(s);
     Pv_00688100 *p = ((A_00688100 *)((char *)this - 0xd8))->V34(0xf9e2e9e4);

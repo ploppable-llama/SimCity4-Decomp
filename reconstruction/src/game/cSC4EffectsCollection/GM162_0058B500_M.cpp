@@ -9,10 +9,10 @@ void __cdecl G162Transform_00586ac0(char *b, char *e, char *o, int (__cdecl *f)(
 struct G162Coll_0058B500 {
     char pad_0xad0[4]; G162Tab_0058B500 tab; char pad_0xad1[0x10]; G162Eff_0058B500 *vec;
     char pad_0x1c[0x10c - 0x1c]; G162Str_0058B500 key;
-    bool Get(const char *name, G162Eff_0058B500 *out);
+    bool GetEffectDescription(const char *name, G162Eff_0058B500 *out);
 };
 #pragma code_seg(".text$0058B500")
-bool G162Coll_0058B500::Get(const char *name, G162Eff_0058B500 *out)
+bool G162Coll_0058B500::GetEffectDescription(const char *name, G162Eff_0058B500 *out)
 {
     key.Assign_0044d3a0(name, name + strlen(name));
     G162Transform_00586ac0(key.b, key.e, key.b, G162Lower_009f0543);

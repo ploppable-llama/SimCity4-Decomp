@@ -5,7 +5,7 @@ typedef std::hash_map<unsigned long, UV697_004A2E90> HM697_004A2E90;
 extern HM697_004A2E90 g_b21774_004A2E90;
 extern HM697_004A2E90 g_b21760_004A2E90;
 #pragma code_seg(".text$004A2E90")
-int __stdcall F697EF0_004A2E90(UV697_004A2E90* out, unsigned long key)
+int __stdcall GetPropTypesByFamily_004A2E90(UV697_004A2E90* out, unsigned long key)
 {
     unsigned r = 0;
     HM697_004A2E90::iterator it = g_b21774_004A2E90.find(key);

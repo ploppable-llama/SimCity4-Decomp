@@ -19,10 +19,10 @@ struct Mgr_005939B0 {
     int FindEffectDesc_005939B0(const std::string&);
     Eff_005939B0* NewVisualEffect_005939B0();
     void Activate_005939B0();
-    bool Create(const char* s, Eff_005939B0** out);
+    bool CreateVisualEffect(const char* s, Eff_005939B0** out);
 };
 #pragma code_seg(".text$005939B0")
-bool Mgr_005939B0::Create(const char* s, Eff_005939B0** out)
+bool Mgr_005939B0::CreateVisualEffect(const char* s, Eff_005939B0** out)
 {
     if (!s || !*s || !out)
         return false;

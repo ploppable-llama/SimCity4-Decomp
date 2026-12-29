@@ -5,8 +5,8 @@ struct G47E_00544410 {
   virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
   virtual void Slot23(int);
   char pad_0x4[0xa3c-4]; char flag;
-  bool F();
+  bool HandleTuningParametersChanged();
 };
 #pragma code_seg(".text$00544410")
-bool G47E_00544410::F() { Slot23(DAT_00b21bdc); flag = DAT_00b21ca5; return true; }
+bool G47E_00544410::HandleTuningParametersChanged() { Slot23(DAT_00b21bdc); flag = DAT_00b21ca5; return true; }
 #pragma code_seg()

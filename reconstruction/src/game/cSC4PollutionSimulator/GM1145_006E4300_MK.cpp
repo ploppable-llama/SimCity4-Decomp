@@ -130,12 +130,12 @@ struct G370Cv_006E4300 {
     void Free() { if (b) FUN_0090cf63(b); }
 };
 bool __cdecl FUN_005fd4f0(G370PH_006E4300 *ph, unsigned id, float *out);
-struct G370S_006E4300 {
+struct cSC4PollutionSimulator_006E4300 {
     char pad_0xad[0x34]; G370O34_006E4300 *o; char pad_0x38[0x228 - 0x38]; float f228;
     bool GetCurrentCapacity(unsigned a, G370Occ_006E4300 *oc, unsigned *out);
 };
 #pragma code_seg(".text$006E4300")
-bool G370S_006E4300::GetCurrentCapacity(unsigned a, G370Occ_006E4300 *oc, unsigned *out)
+bool cSC4PollutionSimulator_006E4300::GetCurrentCapacity(unsigned a, G370Occ_006E4300 *oc, unsigned *out)
 {
     if (FUN_005fd480(oc->Holder(), a, out))
     {

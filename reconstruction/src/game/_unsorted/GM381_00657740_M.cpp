@@ -4,10 +4,10 @@
 struct T_00657740 {
     V16(a) V16(b) V16(c) V16(d) V16(e) V1(f) V1(g)
     virtual void M148(int a, int **pp, int c, int d);
-    void F(int a, int *p, int c, int d);
+    void CreateNetworkOccupant(int a, int *p, int c, int d);
 };
 #pragma code_seg(".text$00657740")
-void T_00657740::F(int a, int *p, int c, int d)
+void T_00657740::CreateNetworkOccupant(int a, int *p, int c, int d)
 {
     if (p) {
         int *q = p;

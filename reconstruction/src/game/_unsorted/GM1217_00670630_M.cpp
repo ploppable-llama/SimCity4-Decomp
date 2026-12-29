@@ -55,7 +55,7 @@ undefined4  FUN_00675170(uint arg1);
 int FUN_006759b0(...);
 void __fastcall FUN_00675a00(int arg1, int _edx, undefined4 arg2);
 int FUN_00675b00(...);
-void __fastcall FUN_00675d80(int arg1);
+void __fastcall GZPaint_00675D80(int arg1);
 int FUN_00675df0(...);
 undefined4 __fastcall FUN_00675f50(int arg1, int _edx, int arg2, int *arg3);
 int __fastcall FUN_00676020(int arg1);

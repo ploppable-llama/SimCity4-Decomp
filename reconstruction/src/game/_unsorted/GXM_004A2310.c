@@ -260,12 +260,12 @@ undefined1 __fastcall FUN_004a2140(int *param_1, int _edx, undefined4 param_2, u
 undefined1 __fastcall FUN_004a21a0(int *param_1, int _edx, undefined4 param_2, undefined4 param_3);
 undefined1 __fastcall FUN_004a2210(int *param_1, int _edx, int *param_2);
 undefined4 * __fastcall FUN_004a2310(undefined4 *param_1, int _edx, byte param_2);
-undefined4 __fastcall FUN_004a2370(int param_1);
+undefined4 __fastcall Shutdown_004A2370(int param_1);
 uint __fastcall FUN_004a2470(int param_1, int _edx, int *param_2);
 undefined4  FUN_004a24d0(undefined4 param_1);
 void __fastcall PostPropExemplarDataUpdatedMessage_004A2730(undefined4 param_1);
 undefined4  FUN_004a27b0(undefined4 param_1);
-undefined1 __fastcall FUN_004a27c0(int *param_1, int _edx, int *param_2);
+undefined1 __fastcall RemoveBuildingProp_004A27C0(int *param_1, int _edx, int *param_2);
 undefined4 *  FUN_004a28e0();
 undefined4  FUN_004a2a30();
 undefined4  FUN_004a2a70(int *param_1);
@@ -274,7 +274,7 @@ uint __fastcall FUN_004a3150(undefined4 *param_1, int _edx, int *param_2, undefi
 /* WARNING: Removing unreachable block (ram,0x004a3425) */ /* WARNING: Heritage AFTER dead removal. Example location: s0x00000004 : 0x004a3443 */ /* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4 __fastcall FUN_004a3390(int param_1, int _edx, code *param_2);
 undefined4 * __fastcall FUN_004a3470(int param_1, int _edx, uint *param_2);
 undefined4 __fastcall FUN_004a34e0(int param_1, int _edx, int *param_2);
-void  FUN_004a3750();
+void  GetPropProfile_004A3750();
 uint FUN_00411870();
 uint FUN_00413e60();
 uint FUN_00413f70();

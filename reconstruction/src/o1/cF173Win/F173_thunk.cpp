@@ -10,10 +10,10 @@ struct cF173Win
 	virtual void v0();
 	uint8_t pad[0x22c - 4];
 	cIface *iface;
-	void V157(void *c);
+	void DrawGraphData(void *c);
 };
 #pragma code_seg(".text$009B29FC")
-void cF173Win::V157(void *c)
+void cF173Win::DrawGraphData(void *c)
 {
 	((cIface *)((char *)this + 0x22c))->Refresh(c);
 }

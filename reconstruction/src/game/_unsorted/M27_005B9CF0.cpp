@@ -17,20 +17,20 @@ int FUN_005b87b0(...);
 int FUN_005b8b50(...);
 void __fastcall FUN_005b96e0(int arg1);
 int FUN_005b9790(...);
-void __fastcall FUN_005b9cc0(int *arg1);
-undefined1 __fastcall FUN_005b9cf0(int arg1);
-undefined1 __fastcall FUN_005b9d20(int arg1);
+void __fastcall Shutdown_005B9CC0(int *arg1);
+undefined1 __fastcall Start_005B9CF0(int arg1);
+undefined1 __fastcall IsStarted_005B9D20(int arg1);
 undefined1 __fastcall FUN_005b9d30(int arg1);
 undefined4 __fastcall FUN_005b9d40(int *arg1);
 int FUN_005b9d90(...);
 int __fastcall Release_005B9DB0(int *arg1);
-void __fastcall FUN_005b9dd0(int *arg1);
+void __fastcall FinalRelease_005B9DD0(int *arg1);
 int __fastcall FUN_005b9df0(int arg1);
 int CreateParticle_005B9E20(...);
 int FUN_005b9f00(...);
 int FUN_005b9f40(...);
 int FUN_005b9f50(...);
-int FUN_005b9f80(...);
+int AddParticle_005B9F80(...);
 int FUN_005b9fc0(...);
 void  FUN_005ba080(float *arg1, float *arg2, float *arg3, float *arg4);
 void  FUN_005ba180(float *arg1, float *arg2, float *arg3, float *arg4);
@@ -95,9 +95,9 @@ bool  FUN_005b7540(int *arg1);
 void __fastcall FUN_005b8410(int arg1);
 void __fastcall FUN_005b84c0(int arg1, int _edx, char *arg2);
 void __fastcall FUN_005b96e0(int arg1);
-void __fastcall FUN_005b9cc0(int *arg1);
+void __fastcall Shutdown_005B9CC0(int *arg1);
 undefined4 __fastcall FUN_005b9d40(int *arg1);
-void __fastcall FUN_005b9dd0(int *arg1);
+void __fastcall FinalRelease_005B9DD0(int *arg1);
 int __fastcall FUN_005b9df0(int arg1);
 void  FUN_005ba080(float *arg1, float *arg2, float *arg3, float *arg4);
 void  FUN_005ba180(float *arg1, float *arg2, float *arg3, float *arg4);
@@ -106,7 +106,7 @@ void __fastcall FUN_005bad50(undefined4 *arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005bada0(undefined4 *arg1, int _edx, undefined4 *arg2);
 
 #pragma code_seg(".text$005B9CF0")
-undefined1 __fastcall FUN_005b9cf0(int arg1)
+undefined1 __fastcall Start_005B9CF0(int arg1)
 {
   if (((*(char *)(arg1 + 5) == '\0') || (*(char *)(arg1 + 0xc) != '\0')) &&
      (*(char *)(arg1 + 0xd) == '\0')) {
@@ -119,7 +119,7 @@ undefined1 __fastcall FUN_005b9cf0(int arg1)
 }
 
 #pragma code_seg(".text$005B9D20")
-undefined1 __fastcall FUN_005b9d20(int arg1)
+undefined1 __fastcall IsStarted_005B9D20(int arg1)
 {
   return *(undefined1 *)(arg1 + 5);
 }

@@ -5,10 +5,10 @@ struct G76I_007AB790 {
 struct G76W_007AB790 {
 	char pad_0xad[0x174];
 	G76I_007AB790 *p;
-	bool Run(int a, int b, int c);
+	bool GZOnMouseDownR(int a, int b, int c);
 };
 #pragma code_seg(".text$007AB790")
-bool G76W_007AB790::Run(int a, int b, int c)
+bool G76W_007AB790::GZOnMouseDownR(int a, int b, int c)
 {
 	p->Slot(a, b, c);
 	return true;

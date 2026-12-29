@@ -1,4 +1,4 @@
-struct G219P_00665B60 {
+struct cGZWinColorPicker2_00665B60 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -99,7 +99,7 @@ struct G219P_00665B60 {
     bool GZOnMouseMove(int a, int b, int c);
 };
 #pragma code_seg(".text$00665B60")
-bool G219P_00665B60::GZOnMouseMove(int a, int b, int c)
+bool cGZWinColorPicker2_00665B60::GZOnMouseMove(int a, int b, int c)
 {
     if (f0) {
         color = Comp_00664bd0(col, t, s);

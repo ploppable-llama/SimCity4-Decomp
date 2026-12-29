@@ -49,12 +49,12 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10_004E18B0;
 undefined4 __fastcall FUN_004e1790(int arg1, int _edx, int arg2);
 void __fastcall FUN_004e1840_004E18B0(int arg1);
-void __fastcall FUN_004e18b0_004E18B0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall UnloadSoundBank_004E18B0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_004e1920_004E18B0(...);
 int FUN_004e1bb0_004E18B0(...);
 int FUN_004e1c20_004E18B0(...);
 int FUN_004e1da0_004E18B0(...);
-int FUN_004e1e10_004E18B0(...);
+int LoadSoundBank_004E1E10_004E18B0(...);
 bool __fastcall FUN_004e2120_004E18B0(int arg1, int _edx, int *arg2);
 undefined1  FUN_004e21a0_004E18B0(undefined4 arg1);
 undefined4  FUN_004e2410_004E18B0(undefined4 arg1);
@@ -136,7 +136,7 @@ struct AE4e1_004E18B0 : A4e1_004E18B0, B4e1_004E18B0 {
     virtual bool Load(void *p, unsigned int k);
 };
 #pragma code_seg(".text$004E18B0")
-bool __fastcall FUN_004e18b0_004E18B0(char *self, int _edx, void *p, unsigned int k)
+bool __fastcall UnloadSoundBank_004E18B0(char *self, int _edx, void *p, unsigned int k)
 {
     unsigned int id = 0xebf44df7;
     FUN_005fd480_h_004E18B0(p, k, &id);

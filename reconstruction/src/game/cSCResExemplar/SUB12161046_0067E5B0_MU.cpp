@@ -20,13 +20,13 @@ struct Sub397b_0067E5B0 { void FUN_0093878e(Strm397b_0067E5B0 *); };
 void FUN_0090cf63_0067E5B0(void *);
 void *FUN_0090cf54_0067E5B0(int);
 void FUN_0090f574_0067E5B0(Sv397b_0067E5B0 *, const char *, char *);
-struct T397d_0067E5B0 {
+struct cSCResExemplar_0067E5B0 {
     D4_0067E5B0(a) D1_0067E5B0(b) D1_0067E5B0(c) D1_0067E5B0(d) virtual Aq397b_0067E5B0 *v7_0067E5B0();
     Sub397b_0067E5B0 sub;
     bool DebugInstanceTag(Strm397b_0067E5B0 *out);
 };
 #pragma code_seg(".text$0067E5B0")
-bool T397d_0067E5B0::DebugInstanceTag(Strm397b_0067E5B0 *out)
+bool cSCResExemplar_0067E5B0::DebugInstanceTag(Strm397b_0067E5B0 *out)
 {
     Sa397b_0067E5B0 a;
     a.in.b = 0; a.in.e = 0; a.in.c = 0;

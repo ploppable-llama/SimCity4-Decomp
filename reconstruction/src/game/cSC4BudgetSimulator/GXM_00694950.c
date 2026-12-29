@@ -273,7 +273,7 @@ int __fastcall FUN_00694a50(int *param_1, int _edx, uint *param_2);
 undefined4 * __fastcall FUN_006950b0(int param_1, int _edx, undefined4 param_2);
 void  SetGroupName_00695160(undefined4 param_1, int param_2);
 int * __fastcall FUN_006951a0(int param_1, int _edx, undefined4 param_2);
-uint __fastcall FUN_00695430(int param_1, int _edx, int *param_2);
+uint __fastcall IsSuitableForConstruction_00695430(int param_1, int _edx, int *param_2);
 uint __fastcall LocationIsOKForNewBuilding_00695590(int *param_1, int _edx, undefined4 param_2, undefined4 param_3);
 undefined8  FUN_00695700(int *param_1);
 /* WARNING: Type propagation algorithm not settling */ void __fastcall FUN_006959e0(int param_1);

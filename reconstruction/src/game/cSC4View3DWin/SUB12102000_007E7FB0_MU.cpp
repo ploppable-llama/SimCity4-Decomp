@@ -1,4 +1,4 @@
-// @place 007E7FB0 ?Remove@cS3DList_007E7FB0@@QAE_NPAUcIGZUnknown@@@Z
+// @place 007E7FB0 ?RemovePersistentViewInputControl@cS3DList_007E7FB0@@QAE_NPAUcIGZUnknown@@@Z
 #include <vector>
 struct cIGZUnknown {
     virtual int QueryInterface(unsigned int, void**);
@@ -15,10 +15,10 @@ struct cIGZUnknown {
 struct cS3DList_007E7FB0 {
     char pad_0xad[0x140];
     std::vector<cIGZUnknown*> items;
-    bool Remove(cIGZUnknown* p);
+    bool RemovePersistentViewInputControl(cIGZUnknown* p);
 };
 
-bool cS3DList_007E7FB0::Remove(cIGZUnknown* p)
+bool cS3DList_007E7FB0::RemovePersistentViewInputControl(cIGZUnknown* p)
 {
     bool removed = false;
     for (std::vector<cIGZUnknown*>::iterator it = items.begin(); it != items.end(); ) {

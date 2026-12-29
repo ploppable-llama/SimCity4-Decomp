@@ -153,10 +153,10 @@ struct cFindF83
 {
 	char pad_0xad[0x24];
 	sNodeF83 *header;       // map header at +0x24
-	void *FindIt(unsigned a);   // 0x00929EE0
+	void *GetCommandID(unsigned a);   // 0x00929EE0
 };
 #pragma code_seg(".text$00929EE0")
-void *cFindF83::FindIt(unsigned a)
+void *cFindF83::GetCommandID(unsigned a)
 {
 	sNodeF83 *e = header;
 	for (sNodeF83 *it = e->left; it != e; it = TreeNextF83(it))

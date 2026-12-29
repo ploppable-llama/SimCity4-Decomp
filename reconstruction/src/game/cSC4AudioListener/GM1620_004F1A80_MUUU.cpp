@@ -41,7 +41,7 @@ __forceinline void Resize5_004F1A80_004F1A80_004F1A80(FV_004F1A80_004F1A80_004F1
     }
 }
 __forceinline float Sq_004F1A80_004F1A80_004F1A80(float x) { return x * x; }
-struct TS_004F1A80_004F1A80_004F1A80_004F1A80 {
+struct cSC4AudioListener {
     char pad_0xad[0x3c];
     FV_004F1A80_004F1A80_004F1A80 a3c, a48, a54, a60;
     uint x6c;
@@ -50,7 +50,7 @@ struct TS_004F1A80_004F1A80_004F1A80_004F1A80 {
     void _ReadTuningValues();
 };
 #pragma code_seg(".text$004F1A80")
-void TS_004F1A80_004F1A80_004F1A80_004F1A80::_ReadTuningValues()
+void cSC4AudioListener::_ReadTuningValues()
 {
     I4F_004F1A80_004F1A80_004F1A80* mgr = DAT_00b43ca8_004F1A80_004F1A80_004F1A80;
     if (mgr) mgr->AddRef();

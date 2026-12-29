@@ -10,12 +10,12 @@ struct G143M_00524E20 { G143O_00524E20 *Ctor_009134D6(); };
 void *__cdecl G143New_009133DA(unsigned n);
 void __cdecl G143Fn_00506850(int a, int b);
 extern G143S_00524E20 *DAT_00b43ccc;
-struct G143_00524E20 {
+struct cSC4CitySituationManager_00524E20 {
     char pad_0xad[0xa98]; bool flag;
     void StartJoyride(int a, bool b, int c);
 };
 #pragma code_seg(".text$00524E20")
-void G143_00524E20::StartJoyride(int a, bool b, int c)
+void cSC4CitySituationManager_00524E20::StartJoyride(int a, bool b, int c)
 {
     flag = b;
     void *m = G143New_009133DA(0x2c);

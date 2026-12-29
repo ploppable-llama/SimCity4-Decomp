@@ -96,7 +96,7 @@ struct G158O_005169F0_005169F0 {
   virtual void v12_005169F0();
   virtual void M34(int);
 };
-struct G158_005169F0_005169F0 {
+struct cSC4AutomataController_005169F0 {
   virtual void v0_005169F0();
   virtual void v1_005169F0();
   virtual void v2_005169F0();
@@ -129,7 +129,7 @@ struct G158_005169F0_005169F0 {
   void Clear();
 };
 void __cdecl G158Free_0090CF63_005169F0(void *p);
-__forceinline void G158_005169F0_005169F0::Clear()
+__forceinline void cSC4AutomataController_005169F0::Clear()
 {
     N *n = h->next;
     while (n != h) {
@@ -142,7 +142,7 @@ __forceinline void G158_005169F0_005169F0::Clear()
     f48 = 0;
 }
 #pragma code_seg(".text$005169F0")
-bool G158_005169F0_005169F0::Shutdown()
+bool cSC4AutomataController_005169F0::Shutdown()
 {
     M48_005169F0(0);
     if (on)

@@ -265,7 +265,7 @@ void  FUN_005a3890(int *arg1, int arg2);
 void  FUN_005a3930(int *arg1, int arg2);
 undefined4 __fastcall FUN_005a3b40(int *arg1, int _edx, int arg2, int *arg3);
 undefined4 *  FUN_005a3bd0(...);
-undefined1  FUN_005a3c30(int *arg1, undefined4 arg2, undefined4 *arg3);
+undefined1  CreateInstance_005A3C30(int *arg1, undefined4 arg2, undefined4 *arg3);
 undefined1  FUN_005a3ec0(int *arg1, undefined4 *arg2);
 undefined1  FUN_005a3f40(int *arg1, undefined4 *arg2);
 undefined4 __fastcall FUN_005a3fc0(int arg1, int _edx, int *arg2);

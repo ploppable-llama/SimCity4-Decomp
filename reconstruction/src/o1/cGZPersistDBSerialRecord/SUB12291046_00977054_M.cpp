@@ -8,27 +8,9 @@
 // Scion and only declared here.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZString.h"
+#include "sc4_asm.h"
 #include <string>
-
-class cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual void Unused16() = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-};
 
 class cIGZVariant : public cIGZUnknown
 {
@@ -43,8 +25,6 @@ public:
 	virtual bool Write(cIGZOStream &stream) = 0;
 	virtual bool Read(cIGZIStream &stream) = 0;
 };
-
-// byte order helpers (bswap through a stack temporary, as in the original)
 
 class cIGZOStream : public cIGZUnknown
 {
@@ -165,7 +145,6 @@ protected:
 	bool useLittleEndian;
 	cRZAutoRefCount<cIGZVariant> userData;
 };
-
 
 struct cGZPersistResourceKey
 {
@@ -346,9 +325,6 @@ protected:
 
 // (Sint8/16/32/64 share the Uint bodies, folded by the linker)
 
-extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long value);
-#pragma intrinsic(_byteswap_ulong)
-
 uint32_t RZTextToString(const void *src, uint32_t length, int encoding, cIGZString *dest);   // 0x00911358
 
 // the text is stored little-endian: converting it to host order is a no-op on
@@ -404,7 +380,7 @@ bool cGZPersistDBSerialRecord::GetFieldString(cIGZString &str)
 						if (!useLittleEndian)
 						{
 							for (uint32_t i = 0; i < count; ++i)
-								text[i] = (wchar_t)(_byteswap_ulong(text[i]) >> 16);
+								text[i] = RZSwap16(text[i]);
 						}
 						RZTextToString(text.data(), count, 0x10, &str);
 					}
@@ -427,4 +403,3 @@ bool cGZPersistDBSerialRecord::GetFieldString(cIGZString &str)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00977054

@@ -15,10 +15,10 @@ struct G122I_007E5840 {
 };
 struct G122_007E5840 {
 	char pad_0xad[0xf4]; G122I_007E5840 *tgt;
-	bool Pick(int a, int b, int *c, int d);
+	bool PickTerrain(int a, int b, int *c, int d);
 };
 #pragma code_seg(".text$007E5840")
-bool G122_007E5840::Pick(int a, int b, int *c, int d)
+bool G122_007E5840::PickTerrain(int a, int b, int *c, int d)
 {
 	if (tgt)
 		return tgt->Pick(a, b, c, 0, d);

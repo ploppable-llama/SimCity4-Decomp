@@ -18,10 +18,10 @@ struct L121_006C0550 {
     T121_006C0550 t;
     int pad2; int a, b, c;
     void Base_006BF6A0();
-    void Reset();
+    void ResetTravelPopulation();
 };
 #pragma code_seg(".text$006C0550")
-void L121_006C0550::Reset()
+void L121_006C0550::ResetTravelPopulation()
 {
     t.Clear();
     a = 0;

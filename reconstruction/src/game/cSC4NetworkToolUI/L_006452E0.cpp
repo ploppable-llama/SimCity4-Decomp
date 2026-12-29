@@ -10,11 +10,11 @@ struct cOwner_006452E0
 {
     uint8_t pad0[0x14];
     cIObject_006452E0 *obj;
-    uint32_t Wrapper();
+    uint32_t ViewInputControlId();
 };
 
 #pragma code_seg(".text$006452E0")
-uint32_t cOwner_006452E0::Wrapper()
+uint32_t cOwner_006452E0::ViewInputControlId()
 {
     return obj->Get();
 }

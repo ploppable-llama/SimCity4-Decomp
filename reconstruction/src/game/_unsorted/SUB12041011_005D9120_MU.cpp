@@ -1,4 +1,4 @@
-// 005D9120 GM_005D9120::FUN_005d9120 (font auto-ref local)
+// 005D9120 GM_005D9120::GetGlyphTexture_005D9120 (font auto-ref local)
 //@@block 005D9120
 extern "C" void* FUN_005e55e0_005D9120(unsigned);
 extern "C" char PTR_FUN_00a80810_005D9120;
@@ -19,9 +19,9 @@ struct GMap_005D9120 { void* hdr; Node_005D9120* FUN_005d7cc0(Key*); GI_005D9120
 struct Sz_005D9120 { int w,h; };
 struct Rc_005D9120 { float a,b,c,d; };
 extern "C" char FUN_0080ab90_005D9120(char*,Bind_005D9120**,Font_005D9120*,Sz_005D9120*,Rc_005D9120*,int);
-struct GM_005D9120 { char p[0x2c]; GMap_005D9120 m; char FUN_005d9120(Key* k,GI_005D9120** out); };
+struct GM_005D9120 { char p[0x2c]; GMap_005D9120 m; char GetGlyphTexture(Key* k,GI_005D9120** out); };
 #pragma code_seg(".text$005D9120")
-char GM_005D9120::FUN_005d9120(Key* k,GI_005D9120** out)
+char GM_005D9120::GetGlyphTexture(Key* k,GI_005D9120** out)
 {
     Node_005D9120* n=m.FUN_005d7cc0(k);
     if (n!=m.hdr)

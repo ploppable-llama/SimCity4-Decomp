@@ -13,12 +13,12 @@ struct Str_004F9250 { void* vt; char* b; char* e; char* c; long r; };
 struct Pt_004F9250 { float x, y; };
 struct PtVec_004F9250 { Pt_004F9250* b; Pt_004F9250* e; Pt_004F9250* c; void FUN_007c61a0(Pt_004F9250*, Pt_004F9250*, char*, int, int); };
 struct Curve_004F9250 { void FUN_005f4480(PtVec_004F9250*); char FUN_005f4700(Key*, unsigned); };
-struct ASM9250_004F9250 {
+struct cSC4AudioSoundManager_004F9250 {
     char pad_u1[0x64]; int a; int b; int c; Curve_004F9250 curve;
     bool _ReadTuningValues();
 };
 #pragma code_seg(".text$004F9250")
-bool ASM9250_004F9250::_ReadTuningValues()
+bool cSC4AudioSoundManager_004F9250::_ReadTuningValues()
 {
     char dummy;
     a = 3;

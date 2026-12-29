@@ -5,10 +5,10 @@ struct G186Rec_004F57B0 { char pad_u1[0x18]; unsigned key; G186L2_004F57B0 *lst;
 struct G186Nd_004F57B0 { G186Nd_004F57B0 *next; G186Nd_004F57B0 *prev; G186Rec_004F57B0 *rec; };
 struct G186M_004F57B0 {
     char pad_0xad[0x44]; G186Sub_004F57B0 sub; char pad_0x48[0x54 - 0x48]; G186Nd_004F57B0 *head;
-    bool Find(unsigned key, G186E_004F57B0 *dst, int *cnt, int *extra);
+    bool GetGroupPositions(unsigned key, G186E_004F57B0 *dst, int *cnt, int *extra);
 };
 #pragma code_seg(".text$004F57B0")
-bool G186M_004F57B0::Find(unsigned key, G186E_004F57B0 *dst, int *cnt, int *extra)
+bool G186M_004F57B0::GetGroupPositions(unsigned key, G186E_004F57B0 *dst, int *cnt, int *extra)
 {
     G186Sub_004F57B0 *sp = &sub;
     sp->AddRef();

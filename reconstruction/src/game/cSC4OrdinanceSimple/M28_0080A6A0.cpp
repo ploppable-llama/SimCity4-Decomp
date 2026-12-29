@@ -37,7 +37,7 @@ int FUN_0080a110(...);
 int FUN_0080a380(...);
 int FUN_0080a4d0(...);
 int SetFreePoolMax_0080A580(...);
-int FUN_0080a590(...);
+int FlushFreePool_0080A590(...);
 int FUN_0080a5b0(...);
 int FUN_0080a680(...);
 void  FUN_0080a6a0(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4, int arg5, int arg6);

@@ -180,10 +180,10 @@ struct S_006881D0 {
 	char InitFlag();
 	char InitBase();
 	void AddBg();
-	char F();
+	char Init();
 };
 #pragma code_seg(".text$006881D0")
-char S_006881D0::F()
+char S_006881D0::Init()
 {
 	Str s;
 	s.b = 0; s.e = 0; s.c = 0;

@@ -17,9 +17,9 @@ struct HT_520_00520AC0 {
     Res_520_00520AC0 insert(const Pair_520_00520AC0 &p) { resize(count + 1); return insert_noresize(p); }
 };
 T_520_00520AC0 *__cdecl G520_CreateInst_00520AC0(cRZString_520_00520AC0 *, int);
-struct Sys_520_00520AC0 { char pad_0xad[0x8c]; HT_520_00520AC0 ht; T_520_00520AC0 *Create(cRZString_520_00520AC0 *name, int p); };
+struct Sys_520_00520AC0 { char pad_0xad[0x8c]; HT_520_00520AC0 ht; T_520_00520AC0 *CreateControllerTemplate(cRZString_520_00520AC0 *name, int p); };
 #pragma code_seg(".text$00520AC0")
-T_520_00520AC0 *Sys_520_00520AC0::Create(cRZString_520_00520AC0 *name, int p)
+T_520_00520AC0 *Sys_520_00520AC0::CreateControllerTemplate(cRZString_520_00520AC0 *name, int p)
 {
     T_520_00520AC0 *t = G520_CreateInst_00520AC0(name, p);
     if (t) {

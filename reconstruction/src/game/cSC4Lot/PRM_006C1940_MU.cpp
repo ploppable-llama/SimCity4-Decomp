@@ -134,10 +134,10 @@ struct G229S_Lot_006C1940 {
     virtual void v47_006C1940(); virtual void v48_006C1940(); virtual void v49_006C1940(); virtual void v50_006C1940(); virtual void v51_006C1940();  virtual unsigned short VD0_006C1940(unsigned long k, int z);
     char pad_0x4[0x54 - 4]; std::vector<G229S_PopMap_006C1940> pops;
     void Upd_006C1430_006C1940();
-    bool Set_006C1940(unsigned long key, unsigned short pop);
+    bool SetPopulation(unsigned long key, unsigned short pop);
 };
 #pragma code_seg(".text$006C1940")
-bool G229S_Lot_006C1940::Set_006C1940(unsigned long key, unsigned short pop)
+bool G229S_Lot_006C1940::SetPopulation(unsigned long key, unsigned short pop)
 {
     unsigned short mx = VD0_006C1940(key, 0);
     if (pop > mx)

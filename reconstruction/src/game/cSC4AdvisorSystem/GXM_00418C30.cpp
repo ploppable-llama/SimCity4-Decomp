@@ -11,7 +11,7 @@ struct d26Nn { char color; d26Nn *parent, *left, *right; };
 struct d26NnI : d26Nn { int key; };                 // 0x14 bytes
 struct d26NnR : d26Nn { int key; d26Rc *val; };     // 0x18 bytes
 struct d26Hld { char pad_0xad[0x74]; d26Rc **vb, **ve; int pad2[1]; int *arr;
-    d26Rc *Top_418C10(); int At_418C30(int i); d26Rc *Pop_418CE0(); };
+    d26Rc *Top_418C10(); int GetDataTag(int i); d26Rc *Pop_418CE0(); };
 struct d26MapR {
     d26NnR *h; int count;
     void Ins_418EE0(d26NnR **out, int x, d26NnR *y, int *v, int dummy);
@@ -27,7 +27,7 @@ struct d26ElemV { d26Rc *p; int a, b, c; };
 #pragma code_seg()
 
 #pragma code_seg(".text$00418C30")
-int d26Hld::At_418C30(int i)
+int d26Hld::GetDataTag(int i)
 {
     return arr[i];
 }

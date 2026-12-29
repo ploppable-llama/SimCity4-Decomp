@@ -6,7 +6,7 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 undefined4 __fastcall FUN_006ae390(int *arg1, int _edx, uint arg2, int *arg3);
 float10 __fastcall FUN_006ae410(int arg1);
-undefined1 __fastcall FUN_006ae450(int arg1);
+undefined1 __fastcall GetAverageFlammability_006AE450(int arg1);
 uint __fastcall FUN_006ae460(int arg1, int _edx, int arg2, uint arg3);
 int __fastcall FUN_006ae4a0(int *arg1);
 uint __fastcall FUN_006ae4d0(int arg1, int _edx, int *arg2);
@@ -20,11 +20,11 @@ int FUN_006aed20(...);
 undefined4  FUN_006afbd0();
 undefined4 __fastcall FUN_006afbe0(int arg1, int _edx, float arg2);
 undefined4 __fastcall AddNewFloraOccupant_006AFC40(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_006afc60(int arg1, int _edx, undefined4 arg2);
+void __fastcall DemolishFloraOccupant_006AFC60(int arg1, int _edx, undefined4 arg2);
 undefined8  FUN_006afc80();
 undefined4 __fastcall FUN_006afc90(int *arg1, int _edx, uint arg2, int *arg3);
 int FUN_006afda0(...);
-bool __fastcall FUN_006afee0(int arg1, int _edx, int *arg2);
+bool __fastcall Write_006AFEE0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006b00f0(int arg1);
 void  MakeDefaultStaticFloraData_006B0220(undefined4 *arg1);
 uint  GetAllFloraTypes_006B0420(int arg1, uint *arg2);
@@ -169,7 +169,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 int *F5d9fd0_006AFEE0(int *s, unsigned char c);
 struct VB_006AFEE0 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual int b5(unsigned char); };
 #pragma code_seg(".text$006AFEE0")
-bool __fastcall FUN_006afee0(int arg1, int _edx, int *arg2)
+bool __fastcall Write_006AFEE0(int arg1, int _edx, int *arg2)
 {
 
   char c1;

@@ -207,7 +207,7 @@ public:
 	virtual void Vx92();
 	bool Q99BE0A();   // 0x0099BE0A
 	void Q99BE1E();   // 0x0099BE1E
-	bool Clear7EF3(uint32_t unused);   // 0x009D7EF3
+	bool GZOnMouseExit(uint32_t unused);   // 0x009D7EF3
 	bool Set7E75(uint32_t v);   // 0x009D7E75
 	bool Set7EA6(uint32_t v);   // 0x009D7EA6
 	bool Set848E(int32_t v);   // 0x009D848E
@@ -307,7 +307,7 @@ bool cTickerH5::GetPair3C(uint32_t *o)
 	return true;
 }
 #pragma code_seg(".text$009D7EF3")
-bool cTickerH5::Clear7EF3(uint32_t unused)
+bool cTickerH5::GZOnMouseExit(uint32_t unused)
 {
 	if (!Q99BE0A())
 	{

@@ -4,10 +4,10 @@ struct G110_00447FD0 {
     virtual void v4();
     virtual void S14(G110O_00447FD0 *o, int a);
     virtual void S18(G110O_00447FD0 *o, int a);
-    void M(G110O_00447FD0 *o, int a);
+    void SetNewPriority(G110O_00447FD0 *o, int a);
 };
 #pragma code_seg(".text$00447FD0")
-void G110_00447FD0::M(G110O_00447FD0 *o, int a)
+void G110_00447FD0::SetNewPriority(G110O_00447FD0 *o, int a)
 {
     o->AddRef();
     S18(o, -1);

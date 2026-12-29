@@ -258,7 +258,7 @@ undefined4 * __fastcall FUN_006826e0_00683F50(undefined4 *arg1, int _edx, byte a
 undefined1 __fastcall FUN_00682730_00683F50(int *arg1);
 undefined4 __fastcall FUN_00683130_00683F50(int *arg1, int _edx, uint *arg2);
 undefined4 __fastcall FUN_00683220_00683F50(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_00683270_00683F50(int *arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_00683270_00683F50(int *arg1, int _edx, int arg2, undefined4 *arg3);
 undefined4 * __fastcall FUN_00683640_00683F50(undefined4 *arg1, int _edx, int *arg2);
 void __fastcall FUN_00683770_00683F50(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_006837d0_00683F50(int arg1, int _edx, undefined4 *arg2);

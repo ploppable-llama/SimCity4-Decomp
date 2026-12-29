@@ -20,10 +20,10 @@ struct G119_Q_0061B490 {
     char pad_0x100[0x104 - 0x100];
     unsigned char f_104;
     void F_00619550(int a);
-    void SetQuad(int a, int b);
+    void SetQuadDraw(int a, int b);
 };
 #pragma code_seg(".text$0061B490")
-void G119_Q_0061B490::SetQuad(int a, int b)
+void G119_Q_0061B490::SetQuadDraw(int a, int b)
 {
     if (!M20(0x200000)) {
         M28(0x2000000);

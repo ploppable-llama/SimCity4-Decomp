@@ -94,10 +94,10 @@ struct cRegF83 : FillF83<8>
 	char pad_0x4[0x24 - 4];
 	TreeHF83 t24;
 	bool Notify(sEntF83 *a, bool flag, void *c);   // 0x00929E54
-	bool Register(unsigned id, const char *name, unsigned z);   // 0x0092B075
+	bool RegisterCommand(unsigned id, const char *name, unsigned z);   // 0x0092B075
 };
 #pragma code_seg(".text$0092B075")
-bool cRegF83::Register(unsigned id, const char *name, unsigned z)
+bool cRegF83::RegisterCommand(unsigned id, const char *name, unsigned z)
 {
 	unsigned key = id;
 	if (key && name)

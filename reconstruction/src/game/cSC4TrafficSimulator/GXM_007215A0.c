@@ -268,7 +268,7 @@ undefined4 __fastcall FUN_007249d0(int param_1, int _edx, int *param_2);
 undefined4 * __fastcall FUN_007250f0(undefined4 *param_1);
 int __fastcall FUN_00725130(undefined4 *param_1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00725170(int param_1, int _edx, uint param_2, uint param_3, int param_4);
-undefined4 __fastcall FUN_00725940(int param_1);
+undefined4 __fastcall Shutdown_00725940(int param_1);
 void __fastcall FUN_00725a70(undefined4 param_1, int _edx, undefined4 param_2);
 void __fastcall FUN_00725af0(int param_1);
 void __fastcall FUN_00726250(int param_1, int _edx);

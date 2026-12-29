@@ -3,21 +3,21 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-void __fastcall FUN_00741180(int arg1, int _edx, uint arg2, uint arg3, char arg4);
-void __fastcall FUN_007411f0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
+void __fastcall FlipInternalTriangulation_00741180(int arg1, int _edx, uint arg2, uint arg3, char arg4);
+void __fastcall FlipExternalTriangulation_007411F0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 float10 __fastcall FUN_007413c0(int arg1, int _edx, uint arg2);
 float10 __fastcall FUN_007413e0(int arg1, int _edx, uint arg2, uint arg3);
 float10 __fastcall FUN_007414a0(int arg1, int _edx, uint *arg2);
-void __fastcall FUN_007415f0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4);
+void __fastcall GetCellCornerAltitudes_007415F0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4);
 void __fastcall FUN_00741660(int arg1, int _edx, undefined4 *arg2);
 int __fastcall FUN_00741680(int arg1, int _edx, uint arg2);
 byte __fastcall FUN_00741710(int arg1, int _edx, uint arg2, uint arg3);
 undefined1 __fastcall FUN_00741740(int arg1);
-undefined1  FUN_00741750();
+undefined1  GetPlumbingInfoDisplayState_00741750();
 float10 __fastcall FUN_00741760(int arg1);
 byte __fastcall FUN_00741770(int arg1, int _edx, uint arg2, uint arg3);
-void __fastcall FUN_007417d0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4);
-int __fastcall FUN_00741810(int arg1);
+void __fastcall GetVertexNormal_007417D0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4);
+int __fastcall GetView_00741810(int arg1);
 void __fastcall FUN_00741830(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 void __fastcall FUN_00741890(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 void __fastcall FUN_007418f0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
@@ -33,15 +33,15 @@ void __fastcall FUN_00741e30(int arg1, int _edx, int *arg2, int arg3);
 undefined4 __fastcall FUN_00741e90(int *arg1, int _edx, uint arg2, int *arg3);
 int __fastcall FUN_00741f70(int *arg1);
 void __fastcall FUN_00741f90(int arg1, int _edx, int *arg2, char arg3);
-void __fastcall FUN_007420b0(int arg1);
+void __fastcall StartAccumulatingTextureUpdates_007420B0(int arg1);
 int FUN_00742180(...);
 void  FUN_00742440(int arg1, int arg2, undefined4 arg3, undefined4 arg4, code *arg5, int arg6, int arg7, undefined4 arg8, int *arg9);
 bool __fastcall FUN_00742590(int arg1, int _edx, undefined4 arg2, code *arg3);
 int FUN_00742860(...);
 void __fastcall FUN_007428e0(int arg1);
-int FUN_00742930(...);
+int DoLighting_00742930(...);
 int FUN_007429a0(...);
-void __fastcall FUN_00742a00(int arg1, int _edx, int *arg2, undefined4 *arg3, int arg4, int arg5);
+void __fastcall GetAltitudes_00742A00(int arg1, int _edx, int *arg2, undefined4 *arg3, int arg4, int arg5);
 int FUN_00742b10(...);
 uint __fastcall FUN_00742f60(int arg1, int _edx, uint arg2, int arg3);
 int FUN_00742fc0(...);
@@ -55,14 +55,14 @@ void  FUN_007439d0(int arg1);
 void  BeginLongTerrainOperation_00743B40();
 int FUN_00743b60(...);
 uint __fastcall CellHasWater_00743FA0(int arg1, int _edx, uint arg2, uint arg3);
-uint __fastcall FUN_00744030(int arg1, int _edx, uint arg2, uint arg3);
+uint __fastcall CellHasLand_00744030(int arg1, int _edx, uint arg2, uint arg3);
 void __fastcall FUN_007440c0(int arg1, int _edx, int *arg2);
 int FUN_00744220(...);
 void  EndLongTerrainOperation_007443A0();
 void __fastcall FUN_007443c0(int arg1, int _edx, int *arg2, undefined4 *arg3, int arg4, int arg5);
 float10 __fastcall FUN_00744620(int arg1, int _edx, float arg2, float arg3);
 int FUN_00744760(...);
-float10 __fastcall FUN_00744980(int arg1, int _edx, uint arg2);
+float10 __fastcall GetWaterLevel_00744980(int arg1, int _edx, uint arg2);
 int FUN_005e5180(...);
 int FUN_0073d180(...);
 int FUN_00740900(...);
@@ -98,12 +98,12 @@ extern undefined DAT_00b4bc90;
 extern undefined DAT_00b4bc9c;
 extern undefined DAT_00b4c670;
 
-void __fastcall FUN_00741180(int arg1, int _edx, uint arg2, uint arg3, char arg4);
-void __fastcall FUN_007411f0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
+void __fastcall FlipInternalTriangulation_00741180(int arg1, int _edx, uint arg2, uint arg3, char arg4);
+void __fastcall FlipExternalTriangulation_007411F0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 float10 __fastcall FUN_007413c0(int arg1, int _edx, uint arg2);
 float10 __fastcall FUN_007413e0(int arg1, int _edx, uint arg2, uint arg3);
 float10 __fastcall FUN_007414a0(int arg1, int _edx, uint *arg2);
-void __fastcall FUN_007415f0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4);
+void __fastcall GetCellCornerAltitudes_007415F0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4);
 int __fastcall FUN_00741680(int arg1, int _edx, uint arg2);
 byte __fastcall FUN_00741710(int arg1, int _edx, uint arg2, uint arg3);
 byte __fastcall FUN_00741770(int arg1, int _edx, uint arg2, uint arg3);
@@ -125,7 +125,7 @@ void __fastcall FUN_00741f90(int arg1, int _edx, int *arg2, char arg3);
 void  FUN_00742440(int arg1, int arg2, undefined4 arg3, undefined4 arg4, code *arg5, int arg6, int arg7, undefined4 arg8, int *arg9);
 bool __fastcall FUN_00742590(int arg1, int _edx, undefined4 arg2, code *arg3);
 void __fastcall FUN_007428e0(int arg1);
-void __fastcall FUN_00742a00(int arg1, int _edx, int *arg2, undefined4 *arg3, int arg4, int arg5);
+void __fastcall GetAltitudes_00742A00(int arg1, int _edx, int *arg2, undefined4 *arg3, int arg4, int arg5);
 uint __fastcall FUN_00742f60(int arg1, int _edx, uint arg2, int arg3);
 void __fastcall FUN_00743210(int arg1, int _edx, int arg2, code *arg3, undefined4 arg4, code *arg5, undefined4 arg6, ushort arg7);
 void __fastcall FUN_00743460(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, int *arg4, int *arg5, undefined4 arg6);
@@ -134,11 +134,11 @@ void __fastcall FUN_00743840(int arg1);
 void  FUN_00743990(int arg1);
 void  FUN_007439d0(int arg1);
 uint __fastcall CellHasWater_00743FA0(int arg1, int _edx, uint arg2, uint arg3);
-uint __fastcall FUN_00744030(int arg1, int _edx, uint arg2, uint arg3);
+uint __fastcall CellHasLand_00744030(int arg1, int _edx, uint arg2, uint arg3);
 void __fastcall FUN_007440c0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007443c0(int arg1, int _edx, int *arg2, undefined4 *arg3, int arg4, int arg5);
 float10 __fastcall FUN_00744620(int arg1, int _edx, float arg2, float arg3);
-float10 __fastcall FUN_00744980(int arg1, int _edx, uint arg2);
+float10 __fastcall GetWaterLevel_00744980(int arg1, int _edx, uint arg2);
 
 #pragma code_seg(".text$00741660")
 void __fastcall FUN_00741660(int arg1, int _edx, undefined4 *arg2)
@@ -157,7 +157,7 @@ undefined1 __fastcall FUN_00741740(int arg1)
 }
 
 #pragma code_seg(".text$00741750")
-undefined1  FUN_00741750()
+undefined1  GetPlumbingInfoDisplayState_00741750()
 {
   return DAT_00b4bc5c;
 }
@@ -169,7 +169,7 @@ float10 __fastcall FUN_00741760(int arg1)
 }
 
 #pragma code_seg(".text$007417D0")
-void __fastcall FUN_007417d0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4)
+void __fastcall GetVertexNormal_007417D0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4)
 {
   int i1;
   int i2;
@@ -185,7 +185,7 @@ void __fastcall FUN_007417d0(int arg1, int _edx, uint arg2, uint arg3, undefined
 }
 
 #pragma code_seg(".text$00741810")
-int __fastcall FUN_00741810(int arg1)
+int __fastcall GetView_00741810(int arg1)
 {
   if (*(int *)(arg1 + 0xe8) != 0) {
     return *(int *)(arg1 + 0xe8) + 0xc;
@@ -194,7 +194,7 @@ int __fastcall FUN_00741810(int arg1)
 }
 
 #pragma code_seg(".text$007420B0")
-void __fastcall FUN_007420b0(int arg1)
+void __fastcall StartAccumulatingTextureUpdates_007420B0(int arg1)
 {
   if (*(char *)(arg1 + 0xc0) == '\0') {
     *(undefined4 *)(arg1 + 200) = 0x7fffffff;

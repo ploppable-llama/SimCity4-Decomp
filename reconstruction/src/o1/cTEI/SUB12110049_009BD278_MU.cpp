@@ -655,11 +655,11 @@ struct cSlowB_009BD278
 };
 struct cSubSB_009BD278 : SV_009BD278, cSlowB_009BD278
 {
-	bool BD278(IfObjP_009BD278 *obj, cRZRect *r);
-	bool BD2F9(IfObjP_009BD278 *obj, cRZRect *r);
+	bool SetScrollBarImageVertical(IfObjP_009BD278 *obj, cRZRect *r);
+	bool SetScrollBarImageHorizontal(IfObjP_009BD278 *obj, cRZRect *r);
 };
 #pragma code_seg(".text$009BD278")
-bool cSubSB_009BD278::BD278(IfObjP_009BD278 *obj, cRZRect *r)
+bool cSubSB_009BD278::SetScrollBarImageVertical(IfObjP_009BD278 *obj, cRZRect *r)
 {
 	if (obj)
 		obj->AddRef();
@@ -682,7 +682,7 @@ bool cSubSB_009BD278::BD278(IfObjP_009BD278 *obj, cRZRect *r)
 }
 
 #pragma code_seg(".text$009BD2F9")
-bool cSubSB_009BD278::BD2F9(IfObjP_009BD278 *obj, cRZRect *r)
+bool cSubSB_009BD278::SetScrollBarImageHorizontal(IfObjP_009BD278 *obj, cRZRect *r)
 {
 	if (obj)
 		obj->AddRef();

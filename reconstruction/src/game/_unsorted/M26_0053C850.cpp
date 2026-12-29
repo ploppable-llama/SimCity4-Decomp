@@ -41,10 +41,10 @@ void  FUN_0053ce00(int *arg1);
 undefined4 __fastcall FUN_0053ce20(int arg1);
 int FUN_0053cec0(...);
 undefined4 __fastcall FUN_0053cf60(undefined4 arg1, int _edx, byte arg2);
-undefined4 __fastcall FUN_0053cfa0(int *arg1, int _edx, int arg2, int *arg3);
+undefined4 __fastcall QueryInterface_0053CFA0(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall GetPath_0053CFF0(int *arg1, int _edx, int arg2, byte arg3, byte arg4, byte arg5, undefined4 arg6);
-int FUN_004fa7d0(...);
-int FUN_004fa830(...);
+int HandleEnterState_004FA7D0(...);
+int HandleExitState_004FA830(...);
 int FUN_004fac60(...);
 int FUN_004fb0b0(...);
 int FUN_004fb180(...);
@@ -129,7 +129,7 @@ void  FUN_0053cb30(int *arg1);
 void __fastcall FUN_0053cb80(int arg1);
 void  FUN_0053ce00(int *arg1);
 undefined4 __fastcall FUN_0053ce20(int arg1);
-undefined4 __fastcall FUN_0053cfa0(int *arg1, int _edx, int arg2, int *arg3);
+undefined4 __fastcall QueryInterface_0053CFA0(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall GetPath_0053CFF0(int *arg1, int _edx, int arg2, byte arg3, byte arg4, byte arg5, undefined4 arg6);
 
 #pragma code_seg(".text$0053C850")

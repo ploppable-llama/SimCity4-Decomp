@@ -120,7 +120,7 @@ public:
 class cSC4ValueEditor_00688370
 {
 public:
-	virtual void Apply(cISC4ValueSink_00688370 *sink);
+	virtual void GetValue(cISC4ValueSink_00688370 *sink);
 };
 long __cdecl atol(const char *s);
 __int64 __cdecl RZStringToInt64_00688370(const char *s);   // 0x0090FC6F
@@ -130,11 +130,11 @@ void __cdecl FreeArray_00688370(void *p);                  // 0x005E5620
 class cSC4ValueDialog_00688370 : public cSC4WinBase_00688370, public cSC4ValueEditor_00688370
 {
 public:
-	virtual void Apply(cISC4ValueSink_00688370 *sink);
+	virtual void GetValue(cISC4ValueSink_00688370 *sink);
 	cISC4Value_00688370 mValue;
 };
 #pragma code_seg(".text$00688370")
-void cSC4ValueDialog_00688370::Apply(cISC4ValueSink_00688370 *sink)
+void cSC4ValueDialog_00688370::GetValue(cISC4ValueSink_00688370 *sink)
 {
 	cISC4StringSource_00688370 *src;
 	cRZStr_00688370 text;

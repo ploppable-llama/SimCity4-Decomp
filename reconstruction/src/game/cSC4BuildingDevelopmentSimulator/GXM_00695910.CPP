@@ -11,11 +11,11 @@ struct cOwner_00695910
     uint8_t pad0[0x70];
     cIView_00695910 *view; // +0x70
 
-    int method();
+    int GetTotalConstructionResources();
 };
 
 #pragma code_seg(".text$00695910")
-int cOwner_00695910::method()
+int cOwner_00695910::GetTotalConstructionResources()
 {
     return (int)view->GetDouble();
 }

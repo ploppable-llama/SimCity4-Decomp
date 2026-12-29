@@ -40,10 +40,10 @@ struct S_006CB760_006CB760 {
   Grid_006CB760_006CB760 *grid;
   char pad_u2[8];
   Mgr_006CB760_006CB760 *mgr;
-  bool F(Lot_006CB760_006CB760 *lot, unsigned idx, Occ_006CB760_006CB760 *&out);
+  bool GetLotConfigurationObjectOccupant(Lot_006CB760_006CB760 *lot, unsigned idx, Occ_006CB760_006CB760 *&out);
 };
 #pragma code_seg(".text$006CB760")
-bool S_006CB760_006CB760::F(Lot_006CB760_006CB760 *lot, unsigned idx, Occ_006CB760_006CB760 *&out)
+bool S_006CB760_006CB760::GetLotConfigurationObjectOccupant(Lot_006CB760_006CB760 *lot, unsigned idx, Occ_006CB760_006CB760 *&out)
 {
   out = 0;
   if (!lot)

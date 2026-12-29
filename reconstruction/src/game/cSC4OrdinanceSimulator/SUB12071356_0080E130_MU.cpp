@@ -8,9 +8,9 @@ struct G220_Nv_0080E130_0080E130 : cIGZUnknown { virtual void c3_0080E130(); vir
 typedef std::map<unsigned, cRZAutoRefCount<G220_Nv_0080E130_0080E130> > M_0080E130_0080E130;
 struct G220_T_0080E130_0080E130 { virtual void d0_0080E130(); virtual void d1_0080E130(); virtual void d2_0080E130(); virtual void d3_0080E130(); virtual void d4_0080E130(); virtual void d5_0080E130(); virtual void d6_0080E130(); virtual void d7_0080E130(); virtual void d8_0080E130(); virtual void d9_0080E130();  virtual void Rem_0080E130(unsigned a, int z); virtual void e11_0080E130(); virtual void e12_0080E130();  virtual void Add(unsigned a, int z);
     char pad_0x4[0x30 - 4]; M_0080E130_0080E130 map;
-    bool F(G220_Ob_0080E130_0080E130 *o); };
+    bool RemoveOrdinance(G220_Ob_0080E130_0080E130 *o); };
 #pragma code_seg(".text$0080E130")
-bool G220_T_0080E130_0080E130::F(G220_Ob_0080E130_0080E130 *o)
+bool G220_T_0080E130_0080E130::RemoveOrdinance(G220_Ob_0080E130_0080E130 *o)
 {
     if (o) {
         unsigned k = o->Key();

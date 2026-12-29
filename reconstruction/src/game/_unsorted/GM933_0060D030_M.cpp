@@ -68,7 +68,7 @@ undefined4 __fastcall FUN_0060ce80(int arg1);
 void __fastcall FUN_0060ce90(undefined1 *arg1);
 uint __fastcall FUN_0060cee0(char *arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 int *  CreateProp_0060CF80(int *arg1, int arg2, int arg3);
-int __stdcall FUN_0060d030(int arg1, int arg2);
+int __stdcall GetZoneTypeForNetwork_0060D030(int arg1, int arg2);
 int FUN_0060d130(...);
 int FUN_0060d170(...);
 int __fastcall FUN_0060d1b0(int arg1, int _edx, ushort *arg2);
@@ -101,19 +101,19 @@ int FUN_006100d0(...);
 int FUN_006104d0(...);
 int FUN_00610500(...);
 undefined4  FUN_00610530();
-void  FUN_00610540(undefined4 arg1);
-void  FUN_00610550(undefined4 arg1, undefined4 arg2, undefined4 arg3);
+void  IsOccupantSubwayStation_00610540(undefined4 arg1);
+void  FindPipeOccupant_00610550(undefined4 arg1, undefined4 arg2, undefined4 arg3);
 void  FindPipeConnectionOccupant_00610570(undefined4 arg1, undefined4 arg2, undefined4 arg3);
 int FUN_00610590(...);
 int FUN_006105c0(...);
-undefined4 __fastcall FUN_00610750(int *arg1, int _edx, uint arg2, int *arg3);
+undefined4 __fastcall QueryInterface_00610750(int *arg1, int _edx, uint arg2, int *arg3);
 int __fastcall FUN_006107d0(int *arg1);
 int FUN_006107f0(...);
 undefined4 * __fastcall FUN_00610800(undefined4 *arg1);
 int FUN_00610830(...);
 void  FUN_00610880(int *arg1, int *arg2, int *arg3);
 undefined4 __fastcall GetNetworkTool_006108D0(int arg1, int _edx, uint arg2, char arg3);
-void __fastcall FUN_00610ad0(int arg1, int _edx, uint arg2, byte *arg3);
+void __fastcall MapPreviewTexture_00610AD0(int arg1, int _edx, uint arg2, byte *arg3);
 uint __fastcall FUN_00610b40(int arg1, int _edx, uint arg2);
 void __fastcall FUN_00610b80(int arg1);
 int FUN_00610bb0(...);
@@ -135,11 +135,11 @@ void  FUN_00611d00(undefined4 *arg1, int arg2, undefined4 arg3);
 int FUN_00611eb0(...);
 int FUN_00612000(...);
 int FUN_00612110(...);
-int FUN_006122b0(...);
-int FUN_00612480(...);
+int RegisterConstructionCrew_006122B0(...);
+int AddToRetrofitList_00612480(...);
 int FUN_00612590(...);
 void __fastcall FUN_00612610(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-undefined4  FUN_00612780(int *arg1, int *arg2, int arg3, int *arg4);
+undefined4  GetAllIntersectionPieces_00612780(int *arg1, int *arg2, int arg3, int *arg4);
 int FUN_00612e00(...);
 int FUN_00612eb0(...);
 int FUN_00612f70(...);
@@ -233,7 +233,7 @@ struct S60D { virtual int vfn_0x0(); virtual int vfn_0x4(); virtual int vfn_0x8(
  virtual int vfn_0xcc(); virtual int vfn_0xd0(); virtual int vfn_0xd4(); virtual int vfn_0xd8(); virtual int vfn_0xdc(); virtual int vfn_0xe0(); virtual int vfn_0xe4(); virtual int vfn_0xe8(); virtual int vfn_0xec(); virtual int vfn_0xf0(); virtual int vfn_0xf4(); virtual int vfn_0xf8(); virtual int vfn_0xfc(); virtual int vfn_0x100(); virtual int vfn_0x104(); virtual int vfn_0x108(); virtual int vfn_0x10c(); virtual int vfn_0x110(); virtual int vfn_0x114(); virtual int vfn_0x118(); virtual int vfn_0x11c(); virtual int vfn_0x120(); virtual int vfn_0x124(); virtual int vfn_0x128(); virtual int vfn_0x12c();
  virtual int vfn_0x130(); virtual int vfn_0x134(); virtual int vfn_0x138(); virtual int vfn_0x13c(); virtual int vfn_0x140(); virtual int vfn_0x144(); virtual int vfn_0x148(); virtual int vfn_0x14c(); virtual int vfn_0x150(); virtual int vfn_0x154(); virtual int vfn_0x158(); virtual int vfn_0x15c(); virtual int vfn_0x160(); virtual int vfn_0x164(); virtual int vfn_0x168(); virtual int vfn_0x16c(); virtual int vfn_0x170(); virtual int vfn_0x174(); virtual int vfn_0x178(); };
 #pragma code_seg(".text$0060D030")
-int __stdcall FUN_0060d030(int arg1, int arg2)
+int __stdcall GetZoneTypeForNetwork_0060D030(int arg1, int arg2)
 {
     char c1;
     bool b2;

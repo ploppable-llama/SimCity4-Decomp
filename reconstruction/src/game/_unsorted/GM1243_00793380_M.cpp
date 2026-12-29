@@ -268,7 +268,7 @@ void __fastcall FUN_0078ff40(int *arg1);
 void __fastcall FUN_00791360(undefined4 *arg1);
 undefined4 __fastcall FUN_007913a0(int arg1);
 undefined4 __fastcall ShowDialog_00791490(int arg1, int _edx, int arg2);
-undefined4 __fastcall FUN_00793080(int *arg1, int _edx, int arg2, int *arg3);
+undefined4 __fastcall QueryInterface_00793080(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_00793150(int arg1);
 undefined4 * __fastcall FUN_007932b0(undefined4 *arg1);
 void __fastcall FUN_00793380(undefined4 *arg1);

@@ -39,10 +39,10 @@ struct cSC4View3DWin_007E6A00_007E6A00 {
     int scrollZ;                 // +0x350
     bool scrolling;              // +0x354
     bool CaptureMouse();
-    bool OnMouseDownR(int x, int z, unsigned flags);
+    bool GZOnMouseDownR(int x, int z, unsigned flags);
 };
 #pragma code_seg(".text$007E6A00")
-bool cSC4View3DWin_007E6A00_007E6A00::OnMouseDownR(int x, int z, unsigned flags)
+bool cSC4View3DWin_007E6A00_007E6A00::GZOnMouseDownR(int x, int z, unsigned flags)
 {
     flags110 = flags;
     CaptureMouse();

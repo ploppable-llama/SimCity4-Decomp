@@ -9,12 +9,12 @@ undefined4 __fastcall FUN_006dc9c0(undefined4 arg1, int _edx, byte arg2);
 void __fastcall FUN_006df540(int arg1);
 int FUN_006df570(...);
 undefined4  FUN_006df750();
-int FUN_006df770(...);
+int GetDispatchesAtStation_006DF770(...);
 int FUN_006df9c0(...);
 undefined4  GetDispatchAutomataProperties_006DFAC0(undefined4 arg1, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
 int __fastcall FUN_006dfaf0(int *arg1);
 int __fastcall GetMaxPossibleDispatchCount_006DFB20(int *arg1);
-int * __fastcall FUN_006dfb60(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4);
+int * __fastcall DispatchFromNearestStation_006DFB60(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4);
 unsigned  FUN_006dfc30();
 void  FUN_006dfc40();
 int FUN_006dfc50(...);
@@ -31,7 +31,7 @@ undefined1 __fastcall FUN_006e0120(int arg1);
 undefined4 __fastcall FUN_006e0130(int arg1);
 int __fastcall FUN_006e0140(int arg1);
 int FUN_006e0180(...);
-int FUN_006e01a0(...);
+int GetJails_006E01A0(...);
 float10 __fastcall FUN_006e0200(int arg1);
 bool  FUN_006e0210(int arg1);
 int FUN_00411870(...);
@@ -42,7 +42,7 @@ int FUN_005d76a0(...);
 int FUN_005e55e0(...);
 int FUN_005e5620(...);
 int FUN_005fd480(...);
-int FUN_006ac550(...);
+int QueryInterface_006AC550(...);
 int FUN_006ac860(...);
 int FUN_006dc3d0(...);
 int FUN_006dc730(...);
@@ -93,10 +93,10 @@ struct gm1276_Sim_6DFB60 {
     virtual void Dispatch(gm1276_St_6DFB60 *s, int *out);
     char pad_0x4[0x1c - 4];
     gm1276_N_6DFB60 *list;
-    gm1276_St_6DFB60 *DispatchNearest(float x, float z, int *out);
+    gm1276_St_6DFB60 *DispatchFromNearestStation(float x, float z, int *out);
 };
 #pragma code_seg(".text$006DFB60")
-gm1276_St_6DFB60 *gm1276_Sim_6DFB60::DispatchNearest(float x, float z, int *out)
+gm1276_St_6DFB60 *gm1276_Sim_6DFB60::DispatchFromNearestStation(float x, float z, int *out)
 {
     gm1276_V2_6DFB60 pos;
     pos.x = x;

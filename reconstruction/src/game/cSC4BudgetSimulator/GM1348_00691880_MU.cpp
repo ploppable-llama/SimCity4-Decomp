@@ -11,10 +11,10 @@ struct G170L_B_00691880 {
   virtual void v40_00691880(); virtual void v41_00691880(); virtual void v42_00691880(); virtual void v43_00691880(); virtual void v44_00691880(); virtual void v45_00691880(); virtual void v46_00691880(); virtual void v47_00691880();
   virtual void v48_00691880(); virtual void v49_00691880();
   virtual bool Get(int id, G170L_V_00691880 *out);
-  bool F00691880(int key, int id, G170L_E_00691880 *out);
+  bool GetBudgetItemForPurpose(int key, int id, G170L_E_00691880 *out);
 };
 #pragma code_seg(".text$00691880")
-bool G170L_B_00691880::F00691880(int key, int id, G170L_E_00691880 *out)
+bool G170L_B_00691880::GetBudgetItemForPurpose(int key, int id, G170L_E_00691880 *out)
 {
   G170L_V_00691880 v;
   v.b = 0; v.e = 0; v.c = 0;

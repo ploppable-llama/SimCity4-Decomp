@@ -17,13 +17,13 @@ struct G334O_007E63F0 {
 };
 struct G334S_007E63F0 { virtual void s0_007E63F0(); virtual void s1(); virtual void s2(); virtual void M0c(G334O_007E63F0 *o); };
 extern G334S_007E63F0 *DAT_00b43ccc_007E63F0;
-struct G334T_007E63F0 {
+struct cSC4View3DWin_007E63F0 {
     char pad_0xad[0x320];
     G334R_007E63F0 *f320;
     bool SetCurrentViewFilterInfo(G334AR_007E63F0 *out);
 };
 #pragma code_seg(".text$007E63F0")
-bool G334T_007E63F0::SetCurrentViewFilterInfo(G334AR_007E63F0 *out)
+bool cSC4View3DWin_007E63F0::SetCurrentViewFilterInfo(G334AR_007E63F0 *out)
 {
     G334AR_007E63F0 saved(f320);
     G334S_007E63F0 *s = DAT_00b43ccc_007E63F0;

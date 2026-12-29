@@ -330,7 +330,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 int *  FUN_0057cf90(undefined4 *arg1);
 int  FUN_0057d000(...);
-undefined4 __fastcall FUN_0057d040(int arg1);
+undefined4 __fastcall AttemptDisasterStart_0057D040(int arg1);
 undefined4 __fastcall FUN_0057d200(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall UpdatePhase_0057D390(int arg1);
 undefined4 __fastcall FUN_0057d420(uint arg1);
@@ -363,8 +363,8 @@ undefined4 * __fastcall FUN_0057f030(undefined4 *arg1, int _edx, byte arg2);
 undefined4 __fastcall FUN_0057f090(int arg1, int _edx, int arg2, int arg3, int arg4);
 undefined4 __fastcall FUN_0057f180(int arg1, int _edx, undefined4 arg2);
 int __fastcall FUN_0057f1d0(int arg1);
-undefined4  FUN_0057f220(undefined4 arg1, undefined4 arg2);
-undefined4  FUN_0057f260(int *arg1);
+undefined4  AttemptDisasterStart_0057F220(undefined4 arg1, undefined4 arg2);
+undefined4  OnStandardMessage_0057F260(int *arg1);
 uint FUN_0043fe10(...);
 uint FUN_00440850(...);
 uint FUN_00497520(...);

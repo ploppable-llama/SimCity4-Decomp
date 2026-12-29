@@ -1,7 +1,7 @@
 struct G24V { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
  virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
  virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual float v15(); };
-struct G24PF { int a, b, c; G24V *p; char pad_0xad[0x50]; float scale; float Get(); };
+struct G24PF { int a, b, c; G24V *p; char pad_0xad[0x50]; float scale; float GetTripLengthScaledForDisplay(); };
 #pragma code_seg(".text$006D6030")
-float G24PF::Get() { return p->v15() * scale; }
+float G24PF::GetTripLengthScaledForDisplay() { return p->v15() * scale; }
 #pragma code_seg()

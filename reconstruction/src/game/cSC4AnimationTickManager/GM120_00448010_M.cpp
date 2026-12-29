@@ -1,19 +1,19 @@
 #define D8(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d(); virtual void n##e(); virtual void n##f(); virtual void n##g(); virtual void n##h();
-struct G120_00448010;
+struct cSC4AnimationTickManager_00448010;
 struct G120Q_00448010 {
     virtual void q0(); virtual void AddRef(); virtual void q2(); virtual void q3(); virtual void q4();
     virtual void Set(unsigned id);
     virtual void q6(); virtual void q7(); virtual void q8(); virtual void q9(); virtual void q10(); virtual void q11();
-    virtual void X(G120_00448010 *t);
+    virtual void X(cSC4AnimationTickManager_00448010 *t);
     D8(a) D8(b) virtual void z0(); virtual void z1(); virtual void z2(); virtual void z3();
-    virtual void Y(G120_00448010 *t);
+    virtual void Y(cSC4AnimationTickManager_00448010 *t);
     G120Q_00448010 *Ctor_009134D6();
 };
 struct G120S_00448010 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void A(void *p); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void B(void *p); };
 struct G120T_00448010 { void Init_0089058F(); };
 void *__cdecl G120_New_009133DA(unsigned);
 G120S_00448010 *__cdecl G120_GetSrv_008793EC();
-struct G120_00448010 {
+struct cSC4AnimationTickManager_00448010 {
     char pad_0xad[0xc];
     char f0c[0x2c - 0xc];
     bool f2c;
@@ -28,7 +28,7 @@ struct G120_00448010 {
     bool Init();
 };
 #pragma code_seg(".text$00448010")
-bool G120_00448010::Init()
+bool cSC4AnimationTickManager_00448010::Init()
 {
     if (!f2c) {
         f2c = true;

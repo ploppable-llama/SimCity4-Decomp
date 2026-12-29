@@ -15,9 +15,9 @@ struct O_6A19 { V4 V4 V4 V1 V1 V1 virtual void F15(P_6A19*); };
 struct I_6A19 { O_6A19* o; int m4; char pad_0x8[0x1c - 8]; V3_6A19 pos; char m28; };
 struct G_6A19 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void F95(float, float, int*, int*); };
 extern G_6A19* DAT_00b43cec;
-struct T_6A19 { char p[0x70]; I_6A19** vb; I_6A19** ve; bool GetCrimeIncidentArray(EA_6A19* out); };
+struct cSC4CrimeSimulator_006A1960 { char p[0x70]; I_6A19** vb; I_6A19** ve; bool GetCrimeIncidentArray(EA_6A19* out); };
 #pragma code_seg(".text$006A1960")
-bool T_6A19::GetCrimeIncidentArray(EA_6A19* out)
+bool cSC4CrimeSimulator_006A1960::GetCrimeIncidentArray(EA_6A19* out)
 {
     G_6A19* g = DAT_00b43cec;
     int n = ve - vb;

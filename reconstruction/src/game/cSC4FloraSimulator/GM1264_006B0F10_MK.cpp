@@ -25,9 +25,9 @@ __forceinline G236N_006B0F10* G1264inc_006B0F10(G236N_006B0F10* n)
     }
     return n;
 }
-struct G1264C_006B0F10 { void GetAllFloraFamilyTypes(std::vector<unsigned long>* v); };
+struct cSC4FloraSimulator_006B0F10 { void GetAllFloraFamilyTypes(std::vector<unsigned long>* v); };
 #pragma code_seg(".text$006B0F10")
-void G1264C_006B0F10::GetAllFloraFamilyTypes(std::vector<unsigned long>* v)
+void cSC4FloraSimulator_006B0F10::GetAllFloraFamilyTypes(std::vector<unsigned long>* v)
 {
     v->clear();
     G236N_006B0F10* n = DAT_00b4905c->left;

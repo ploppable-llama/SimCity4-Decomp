@@ -948,7 +948,7 @@ class cQW_009D74F5 : public cGZWin
 public:
 	bool InitQ_009D74F5();                          // 0x009D6CF6
 	bool LayoutQ_009D74F5();                        // 0x009D7459
-	bool OnClickQ(int32_t x, int32_t y, uint32_t flags);   // 0x009D74F5
+	bool GZOnMouseDownL_009D74F5(int32_t x, int32_t y, uint32_t flags);   // 0x009D74F5
 	std::list<cTabEntryP_009D74F5> texts;           // +0xD8
 	std::list<cChildQ_009D74F5 *> objs;             // +0xDC
 	cIGZSizedT_009D74F5 *objE0;                     // +0xE0
@@ -976,7 +976,7 @@ public:
 
 
 #pragma code_seg(".text$009D74F5")
-bool cQW_009D74F5::OnClickQ(int32_t x, int32_t y, uint32_t flags)
+bool cQW_009D74F5::GZOnMouseDownL_009D74F5(int32_t x, int32_t y, uint32_t flags)
 {
 	int32_t n = 0;
 	if (y < (int32_t)(height - 4) * count + 4)

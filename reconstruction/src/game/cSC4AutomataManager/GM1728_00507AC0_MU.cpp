@@ -4,7 +4,7 @@ extern float DAT_00b21ba4_00507AC0;
 #pragma code_seg(".text$00507AC0")
 struct G89N_G_00507AC0 { void F007f7e50(G89N_V_00507AC0 *); };
 extern G89N_G_00507AC0 *DAT_00b43dd8_00507AC0;
-void __stdcall F00507AC0_89N_00507AC0(G89N_O_00507AC0 *o)
+void __stdcall IsAutomatonOnscreen_00507AC0(G89N_O_00507AC0 *o)
 {
     G89N_V_00507AC0 v(DAT_00b21ba4_00507AC0, DAT_00b21ba4_00507AC0, DAT_00b21ba4_00507AC0);
     o->vfn_0x1c(&v);

@@ -1,10 +1,10 @@
 struct G200_006E3250 {
     char pad_0xad[0x170];
     long long cur;
-    void Add(int n);
+    void GarbagePutInLandfill(int n);
 };
 #pragma code_seg(".text$006E3250")
-void G200_006E3250::Add(int n)
+void G200_006E3250::GarbagePutInLandfill(int n)
 {
     if (n > 0) {
         if (cur + n < cur)

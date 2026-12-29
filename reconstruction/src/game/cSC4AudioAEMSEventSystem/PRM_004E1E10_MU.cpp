@@ -2,9 +2,9 @@
 struct K15_004E1E10 { int a; unsigned b; unsigned c; };
 struct Sys15_004E1E10 { char pad_0xad[0x26]; int* vb; int* ve; void StopAll(); bool Load(K15_004E1E10* k); };
 bool __cdecl FUN_005fd480_004E1E10(int a, int b, unsigned* v);
-struct Sub15_004E1E10 { void F(int a, int b); };
+struct Sub15_004E1E10 { void LoadSoundBank(int a, int b); };
 #pragma code_seg(".text$004E1E10")
-void Sub15_004E1E10::F(int a, int b)
+void Sub15_004E1E10::LoadSoundBank(int a, int b)
 {
     unsigned v = 0xebf44df7;
     FUN_005fd480_004E1E10(a, b, &v);

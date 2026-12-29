@@ -96,7 +96,7 @@ public:
 	virtual void v58();
 	virtual void v59();
 	virtual void PutChar(unsigned short c);
-	bool Close();                                              // 0x008982E1
+	bool Shutdown();                                              // 0x008982E1
 	bool ReadAll(WBuf *buf, uint32_t maxLen);                  // 0x00898C6B
 	bool ReadAt(uint8_t *dst, uint32_t a, uint32_t n);         // 0x00896DDD
 	void *Convert(const uint16_t *src, uint32_t len, const uint16_t **outPtr, uint32_t *outLen, int idx, bool clear);   // 0x00899BCA
@@ -120,7 +120,7 @@ public:
 
 #pragma code_seg(".text$008982E1")
 // MATCH 008982E1 close the font (names inferred): orig 107 B
-bool cFontX::Close()
+bool cFontX::Shutdown()
 {
 	if (openFlag)
 	{

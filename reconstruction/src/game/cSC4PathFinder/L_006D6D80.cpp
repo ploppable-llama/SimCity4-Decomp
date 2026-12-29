@@ -2,11 +2,11 @@
 
 struct cThing_006D6D80
 {
-    void Clear();
+    void ClearAllDestinationFlags();
 };
 
 #pragma code_seg(".text$006D6D80")
-void cThing_006D6D80::Clear()
+void cThing_006D6D80::ClearAllDestinationFlags()
 {
     *(uint8_t *)((char *)this + 0x84) = 0;
 }

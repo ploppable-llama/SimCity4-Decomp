@@ -353,7 +353,7 @@ int  FUN_00698970(undefined4 *arg1);
 int * __fastcall FUN_006989d0(int *arg1, int _edx, int *arg2);
 int * __fastcall FUN_00698a80(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_00698b30(undefined4 *arg1);
-int * __stdcall FUN_00698de0(int *arg1, int _edx, undefined4 *arg2);
+int * __stdcall AddNewBuildingOccupant_00698DE0(int *arg1, int _edx, undefined4 *arg2);
 uint  FUN_00698f50(undefined4 *arg1);
 uint  FUN_00698fc0(undefined4 *arg1);
 uint * __fastcall FUN_00699030(int *arg1, int _edx, uint *arg2);
@@ -365,7 +365,7 @@ void __fastcall FUN_00699890(int arg1);
 void __fastcall FUN_00699ea0(int arg1);
 void __fastcall FUN_00699f70(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_0069a000(undefined4 *arg1);
-bool __fastcall FUN_0069a210(int arg1);
+bool __fastcall Shutdown_0069A210(int arg1);
 void __fastcall FUN_0069a6e0(int *arg1, int _edx, int *arg2, uint *arg3);
 int * __fastcall FUN_0069a8f0(int *arg1, int _edx, int *arg2, int arg3, uint *arg4);
 void  FUN_0069ab00(...);
@@ -458,7 +458,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct T69 { void FUN_00695cd0(int); void FUN_00413e60(); char FUN_00695d90(int); void FUN_008eba60(); void FUN_00695d50(int); void FUN_006990b0(int); };
 #pragma code_seg(".text$0069A210")
-bool __fastcall FUN_0069a210(int arg1)
+bool __fastcall Shutdown_0069A210(int arg1)
 {
     int *pi1;
     int i2;

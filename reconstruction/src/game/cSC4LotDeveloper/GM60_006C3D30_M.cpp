@@ -4,7 +4,7 @@ virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); 
 virtual void v31(); virtual void v32(); virtual void v33();
 virtual void M(int a, int b, int c); };
 #pragma code_seg(".text$006C3D30")
-void __stdcall G60_006C3D30(G60_I_006C3D30 *o, int x)
+void __stdcall AbandonBuilding_006C3D30(G60_I_006C3D30 *o, int x)
 {
 	o->M(4, 0, x);
 }

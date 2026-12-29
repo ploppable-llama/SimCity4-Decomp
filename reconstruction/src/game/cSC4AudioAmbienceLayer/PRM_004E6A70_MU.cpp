@@ -41,7 +41,7 @@ void __fastcall FUN_004e6210_004E6A70(int arg1, int _edx, undefined1 arg2);
 undefined4 __fastcall FUN_004e6240_004E6A70(int arg1, int _edx, int arg2);
 int FUN_004e6280_004E6A70(...);
 void __fastcall FUN_004e6300_004E6A70(int *arg1);
-undefined4 __fastcall FUN_004e6840_004E6A70(int arg1, int _edx, int arg2);
+undefined4 __fastcall RemoveFreshnessScore_004E6840_004E6A70(int arg1, int _edx, int arg2);
 int FUN_004e69d0_004E6A70(...);
 /* WARNING: Removing unreachable block (ram,0x004e6b63) */ /* WARNING: Removing unreachable block (ram,0x004e6ae3) */ /* WARNING: Removing unreachable block (ram,0x004e6be9) */ void __fastcall FUN_004e6a70_004E6A70(int arg1);
 int FUN_004e6c10_004E6A70(...);

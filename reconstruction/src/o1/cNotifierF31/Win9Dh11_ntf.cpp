@@ -104,7 +104,7 @@ extern "C" void *H11GetSvc913C46();
 class cNotifierF31
 {
 public:
-	virtual bool Slot3(const cGZMessage *msg);   // 0x009D9EA8
+	virtual bool DoMessage(const cGZMessage *msg);   // 0x009D9EA8
 	bool Notify(uint32_t id, uint32_t a, uint32_t b);   // 0x009D9996
 	void *Helper9930();                                 // 0x009D9930
 	void CaseA9ABB(const cGZMessage *msg);              // 0x009D9ABB
@@ -139,7 +139,7 @@ bool cNotifierF31::Notify(uint32_t id, uint32_t a, uint32_t b)
 	return false;
 }
 #pragma code_seg(".text$009D9EA8")
-bool cNotifierF31::Slot3(const cGZMessage *msg)
+bool cNotifierF31::DoMessage(const cGZMessage *msg)
 {
 	switch (msg->id)
 	{

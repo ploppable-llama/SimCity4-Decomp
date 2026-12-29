@@ -7,10 +7,10 @@ struct G167D_566C60_00566C60 {
     char pad_0x4[0xb0-4];
     G167K_566C60_00566C60 *mb0;
     bool A(int a, int b); void B(int a);
-    bool F(int key, unsigned fl);
+    bool OnKeyDown(int key, unsigned fl);
 };
 #pragma code_seg(".text$00566C60")
-bool G167D_566C60_00566C60::F(int key, unsigned fl)
+bool G167D_566C60_00566C60::OnKeyDown(int key, unsigned fl)
 {
     if (fl & 0x40000000) return true;
     if (key == 0x1b) { Esc(); return true; }

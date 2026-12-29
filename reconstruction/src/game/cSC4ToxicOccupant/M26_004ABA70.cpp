@@ -4,18 +4,18 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 void  FUN_004a9f60(undefined4 arg1, double arg2);
-void  FUN_004a9fc0(undefined4 arg1, double arg2);
-void  FUN_004aa020(undefined4 arg1, double arg2);
+void  SetProduced_004A9FC0(undefined4 arg1, double arg2);
+void  SetDemanded_004AA020(undefined4 arg1, double arg2);
 void  FUN_004aa080(undefined4 arg1, double arg2);
-undefined1 __fastcall FUN_004aa0c0(int arg1);
+undefined1 __fastcall GetLocalDeals_004AA0C0(int arg1);
 undefined4 __fastcall FUN_004aa200(int *arg1);
 int * __fastcall FUN_004aa2e0(int *arg1, int _edx, int *arg2, int arg3, int *arg4);
 int FUN_004aa4f0(...);
 int FUN_004ab7f0(...);
-void __fastcall FUN_004aba70(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_004aba90(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_004abab0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_004abc60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall GetPosition_004ABA70(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall GetCitySize_004ABA90(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall SetCitySize_004ABAB0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall GetWorldPosition_004ABC60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall SetWorldPosition_004ABC80(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall GetWorldHemisphere_004ABCC0(int arg1);
 int FUN_004abf90(...);
@@ -24,7 +24,7 @@ int FUN_004ad9a0(...);
 bool  FUN_004ad9c0(int *arg1);
 void __fastcall FUN_004ad9e0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_004adaa0(int *arg1);
-void __fastcall FUN_004adae0(int arg1, int _edx, float *arg2, float *arg3);
+void __fastcall GetBoundingBox_004ADAE0(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall FUN_004adb30(int arg1, int _edx, undefined4 *arg2);
 bool __fastcall FUN_004adb50(int arg1, int _edx, int *arg2);
 int FUN_004adc20(...);
@@ -36,7 +36,7 @@ undefined4  FUN_004adf00(int *arg1);
 void __fastcall FUN_004adf50(int arg1);
 undefined1 __fastcall FUN_004ae030(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 bool  FUN_004ae090(int *arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined4 __fastcall FUN_004ae0c0(int *arg1, int _edx, int arg2, int arg3);
+undefined4 __fastcall SafeGetTileInfoAtCell_004AE0C0(int *arg1, int _edx, int arg2, int arg3);
 undefined4 __fastcall FUN_004ae140(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_004ae160(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_004ae190(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
@@ -98,24 +98,24 @@ extern undefined PTR_PTR_00a8fc6c;
 extern undefined PTR_s_toxic_disaster_fx_00a8fc57_1_00b09580;
 
 void  FUN_004a9f60(undefined4 arg1, double arg2);
-void  FUN_004a9fc0(undefined4 arg1, double arg2);
-void  FUN_004aa020(undefined4 arg1, double arg2);
+void  SetProduced_004A9FC0(undefined4 arg1, double arg2);
+void  SetDemanded_004AA020(undefined4 arg1, double arg2);
 void  FUN_004aa080(undefined4 arg1, double arg2);
-undefined1 __fastcall FUN_004aa0c0(int arg1);
+undefined1 __fastcall GetLocalDeals_004AA0C0(int arg1);
 undefined4 __fastcall FUN_004aa200(int *arg1);
 int * __fastcall FUN_004aa2e0(int *arg1, int _edx, int *arg2, int arg3, int *arg4);
 undefined4 __fastcall GetWorldHemisphere_004ABCC0(int arg1);
 bool  FUN_004ad9c0(int *arg1);
 void __fastcall FUN_004ad9e0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_004adaa0(int *arg1);
-void __fastcall FUN_004adae0(int arg1, int _edx, float *arg2, float *arg3);
+void __fastcall GetBoundingBox_004ADAE0(int arg1, int _edx, float *arg2, float *arg3);
 bool __fastcall FUN_004adb50(int arg1, int _edx, int *arg2);
 void __fastcall FUN_004adcf0(int arg1);
 undefined4  FUN_004adf00(int *arg1);
 void __fastcall FUN_004adf50(int arg1);
 undefined1 __fastcall FUN_004ae030(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 bool  FUN_004ae090(int *arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined4 __fastcall FUN_004ae0c0(int *arg1, int _edx, int arg2, int arg3);
+undefined4 __fastcall SafeGetTileInfoAtCell_004AE0C0(int *arg1, int _edx, int arg2, int arg3);
 undefined4 __fastcall FUN_004ae140(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_004ae160(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_004ae190(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
@@ -124,7 +124,7 @@ undefined4 __fastcall FUN_004ae350(int *arg1, int _edx, uint arg2, int *arg3);
 void  FUN_004ae3e0();
 
 #pragma code_seg(".text$004ABA70")
-void __fastcall FUN_004aba70(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetPosition_004ABA70(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x14);
   *arg3 = *(undefined4 *)(arg1 + 0x18);
@@ -132,7 +132,7 @@ void __fastcall FUN_004aba70(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 }
 
 #pragma code_seg(".text$004ABA90")
-void __fastcall FUN_004aba90(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetCitySize_004ABA90(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x1c);
   *arg3 = *(undefined4 *)(arg1 + 0x20);
@@ -140,7 +140,7 @@ void __fastcall FUN_004aba90(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 }
 
 #pragma code_seg(".text$004ABAB0")
-void __fastcall FUN_004abab0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetCitySize_004ABAB0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x1c) = arg2;
   *(undefined4 *)(arg1 + 0x20) = arg3;
@@ -148,7 +148,7 @@ void __fastcall FUN_004abab0(int arg1, int _edx, undefined4 arg2, undefined4 arg
 }
 
 #pragma code_seg(".text$004ABC60")
-void __fastcall FUN_004abc60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetWorldPosition_004ABC60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x148);
   *arg3 = *(undefined4 *)(arg1 + 0x14c);

@@ -102,9 +102,9 @@ struct K6D2_N_006D2870 { K6D2_N_006D2870* next; K6D2_N_006D2870* prev; void* v; 
 __forceinline K6D2_Al_006D2870* k6d2_getalloc_006D2870() { if (!k6d2_alloc_006D2870) { K6D2_SP_006D2870 sp; sp.p = 0; void* f = k6d2_sys_006D2870(); if (f) ((K6D2_Svc_006D2870*)f)->Get(0x3ae4bea3,0x3ae4beab,&sp.p); k6d2_alloc_006D2870 = sp.p; } return (K6D2_Al_006D2870*)k6d2_alloc_006D2870; }
 struct K6D2_L_006D2870 { K6D2_N_006D2870* h; __forceinline K6D2_L_006D2870() { h = 0; K6D2_N_006D2870* n = (K6D2_N_006D2870*)k6d2_getalloc_006D2870()->A(0xc); n->next = n; n->prev = n; h = n; } ~K6D2_L_006D2870(); K6D2_N_006D2870* Alloc(int, int); };
 struct K6D2_Ref_006D2870 { void* p; __forceinline K6D2_Ref_006D2870(void* o) { p = o; ((K6D2_O_006D2870*)o)->AddRef(); } __forceinline ~K6D2_Ref_006D2870() { ((K6D2_O_006D2870*)p)->Release(); } };
-struct K6D2_T_006D2870 { char pad_0xad[0x20]; K6D2_L_006D2870 l20; char pad_0x24[0x3c - 0x24]; char f3c, f3d; bool Fn(void* obj); };
+struct K6D2_T_006D2870 { char pad_0xad[0x20]; K6D2_L_006D2870 l20; char pad_0x24[0x3c - 0x24]; char f3c, f3d; bool AddDeal(void* obj); };
 #pragma code_seg(".text$006D2870")
-bool K6D2_T_006D2870::Fn(void* obj)
+bool K6D2_T_006D2870::AddDeal(void* obj)
 {
     K6D2_N_006D2870 *c_485;
     K6D2_N_006D2870 *c_340;

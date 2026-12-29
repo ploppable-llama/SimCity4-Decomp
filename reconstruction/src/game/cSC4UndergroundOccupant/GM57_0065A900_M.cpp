@@ -5,10 +5,10 @@ struct G57_0065A900 {
     char pad_0x4[0x260 - 4];
     char dirty;
     void F619ec0(int a);
-    void W0065A900(int a);
+    void SetNetworkFlag(int a);
 };
 #pragma code_seg(".text$0065A900")
-void G57_0065A900::W0065A900(int a)
+void G57_0065A900::SetNetworkFlag(int a)
 {
     unsigned old = Flags() & 0x30000;
     F619ec0(a);

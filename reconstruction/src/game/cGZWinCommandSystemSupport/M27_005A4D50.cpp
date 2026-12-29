@@ -41,7 +41,7 @@ void FUN_005a4df0(char *s);
 void __fastcall FUN_005a4e20(u32 *p);
 u32 FUN_005a5110();
 void __fastcall FUN_005a5150(int *t, int dummy, u32 p2);
-void FUN_005a6200(u32 *p);
+void DestroyParticle_005A6200(u32 *p);
 void __fastcall FUN_005a6220(u32 *a, int dummy, u32 *b);
 void __fastcall FUN_005a62b0(int t);
 

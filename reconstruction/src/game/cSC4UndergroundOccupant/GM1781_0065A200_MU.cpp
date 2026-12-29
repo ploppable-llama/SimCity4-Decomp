@@ -17,10 +17,10 @@ struct OccB_0065A200 {
     V4 V4 V4 V1 V1 V1 virtual int Count_0065A200(ObjB_0065A200*, int, int);
     char pad_0x4[0xfc - 4]; long ffc; char pad_0x100[0x23c - 0x100];
     int x, y; char pad_0x244[0x264 - 0x244]; W_prmw_0065A200<unsigned int> type;
-    unsigned Zip(char* out);
+    unsigned GetZipperPieceType(char* out);
 };
 #pragma code_seg(".text$0065A200")
-unsigned OccB_0065A200::Zip(char* out)
+unsigned OccB_0065A200::GetZipperPieceType(char* out)
 {
     if (type != 0xca16374f || ffc != 0x4b00)
         return 0;

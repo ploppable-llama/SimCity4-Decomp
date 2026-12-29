@@ -1092,9 +1092,9 @@ extern "C" int __stdcall select(int n, fd_set_008205E0 *r, fd_set_008205E0 *w, f
 extern "C" int __stdcall WSAGetLastError_008205E0(void);
 extern "C" int __stdcall ioctlsocket_008205E0(SOCKET_008205E0 s, long cmd, unsigned long *arg);
 struct Sock_008205E0 { char pad_u1[8]; SOCKET_008205E0 s; char pad_0xc[0x38]; int code; int native;
-  bool Avail(unsigned long *out, unsigned ms); };
+  bool GetWaitingDataSize(unsigned long *out, unsigned ms); };
 #pragma code_seg(".text$008205E0")
-bool Sock_008205E0::Avail(unsigned long *out, unsigned ms)
+bool Sock_008205E0::GetWaitingDataSize(unsigned long *out, unsigned ms)
 {
     if (ms) {
         timeval_008205E0 tv;
@@ -1843,10 +1843,10 @@ struct gm1273_Sock_00820540 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char pad[4]; unsigned sock; char pad2[0x44 - 12]; int code; int native;
-	bool F_00820540(void *addr, unsigned *s);
+	bool GetSocketAddress(void *addr, unsigned *s);
 };
 #pragma code_seg(".text$00820540")
-bool gm1273_Sock_00820540::F_00820540(void *addr, unsigned *s)
+bool gm1273_Sock_00820540::GetSocketAddress(void *addr, unsigned *s)
 {
 	int len = 0x10;
 	if (gm1273_getpeername_00823F3C_00820540(*s, addr, &len) != 0) {

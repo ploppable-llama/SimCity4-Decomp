@@ -29,13 +29,13 @@ class IQI { public: virtual bool QI(uint32_t, void **) = 0; virtual void AddRef(
 
 struct Obj
 {
-	bool fn990DF0(void *a);
-	void fn990E40();
+	bool Init(void *a);
+	void Shutdown();
 	void fn990EC0(uint32_t idx, uint32_t *o1, int *o2, uint32_t *o4, int *o3);
 };
 
 #pragma code_seg(".text$00990DF0")
-bool Obj::fn990DF0(void *a)
+bool Obj::Init(void *a)
 {
 	FLD(void *, 0x10) = a;
 	cImgSvcPtr s;
@@ -44,7 +44,7 @@ bool Obj::fn990DF0(void *a)
 }
 
 #pragma code_seg(".text$00990E40")
-void Obj::fn990E40()
+void Obj::Shutdown()
 {
 	cImgSvcPtr s;
 	if (s.p)

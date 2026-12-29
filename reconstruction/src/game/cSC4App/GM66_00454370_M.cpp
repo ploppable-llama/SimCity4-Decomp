@@ -10,10 +10,10 @@ struct G66N_0_00454370 {
     char pad_0x4[0x4c - 4];
     int f4c;
     void* f50;
-    bool F(int a);
+    bool RequestNewCity(int a);
 };
 #pragma code_seg(".text$00454370")
-bool G66N_0_00454370::F(int a) {
+bool G66N_0_00454370::RequestNewCity(int a) {
     if (f50) {
         Fn(1);
     }

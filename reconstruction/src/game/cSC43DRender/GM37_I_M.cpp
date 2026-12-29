@@ -10,8 +10,8 @@ struct G37M { char pad_0xad[0x10c]; int n; void F(); };
 void __stdcall G37Aux_7CD540(int);
 struct G37R { void Rec(int *); void F(); };
 struct G37Q { char pad_0xad[0x20]; int v; int P(); bool F(int *out); };
-struct G37F1 { char pad_0xad[0x38]; unsigned char f:1; unsigned char G(); };
-struct G37F2 { char pad_0xad[0x4c]; bool f; bool S(); };
+struct G37F1 { char pad_0xad[0x38]; unsigned char f:1; unsigned char GetVisitedThisCycle(); };
+struct G37F2 { char pad_0xad[0x4c]; bool f; bool BorrowRenderSystem(); };
 #pragma code_seg(".text$004405D0")
 int G37K1::F() { if (b == e) return 0; return *b; }
 #pragma code_seg(".text$005F8610")
@@ -23,7 +23,7 @@ void G37R::F() { Rec((int *)this + 2); Rec((int *)this + 1); Rec((int *)this); }
 #pragma code_seg(".text$0063E9D0")
 bool G37Q::F(int *out) { if (P() != 0x100) return false; *out = v; return true; }
 #pragma code_seg(".text$006D4730")
-unsigned char G37F1::G() { return f; }
+unsigned char G37F1::GetVisitedThisCycle() { return f; }
 #pragma code_seg(".text$007C2CD0")
-bool G37F2::S() { return f = true; }
+bool G37F2::BorrowRenderSystem() { return f = true; }
 #pragma code_seg()

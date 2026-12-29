@@ -16,7 +16,7 @@ struct G232Sv_006E2B50 {
     virtual void Set(unsigned id, int v);
 };
 extern G232Sv_006E2B50 *DAT_00b43dc0;
-struct G232_006E2B50 {
+struct cSC4PoliceSimulator_006E2B50 {
     char pad_0xad0[0x88];
     G232N_006E2B50 *head;
     char pad_0x8c[0xe0 - 0x8c];
@@ -25,7 +25,7 @@ struct G232_006E2B50 {
     void ProcessMonthlyCrimeStats();
 };
 #pragma code_seg(".text$006E2B50")
-void G232_006E2B50::ProcessMonthlyCrimeStats()
+void cSC4PoliceSimulator_006E2B50::ProcessMonthlyCrimeStats()
 {
     if (ec > 0)
     {

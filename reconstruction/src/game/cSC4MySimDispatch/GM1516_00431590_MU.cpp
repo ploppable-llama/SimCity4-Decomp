@@ -14,7 +14,7 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong_00431590; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10_00431590;
-void __fastcall FUN_0042dc90_00431590(int arg1);
+void __fastcall simulate_day_0042DC90_00431590(int arg1);
 void __fastcall FUN_0042ddf0_00431590(int arg1);
 bool  FUN_0042e460_00431590(int *arg1, undefined4 arg2, undefined4 arg3, int *arg4);
 undefined4 __fastcall FUN_0042e500_00431590(int arg1);

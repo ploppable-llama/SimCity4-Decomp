@@ -4,10 +4,10 @@ struct G130P_006E3070 {
     G130G_006E3070 *g;
     char pad_0x54[0x209 - 0x54];
     char dirty;
-    void Set_006E3070(unsigned x, unsigned y, int v);
+    void SetAirValue(unsigned x, unsigned y, int v);
 };
 #pragma code_seg(".text$006E3070")
-void G130P_006E3070::Set_006E3070(unsigned x, unsigned y, int v)
+void G130P_006E3070::SetAirValue(unsigned x, unsigned y, int v)
 {
     unsigned s = g->Shift();
     g->Set(x >> s, y >> s, v);

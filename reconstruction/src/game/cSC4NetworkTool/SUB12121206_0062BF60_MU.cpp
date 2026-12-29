@@ -14,7 +14,7 @@ struct cRZString : cIGZString {
 extern const char g_missingText_0062BF60[];
 bool __cdecl LoadLocaleString_0062BF60(cRZString* out, unsigned group, unsigned id, int flags);
 #pragma code_seg(".text$0062BF60")
-void __stdcall GetLocaleString_0062BF60(unsigned id, cRZString* out)
+void __stdcall GetFailureReasonString_0062BF60(unsigned id, cRZString* out)
 {
     out->s.clear();
     if (id == 0)

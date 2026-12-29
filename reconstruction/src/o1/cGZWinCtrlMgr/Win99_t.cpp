@@ -36,9 +36,9 @@ struct VS10p : Fill<10> { virtual bool s10(void *, int) = 0; };
 struct Obj
 {
 	void *SystemFont(uint32_t);
-	void *f997B70(uint32_t);
-	void *f997BC4(uint32_t);
-	void *f997BDF(uint32_t);
+	void *SystemBMP(uint32_t);
+	void *DefaultText(uint32_t);
+	void *GetFontMapping(uint32_t);
 	uint32_t f997B8B(uint32_t);
 	void f997CD4();
 	void f997D6B(uint32_t, uint8_t *, uint8_t *, uint8_t *);
@@ -59,7 +59,7 @@ void *Obj::SystemFont(uint32_t key)
 	return 0;
 }
 #pragma code_seg(".text$00997B70")
-void *Obj::f997B70(uint32_t key)
+void *Obj::SystemBMP(uint32_t key)
 {
 	Node *n = ((HT *)&FLD(char, 0x38))->find(&key);
 	if (n)
@@ -67,7 +67,7 @@ void *Obj::f997B70(uint32_t key)
 	return 0;
 }
 #pragma code_seg(".text$00997BC4")
-void *Obj::f997BC4(uint32_t key)
+void *Obj::DefaultText(uint32_t key)
 {
 	Node *n = ((HT *)&FLD(char, 0x4c))->find(&key);
 	if (n)
@@ -75,7 +75,7 @@ void *Obj::f997BC4(uint32_t key)
 	return 0;
 }
 #pragma code_seg(".text$00997BDF")
-void *Obj::f997BDF(uint32_t key)
+void *Obj::GetFontMapping(uint32_t key)
 {
 	Node *n = ((HT *)&FLD(char, 0x60))->find(&key);
 	if (n)

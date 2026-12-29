@@ -13,10 +13,10 @@ struct G199C_006C4590 {
 };
 struct G199L_006C4590 {
   char pad_0xad[0x1c]; G199C_006C4590 *f1c;
-  void F(G199A_006C4590 *a, float *r);
+  void GetOccupantCellCoverage(G199A_006C4590 *a, float *r);
 };
 #pragma code_seg(".text$006C4590")
-void G199L_006C4590::F(G199A_006C4590 *a, float *r)
+void G199L_006C4590::GetOccupantCellCoverage(G199A_006C4590 *a, float *r)
 {
   G199V_006C4590 p, q;
   a->Get(&p, &q);

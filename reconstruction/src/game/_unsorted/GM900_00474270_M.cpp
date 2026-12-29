@@ -3,9 +3,9 @@ struct U47 { virtual char QI(int, U47**); virtual void vfn_0x4(); virtual void R
 struct N47 { char p[0x14]; int val; };
 struct It47 { N47* n; };
 struct M47 { N47* head; void Find(It47*, U47**); };
-struct C47 { char p[0x24]; M47 m; int Get(U47* k); };
+struct C47 { char p[0x24]; M47 m; int GetEntryID(U47* k); };
 #pragma code_seg(".text$00474270")
-int C47::Get(U47* k)
+int C47::GetEntryID(U47* k)
 {
     {
         It47 it;

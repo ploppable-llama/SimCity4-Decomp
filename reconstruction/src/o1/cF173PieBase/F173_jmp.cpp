@@ -12,12 +12,12 @@ public:
 	virtual void S0();
 	bool ShutdownBase();   // 0x009B5990
 	void RefreshBase(cF173Canvas *c);   // 0x009B2431
-	bool ShutdownF();   // 0x009B621D
+	bool Shutdown();   // 0x009B621D
 	void RefreshF(cF173Canvas *c);   // 0x009B2935
 };
 
 #pragma code_seg(".text$009B621D")
-bool cF173PieBase::ShutdownF()
+bool cF173PieBase::Shutdown()
 {
 	return ShutdownBase();
 }

@@ -330,7 +330,7 @@ void __fastcall FUN_004fc6b0(int *arg1, int _edx, uint arg2, undefined4 arg3);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_004fc7b0(int arg1, int _edx, undefined4 arg2, int *arg3);
 void __fastcall FUN_004fc910(int *arg1);
 undefined4 * __fastcall FUN_004fcfe0(undefined4 *arg1);
-void __fastcall FUN_004fd2c0(int arg1);
+void __fastcall Shutdown_004FD2C0(int arg1);
 uint __fastcall FUN_004fd3c0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall HandleEnterState_004FD640(int arg1, int _edx, int arg2);
 undefined1 __fastcall FUN_004fd700(int arg1, int _edx, int arg2);
@@ -339,7 +339,7 @@ float10  FUN_004fd790(float *arg1, float *arg2);
 ushort __fastcall FUN_004fdcf0(int arg1, int _edx, float arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_004fe050(int arg1, int _edx, float *arg2, float *arg3, float *arg4, char *arg5, float arg6);
 void __fastcall FUN_004ff3f0(int *arg1);
-undefined1 __fastcall FUN_004ff6e0(int arg1, int _edx, int arg2, undefined4 arg3);
+undefined1 __fastcall HandlePlayerDriveCommand_004FF6E0(int arg1, int _edx, int arg2, undefined4 arg3);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10 __fastcall FUN_004ff840(int arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10 __fastcall FUN_004ffae0(int arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_004ffd80(int arg1);
@@ -349,8 +349,8 @@ uint FUN_00413fe0(...);
 uint FUN_0046fe60(...);
 uint FUN_00497520(...);
 uint FUN_00497a00(...);
-uint FUN_004fa7d0(...);
-uint FUN_004fa830(...);
+uint HandleEnterState_004FA7D0(...);
+uint HandleExitState_004FA830(...);
 uint FUN_004fa960(...);
 uint FUN_004fac60(...);
 uint Read_004FB080(...);
@@ -362,13 +362,13 @@ uint FUN_004fbd30(...);
 uint FUN_004fc8e0(...);
 uint FUN_004fcca0(...);
 uint FUN_004fe850(...);
-uint FUN_005056a0(...);
-uint FUN_00505940(...);
+uint HandlePlayerDriveCommand_005056A0(...);
+uint UpdateEffects_00505940(...);
 uint FUN_00506280(...);
 uint FUN_00508c50(...);
 uint FUN_0050feb0(...);
 uint FUN_005108e0(...);
-uint FUN_005110a0(...);
+uint Shutdown_005110A0(...);
 uint FUN_005125e0(...);
 uint FUN_00512780(...);
 uint FUN_0051ca60(...);
@@ -443,7 +443,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 int __fastcall thunk_FUN_0050ba50(int);
 #pragma code_seg(".text$004FD2C0")
-void __fastcall FUN_004fd2c0(int arg1)
+void __fastcall Shutdown_004FD2C0(int arg1)
 {
 
   int *pi1;

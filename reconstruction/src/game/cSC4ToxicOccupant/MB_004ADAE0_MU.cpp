@@ -4,18 +4,18 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10_004ADAE0;
 void  FUN_004a9f60_004ADAE0(undefined4 arg1, double arg2);
-void  FUN_004a9fc0_004ADAE0(undefined4 arg1, double arg2);
-void  FUN_004aa020_004ADAE0(undefined4 arg1, double arg2);
+void  SetProduced_004A9FC0_004ADAE0(undefined4 arg1, double arg2);
+void  SetDemanded_004AA020_004ADAE0(undefined4 arg1, double arg2);
 void  FUN_004aa080_004ADAE0(undefined4 arg1, double arg2);
-undefined1 __fastcall FUN_004aa0c0_004ADAE0(int arg1);
+undefined1 __fastcall GetLocalDeals_004AA0C0_004ADAE0(int arg1);
 undefined4 __fastcall FUN_004aa200_004ADAE0(int *arg1);
 int * __fastcall FUN_004aa2e0_004ADAE0(int *arg1, int _edx, int *arg2, int arg3, int *arg4);
 int FUN_004aa4f0_004ADAE0(...);
 int FUN_004ab7f0_004ADAE0(...);
-void __fastcall FUN_004aba70_004ADAE0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_004aba90_004ADAE0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_004abab0_004ADAE0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_004abc60_004ADAE0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall GetPosition_004ABA70_004ADAE0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall GetCitySize_004ABA90_004ADAE0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall SetCitySize_004ABAB0_004ADAE0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall GetWorldPosition_004ABC60_004ADAE0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall SetWorldPosition_004ABC80_004ADAE0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall GetWorldHemisphere_004ABCC0_004ADAE0(int arg1);
 int FUN_004abf90_004ADAE0(...);
@@ -24,7 +24,7 @@ int FUN_004ad9a0_004ADAE0(...);
 bool  FUN_004ad9c0_004ADAE0(int *arg1);
 void __fastcall FUN_004ad9e0_004ADAE0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_004adaa0_004ADAE0(int *arg1);
-void __fastcall FUN_004adae0_004ADAE0(int arg1, int _edx, float *arg2, float *arg3);
+void __fastcall GetBoundingBox_004ADAE0(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall FUN_004adb30_004ADAE0(int arg1, int _edx, undefined4 *arg2);
 bool __fastcall FUN_004adb50_004ADAE0(int arg1, int _edx, int *arg2);
 int FUN_004adc20_004ADAE0(...);
@@ -36,7 +36,7 @@ undefined4  FUN_004adf00_004ADAE0(int *arg1);
 void __fastcall FUN_004adf50_004ADAE0(int arg1);
 undefined1 __fastcall FUN_004ae030_004ADAE0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 bool  FUN_004ae090_004ADAE0(int *arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined4 __fastcall FUN_004ae0c0_004ADAE0(int *arg1, int _edx, int arg2, int arg3);
+undefined4 __fastcall SafeGetTileInfoAtCell_004AE0C0_004ADAE0(int *arg1, int _edx, int arg2, int arg3);
 undefined4 __fastcall FUN_004ae140_004ADAE0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_004ae160_004ADAE0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_004ae190_004ADAE0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
@@ -146,7 +146,7 @@ extern undefined PTR_s_toxic_disaster_fx_00a8fc57_1_00b09580_004ADAE0;
 
 
 #pragma code_seg(".text$004ADAE0")
-void __fastcall FUN_004adae0_004ADAE0(int arg1, int _edx, float *arg2, float *arg3)
+void __fastcall GetBoundingBox_004ADAE0(int arg1, int _edx, float *arg2, float *arg3)
 {
   *arg2 = *(float *)(arg1 + 0x4c) - 16.0f;
   arg2[1] = *(float *)(arg1 + 0x50);

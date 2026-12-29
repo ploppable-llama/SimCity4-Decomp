@@ -115,10 +115,10 @@ struct S525_00525DC0 {
     V16 V16 V4 virtual bool Init(P525_00525DC0* p, Q525_00525DC0* q, int f);
     char pad_0x4[0xa04 - 4];
     std::list<W525_00525DC0> lst;
-    bool Initiate(Occ525_00525DC0* o, P525_00525DC0* p);
+    bool InitiateSituationForOccupant(Occ525_00525DC0* o, P525_00525DC0* p);
 };
 #pragma code_seg(".text$00525DC0")
-bool S525_00525DC0::Initiate(Occ525_00525DC0* o, P525_00525DC0* p)
+bool S525_00525DC0::InitiateSituationForOccupant(Occ525_00525DC0* o, P525_00525DC0* p)
 {
     bool r = false;
     Q525_00525DC0* q = 0;

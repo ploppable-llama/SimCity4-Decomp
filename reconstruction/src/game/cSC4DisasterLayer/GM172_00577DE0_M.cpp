@@ -3,10 +3,10 @@ struct G172E_00577DE0 { int a; int b[3]; G172Rf_00577DE0* p; };
 G172E_00577DE0* FUN_00624070(G172E_00577DE0* f, G172E_00577DE0* l, G172E_00577DE0* d, char* t, int z);
 struct G172H_00577DE0 {
     char pad_0xad[0xc4]; G172E_00577DE0* b; G172E_00577DE0* e;
-    bool F(int a, G172Rf_00577DE0* p);
+    bool UnregisterDisasterLocationByOccupant(int a, G172Rf_00577DE0* p);
 };
 #pragma code_seg(".text$00577DE0")
-bool G172H_00577DE0::F(int a, G172Rf_00577DE0* p)
+bool G172H_00577DE0::UnregisterDisasterLocationByOccupant(int a, G172Rf_00577DE0* p)
 {
     bool r = false;
     for (int i = (int)(e - b) - 1; i >= 0; i--) {

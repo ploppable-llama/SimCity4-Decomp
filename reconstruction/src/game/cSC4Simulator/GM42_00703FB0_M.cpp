@@ -5,10 +5,10 @@ struct G42W {
     G42Slot slot[11];
     char pad_0xad2[0x1b0 - 0x114 - 11*12];
     G42Nd *cur[11];
-    bool F(int i);
+    bool RemoveAllAgents(int i);
 };
 #pragma code_seg(".text$00703FB0")
-bool G42W::F(int i)
+bool G42W::RemoveAllAgents(int i)
 {
     if (i < 11) {
         G42Slot *s = &slot[i];

@@ -36,10 +36,10 @@ struct S_004D8830_004D8830 {
     PendingString_004D8830 buf;
     void SetSel(int n);
     void Append(PendingString_004D8830 *b);
-    char F(unsigned char c);
+    char OnCharacter(unsigned char c);
 };
 #pragma code_seg(".text$004D8830")
-char S_004D8830_004D8830::F(unsigned char c)
+char S_004D8830_004D8830::OnCharacter(unsigned char c)
 {
     char f;
     int n;

@@ -12,11 +12,11 @@ struct G195T_00701F70 {
     char pad_0x48[0x60 - 0x48];
     char f60, f61;
     void Z_006E9120(unsigned k);
-    void Tick();
+    void DoMonthlyTick();
 };
 #define PP ((G195P_00701F70 *)((char *)this - 4))
 #pragma code_seg(".text$00701F70")
-void G195T_00701F70::Tick()
+void G195T_00701F70::DoMonthlyTick()
 {
     if (f61) PP->B_00701BB0();
     for (G195N_00701F70 *n = head->next; n != head; n = n->next)

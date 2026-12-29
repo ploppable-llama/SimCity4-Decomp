@@ -6,10 +6,10 @@ struct G156S_007BFA30 {
 struct G156T_007BFA30 {
     char pad_0xad[0xfc];
     G156S_007BFA30 s;
-    bool F(int key, int b);
+    bool GZOnKeyDown(int key, int b);
 };
 #pragma code_seg(".text$007BFA30")
-bool G156T_007BFA30::F(int key, int b)
+bool G156T_007BFA30::GZOnKeyDown(int key, int b)
 {
     if (key == 0x6b) {
         if (s.f4) s.A(2.0f);

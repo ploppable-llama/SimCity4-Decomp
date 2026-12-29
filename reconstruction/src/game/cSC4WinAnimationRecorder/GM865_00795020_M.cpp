@@ -16,9 +16,9 @@ struct S4 {
 };
 struct D4 { V4 virtual void Set(S4*); };
 struct Tmr4 { bool IsRunning(); };
-struct W4 { char pad_u1[0xdc]; D4* d; char pad_0xe0[0x1c4 - 0xe0]; int cnt; char pad_0x1c8[0x1f0 - 0x1c8]; Tmr4 t; void UpdateStatusText(); };
+struct cSC4WinAnimationRecorder_00795020 { char pad_u1[0xdc]; D4* d; char pad_0xe0[0x1c4 - 0xe0]; int cnt; char pad_0x1c8[0x1f0 - 0x1c8]; Tmr4 t; void UpdateStatusText(); };
 #pragma code_seg(".text$00795020")
-void W4::UpdateStatusText()
+void cSC4WinAnimationRecorder_00795020::UpdateStatusText()
 {
     if (t.IsRunning())
     {

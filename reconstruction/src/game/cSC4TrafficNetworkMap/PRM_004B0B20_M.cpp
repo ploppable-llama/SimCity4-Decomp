@@ -3,14 +3,14 @@ struct G198N_004B0B20 { G198O_004B0B20 *o; char pad[0x54 - 4]; G198N_004B0B20 *n
 struct G198Vec_004B0B20 { char pad[8]; G198O_004B0B20 **b; G198O_004B0B20 **e; };
 struct G198Out_004B0B20 { G198Vec_004B0B20 *v; int pad; };
 struct G198M_004B0B20 { void Find_006f1530(G198Out_004B0B20 *o, unsigned *key); };
-struct G198_004B0B20 {
+struct cSC4TrafficNetworkMap_004B0B20 {
      virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual G198N_004B0B20 *m38(unsigned a, unsigned b);
     char pad[0xa70 - 4];
     G198M_004B0B20 ma70;
     G198O_004B0B20 *FindNetworkTile(unsigned a0, unsigned a1, int a2, bool a3);
 };
 #pragma code_seg(".text$004B0B20")
-G198O_004B0B20 *G198_004B0B20::FindNetworkTile(unsigned a0, unsigned a1, int a2, bool a3)
+G198O_004B0B20 *cSC4TrafficNetworkMap_004B0B20::FindNetworkTile(unsigned a0, unsigned a1, int a2, bool a3)
 {
     G198N_004B0B20 *n = m38(a0, a1);
     while (n)

@@ -19,9 +19,9 @@ extern char DAT_00b21b94;
 extern float DAT_00b21ba4, DAT_00b21ba8, DAT_00b21bac, DAT_00b21bb0, DAT_00b21b90;
 struct V3 { float x, y, z; };
 extern V3 DAT_00b21bb4;
-struct AM { V64 virtual void Set64(float); void SetFollow(Follow* n); };
+struct AM { V64 virtual void Set64(float); void SetCameraFollow(Follow* n); };
 #pragma code_seg(".text$0050A930")
-void AM::SetFollow(Follow* n)
+void AM::SetCameraFollow(Follow* n)
 {
     Follow* old = DAT_00b21b8c;
     if (n == old)

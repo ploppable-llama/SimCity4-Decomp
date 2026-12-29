@@ -5,10 +5,10 @@ extern G198T_006F5A80 *DAT_00b43cf4;
 extern G198S_006F5A80 *DAT_00b43d04;
 struct G198_006F5A80 {
      virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual int m14();
-    bool F(float x, float z, bool *out);
+    bool CanDispatch(float x, float z, bool *out);
 };
 #pragma code_seg(".text$006F5A80")
-bool G198_006F5A80::F(float x, float z, bool *out)
+bool G198_006F5A80::CanDispatch(float x, float z, bool *out)
 {
     int n = m14();
     if (n > 0) {

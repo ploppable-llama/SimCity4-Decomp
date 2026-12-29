@@ -9,10 +9,10 @@ struct G202V_0055BE90 {
     char pad_0x4[0x40 - 4];
     int px; float py; int pz;
     void Base_0054D820();
-    void Handle();
+    void HandleNetworkOccupantRemoved();
 };
 #pragma code_seg(".text$0055BE90")
-void G202V_0055BE90::Handle()
+void G202V_0055BE90::HandleNetworkOccupantRemoved()
 {
     if (!Q(1) && Q(2) && DAT_00b43cec->Chk(px, pz)) {
         float a = DAT_00b43cf4->H1(px, pz);

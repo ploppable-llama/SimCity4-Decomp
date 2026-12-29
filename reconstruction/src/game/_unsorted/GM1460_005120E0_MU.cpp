@@ -41,7 +41,7 @@ int * __fastcall FUN_00513ff0_005120E0(int *arg1, int _edx, int *arg2);
 float10_005120E0 __fastcall FUN_00514c70_005120E0(int arg1);
 undefined4 __fastcall FUN_00514d10_005120E0(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_00514e30_005120E0(int *arg1);
-int FUN_00514f60_005120E0(...);
+int QueryInterface_00514F60_005120E0(...);
 float * __fastcall FUN_00514fc0_005120E0(float *arg1);
 float * __fastcall FUN_00515080_005120E0(float *arg1, int _edx, float arg2);
 int FUN_004089b0_005120E0(...);

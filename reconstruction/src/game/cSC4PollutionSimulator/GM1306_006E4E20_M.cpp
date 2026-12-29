@@ -304,7 +304,7 @@ uint FUN_006e5f20(...);
 uint FUN_006e63c0(...);
 uint FUN_006e6da0(...);
 uint Release_006E8F90(...);
-uint FUN_006e8fd0(...);
+uint QueryInterface_006E8FD0(...);
 uint FUN_006e9210(...);
 uint FUN_006e9620(...);
 uint FUN_006e96e0(...);

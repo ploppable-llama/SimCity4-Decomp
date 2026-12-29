@@ -7,11 +7,11 @@ struct cThing_00497770
     uint8_t pad1[8];
     uint32_t index;
 
-    uint32_t Get();
+    uint32_t GetActiveRegion();
 };
 
 #pragma code_seg(".text$00497770")
-uint32_t cThing_00497770::Get()
+uint32_t cThing_00497770::GetActiveRegion()
 {
     uint32_t idx = index;
     uint32_t *p = array;

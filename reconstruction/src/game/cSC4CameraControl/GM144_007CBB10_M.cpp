@@ -20,12 +20,12 @@ struct G144S_007CBB10 {
   virtual bool Ok();
 };
 void G144_wr_007CBB10(G144S_007CBB10 *s, void *p);
-struct G144_007CBB10 {
+struct cSC4CameraControl_007CBB10 {
     char pad_u1[0x44]; char blk[0x100-0x44]; int f100, f104, f108, f10c, f110, f114;
     bool Write(G144S_007CBB10 *s);
 };
 #pragma code_seg(".text$007CBB10")
-bool G144_007CBB10::Write(G144S_007CBB10 *s)
+bool cSC4CameraControl_007CBB10::Write(G144S_007CBB10 *s)
 {
     s->A(1);
     G144_wr_007CBB10(s, blk);

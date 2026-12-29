@@ -1,11 +1,11 @@
-struct P121_00610750 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); };
+struct P121_00610750 { virtual bool QueryInterface(unsigned id, void **out); virtual void AddRef(); };
 struct S121_00610750 { virtual void s0(); };
 struct T121_00610750 { virtual void s0(); };
 struct D121_00610750 : P121_00610750, S121_00610750, T121_00610750 {
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
 };
 #pragma code_seg(".text$00610750")
-bool D121_00610750::QI(unsigned id, void **out)
+bool D121_00610750::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 0xe4fda3d4:

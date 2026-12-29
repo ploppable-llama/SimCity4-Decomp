@@ -249,7 +249,7 @@ uint __fastcall FUN_0066f530(int *arg1, int _edx, int arg2);
 void  FUN_0066f620(int arg1);
 void  FUN_0066f6a0(int arg1);
 void  FUN_0066f6f0(int arg1);
-undefined1 __fastcall FUN_0066f740(int *arg1, int _edx, int arg2, int arg3);
+undefined1 __fastcall GZOnCommand_0066F740(int *arg1, int _edx, int arg2, int arg3);
 void  FUN_0066f8e0(undefined4 arg1, int arg2);
 void  FUN_0066fa50(undefined4 arg1, int arg2);
 void  FUN_0066fbc0(undefined4 arg1, int arg2);

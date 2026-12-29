@@ -2,10 +2,10 @@ struct G95O_004BB980 { virtual void d0_0(); virtual void d0_1(); virtual void d0
 struct G95_004BB980 {
     char pad_0xad0[0x1c]; G95O_004BB980 *o; char pad_0x20[0x31 - 0x20]; char f31; char pad_0x32[0x38 - 0x32]; int v; char pad_0xad3[4];
     __int64 t; char f48;
-    bool Up(int a, int b, int c);
+    bool OnMouseUpL(int a, int b, int c);
 };
 #pragma code_seg(".text$004BB980")
-bool G95_004BB980::Up(int a, int b, int c)
+bool G95_004BB980::OnMouseUpL(int a, int b, int c)
 {
     f31 = 0;
     if (t > 0) o->B(1);

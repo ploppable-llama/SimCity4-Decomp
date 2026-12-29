@@ -17,13 +17,13 @@ void __cdecl FUN_005fd4f0_006C4A20(PH_C4A_006C4A20 *, unsigned, void *);
 void __cdecl FUN_005fd480_006C4A20(PH_C4A_006C4A20 *, unsigned, void *);
 void __cdecl FUN_005fd390_006C4A20(PH_C4A_006C4A20 *, unsigned, void *);
 struct Sub_C4A_006C4A20 { void FUN_005f4620(PP_C4A_006C4A20 *); };
-struct X_C4A_006C4A20 {
+struct cSC4LotDeveloper_006C4A20 {
     char pad_u1[0xa0]; int fa0; int fa4; char pad_0xa8[0xc0 - 0xa8]; int fc0; float fc4, fc8, fcc;
     int fd0, fd4, fd8, fdc; char fe0, fe1; char pad_0xe2[2]; int fe4, fe8; Sub_C4A_006C4A20 fec;
     void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$006C4A20")
-void X_C4A_006C4A20::ReadSimulatorTunableValues()
+void cSC4LotDeveloper_006C4A20::ReadSimulatorTunableValues()
 {
     Res_C4A_006C4A20 *res;
     cGZPersistResourceKey key(0x6534284a, 0xe7e2c2db, 0xe8da7677);

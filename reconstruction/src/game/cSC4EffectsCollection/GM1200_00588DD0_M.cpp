@@ -8,7 +8,7 @@ int __cdecl G158Lower_009F0543(int c);
 struct G158Ent_00588DD0 { char pad_0xad[0x10]; int idx; };
 struct G158D_00588DD0 { bool Copy(int v); };
 struct G158Map_00588DD0 { G158Ent_00588DD0 *Find(G158Str_00588DD0 *s); };
-struct G158_00588DD0 {
+struct cSC4EffectsCollection_00588DD0 {
     char pad_0xad0[0x24];
     G158Map_00588DD0 map;
     char pad_0xad1[0x38 - 0x24 - 1];
@@ -18,7 +18,7 @@ struct G158_00588DD0 {
     bool GetParticleDescription(const char *name, G158D_00588DD0 *use);
 };
 #pragma code_seg(".text$00588DD0")
-bool G158_00588DD0::GetParticleDescription(const char *name, G158D_00588DD0 *use)
+bool cSC4EffectsCollection_00588DD0::GetParticleDescription(const char *name, G158D_00588DD0 *use)
 {
     const char * c_3 = name;
     unsigned len = strlen(c_3);

@@ -44,10 +44,10 @@ struct G156D_006CC1D0 {
     G156H_006CC1D0 *h;
     void A(G156E_006CC1D0 *e);
     void B(G156E_006CC1D0 *e, int a, int b, int c);
-    void Demolish(G156E_006CC1D0 *e);
+    void StartDemolishLot(G156E_006CC1D0 *e);
 };
 #pragma code_seg(".text$006CC1D0")
-void G156D_006CC1D0::Demolish(G156E_006CC1D0 *e)
+void G156D_006CC1D0::StartDemolishLot(G156E_006CC1D0 *e)
 {
     if (e->Flag() & 1) {
         float v[4];

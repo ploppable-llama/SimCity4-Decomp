@@ -11,10 +11,10 @@ struct G130C_006AD1E0 {
     char pad_0xc1[0xcc - 0xc1];
     G130R_006AD1E0 *rcc;
     G130O_006AD1E0 *rd0;
-    bool Shut_006AD1E0();
+    bool Shutdown();
 };
 #pragma code_seg(".text$006AD1E0")
-bool G130C_006AD1E0::Shut_006AD1E0()
+bool G130C_006AD1E0::Shutdown()
 {
     if (flag) {
         flag = 0;

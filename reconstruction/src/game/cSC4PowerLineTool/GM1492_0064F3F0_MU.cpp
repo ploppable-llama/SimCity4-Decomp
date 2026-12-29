@@ -20,7 +20,7 @@ int * __fastcall FUN_0064bc00_0064F3F0(int *arg1, int _edx, int *arg2);
 int FUN_0064be50_0064F3F0(...);
 int FUN_0064bfd0_0064F3F0(...);
 void __fastcall FUN_0064c470_0064F3F0(int arg1);
-int FUN_0064c6c0_0064F3F0(...);
+int ChangeZoomLevel_0064C6C0_0064F3F0(...);
 int FUN_0064cf40_0064F3F0(...);
 int FUN_0064cfa0_0064F3F0(...);
 void __fastcall FUN_0064d020_0064F3F0(uint *arg1, int _edx, uint arg2, undefined4 arg3, undefined4 arg4, uint arg5, char arg6);
@@ -31,7 +31,7 @@ int FUN_0064d2d0_0064F3F0(...);
 int FUN_0064d360_0064F3F0(...);
 int FUN_0064d3d0_0064F3F0(...);
 void  FUN_0064d450_0064F3F0(int arg1, int arg2);
-void __fastcall FUN_0064d910_0064F3F0(int *arg1, int _edx, int *arg2);
+void __fastcall SetDefaultExemplar_0064D910_0064F3F0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_0064d990_0064F3F0(int *arg1, int _edx, uint arg2, undefined4 arg3);
 void __fastcall FUN_0064dae0_0064F3F0(int arg1, int _edx, undefined4 arg2);
 int FUN_0064db30_0064F3F0(...);
@@ -47,7 +47,7 @@ undefined1 __fastcall Shutdown_0064F0D0_0064F3F0(int arg1);
 int __fastcall FUN_0064f0f0_0064F3F0(int arg1);
 void  FUN_0064f140_0064F3F0(int arg1, int arg2);
 int __fastcall FUN_0064f230_0064F3F0(int arg1, int _edx, int arg2, int arg3);
-void __fastcall FUN_0064f2b0_0064F3F0(int arg1, int _edx, int arg2);
+void __fastcall SetTerrainHilight_0064F2B0_0064F3F0(int arg1, int _edx, int arg2);
 void __fastcall FUN_0064f3f0_0064F3F0(int arg1);
 void  FUN_0064f5d0_0064F3F0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 int FUN_0064f610_0064F3F0(...);
@@ -73,7 +73,7 @@ undefined4 __fastcall FUN_00650560_0064F3F0(undefined4 arg1, int _edx, byte arg2
 int FUN_00650580_0064F3F0(...);
 void __fastcall FUN_006505d0_0064F3F0(int arg1);
 int FUN_00650760_0064F3F0(...);
-int FUN_00652980_0064F3F0(...);
+int DoNetworkSpecificPlacement_00652980_0064F3F0(...);
 undefined4  FUN_00652a70_0064F3F0();
 void __fastcall FUN_00652a80_0064F3F0(int arg1);
 int FUN_00652aa0_0064F3F0(...);
@@ -81,7 +81,7 @@ int FUN_00652b60_0064F3F0(...);
 int FUN_00652c30_0064F3F0(...);
 int FUN_00652cb0_0064F3F0(...);
 int FUN_00652cd0_0064F3F0(...);
-undefined4  FUN_00652ce0_0064F3F0();
+undefined4  GetModelInstanceOffset_00652CE0_0064F3F0();
 int FUN_00652d00_0064F3F0(...);
 float10_0064F3F0 __fastcall FUN_00652d70_0064F3F0(int arg1, int _edx, float arg2, float arg3);
 int FUN_00408480_0064F3F0(...);
@@ -111,7 +111,7 @@ int FUN_00620820_0064F3F0(...);
 int FUN_006240d0_0064F3F0(...);
 int FUN_006244b0_0064F3F0(...);
 int FUN_00624610_0064F3F0(...);
-int FUN_00625580_0064F3F0(...);
+int ClearCellPreviews_00625580_0064F3F0(...);
 int FUN_00626d30_0064F3F0(...);
 int FUN_00628bd0_0064F3F0(...);
 int FUN_0062c5f0_0064F3F0(...);
@@ -221,7 +221,7 @@ struct Tool64_0064F3F0 {
     LN64_0064F3F0* l38c;
     LN64_0064F3F0* l390;
     LN64b_0064F3F0* l394;
-    void FUN_00625580_0064F3F0();
+    void ClearCellPreviews_00625580_0064F3F0();
     void ClearCellPreviews();
 };
 #pragma code_seg(".text$0064F3F0")
@@ -292,7 +292,7 @@ void Tool64_0064F3F0::ClearCellPreviews()
     }
     l394->next = l394;
     l394->prev = l394;
-    FUN_00625580_0064F3F0();
+    ClearCellPreviews_00625580_0064F3F0();
 }
 #pragma code_seg()
 

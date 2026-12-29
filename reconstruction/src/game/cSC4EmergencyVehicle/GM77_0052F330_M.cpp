@@ -1,7 +1,7 @@
 struct G77_0052F330 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void SetSt(int s); virtual int GetSt(); virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void e6(); virtual void e7(); virtual void e8(); virtual void e9(); virtual void e10(); virtual void e11(); virtual void e12(); virtual void e13(); virtual void e14(); virtual void e15(); virtual void e16(); virtual void e17(); virtual void e18(); virtual void e19(); virtual void e20(); virtual void e21(); virtual void e22(); virtual void e23(); virtual void e24(); virtual void Ev(int a, int b, float c, int d, int e, int f, int g); virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual int Has(int f);
-	void Ret(); };
+	void ReturnToSourceOccupant(); };
 #pragma code_seg(".text$0052F330")
-void G77_0052F330::Ret(){
+void G77_0052F330::ReturnToSourceOccupant(){
 	if (GetSt() != 6 && !Has(0x10)) { SetSt(6); Ev(0x67, 0, -1.0f, 0, 0, 0, 0); }
 }
 #pragma code_seg()

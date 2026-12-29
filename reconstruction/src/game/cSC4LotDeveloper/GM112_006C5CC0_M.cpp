@@ -43,10 +43,10 @@ struct G112_006C5CC0 {
     virtual void t23();
     virtual void t24();
     virtual int Do(G112_Box_006C5CC0 *r, int k);
-    int F(G112_Obj_006C5CC0 *o, int k);
+    int IsLotFlat(G112_Obj_006C5CC0 *o, int k);
 };
 #pragma code_seg(".text$006C5CC0")
-int G112_006C5CC0::F(G112_Obj_006C5CC0 *o, int k)
+int G112_006C5CC0::IsLotFlat(G112_Obj_006C5CC0 *o, int k)
 {
     G112_Box_006C5CC0 r;
     o->Get(&r);

@@ -25,11 +25,11 @@ struct SubF_00994992
 	char pad_0xad[0x144];
 	Hnd_00994992 *p144;
 	bool DoMessageX_00994992(Msg_00994992 &m);   // cGZWin::DoMessage (0x99CCF0)
-	bool f994992(Msg_00994992 &r);
+	bool DoMessage(Msg_00994992 &r);
 };
 
 #pragma code_seg(".text$00994992")
-bool SubF_00994992::f994992(Msg_00994992 &r)
+bool SubF_00994992::DoMessage(Msg_00994992 &r)
 {
 	switch (r.type) {
 	case 4: {

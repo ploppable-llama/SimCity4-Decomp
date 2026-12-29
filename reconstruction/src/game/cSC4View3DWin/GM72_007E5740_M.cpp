@@ -1,9 +1,9 @@
 struct G72_007E5740 {
 	char pad_0xad[0x32c]; float f32c; char f330; char pad_u1[3]; float f334; char f338; char f339; char pad_u2[2]; float f33c;
-	bool Stop();
+	bool ScrollStop();
 };
 #pragma code_seg(".text$007E5740")
-bool G72_007E5740::Stop()
+bool G72_007E5740::ScrollStop()
 {
 	if (f330) {
 		f339 = 1;

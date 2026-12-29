@@ -6,9 +6,9 @@ struct G234R_004F5700 { virtual void v0(); virtual void v1(); virtual void Relea
 struct G234S_004F5700 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void vfn_0x10(void* p); virtual void v5(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(void* p); };
 G234S_004F5700* __cdecl G234_Svc_008793EC();
 extern G234R_004F5700* DAT_00b21aec;
-struct G234_004F5700 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Slot6(unsigned id); char pad4[8]; G234R_004F5700* f0c; G234R_004F5700* f10; bool inited; char pad_0x15[0x44-0x15]; G234Lk_004F5700 lock; char pad_0x48[0x54-0x48]; G234Ls_004F5700* list; bool Shutdown(); };
+struct cSC4AudioScapeManager_004F5700 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Slot6(unsigned id); char pad4[8]; G234R_004F5700* f0c; G234R_004F5700* f10; bool inited; char pad_0x15[0x44-0x15]; G234Lk_004F5700 lock; char pad_0x48[0x54-0x48]; G234Ls_004F5700* list; bool Shutdown(); };
 #pragma code_seg(".text$004F5700")
-bool G234_004F5700::Shutdown()
+bool cSC4AudioScapeManager_004F5700::Shutdown()
 {
 	if (inited) {
 		lock.Enter();

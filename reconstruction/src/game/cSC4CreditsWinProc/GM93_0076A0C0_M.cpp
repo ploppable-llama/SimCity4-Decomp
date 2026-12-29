@@ -4,10 +4,10 @@ struct G93Msg_0076A0C0 { int type; unsigned a, b; };
 struct G93Cr_0076A0C0 {
   char pad_0xad[8]; G93Par_0076A0C0 *par;
   void Sub();
-  bool Msg(G93Win_0076A0C0 *w, G93Msg_0076A0C0 *m);
+  bool DoWinProcMessage(G93Win_0076A0C0 *w, G93Msg_0076A0C0 *m);
 };
 #pragma code_seg(".text$0076A0C0")
-bool G93Cr_0076A0C0::Msg(G93Win_0076A0C0 *w, G93Msg_0076A0C0 *m)
+bool G93Cr_0076A0C0::DoWinProcMessage(G93Win_0076A0C0 *w, G93Msg_0076A0C0 *m)
 {
   if (w == par->Get() && w->Chk()) {
     bool r = false;

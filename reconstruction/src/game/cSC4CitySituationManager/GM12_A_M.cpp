@@ -25,5 +25,5 @@ void gm12P::SetTravelTypeFlag(unsigned f, bool x) { a |= (unsigned short)f; if (
 
 struct gm12M { void *vt; };
 #pragma code_seg(".text$00800C50")
-int __stdcall GetStatsString_(void **p) { typedef int (__cdecl *F)(void *, char *); return ((F *)*p)[27](p, DAT_00abd414); }
+int __stdcall GetStatsString_00800C50(void **p) { typedef int (__cdecl *F)(void *, char *); return ((F *)*p)[27](p, DAT_00abd414); }
 #pragma code_seg()

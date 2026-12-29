@@ -47,12 +47,12 @@ struct G194A_005840E0_005840E0 { G194P_005840E0_005840E0 *mp;
     operator G194P_005840E0_005840E0 *() const { return mp; }
     G194P_005840E0_005840E0 *operator->() const { return mp; }
     G194P_005840E0_005840E0 **AsPP() { G194P_005840E0_005840E0 *t = mp; if (t) { mp = 0; t->Release(); } return &mp; } };
-struct G194_005840E0_005840E0 {
+struct cSC4DynamicParticleEffect {
     char pad_0xad[0x98]; G194A_005840E0_005840E0 f98;
     void AttachSlaveEffect(G194Q_005840E0_005840E0 *a, int b);
 };
 #pragma code_seg(".text$005840E0")
-void G194_005840E0_005840E0::AttachSlaveEffect(G194Q_005840E0_005840E0 *a, int b)
+void cSC4DynamicParticleEffect::AttachSlaveEffect(G194Q_005840E0_005840E0 *a, int b)
 {
     if (!f98)
     {

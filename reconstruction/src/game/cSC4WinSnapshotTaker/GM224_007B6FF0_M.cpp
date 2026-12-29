@@ -165,10 +165,10 @@ struct G224N_S_007B6FF0 {
     char pad_0x4[0xe0-4]; unsigned idx; char pad_0xe4[0xe8-0xe4]; unsigned val; G224N_El_007B6FF0 *b; G224N_El_007B6FF0 *e;
     void F_7b6d90(unsigned);
     void F_7b65d0();
-    bool OnKeyDown(unsigned key, unsigned mods);
+    bool GZOnKeyDown(unsigned key, unsigned mods);
 };
 #pragma code_seg(".text$007B6FF0")
-bool G224N_S_007B6FF0::OnKeyDown(unsigned key, unsigned mods)
+bool G224N_S_007B6FF0::GZOnKeyDown(unsigned key, unsigned mods)
 {
     if (key == 0x20) {
         unsigned n = idx + 1;

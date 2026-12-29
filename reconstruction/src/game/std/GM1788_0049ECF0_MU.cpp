@@ -14,10 +14,10 @@ struct T11_0049ECF0 {
     char pad_0xad[0x18];
     int m18, m1c, m20, m24, m28, m2c, m30;
     In11_0049ECF0 *b, *e;
-    bool F(Ser11_0049ECF0 *s);
+    bool Write(Ser11_0049ECF0 *s);
 };
 #pragma code_seg(".text$0049ECF0")
-bool T11_0049ECF0::F(Ser11_0049ECF0 *s)
+bool T11_0049ECF0::Write(Ser11_0049ECF0 *s)
 {
     int cnt;
     int c;

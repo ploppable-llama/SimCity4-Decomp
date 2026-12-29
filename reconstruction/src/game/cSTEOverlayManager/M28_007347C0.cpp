@@ -36,7 +36,7 @@ undefined4 __fastcall FUN_00734ad0(undefined4 arg1, int _edx, byte arg2);
 int FUN_00734af0(...);
 undefined4  FUN_00734b10(int *arg1, int *arg2);
 int FUN_00734b60(...);
-int FUN_00734d00(...);
+int Release_00734D00(...);
 int FUN_00734d20(...);
 undefined4  FUN_00734d30(int *arg1, int *arg2);
 undefined4  FUN_00734d90(int *arg1, int *arg2);

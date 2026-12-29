@@ -9,10 +9,10 @@ struct G1748P_419840_00419840 {
 struct G1748C_419840_00419840 {
     char pad_0xad[0x74];
     std::vector<G1748P_419840_00419840> v;
-    void Push(G1748R_419840_00419840 *s);
+    void PushContextAdvice(G1748R_419840_00419840 *s);
 };
 #pragma code_seg(".text$00419840")
-void G1748C_419840_00419840::Push(G1748R_419840_00419840 *s)
+void G1748C_419840_00419840::PushContextAdvice(G1748R_419840_00419840 *s)
 {
     G1748P_419840_00419840 r(s);
     v.push_back(r);

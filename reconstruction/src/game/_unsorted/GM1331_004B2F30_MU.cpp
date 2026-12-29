@@ -18,7 +18,7 @@ int FUN_004b0110_004B2F30(...);
 int FUN_004b01c0_004B2F30(...);
 void __fastcall FUN_004b0390_004B2F30(int arg1, int _edx, int *arg2);
 int FUN_004b0440_004B2F30(...);
-int FUN_004b0840_004B2F30(...);
+int UnmarkTrainInCell_004B0840_004B2F30(...);
 int GetTrainJunctionPath_004B0930_004B2F30(...);
 int SwitchStoplightStates_004B0A00_004B2F30(...);
 int FUN_004b0be0_004B2F30(...);

@@ -25,10 +25,10 @@ struct C41_0041A3B0 {
     char pad_0x8[0x29 - 8]; bool f29; char pad_0x2a[0x58 - 0x2a];
     Win41_0041A3B0* f58; RC41_0041A3B0* f5c; int f60; Tmr41_0041A3B0* f64;
     void F41a2c0_0041A3B0();   // 0x41A2C0
-    bool Hide();
+    bool Shutdown();
 };
 #pragma code_seg(".text$0041A3B0")
-bool C41_0041A3B0::Hide()
+bool C41_0041A3B0::Shutdown()
 {
     if (f29)
     {

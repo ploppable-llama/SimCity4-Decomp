@@ -137,7 +137,7 @@ virtual void d134_0079BC70(){}
 virtual int vfn_0x21c(int,int,int);
 };
 #pragma code_seg(".text$0079BC70")
-unsigned char __fastcall FUN_0079bc70_0079BC70(char *self, int _edx, int unused, int *p)
+unsigned char __fastcall DoMessage_0079BC70(char *self, int _edx, int unused, int *p)
 {
     char * c_221 = self;
     {

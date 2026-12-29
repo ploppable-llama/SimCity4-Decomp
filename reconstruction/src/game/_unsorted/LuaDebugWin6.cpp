@@ -323,14 +323,14 @@ struct Obj9 : cWinV
 	bool IsInitialized();
 	void BaseInit99AFA8();
 	bool BaseShutdown();
-	bool fn8AEDE0();
-	bool fn8AEF30();
+	bool Init_008AEDE0();
+	bool Shutdown_008AEF30();
 	bool Init_008AF120();
-	bool fn8AFA90();
+	bool Init_008AFA90();
 };
 
 #pragma code_seg(".text$008AEDE0")
-bool Obj9::fn8AEDE0()
+bool Obj9::Init_008AEDE0()
 {
 	if (!IsInitialized())
 	{
@@ -356,7 +356,7 @@ bool Obj9::fn8AEDE0()
 }
 
 #pragma code_seg(".text$008AEF30")
-bool Obj9::fn8AEF30()
+bool Obj9::Shutdown_008AEF30()
 {
 	if (IsInitialized())
 	{
@@ -401,7 +401,7 @@ bool Obj9::Init_008AF120()
 }
 
 #pragma code_seg(".text$008AFA90")
-bool Obj9::fn8AFA90()
+bool Obj9::Init_008AFA90()
 {
 	if (!IsInitialized())
 	{

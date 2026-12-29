@@ -260,7 +260,7 @@ void __fastcall FUN_004e9c10(int arg1);
 /* WARNING: Removing unreachable block (ram,0x004e9e77) */ /* WARNING: Removing unreachable block (ram,0x004e9fe2) */ void  FUN_004e9da0(int *arg1, int arg2, int arg3);
 void __fastcall FUN_004ea270(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_004ea390(undefined4 *arg1);
-void __fastcall FUN_004ea510(int *arg1);
+void __fastcall GetServiceTickPriority_004EA510(int *arg1);
 void __fastcall FUN_004ea5a0(undefined4 *arg1);
 /* WARNING: Removing unreachable block (ram,0x004ea75d) */ /* WARNING: Removing unreachable block (ram,0x004ea7ac) */ undefined4  FUN_004ea690(int *arg1);
 void __fastcall HandleInsertOccupant_004EA7D0(int arg1, int _edx, int *arg2);

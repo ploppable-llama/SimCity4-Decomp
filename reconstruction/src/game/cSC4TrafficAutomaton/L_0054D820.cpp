@@ -8,11 +8,11 @@ struct cIUnknown : Fill<12> { virtual void Set(uint32_t v) = 0; };
 
 struct cThing : cIUnknown
 {
-    void Update();
+    void HandleNetworkOccupantRemoved();
 };
 
 #pragma code_seg(".text$0054D820")
-void cThing::Update()
+void cThing::HandleNetworkOccupantRemoved()
 {
     Set(0);
 }

@@ -1,13 +1,13 @@
 struct H83_005F7320 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void V5(void *, int); virtual void V6(void *, int); };
 H83_005F7320 *F_00602600();
-struct C83_005F7320 {
+struct cSC4SignpostOccupant_005F7320 {
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void V6(bool);
     char pad_0xad[0x4]; int pad2_8; char f8[0xa0]; bool on; bool b; char pad_0xad2[2]; int i;
     void F_005F5FB0();
     void SetEditMode(bool v);
 };
 #pragma code_seg(".text$005F7320")
-void C83_005F7320::SetEditMode(bool v)
+void cSC4SignpostOccupant_005F7320::SetEditMode(bool v)
 {
     if (on != v) {
         on = v;

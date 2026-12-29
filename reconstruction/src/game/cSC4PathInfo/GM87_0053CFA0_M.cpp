@@ -1,10 +1,10 @@
 struct G87_A_0053CFA0 { virtual void v0(); virtual void AddRef_0053CFA0(); };
 struct G87_B_0053CFA0 { virtual void w0(); };
 struct G87_C_0053CFA0 : G87_A_0053CFA0, G87_B_0053CFA0 {
-	bool QI_0053CFA0(unsigned id, void **pp);
+	bool QueryInterface(unsigned id, void **pp);
 };
 #pragma code_seg(".text$0053CFA0")
-bool G87_C_0053CFA0::QI_0053CFA0(unsigned id, void **pp)
+bool G87_C_0053CFA0::QueryInterface(unsigned id, void **pp)
 {
 	*pp = 0;
 	if (id != 0x456b8f1d) {

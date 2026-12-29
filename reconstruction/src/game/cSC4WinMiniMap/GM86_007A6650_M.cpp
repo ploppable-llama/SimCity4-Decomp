@@ -1,6 +1,6 @@
-struct C86_007A6650 { virtual void a0(); virtual void AddRef(); char pad_0xad[0xd4]; int sub; bool QueryInterface(unsigned id, void **out); bool Base(unsigned id, void **out); };
+struct cSC4WinMiniMap_007A6650 { virtual void a0(); virtual void AddRef(); char pad_0xad[0xd4]; int sub; bool QueryInterface(unsigned id, void **out); bool Base(unsigned id, void **out); };
 #pragma code_seg(".text$007A6650")
-bool C86_007A6650::QueryInterface(unsigned id, void **out)
+bool cSC4WinMiniMap_007A6650::QueryInterface(unsigned id, void **out)
 {
     if (id == 0xCA318385) {
         *out = this ? (void*)&sub : 0;

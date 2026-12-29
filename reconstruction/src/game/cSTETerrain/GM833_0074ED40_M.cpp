@@ -52,10 +52,10 @@ struct Ter833g {
     void ComputeCells(Map833g *m, Hash833g *a, Hash833g *b);   // 0x0074B0D0
     void Highlight(Hash833g *a);   // 0x0074B2D0
     void Lock(Map833g *m, Hash833g *b);   // 0x00748C90
-    void Reconcile(bool a1, bool a2, u32 a3);
+    void ReconcileEdgesWithNeighboringCities(bool a1, bool a2, u32 a3);
 };
 #pragma code_seg(".text$0074ED40")
-void Ter833g::Reconcile(bool a1, bool a2, u32 a3)
+void Ter833g::ReconcileEdgesWithNeighboringCities(bool a1, bool a2, u32 a3)
 {
     if (!SC4GetPopupModalDialogsEnabled833g())
         return;

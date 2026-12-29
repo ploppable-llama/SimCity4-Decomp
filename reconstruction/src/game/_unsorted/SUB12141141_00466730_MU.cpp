@@ -30,10 +30,10 @@ struct OF {
     Filt_00466730* m30;
     unsigned char FUN_005e9990_00466730(Occ_00466730*);
     char FUN_005e9630_00466730(Occ_00466730*);
-    char F(Occ_00466730*);
+    char IsOccupantIncluded(Occ_00466730*);
 };
 #pragma code_seg(".text$00466730")
-char OF::F(Occ_00466730* o)
+char OF::IsOccupantIncluded(Occ_00466730* o)
 {
     if (!FUN_005e9990_00466730(o) && FUN_005e9630_00466730(o))
     {

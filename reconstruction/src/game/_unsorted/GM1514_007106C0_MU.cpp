@@ -105,9 +105,9 @@ struct cISC4TrafficSimulator_VT_007106C0 {        // interface of cSC4TrafficSim
 char FUN_005ff510_007106C0(void*, unsigned, void*);
 struct PP_7106_007106C0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void* vfn_0xc(); };
 struct E_7106_007106C0 { int a[3]; unsigned v[4]; };
-struct T_7106_007106C0 { char p[0x70]; std::vector<E_7106_007106C0> items; unsigned GetConnectedDestinationCount(PP_7106_007106C0* p, int k); };
+struct cSC4TrafficSimulator_007106C0 { char p[0x70]; std::vector<E_7106_007106C0> items; unsigned GetConnectedDestinationCount(PP_7106_007106C0* p, int k); };
 #pragma code_seg(".text$007106C0")
-unsigned T_7106_007106C0::GetConnectedDestinationCount(PP_7106_007106C0* p, int k)
+unsigned cSC4TrafficSimulator_007106C0::GetConnectedDestinationCount(PP_7106_007106C0* p, int k)
 {
     if (k > 3)
         return 0;

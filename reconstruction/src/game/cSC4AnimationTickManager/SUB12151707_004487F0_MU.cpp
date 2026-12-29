@@ -19,10 +19,10 @@ struct Am_004487F0 {
   uint x50, x54, x58, x5c; float x60; uint x64[8]; uint x84, x88; char x8c, x8d; char _8e[2];
   uint x90; int _94; Timer_004487F0 t98; LNode_004487F0* xb0; Set sb4; Set sets[4]; uint x118[4];
   void FUN_00448730_004487F0();
-  uint FUN_004487F0();
+  uint DoAnimationTick();
 };
 #pragma code_seg(".text$004487F0")
-uint Am_004487F0::FUN_004487F0()
+uint Am_004487F0::DoAnimationTick()
 {
     uint t;
     uint result = 0;

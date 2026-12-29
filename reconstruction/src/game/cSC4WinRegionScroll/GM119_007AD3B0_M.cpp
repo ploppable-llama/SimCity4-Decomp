@@ -11,10 +11,10 @@ struct G119_W_007AD3B0 {
     virtual void M110(int a, int b);
     G119_P_007AD3B0 *parent;
     void F_007AC620(int a, int b);
-    bool OnR(int a, int b, int c);
+    bool GZOnMouseDownR(int a, int b, int c);
 };
 #pragma code_seg(".text$007AD3B0")
-bool G119_W_007AD3B0::OnR(int a, int b, int c)
+bool G119_W_007AD3B0::GZOnMouseDownR(int a, int b, int c)
 {
     void *p = M88(0x48e945b4);
     if (p) M40(p);

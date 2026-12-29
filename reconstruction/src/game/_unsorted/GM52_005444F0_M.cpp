@@ -4,10 +4,10 @@ struct G52_005444F0 {
     virtual void Fix();
     G52_B_005444F0 sub;
     void Tail();
-    void Go();
+    void Init();
 };
 #pragma code_seg(".text$005444F0")
-void G52_005444F0::Go()
+void G52_005444F0::Init()
 {
     if (!sub.Chk())
         Fix();

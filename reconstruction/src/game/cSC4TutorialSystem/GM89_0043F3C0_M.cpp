@@ -3,10 +3,10 @@ struct G89P_T_0043F3C0 { virtual void v0(); virtual void v1(); virtual void v2()
 struct G89P_D_0043F3C0 {
     char pad_0xad[0x40];
     G89P_T_0043F3C0 *t;
-    bool Filter(G89P_M_0043F3C0 *m);
+    bool FilterMessage(G89P_M_0043F3C0 *m);
 };
 #pragma code_seg(".text$0043F3C0")
-bool G89P_D_0043F3C0::Filter(G89P_M_0043F3C0 *m)
+bool G89P_D_0043F3C0::FilterMessage(G89P_M_0043F3C0 *m)
 {
     if (m->type == 3) {
         unsigned id = m->id;

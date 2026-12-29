@@ -317,13 +317,13 @@ struct cIRel { virtual bool qi(uint32_t, void **); virtual uint32_t AddRef(); vi
 struct Obj12 : Fill<8>
 {
 	virtual void s8(int key) = 0;
-	bool fn8B01C0();
+	bool Shutdown();
 	Obj12 *Body8B0320();
 	Obj12 *fn8B0840(uint32_t f);
 };
 
 #pragma code_seg(".text$008B01C0")
-bool Obj12::fn8B01C0()
+bool Obj12::Shutdown()
 {
 	if (FLD(char, 0x24))
 	{

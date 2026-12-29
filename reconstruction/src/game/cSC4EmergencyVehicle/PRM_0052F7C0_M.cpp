@@ -6,7 +6,7 @@ struct G194I_0052F7C0 {
     virtual void S2c(int a, void *b, int c, int d, int e);
 };
 extern G194I_0052F7C0 *DAT_00b43cb8;
-struct G194_0052F7C0 {
+struct cSC4EmergencyVehicle_0052F7C0 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -208,7 +208,7 @@ struct G194_0052F7C0 {
     bool HandleEnterState(int *p);
 };
 #pragma code_seg(".text$0052F7C0")
-bool G194_0052F7C0::HandleEnterState(int *p)
+bool cSC4EmergencyVehicle_0052F7C0::HandleEnterState(int *p)
 {
     if (p)
     {

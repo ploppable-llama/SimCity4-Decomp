@@ -972,10 +972,10 @@ public:
 	virtual bool ClearFontColor(int32_t index) = 0;                     // 26
 	virtual bool SetCaptionStyle(int32_t style) = 0;                    // 27
 	virtual bool GetCaptionStyle(int32_t *style) = 0;                   // 28
-	virtual bool SetGutters4(uint8_t a, uint8_t b, uint8_t c, uint8_t d) = 0;   // 29
+	virtual bool SetGutters_009B0F9E(uint8_t a, uint8_t b, uint8_t c, uint8_t d) = 0;   // 29
 	virtual bool SetGutters2(uint8_t a, uint8_t b) = 0;                 // 30
 	virtual bool GetGutters4(int32_t *a, int32_t *b, int32_t *c, int32_t *d) = 0;   // 31
-	virtual bool GetGutters2(int32_t *a, int32_t *b) = 0;               // 32
+	virtual bool GetGutters_009B008D(int32_t *a, int32_t *b) = 0;               // 32
 	virtual bool FitSizeToContent() = 0;                                // 33
 	virtual bool GetMinMaxInfo(cRZRect *info) = 0;                      // 34
 	virtual bool SetTipText(cIGZString *text) = 0;                      // 35
@@ -1050,10 +1050,10 @@ public:
 	virtual bool ClearFontColor(int32_t index);
 	virtual bool SetCaptionStyle(int32_t style);
 	virtual bool GetCaptionStyle(int32_t *style);
-	virtual bool SetGutters4(uint8_t a, uint8_t b, uint8_t c, uint8_t d);
+	virtual bool SetGutters_009B0F9E(uint8_t a, uint8_t b, uint8_t c, uint8_t d);
 	virtual bool SetGutters2(uint8_t a, uint8_t b);
 	virtual bool GetGutters4(int32_t *a, int32_t *b, int32_t *c, int32_t *d);
-	virtual bool GetGutters2(int32_t *a, int32_t *b);
+	virtual bool GetGutters_009B008D(int32_t *a, int32_t *b);
 	virtual bool FitSizeToContent();
 	virtual bool GetMinMaxInfo(cRZRect *info);
 	virtual bool SetTipText(cIGZString *text);
@@ -1186,11 +1186,11 @@ bool cGZWinBtn::GetImageArea(cRZRect *area)
 #pragma code_seg(".text$009B0075")
 bool cGZWinBtn::SetGutters2(uint8_t a, uint8_t b)
 {
-	return SetGutters4(a, b, a, b);
+	return SetGutters_009B0F9E(a, b, a, b);
 }
 
 #pragma code_seg(".text$009B008D")
-bool cGZWinBtn::GetGutters2(int32_t *a, int32_t *b)
+bool cGZWinBtn::GetGutters_009B008D(int32_t *a, int32_t *b)
 {
 	*a = gutterL;
 	*b = gutterT;
@@ -1452,7 +1452,7 @@ bool cGZWinBtn::SetFontStyle(uint32_t newStyle)
 }
 
 #pragma code_seg(".text$009B0F9E")
-bool cGZWinBtn::SetGutters4(uint8_t a, uint8_t b, uint8_t c, uint8_t d)
+bool cGZWinBtn::SetGutters_009B0F9E(uint8_t a, uint8_t b, uint8_t c, uint8_t d)
 {
 	gutterL = a;
 	gutterT = b;

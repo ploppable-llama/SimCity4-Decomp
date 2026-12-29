@@ -28,10 +28,10 @@ struct A_DF5_0055DF50 {
     char pad_u1[0x3c]; V3_DF5_0055DF50 pos; char pad_0x4c[0x5c - 0x4c]; float f5c; char pad_0x60[0x1ec - 0x60];
     Has_DF5_0055DF50* h; char pad_u2[4]; unsigned char b1f4, b1f5; char pad_u3[2]; Vec_DF5_0055DF50* vec;
     float Base();
-    float F();
+    float GetSpeedModifier();
 };
 #pragma code_seg(".text$0055DF50")
-float A_DF5_0055DF50::F()
+float A_DF5_0055DF50::GetSpeedModifier()
 {
     float base = Base();
     if (h) {

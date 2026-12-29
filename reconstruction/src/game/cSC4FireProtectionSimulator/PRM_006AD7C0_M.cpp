@@ -11,9 +11,9 @@ bool FUN_005fd4f0(void *p, unsigned id, float *out);
 struct O74 { V4 V4 V1 V1 virtual float *Get(); };
 struct Curve { float Out(float x); };
 struct Prim { V4 V4 V1 V1 virtual float *Effect(float *tmp, Occ *o); };
-struct FPS { char pad_u1[0x74]; O74 *m74; char pad_0x78[0xcc - 0x78]; Curve curve; bool GetEffect(Occ *o, Eff *e); void Adjust(Eff *e, float v); };
+struct FPS { char pad_u1[0x74]; O74 *m74; char pad_0x78[0xcc - 0x78]; Curve curve; bool ProtectionGetStationEffect(Occ *o, Eff *e); void Adjust(Eff *e, float v); };
 #pragma code_seg(".text$006AD7C0")
-bool FPS::GetEffect(Occ *o, Eff *e)
+bool FPS::ProtectionGetStationEffect(Occ *o, Eff *e)
 {
     void *pr = o->Props();
     e->m0c = 0;

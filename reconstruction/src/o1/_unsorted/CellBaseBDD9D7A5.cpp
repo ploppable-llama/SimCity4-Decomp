@@ -68,7 +68,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
-	virtual void Unknown03(cIGZString *name);
+	virtual void IsFileNameValid(cIGZString *name);
 	virtual bool Unknown04(cIGZString *name, int32_t *out);
 	virtual bool Unknown05(uint32_t);
 	virtual void Unknown06(uint32_t);
@@ -86,7 +86,7 @@ cBDD9D7A5Base::~cBDD9D7A5Base()
 }
 
 #pragma code_seg(".text$0097942D")
-void cBDD9D7A5Base::Unknown03(cIGZString *name)
+void cBDD9D7A5Base::IsFileNameValid(cIGZString *name)
 {
 	int32_t v[3];
 	v[0] = 0;

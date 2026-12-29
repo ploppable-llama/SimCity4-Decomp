@@ -1,7 +1,7 @@
 struct G154_O_00420900 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9();  virtual void V10(int z); virtual int V11(); virtual void b0(); virtual void b1(); virtual void b2();  virtual void V15(int dt); };
 struct G154_H_00420900 { G154_O_00420900 *p; void Assign_00420220(void *src); };
 struct G154_R_00420900 { int Next_009136CA(int a, int b); };
-struct G154_Cls_00420900 {
+struct cSC4AdvisorUIImageWinProc_00420900 {
     char pad_0xad[0x18];
     int f18, f1c, f20;
     G154_H_00420900 h;
@@ -12,7 +12,7 @@ struct G154_Cls_00420900 {
     void DoAnimationTick(int dt);
 };
 #pragma code_seg(".text$00420900")
-void G154_Cls_00420900::DoAnimationTick(int dt)
+void cSC4AdvisorUIImageWinProc_00420900::DoAnimationTick(int dt)
 {
     if (h.p) {
         h.p->V15(dt);

@@ -79,7 +79,7 @@ uint32_t __fastcall d26G_00441080(char *p)
 
 
 #pragma code_seg(".text$00441090")
-uint32_t __fastcall d26G_00441090(char *p)
+uint32_t __fastcall GetCause_00441090(char *p)
 {
     return *(uint32_t *)(p + 0xd4);
 }
@@ -447,7 +447,7 @@ uint32_t __fastcall GetBirthDate_004ABC20(char *p)
 
 
 #pragma code_seg(".text$004ABCA0")
-float __fastcall d26F_004ABCA0(char *p)
+float __fastcall GetWorldBaseElevation_004ABCA0(char *p)
 {
     return *(float *)(p + 0x150);
 }
@@ -518,7 +518,7 @@ unsigned char __fastcall GetDefaultZoneDisplayAlpha_004DC370(char *p)
 
 
 #pragma code_seg(".text$004DCD10")
-unsigned char __fastcall d26G_004DCD10(char *p)
+unsigned char __fastcall GetZoneDisplayAlpha_004DCD10(char *p)
 {
     return *(unsigned char *)(p + 0x360);
 }
@@ -600,7 +600,7 @@ d26G * __fastcall d26H_004EDFD0(d26G *p)
 
 
 #pragma code_seg(".text$004F6240")
-unsigned char __fastcall d26G_004F6240(char *p)
+unsigned char __fastcall IsServiceRunning_004F6240(char *p)
 {
     return *(unsigned char *)(p + 0x80);
 }
@@ -754,7 +754,7 @@ char *__fastcall d26L_00505050(char *p)
 
 
 #pragma code_seg(".text$00505060")
-uint32_t d26C_00505060()
+uint32_t GetGZCLSID_00505060()
 {
     return 0x6c1acde1;
 }
@@ -796,7 +796,7 @@ uint32_t __fastcall d26G_00517F70(char *p)
 
 
 #pragma code_seg(".text$00518220")
-uint32_t d26C_00518220()
+uint32_t GetControllerType_00518220()
 {
     return 0x6a1628ba;
 }
@@ -810,7 +810,7 @@ uint32_t d26C_00518390()
 
 
 #pragma code_seg(".text$0051A300")
-uint32_t d26C_0051A300()
+uint32_t GetGZCLSID_0051A300()
 {
     return 0xca14ca03;
 }
@@ -824,7 +824,7 @@ char *__fastcall d26L_0051A310(char *p)
 
 
 #pragma code_seg(".text$00520050")
-uint32_t d26C_00520050()
+uint32_t GetGZCLSID_00520050()
 {
     return 0x4a1b664e;
 }
@@ -838,7 +838,7 @@ char *__fastcall d26L_00520060(char *p)
 
 
 #pragma code_seg(".text$00520070")
-char *__fastcall d26L_00520070(char *p)
+char *__fastcall GetControllerTemplateMap_00520070(char *p)
 {
     return p + 0x8c;
 }
@@ -859,14 +859,14 @@ char *__fastcall GetOccupantGroupIDMap_00520090(char *p)
 
 
 #pragma code_seg(".text$005200A0")
-char *__fastcall d26L_005200A0(char *p)
+char *__fastcall GetSpecialFilterOccupantGroups_005200A0(char *p)
 {
     return p + 0x88;
 }
 
 
 #pragma code_seg(".text$005200B0")
-char *__fastcall d26L_005200B0(char *p)
+char *__fastcall GetTrackBuildingGroups_005200B0(char *p)
 {
     return p + 0xa0;
 }
@@ -894,7 +894,7 @@ uint32_t d26C_00524510()
 
 
 #pragma code_seg(".text$005274E0")
-uint32_t d26C_005274E0()
+uint32_t GetGZCLSID_005274E0()
 {
     return 0xbb14381;
 }
@@ -971,14 +971,14 @@ uint32_t __fastcall GetTrackedAutomataCount_00527690(char *p)
 
 
 #pragma code_seg(".text$00532240")
-uint32_t d26C_00532240()
+uint32_t GetGZCLSID_00532240()
 {
     return 0x896e714a;
 }
 
 
 #pragma code_seg(".text$005338E0")
-uint32_t d26C_005338E0()
+uint32_t GetGZCLSID_005338E0()
 {
     return 0xaa222b83;
 }
@@ -999,7 +999,7 @@ uint32_t GetModelResourceInstance_00533C30()
 
 
 #pragma code_seg(".text$0053C830")
-uint32_t d26C_0053C830()
+uint32_t GetGZCLSID_0053C830()
 {
     return 0x8ba98eda;
 }
@@ -1048,7 +1048,7 @@ uint32_t d26C_0053CF90()
 
 
 #pragma code_seg(".text$00544280")
-uint32_t d26C_00544280()
+uint32_t GetGZCLSID_00544280()
 {
     return 0x4a222b98;
 }
@@ -1090,7 +1090,7 @@ unsigned char __fastcall d26G_005468D0(char *p)
 
 
 #pragma code_seg(".text$00547880")
-uint32_t d26C_00547880()
+uint32_t GetGZCLSID_00547880()
 {
     return 0x8a6e4fa4;
 }
@@ -1111,7 +1111,7 @@ uint32_t d26C_0054CE30()
 
 
 #pragma code_seg(".text$00556E50")
-uint32_t d26C_00556E50()
+uint32_t GetGZCLSID_00556E50()
 {
     return 0x4a5b69ed;
 }
@@ -1125,7 +1125,7 @@ uint32_t d26C_0055B240()
 
 
 #pragma code_seg(".text$0055B390")
-uint32_t d26C_0055B390()
+uint32_t GetGZCLSID_0055B390()
 {
     return 0x8a41625a;
 }
@@ -1150,7 +1150,7 @@ d26G * __fastcall d26H_00562DA0(d26G *p)
 
 
 #pragma code_seg(".text$0056DC60")
-uint32_t d26C_0056DC60()
+uint32_t GetGZCLSID_0056DC60()
 {
     return 0x96e75f5;
 }
@@ -1192,7 +1192,7 @@ uint32_t d26C_00576E00()
 
 
 #pragma code_seg(".text$00576E50")
-uint32_t d26C_00576E50()
+uint32_t GetID_00576E50()
 {
     return 0x6a7b4397;
 }
@@ -1241,7 +1241,7 @@ uint32_t d26C_0057C010()
 
 
 #pragma code_seg(".text$0057C020")
-uint32_t d26C_0057C020()
+uint32_t GetID_0057C020()
 {
     return 0x4a1332e8;
 }
@@ -1283,7 +1283,7 @@ uint32_t d26C_0057EA90()
 
 
 #pragma code_seg(".text$0057EAF0")
-uint32_t d26C_0057EAF0()
+uint32_t GetID_0057EAF0()
 {
     return 0xebfb0404;
 }

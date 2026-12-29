@@ -8,10 +8,10 @@ struct G124_006FAE50 {
     char other[0x14];
     G124Vec_006FAE50 v;
     void Sub(void *p, int a, int b);
-    void Run(int a, int b);
+    void GetHospitalBuildings(int a, int b);
 };
 #pragma code_seg(".text$006FAE50")
-void G124_006FAE50::Run(int a, int b)
+void G124_006FAE50::GetHospitalBuildings(int a, int b)
 {
     for (unsigned i = 0; i < v.size(); i++)
         Sub(&v[i], a, b);

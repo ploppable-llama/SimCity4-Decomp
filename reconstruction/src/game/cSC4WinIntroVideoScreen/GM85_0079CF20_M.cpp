@@ -1,10 +1,10 @@
 struct G85_0079CF20 {
 	virtual void d0(); virtual void AddRef();
-	bool QI(unsigned id, void **pp);
+	bool QueryInterface(unsigned id, void **pp);
 	bool Base_0099B774(unsigned id, void **pp);
 };
 #pragma code_seg(".text$0079CF20")
-bool G85_0079CF20::QI(unsigned id, void **pp)
+bool G85_0079CF20::QueryInterface(unsigned id, void **pp)
 {
 	switch (id) {
 	case 1: case 0x2a3832aa:

@@ -34,7 +34,7 @@ typedef std::vector<uint8_t> cPathData_006D7070;
 class cPathFinder_006D7070
 {
 public:
-	void GetPath(cPathData_006D7070 &data, uint32_t &typeMask);
+	void GetCompressedRoute(cPathData_006D7070 &data, uint32_t &typeMask);
 private:
 	bool IsInCity_006D7070(int x, int z) const { return (uint32_t)x < mCellCountX && (uint32_t)z < mCellCountZ; }
 	void AppendCell(cPathData_006D7070 &data, const cPathNode_006D7070 *node);
@@ -98,7 +98,7 @@ inline bool GetDirection_006D7070(short stepX, short stepZ, int &direction)
 }
 
 #pragma code_seg(".text$006D7070")
-void cPathFinder_006D7070::GetPath(cPathData_006D7070 &data, uint32_t &typeMask)
+void cPathFinder_006D7070::GetCompressedRoute(cPathData_006D7070 &data, uint32_t &typeMask)
 {
 	data.clear();
 	typeMask = 0;

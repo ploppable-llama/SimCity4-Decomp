@@ -14,10 +14,10 @@ struct G225_007C2610 {
     G225O_007C2610* o50;
     int f54, f58, f5c;
     char f60;
-    bool Set(G225O_007C2610* p, char flag);
+    bool SetBackgroundPicture(G225O_007C2610* p, char flag);
 };
 #pragma code_seg(".text$007C2610")
-bool G225_007C2610::Set(G225O_007C2610* p, char flag)
+bool G225_007C2610::SetBackgroundPicture(G225O_007C2610* p, char flag)
 {
     bool r = true;
     G225O_007C2610* old = o50;

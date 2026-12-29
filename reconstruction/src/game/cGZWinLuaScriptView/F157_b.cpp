@@ -123,9 +123,9 @@ static __declspec(noinline) bool ReadFile8B19D0(const cIName *path, cStrBuf *out
 	}
 	return ok;
 }
-struct cHost8B1A80 : Fill<6> { virtual int Handle(const cRZString *o, cIGZString *src, int extra) = 0; int Fn8B1A80(cIGZString *src, int extra); };
+struct cHost8B1A80 : Fill<6> { virtual int Handle(const cRZString *o, cIGZString *src, int extra) = 0; int RunScriptFile(cIGZString *src, int extra); };
 #pragma code_seg(".text$008B1A80")
-int cHost8B1A80::Fn8B1A80(cIGZString *src, int extra)
+int cHost8B1A80::RunScriptFile(cIGZString *src, int extra)
 {
 	int r = 0;
 	cRZString out;

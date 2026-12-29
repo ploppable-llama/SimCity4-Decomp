@@ -33,7 +33,7 @@ struct Base56_0056E340 {
     PV_0056E340(78) PV_0056E340(79) PV_0056E340(80) PV_0056E340(81) PV_0056E340(82) PV_0056E340(83) PV_0056E340(84) PV_0056E340(85) PV_0056E340(86) PV_0056E340(87) PV_0056E340(88) PV_0056E340(89)
     PV_0056E340(90) PV_0056E340(91) PV_0056E340(92) PV_0056E340(93) PV_0056E340(94) PV_0056E340(95) PV_0056E340(96) PV_0056E340(97) PV_0056E340(98) PV_0056E340(99) PV_0056E340(100) PV_0056E340(101)
     virtual void SetMode_0056E340(int, int);
-    bool DoMessage(Msg56_0056E340* msg);
+    bool HandleEnterState(Msg56_0056E340* msg);
 };
 struct Ctl56_0056E340 : Base56_0056E340 {
     char pad_0x4[0x288 - 4];
@@ -52,12 +52,12 @@ struct Ctl56_0056E340 : Base56_0056E340 {
     int m394;
     void UpdateLayout_0056E340();
     void UpdateState_0056E340();
-    bool DoMessage(Msg56_0056E340* msg);
+    bool HandleEnterState(Msg56_0056E340* msg);
 };
 #pragma code_seg(".text$0056E340")
-bool Ctl56_0056E340::DoMessage(Msg56_0056E340* msg)
+bool Ctl56_0056E340::HandleEnterState(Msg56_0056E340* msg)
 {
-    bool result = Base56_0056E340::DoMessage(msg);
+    bool result = Base56_0056E340::HandleEnterState(msg);
     if (msg)
     {
         switch (msg->type)

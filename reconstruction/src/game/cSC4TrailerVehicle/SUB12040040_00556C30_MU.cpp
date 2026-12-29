@@ -9,9 +9,9 @@ struct Rel_00556C30 { V1 V1 virtual void Release(); };
 char FUN_005d9730_00556C30(S*, unsigned, void*, int);
 void FUN_005da550_00556C30(S*, void*);
 struct Veh_00556C30 { bool Read(S* s); };
-struct Trl_00556C30 : Veh_00556C30 { char pad_0xad[0x2b0 - sizeof(Veh_00556C30)]; std::vector<unsigned long> v2b0; std::vector<unsigned long> v2bc; char m2c8[0xc]; Rel_00556C30* m2d4; unsigned m2d8; bool ReadT(S* s); };
+struct Trl_00556C30 : Veh_00556C30 { char pad_0xad[0x2b0 - sizeof(Veh_00556C30)]; std::vector<unsigned long> v2b0; std::vector<unsigned long> v2bc; char m2c8[0xc]; Rel_00556C30* m2d4; unsigned m2d8; bool Read_00556C30(S* s); };
 #pragma code_seg(".text$00556C30")
-bool Trl_00556C30::ReadT(S* s)
+bool Trl_00556C30::Read_00556C30(S* s)
 {
     unsigned short ver;
     s->r16(&ver);

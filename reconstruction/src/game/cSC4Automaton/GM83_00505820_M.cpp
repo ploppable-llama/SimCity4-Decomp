@@ -1,4 +1,4 @@
-struct C83_00505820 {
+struct cSC4Automaton_00505820 {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -105,7 +105,7 @@ struct C83_00505820 {
     void HandleReachedRouteDestination();
 };
 #pragma code_seg(".text$00505820")
-void C83_00505820::HandleReachedRouteDestination()
+void cSC4Automaton_00505820::HandleReachedRouteDestination()
 {
     V30(4, 1);
     V30(0x20, 1);

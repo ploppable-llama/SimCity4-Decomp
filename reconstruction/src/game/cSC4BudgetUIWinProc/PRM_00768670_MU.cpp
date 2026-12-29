@@ -9,10 +9,10 @@ G196F_00768670_00768670 *FUN_00913c46_00768670();
 struct G196W_00768670_00768670 {
     char pad_0xad[0x10]; G196A_00768670_00768670 *p; char pad_0x14[0x194-0x14]; char flag; char pad_0x195[0x19d-0x195]; char done;
     void FUN_00767990_00768670();
-    void Show();
+    void ShowWindow();
 };
 #pragma code_seg(".text$00768670")
-void G196W_00768670_00768670::Show()
+void G196W_00768670_00768670::ShowWindow()
 {
     G196C_00768670_00768670 *c;
     G196D_00768670_00768670 *d;

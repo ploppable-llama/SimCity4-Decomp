@@ -147,7 +147,7 @@ public:
 	virtual void vfn_0x13C_007AB130(); virtual void vfn_0x140_007AB130(); virtual void vfn_0x144_007AB130(); virtual void vfn_0x148_007AB130();
 	virtual void vfn_0x14C_007AB130(); virtual void vfn_0x150_007AB130(); virtual void vfn_0x154_007AB130(); virtual void vfn_0x158_007AB130();
 	virtual void vfn_0x15C_007AB130(); virtual void vfn_0x160_007AB130();
-	virtual bool Plot();   // +0x164
+	virtual bool GZPaint();   // +0x164
 	virtual void vfn_0x168_007AB130(); virtual void vfn_0x16C_007AB130(); virtual void vfn_0x170_007AB130(); virtual void vfn_0x174_007AB130();
 	virtual void vfn_0x178_007AB130(); virtual void vfn_0x17C_007AB130(); virtual void vfn_0x180_007AB130(); virtual void vfn_0x184_007AB130();
 	virtual void vfn_0x188_007AB130(); virtual void vfn_0x18C_007AB130(); virtual void vfn_0x190_007AB130(); virtual void vfn_0x194_007AB130();
@@ -181,7 +181,7 @@ public:
 };
 
 #pragma code_seg(".text$007AB130")
-bool cSC4WinRegionScroll_007AB130::Plot()
+bool cSC4WinRegionScroll_007AB130::GZPaint()
 {
 	if (!mTimer.IsTimerRunning())
 	{

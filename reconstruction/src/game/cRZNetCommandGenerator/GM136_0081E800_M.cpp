@@ -2,10 +2,10 @@ struct G136C_0081E800 {
     virtual void v0();
     virtual void AddRef();
     int pad;
-    bool QI(unsigned id, void** out);
+    bool QueryInterface(unsigned id, void** out);
 };
 #pragma code_seg(".text$0081E800")
-bool G136C_0081E800::QI(unsigned id, void** out)
+bool G136C_0081E800::QueryInterface(unsigned id, void** out)
 {
     void* p;
     switch (id) {

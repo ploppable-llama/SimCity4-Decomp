@@ -18,12 +18,12 @@ int FUN_0081e720(...);
 undefined2 __fastcall FUN_0081e760(int arg1);
 int FUN_0081e7b0(...);
 void __fastcall FUN_0081e7d0(undefined2 *arg1, int _edx, undefined2 arg2, undefined4 arg3);
-int FUN_0081e800(...);
-int __fastcall FUN_0081e860(int *arg1);
+int QueryInterface_0081E800(...);
+int __fastcall Release_0081E860(int *arg1);
 void __fastcall FinalRelease_0081E880(int *arg1);
 int FUN_0081e8a0(...);
 int FUN_0081e8b0(...);
-undefined4 __fastcall FUN_0081e8c0(int arg1);
+undefined4 __fastcall Shutdown_0081E8C0(int arg1);
 int FUN_0081e990(...);
 int FUN_0081e9e0(...);
 int FUN_0081ef00(...);
@@ -41,12 +41,12 @@ int FUN_0081f7d0(...);
 int FUN_0081f8d0(...);
 undefined4 __fastcall FUN_0081f910(int arg1);
 undefined4 __fastcall FUN_0081f920(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_0081f980(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_0081f9c0(int *arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_0081f9e0(int *arg1, int _edx, undefined4 arg2);
-int FUN_0081fa60(...);
+undefined4 __fastcall SetSocketStyle_0081F980(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
+void __fastcall GetMyAddress_0081F9C0(int *arg1, int _edx, undefined4 arg2);
+void __fastcall GetMyPeerAddress_0081F9E0(int *arg1, int _edx, undefined4 arg2);
+int IsReadableAndOrWritable_0081FA60(...);
 void __fastcall Connect_0081FB50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-bool __fastcall FUN_0081fb80(int *arg1, int _edx, int *arg2, char *arg3);
+bool __fastcall Accept_0081FB80(int *arg1, int _edx, int *arg2, char *arg3);
 char *  FUN_0081fc00();
 char *  FUN_0081fc06();
 char *  FUN_0081fc0c();
@@ -171,7 +171,7 @@ extern undefined PTR_PTR_00a81174;
 struct I81FA { G9_16(a) G9_16(b) G9_16(c) G9_4(d) G9_4(e) G9_4(f) virtual void q0(); virtual void q1(); virtual void q2(); virtual bool s63(int *, int, char *); };
 struct I81FB { G9_4(a) G9_4(b) virtual void s8(int, int, int); };
 #pragma code_seg(".text$0081FB80")
-bool __fastcall FUN_0081fb80(int *arg1, int _edx, int *arg2, char *arg3)
+bool __fastcall Accept_0081FB80(int *arg1, int _edx, int *arg2, char *arg3)
 {
   bool c1;
 

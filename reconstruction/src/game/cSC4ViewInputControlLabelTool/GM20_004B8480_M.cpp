@@ -3,7 +3,7 @@ struct G20Pol { virtual void d1_a(); virtual void d2_a(); virtual void d3_a(); v
 struct G20Str { char pad_0xad[4]; int begin; int end; };
 struct G20Obj { char pad_0xad[8]; G20Str s; };
 struct G20Url { void F00823a90(int a, G20Str *s); void Change(int a, G20Obj *p); };
-struct G20Ctl { bool F005fb100(unsigned id, void **ppv); void F004bdf00(); bool QI(unsigned id, void **ppv); };
+struct G20Ctl { bool F005fb100(unsigned id, void **ppv); void F004bdf00(); bool QueryInterface(unsigned id, void **ppv); };
 struct G20Rc { int l, t, r, b; };
 struct G20Path { char pad_0xad[0x18]; G20Rc rc; void SetStartRect(int a, int b, int c, int d); };
 struct G20Sp { virtual void d1_a(); virtual void d2_a();  virtual void Rel(); };
@@ -13,7 +13,7 @@ extern G20Chan *DAT_00b50900;
 struct G20Svc { virtual void d1_a(); virtual void d2_a(); virtual void d3_a(); virtual void d4_a(); virtual void d5_a(); virtual void d6_a(); virtual void d7_a();  virtual void vfn_0x1c(int x); virtual void d1_b(); virtual void d2_b(); virtual void d3_b(); virtual void d4_b(); virtual void d5_b(); virtual void d6_b(); virtual void d7_b(); virtual void d8_b(); virtual void d9_b(); virtual void d10_b();  virtual char vfn_0x48(); };
 struct G20Sys { bool SetID(G20Svc *s); };
 #pragma code_seg(".text$004B8480")
-bool G20Ctl::QI(unsigned id, void **ppv)
+bool G20Ctl::QueryInterface(unsigned id, void **ppv)
 {
 	if (id != 0x452294aa)
 		return F005fb100(id, ppv);

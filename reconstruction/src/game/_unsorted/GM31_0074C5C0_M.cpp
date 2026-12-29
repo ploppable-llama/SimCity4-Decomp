@@ -11,6 +11,6 @@ extern int DAT_00b49ba0; extern float DAT_00ab3b5c; extern float DAT_00ab8b80;
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg(".text$0074C5C0")
-float __cdecl F74C5C0() { return DAT_00ab3b5c; }
+float __cdecl CellWidth_0074C5C0() { return DAT_00ab3b5c; }
 #pragma code_seg()
 #pragma code_seg()

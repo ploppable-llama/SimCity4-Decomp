@@ -71,10 +71,10 @@ struct cMapBF83
 {
 	char pad_0xad[0x24];
 	TreeF83 t;      // +0x24
-	bool GetStrs(unsigned k, cIGZString *a, cIGZString *b);   // 0x0092A1F6
+	bool GetCommandInfo(unsigned k, cIGZString *a, cIGZString *b);   // 0x0092A1F6
 };
 #pragma code_seg(".text$0092A1F6")
-bool cMapBF83::GetStrs(unsigned k, cIGZString *a, cIGZString *b)
+bool cMapBF83::GetCommandInfo(unsigned k, cIGZString *a, cIGZString *b)
 {
 	sNodeF83 *n = t.Find(k);
 	if (n != t.header)

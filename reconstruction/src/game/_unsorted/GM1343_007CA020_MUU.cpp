@@ -244,11 +244,11 @@ typedef struct _iobuf_007CA020_007CA020 FILE; typedef int BOOL; typedef struct _
 void __fastcall FUN_007c9600_007CA020_007CA020(int *arg1);
 undefined4 * __fastcall FUN_007c9b10_007CA020_007CA020(undefined4 *arg1);
 void __fastcall FUN_007ca020_007CA020_007CA020(undefined4 *arg1);
-undefined1 __fastcall FUN_007ca200_007CA020_007CA020(int arg1, int _edx, int *arg2);
+undefined1 __fastcall InsertModel_007CA200_007CA020_007CA020(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007ca4d0_007CA020_007CA020(int *arg1, int _edx, uint arg2, uint arg3);
 undefined4 __fastcall FUN_007cacd0_007CA020_007CA020(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_007cb530_007CA020_007CA020(int *arg1);
-undefined4 __fastcall FUN_007cb940_007CA020_007CA020(int *arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_007CB940_007CA020_007CA020(int *arg1, int _edx, int arg2, undefined4 *arg3);
 uint __fastcall FUN_007cbba0_007CA020_007CA020(int arg1, int _edx, int *arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_007cbd70_007CA020_007CA020(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall FUN_007cbe40_007CA020_007CA020(int arg1);

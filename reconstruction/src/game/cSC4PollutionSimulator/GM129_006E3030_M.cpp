@@ -27,7 +27,7 @@ struct G129_W_006E3030 {
     virtual void vfn_0x64();
     virtual void vfn_0x68(unsigned x, unsigned y, short f);
 };
-struct G129_C_006E3030 {
+struct cSC4PollutionSimulator_006E3030 {
     char pad_0xad[0x4c];
     G129_W_006E3030* w;
     char pad_0x50[0x208 - 0x50];
@@ -35,7 +35,7 @@ struct G129_C_006E3030 {
     void SetIsRadioactive(unsigned x, unsigned y, unsigned char f);
 };
 #pragma code_seg(".text$006E3030")
-void G129_C_006E3030::SetIsRadioactive(unsigned x, unsigned y, unsigned char f)
+void cSC4PollutionSimulator_006E3030::SetIsRadioactive(unsigned x, unsigned y, unsigned char f)
 {
     unsigned s = w->vfn_0x2c();
     w->vfn_0x68(x >> s, y >> s, f);

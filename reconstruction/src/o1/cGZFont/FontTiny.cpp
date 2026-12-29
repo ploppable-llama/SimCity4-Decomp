@@ -54,20 +54,20 @@ struct cFont
 	int m84;
 
 	int Ascent();
-	void SetFlags(uint32_t mask, bool set);
-	void SetMode(int v);
-	float GetF54();
-	float GetF58();
-	bool GetM7c(uint32_t *out);
-	bool SetM7c(uint32_t v);
-	bool IsTwo(uint32_t v);
-	void GetF68(float *a, float *b);
-	void GetF70(float *a, float *b);
-	void GetM74(int *a, int *b);
-	void SetM74(int a, int b);
-	int Sum7c();
-	int Get3c(int a, int b);
-	int Sum84();
+	void SetStyle(uint32_t mask, bool set);
+	void SetAntialiasing(int v);
+	float GetAntialiasingGammaCorrection();
+	float GetAntialiasingSharpness();
+	bool GetCodePage(uint32_t *out);
+	bool SetCodePage(uint32_t v);
+	bool IsCharEncodingAvailable(uint32_t v);
+	void GetScaling(float *a, float *b);
+	void GetAdvanceScaling(float *a, float *b);
+	void GetSpacingAdjustment(int *a, int *b);
+	void SetSpacingAdjustment(int a, int b);
+	int GetLineHeight();
+	int CharHeight(int a, int b);
+	int GetSizeAboveBaseline();
 };
 
 #pragma code_seg(".text$0089603D")
@@ -77,7 +77,7 @@ int cFont::Ascent()
 }
 
 #pragma code_seg(".text$008962A9")
-void cFont::SetFlags(uint32_t mask, bool set)
+void cFont::SetStyle(uint32_t mask, bool set)
 {
 	mask &= 0x3c;
 	if (set)
@@ -87,40 +87,40 @@ void cFont::SetFlags(uint32_t mask, bool set)
 }
 
 #pragma code_seg(".text$00896654")
-void cFont::SetMode(int v)
+void cFont::SetAntialiasing(int v)
 {
 	if (v)
 		m4c = v;
 }
 
 #pragma code_seg(".text$00896662")
-float cFont::GetF54()
+float cFont::GetAntialiasingGammaCorrection()
 {
 	return f54;
 }
 
 #pragma code_seg(".text$00896666")
-float cFont::GetF58()
+float cFont::GetAntialiasingSharpness()
 {
 	return f58;
 }
 
 #pragma code_seg(".text$0089666A")
-bool cFont::GetM7c(uint32_t *out)
+bool cFont::GetCodePage(uint32_t *out)
 {
 	*out = m7c;
 	return true;
 }
 
 #pragma code_seg(".text$00896678")
-bool cFont::SetM7c(uint32_t v)
+bool cFont::SetCodePage(uint32_t v)
 {
 	m7c = v;
 	return true;
 }
 
 #pragma code_seg(".text$00896684")
-bool cFont::IsTwo(uint32_t v)
+bool cFont::IsCharEncodingAvailable(uint32_t v)
 {
 	bool r = false;
 	if (v == 2)
@@ -129,28 +129,28 @@ bool cFont::IsTwo(uint32_t v)
 }
 
 #pragma code_seg(".text$00896692")
-void cFont::GetF68(float *a, float *b)
+void cFont::GetScaling(float *a, float *b)
 {
 	*a = f68;
 	*b = f6c;
 }
 
 #pragma code_seg(".text$008966A7")
-void cFont::GetF70(float *a, float *b)
+void cFont::GetAdvanceScaling(float *a, float *b)
 {
 	*a = f70;
 	*b = 1.0f;
 }
 
 #pragma code_seg(".text$008966BB")
-void cFont::GetM74(int *a, int *b)
+void cFont::GetSpacingAdjustment(int *a, int *b)
 {
 	*a = m74;
 	*b = m78;
 }
 
 #pragma code_seg(".text$008966D0")
-void cFont::SetM74(int a, int b)
+void cFont::SetSpacingAdjustment(int a, int b)
 {
 	if (m74 != a)
 		m74 = a;
@@ -159,19 +159,19 @@ void cFont::SetM74(int a, int b)
 }
 
 #pragma code_seg(".text$008966EB")
-int cFont::Sum7c()
+int cFont::GetLineHeight()
 {
 	return m78 + m3c;
 }
 
 #pragma code_seg(".text$008966F2")
-int cFont::Get3c(int a, int b)
+int cFont::CharHeight(int a, int b)
 {
 	return m3c;
 }
 
 #pragma code_seg(".text$008966F8")
-int cFont::Sum84()
+int cFont::GetSizeAboveBaseline()
 {
 	return m84 + m78;
 }

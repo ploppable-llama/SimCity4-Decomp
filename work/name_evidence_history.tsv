@@ -1,2 +1,2 @@
-date	commit	functions	available	used	other	generated	weak	missing	estimated	candidate	disputed	lua_words	described	none	version	recheck
-2026-12-29	7a5d65d57	34352	11268	5067	2147	1965	345	1744	2189	5247	175	83	0	15390	1.f1a7.2	0
+date	commit	functions	available	used	other	generated	weak	missing	estimated	candidate	disputed	lua_words	described	none	version	recheck	forwarding
+2026-12-29	ebbd33c97	34352	11268	6210	1563	560	120	1736	2189	5247	175	83	0	15390	1.f1a7.3	0	1079

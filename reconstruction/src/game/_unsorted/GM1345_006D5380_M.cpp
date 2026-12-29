@@ -243,7 +243,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void __fastcall FUN_006d4c10(int arg1);
 void __fastcall FUN_006d50e0(int arg1, int _edx, int *arg2);
-uint __fastcall FUN_006d51b0(int arg1, int _edx, int *arg2);
+uint __fastcall Read_006D51B0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006d5200(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006d5280(int arg1, int _edx, int *arg2);
 void __stdcall FUN_006d5380(int *arg1);
@@ -256,7 +256,7 @@ undefined4 * __fastcall FUN_006d5860(undefined4 *arg1, int _edx, byte arg2);
 undefined4  FUN_006d5ae0(...);
 undefined4 __fastcall FUN_006d5b00(int arg1);
 undefined4  FUN_006d5c50(int *arg1);
-undefined4 __fastcall FUN_006d5d20(int *arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_006D5D20(int *arg1, int _edx, int arg2, undefined4 *arg3);
 uint __fastcall FUN_006d5d80(int arg1, int _edx, undefined4 arg2, byte arg3);
 void __fastcall FUN_006d64b0(undefined4 *arg1, int _edx, int *arg2);
 int * __fastcall FUN_006d68b0(int *arg1, int _edx, int *arg2);
@@ -266,7 +266,7 @@ undefined4 * __fastcall FUN_006d6c30(undefined4 *arg1, int _edx, undefined4 *arg
 void __fastcall FUN_006d6ca0(undefined4 *arg1);
 void __fastcall FUN_006d6ed0(int *arg1, int _edx, undefined2 *arg2, undefined2 *arg3, undefined4 arg4, uint arg5, char arg6);
 undefined4 __fastcall FUN_006d7050(undefined4 arg1, int _edx, byte arg2);
-/* WARNING: Removing unreachable block (ram,0x006d7093) */ void __fastcall FUN_006d7070(int arg1, int _edx, undefined4 *arg2, uint *arg3);
+/* WARNING: Removing unreachable block (ram,0x006d7093) */ void __fastcall GetCompressedRoute_006D7070(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 undefined1 __fastcall FUN_006d7960(int arg1, int _edx, uint arg2, uint arg3, int *arg4, int arg5);
 undefined4 __fastcall FUN_006d7e50(int arg1);
 void __fastcall FUN_006d8710(int arg1);

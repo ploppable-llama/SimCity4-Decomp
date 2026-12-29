@@ -280,7 +280,7 @@ undefined4 * __fastcall FUN_006e9f00(undefined4 *arg1, int _edx, byte arg2);
 /* WARNING: Removing unreachable block (ram,0x006ea06c) */ undefined4 __fastcall Shutdown_006E9F60(int arg1);
 void __fastcall FUN_006ea0e0(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_006ea1c0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006ea2f0(int arg1, int _edx, int *arg2);
+void __fastcall GetAllPortLots_006EA2F0(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_006ea3b0(undefined4 *arg1, int _edx, byte arg2);
 uint __fastcall FUN_006ea3f0(int arg1, int _edx, undefined4 arg2, int *arg3);
 undefined4 __fastcall FUN_006ea950(int arg1);
@@ -305,7 +305,7 @@ undefined4 __fastcall FUN_006f00f0(undefined4 arg1, int _edx, byte arg2);
 /* WARNING: Removing unreachable block (ram,0x006f02d6) */ undefined4 __fastcall FUN_006f0110(int arg1);
 /* WARNING: Removing unreachable block (ram,0x006f06b0) */ undefined4 __fastcall FUN_006f03b0(int arg1);
 /* WARNING: Removing unreachable block (ram,0x006f0a0d) */ /* WARNING: Removing unreachable block (ram,0x006f0ba6) */ undefined4 __fastcall FUN_006f0880(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_006f0e30(int *arg1, int _edx, int arg2, int *arg3);
+undefined4 __fastcall QueryInterface_006F0E30(int *arg1, int _edx, int arg2, int *arg3);
 uint FUN_00408480(...);
 uint FUN_00411870(...);
 uint FUN_00411d70(...);
@@ -432,9 +432,9 @@ struct ItemA { char pad_u1[0xc]; bool dirty; char p1; short x; short z; char pad
 struct LNA { LNA *next; LNA *prev; ItemA *val; };
 struct TTA {};
 typedef std::vector<PtA *> VecA;
-struct CA { char pad_u2[0x44]; LNA *hdr; void GetAll(VecA *out); };
+struct CA { char pad_u2[0x44]; LNA *hdr; void GetAllPortLots(VecA *out); };
 #pragma code_seg(".text$006EA2F0")
-void CA::GetAll(VecA *out)
+void CA::GetAllPortLots(VecA *out)
 {
     GA *g;
     LNA *h = hdr;

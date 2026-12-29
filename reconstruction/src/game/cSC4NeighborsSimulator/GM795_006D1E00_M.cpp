@@ -25,9 +25,9 @@ __forceinline Alloc1* GetAlloc1()
     }
     return DAT_00b207dc;
 }
-struct TS_006D1E00 { V16 virtual void GetAll(List1*); void FUN_006d1e00(List1* out, char all); };
+struct TS_006D1E00 { V16 virtual void GetAll(List1*); void GetConnectedCities(List1* out, char all); };
 #pragma code_seg(".text$006D1E00")
-void TS_006D1E00::FUN_006d1e00(List1* out, char all)
+void TS_006D1E00::GetConnectedCities(List1* out, char all)
 {
     out->FUN_00411df0();
     List1 l;

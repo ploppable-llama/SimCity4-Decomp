@@ -37,7 +37,7 @@ struct G235H_00580A30 {
 struct G235Sub_00580A30 { unsigned GetT_00890198(); };
 extern G235G_00580A30 *DAT_00b43d1c;
 extern G235H_00580A30 *DAT_00b43cec;
-struct G235_00580A30 {
+struct cSC4ViewInputControlTorch_00580A30 {
     char pad_0xad[0x1c]; G235B_00580A30 *m1c; char pad_0x20[0x30 - 0x20];
     G235A_00580A30 *m30; int m34; char pad_0x38[0x3c - 0x38];
     int m3c, m40, m44; char pad_0x48[0x60 - 0x48];
@@ -50,7 +50,7 @@ struct G235_00580A30 {
     bool OnMouseMove(int a, int b, unsigned flags);
 };
 #pragma code_seg(".text$00580A30")
-bool G235_00580A30::OnMouseMove(int a, int b, unsigned flags)
+bool cSC4ViewInputControlTorch_00580A30::OnMouseMove(int a, int b, unsigned flags)
 {
     unsigned t = sub.GetT_00890198();
     if (m1c->Q(a, b, &m34, 0)) {

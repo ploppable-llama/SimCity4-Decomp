@@ -107,11 +107,11 @@ struct G194O_00657A30 {
     virtual void S28(unsigned a);
     virtual void S2c(unsigned a);
 };
-struct G194_00657A30 {
+struct cSC4UndergroundNetworkTool_00657A30 {
     static void __stdcall SetQuadTrianglesToDraw(G194O_00657A30 *o, int unused);
 };
 #pragma code_seg(".text$00657A30")
-void __stdcall G194_00657A30::SetQuadTrianglesToDraw(G194O_00657A30 *o, int unused)
+void __stdcall cSC4UndergroundNetworkTool_00657A30::SetQuadTrianglesToDraw(G194O_00657A30 *o, int unused)
 {
     G194R_00657A30 *ref = 0;
     if (o->QI(0x4a10afc2, &ref)) {

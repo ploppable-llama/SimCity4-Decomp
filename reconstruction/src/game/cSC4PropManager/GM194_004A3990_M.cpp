@@ -17,7 +17,7 @@ struct G194O_004A3990 {
 };
 struct G194N_004A3990 { G194N_004A3990 *next, *prev; G194O_004A3990 *val; };
 struct G194L_004A3990 { G194N_004A3990 *h; ~G194L_004A3990(); };
-struct G194_004A3990 {
+struct cSC4PropManager_004A3990 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -54,7 +54,7 @@ struct G194_004A3990 {
     void RemoveStreetPropsFromTile(int a, int b);
 };
 #pragma code_seg(".text$004A3990")
-void G194_004A3990::RemoveStreetPropsFromTile(int a, int b)
+void cSC4PropManager_004A3990::RemoveStreetPropsFromTile(int a, int b)
 {
     G194L_004A3990 l;
     l.h = 0;

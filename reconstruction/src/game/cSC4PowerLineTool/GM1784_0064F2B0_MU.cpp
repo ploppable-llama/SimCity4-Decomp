@@ -8,10 +8,10 @@ struct C64F_0064F2B0 {
     int m70; int p74; int m78; char pad_0x7c[0x1f0 - 0x7c]; Prev64F_0064F2B0 *prev; char pad_0x1f4[0x36c - 0x1f4];
     It64F_0064F2B0 *ib, *ie;
     __forceinline bool Has_0064F2B0(unsigned j) { for (It64F_0064F2B0 *it = ib; it != ie; ++it) if (it->x == pts[j].x && it->z == pts[j].z) return true; return false; }
-    void DrawRanges(int start);
+    void SetTerrainHilight(int start);
 };
 #pragma code_seg(".text$0064F2B0")
-void C64F_0064F2B0::DrawRanges(int start)
+void C64F_0064F2B0::SetTerrainHilight(int start)
 {
     for (int i = start; i < m78; ++i)
         for (unsigned j = rg[i].lo; j <= rg[i].hi; ++j)

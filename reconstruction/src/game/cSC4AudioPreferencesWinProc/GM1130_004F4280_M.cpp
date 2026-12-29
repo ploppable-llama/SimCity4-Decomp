@@ -24,9 +24,9 @@ struct AP3Src8 { V4 V1 virtual AP3Win* f5(); };
 struct AP3Msg { unsigned int type; unsigned int a; unsigned int id; int val; };
 struct AP3Proc { void* vt; AP3Src* m4; AP3Src8* m8;
     bool FUN_004f35f0(unsigned int, AP3Win*, int);
-    bool DoMsg(AP3Win*, AP3Msg*); };
+    bool DoWinProcMessage(AP3Win*, AP3Msg*); };
 #pragma code_seg(".text$004F4280")
-bool AP3Proc::DoMsg(AP3Win* win, AP3Msg* msg)
+bool AP3Proc::DoWinProcMessage(AP3Win* win, AP3Msg* msg)
 {
     if (!win->f71()) return false;
     if (win != m4->f3()) { AP3Src8* s8 = m8; if (!s8 || s8->f5() != win) return false; }

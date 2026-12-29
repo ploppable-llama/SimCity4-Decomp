@@ -20,7 +20,7 @@ struct Grid_004B06F0 {
     CellMap_004B06F0 cells;
     char pad_0x29[0x60 - 0x29];
     int minX, minZ, maxX, maxZ;
-    int Fn(cISC4Occupant_004B06F0 *obj, int id, unsigned char side, float *out);
+    int CheckIntersection(cISC4Occupant_004B06F0 *obj, int id, unsigned char side, float *out);
 };
 __forceinline void SideState_004B06F0(Side_004B06F0 &s, Cell_004B06F0 &c, int id, int &r)
 {
@@ -36,7 +36,7 @@ __forceinline void SideState_004B06F0(Side_004B06F0 &s, Cell_004B06F0 &c, int id
 }
 //@@block 004B06F0
 #pragma code_seg(".text$004B06F0")
-int Grid_004B06F0::Fn(cISC4Occupant_004B06F0 *obj, int id, unsigned char side, float *out)
+int Grid_004B06F0::CheckIntersection(cISC4Occupant_004B06F0 *obj, int id, unsigned char side, float *out)
 {
     int r = 0;
     *out = 3.402823466e+38F;

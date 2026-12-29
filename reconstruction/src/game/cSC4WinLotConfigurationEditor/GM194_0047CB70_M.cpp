@@ -27,13 +27,13 @@ struct G194I_0047CB70 {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void S44(cRZString_0047CB70 *a, cRZString_0047CB70 *b, int c, int d, int e);
 };
-struct G194_0047CB70 {
+struct cSC4WinLotConfigurationEditor_0047CB70 {
     int pad;
     G194I_0047CB70 *w;
     bool DoShowHelpUI(int unused);
 };
 #pragma code_seg(".text$0047CB70")
-bool G194_0047CB70::DoShowHelpUI(int unused)
+bool cSC4WinLotConfigurationEditor_0047CB70::DoShowHelpUI(int unused)
 {
     cRZString_0047CB70 t(LIT("Help System"));
     cRZString_0047CB70 m(LIT("The answer to all your questions is:\nAsk Paul Pedriana"));

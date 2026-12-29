@@ -14,14 +14,14 @@ struct G212Msg_007CC000 {
 void* __cdecl New_009133DA(unsigned n);
 struct G212Mgr_007CC000 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();  virtual void Q14(unsigned, unsigned, G212Ref_007CC000*); };
 G212Mgr_007CC000* __cdecl Mgr_008793EC();
-struct G212C_007CC000 {
+struct cSC4CameraControl_007CC000 {
     char pad_0xad[0x100];
     int a[4];
     int b[4];
     void SendPreViewChangeMessage(int mode);
 };
 #pragma code_seg(".text$007CC000")
-void G212C_007CC000::SendPreViewChangeMessage(int mode)
+void cSC4CameraControl_007CC000::SendPreViewChangeMessage(int mode)
 {
     if (mode == 2) {
         G212Ref_007CC000 ref;

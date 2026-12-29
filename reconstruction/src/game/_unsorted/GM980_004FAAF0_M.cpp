@@ -16,9 +16,9 @@ struct IA_4FA { V16 V4 V1 V1 virtual bool Has(u32); V1 V1 virtual R4_4FA Get(u32
 struct IB_4FA { V4 V1 V1 V1 virtual bool Has(u32); V1 V1 virtual R4_4FA Get(u32); };
 extern IA_4FA* g_b43d98_4FA; extern IB_4FA* g_b43d78_4FA; extern u32 g_b098dc_4FA; extern ITer_4FA* g_b43cf4_4FA;
 struct Lot_4FA { u32 m0; u32 m4; };
-struct X_4FA { V16 V1 V1 V1 virtual bool Find(u32, V3_4FA*); IOcc_4FA* Fn(IOcc_4FA* o, Lot_4FA* l, u32 a3, u32 a4, u32 a5); };
+struct X_4FA { V16 V1 V1 V1 virtual bool Find(u32, V3_4FA*); IOcc_4FA* Dispatch(IOcc_4FA* o, Lot_4FA* l, u32 a3, u32 a4, u32 a5); };
 #pragma code_seg(".text$004FAAF0")
-IOcc_4FA* X_4FA::Fn(IOcc_4FA* o, Lot_4FA* lot, u32 a3, u32 a4, u32 a5)
+IOcc_4FA* X_4FA::Dispatch(IOcc_4FA* o, Lot_4FA* lot, u32 a3, u32 a4, u32 a5)
 {
     if (o) {
         V3_4FA v;

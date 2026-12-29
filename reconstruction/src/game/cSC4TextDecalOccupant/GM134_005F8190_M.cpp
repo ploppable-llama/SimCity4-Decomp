@@ -4,7 +4,7 @@ struct G134S_005F8190 {
     virtual void S14(unsigned id, void *a, G134R_005F8190 **out);
 };
 extern G134S_005F8190 *DAT_00b43ce4;
-struct G134C_005F8190 {
+struct cSC4TextDecalOccupant_005F8190 {
     char pad_0xad0[0x6c];
     char f6c[0x44];
     G134R_005F8190 *fb0;
@@ -12,7 +12,7 @@ struct G134C_005F8190 {
     void UpdateTexture();
 };
 #pragma code_seg(".text$005F8190")
-void G134C_005F8190::UpdateTexture()
+void cSC4TextDecalOccupant_005F8190::UpdateTexture()
 {
     if (fb0) { G134R_005F8190 *t = fb0; fb0 = 0; t->Release(); }
     G134S_005F8190 *s = DAT_00b43ce4;

@@ -71,9 +71,9 @@ class cWinMgr120
 {
 public:
 	bool Post9DA90E(uint32_t kind, uint32_t arg, uint32_t extra);   // 0x009DA90E
-	bool Shutdown9DA7A1();   // 0x009DA7A1
+	bool Shutdown();   // 0x009DA7A1
 	void SetCursorPos9DA9A4(int32_t x, int32_t y);   // 0x009DA9A4
-	bool Init9DAA1C();   // 0x009DAA1C
+	bool Init();   // 0x009DAA1C
 	void Init9DB1BC();   // 0x009DB1BC
 	void Shut9DB279();   // 0x009DB279
 protected:
@@ -110,7 +110,7 @@ bool cWinMgr120::Post9DA90E(uint32_t kind, uint32_t arg, uint32_t extra)
 }
 
 #pragma code_seg(".text$009DA7A1")
-bool cWinMgr120::Shutdown9DA7A1()
+bool cWinMgr120::Shutdown()
 {
 	if (inited)
 	{
@@ -156,7 +156,7 @@ void cWinMgr120::SetCursorPos9DA9A4(int32_t x, int32_t y)
 }
 
 #pragma code_seg(".text$009DAA1C")
-bool cWinMgr120::Init9DAA1C()
+bool cWinMgr120::Init()
 {
 	if (!inited)
 	{

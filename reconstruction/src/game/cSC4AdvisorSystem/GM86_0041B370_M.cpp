@@ -1,9 +1,9 @@
 struct B86_0041B370 { int x, y; };
 struct T86_0041B370 { void Ins(B86_0041B370 *out, const int *v); };
 struct S86_0041B370 { T86_0041B370 *Get(const int *k); };
-struct C86_0041B370 { char pad_0xad[0x68]; S86_0041B370 m; bool SubscribeToEvent(int a, int b); };
+struct cSC4AdvisorSystem_0041B370 { char pad_0xad[0x68]; S86_0041B370 m; bool SubscribeToEvent(int a, int b); };
 #pragma code_seg(".text$0041B370")
-bool C86_0041B370::SubscribeToEvent(int a, int b)
+bool cSC4AdvisorSystem_0041B370::SubscribeToEvent(int a, int b)
 {
     B86_0041B370 tmp;
     T86_0041B370 *t = m.Get(&a);

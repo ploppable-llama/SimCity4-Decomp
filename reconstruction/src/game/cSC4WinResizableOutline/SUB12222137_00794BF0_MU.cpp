@@ -150,7 +150,7 @@ public:
 class cSC4WinResizableOutline_00794BF0
 {
 public:
-	bool DrawFrame();
+	bool GZPaint();
 
 	uint8_t pad_0x00[0x24];
 	cRZRect mArea;            // +0x24
@@ -169,7 +169,7 @@ public:
 };
 
 #pragma code_seg(".text$00794BF0")
-bool cSC4WinResizableOutline_00794BF0::DrawFrame()
+bool cSC4WinResizableOutline_00794BF0::GZPaint()
 {
 	uint32_t color;
 	if (mIsDragging)

@@ -374,9 +374,9 @@ struct Obj4
 	virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
 	virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
 	virtual void v23(); virtual void v24(); virtual void v25();
-	bool fn8AE7D0(uint32_t iid, void **out);
+	bool QueryInterface_008AE7D0(uint32_t iid, void **out);
 	uint32_t AddRef_008AE800();
-	uint32_t fn8AE810();
+	uint32_t Release_008AE810();
 	void fn8AE830();
 };
 
@@ -434,7 +434,7 @@ int ArgIndex(lua_State *L)
 uint32_t Obj2::K8AE770() { return 0xcbd101a9; }
 
 #pragma code_seg(".text$008AE7D0")
-bool Obj4::fn8AE7D0(uint32_t iid, void **out)
+bool Obj4::QueryInterface_008AE7D0(uint32_t iid, void **out)
 {
 	switch (iid)
 	{
@@ -457,7 +457,7 @@ uint32_t Obj4::AddRef_008AE800()
 }
 
 #pragma code_seg(".text$008AE810")
-uint32_t Obj4::fn8AE810()
+uint32_t Obj4::Release_008AE810()
 {
 	if (FLD(uint32_t, 0x20) > 1)
 		return --FLD(uint32_t, 0x20);

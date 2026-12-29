@@ -12,10 +12,10 @@ struct G198_005F7B50 {
     G198T_005F7B50 *mb4;
     G198T_005F7B50 *mb8;
     void FUN_005f7810();
-    void F(G198V_005F7B50 v);
+    void SetTextColor(G198V_005F7B50 v);
 };
 #pragma code_seg(".text$005F7B50")
-void G198_005F7B50::F(G198V_005F7B50 v)
+void G198_005F7B50::SetTextColor(G198V_005F7B50 v)
 {
     G198V_005F7B50 *p = &c9c;
     if (!(fabs(v.x - c9c.x) < 0.0001f) || !(fabs(v.y - p->y) < 0.0001f) || !(fabs(v.z - p->z) < 0.0001f)) {

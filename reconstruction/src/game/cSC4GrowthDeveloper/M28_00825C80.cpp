@@ -21,7 +21,7 @@ undefined4 __fastcall FUN_008260a0(int arg1, int _edx, uint arg2, undefined1 *ar
 int __fastcall FUN_00826330(int arg1);
 undefined1 __fastcall FUN_00826350(int *arg1);
 undefined4 __fastcall FUN_00826370(int arg1);
-undefined1 __fastcall FUN_008264b0(int arg1);
+undefined1 __fastcall IsStarted_008264B0(int arg1);
 undefined4  FUN_008264c0(undefined4 *arg1);
 int FUN_00826510(...);
 void __fastcall FUN_00826560(int arg1, int _edx, int arg2, int arg3, undefined4 arg4);
@@ -167,7 +167,7 @@ undefined1 __fastcall FUN_00826350(int *arg1)
 }
 
 #pragma code_seg(".text$008264B0")
-undefined1 __fastcall FUN_008264b0(int arg1)
+undefined1 __fastcall IsStarted_008264B0(int arg1)
 {
   return *(undefined1 *)(arg1 + 8);
 }

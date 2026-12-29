@@ -52,7 +52,7 @@ int FUN_007778d0_00777D60(...);
 int FUN_00777b90_00777D60(...);
 int FUN_00777bb0_00777D60(...);
 undefined4 __fastcall DoWinProcMessage_00777BD0_00777D60(int *arg1, int _edx, int *arg2, uint *arg3);
-undefined4 __fastcall FUN_00777c90_00777D60(int *arg1, int _edx, int arg2);
+undefined4 __fastcall GZOnButtonActivate_00777C90_00777D60(int *arg1, int _edx, int arg2);
 void __fastcall FUN_00777cc0_00777D60(int arg1);
 int FUN_00777ce0_00777D60(...);
 void __fastcall FUN_00777cf0_00777D60(int arg1);

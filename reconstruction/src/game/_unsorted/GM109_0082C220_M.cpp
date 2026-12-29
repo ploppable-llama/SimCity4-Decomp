@@ -45,10 +45,10 @@ struct G109Q_0082C220 {
 };
 struct G109C_0082C220 {
     unsigned p0; unsigned col[4]; unsigned mapped[4]; G109P_0082C220 *pal; G109Q_0082C220 *dev;
-    void F(unsigned i, unsigned c);
+    void SetColor(unsigned i, unsigned c);
 };
 #pragma code_seg(".text$0082C220")
-void G109C_0082C220::F(unsigned i, unsigned c)
+void G109C_0082C220::SetColor(unsigned i, unsigned c)
 {
     col[i] = c;
     mapped[i] = pal->Map(c >> 16, c >> 8, c);

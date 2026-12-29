@@ -4035,3 +4035,11 @@ date	function	new	original	grade
 2026-12-29	00A6E105	cRZFastCompression3::GetLengthOfDecompressedData	cRZFastCompression3::GetLengthOfDecompressedData	certain
 2026-12-29	00A6E1A4	cRZFastCompression3::GetCompressionVersionString	cRZFastCompression3::GetCompressionVersionString	certain
 2026-12-29	007B4B80	cSC4WinRegionView::InitSignpost	cSC4WinRegionView::InitSignpost	likely
+2026-12-29	0081EA30	cRZNetCommandGenerator::Init	cRZNetCommandGenerator::Init	certain
+2026-12-29	004902E0	cSC4ModelMaker_004902E0::AddModel	cSC4ModelMaker::AddModel	likely
+2026-12-29	00624FD0	cSC4NetworkTool_00624FD0::PlaceNetworkOccupantById	cSC4NetworkTool::PlaceNetworkOccupantById	likely
+2026-12-29	0062A5C0	cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve	cSC4NetworkTool::DestroyOccupantsAndResolve	likely
+2026-12-29	00691E20	cSC4BudgetSimulator_00691E20::ComputeTax	cSC4BudgetSimulator::ComputeTax	likely
+2026-12-29	006FF520	cSC4ResidentialSimulator_006FF520::DoDailySimulation	cSC4ResidentialSimulator::DoDailySimulation	likely
+2026-12-29	008D9020	RZDrawBltStretch_008D9020	RZDrawBltStretch	likely
+2026-12-29	008F7A50	cGZWWWSystem_008F7A50::AddHTTPJobToCache	cGZWWWSystem::AddHTTPJobToCache	certain

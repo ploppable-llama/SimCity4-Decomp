@@ -285,7 +285,7 @@ undefined4 __fastcall FUN_00447900(int arg1);
 void __fastcall FUN_00447a00(undefined4 *arg1);
 void __fastcall FUN_00447a90(int *arg1, int _edx, uint arg2, undefined4 arg3);
 undefined4 __fastcall FUN_00447b20(int arg1);
-void __fastcall FUN_00447fd0(int *arg1, int _edx, int *arg2);
+void __fastcall SetNewPriority_00447FD0(int *arg1, int _edx, int *arg2);
 uint FUN_00408480(...);
 uint FUN_0040ae00(...);
 uint FUN_00414250(...);

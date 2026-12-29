@@ -245,7 +245,7 @@ public:
 	virtual bool RemoveClipboardID(uint32_t id);             // 9  0x0092314F
 	virtual bool RemoveClipboard(cIGZClipboard78_00922A66 *c);        // 10 0x009230E4
 	virtual bool IsDataTypeAvailable(uint32_t type, uint32_t id);                 // 11 0x009229F3
-	virtual uint32_t GetAvailableTypes(uint32_t *arr, uint32_t *count, uint32_t id);  // 12 0x00922A66
+	virtual uint32_t GetAvailableClipboardDataTypes(uint32_t *arr, uint32_t *count, uint32_t id);  // 12 0x00922A66
 	virtual int32_t GetClipboardWithType(uint32_t type);                          // 13 0x00922AFA
 	virtual bool GetData(uint32_t type, uint32_t iid, void **out, uint32_t id);   // 14 0x00922B4B
 	virtual bool SetData(cIGZUnknown *d, uint32_t notify, uint32_t id);           // 15 0x00922BCA
@@ -273,7 +273,7 @@ public:
 
 
 #pragma code_seg(".text$00922A66")
-uint32_t cMgr78_00922A66::GetAvailableTypes(uint32_t *arr, uint32_t *count, uint32_t id)
+uint32_t cMgr78_00922A66::GetAvailableClipboardDataTypes(uint32_t *arr, uint32_t *count, uint32_t id)
 {
     cRZCriticalSectionHolder_00922A66 h(CS());
     if (id == 0xFFFFFFFF)

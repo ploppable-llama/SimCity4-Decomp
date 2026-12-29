@@ -262,7 +262,7 @@ undefined1 __fastcall FUN_005689b1(undefined1 arg1);
 undefined1 __fastcall FUN_00568a49(undefined1 arg1);
 undefined1 __fastcall FUN_00568ae1(undefined1 arg1);
 undefined1 __fastcall FUN_00568af7(undefined1 arg1);
-undefined4  FUN_00568f30(undefined4 arg1, undefined4 *arg2);
+undefined4  CreateAutomaton_00568F30(undefined4 arg1, undefined4 *arg2);
 undefined4 __fastcall FUN_00568fd0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, int *arg4);
 int __fastcall FUN_005690d0(int arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
 undefined4 __fastcall FUN_00569230(int arg1, int _edx, int *arg2);

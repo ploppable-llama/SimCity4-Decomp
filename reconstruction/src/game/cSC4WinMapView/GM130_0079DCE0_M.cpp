@@ -3,10 +3,10 @@ struct G130W_0079DCE0 {
     virtual void v0(); virtual void AddRef();
     char pad_0xad[4];
     G130B_0079DCE0 b;
-    bool QI_0079DCE0(unsigned iid, void **out);
+    bool QueryInterface(unsigned iid, void **out);
 };
 #pragma code_seg(".text$0079DCE0")
-bool G130W_0079DCE0::QI_0079DCE0(unsigned iid, void **out)
+bool G130W_0079DCE0::QueryInterface(unsigned iid, void **out)
 {
     switch (iid) {
     case 0x452294aa:

@@ -396,21 +396,21 @@ typedef struct _iobuf_00689940 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_00688370_00689940(int arg1);
+void __fastcall GetValue_00688370_00689940(int arg1);
 undefined1 __fastcall FUN_00688510_00689940(int *arg1);
-void __fastcall FUN_006886a0_00689940(int arg1);
+void __fastcall GetValue_006886A0_00689940(int arg1);
 undefined1 __fastcall FUN_00688830_00689940(int *arg1);
-void __fastcall FUN_006889c0_00689940(int arg1);
+void __fastcall GetValue_006889C0_00689940(int arg1);
 undefined1 __fastcall Init_00688B50_00689940(int *arg1);
 void __fastcall GetValue_00688CE0_00689940(int arg1);
 undefined1 __fastcall Init_00688E90_00689940(int *arg1);
-void __fastcall FUN_00689020_00689940(int arg1);
-undefined1 __fastcall FUN_006891d0_00689940(int *arg1);
-void __fastcall FUN_00689360_00689940(int arg1);
+void __fastcall GetValue_00689020_00689940(int arg1);
+undefined1 __fastcall Init_006891D0_00689940(int *arg1);
+void __fastcall GetValue_00689360_00689940(int arg1);
 undefined1 __fastcall FUN_00689510_00689940(int *arg1);
-void __fastcall FUN_006896a0_00689940(int arg1);
+void __fastcall GetValue_006896A0_00689940(int arg1);
 undefined1 __fastcall FUN_00689830_00689940(int *arg1);
-void __stdcall FUN_00689940_00689940(int arg1);
+void __stdcall GetValue_00689940(int arg1);
 void __fastcall FUN_00689a80_00689940(int *arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00689c70_00689940(int *arg1, int _edx, undefined4 *arg2);
 /* WARNING (jumptable): Unable to track spacebase fully for stack */ undefined1 __fastcall FUN_00689e50_00689940(int *arg1);
@@ -452,7 +452,7 @@ uint FUN_0068aa70_00689940(...);
 uint FUN_0068ab90_00689940(...);
 uint FUN_0068b570_00689940(...);
 uint FUN_0068b610_00689940(...);
-uint FUN_006e8fd0_00689940(...);
+uint QueryInterface_006E8FD0_00689940(...);
 uint FUN_006e91c0_00689940(...);
 uint FUN_006e9c60_00689940(...);
 uint FUN_006e9d30_00689940(...);
@@ -529,9 +529,9 @@ struct Ctx9_00689940 { virtual void a0_00689940(); virtual void a1_00689940(); v
 struct O9_00689940 { virtual void a0_00689940(); virtual void a1_00689940(); virtual void Release(); virtual void a3_00689940(); virtual void a4_00689940(); virtual void a5_00689940(); virtual void a6_00689940(); virtual void a7_00689940(); virtual int Value(); };
 struct Base9_00689940 { virtual bool Query(unsigned, O9_00689940 **); };
 struct Lookup9_00689940 { V0_00689940 v; Base9_00689940 *Find(unsigned id) { return (Base9_00689940 *)((V1_00689940 *)this)->s34((int)id); } };
-struct T9_00689940 { void F(Ctx9_00689940 *c); };
+struct T9_00689940 { void GetValue(Ctx9_00689940 *c); };
 #pragma code_seg(".text$00689940")
-void T9_00689940::F(Ctx9_00689940 *c)
+void T9_00689940::GetValue(Ctx9_00689940 *c)
 {
     Str9_00689940 str;
     {

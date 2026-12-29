@@ -58,7 +58,7 @@ public:
 	virtual void b4();
 	virtual void b8();
 	bool QueryInterfaceX(uint32_t iid, void **out);   // 0x0094C431
-	uint32_t AddRefX();         // 0x0094C47C
+	uint32_t AddRef();         // 0x0094C47C
 	uint32_t ReleaseX();        // 0x0094C483
 	uint32_t refs;
 };
@@ -159,7 +159,7 @@ bool cSib::QueryInterfaceX(uint32_t iid, void **out)
 	return true;
 }
 #pragma code_seg(".text$0094C47C")
-uint32_t cSib::AddRefX()
+uint32_t cSib::AddRef()
 {
 	return ++refs;
 }

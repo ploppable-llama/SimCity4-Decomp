@@ -244,18 +244,18 @@ void  FUN_0082bc70_0082BD90_0082BD90(...);
 void  FUN_0082bc80_0082BD90_0082BD90(...);
 undefined4 __fastcall FUN_0082bc90_0082BD90_0082BD90(uint arg1);
 void __fastcall AddEngine_0082BD30_0082BD90_0082BD90(int arg1, int _edx, int *arg2);
-void __fastcall RegisterBufferCache_0082BD90_0082BD90_0082BD90(int arg1, int _edx, int arg2);
+void __fastcall RegisterBufferCache_0082BD90(int arg1, int _edx, int arg2);
 undefined4  FUN_0082bde0_0082BD90_0082BD90(...);
 undefined4 * __fastcall FUN_0082be00_0082BD90_0082BD90(undefined4 *arg1, int _edx, byte arg2);
 undefined4 __fastcall FUN_0082be90_0082BD90_0082BD90(int *arg1, int _edx, int arg2, undefined4 *arg3);
 void __fastcall FUN_0082bf80_0082BD90_0082BD90(int *arg1);
 void __fastcall FUN_0082c270_0082BD90_0082BD90(int arg1, int _edx, int arg2);
-void __fastcall FUN_0082c290_0082BD90_0082BD90(int arg1, int _edx, char arg2);
-void __fastcall FUN_0082c2b0_0082BD90_0082BD90(int arg1, int _edx, char arg2);
+void __fastcall SetBltModulate_0082C290_0082BD90_0082BD90(int arg1, int _edx, char arg2);
+void __fastcall SetAntialiasing_0082C2B0_0082BD90_0082BD90(int arg1, int _edx, char arg2);
 void __fastcall FUN_0082c2d0_0082BD90_0082BD90(int arg1, int _edx, float arg2);
 void __fastcall FUN_0082c480_0082BD90_0082BD90(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0082c4e0_0082BD90_0082BD90(int arg1);
-void __fastcall FUN_0082c500_0082BD90_0082BD90(int arg1);
+void __fastcall Resume_0082C500_0082BD90_0082BD90(int arg1);
 void __fastcall FUN_0082c9a0_0082BD90_0082BD90(undefined4 *arg1);
 void __fastcall FUN_0082ca40_0082BD90_0082BD90(undefined4 *arg1);
 void __fastcall FUN_0082cc60_0082BD90_0082BD90(int *arg1, int _edx, float *arg2, int arg3);
@@ -290,7 +290,7 @@ uint FUN_005e55e0_0082BD90_0082BD90(...);
 uint FUN_005e5620_0082BD90_0082BD90(...);
 uint FUN_00676cc0_0082BD90_0082BD90(...);
 uint FUN_0079dd60_0082BD90_0082BD90(...);
-uint FUN_0082b890_0082BD90_0082BD90(...);
+uint QueryInterface_0082B890_0082BD90_0082BD90(...);
 uint FUN_0082bbf0_0082BD90_0082BD90(...);
 uint FUN_0082cae0_0082BD90_0082BD90(...);
 uint FUN_0082cf40_0082BD90_0082BD90(...);
@@ -338,7 +338,7 @@ struct V5_0082BD90_0082BD90 { virtual int s0_0082BD90_0082BD90(int,int,int,int,i
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0082BD90_0082BD90*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$0082BD90")
-void __fastcall RegisterBufferCache_0082BD90_0082BD90_0082BD90(int arg1, int _edx, int arg2)
+void __fastcall RegisterBufferCache_0082BD90(int arg1, int _edx, int arg2)
 {
 
   int i1;

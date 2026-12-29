@@ -21,9 +21,9 @@ u32 Const988C00() { return 0x20; }
 #pragma code_seg(".text$00988C80")
 u32 __stdcall InitAlphaSystem_00988C80(u32 a) { return Impl985D40(a); }
 #pragma code_seg(".text$00988C90")
-u32 __stdcall W988C90(u32 a, u32 b) { return Impl9888E0(a, b); }
+u32 __stdcall AlphaSurfaceFromFile_00988C90(u32 a, u32 b) { return Impl9888E0(a, b); }
 #pragma code_seg(".text$00988CB0")
-u32 __stdcall W988CB0(u32 a) { return Impl988A80(a); }
+u32 __stdcall MaskSurfaceFromFile_00988CB0(u32 a) { return Impl988A80(a); }
 #pragma code_seg(".text$0098CD90")
 void *cG::Del98CD90(u32 flags)
 {

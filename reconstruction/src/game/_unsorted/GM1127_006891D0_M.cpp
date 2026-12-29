@@ -181,9 +181,9 @@ struct S006891D0 {
     void FUN_00687960();
     char FUN_0099bc31();
     char FUN_0099c2c3();
-    char F();
+    char Init();
 };
-char S006891D0::F() {
+char S006891D0::Init() {
     unsigned i = 0;
     LS l;
     l.s.b = 0; l.s.e = 0; l.s.c = 0;

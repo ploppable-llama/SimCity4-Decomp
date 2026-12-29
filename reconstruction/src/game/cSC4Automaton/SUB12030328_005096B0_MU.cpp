@@ -92,10 +92,10 @@ public:
     int index;
     char ma0[4];
     char ma4[4];
-    void UpdateRoute();
+    void UpdateAttraction();
 };
 #pragma code_seg(".text$005096B0")
-void Walker_005096B0::UpdateRoute()
+void Walker_005096B0::UpdateAttraction()
 {
     if (HasFlag_005096B0(0x4000))
         return;

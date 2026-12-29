@@ -108,9 +108,9 @@ struct PP_711A_00711A70 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtua
 struct TN_711A_00711A70 { int c; TN_711A_00711A70* parent; TN_711A_00711A70* left; TN_711A_00711A70* right; unsigned key; unsigned val; };
 struct It_711A_00711A70 { TN_711A_00711A70* p; It_711A_00711A70() {} };
 struct Map_711A_00711A70 { TN_711A_00711A70* head; int a[6]; It_711A_00711A70 find(const unsigned&); };
-struct T_711A_00711A70 { char p[0x70]; Map_711A_00711A70* b; Map_711A_00711A70* e; unsigned GetConnectedOccupantCount(PP_711A_00711A70* p, unsigned key); };
+struct cSC4TrafficSimulator_00711A70 { char p[0x70]; Map_711A_00711A70* b; Map_711A_00711A70* e; unsigned GetConnectedOccupantCount(PP_711A_00711A70* p, unsigned key); };
 #pragma code_seg(".text$00711A70")
-unsigned T_711A_00711A70::GetConnectedOccupantCount(PP_711A_00711A70* p, unsigned key)
+unsigned cSC4TrafficSimulator_00711A70::GetConnectedOccupantCount(PP_711A_00711A70* p, unsigned key)
 {
     UV_711A_00711A70 ids;
     ids.b = 0;

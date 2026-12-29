@@ -8,9 +8,9 @@ struct G73N_006CE160 {
   G73R_006CE160 e;
   char pad_0xad2[0x10-sizeof(G73R_006CE160)];
   G73R_006CE160 s;
-  void SetE(G73D_006CE160 *d);
+  void SetExpirationDate(G73D_006CE160 *d);
   void SetS(G73D_006CE160 *d);
 };
 #pragma code_seg(".text$006CE160")
-void G73N_006CE160::SetE(G73D_006CE160 *d) { e.Set_009B2C1C(d->Get()); }
+void G73N_006CE160::SetExpirationDate(G73D_006CE160 *d) { e.Set_009B2C1C(d->Get()); }
 #pragma code_seg()

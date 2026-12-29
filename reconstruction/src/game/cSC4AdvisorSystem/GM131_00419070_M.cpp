@@ -5,10 +5,10 @@ struct M131_00419070 {
 };
 struct S131_00419070 {
   char pad_0xad[0x4c]; M131_00419070 m;
-  int Get(int key);
+  int GetAdvisor(int key);
 };
 #pragma code_seg(".text$00419070")
-int S131_00419070::Get(int key) {
+int S131_00419070::GetAdvisor(int key) {
   It131_00419070 *it;
   int r = 0;
   m.Find(&it, &key);

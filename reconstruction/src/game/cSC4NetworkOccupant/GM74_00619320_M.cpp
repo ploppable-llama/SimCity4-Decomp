@@ -38,11 +38,11 @@ virtual void v35();
 virtual void v36();
 virtual void v37();
 virtual int Get(int a);
-bool Connects(int a, int b);
+bool ConnectsToNeighbor(int a, int b);
 };
 bool __cdecl G74L_Helper_00620EE0(int x, int y);
 #pragma code_seg(".text$00619320")
-bool G74L_Net_00619320::Connects(int a, int b)
+bool G74L_Net_00619320::ConnectsToNeighbor(int a, int b)
 {
 	if (Pred(b)) return G74L_Helper_00620EE0(Get(b), a);
 	return false;

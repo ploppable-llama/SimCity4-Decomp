@@ -123,10 +123,10 @@ struct This836k_0042DC90 {
 	char f158; char pad_0x159[7]; char f160; char pad_0x161[0xe7]; T248_836k_0042DC90 *f248; char pad_0x24c[0x18]; int f264; Tm836k_0042DC90 f268;
 	char FindNewJob_00425a30_0042DC90(); char CheckCommute_0042d9e0_0042DC90(); void simulate_balloons_00428590_0042DC90(int); void AdvSimDay_0040f460_0042DC90();
 	void UpdateTrip_00427770_0042DC90(int, int, int, int, int); char DispatchPylon_00426480_0042DC90();
-	void Sim();
+	void simulate_day();
 };
 #pragma code_seg(".text$0042DC90")
-void This836k_0042DC90::Sim()
+void This836k_0042DC90::simulate_day()
 {
     bool skip = !fc0 || SP836k_0042DC90().p->MA8();
     if (skip)

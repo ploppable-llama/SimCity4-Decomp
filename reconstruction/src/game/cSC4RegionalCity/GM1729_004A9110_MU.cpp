@@ -7,11 +7,11 @@ struct G81L_004A9110_004A9110 { G81N_004A9110_004A9110 *h; };
 
 struct G81_004A9110_004A9110 {
     char pad_0xad[0x18c]; G81L_004A9110_004A9110 lst; char x[4];
-    bool Update();
+    bool UpdateLocalDeals();
     void G81F_004A8EC0_004A9110(G81L_004A9110_004A9110 *l, void *x, int f);   // 0x004A8EC0
 };
 #pragma code_seg(".text$004A9110")
-bool G81_004A9110_004A9110::Update()
+bool G81_004A9110_004A9110::UpdateLocalDeals()
 {
     G81L_004A9110_004A9110 *l = &lst;
     G81F_004A8EC0_004A9110(l, x, 1);

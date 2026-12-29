@@ -9,10 +9,10 @@ struct G195G_0051BCE0_0051BCE0 : Fill<46> { virtual G195Svc_0051BCE0_0051BCE0 *G
 extern G195G_0051BCE0_0051BCE0 *DAT_00b43cec_0051BCE0;
 struct G195A_0051BCE0_0051BCE0 {
     int p0, p4, p8; unsigned m;
-    bool Exit(void *a, int state);
+    bool HandleExitState(void *a, int state);
 };
 #pragma code_seg(".text$0051BCE0")
-bool G195A_0051BCE0_0051BCE0::Exit(void *a, int state)
+bool G195A_0051BCE0_0051BCE0::HandleExitState(void *a, int state)
 {
 if (state == 4) { unsigned k = m; VM_0051BCE0& mp = DAT_00b43cec_0051BCE0->Get()->map; VM_0051BCE0::iterator it = mp.find(k); if (it != mp.end()) { G195Val_0051BCE0_0051BCE0* v = &(*it).second; if (v) v->Proc_005172D0(a); } } return false;
 }

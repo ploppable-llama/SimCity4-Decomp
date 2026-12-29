@@ -463,7 +463,7 @@ void __fastcall GetSchoolSystemTotals_006FA240(int param_1, int _edx, undefined4
 void __fastcall GetHospitalSystemTotals_006FA260(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
 void  FUN_006face0(int *param_1, int *param_2, int *param_3);
 void __fastcall FUN_006fade0(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
-void __fastcall FUN_006fae50(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
+void __fastcall GetHospitalBuildings_006FAE50(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
 void __fastcall FUN_006faec0(int param_1, int _edx, int *param_2);
 void __fastcall FUN_006faff0(int param_1, int _edx, int param_2, int *param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6);
 undefined4 * __fastcall FUN_006fb9f0(undefined4 *param_1, int _edx, undefined4 *param_2);
@@ -477,8 +477,8 @@ int *  FUN_006fccc0(int *param_1, int param_2, undefined4 *param_3);
 void  FUN_006fcd70(undefined4 param_1, undefined4 param_2, int *param_3, int *param_4, int *param_5);
 int *  FUN_006fce10(undefined4 *param_1, undefined4 *param_2, int *param_3);
 void  FUN_006fcec0(int *param_1, int *param_2);
-void __fastcall FUN_006fcf30(int param_1, int _edx, undefined4 *param_2);
-void __fastcall FUN_006fcfd0(int param_1, int _edx, undefined4 *param_2);
+void __fastcall GetAverageEQGrid_006FCF30(int param_1, int _edx, undefined4 *param_2);
+void __fastcall GetAverageHQGrid_006FCFD0(int param_1, int _edx, undefined4 *param_2);
 void  FUN_006fd070(undefined4 param_1, undefined4 param_2, int *param_3, int *param_4);
 void __fastcall FUN_006fd0f0(int param_1, int _edx, int *param_2, int *param_3, undefined4 param_4, undefined4 param_5);
 undefined4 __fastcall FUN_006fd260(int param_1, int _edx, int *param_2, float *param_3, float *param_4, float *param_5);
@@ -590,9 +590,9 @@ struct GridA : IGridA, GridBaseA {
   virtual int SetType(int); virtual int s7(); virtual int s8(); virtual int SetSize(int);
   virtual int b0();
 };
-struct RS938a { int pad[0x1e]; int f78; void Avg(int a, int b, IGridA *c, int d, int e); void Get(IGridA **out, int a2, int a3); };
+struct RS938a { int pad[0x1e]; int f78; void Avg(int a, int b, IGridA *c, int d, int e); void GetAverageEQGrid(IGridA **out, int a2, int a3); };
 #pragma code_seg(".text$006FCF30")
-void RS938a::Get(IGridA **out, int a2, int a3)
+void RS938a::GetAverageEQGrid(IGridA **out, int a2, int a3)
 {
   IGridA *p = new GridA;
   *out = p;

@@ -8,10 +8,10 @@ struct G124T_006F7AB0 {
 struct G124_006F7AB0 {
     char pad_0xad[0x88];
     G124T_006F7AB0 *t[4];
-    void Run(unsigned a, unsigned b, unsigned char w);
+    void GetCellHQByWealth(unsigned a, unsigned b, unsigned char w);
 };
 #pragma code_seg(".text$006F7AB0")
-void G124_006F7AB0::Run(unsigned a, unsigned b, unsigned char w)
+void G124_006F7AB0::GetCellHQByWealth(unsigned a, unsigned b, unsigned char w)
 {
     unsigned y = b / t[0]->Dim();
     unsigned x = a / t[0]->Dim();

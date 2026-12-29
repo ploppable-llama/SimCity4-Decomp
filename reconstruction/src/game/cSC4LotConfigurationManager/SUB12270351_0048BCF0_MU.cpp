@@ -100,14 +100,14 @@ public:
 	virtual void vfn_0x40_0048BCF0(); virtual void vfn_0x44_0048BCF0(); virtual void vfn_0x48_0048BCF0(); virtual void vfn_0x4c_0048BCF0();
 	virtual void vfn_0x50_0048BCF0(); virtual void vfn_0x54_0048BCF0(); virtual void vfn_0x58_0048BCF0(); virtual void vfn_0x5c_0048BCF0();
 	virtual void GetMaxFootprintForBuildingFamilies_0048BCF0(std::vector<uint32_t> &ids, LotRect_0048BCF0 &size);   // +0x60
-	bool CreateGeneric(cSC4LotConfiguration_0048BCF0 **out, uint32_t buildingID);
+	bool CreateGenericLotConfiguration(cSC4LotConfiguration_0048BCF0 **out, uint32_t buildingID);
 
 	char pad_0x04[0x10];
 	cISC4BuildingDevelopmentSimulator_0048BCF0 *mBuildingSimulator;   // +0x14
 };
 
 #pragma code_seg(".text$0048BCF0")
-bool cSC4LotConfigurationManager_0048BCF0::CreateGeneric(cSC4LotConfiguration_0048BCF0 **out, uint32_t buildingID)
+bool cSC4LotConfigurationManager_0048BCF0::CreateGenericLotConfiguration(cSC4LotConfiguration_0048BCF0 **out, uint32_t buildingID)
 {
 	*out = 0;
 	bool result = false;

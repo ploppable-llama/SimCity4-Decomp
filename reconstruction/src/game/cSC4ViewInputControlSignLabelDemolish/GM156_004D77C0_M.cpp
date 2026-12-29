@@ -50,7 +50,7 @@ struct G156B_004D77C0 {
     virtual void d10();
     virtual void Post(unsigned a, unsigned b, int c, int d, int e);
 };
-struct G156T_004D77C0 {
+struct cSC4ViewInputControlSignLabelDemolish_004D77C0 {
     char pad_0xad[0x2c];
     G156O_004D77C0 *o;
     bool OnMouseUpL(int a, int b, int c);
@@ -58,7 +58,7 @@ struct G156T_004D77C0 {
 extern G156A_004D77C0 *DAT_00b43d10;
 extern G156B_004D77C0 *DAT_00b43cb8;
 #pragma code_seg(".text$004D77C0")
-bool G156T_004D77C0::OnMouseUpL(int a, int b, int c)
+bool cSC4ViewInputControlSignLabelDemolish_004D77C0::OnMouseUpL(int a, int b, int c)
 {
     if (o) {
         G156A_004D77C0 *s = DAT_00b43d10;

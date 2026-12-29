@@ -23,9 +23,9 @@ struct CB__0053EBB0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual vo
  virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4();
  virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4();
  virtual void F(unsigned a, unsigned b, unsigned c); };
-struct M__0053EBB0 { char pad_0xad[0x1c]; H__0053EBB0 h; void Visit(CB__0053EBB0 *cb); };
+struct M__0053EBB0 { char pad_0xad[0x1c]; H__0053EBB0 h; void InitializeNetworkConnectionBitmap(CB__0053EBB0 *cb); };
 #pragma code_seg(".text$0053EBB0")
-void M__0053EBB0::Visit(CB__0053EBB0 *cb)
+void M__0053EBB0::InitializeNetworkConnectionBitmap(CB__0053EBB0 *cb)
 {
     It__0053EBB0 b;
     h.Begin_004B0390(&b);

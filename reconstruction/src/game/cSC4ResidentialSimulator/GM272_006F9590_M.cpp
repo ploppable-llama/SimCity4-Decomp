@@ -6,10 +6,10 @@ struct G272L_006F9590 {
 struct G272V_006F9590 { G272L_006F9590* b; G272L_006F9590* e; unsigned size() const { return e - b; } G272L_006F9590& operator[](unsigned i) { return b[i]; } };
 struct G272_006F9590 {
   char pad_0xad[0x19c]; G272L_006F9590 l0; char pad_0xad2[8]; G272V_006F9590 v;
-  unsigned Total();
+  unsigned GetSchoolBuildingCount();
 };
 #pragma code_seg(".text$006F9590")
-unsigned G272_006F9590::Total() {
+unsigned G272_006F9590::GetSchoolBuildingCount() {
   unsigned n = 0;
   for (unsigned i = 0; i < v.size(); i++) n += v[i].size();
   return n + l0.size();

@@ -9,8 +9,8 @@ struct G73N_006CE160_006CE1E0 {
   char pad_0xad2[0x10-sizeof(G73R_006CE160_006CE1E0)];
   G73R_006CE160_006CE1E0 s;
   void SetE(G73D_006CE160_006CE1E0 *d);
-  void SetS(G73D_006CE160_006CE1E0 *d);
+  void SetSuspensionDate(G73D_006CE160_006CE1E0 *d);
 };
 #pragma code_seg(".text$006CE1E0")
-void G73N_006CE160_006CE1E0::SetS(G73D_006CE160_006CE1E0 *d) { s.Set_009B2C1C(d->Get()); }
+void G73N_006CE160_006CE1E0::SetSuspensionDate(G73D_006CE160_006CE1E0 *d) { s.Set_009B2C1C(d->Get()); }
 #pragma code_seg()

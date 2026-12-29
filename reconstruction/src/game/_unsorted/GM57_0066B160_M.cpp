@@ -1,4 +1,4 @@
-struct cSCEditValueDlg_0066B160 {
+struct OneCommandWindow_0066B160 {
  virtual void d0();
  virtual void d1();
  virtual void d2();
@@ -154,7 +154,7 @@ struct cSCEditValueDlg_0066B160 {
  bool GZOnCommand(unsigned id, int a);
 };
 #pragma code_seg(".text$0066B160")
-bool cSCEditValueDlg_0066B160::GZOnCommand(unsigned id, int a)
+bool OneCommandWindow_0066B160::GZOnCommand(unsigned id, int a)
 {
  bool r = false;
  if (id == 0x287259f6) r = V(a);

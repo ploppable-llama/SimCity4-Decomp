@@ -8,10 +8,10 @@ struct G114V_R_00742930 { virtual void s0(); virtual void s1(); virtual void s2(
 extern G114V_R_00742930 *DAT_00b43ddc;
 struct G114V_00742930 {
 	char pad_u1[0x38]; int stride; char pad_0x3c[0x6c-0x3c]; G114V_Cell_00742930 *cells;
-	void M(G114V_Rect_00742930 *r);
+	void DoLighting(G114V_Rect_00742930 *r);
 };
 #pragma code_seg(".text$00742930")
-void G114V_00742930::M(G114V_Rect_00742930 *r)
+void G114V_00742930::DoLighting(G114V_Rect_00742930 *r)
 {
 	G114V_R_00742930 *g = DAT_00b43ddc;
 	for (int y = r->y0; y <= r->y1; y++) {

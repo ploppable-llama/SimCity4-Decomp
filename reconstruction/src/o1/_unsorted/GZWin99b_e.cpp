@@ -15,11 +15,11 @@ struct WinList
 {
 	char pad_0xad[0x74];
 	std::list<cIGZWinL *> children;
-	bool f9977F2(cIGZWinL *w);
+	bool RemoveCtrlCreator(cIGZWinL *w);
 };
 
 #pragma code_seg(".text$009977F2")
-bool WinList::f9977F2(cIGZWinL *w)
+bool WinList::RemoveCtrlCreator(cIGZWinL *w)
 {
 	std::list<cIGZWinL *>::iterator it = std::find(children.begin(), children.end(), w);
 	if (it == children.end())

@@ -1,0 +1,2 @@
+{"kind":"batch","v":1,"by":"ploppable-llama","on":"2026-12-29","reader":"model"}
+{"op":"dispute","s":"fn:0090E242","name":"cRZCOMDllDirector::Release","why":"The body is also slot 9 of the cRZString tables, where it forwards IsEqual(reference) to IsEqual(pointer); our source uses it as cRZString::IsEqual.","hard":"other-symbol","read":"330d07aeacf2","cites":"0090E242: mov eax,[ecx]; jmp [eax+0x28]. Tables 00A80810 and 00A85478, slot 9; slot 10 at +0x28 is the target."}

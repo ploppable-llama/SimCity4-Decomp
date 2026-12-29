@@ -30,7 +30,7 @@ int FUN_00506dc0(...);
 undefined1  FUN_005072e0(int *param_1, int *param_2);
 undefined4  FUN_005073d0(int *param_1);
 undefined4  FUN_00507430(int *param_1);
-void  FUN_00507ac0(int *param_1);
+void  IsAutomatonOnscreen_00507AC0(int *param_1);
 int __fastcall FUN_00507b00(int param_1, int _edx, int *param_2);
 int __fastcall FUN_00507b50(int *param_1);
 int FUN_00507b80(...);

@@ -3,11 +3,11 @@ struct G125Out_0058DA90 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtua
 extern char DAT_00a9f108[];
 #define V(o) (*(G125V_0058DA90 *)((char *)this + o))
 #define I(o) (*(int *)((char *)this + o))
-struct G125M_0058DA90 {
+struct cSC4EffectsManager_0058DA90 {
     void GetStatsString(G125Out_0058DA90 *out);
 };
 #pragma code_seg(".text$0058DA90")
-void G125M_0058DA90::GetStatsString(G125Out_0058DA90 *out)
+void cSC4EffectsManager_0058DA90::GetStatsString(G125Out_0058DA90 *out)
 {
     out->Printf(DAT_00a9f108, I(0xc94), V(0xbac).size(), V(0xbb8).size(), V(0xb94).size(), I(0xc9c),
         V(0xbd0).size(), V(0xbdc).size(), I(0xc98),

@@ -17,6 +17,7 @@ FOO, BAR = ('cFoo', 'Init'), ('cFoo', 'Shutdown')
 def data(claims, slots=(), pops=None, args=None, header=None):
     d = sources.Data()
     d.claims, d.slots = {VA: [(n, g, k, '::'.join(n), '') for n, g, k in claims]}, {VA: list(slots)} if slots else {}
+    d.size, d.tables, d.base = {VA: (10, 'game')}, {}, {}
     d.pops, d.args, d.header = {VA: {pops}} if pops is not None else {}, args or {}, {}
     d.places, d.above, d.exe = collections.defaultdict(set), {}, True
     for (i, s), (m, n) in (header or {}).items():
@@ -62,6 +63,27 @@ class Grades(unittest.TestCase):
         cs = m.candidates(VA)
         self.assertEqual((cs[0]['name'][1], cs[0]['grade'], cs[1]['grade']), ('Init', 'likely', 'doubtful'))
         self.assertEqual(m.state(VA, cs), 'original')
+
+    def test_one_body_for_two_methods(self):
+        def state(*rows, base={}, above={}, size=10, name=FOO):
+            m = data([(name, 'A', 'anchor'), (name, 'W', 'fp')])
+            m.d.tables, m.d.base, m.d.above, m.d.size = {VA: [('00A00000', 'cFoo', 5, {name[1]})] + list(rows)}, base, above, {VA: (size, 'game')}
+            return m.state(VA, m.candidates(VA))
+        T = '00A10000'
+        self.assertEqual(state(), 'original')
+        self.assertEqual(state((T, 'cBar', 5, {'Init'})), 'original')                      # the same method of another class
+        self.assertEqual(state((T, 'cBar', 5, {'Reset'})), 'shared')
+        self.assertEqual(state((T, 'cBar', 7, set())), 'shared')                           # not known, but another slot
+        self.assertEqual(state((T, 'cBar', 5, set())), 'original')
+        self.assertEqual(state((T, 'cBar', 7, set()), size=100), 'original')
+        self.assertEqual(state((T, 'cBar', 7, {'Reset'}), size=100), 'shared')
+        self.assertEqual(state((T, 'cBar', 7, {'Reset'}), above={'cFoo': {'cBar'}}), 'original')
+        self.assertEqual(state((T, 'Class_00A10000', 7, set())), 'shared')
+        self.assertEqual(state((T, 'Class_00A10000', 7, set()), base={T: '00A20000', '00A00000': '00A20000'}), 'shared')        # a sibling
+        for base in ({'00A00000': T}, {T: '00A00000'}):                                    # base, descendant
+            self.assertEqual(state((T, 'Class_00A10000', 7, set()), base=base), 'original')
+        self.assertEqual(state((T, 'Class_00A10000', 7, set()), name=('cFoo', 'AddRef')), 'original')
+        self.assertEqual(state((T, 'cBar', 7, {'IsEqual'}), name=('cFoo', 'Release')), 'shared')
 
     def test_estimated_is_kept_apart(self):
         m = data([(FOO, 'W', 'fp')])
@@ -139,6 +161,35 @@ class Choices(unittest.TestCase):
         m = data(self.BOTH)
         self.assertEqual(self.problem(self.line(m, BAR), m, [BAR], BAR), '')                                   # we kept our name knowingly
 
+    def test_classes(self):
+        m = data(self.BOTH)
+        r = choices.class_row(m, [VA], 'G1_00401000', 'cFoo_00401000', m.candidates, '2026-01-01', '1')
+        self.assertEqual((r['functions'], r['original'], r['grade']), (VA, 'cFoo', 'certain'))
+        self.assertIsNone(choices.class_row(m, [VA], 'G1_00401000', 'cOther_00401000', m.candidates, '2026-01-01', '1'))
+        def problem(m, have='cFoo_00401000'):
+            return choices.class_problem(m, r, {have}, m.candidates)
+        self.assertEqual((problem(m), problem(m, 'G2')), ('', 'gone'))
+        self.assertEqual(problem(data([(('cBar', 'Init'), 'A', 'anchor'), (('cBar', 'Init'), 'W', 'fp')])), 'better')
+        self.assertEqual(problem(data([])), 'fell')
+
+    def test_class_not_proven_by_a_shared_body(self):
+        m = data(self.BOTH)
+        old = choices.class_row(m, [VA], 'G1_00401000', 'cFoo_00401000', m.candidates, '2026-01-01', '1')
+        m.d.tables = {VA: [('00A00000', 'cFoo', 5, {'Init'}), ('00A10000', 'cBar', 5, {'Init'})]}
+        self.assertEqual(m.state(VA, m.candidates(VA)), 'original')                        # the same method in both
+        self.assertEqual(choices.class_problem(m, old, {'cFoo_00401000'}, m.candidates), 'fell')
+        self.assertIsNone(choices.class_row(m, [VA], 'G1', 'cFoo_00401000', m.candidates, '2026-01-01', '1'))
+        back = choices.class_row(m, [VA], 'cFoo_00401000', 'Neutral_00401000', m.candidates, '2026-01-02', '1', True)
+        self.assertEqual((back['original'], back['grade']), ('', 'none'))
+        self.assertEqual(choices.class_problem(m, back, {'Neutral_00401000'}, m.candidates), '')
+        m.d.tables = {}
+        self.assertEqual(choices.class_problem(m, back, {'Neutral_00401000'}, m.candidates), 'better')
+
+    def test_exception_handlers_are_not_choices(self):
+        import name_evidence as n
+        self.assertTrue(n.HANDLER.match(sources.undecorate('__ehhandler$?Init@cFoo@@QAE_NXZ')))
+        self.assertFalse(n.HANDLER.match('cFoo::HandleInit'))
+
     def test_files_only_grow(self):
         with tempfile.TemporaryDirectory() as d:
             f, r = os.path.join(d, 'x.tsv'), self.line(data(self.BOTH))
@@ -157,6 +208,7 @@ class Choices(unittest.TestCase):
     def test_the_project_files(self):
         self.assertTrue(choices.read(choices.CHOSEN, choices.COLUMNS))
         self.assertTrue(choices.read(choices.IN_USE, choices.SEEN))
+        self.assertTrue(choices.read(choices.CLASSES, choices.CLASS_COLUMNS))
 
 
 class Fake:
@@ -205,7 +257,7 @@ class Records(unittest.TestCase):
         self.assertEqual(records.problem(self.ok, Fake()), '')
 
     def test_records_of_the_project(self):
-        self.assertEqual(records.load(records.Bodies(collections.defaultdict(lambda: (0, '')), 'none'))[1], [])
+        self.assertEqual(records.load(records.Bodies({r['va']: (int(r['size'] or 0), r['region']) for r in sources.table('work/fndb.tsv')}, 'none'))[1], [])
 
 
 class Table(unittest.TestCase):
@@ -220,7 +272,7 @@ class Table(unittest.TestCase):
         app.d, app.bad = type('D', (), {'exe': True})(), []
         keep = n.figures, n.rules
         self.addCleanup(lambda: (setattr(n, 'figures', keep[0]), setattr(n, 'rules', keep[1])))
-        f = dict.fromkeys(('functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated', 'recheck'), 1)
+        f = dict.fromkeys(('functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated', 'recheck', 'forwarding'), 1)
         n.figures, n.rules = lambda a: dict(f, states={}), type('R', (), {'VERSION': 1})
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)

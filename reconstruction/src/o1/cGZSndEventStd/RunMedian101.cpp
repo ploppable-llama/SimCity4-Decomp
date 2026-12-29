@@ -69,7 +69,7 @@ public:
 	virtual bool Rebalance(uint32_t v);                       // 0x00943A2E
 	virtual bool Clear();                                     // 0x0094397E
 	virtual bool SetMedian(uint32_t v);                       // 0x009404C2
-	virtual uint32_t S8();                                    // 0x00943C46
+	virtual uint32_t Choose();                                    // 0x00943C46
 
 	virtual uint32_t Count();                                 // 0x0094067A
 	virtual bool S10(uint8_t &v, uint32_t i);                 // 0x0093877E (shared stub)
@@ -111,7 +111,7 @@ uint32_t cClass7B1ACFCD::Rand(uint32_t n)
 	return service->Random(n, 0);
 }
 #pragma code_seg(".text$00943C46")
-uint32_t cClass7B1ACFCD::S8()
+uint32_t cClass7B1ACFCD::Choose()
 {
 	uint32_t v;
 	cLB *a = &listA;

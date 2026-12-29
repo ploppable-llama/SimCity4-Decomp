@@ -6,13 +6,13 @@ struct Node_004765C0_004765C0 { char pad[0x14]; Data_004765C0_004765C0 d; };
 struct Res_004765C0_004765C0 { Node_004765C0_004765C0 *n; };
 struct R2_004765C0_004765C0 { It_004765C0_004765C0 x; It_004765C0_004765C0 y; int pad; Nd_004765C0_004765C0 **p; void Make(Data_004765C0_004765C0 *, int, int, int); };
 struct Map_004765C0_004765C0 { Node_004765C0_004765C0 *head; void Find(Res_004765C0_004765C0 *, Key_004765C0_004765C0 *); };
-struct W_004765C0_004765C0 {
+struct cSC4HistoryWarehouse_004765C0 {
     char pad[0xc];
     Map_004765C0_004765C0 m;
     bool Dispose(Key_004765C0_004765C0 k);
 };
 #pragma code_seg(".text$004765C0")
-bool W_004765C0_004765C0::Dispose(Key_004765C0_004765C0 k)
+bool cSC4HistoryWarehouse_004765C0::Dispose(Key_004765C0_004765C0 k)
 {
     Res_004765C0_004765C0 r;
     m.Find(&r, &k);

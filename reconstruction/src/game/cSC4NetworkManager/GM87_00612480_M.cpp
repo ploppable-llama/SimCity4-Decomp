@@ -6,10 +6,10 @@ struct G87_L_00612480 {
 };
 struct G87_C_00612480 {
 	char pad_0xad[0x78]; G87_L_00612480 list;
-	void Add_00612480(G87_It_00612480 *it);
+	void AddToRetrofitList(G87_It_00612480 *it);
 };
 #pragma code_seg(".text$00612480")
-void G87_C_00612480::Add_00612480(G87_It_00612480 *it)
+void G87_C_00612480::AddToRetrofitList(G87_It_00612480 *it)
 {
 	it->AddRef_00612480();
 	G87_N_00612480 *pos = list.head;

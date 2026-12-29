@@ -66,12 +66,12 @@ struct G370A_0068BB30_0068BB30 {
     V4_0068BB30(d)
     virtual int v24();
 };
-struct G370C_0068BB30_0068BB30 {
+struct cSC4AuraSimulator_0068BB30 {
     char pad_0xad[0x4c]; G370A_0068BB30_0068BB30 *a;
     void AddTransientEffect(float x, float y, float z, float w);
 };
 #pragma code_seg(".text$0068BB30")
-void G370C_0068BB30_0068BB30::AddTransientEffect(float x, float y, float z, float w)
+void cSC4AuraSimulator_0068BB30::AddTransientEffect(float x, float y, float z, float w)
 {
     float q = z / a->v14();
     float l0, l1;

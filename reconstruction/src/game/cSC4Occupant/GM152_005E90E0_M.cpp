@@ -28,10 +28,10 @@ struct G152_B_005E90E0 {
     virtual void a12(); virtual void a13(); virtual void a14(); virtual void M3C(unsigned id, int x);
     virtual int M40();
     char pad_0x4[0x2e - 4]; unsigned char f2e;
-    void Set(int v, char quiet);
+    void SetHighlight(int v, char quiet);
 };
 #pragma code_seg(".text$005E90E0")
-void G152_B_005E90E0::Set(int v, char quiet)
+void G152_B_005E90E0::SetHighlight(int v, char quiet)
 {
     int old = M40();
     if (old != v) {

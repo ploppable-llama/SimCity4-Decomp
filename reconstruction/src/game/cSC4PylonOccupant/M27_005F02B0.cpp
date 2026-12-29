@@ -15,30 +15,30 @@ undefined4 __fastcall Init_005F0600(int *arg1);
 void __fastcall FUN_005f06f0(int arg1, int _edx, char *arg2);
 void __fastcall FUN_005f0780(int arg1, int _edx, char *arg2);
 int QueryInterface_005F0820(...);
-void __fastcall FUN_005f08c0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_005f0900(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall GetBoundingBox_005F08C0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall SetBitmapInfo_005F0900(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int Init_005F0930(...);
 bool __fastcall FUN_005f0a10(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005f0c50(int *arg1, int _edx, int arg2);
-void __fastcall FUN_005f0ca0(int arg1, int _edx, int arg2);
+void __fastcall SetUIState_005F0CA0(int arg1, int _edx, int arg2);
 void __fastcall SetDispatchState_005F0CD0(int arg1, int _edx, int arg2);
-void __fastcall FUN_005f0d00(int arg1, int _edx, int arg2);
+void __fastcall SetDispatchType_005F0D00(int arg1, int _edx, int arg2);
 void __fastcall FUN_005f0d30(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005f0d60(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005f0da0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005f0de0(int arg1, int _edx, char *arg2);
 void __fastcall FUN_005f0e70(int arg1, int _edx, int arg2);
-void __fastcall FUN_005f0f00(int arg1, int _edx, undefined4 *arg2);
+void __fastcall GetPosition_005F0F00(int arg1, int _edx, undefined4 *arg2);
 int FUN_005f1010(...);
 int FUN_005f10b0(...);
 void __fastcall FUN_005f1160(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005f11a0(int arg1);
-void __fastcall FUN_005f12a0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall SetVisibility_005F12A0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 bool __fastcall FUN_005f1610(int arg1);
 int FUN_005f1730(...);
 undefined4  FUN_005f1a10();
-void __fastcall FUN_005f1a20(int arg1, int _edx, undefined2 arg2);
-undefined1 __fastcall FUN_005f1a60(int arg1);
+void __fastcall SetCallNumber_005F1A20(int arg1, int _edx, undefined2 arg2);
+undefined1 __fastcall GetDragState_005F1A60(int arg1);
 int __fastcall FUN_005f1b10(int arg1);
 int FUN_005f1c50(...);
 int FUN_005f2060(...);
@@ -95,7 +95,7 @@ int FUN_005da8c0(...);
 int FUN_005e55e0(...);
 int FUN_005e5620(...);
 int FUN_005e8980(...);
-int FUN_005e89c0(...);
+int QueryInterface_005E89C0(...);
 int SetVisibility_005E8B10(...);
 int FUN_005e8c40(...);
 int FUN_005e8c90(...);
@@ -178,14 +178,14 @@ int  FUN_005f0560();
 undefined4 __fastcall Init_005F0600(int *arg1);
 void __fastcall FUN_005f06f0(int arg1, int _edx, char *arg2);
 void __fastcall FUN_005f0780(int arg1, int _edx, char *arg2);
-void __fastcall FUN_005f0900(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall SetBitmapInfo_005F0900(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 bool __fastcall FUN_005f0a10(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005f0c50(int *arg1, int _edx, int arg2);
 void __fastcall FUN_005f0d30(int arg1, int _edx, int *arg2);
-void __fastcall FUN_005f0f00(int arg1, int _edx, undefined4 *arg2);
+void __fastcall GetPosition_005F0F00(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005f1160(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005f11a0(int arg1);
-void __fastcall FUN_005f12a0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall SetVisibility_005F12A0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 bool __fastcall FUN_005f1610(int arg1);
 int __fastcall FUN_005f1b10(int arg1);
 void __fastcall FUN_005f29c0(int arg1, int _edx, float *arg2, int *arg3, int *arg4, int *arg5, int *arg6);
@@ -210,7 +210,7 @@ undefined4  FUN_005f02b0()
 }
 
 #pragma code_seg(".text$005F08C0")
-void __fastcall FUN_005f08c0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void __fastcall GetBoundingBox_005F08C0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
 {
   *arg2 = *(undefined4 *)(arg1 + 0xc4);
   arg2[1] = *(undefined4 *)(arg1 + 200);
@@ -222,7 +222,7 @@ void __fastcall FUN_005f08c0(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 }
 
 #pragma code_seg(".text$005F0CA0")
-void __fastcall FUN_005f0ca0(int arg1, int _edx, int arg2)
+void __fastcall SetUIState_005F0CA0(int arg1, int _edx, int arg2)
 {
   if (*(int *)(arg1 + 0x6c) != arg2) {
     *(undefined1 *)(arg1 + 0x68) = 1;
@@ -250,7 +250,7 @@ void __fastcall SetDispatchState_005F0CD0(int arg1, int _edx, int arg2)
 }
 
 #pragma code_seg(".text$005F0D00")
-void __fastcall FUN_005f0d00(int arg1, int _edx, int arg2)
+void __fastcall SetDispatchType_005F0D00(int arg1, int _edx, int arg2)
 {
   if (arg2 != *(int *)(arg1 + 0x74)) {
     *(undefined1 *)(arg1 + 0x68) = 1;
@@ -336,7 +336,7 @@ undefined4  FUN_005f1a10()
 }
 
 #pragma code_seg(".text$005F1A20")
-void __fastcall FUN_005f1a20(int arg1, int _edx, undefined2 arg2)
+void __fastcall SetCallNumber_005F1A20(int arg1, int _edx, undefined2 arg2)
 {
   *(undefined2 *)(arg1 + 0x14c) = arg2;
   *(undefined1 *)(arg1 + 0x68) = 1;
@@ -344,7 +344,7 @@ void __fastcall FUN_005f1a20(int arg1, int _edx, undefined2 arg2)
 }
 
 #pragma code_seg(".text$005F1A60")
-undefined1 __fastcall FUN_005f1a60(int arg1)
+undefined1 __fastcall GetDragState_005F1A60(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x1a5);
 }

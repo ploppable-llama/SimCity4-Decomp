@@ -21,11 +21,11 @@ struct C5335_005335F0 : Fill<24> {
     int m2e0;
     void GetA_005335F0(int *a, int *b);    // 0x533410
     void GetB(int *a, int *b);    // 0x532ae0
-    bool Update(int);
+    bool DoHandlingEventTick(int);
 };
 
 #pragma code_seg(".text$005335F0")
-bool C5335_005335F0::Update(int)
+bool C5335_005335F0::DoHandlingEventTick(int)
 {
     int a0, a1, b0, b1;
     GetA_005335F0(&b0, &a0);

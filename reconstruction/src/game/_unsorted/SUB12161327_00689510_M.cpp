@@ -460,21 +460,21 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_00688370(int param_1);
+void __fastcall GetValue_00688370(int param_1);
 undefined1 __fastcall FUN_00688510(int *param_1);
-void __fastcall FUN_006886a0(int param_1);
+void __fastcall GetValue_006886A0(int param_1);
 undefined1 __fastcall FUN_00688830(int *param_1);
-void __fastcall FUN_006889c0(int param_1);
+void __fastcall GetValue_006889C0(int param_1);
 undefined1 __fastcall Init_00688B50(int *param_1);
 void __fastcall GetValue_00688CE0(int param_1);
 undefined1 __fastcall Init_00688E90(int *param_1);
-void __fastcall FUN_00689020(int param_1);
-undefined1 __fastcall FUN_006891d0(int *param_1);
-void __fastcall FUN_00689360(int param_1);
+void __fastcall GetValue_00689020(int param_1);
+undefined1 __fastcall Init_006891D0(int *param_1);
+void __fastcall GetValue_00689360(int param_1);
 undefined1 __fastcall FUN_00689510(int *param_1);
-void __fastcall FUN_006896a0(int param_1);
+void __fastcall GetValue_006896A0(int param_1);
 undefined1 __fastcall FUN_00689830(int *param_1);
-void __fastcall FUN_00689940(int param_1);
+void __fastcall GetValue_00689940(int param_1);
 void __fastcall FUN_00689a80(int *param_1, int _edx, undefined4 *param_2);
 void __fastcall FUN_00689c70(int *param_1, int _edx, undefined4 *param_2);
 /* WARNING (jumptable): Unable to track spacebase fully for stack */ undefined1 __fastcall FUN_00689e50(int *param_1);
@@ -516,7 +516,7 @@ uint FUN_0068aa70(...);
 uint FUN_0068ab90(...);
 uint FUN_0068b570(...);
 uint FUN_0068b610(...);
-uint FUN_006e8fd0(...);
+uint QueryInterface_006E8FD0(...);
 uint FUN_006e91c0(...);
 uint FUN_006e9c60(...);
 uint FUN_006e9d30(...);

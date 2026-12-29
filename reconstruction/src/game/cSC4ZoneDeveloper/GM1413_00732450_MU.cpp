@@ -276,7 +276,7 @@ undefined4 * __fastcall FUN_007348d0_00732450(undefined4 *arg1);
 undefined4  FUN_00734af0_00732450(...);
 undefined4 __fastcall FUN_00734b60_00732450(int *arg1, int _edx, int arg2, undefined4 *arg3);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ bool __fastcall FUN_00734b90_00732450(int *arg1, int _edx, int *arg2);
-int __fastcall FUN_00734d00_00732450(undefined4 *arg1);
+int __fastcall Release_00734D00_00732450(undefined4 *arg1);
 void __fastcall FUN_00734d20_00732450(undefined4 *arg1);
 uint FUN_00408480_00732450(...);
 uint FUN_00411870_00732450(...);

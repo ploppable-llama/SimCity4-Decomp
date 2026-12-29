@@ -25,10 +25,10 @@ public:
 	virtual int S91(int a) = 0;
 	virtual int S92(int a) = 0;
 	virtual int S93(int a) = 0;
-	virtual int V94(int a);
+	virtual int CloneTag(int a);
 };
 #pragma code_seg(".text$008B8750")
-int cSL94::V94(int a)
+int cSL94::CloneTag(int a)
 {
 	cFPUGuard guard;
 	return S93(S91(a));

@@ -7,10 +7,10 @@ struct G197Sec_00545450;
 struct G197Pri_00545450 { bool H_00544F30(G197U_00545450* p, unsigned a, unsigned b); };
 struct G197Sec_00545450 {
     bool B_00506970(G197Msg_00545450* m);
-    bool F(G197Msg_00545450* m);
+    bool DoMessage(G197Msg_00545450* m);
 };
 #pragma code_seg(".text$00545450")
-bool G197Sec_00545450::F(G197Msg_00545450* m)
+bool G197Sec_00545450::DoMessage(G197Msg_00545450* m)
 {
     unsigned t = m->GetType();
     if (t == 0x230e27ac)

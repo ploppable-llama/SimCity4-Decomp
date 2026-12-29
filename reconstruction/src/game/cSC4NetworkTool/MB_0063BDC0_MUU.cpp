@@ -19,10 +19,10 @@ struct Tool_0063BDC0_0063BDC0 {
     V16 virtual void s16_0063BDC0_0063BDC0(); V1 virtual void s18_0063BDC0_0063BDC0(Seg_0063BDC0_0063BDC0 *, Seg_0063BDC0_0063BDC0 *, int, int);
     char pad_u1[0x4e]; char m52; char pad_0x53[0x118 - 0x53]; Seg_0063BDC0_0063BDC0 *b; Seg_0063BDC0_0063BDC0 *e;
     char FUN_0063b830_0063BDC0_0063BDC0(char, Crew_0063BDC0_0063BDC0 *, int, int, int);
-    void All(char a0, int a1, int a2, int type);
+    void PlaceAllSegments(char a0, int a1, int a2, int type);
 };
 #pragma code_seg(".text$0063BDC0")
-void Tool_0063BDC0_0063BDC0::All(char a0, int a1, int a2, int type)
+void Tool_0063BDC0_0063BDC0::PlaceAllSegments(char a0, int a1, int a2, int type)
 {
     char saved = m52;
     m52 = 0;

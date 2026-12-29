@@ -4,14 +4,14 @@ struct Buf_007EF7A0_007EF7A0 { void *p; int a, b; __forceinline ~Buf_007EF7A0_00
 struct S14_007EF7A0_007EF7A0 { virtual ~S14_007EF7A0_007EF7A0() {} Buf_007EF7A0_007EF7A0 b; int c; };
 struct V_007EF7A0_007EF7A0 { int obj; int pad; S14_007EF7A0_007EF7A0 A; S14_007EF7A0_007EF7A0 B; };
 struct N2_007EF7A0 { N2_007EF7A0 *next; N2_007EF7A0 *prev; V_007EF7A0_007EF7A0 v; };
-struct T2 {
+struct cSC4View3DWin_007EF7A0 {
     char pad[0x3dc];
     N2_007EF7A0 *head;
     void Fn_007e8e40_007EF7A0();
     void ClearCursorText(int a);
 };
 #pragma code_seg(".text$007EF7A0")
-void T2::ClearCursorText(int a)
+void cSC4View3DWin_007EF7A0::ClearCursorText(int a)
 {
     N2_007EF7A0 *h = head;
     N2_007EF7A0 *n = h->next;

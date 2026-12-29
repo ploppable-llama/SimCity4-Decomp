@@ -10,7 +10,7 @@ struct T_0082BB40_0082BB40 {
     virtual void v0_0082BB40(); virtual void v1_0082BB40(); virtual void v2_0082BB40(); virtual void v3(); virtual void v4(); virtual void v5_0082BB40();
     virtual void v6(); virtual void v7_0082BB40(); virtual void v8_0082BB40(); virtual bool v9(); virtual void v10_0082BB40(); virtual unsigned v11();
 };
-struct S_0082BB40_0082BB40 {
+struct cGZDrawSystem_0082BB40 {
     char pad_0xad[0x24];
     std::list<T_0082BB40_0082BB40 *> l;
     unsigned f28;
@@ -18,7 +18,7 @@ struct S_0082BB40_0082BB40 {
     void FlushOldBufferCaches(int a);
 };
 #pragma code_seg(".text$0082BB40")
-void S_0082BB40_0082BB40::FlushOldBufferCaches(int a)
+void cGZDrawSystem_0082BB40::FlushOldBufferCaches(int a)
 {
     Guard_0082BB40_0082BB40 g(&mtx);
     std::list<T_0082BB40_0082BB40 *>::iterator e = l.end();

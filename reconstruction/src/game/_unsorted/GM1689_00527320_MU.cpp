@@ -404,12 +404,12 @@ typedef unsigned int dword_00527320; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined1 __fastcall FUN_00525dc0_00527320(int *arg1, int _edx, undefined4 *arg2);
+undefined1 __fastcall InitiateSituationForOccupant_00525DC0_00527320(int *arg1, int _edx, undefined4 *arg2);
 undefined4 * __fastcall FUN_00525f10_00527320(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_00525fb0_00527320(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 undefined4 * __fastcall FUN_005260c0_00527320(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_00526250_00527320(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-int __fastcall FUN_00526320_00527320(int arg1, int _edx, uint arg2);
+int __fastcall GetMissionSuccessCount_00526320_00527320(int arg1, int _edx, uint arg2);
 void __fastcall FUN_005263d0_00527320(int arg1);
 void __fastcall FUN_00526510_00527320(int arg1, int _edx, undefined *arg2);
 undefined4 * __fastcall FUN_00526610_00527320(undefined4 *arg1);
@@ -430,7 +430,7 @@ void __fastcall FUN_00528140_00527320(int arg1, int _edx, uint *arg2, uint arg3,
 /* WARNING: Removing unreachable block (ram,0x0052855e) */ /* WARNING: Removing unreachable block (ram,0x00528569) */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00528360_00527320(int arg1, int _edx, int arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00528580_00527320(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00528ed0_00527320(int arg1, int _edx, int *arg2, int *arg3, char arg4);
-uint __fastcall FUN_00529010_00527320(int arg1, int _edx, int *arg2);
+uint __fastcall Read_00529010_00527320(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_005290f0_00527320(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005291c0_00527320(int *arg1, int _edx, uint arg2);
 void __fastcall FUN_005294c0_00527320(int arg1);

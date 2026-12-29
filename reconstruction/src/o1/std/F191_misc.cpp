@@ -55,7 +55,7 @@ struct sFail191
 {
 	int pad[4];
 	sVStream191 *s;
-	bool Bad();
+	bool GetError();
 };
 
 struct sLoc191
@@ -78,7 +78,7 @@ _STL::locale sLoc191::GetLoc() const
 	return loc;
 }
 #pragma code_seg(".text$0092B9EE")
-bool sFail191::Bad()
+bool sFail191::GetError()
 {
 	return s->state != 0;
 }

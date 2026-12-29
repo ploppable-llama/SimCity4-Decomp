@@ -257,7 +257,7 @@ undefined4 * __fastcall FUN_005d8ca0(undefined4 *arg1);
 undefined4 __fastcall FUN_005d8d40(undefined4 arg1, int _edx, byte arg2);
 int * __fastcall FUN_005d8d60(int *arg1, int _edx, int *arg2, int arg3, int *arg4);
 int * __fastcall FUN_005d9050(int *arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_005d9120(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+undefined4 __fastcall GetGlyphTexture_005D9120(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 float * __fastcall FUN_005d9320(float *arg1);
 void __fastcall FUN_005d9370(float *arg1);
 void __fastcall FUN_005d9490(undefined4 *arg1);

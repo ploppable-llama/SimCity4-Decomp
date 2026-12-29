@@ -18,8 +18,8 @@ struct M {
 };
 extern Svc *DAT_00b43ca8;
 #pragma code_seg(".text$006FC570")
-struct S006FC570 { D32(a) D4(b) virtual float f(int, int); char GetCellLifeExpectancy(int a, int b); };
-char S006FC570::GetCellLifeExpectancy(int a, int b) {
+struct cSC4ResidentialSimulator_006FC570 { D32(a) D4(b) virtual float f(int, int); char GetCellLifeExpectancy(int a, int b); };
+char cSC4ResidentialSimulator_006FC570::GetCellLifeExpectancy(int a, int b) {
     Obj *o;
     unsigned g[3];
     g[0] = 0x6534284a; g[1] = 0xe7e2c2db; g[2] = 0x69189c84;

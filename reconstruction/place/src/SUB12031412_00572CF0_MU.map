@@ -1,7 +1,7 @@
 # COMDATs of src/game/cSC4Watercraft/SUB12031412_00572CF0_MU.cpp placed at their original addresses (tools/check.py)
 S __real@476a6000 .rdata$00A9DA40
-S ?sMinMove@?BL@??Simulate@cSC4Automaton_00572CF0@@QAE_NHM@Z@4MA .bss$00B22AC8
-S ?$S1@?BL@??Simulate@cSC4Automaton_00572CF0@@QAE_NHM@Z@4IA .bss$00B22ACC
+S ?sMinMove@?BL@??DoAnimationTick@cSC4Automaton_00572CF0@@QAE_NHM@Z@4MA .bss$00B22AC8
+S ?$S1@?BL@??DoAnimationTick@cSC4Automaton_00572CF0@@QAE_NHM@Z@4IA .bss$00B22ACC
 R __real@3e4ccccd
 R __real@00000000
 R __real@3727c5ac

@@ -1,5 +1,5 @@
 // flags: o1
-// NM 0093EAA1: orig 404 B, ours 398 B; Slot07 property bag bind
+// NM 0093EAA1: orig 404 B, ours 398 B; SetTrackDef property bag bind
 #include <new>
 #include <list>
 #include <vector>
@@ -141,7 +141,7 @@ struct cSndTrack2D5_0093EAA1
 	virtual void v4();
 	virtual void v5_0093EAA1();
 	virtual void v6_0093EAA1();
-	virtual bool Slot07(cMsgIfD5t_0093EAA1 *msg);
+	virtual bool SetTrackDef(cMsgIfD5t_0093EAA1 *msg);
 	virtual void v8_0093EAA1();
 	virtual void v9_0093EAA1();
 	virtual void v10_0093EAA1();
@@ -174,7 +174,7 @@ struct cSndTrack2D5_0093EAA1
 };
 
 #pragma code_seg(".text$0093EAA1")
-bool cSndTrack2D5_0093EAA1::Slot07(cMsgIfD5t_0093EAA1 *msg)
+bool cSndTrack2D5_0093EAA1::SetTrackDef(cMsgIfD5t_0093EAA1 *msg)
 {
 	cBagClrD5t_0093EAA1 *f = bag->first;
 	if (f)

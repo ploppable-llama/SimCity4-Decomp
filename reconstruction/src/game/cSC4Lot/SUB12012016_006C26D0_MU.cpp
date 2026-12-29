@@ -1,4 +1,4 @@
-// 006C26D0 LotSC_006C26D0::SetCond: compare written as c != f80 (operand order), old read inside the branch; SetOld takes unsigned
+// 006C26D0 LotSC_006C26D0::SetCondition: compare written as c != f80 (operand order), old read inside the branch; SetOld takes unsigned
 //@@block 006C26D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -31,10 +31,10 @@ struct Sim_006C26D0 { V4 V2 V1 virtual Q68_006C26D0* GetQ(); };
 extern Sim_006C26D0* g_sim_006C26D0;     // 0xB43D5C
 struct LotSC_006C26D0 {
     char pad[0x38]; int f38; int f3c; char pad_0x40[0x7f - 0x40]; unsigned char f7f; unsigned char f80;
-    void SetCond(unsigned c);
+    void SetCondition(unsigned c);
 };
 #pragma code_seg(".text$006C26D0")
-void LotSC_006C26D0::SetCond(unsigned c)
+void LotSC_006C26D0::SetCondition(unsigned c)
 {
     if (c != f80)
     {

@@ -5,11 +5,11 @@ struct G91Pt_0064F570_0064F570 { unsigned x, y; };
 struct G91_0064F570_0064F570 {
     char pad_0xad[0x118]; std::vector<G91Pt_0064F570_0064F570> v;
     void Base_0062BF60_0064F570(int r, void *s);
-    void Fail(int r, void *s);
+    void GetFailureReasonString(int r, void *s);
 };
 void __cdecl G91Str_00603040_0064F570(void *s, unsigned a, unsigned b, int c);
 #pragma code_seg(".text$0064F570")
-void G91_0064F570_0064F570::Fail(int r, void *s)
+void G91_0064F570_0064F570::GetFailureReasonString(int r, void *s)
 {
     if (r)
     {

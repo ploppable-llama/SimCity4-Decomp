@@ -7,10 +7,10 @@ extern G143S_004897F0 *DAT_00b43ccc;
 struct G143_004897F0 {
     int a0; int sub; int a8; char init; char pad_0xad[3]; int a10;
     G143R_004897F0 *p14, *p18, *p1c;
-    bool F();
+    bool Shutdown();
 };
 #pragma code_seg(".text$004897F0")
-bool G143_004897F0::F()
+bool G143_004897F0::Shutdown()
 {
     if (init) {
         if (DAT_00b43ccc) DAT_00b43ccc->RemoveNotify(&sub, 0x26d31ec1);

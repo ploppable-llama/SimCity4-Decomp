@@ -102,10 +102,10 @@ typedef std::map<long, In1319k_004190B0> M1319k_004190B0;
 struct O1319k_004190B0 {
     char pad_0xad[0x68];
     M1319k_004190B0 map;
-    bool Push(long a, long b);
+    bool PushEvent(long a, long b);
 };
 #pragma code_seg(".text$004190B0")
-bool O1319k_004190B0::Push(long a, long b)
+bool O1319k_004190B0::PushEvent(long a, long b)
 {
     M1319k_004190B0::iterator it = map.find(a);
     if (it != map.end()) {

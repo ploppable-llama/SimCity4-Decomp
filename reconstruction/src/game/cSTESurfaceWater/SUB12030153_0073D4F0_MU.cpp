@@ -10,11 +10,11 @@ struct Ter_d4f0_0073D4F0 {
 };
 struct W_d4f0_0073D4F0 {
     char pad_u2[0x14]; Ter_d4f0_0073D4F0* ter; Cell_d4f0_0073D4F0* water;
-    float F(int x, int z);
+    float AltitudeAtWhichFloodingWillOccur(int x, int z);
 };
 #define UPD_0073D4F0(n) { int i_ = (n); w = water[i_].h; s = w + ter->cells[i_].h; if (w > 0.0f && best < s) best = s; }
 #pragma code_seg(".text$0073D4F0")
-float W_d4f0_0073D4F0::F(int x, int z)
+float W_d4f0_0073D4F0::AltitudeAtWhichFloodingWillOccur(int x, int z)
 {
     float w, s;
     int idx = ter->Idx(x, z);

@@ -85,14 +85,14 @@ public:
 	virtual bool DrawTextLine(uint32_t surface, int x, int y, const uint16_t *text, uint32_t length,
 	                          uint32_t color, uint32_t shadow, const sRect *clip, cRZPoint *position);   // slot 51 (+0xCC)
 
-	uint32_t FitText(const char *text, uint32_t length, uint32_t maxWidth, uint32_t *outWidth);
-	uint32_t CountChars(const char *text, uint32_t length, uint32_t unused);
-	uint32_t FindFitting(const char *text, uint32_t length, uint32_t target);
-	void Measure(const char *text, uint32_t length, sRect *r, bool wrap, bool fit);
-	void MeasureLine(const char *text, uint32_t n, sRect *out);
-	void SetListener(cListener *p);
-	bool Push(uint32_t x);
-	bool Pop(uint32_t x);
+	uint32_t CalculateCharsToFitInWidth(const char *text, uint32_t length, uint32_t maxWidth, uint32_t *outWidth);
+	uint32_t CalculateNumberOfLines(const char *text, uint32_t length, uint32_t unused);
+	uint32_t CalculateWidthOfLines(const char *text, uint32_t length, uint32_t target);
+	void CalculateTextArea(const char *text, uint32_t length, sRect *r, bool wrap, bool fit);
+	void TextArea(const char *text, uint32_t n, sRect *out);
+	void SetRenderer(cListener *p);
+	bool LockSurfaceForFontUse(uint32_t x);
+	bool UnlockSurfaceForFontUse(uint32_t x);
 	void Convert(const void *text, uint32_t length, const uint16_t **outText, uint32_t *outLength, int bufferIndex, bool clear);   // 0x00899BCA
 	bool DrawTextParagraph(uint32_t surface, const sRect &rect, const uint16_t *text, uint32_t length, int align,
 	                       uint32_t color, uint32_t shadow, const sRect *clip, cRZPoint *position);
@@ -108,7 +108,7 @@ public:
 };
 
 #pragma code_seg(".text$00896808")
-uint32_t cTextFont::FitText(const char *text, uint32_t length, uint32_t maxWidth, uint32_t *outWidth)
+uint32_t cTextFont::CalculateCharsToFitInWidth(const char *text, uint32_t length, uint32_t maxWidth, uint32_t *outWidth)
 {
 	uint32_t pos = 0;
 	uint32_t width = 0;
@@ -143,7 +143,7 @@ uint32_t cTextFont::FitText(const char *text, uint32_t length, uint32_t maxWidth
 }
 
 #pragma code_seg(".text$00896886")
-uint32_t cTextFont::CountChars(const char *text, uint32_t length, uint32_t p)
+uint32_t cTextFont::CalculateNumberOfLines(const char *text, uint32_t length, uint32_t p)
 {
 	uint32_t count = 0;
 	if (!p)
@@ -163,7 +163,7 @@ uint32_t cTextFont::CountChars(const char *text, uint32_t length, uint32_t p)
 }
 
 #pragma code_seg(".text$008968EB")
-uint32_t cTextFont::FindFitting(const char *text, uint32_t length, uint32_t target)
+uint32_t cTextFont::CalculateWidthOfLines(const char *text, uint32_t length, uint32_t target)
 {
 	uint32_t want = target / LineHeight();
 	uint32_t lo = 2;
@@ -185,7 +185,7 @@ uint32_t cTextFont::FindFitting(const char *text, uint32_t length, uint32_t targ
 }
 
 #pragma code_seg(".text$00896957")
-void cTextFont::Measure(const char *text, uint32_t length, sRect *r, bool wrap, bool fit)
+void cTextFont::CalculateTextArea(const char *text, uint32_t length, sRect *r, bool wrap, bool fit)
 {
 	int x1;
 	if (length == 0 || text == 0)
@@ -212,7 +212,7 @@ void cTextFont::Measure(const char *text, uint32_t length, sRect *r, bool wrap, 
 }
 
 #pragma code_seg(".text$008969F2")
-void cTextFont::MeasureLine(const char *text, uint32_t n, sRect *out)
+void cTextFont::TextArea(const char *text, uint32_t n, sRect *out)
 {
 	uint32_t h = v37(0, 0);
 	out->left = 0;
@@ -235,7 +235,7 @@ uint32_t RZFontKind(int k)
 }
 
 #pragma code_seg(".text$00896B45")
-void cTextFont::SetListener(cListener *p)
+void cTextFont::SetRenderer(cListener *p)
 {
 	if (p != m8c)
 	{
@@ -254,7 +254,7 @@ void cTextFont::SetListener(cListener *p)
 }
 
 #pragma code_seg(".text$00896B8E")
-bool cTextFont::Push(uint32_t x)
+bool cTextFont::LockSurfaceForFontUse(uint32_t x)
 {
 	if (m80 == 0)
 		m8c->v5(this, x, RZFontKind(m4c));
@@ -263,7 +263,7 @@ bool cTextFont::Push(uint32_t x)
 }
 
 #pragma code_seg(".text$00896BC2")
-bool cTextFont::Pop(uint32_t x)
+bool cTextFont::UnlockSurfaceForFontUse(uint32_t x)
 {
 	if (m80 == 1)
 		m8c->v6(this, x, RZFontKind(m4c));

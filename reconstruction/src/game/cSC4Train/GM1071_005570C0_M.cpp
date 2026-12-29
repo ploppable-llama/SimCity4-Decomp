@@ -9,12 +9,12 @@ struct KHParams { char pad_0xad[0x10]; float fwd; float back; };
 struct KHTmpl { KHParams *GetParams(); };
 struct KHGroup { char pad_0xad[0xc]; KHTmpl *tmpl; char pad_0x10[0x64 - 0x10]; KHParams *params; };
 struct KHCmd { char pad_0xad[0x28]; float speed; char pad_0x2c[0x7c - 0x2c]; float accel; float brake; };
-struct KHAuto { V64 V1 V1 V1 virtual KHGroup *Group(); bool Translate(KHCmd *c, float dt); };
-struct KHTrain : KHAuto { bool Translate(KHCmd *c, float dt); };
+struct KHAuto { V64 V1 V1 V1 virtual KHGroup *Group(); bool TranslatePlayerDriveCommands(KHCmd *c, float dt); };
+struct KHTrain : KHAuto { bool TranslatePlayerDriveCommands(KHCmd *c, float dt); };
 #pragma code_seg(".text$005570C0")
-bool KHTrain::Translate(KHCmd *c, float dt)
+bool KHTrain::TranslatePlayerDriveCommands(KHCmd *c, float dt)
 {
-    KHAuto::Translate(c, dt);
+    KHAuto::TranslatePlayerDriveCommands(c, dt);
     dt *= 0.001f;
     KHGroup *g = Group();
     if (!g) return false;

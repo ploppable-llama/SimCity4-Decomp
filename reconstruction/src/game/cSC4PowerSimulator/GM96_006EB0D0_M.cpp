@@ -3,7 +3,7 @@ struct G96B_006EB0D0 { virtual void b0(); virtual void b1(); virtual void b2(); 
 struct G96A_006EB0D0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual G96B_006EB0D0 *Q(unsigned id); };
 struct G96O_006EB0D0 { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual G96A_006EB0D0 *A(); };
 #pragma code_seg(".text$006EB0D0")
-bool __stdcall G96Pow_006EB0D0(G96O_006EB0D0 *o, int *out)
+bool __stdcall GetOccupantPowerConsumed_006EB0D0(G96O_006EB0D0 *o, int *out)
 {
     G96B_006EB0D0 *b = o->A()->Q(0x27812854);
     if (b) {

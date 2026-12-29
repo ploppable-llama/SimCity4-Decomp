@@ -22,12 +22,12 @@ struct G165_R_0075BFD0 {
     void SetB(void *p);
     void Fin();
 };
-struct G165_T_0075BFD0;
+struct cSTETerrainView3D_0075BFD0;
 int __cdecl G165_Mk_0075BFD0(int a);
 extern G165_St_0075BFD0 DAT_00b4c800;
 extern char DAT_00b4c7bc;
 extern char DAT_00b4bc5c;
-struct G165_T_0075BFD0 {
+struct cSTETerrainView3D_0075BFD0 {
     char pad_0xad[0x20];
     G165_F_0075BFD0 *f20;
     char pad_0x24[0x64 - 0x24];
@@ -38,7 +38,7 @@ struct G165_T_0075BFD0 {
     bool Update(G165_R_0075BFD0 *r);
 };
 #pragma code_seg(".text$0075BFD0")
-bool G165_T_0075BFD0::Update(G165_R_0075BFD0 *r)
+bool cSTETerrainView3D_0075BFD0::Update(G165_R_0075BFD0 *r)
 {
     if (r->f38->c->en) {
         if (f20) {

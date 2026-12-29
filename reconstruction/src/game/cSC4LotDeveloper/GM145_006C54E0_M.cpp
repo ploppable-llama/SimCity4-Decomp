@@ -8,10 +8,10 @@ struct G145_006C54E0 {
     char pad_0x4[0x24 - 4];
     G145Ctr_006C54E0 *ctr;
     G145Tgt_006C54E0 *tgt;
-    bool F(int a, float b, float c);
+    bool RemoveFoundation(int a, float b, float c);
 };
 #pragma code_seg(".text$006C54E0")
-bool G145_006C54E0::F(int a, float b, float c)
+bool G145_006C54E0::RemoveFoundation(int a, float b, float c)
 {
     bool r = false;
     G145O_006C54E0 *o = Make(a, b, c);

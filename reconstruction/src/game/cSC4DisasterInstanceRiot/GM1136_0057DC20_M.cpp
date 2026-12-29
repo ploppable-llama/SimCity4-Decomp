@@ -58,13 +58,13 @@ struct Str_0057DC20 { void *vt; char *b, *e, *c; int z; };
 extern char DAT_00a9e858[];
 int __cdecl FUN_0090f574(Str_0057DC20 *s, const char *fmt, ...);
 struct O_0057DC20 { D32(a) D8(b) D1(c0) virtual void V41(Str_0057DC20 *, Str_0057DC20 *); virtual void V42(); virtual void V43(Str_0057DC20 *); };
-struct W_0057DC20 {
+struct cSC4DisasterInstanceRiot_0057DC20 {
     char pad_0xad[0x4c];
     unsigned cnt;
     void UpdateRiotEffects(O_0057DC20 *o, int idx);
 };
 #pragma code_seg(".text$0057DC20")
-void W_0057DC20::UpdateRiotEffects(O_0057DC20 *o, int idx)
+void cSC4DisasterInstanceRiot_0057DC20::UpdateRiotEffects(O_0057DC20 *o, int idx)
 {
     Str_0057DC20 s; SINIT(s);
     for (unsigned i = 0; i < cnt; i++) {

@@ -3,14 +3,14 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-undefined8 __fastcall FUN_0068fd10(int arg1);
+undefined8 __fastcall GetTotalFunds_0068FD10(int arg1);
 undefined8  FUN_0068fd40();
 float10 __fastcall FUN_0068fd50(int arg1, int _edx, int arg2);
-void __fastcall FUN_0068fd70(int arg1, int _edx, int arg2, undefined4 arg3);
+void __fastcall SetTaxRate_0068FD70(int arg1, int _edx, int arg2, undefined4 arg3);
 int GetCurrentBorrowingLimit_0068FDA0(...);
 void __fastcall FUN_0068fe80(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0068fef0(int arg1);
-int FUN_0068ff50(...);
+int GetFullCostOfLoan_0068FF50(...);
 void  FUN_00690090(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 int __fastcall FUN_006900c0(int *arg1);
 void __fastcall FUN_006900f0(int arg1);
@@ -25,7 +25,7 @@ void __fastcall FUN_00690490(int arg1);
 void __fastcall FUN_006904c0(int arg1);
 void __fastcall FUN_00690500(int arg1);
 bool __fastcall FUN_00690530(int arg1, int _edx, int *arg2);
-longlong __fastcall FUN_00690990(int arg1);
+longlong __fastcall GetTotalMonthlyExpense_00690990(int arg1);
 longlong __fastcall FUN_00690a30(int *arg1);
 int FUN_00690ae0(...);
 int FUN_00690b90(...);
@@ -60,11 +60,11 @@ int FUN_00693fb0(...);
 int FUN_00694080(...);
 int FUN_00694140(...);
 undefined4  FUN_00694240();
-undefined4 __fastcall FUN_00694250(int arg1);
-void __fastcall FUN_00694280(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_006942a0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall GetLoanTimeInMonths_00694250(int arg1);
+void __fastcall SetTotalMonthlyExpense_00694280(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall SetTotalYearlyExpense_006942A0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall SetTotalMonthlyIncome_006942C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_006942e0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall SetTotalYearlyIncome_006942E0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_00694340(...);
 int FUN_00694440(...);
 int FUN_00694650(...);
@@ -142,7 +142,7 @@ extern undefined PTR_PTR_00a81174;
 
 undefined8  FUN_0068fd40();
 float10 __fastcall FUN_0068fd50(int arg1, int _edx, int arg2);
-void __fastcall FUN_0068fd70(int arg1, int _edx, int arg2, undefined4 arg3);
+void __fastcall SetTaxRate_0068FD70(int arg1, int _edx, int arg2, undefined4 arg3);
 void __fastcall FUN_0068fe80(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0068fef0(int arg1);
 void  FUN_00690090(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
@@ -158,7 +158,7 @@ void __fastcall FUN_00690490(int arg1);
 void __fastcall FUN_006904c0(int arg1);
 void __fastcall FUN_00690500(int arg1);
 bool __fastcall FUN_00690530(int arg1, int _edx, int *arg2);
-longlong __fastcall FUN_00690990(int arg1);
+longlong __fastcall GetTotalMonthlyExpense_00690990(int arg1);
 longlong __fastcall FUN_00690a30(int *arg1);
 void  FUN_00691030(int *arg1);
 void  FUN_00691050(int *arg1, uint arg2, undefined4 arg3);
@@ -177,7 +177,7 @@ void __fastcall FUN_006956a0(int *arg1, int _edx, undefined4 arg2, undefined4 ar
 undefined4 __fastcall FUN_00695740(int arg1, int _edx, int *arg2);
 
 #pragma code_seg(".text$0068FD10")
-undefined8 __fastcall FUN_0068fd10(int arg1)
+undefined8 __fastcall GetTotalFunds_0068FD10(int arg1)
 {
   return *(undefined8 *)(arg1 + 0x28);
 }
@@ -189,13 +189,13 @@ undefined4  FUN_00694240()
 }
 
 #pragma code_seg(".text$00694250")
-undefined4 __fastcall FUN_00694250(int arg1)
+undefined4 __fastcall GetLoanTimeInMonths_00694250(int arg1)
 {
   return *(undefined4 *)(arg1 + 0x7c4);
 }
 
 #pragma code_seg(".text$00694280")
-void __fastcall FUN_00694280(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetTotalMonthlyExpense_00694280(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x840) = arg2;
   *(undefined4 *)(arg1 + 0x844) = arg3;
@@ -203,7 +203,7 @@ void __fastcall FUN_00694280(int arg1, int _edx, undefined4 arg2, undefined4 arg
 }
 
 #pragma code_seg(".text$006942A0")
-void __fastcall FUN_006942a0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetTotalYearlyExpense_006942A0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x848) = arg2;
   *(undefined4 *)(arg1 + 0x84c) = arg3;
@@ -219,7 +219,7 @@ void __fastcall SetTotalMonthlyIncome_006942C0(int arg1, int _edx, undefined4 ar
 }
 
 #pragma code_seg(".text$006942E0")
-void __fastcall FUN_006942e0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetTotalYearlyIncome_006942E0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x838) = arg2;
   *(undefined4 *)(arg1 + 0x83c) = arg3;

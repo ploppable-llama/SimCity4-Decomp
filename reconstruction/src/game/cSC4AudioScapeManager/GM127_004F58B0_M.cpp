@@ -82,7 +82,7 @@ struct G127_ASM_004F58B0 {
     bool FindLayer(int id, G127_Layer_004F58B0 **out);
     bool Run(G127_Layer_004F58B0 *g, int, int, int *, int, int);
     bool RegisterLayerSound(int layerID, int soundID, bool a3, int a4, int a5, int a6);
-    bool MatchLayers(int firstID, int secondID, int a3, int a4, int *out, int a6, int a7);
+    bool GetDistributedGroupPositionsAvgIntersected(int firstID, int secondID, int a3, int a4, int *out, int a6, int a7);
 };
 #pragma code_seg(".text$004F58B0")
 bool G127_ASM_004F58B0::FindLayer(int id, G127_Layer_004F58B0 **out)
@@ -102,7 +102,7 @@ bool G127_ASM_004F58B0::FindLayer(int id, G127_Layer_004F58B0 **out)
 }
 #pragma code_seg()
 #pragma code_seg(".text$004F7850")
-bool G127_ASM_004F58B0::MatchLayers(int firstID, int secondID, int a3, int a4, int *out, int a6, int a7)
+bool G127_ASM_004F58B0::GetDistributedGroupPositionsAvgIntersected(int firstID, int secondID, int a3, int a4, int *out, int a6, int a7)
 {
     ScopedLock_004F7850 guard(&lk);
     G127_Layer_004F58B0 *first;

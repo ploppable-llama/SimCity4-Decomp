@@ -3,10 +3,10 @@ struct V_00526320 { N_00526320** b; N_00526320** e; unsigned size() const { retu
 struct T_00526320 {
   char pad_0xad[0xa38]; V_00526320 bk;
   unsigned bn(unsigned k) const { return k % bk.size(); }
-  unsigned short Get(unsigned k);
+  unsigned short GetMissionSuccessCount(unsigned k);
 };
 #pragma code_seg(".text$00526320")
-unsigned short T_00526320::Get(unsigned k)
+unsigned short T_00526320::GetMissionSuccessCount(unsigned k)
 {
     unsigned short r = 0;
     N_00526320* n = bk.at(bn(k));

@@ -12,7 +12,7 @@ struct G193_00552D00 {
 	G193E_00552D00 *vc;
 	char pad_0xad4[4];
 	G193Sub_00552D00 sub;
-	void FUN_005110a0();
+	void Shutdown_005110A0();
 	void Shutdown();
 };
 #pragma code_seg(".text$00552D00")
@@ -28,6 +28,6 @@ void G193_00552D00::Shutdown()
 		ve = dst;
 		sub.FUN_00552a20();
 	}
-	FUN_005110a0();
+	Shutdown_005110A0();
 }
 #pragma code_seg()

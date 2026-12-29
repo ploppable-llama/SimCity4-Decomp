@@ -25,7 +25,7 @@ struct G193_005ED8D0 {
 	float f88;
 	char pad_0x8c[0x90 - 0x8c];
 	G193P_005ED8D0 m90;
-	void FUN_005e8b90(unsigned f);
+	void SetAllFlags_005E8B90(unsigned f);
 	void SetAllFlags(unsigned flags);
 };
 #pragma code_seg(".text$005ED8D0")
@@ -43,6 +43,6 @@ void G193_005ED8D0::SetAllFlags(unsigned flags)
 			m90.p->s17(h, m7c);
 		}
 	}
-	FUN_005e8b90(flags);
+	SetAllFlags_005E8B90(flags);
 }
 #pragma code_seg()

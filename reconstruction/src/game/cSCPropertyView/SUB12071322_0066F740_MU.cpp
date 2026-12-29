@@ -26,10 +26,10 @@ struct TS_0066F740_0066F740 {
     std::map<unsigned long, cRZAutoRefCount_0080E810_0066F740<cISCValueEditView_0080E810_0066F740> > views;
     cIValueEditView_0066F740* current;
     bool F66f530_0066F740(unsigned long p);
-    bool DoMessage(unsigned long type, unsigned long id);
+    bool GZOnCommand(unsigned long type, unsigned long id);
 };
 #pragma code_seg(".text$0066F740")
-bool TS_0066F740_0066F740::DoMessage(unsigned long type, unsigned long id)
+bool TS_0066F740_0066F740::GZOnCommand(unsigned long type, unsigned long id)
 {
     bool r = false;
     switch (type)

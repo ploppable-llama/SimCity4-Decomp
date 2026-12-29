@@ -5,10 +5,10 @@ struct G78_005445F0 {
 	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
 	virtual void V30(int, int);
 	void Base_005535D0(G78M_005445F0 *);
-	void Run(G78M_005445F0 *m);
+	void HandleExitState(G78M_005445F0 *m);
 };
 #pragma code_seg(".text$005445F0")
-void G78_005445F0::Run(G78M_005445F0 *m)
+void G78_005445F0::HandleExitState(G78M_005445F0 *m)
 {
 	if (m && m->kind == 8) V30(0x10000, 0);
 	Base_005535D0(m);

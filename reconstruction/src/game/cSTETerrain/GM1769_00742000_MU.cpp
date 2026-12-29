@@ -5,10 +5,10 @@ struct G231_00742000_00742000 {
   char pad_0x4[0x28 - 4]; unsigned w; unsigned h; char pad_0x30[0x38 - 0x30]; unsigned stride;
   char pad_0x3c[0x6c - 0x3c]; G231C_00742000_00742000 *cells; char pad_0x70[0xe8 - 0x70]; G231O_00742000_00742000 *obj; bool on;
   bool In(unsigned x, unsigned y) { return x < w && y < h; }
-  bool F(unsigned x, unsigned y, unsigned fl);
+  bool SetTerrainCellFlags(unsigned x, unsigned y, unsigned fl);
 };
 #pragma code_seg(".text$00742000")
-bool G231_00742000_00742000::F(unsigned x, unsigned y, unsigned fl)
+bool G231_00742000_00742000::SetTerrainCellFlags(unsigned x, unsigned y, unsigned fl)
 {
   if (!In(x, y)) return false;
   unsigned idx = y * stride + x; unsigned short *p = &cells[idx].fl;

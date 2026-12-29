@@ -8,11 +8,11 @@ struct G130C_0061A090 {
     G130P_0061A090 sub;
     char pad_0x10[0x164 - 0x10];
     void *ovr;
-    void Set_0061A090(void *p);
+    void SetConnectionPathIDOverride(void *p);
 };
 void *__cdecl G130New_005E55E0(unsigned n);
 #pragma code_seg(".text$0061A090")
-void G130C_0061A090::Set_0061A090(void *p)
+void G130C_0061A090::SetConnectionPathIDOverride(void *p)
 {
     if (!p) {
         sub.Rem(0x4835c6a9, 0);

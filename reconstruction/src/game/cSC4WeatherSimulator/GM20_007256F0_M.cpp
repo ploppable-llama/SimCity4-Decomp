@@ -7,7 +7,7 @@ extern const float G20_A84D2C;
 struct G20Weather {
 	char pad_0xad[0xf8];
 	float h;
-	float Get(int a, int b);
+	float GetHumidity(int a, int b);
 };
 struct G20View {
 	char pad_0xad[0x134];
@@ -16,7 +16,7 @@ struct G20View {
 	void *Cur();
 };
 #pragma code_seg(".text$007256F0")
-float G20Weather::Get(int a, int b)
+float G20Weather::GetHumidity(int a, int b)
 {
 	return (*(const float *)0xa81228 - h) * *(const float *)0xa84d2c + h;
 }

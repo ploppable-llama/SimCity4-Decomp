@@ -203,7 +203,7 @@ float10 __fastcall FUN_007624f0(int arg1);
 float10 __fastcall FUN_00762500(int arg1);
 void __fastcall FUN_00762510(int arg1, int _edx, uint arg2, char arg3);
 bool __fastcall FUN_00762550(int arg1, int _edx, uint arg2);
-bool __fastcall FUN_00762570(int *arg1);
+bool __fastcall Init_00762570(int *arg1);
 undefined4 __fastcall FUN_00762630(int arg1);
 void __fastcall FUN_00762680(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00762700(int arg1);
@@ -251,8 +251,8 @@ int FUN_0090da1e(...);
 int FUN_009136ca(...);
 int FUN_00913c1a(...);
 int FUN_00913c72(...);
-int FUN_0094c47c(...);
-int FUN_0099b774(...);
+int AddRef_0094C47C(...);
+int QueryInterface_0099B774(...);
 int FUN_0099b7a3(...);
 int FUN_0099bc31(...);
 int FUN_0099c2c3(...);
@@ -307,7 +307,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$00762570")
-bool __fastcall FUN_00762570(int *arg1)
+bool __fastcall Init_00762570(int *arg1)
 {
     int *pi1;
     char c2;

@@ -60,11 +60,11 @@ struct G130V_005FF160 {
 struct G130H_005FF160 {
     int pad[2];
     int b, e, c;
-    void Compact_005FF160();
+    void CompactProperties();
 };
 inline void Swap_5FF(int &a, int &b) { int t = a; a = b; b = t; }
 #pragma code_seg(".text$005FF160")
-void G130H_005FF160::Compact_005FF160()
+void G130H_005FF160::CompactProperties()
 {
     G130V_005FF160 *p = (G130V_005FF160 *)&b;
     if (((e - p->b) ^ (p->c - b)) & 0xfffffff8)

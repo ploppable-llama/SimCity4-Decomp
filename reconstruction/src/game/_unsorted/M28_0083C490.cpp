@@ -31,7 +31,7 @@ void  FUN_0083de50(uint *arg1, int arg2, int *arg3, undefined4 arg4);
 void  FUN_0083dea0(uint *arg1, int arg2, int *arg3, int *arg4);
 void  FUN_0083dfb0(uint *arg1, int arg2, int *arg3, uint arg4, uint arg5);
 void  FUN_0083e070(uint *arg1, int arg2, int *arg3, int *arg4);
-int FUN_0083e210(...);
+int RenderBlt_0083E210(...);
 void  FUN_0083e2b0(uint *arg1, int arg2, int arg3, int arg4);
 void  FUN_0083e360(uint *arg1, int arg2, int arg3, int arg4);
 uint  FUN_0083e480(uint *arg1, int arg2, int arg3, int arg4);

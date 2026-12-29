@@ -51,10 +51,10 @@ struct Q6E_T_006E1A00 {
     virtual bool f17_006E1A00(Q6E_O_006E1A00 *);
     char pad_0x4[0x88 - 4];
     LO_006E1A00 lst;
-    int F(LO_006E1A00 *out);
+    int GetStrikingStations(LO_006E1A00 *out);
 };
 #pragma code_seg(".text$006E1A00")
-int Q6E_T_006E1A00::F(LO_006E1A00 *out)
+int Q6E_T_006E1A00::GetStrikingStations(LO_006E1A00 *out)
 {
     if (!f10())
         return 0;

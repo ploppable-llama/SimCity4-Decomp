@@ -6,10 +6,10 @@ struct G214_G_0073D210 {
 struct G214_W_0073D210 {
     static const float &Max(const float &a, const float &b) { return a < b ? b : a; }
     char pad_0xad[0x14]; G214_G_0073D210 *g; float (*t)[9];
-    float F(int x, int y);
+    float GetWaterDepthForCell(int x, int y);
 };
 #pragma code_seg(".text$0073D210")
-float G214_W_0073D210::F(int x, int y)
+float G214_W_0073D210::GetWaterDepthForCell(int x, int y)
 {
     int i = g->Idx(x, y);
     float m = t[i][0];

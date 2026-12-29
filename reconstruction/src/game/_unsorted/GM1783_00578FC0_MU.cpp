@@ -26,10 +26,10 @@ struct S578_00578FC0 {
     V4 V4 V4 virtual void f30(Prm_00578FC0 *, int *, int *);
     char pad_0xad[0x3c];
     int cnt;
-    void F(Prm_00578FC0 *p);
+    void DisasterHasBegun(Prm_00578FC0 *p);
 };
 #pragma code_seg(".text$00578FC0")
-void S578_00578FC0::F(Prm_00578FC0 *p)
+void S578_00578FC0::DisasterHasBegun(Prm_00578FC0 *p)
 {
     if (++cnt == 1)
     {

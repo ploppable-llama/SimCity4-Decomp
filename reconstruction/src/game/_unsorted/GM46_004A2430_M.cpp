@@ -25,10 +25,10 @@ struct G46R_004A2430 {
   int f0c;
   char pad_0x10[0x18 - 0x10];
   int f18;
-  bool Fn(G46R_004A2430_Obj *o);
+  bool Write(G46R_004A2430_Obj *o);
 };
 #pragma code_seg(".text$004A2430")
-bool G46R_004A2430::Fn(G46R_004A2430_Obj *o) {
+bool G46R_004A2430::Write(G46R_004A2430_Obj *o) {
   o->V7(1);
   G46R_005D99A0(o, f0c);
   G46R_005D99A0(o, f18);

@@ -1,11 +1,11 @@
 struct G143R_00727F90 { int x, y, w, h; };
-struct G143_00727F90 {
+struct cSC4WeatherSimulator_00727F90 {
     char pad_0xad[0x28]; void *sub;
     void Call_00726BF0(G143R_00727F90 *r);
     void UpdateMoisture(const G143R_00727F90 *r);
 };
 #pragma code_seg(".text$00727F90")
-void G143_00727F90::UpdateMoisture(const G143R_00727F90 *r)
+void cSC4WeatherSimulator_00727F90::UpdateMoisture(const G143R_00727F90 *r)
 {
     if (sub) {
         G143R_00727F90 t;

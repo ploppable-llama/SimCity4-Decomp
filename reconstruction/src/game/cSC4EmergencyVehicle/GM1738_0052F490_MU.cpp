@@ -24,10 +24,10 @@ struct C_52F_0052F490 : Fill_52F_0052F490<55> {
     char pad_0x4[0xb4 - 4];
     void **vb, **ve;
     bool F55ca90_0052F490(unsigned p);
-    bool Plain(unsigned p);
+    bool DoStateTick(unsigned p);
 };
 #pragma code_seg(".text$0052F490")
-bool C_52F_0052F490::Plain(unsigned p)
+bool C_52F_0052F490::DoStateTick(unsigned p)
 {
     if (vb == ve)
         return false;

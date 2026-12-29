@@ -53,7 +53,7 @@ int FUN_00506970(...);
 int FUN_00507bf0(...);
 int FUN_00508aa0(...);
 int FUN_0050a7b0(...);
-int FUN_0050e3f0(...);
+int HandleExitState_0050E3F0(...);
 int FUN_0050f790(...);
 int FUN_005125e0(...);
 int FUN_00512780(...);

@@ -251,7 +251,7 @@ bool  FUN_006000f0(uint param_1, int param_2);
 int __fastcall FUN_00600170(int *param_1, int _edx, uint param_2);
 int __fastcall FUN_00600200(int *param_1, int _edx, uint param_2);
 void __fastcall FUN_006003d0(undefined4 *param_1);
-void  FUN_00600410(undefined4 param_1, undefined4 param_2, char param_3);
+void  AddUnknownTokenReplacementMethod_00600410(undefined4 param_1, undefined4 param_2, char param_3);
 void  FUN_00600450(int *param_1, uint param_2, uint param_3);
 undefined4 * __fastcall FUN_006004b0(undefined4 *param_1, int _edx, int param_2, int param_3);
 void  FUN_00600520(int param_1);

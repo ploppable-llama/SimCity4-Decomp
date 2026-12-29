@@ -52,10 +52,10 @@ struct Slf_005E8320 {
     virtual void v6_005E8320(); virtual void v7_005E8320();
     virtual void OnProp_005E8320(cRZString *name, cRZString *value, unsigned long *data);
     cOwner_005E8320 *a4;
-    void FUN_005e8320();
+    void InitEffectsList();
 };
 #pragma code_seg(".text$005E8320")
-void Slf_005E8320::FUN_005e8320()
+void Slf_005E8320::InitEffectsList()
 {
     cOwner_005E8320 *o = a4;
     if (o) {

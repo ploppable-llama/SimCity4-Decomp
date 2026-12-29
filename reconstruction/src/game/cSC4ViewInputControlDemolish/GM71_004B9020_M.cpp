@@ -2,10 +2,10 @@ struct G71_I_004B9020 { virtual void d0(); virtual void d1(); virtual void d2();
 struct G71_004B9020 {
 	char pad_0xad[0x1c]; G71_I_004B9020 *p;
 	void M_4B8ED0();
-	bool Exit();
+	bool OnMouseExit();
 };
 #pragma code_seg(".text$004B9020")
-bool G71_004B9020::Exit()
+bool G71_004B9020::OnMouseExit()
 {
 	p->V(0);
 	M_4B8ED0();

@@ -66,10 +66,10 @@ struct cLazy2F83 : FillF83<15>
 	virtual void Set34(void *p) = 0;     // 18
 	char pad_0x4[0x34 - 4];
 	RefBF83 r34, r38;
-	bool Create();   // 0x0092A982
+	bool Init();   // 0x0092A982
 };
 #pragma code_seg(".text$0092A982")
-bool cLazy2F83::Create()
+bool cLazy2F83::Init()
 {
 	if (!Has34())
 	{

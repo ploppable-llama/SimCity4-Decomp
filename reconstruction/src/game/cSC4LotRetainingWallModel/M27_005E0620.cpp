@@ -9,7 +9,7 @@ int FUN_005e04a0(...);
 int * __fastcall FUN_005e0550(int *arg1, int _edx, int arg2, int arg3);
 int FUN_005e05b0(...);
 undefined4  FUN_005e0620();
-int __fastcall FUN_005e0630(int arg1);
+int __fastcall GetUsage_005E0630(int arg1);
 int FUN_005e06d0(...);
 int FUN_005e0700(...);
 int FUN_005e0820(...);
@@ -47,7 +47,7 @@ undefined4  FUN_005e2990();
 void  FUN_005e2a50();
 undefined4 __fastcall FUN_005e2a80(int *arg1);
 bool __fastcall FUN_005e2ab0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_005e2c10(int arg1, int _edx, undefined4 *arg2);
+void __fastcall SetPosition_005E2C10(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005e2c30(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall FUN_005e2cb0(int arg1, int _edx, int *arg2);
 int FUN_005e2ce0(...);
@@ -100,7 +100,7 @@ int FUN_005e37f0(...);
 int FUN_005e4c50(...);
 int FUN_005e5620(...);
 int FUN_005e8980(...);
-int FUN_005e89c0(...);
+int QueryInterface_005E89C0(...);
 int FUN_005e8c40(...);
 int FUN_005e8cd0(...);
 int FUN_005e9220(...);
@@ -224,7 +224,7 @@ undefined4  FUN_005e0620()
 }
 
 #pragma code_seg(".text$005E0630")
-int __fastcall FUN_005e0630(int arg1)
+int __fastcall GetUsage_005E0630(int arg1)
 {
   return (int)*(char *)(arg1 + 0x50);
 }
@@ -291,7 +291,7 @@ undefined4  FUN_005e2990()
 }
 
 #pragma code_seg(".text$005E2C10")
-void __fastcall FUN_005e2c10(int arg1, int _edx, undefined4 *arg2)
+void __fastcall SetPosition_005E2C10(int arg1, int _edx, undefined4 *arg2)
 {
   *(undefined4 *)(arg1 + 0x50) = *arg2;
   *(undefined4 *)(arg1 + 0x54) = arg2[1];

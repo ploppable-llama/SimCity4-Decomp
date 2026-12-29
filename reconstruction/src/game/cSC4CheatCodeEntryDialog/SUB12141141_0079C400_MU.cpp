@@ -21,13 +21,13 @@ struct Dlg77_0079C400 {
     Edit77_0079C400* mEdit;
     char pad1[8];
     int mIdx;
-    bool OnKeyDown(unsigned key, unsigned mods);
+    bool GZOnKeyDown(unsigned key, unsigned mods);
     char DoPopupStringListMenu_0079C400();
     void EndDialog_0079C400(int);
     bool PlaySnd_0079C400(int);
 };
 #pragma code_seg(".text$0079C400")
-bool Dlg77_0079C400::OnKeyDown(unsigned key, unsigned mods)
+bool Dlg77_0079C400::GZOnKeyDown(unsigned key, unsigned mods)
 {
     if (key == 0x70)
     {

@@ -3,9 +3,9 @@ struct G113P_006CB940 { virtual void p0(); virtual void p1(); virtual void p2();
 struct G113I_006CB940 { virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3(); virtual void i4(); virtual G113P_006CB940 *Sub(); };
 struct G113H_006CB940 { virtual void h0(); virtual void h1(); virtual void h2(); virtual void h3(); virtual void h4(); virtual void h5(); virtual void h6(); virtual void h7(); virtual void h8(); virtual G113I_006CB940 *QI(unsigned id); };
 struct G113O_006CB940 { virtual void o0(); virtual void o1(); virtual void o2(); virtual G113H_006CB940 *Host(); };
-struct G113S_006CB940 { void Rem(G113O_006CB940 *o, int p); void M(G113O_006CB940 *o); };
+struct G113S_006CB940 { void Rem(G113O_006CB940 *o, int p); void RemoveBuildingZotProp(G113O_006CB940 *o); };
 #pragma code_seg(".text$006CB940")
-void G113S_006CB940::M(G113O_006CB940 *o)
+void G113S_006CB940::RemoveBuildingZotProp(G113O_006CB940 *o)
 {
     G113I_006CB940 *x = o->Host()->QI(0xc999c45e);
     if (x) {

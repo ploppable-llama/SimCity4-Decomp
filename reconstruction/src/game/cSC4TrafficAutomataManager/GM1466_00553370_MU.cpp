@@ -313,7 +313,7 @@ typedef unsigned int dword_00553370; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_0054e920_00553370(int *arg1, int _edx, int *arg2, uint arg3, char arg4);
+undefined4 __fastcall StartTrip_0054E920_00553370(int *arg1, int _edx, int *arg2, uint arg3, char arg4);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0054ea80_00553370(int arg1, int _edx, float *arg2, float *arg3);
 undefined4 * __fastcall FUN_0054ed10_00553370(undefined4 *arg1, int _edx, undefined4 *arg2);
 int * __fastcall FUN_0054f8a0_00553370(int *arg1, int _edx, int *arg2);
@@ -335,7 +335,7 @@ undefined4 __fastcall FUN_00552b80_00553370(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00552de0_00553370(int *arg1, int _edx, float arg2);
 uint __fastcall FUN_00553080_00553370(int *arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6, uint arg7);
 void __fastcall FUN_00553300_00553370(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-bool __fastcall FUN_00553370_00553370(int *arg1, int _edx, undefined4 arg2);
+bool __fastcall PopulateCrimeLayer_00553370(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_005535d0_00553370(int *arg1, int _edx, int arg2);
 void __fastcall FUN_00553860_00553370(undefined4 *arg1);
 undefined1 __fastcall FUN_00553aa0_00553370(int *arg1);
@@ -346,9 +346,9 @@ uint FUN_00504c40_00553370(...);
 uint FUN_00506dc0_00553370(...);
 uint FUN_00508aa0_00553370(...);
 uint FUN_0050a7b0_00553370(...);
-uint FUN_0050e3f0_00553370(...);
+uint HandleExitState_0050E3F0_00553370(...);
 uint FUN_0050f0a0_00553370(...);
-uint FUN_005110a0_00553370(...);
+uint Shutdown_005110A0_00553370(...);
 uint FUN_00512780_00553370(...);
 uint FUN_005447b0_00553370(...);
 uint FUN_0054d150_00553370(...);
@@ -431,9 +431,9 @@ struct Pair55_00553370 { int dx; int dz; };
 struct Occ55_00553370 { virtual void o0_00553370(); virtual void o1(); virtual void o2_00553370(); virtual void o3_00553370(); virtual void o4_00553370(); virtual void o5_00553370(); virtual void o6_00553370(); virtual void o7_00553370(); virtual void o8_00553370(); virtual void o9_00553370(); virtual void o10_00553370(); virtual void o11_00553370(); virtual void o12_00553370(); virtual void o13_00553370();  virtual void* s14(int, int); virtual void o15_00553370(); virtual void o16_00553370();  virtual int* s17(); };
 struct Mgr55_00553370 { virtual void m0_00553370(); virtual void m1_00553370(); virtual void m2_00553370(); virtual void m3_00553370(); virtual void m4_00553370(); virtual void m5_00553370(); virtual void m6_00553370(); virtual void m7_00553370(); virtual void m8_00553370(); virtual void m9_00553370(); virtual void m10_00553370();  virtual bool s11(RecVec55_00553370*); virtual void s12(uint, int); };
 struct Self55_00553370 { virtual void t0_00553370(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void t4_00553370(); virtual void t5_00553370(); virtual void t6_00553370(); virtual void t7_00553370(); virtual void t8_00553370(); virtual void t9_00553370(); virtual void t10_00553370(); virtual void t11_00553370(); virtual void t12_00553370(); virtual void t13_00553370(); virtual void t14_00553370(); virtual void t15_00553370(); virtual void t16_00553370(); virtual void t17_00553370(); virtual void t18_00553370(); virtual void t19_00553370(); virtual void t20_00553370(); virtual void t21_00553370(); virtual void t22_00553370(); virtual void t23_00553370(); virtual void t24_00553370(); virtual void t25_00553370(); virtual void t26_00553370(); virtual void t27_00553370(); virtual void t28_00553370(); virtual void t29_00553370(); virtual void t30_00553370(); virtual void t31_00553370(); virtual void t32_00553370(); virtual void t33_00553370(); virtual void t34_00553370(); virtual void t35_00553370(); virtual void t36_00553370(); virtual void t37_00553370(); virtual void t38_00553370(); virtual void t39_00553370(); virtual void t40_00553370(); virtual void t41_00553370(); virtual void t42_00553370(); virtual void t43_00553370(); virtual void t44_00553370(); virtual void t45_00553370(); virtual void t46_00553370(); virtual void t47_00553370(); virtual void t48_00553370(); virtual void t49_00553370(); virtual void t50_00553370(); virtual void t51_00553370(); virtual void t52_00553370(); virtual void t53_00553370(); virtual void t54_00553370(); virtual void t55_00553370(); virtual void t56_00553370(); virtual void t57_00553370(); virtual void t58_00553370(); virtual void t59_00553370(); virtual void t60_00553370(); virtual void t61_00553370(); virtual void t62_00553370(); virtual void t63_00553370(); virtual void t64_00553370(); virtual void t65_00553370(); virtual void t66_00553370(); virtual void t67_00553370(); virtual void t68_00553370(); virtual void t69_00553370(); virtual void t70_00553370(); virtual void t71_00553370(); virtual void t72_00553370(); virtual void t73_00553370(); virtual void t74_00553370(); virtual void t75_00553370(); virtual void t76_00553370(); virtual void t77_00553370(); virtual void t78_00553370(); virtual void t79_00553370(); virtual void t80_00553370(); virtual void t81_00553370(); virtual void t82_00553370(); virtual void t83_00553370(); virtual void t84_00553370(); virtual void t85_00553370(); virtual void t86_00553370(); virtual void t87_00553370(); virtual void t88_00553370();  virtual bool s89_00553370(int, void*, int, int, int); };
-struct TAM55_00553370 : Self55_00553370 { char pad_u1[0xa78]; Occ55_00553370* occ; bool Populate(int a); };
+struct TAM55_00553370 : Self55_00553370 { char pad_u1[0xa78]; Occ55_00553370* occ; bool PopulateCrimeLayer(int a); };
 #pragma code_seg(".text$00553370")
-bool TAM55_00553370::Populate(int a)
+bool TAM55_00553370::PopulateCrimeLayer(int a)
 {
     bool timedOut = false;
     float el = 0.0f;

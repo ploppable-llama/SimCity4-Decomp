@@ -112,7 +112,7 @@ struct G222S2_004FAF80 {
     virtual void d12();
     virtual float V13(float x, float z);
 };
-struct G222_004FAF80 {
+struct cSC4Aircraft {
     virtual void d0();
     virtual void d1();
     virtual void d2();
@@ -210,7 +210,7 @@ extern int DAT_00b21af4;
 extern const double DAT_00a80990;
 extern const float DAT_00a94810;
 #pragma code_seg(".text$004FAF80")
-bool G222_004FAF80::PlaceSelf()
+bool cSC4Aircraft::PlaceSelf()
 {
     if (V86()) {
         G222V_004FAF80 v(DAT_00b21af8, DAT_00b21af8, DAT_00b21af8);

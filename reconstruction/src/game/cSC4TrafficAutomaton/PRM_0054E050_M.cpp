@@ -15,10 +15,10 @@ struct TA {
 	V16 V1 V1 V1 virtual char S129(float); virtual char S130(float);
 	V16 V16 V1 V1 virtual bool S165();
 	char pad_u1[0x19c]; int f1a0; int f1a4; float f1a8; float f1ac; char pad_0x1b0[0x3c]; int f1ec; int f1f0; int p1f4; int f1f8;
-	char Tick(int, float dt);
+	char DoAnimationTick(int, float dt);
 };
 #pragma code_seg(".text$0054E050")
-char TA::Tick(int, float dt)
+char TA::DoAnimationTick(int, float dt)
 {
     char r = 1;
     if (f1ac < f1a8)

@@ -411,9 +411,9 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_005ecb10(int *arg1, int _edx, int arg2, int *arg3);
+undefined4 __fastcall QueryInterface_005ECB10(int *arg1, int _edx, int arg2, int *arg3);
 undefined4 __fastcall FUN_005ecc10(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_005ecc70(int *arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_005ECC70(int *arg1, int _edx, int arg2, undefined4 *arg3);
 undefined4 *  FUN_005ece10(...);
 undefined4 * __fastcall FUN_005ed0c0(undefined4 *arg1);
 void __fastcall FUN_005ed220(int arg1);
@@ -433,7 +433,7 @@ void __fastcall FUN_005ee800(int arg1);
 void __fastcall FUN_005ee9c0(int *arg1);
 void __fastcall FUN_005eeb70(int arg1, int _edx, int *arg2);
 void  FUN_005eef50(...);
-void __fastcall FUN_005eeff0(int *arg1, int _edx, int arg2, int arg3, undefined1 arg4, undefined1 arg5);
+void __fastcall SetSimulatorDateRange_005EEFF0(int *arg1, int _edx, int arg2, int arg3, undefined1 arg4, undefined1 arg5);
 int  FUN_005ef180(...);
 undefined4 * __fastcall FUN_005ef1c0(undefined4 *arg1, int _edx, byte arg2);
 uint  FUN_005ef2e0(int arg1);
@@ -462,12 +462,12 @@ uint FUN_005da5b0(...);
 uint FUN_005e55e0(...);
 uint FUN_005e5620(...);
 uint AddRef_005E89B0(...);
-uint FUN_005e8b90(...);
+uint SetAllFlags_005E8B90(...);
 uint FUN_005e8c40(...);
 uint FUN_005e8c90(...);
 uint FUN_005e8d60(...);
 uint FUN_005e9220(...);
-uint FUN_005ec960(...);
+uint QueryInterface_005EC960(...);
 uint FUN_005eccc0(...);
 uint FUN_005ed170(...);
 uint FUN_005fd480(...);

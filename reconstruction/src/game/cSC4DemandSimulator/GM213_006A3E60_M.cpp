@@ -5,10 +5,10 @@ struct G213_006A3E60 {
 	virtual void Get(float *out, int id, int z);
 	char pad_0x4[0x50 - 4];
 	G213M_006A3E60 map;
-	int F(int id);
+	int GetJobsBySensus(int id);
 };
 #pragma code_seg(".text$006A3E60")
-int G213_006A3E60::F(int id)
+int G213_006A3E60::GetJobsBySensus(int id)
 {
 	switch (id) {
 	case 0x1011: case 0x1021: case 0x1031:

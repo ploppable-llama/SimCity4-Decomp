@@ -51,11 +51,14 @@ class Symbols:
         self.gone = collections.Counter()                      # (kind, rule) of excluded declarations that are no symbol
         self.names = [] if names else None
         self.memo = {}
+        self.forwarding = False
         self.sym = {}
         self.types = {}                                        # code address -> [(type id, shape)], to follow renamed types
         self.ltype = {}                                        # local -> its type, to follow locals when others come and go
 
     def judge(self, name, kind, typ='', place=None, sibs=(), flags=''):
+        if self.forwarding:
+            return 'excluded', 'forwarding'
         if len(name) > 8 and not flags and not isinstance(place, int):
             k = (name, kind)
             if k not in self.memo:
@@ -87,6 +90,7 @@ class Symbols:
 
     def add(self, path, r, third, rows=()):
         header = '/include/' in path
+        self.forwarding = bool(rules.FORWARDING.search(path))
         own = 2 if header else 0
         vas = [f[0] for f in r['funcs'] if f[0]] + [va for va, _ in rows]
         m = HEX.search(path)

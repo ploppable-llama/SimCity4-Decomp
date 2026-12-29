@@ -4,10 +4,10 @@ struct G186C_006E3BC0 { float Out_005f4250(float); };
 extern G186C_006E3BC0* DAT_00b49bac;
 struct G186S_006E3BC0 {
     char pad_0xad[8];
-    int GetShare(G186R_006E3BC0* r);
+    int GetRequestedShare(G186R_006E3BC0* r);
 };
 #pragma code_seg(".text$006E3BC0")
-int G186S_006E3BC0::GetShare(G186R_006E3BC0* r)
+int G186S_006E3BC0::GetRequestedShare(G186R_006E3BC0* r)
 {
     unsigned sum = 0;
     for (int x = r->x0; x <= r->x1; x++)

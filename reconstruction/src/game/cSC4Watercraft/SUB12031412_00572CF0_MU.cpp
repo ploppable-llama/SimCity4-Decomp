@@ -75,7 +75,7 @@ public:
 	V16 V1
 	virtual float GetSpeedModifier_00572CF0();                     // +0x1f4
 
-	bool Simulate(int a, float dt);
+	bool DoAnimationTick(int a, float dt);
 	void ResetStuck_00572CF0();
 	void Stuck_00572CF0();
 	bool HasPath_00572CF0();
@@ -114,7 +114,7 @@ public:
 
 
 #pragma code_seg(".text$00572CF0")
-bool cSC4Automaton_00572CF0::Simulate(int a, float dt)
+bool cSC4Automaton_00572CF0::DoAnimationTick(int a, float dt)
 {
 	if (GetSpeedModifier_00572CF0() < 1e-05f)
 		return true;

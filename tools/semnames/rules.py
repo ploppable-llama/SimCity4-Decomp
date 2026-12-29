@@ -11,7 +11,8 @@ VERSION goes up with every change that can alter an answer; figures of different
 """
 import re
 
-VERSION = 2                    # 2: a weak stem with an address (F_00412345) is generated, not weak
+VERSION = 3                    # 2: a weak stem with an address (F_00412345) is generated, not weak; 3: forwarding functions made by our tools are left out
+FORWARDING = re.compile(r'(?:^|/)(?:GTHK|VTD|TK)_thunks_o\d\.cpp$', re.I)      # written by tools/mkthunks.py and work/gx/mkvtd.py
 
 # --- what is not part of the name
 
@@ -264,6 +265,7 @@ REASON = {
     ('chosen', 'conventional'): 'short but conventional: i, x and y, w and h, r g b',
     ('chosen', 'matrix element'): 'row and column: m00 to m33',
     ('excluded', 'imposed'): 'the language, compiler or system fixes the name: operators, constructors, main',
+    ('excluded', 'forwarding'): 'a file written by our own tool: functions that only pass a call on',
     ('excluded', 'unnamed'): 'has no name in the source',
     ('excluded', 'gap'): 'bytes nobody reads: marks a gap, not a thing that could be named',
     ('excluded', 'basic type'): 'an alias with a fixed meaning: uint32_t, DWORD, u8',

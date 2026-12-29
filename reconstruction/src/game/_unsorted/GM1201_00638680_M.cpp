@@ -23,7 +23,7 @@ void  FUN_0063b130(undefined4 *arg1, undefined1 arg2);
 int FUN_0063b1a0(...);
 int FUN_0063b340(...);
 int FUN_0063b7f0(...);
-void __fastcall FUN_0063bdc0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, int arg5);
+void __fastcall PlaceAllSegments_0063BDC0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, int arg5);
 int FUN_0063bf30(...);
 int FUN_0063bf50(...);
 int FUN_0063bf70(...);

@@ -255,7 +255,7 @@ int * __fastcall FUN_0058b180(int *arg1, int _edx, int *arg2);
 int  FUN_0058b300(int arg1, int arg2, undefined4 arg3);
 void __fastcall FUN_0058b3a0(int arg1, int _edx, char *arg2, undefined4 *arg3);
 undefined4 * __fastcall FUN_0058b4a0(undefined4 *arg1, int _edx, undefined4 *arg2);
-undefined4 __fastcall FUN_0058b500(int arg1, int _edx, char *arg2, int arg3);
+undefined4 __fastcall GetEffectDescription_0058B500(int arg1, int _edx, char *arg2, int arg3);
 /* WARNING: Removing unreachable block (ram,0x0058b614) */ void  FUN_0058b580(char *arg1, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_0058b8b0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0058ca50(int arg1, int _edx, char arg2);

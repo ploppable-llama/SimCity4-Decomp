@@ -600,10 +600,10 @@ struct cSlow
 struct cSubS : SV, cSlow
 {
 	void FAD0E(int w, int h);
-	bool FADE4(int y);
+	bool ScrollToAnchor(int y);
 	void GetDocumentSize(sPt *out);
 	bool SetScrollBarImageVertical(IfObjP *obj, cRZRect *r);
-	bool FAF21(IfObjP *obj, cRZRect *r);
+	bool SetScrollBarImageHorizontal(IfObjP *obj, cRZRect *r);
 };
 struct cHW : cPre, cSubA, cSubB, cHWm
 {
@@ -663,7 +663,7 @@ bool cSubS::SetScrollBarImageVertical(IfObjP *obj, cRZRect *r)
 }
 
 #pragma code_seg(".text$008FAF21")
-bool cSubS::FAF21(IfObjP *obj, cRZRect *r)
+bool cSubS::SetScrollBarImageHorizontal(IfObjP *obj, cRZRect *r)
 {
 	if (obj)
 		obj->AddRef();

@@ -9,9 +9,9 @@ struct G91Ex_00542800 {
   G91Sec_00542800 sec;
   G91Ex_00542800 *Ctor_005407D0();
 };
-struct G91F_00542800 { bool Create(unsigned cls, unsigned iid, void **out); };
+struct G91F_00542800 { bool CreateInstance(unsigned cls, unsigned iid, void **out); };
 #pragma code_seg(".text$00542800")
-bool G91F_00542800::Create(unsigned cls, unsigned iid, void **out)
+bool G91F_00542800::CreateInstance(unsigned cls, unsigned iid, void **out)
 {
     if (cls == 0x296678f7) {
         G91N_00542800 *n = DAT_00b09fec.pool->freeList;

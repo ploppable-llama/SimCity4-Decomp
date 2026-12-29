@@ -10,9 +10,9 @@ struct Ob6A5F80 {
 };
 struct Nd6A5F80 { int c; Nd6A5F80 *parent, *left, *right; int key; Ob6A5F80 *o; };
 struct M6A5F80 { Nd6A5F80 *head; unsigned cnt; void Erase(Nd6A5F80 *n); int *Idx(int *k); };
-struct T6A5F80 { char pad_0xad[0x50]; Nd6A5F80 *head; void F(M6A5F80 *m); };
+struct T6A5F80 { char pad_0xad[0x50]; Nd6A5F80 *head; void GetLocalPopulationSummary(M6A5F80 *m); };
 #pragma code_seg(".text$006A5F80")
-void T6A5F80::F(M6A5F80 *m)
+void T6A5F80::GetLocalPopulationSummary(M6A5F80 *m)
 {
     if (m->cnt)
     {

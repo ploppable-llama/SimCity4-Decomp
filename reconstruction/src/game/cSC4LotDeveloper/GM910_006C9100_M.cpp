@@ -14,9 +14,9 @@ struct LN { LN *next; LN *prev; U *o; };
 struct List { LN *h; void Dtor_00413FE0(); };
 struct Sx { D4(a) D4(b) D4(c) D1(d) D1(e) virtual void v14(void *p); };
 struct Oc { D16(a) D16(b) D4(c) D4(d) D1(e) virtual char v41(List *l, void *a, void *b, u32 id, int f); D4(f) D1(g) D1(h) virtual void v48(List *l); };
-struct C { char pad_0xad[0x28]; Oc *o28; Q *F006C9100(Sx *s); };
+struct C { char pad_0xad[0x28]; Oc *o28; Q *GetFirstBuilding(Sx *s); };
 #pragma code_seg(".text$006C9100")
-Q *C::F006C9100(Sx *s)
+Q *C::GetFirstBuilding(Sx *s)
 {
   Q *out = 0;
   int tmp[2], y[2];

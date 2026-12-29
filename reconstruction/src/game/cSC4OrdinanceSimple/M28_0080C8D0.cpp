@@ -14,7 +14,7 @@ undefined1 __fastcall Shutdown_0080C9D0(int arg1);
 undefined4 __fastcall FUN_0080c9f0(int *arg1, int _edx, undefined4 arg2);
 undefined4  FUN_0080ca20();
 undefined4 __fastcall FUN_0080ca50(int arg1, int _edx, char arg2);
-int FUN_0080cab0(...);
+int CheckConditions_0080CAB0(...);
 void  FUN_0080cb00();
 bool __fastcall FUN_0080cb30(int arg1, int _edx, int *arg2);
 int FUN_0080cc50(...);
@@ -22,29 +22,29 @@ int FUN_0080cd50(...);
 int FUN_0080cdc0(...);
 undefined4 __fastcall FUN_0080d340(int *arg1, int _edx, uint arg2, int *arg3);
 undefined1  FUN_0080d3c0();
-undefined4 __fastcall FUN_0080d3e0(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall IsOrdinanceEnabled_0080D3E0(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_0080d410(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_0080d440(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_0080d470(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall IsOrdinanceAvailable_0080D440(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall IsOrdinanceOn_0080D470(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_0080d4a0(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_0080d4e0(int *arg1, int _edx, undefined4 arg2);
-undefined8 __fastcall FUN_0080d500(int arg1);
-undefined8 __fastcall FUN_0080d510(int arg1);
+undefined4 __fastcall GetOrdinanceIDByName_0080D4E0(int *arg1, int _edx, undefined4 arg2);
+undefined8 __fastcall GetOrdinanceMonthlyExpense_0080D500(int arg1);
+undefined8 __fastcall GetOrdinanceMonthlyIncome_0080D510(int arg1);
 int __fastcall FUN_0080d520(int *arg1);
 int SetOrdinanceOn_0080D690(...);
 bool __fastcall Write_0080D780(int arg1, int _edx, int *arg2);
 int FUN_0080d840(...);
-int __fastcall FUN_0080dae0(int arg1);
+int __fastcall GetOrdinanceAvailableCount_0080DAE0(int arg1);
 int __fastcall FUN_0080db40(int arg1, int _edx, int arg2, uint *arg3);
 int __fastcall FUN_0080dbe0(int arg1);
 int __fastcall FUN_0080dc40(int arg1, int _edx, int arg2, uint *arg3);
 int __fastcall FUN_0080dce0(int arg1, int _edx, int arg2, uint *arg3);
-int __fastcall FUN_0080dd70(int arg1, int _edx, undefined4 arg2, uint arg3);
-float10 __fastcall FUN_0080deb0(int arg1, int _edx, undefined4 arg2, uint arg3);
+int __fastcall GetCumulativeOffset_0080DD70(int arg1, int _edx, undefined4 arg2, uint arg3);
+float10 __fastcall GetCumulativeFactor_0080DEB0(int arg1, int _edx, undefined4 arg2, uint arg3);
 void  FUN_0080dfc0(int arg1);
-int FUN_0080e000(...);
+int DoMessage_0080E000(...);
 void __fastcall FUN_0080e070(int *arg1, int _edx, int *arg2, uint *arg3);
-undefined4 __fastcall FUN_0080e130(int *arg1, int _edx, int *arg2);
+undefined4 __fastcall RemoveOrdinance_0080E130(int *arg1, int _edx, int *arg2);
 int FUN_0080e1d0(...);
 undefined4  FUN_0080e230();
 int FUN_0080e240(...);
@@ -72,7 +72,7 @@ int FUN_005d99a0(...);
 int FUN_005d9fd0(...);
 int FUN_005e55e0(...);
 int FUN_005e5620(...);
-int FUN_005fd310(...);
+int QueryInterface_005FD310(...);
 int FUN_005fd480(...);
 int FUN_005fe070(...);
 int FUN_005ff1c0(...);
@@ -124,24 +124,24 @@ undefined4 __fastcall FUN_0080ca50(int arg1, int _edx, char arg2);
 void  FUN_0080cb00();
 bool __fastcall FUN_0080cb30(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0080d340(int *arg1, int _edx, uint arg2, int *arg3);
-undefined4 __fastcall FUN_0080d3e0(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall IsOrdinanceEnabled_0080D3E0(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_0080d410(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_0080d440(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_0080d470(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall IsOrdinanceAvailable_0080D440(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall IsOrdinanceOn_0080D470(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_0080d4a0(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_0080d4e0(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall GetOrdinanceIDByName_0080D4E0(int *arg1, int _edx, undefined4 arg2);
 int __fastcall FUN_0080d520(int *arg1);
 bool __fastcall Write_0080D780(int arg1, int _edx, int *arg2);
-int __fastcall FUN_0080dae0(int arg1);
+int __fastcall GetOrdinanceAvailableCount_0080DAE0(int arg1);
 int __fastcall FUN_0080db40(int arg1, int _edx, int arg2, uint *arg3);
 int __fastcall FUN_0080dbe0(int arg1);
 int __fastcall FUN_0080dc40(int arg1, int _edx, int arg2, uint *arg3);
 int __fastcall FUN_0080dce0(int arg1, int _edx, int arg2, uint *arg3);
-int __fastcall FUN_0080dd70(int arg1, int _edx, undefined4 arg2, uint arg3);
-float10 __fastcall FUN_0080deb0(int arg1, int _edx, undefined4 arg2, uint arg3);
+int __fastcall GetCumulativeOffset_0080DD70(int arg1, int _edx, undefined4 arg2, uint arg3);
+float10 __fastcall GetCumulativeFactor_0080DEB0(int arg1, int _edx, undefined4 arg2, uint arg3);
 void  FUN_0080dfc0(int arg1);
 void __fastcall FUN_0080e070(int *arg1, int _edx, int *arg2, uint *arg3);
-undefined4 __fastcall FUN_0080e130(int *arg1, int _edx, int *arg2);
+undefined4 __fastcall RemoveOrdinance_0080E130(int *arg1, int _edx, int *arg2);
 void  FUN_0080e430(undefined4 arg1);
 uint * __fastcall FUN_0080e810(int *arg1, int _edx, uint *arg2);
 
@@ -177,13 +177,13 @@ undefined1  FUN_0080d3c0()
 }
 
 #pragma code_seg(".text$0080D500")
-undefined8 __fastcall FUN_0080d500(int arg1)
+undefined8 __fastcall GetOrdinanceMonthlyExpense_0080D500(int arg1)
 {
   return *(undefined8 *)(arg1 + 0x18);
 }
 
 #pragma code_seg(".text$0080D510")
-undefined8 __fastcall FUN_0080d510(int arg1)
+undefined8 __fastcall GetOrdinanceMonthlyIncome_0080D510(int arg1)
 {
   return *(undefined8 *)(arg1 + 0x20);
 }

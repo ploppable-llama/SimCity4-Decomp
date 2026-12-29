@@ -6,12 +6,12 @@ struct O_620500 {
     void S2d20();
     void S3400(M_620500 *);
 };
-struct C_620500 {
+struct cSC4NetworkPreview_00620500 {
     void H160(O_620500 *);
     bool Update(O_620500 *o);
 };
 #pragma code_seg(".text$00620500")
-bool C_620500::Update(O_620500 *o)
+bool cSC4NetworkPreview_00620500::Update(O_620500 *o)
 {
     unsigned sv;
     sv = o->f;

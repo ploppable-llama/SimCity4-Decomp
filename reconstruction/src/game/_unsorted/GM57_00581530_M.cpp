@@ -89,9 +89,9 @@ struct G57_00581530P_00581530 {
  virtual void d87();
  virtual void V();
 };
-struct G57_00581530 { char pad_0xad0[0x10]; G57_00581530P_00581530 *p; char pad_0xad1[0x10]; char f24; char f25; void W00581530(int a); };
+struct G57_00581530 { char pad_0xad0[0x10]; G57_00581530P_00581530 *p; char pad_0xad1[0x10]; char f24; char f25; void Stop(int a); };
 #pragma code_seg(".text$00581530")
-void G57_00581530::W00581530(int a)
+void G57_00581530::Stop(int a)
 {
     if (f25) { p->V(); f25 = 0; }
     f24 = 0;

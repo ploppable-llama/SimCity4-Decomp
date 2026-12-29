@@ -3,9 +3,9 @@
 #define GV(T,a) (*(T*)(a))
 struct Vtx { int d[8]; };
 struct DC2 { void FUN_007d2980(int, void *); void FUN_007d2970(int, int, void *); void FUN_007d29c0(int, int, int); };
-struct TV { void DrawQuad(DC2 *dc, unsigned x, unsigned y, int *uv, float h, char force); };
+struct TV { void DrawTexturedTerrainQuad(DC2 *dc, unsigned x, unsigned y, int *uv, float h, char force); };
 #pragma code_seg(".text$00752940")
-void TV::DrawQuad(DC2 *dc, unsigned x, unsigned y, int *uv, float h, char force) {
+void TV::DrawTexturedTerrainQuad(DC2 *dc, unsigned x, unsigned y, int *uv, float h, char force) {
     if (!force) {
         if (y < FLD(unsigned, this, 0x8c) || y >= FLD(unsigned, this, 0x90)) return;
         if (x < GV(unsigned *, 0xb4c6d8)[y] || x >= GV(unsigned *, 0xb4c6d4)[y]) return;

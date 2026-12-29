@@ -3,9 +3,9 @@ struct X88_007434E0 { virtual void v0(); virtual void AddRef(); virtual void Rel
 struct S88_007434E0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void V4(X88_007434E0 *x, int z); };
 extern S88_007434E0 *DAT_00b43ccc;
 void *__cdecl N88_009133DA(unsigned n);
-struct C88_007434E0 { char pad_0xad[0xdd]; unsigned char f; void SetWaterSurfaceDisplayState(unsigned char v); };
+struct cSTETerrain_007434E0 { char pad_0xad[0xdd]; unsigned char f; void SetWaterSurfaceDisplayState(unsigned char v); };
 #pragma code_seg(".text$007434E0")
-void C88_007434E0::SetWaterSurfaceDisplayState(unsigned char v)
+void cSTETerrain_007434E0::SetWaterSurfaceDisplayState(unsigned char v)
 {
     if (f == v) return;
     f = v;

@@ -14,9 +14,9 @@ struct L_4A27_004A27C0 { V4 V1 V1 virtual char F6(unsigned, int, PV_4A27_004A27C
 struct P_4A27_004A27C0 { V4 V1 V1 virtual L_4A27_004A27C0* F6(); };
 struct M_4A27_004A27C0 { V16 V4 V1 virtual void F21(X_4A27_004A27C0*, int, int); };
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
-struct T_4A27_004A27C0 { char p[0x14]; M_4A27_004A27C0* m14; char F(P_4A27_004A27C0* p, X_4A27_004A27C0* x); };
+struct T_4A27_004A27C0 { char p[0x14]; M_4A27_004A27C0* m14; char RemoveBuildingProp(P_4A27_004A27C0* p, X_4A27_004A27C0* x); };
 #pragma code_seg(".text$004A27C0")
-char T_4A27_004A27C0::F(P_4A27_004A27C0* p, X_4A27_004A27C0* x)
+char T_4A27_004A27C0::RemoveBuildingProp(P_4A27_004A27C0* p, X_4A27_004A27C0* x)
 {
     char r = 0;
     L_4A27_004A27C0* l = p->F6();

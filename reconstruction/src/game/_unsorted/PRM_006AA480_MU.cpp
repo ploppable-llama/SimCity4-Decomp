@@ -241,7 +241,7 @@ typedef struct _iobuf_006AA480 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_006a96c0_006AA480(int *arg1, int _edx, uint arg2, int *arg3);
+undefined4 __fastcall QueryInterface_006A96C0_006AA480(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4 __fastcall FUN_006a97d0_006AA480(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_006a9860_006AA480(int *arg1, int _edx, uint arg2, int arg3);
 void __fastcall FUN_006a98d0_006AA480(int arg1, int _edx, int arg2);
@@ -273,7 +273,7 @@ void  SetFundingPercentage_006AC1B0_006AA480(undefined4 arg1, undefined4 arg2);
 undefined1  GetDispatchesAtStation_006AC710_006AA480(int *arg1, uint *arg2, undefined4 *arg3, undefined4 *arg4);
 undefined4 __fastcall FUN_006ac7c0_006AA480(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_006ac860_006AA480(int arg1);
-uint __fastcall FUN_006ac970_006AA480(int arg1, int _edx, int *arg2);
+uint __fastcall Read_006AC970_006AA480(int arg1, int _edx, int *arg2);
 undefined4 __fastcall CanDispatch_006AC9C0_006AA480(int *arg1, int _edx, undefined4 arg2, char *arg3);
 undefined4 __fastcall FUN_006aca00_006AA480(int *arg1, int _edx, int *arg2);
 uint FUN_0040daf0_006AA480(...);

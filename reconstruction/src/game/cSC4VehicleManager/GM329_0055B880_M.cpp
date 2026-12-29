@@ -5,13 +5,13 @@ struct Sub0055B880_0055B880 { void M562d60(); virtual void d0(); virtual void d1
 extern Obj0055B880_0055B880 *DAT_00b22970;
 extern Ev0055B880_0055B880 *DAT_00b43dd0;
 extern Cb0055B880_0055B880 *DAT_00b43ccc;
-struct P0055B880_0055B880 {
+struct cSC4VehicleManager_0055B880 {
     char pad_0xad[0xc]; int f0c[10]; char b34; char pad_0x35[0xae0-0x35]; Sub0055B880_0055B880 *sub;
     void M552d00();
     bool Shutdown();
 };
 #pragma code_seg(".text$0055B880")
-bool P0055B880_0055B880::Shutdown()
+bool cSC4VehicleManager_0055B880::Shutdown()
 {
     if (b34 != 0) {
         if (DAT_00b22970 != 0) {

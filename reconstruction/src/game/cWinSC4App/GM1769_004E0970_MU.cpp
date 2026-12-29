@@ -14,10 +14,10 @@ struct W4E_004E0970 { bool IsOn_0099BC31_004E0970(); void Set_0099BC3F_004E0970(
 //<<
 struct C4E_004E0970 : W4E_004E0970 {
   char pad[0xd8]; int fd8; char pad_u1[8]; IU_004E0970 *e4; IU_004E0970 *e8; int pec; OF *f0; IB_004E0970 *f4; IU_004E0970 *f8; char pad_0xfc[0x11c - 0xfc]; int f11c;
-  bool Shut();
+  bool Shutdown();
 };
 #pragma code_seg(".text$004E0970")
-bool C4E_004E0970::Shut()
+bool C4E_004E0970::Shutdown()
 {
   if (IsOn_0099BC31_004E0970()) {
     Set_0099BC3F_004E0970(false);

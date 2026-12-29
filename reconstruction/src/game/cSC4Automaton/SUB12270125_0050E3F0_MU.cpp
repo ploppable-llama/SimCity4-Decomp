@@ -34,10 +34,10 @@ public:
 	unsigned int flags;                     // +0x84
 	bool RemoveEffect_0050E3F0(cISC4RegEffect_0050E3F0 *effect);   // 0x50B400
 	void StopUnkeptEffects_0050E3F0();                    // 0x50D870
-	bool EndState(cSC4AutomatonState_0050E3F0 *state);
+	bool HandleExitState(cSC4AutomatonState_0050E3F0 *state);
 };
 #pragma code_seg(".text$0050E3F0")
-bool cSC4Automaton_0050E3F0::EndState(cSC4AutomatonState_0050E3F0 *state)
+bool cSC4Automaton_0050E3F0::HandleExitState(cSC4AutomatonState_0050E3F0 *state)
 {
 	if (state)
 	{

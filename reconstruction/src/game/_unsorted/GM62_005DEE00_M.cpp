@@ -14,9 +14,9 @@ struct G62N_005DEE00 {
   virtual void v10();virtual void v11();virtual void v12();
   virtual G62M_005DEE00 *Get();
 };
-struct G62P_005DEE00 { int a; G62N_005DEE00 *s; void Fn(); };
+struct G62P_005DEE00 { int a; G62N_005DEE00 *s; void UnloadModels(); };
 #pragma code_seg(".text$005DEE00")
-void G62P_005DEE00::Fn()
+void G62P_005DEE00::UnloadModels()
 {
     G62N_005DEE00 *q = (G62N_005DEE00*)((char*)this + 4);
     G62M_005DEE00 *o = q->Get();

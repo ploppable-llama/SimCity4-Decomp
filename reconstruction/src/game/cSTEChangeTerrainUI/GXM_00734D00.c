@@ -278,7 +278,7 @@ undefined4 * __fastcall FUN_007348d0(undefined4 *param_1);
 undefined4  FUN_00734af0();
 undefined4 __fastcall FUN_00734b60(int *param_1, int _edx, int param_2, undefined4 *param_3);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ bool __fastcall FUN_00734b90(int *param_1, int _edx, int *param_2);
-int __fastcall FUN_00734d00(undefined4 *param_1);
+int __fastcall Release_00734D00(undefined4 *param_1);
 void __fastcall FUN_00734d20(undefined4 *param_1);
 uint FUN_00408480();
 uint FUN_00411870();
@@ -509,7 +509,7 @@ extern uint iRam5386d516;
 
 
 #pragma code_seg(".text$00734D00")
-int __fastcall FUN_00734d00(undefined4 *param_1)
+int __fastcall Release_00734D00(undefined4 *param_1)
 {
   int iVar1;
   

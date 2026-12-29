@@ -1,10 +1,10 @@
 struct G165_QI_00644F40 {
     virtual void v0();
     virtual void AddRef();
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
 };
 #pragma code_seg(".text$00644F40")
-bool G165_QI_00644F40::QI(unsigned id, void **out)
+bool G165_QI_00644F40::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 0x452294aa:

@@ -41,7 +41,7 @@ int FUN_00463c00(...);
 int FUN_00463c70(...);
 int * __fastcall FUN_00463cf0(int *arg1, int _edx, int *arg2);
 int * __fastcall FUN_00463e30(int *arg1, int _edx, int arg2);
-int FUN_00464050(...);
+int SetTractSize_00464050(...);
 void __fastcall FUN_00464130(int *arg1, int _edx, uint arg2, undefined4 arg3);
 int FUN_00407a50(...);
 int FUN_0040e490(...);

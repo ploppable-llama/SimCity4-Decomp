@@ -6,7 +6,7 @@ struct Svc_00567BF0 { V1(s0) V1(s1) V1(s2) virtual bool Get(void *id, unsigned k
 extern Svc_00567BF0 *DAT_00b43ca8;
 extern unsigned DAT_00b21bf0;
 void __cdecl FUN_005fd3c0(unsigned v, unsigned k, char *out);
-struct S_00567BF0 {
+struct cSC4WatercraftManager_00567BF0 {
 	V16(da) V4(db) V1(dc) V1(dd) V1(de)
 	virtual void V23(unsigned a);
 	char pad_0x4[0xa3c - 4];
@@ -14,7 +14,7 @@ struct S_00567BF0 {
 	bool HandleTuningParametersChanged();
 };
 #pragma code_seg(".text$00567BF0")
-bool S_00567BF0::HandleTuningParametersChanged()
+bool cSC4WatercraftManager_00567BF0::HandleTuningParametersChanged()
 {
 	unsigned id[3];
 	Rec_00567BF0 *p;

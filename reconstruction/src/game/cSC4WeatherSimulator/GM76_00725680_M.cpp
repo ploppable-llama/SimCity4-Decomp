@@ -5,10 +5,10 @@ struct G76W_00725680 {
 	char pad_0xad[0x1c];
 	G76A_00725680 *a;
 	G76B_00725680 *b;
-	int Get();
+	int GetCurrentSeasonMonth();
 };
 #pragma code_seg(".text$00725680")
-int G76W_00725680::Get()
+int G76W_00725680::GetCurrentSeasonMonth()
 {
 	int h = a->Hemi();
 	int m = b->Cal()->Month();

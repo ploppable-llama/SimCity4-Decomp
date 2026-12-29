@@ -14,9 +14,9 @@ struct PoolO_007CA200 { int a; PoolD_007CA200* d; void** FUN_0090cf9a(); };
 extern PoolO_007CA200 DAT_00b0dc30_007CA200;
 struct Cam_007CA200 { char pad_u3[0x10]; int m10; };
 struct R3_007CA200 { char pad_u4[0x114]; Cam_007CA200* m114; char pad_0x118[0x120-0x118]; QG_007CA200* m120; char pad_0x124[0x1c4-0x124]; IVec_007CA200 q;
-    void FUN_007c9600_007CA200(); void FUN_007c1b30_007CA200(void*, void*, int*, int); void FUN_007c2b40_007CA200(Model_007CA200*, GE_007CA200*); bool FUN_007c5540_007CA200(GE_007CA200*); void FUN_007c7310_007CA200(int); bool FUN_007ca200(Model_007CA200*); };
+    void FUN_007c9600_007CA200(); void FUN_007c1b30_007CA200(void*, void*, int*, int); void FUN_007c2b40_007CA200(Model_007CA200*, GE_007CA200*); bool FUN_007c5540_007CA200(GE_007CA200*); void FUN_007c7310_007CA200(int); bool InsertModel(Model_007CA200*); };
 #pragma code_seg(".text$007CA200")
-bool R3_007CA200::FUN_007ca200(Model_007CA200* m)
+bool R3_007CA200::InsertModel(Model_007CA200* m)
 {
     bool res = false;
     if (m) {

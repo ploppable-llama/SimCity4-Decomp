@@ -340,8 +340,8 @@ struct Node3c { Node3c *next, *prev; char pad_0x8[0x3c - 8]; };
 struct Obj11
 {
 	Obj11 *fn8B02B0(int);
-	bool fn8B0410(int key, cIUnk2 **o1, cIStr *s1, cIStr *s2, uint32_t *o5, uint32_t *o6, char *o7);
-	char fn8B04A0(int key);
+	bool GetScriptInfo(int key, cIUnk2 **o1, cIStr *s1, cIStr *s2, uint32_t *o5, uint32_t *o6, char *o7);
+	char GetScriptAutoYieldEnabled(int key);
 	bool SetScriptAutoYieldEnabled(int key, bool v);
 };
 
@@ -373,7 +373,7 @@ Obj11 *Obj11::fn8B02B0(int)
 }
 
 #pragma code_seg(".text$008B0410")
-bool Obj11::fn8B0410(int key, cIUnk2 **o1, cIStr *s1, cIStr *s2, uint32_t *o5, uint32_t *o6, char *o7)
+bool Obj11::GetScriptInfo(int key, cIUnk2 **o1, cIStr *s1, cIStr *s2, uint32_t *o5, uint32_t *o6, char *o7)
 {
 	cDbgMap *m = &FLD(cDbgMap, 0x3c);
 	cMapIt it = m->find(key);
@@ -402,7 +402,7 @@ bool Obj11::fn8B0410(int key, cIUnk2 **o1, cIStr *s1, cIStr *s2, uint32_t *o5, u
 }
 
 #pragma code_seg(".text$008B04A0")
-char Obj11::fn8B04A0(int key)
+char Obj11::GetScriptAutoYieldEnabled(int key)
 {
 	cDbgMap *m = &FLD(cDbgMap, 0x3c);
 	cMapIt it = m->find(key);

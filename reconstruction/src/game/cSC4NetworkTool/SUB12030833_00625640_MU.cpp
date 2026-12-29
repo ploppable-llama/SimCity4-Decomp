@@ -23,10 +23,10 @@ struct Tool_00625640 {
     Ecc_00625640* cb; Ecc_00625640* ce; char pad_0xd4[4]; Ed8_00625640* db; Ed8_00625640* de; char pad_0xe0[4]; Ee4_00625640* fb; Ee4_00625640* fe;
     char pad_0xec[0x134]; int x220; char pad_0x224[0xfc]; int x320; int x324; float x328;
     Cell_00625640* FUN_00633220(int);
-    int Cost();
+    int GetCostOfSolution();
 };
 #pragma code_seg(".text$00625640")
-int Tool_00625640::Cost()
+int Tool_00625640::GetCostOfSolution()
 {
     Tool_00625640* self = this;
     int total = 0;

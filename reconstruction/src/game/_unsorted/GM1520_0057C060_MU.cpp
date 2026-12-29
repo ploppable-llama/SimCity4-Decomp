@@ -330,8 +330,8 @@ undefined4 __fastcall FUN_0057b350_0057C060(undefined4 arg1, int _edx, int *arg2
 undefined1 __fastcall FUN_0057b500_0057C060(int arg1, int _edx, undefined4 arg2);
 uint __fastcall FUN_0057b640_0057C060(undefined4 *arg1, int _edx, int *arg2);
 int * __fastcall FUN_0057b800_0057C060(int arg1);
-undefined4 __fastcall FUN_0057b850_0057C060(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_0057b8c0_0057C060(int *arg1);
+undefined4 __fastcall SetCause_0057B850_0057C060(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall GetCause_0057B8C0_0057C060(int *arg1);
 undefined4 __fastcall FUN_0057b980_0057C060(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
 undefined4 __fastcall FUN_0057ba00_0057C060(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_0057ba70_0057C060(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);

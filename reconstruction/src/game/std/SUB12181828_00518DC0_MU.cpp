@@ -219,7 +219,7 @@ public:
 	SLOTS4(slotE) SLOTS4(slotF) virtual void vfn_0x7C();
 	virtual void *GetBehaviorTemplate(float radius, const cS3DVector3 *position);   // +0x80
 
-	void Generate(int unused, float elapsed);
+	void TriggerGenerator(int unused, float elapsed);
 
 private:
 	bool GetBoundingBoxIntersection(const cS3DVector2 &from, const cS3DVector2 &to, cS3DVector2 *hit);   // 0x00514E70
@@ -243,7 +243,7 @@ private:
 
 static const uint32_t kMaxPerCall = 25;    // 0x00A95D50
 
-// 0x00518DC0 (integrated). Its body is visible to Generate, which is why the cell vector is spilled there like
+// 0x00518DC0 (integrated). Its body is visible to TriggerGenerator, which is why the cell vector is spilled there like
 // an ordinary local instead of being reloaded after every call.
 #pragma code_seg(".text$00518DC0")
 // codegen-only: __forceinline, as in the integrated source; with plain inline GetNetworkCells calls it out of line
@@ -330,7 +330,7 @@ void cSC4AutomataGenerator::GetNetworkCells(std::vector<tCellPoint> *cells, int 
 }
 
 #pragma code_seg(".text$005198A0")
-void cSC4AutomataGenerator::Generate(int, float elapsed)
+void cSC4AutomataGenerator::TriggerGenerator(int, float elapsed)
 {
 	cISC4City *city = gpCity;
 	tGeneratorTemplate *settings = mTemplate;

@@ -11,7 +11,7 @@ Which names are the developers' own, and how sure that is: [`name-evidence.md`](
 | generated | a tool, an address, an offset or a counter made it | `FUN_00412345`, `F_00412345`, `iVar3`, `field_0x34`, `arg1`, `G107R` |
 | weak | someone typed it, but it says little | `p`, `tmp`, `Obj`, `qx` |
 | chosen | everything else, and short names that are conventional where they stand | `HasSection`, `count`, `i` as a loop index, `x` next to `y` |
-| excluded | not a free choice, or nothing to name | operators, constructors, `uint32_t`, padding nobody reads |
+| excluded | not a free choice, or nothing to name | operators, constructors, `uint32_t`, padding nobody reads, the files of forwarding functions our tools write |
 
 An address suffix does not count: `Init_00412345` is `Init` (chosen). A weak word with an address, such as `F_00412345` or `Obj_00412345`, is
 generated: only the address tells it apart. `./sc4 names rules` lists all rules;

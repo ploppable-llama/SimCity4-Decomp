@@ -1,4 +1,4 @@
-struct G33D { void Z(int,int,int,int,int); };
+struct G33D { void UpdateOnZoneChange(int,int,int,int,int); };
 #pragma code_seg(".text$0062C900")
-void G33D::Z(int,int,int,int,int) { }
+void G33D::UpdateOnZoneChange(int,int,int,int,int) { }
 #pragma code_seg()

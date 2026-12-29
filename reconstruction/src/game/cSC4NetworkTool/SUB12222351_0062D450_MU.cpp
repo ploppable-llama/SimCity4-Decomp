@@ -215,7 +215,7 @@ public:
 	virtual void vfn_0x44_0062D450(); virtual void vfn_0x48_0062D450(); virtual void vfn_0x4c_0062D450();
 	virtual uint32_t GetCostOfSolution();                                        // +0x50
 	bool PlaceIntersection(int cellX, int cellZ, uint32_t ruleID, bool build);   // 0x0062CD50
-	void CompleteIntersections();
+	void QueryUserForPotentialIntersections();
 
 private:
 	int pad_0x04;
@@ -297,7 +297,7 @@ bool GetLocalizedText_0062D450(cRZString *text, uint32_t group, uint32_t id, int
 bool AskPlayer_0062D450(const cRZString &title, const cRZString &text, int, int);          // 0x0078DFF0
 
 #pragma code_seg(".text$0062D450")
-void cSC4NetworkTool_0062D450::CompleteIntersections()
+void cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections()
 {
 	std::vector<tToolCell_0062D450>::iterator cell = mToolCells.begin(), end = mToolCells.end();
 	mWorldCache.Clear();

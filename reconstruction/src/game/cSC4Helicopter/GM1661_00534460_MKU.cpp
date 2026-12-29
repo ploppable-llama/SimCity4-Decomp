@@ -8,7 +8,7 @@ struct G390I_00534460_00534460 {
     virtual void h0_00534460(); virtual void h1_00534460(); virtual void h2_00534460();
     virtual float f91(); virtual float f92(); virtual int i93(); virtual int i94();
 };
-struct G390H_00534460_00534460 {
+struct cSC4Helicopter_00534460 {
     V4_00534460(a) V4_00534460(b)
     virtual void V8_00534460(G390V3_00534460_00534460 *a);
     V16_00534460(c) V16_00534460(d) V16_00534460(e) V16_00534460(f) V4_00534460(g) V4_00534460(h) V4_00534460(i) virtual void j0_00534460();
@@ -28,7 +28,7 @@ template <class T> inline T *W_addr_00534460(T &r) { return &r; }
 inline float M91_00534460(G390I_00534460_00534460 *p) { return p->f91() * (float)p->i93(); }
 inline float M92_00534460(G390I_00534460_00534460 *p) { return p->f92() * (float)p->i94(); }
 #pragma code_seg(".text$00534460")
-bool G390H_00534460_00534460::PlaceSelf()
+bool cSC4Helicopter_00534460::PlaceSelf()
 {
     if (V86_00534460())
     {

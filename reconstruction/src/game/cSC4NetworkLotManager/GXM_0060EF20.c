@@ -253,7 +253,7 @@ undefined4 __fastcall FUN_0060aaf0(int param_1);
 undefined4 * __fastcall FUN_0060ac10(undefined4 *param_1);
 undefined4 * __fastcall FUN_0060ac80(undefined4 *param_1, int _edx, byte param_2);
 undefined4 __fastcall FUN_0060c0a0(int param_1);
-undefined4 __fastcall FUN_0060c800(int *param_1, int _edx, int param_2, undefined4 *param_3);
+undefined4 __fastcall QueryInterface_0060C800(int *param_1, int _edx, int param_2, undefined4 *param_3);
 /* WARNING: Removing unreachable block (ram,0x0060cb55) */ void  FUN_0060c9b0(float *param_1);
 undefined4 * __fastcall FUN_0060d130(undefined4 *param_1, int _edx, byte param_2);
 void __fastcall FUN_0060d170(int param_1, int _edx, undefined4 *param_2, ushort *param_3);

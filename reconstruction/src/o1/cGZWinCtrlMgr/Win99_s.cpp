@@ -32,7 +32,7 @@ struct Obj
 {
 	void SetSystemFont(uint32_t, IM *);
 	void SetSystemBMP(uint32_t, IM *);
-	void f9987C5(uint32_t, IM *);
+	void SetDefaultText(uint32_t, IM *);
 	void SetFontMapping(uint32_t, IM *);
 	Obj *f998654(uint32_t);
 	void d997cd4();
@@ -81,7 +81,7 @@ void Obj::SetSystemBMP(uint32_t key, IM *t)
 	}
 }
 #pragma code_seg(".text$009987C5")
-void Obj::f9987C5(uint32_t key, IM *t)
+void Obj::SetDefaultText(uint32_t key, IM *t)
 {
 	AR4 ref(t);
 	HT *ht = (HT *)&FLD(char, 0x4c);

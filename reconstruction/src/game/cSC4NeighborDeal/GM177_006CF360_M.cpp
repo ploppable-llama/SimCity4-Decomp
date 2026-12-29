@@ -159,12 +159,12 @@ struct G177_T_006CF360 {
     int m20;
     int pad2[11];
     __int64 m50;
-    void Upd();
+    void UpdateState();
 };
 extern G177_A_006CF360 *DAT_00b43c94;
 extern G177_C_006CF360 *DAT_00b43d8c;
 #pragma code_seg(".text$006CF360")
-void G177_T_006CF360::Upd()
+void G177_T_006CF360::UpdateState()
 {
     G177_B_006CF360 *b = DAT_00b43c94->Get();
     switch (m20) {

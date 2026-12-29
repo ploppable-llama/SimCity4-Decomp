@@ -6,9 +6,9 @@ struct X328 : B0_328, B1_328 { virtual void v0(); virtual void AddRef(); virtual
 struct S328c { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void V8(int f); };
 extern S328c *DAT_00b43db8;
 void *__cdecl N328_5e55e0(unsigned n);
-struct C328c { char pad_0xad[4]; char fl; char pad_0xad1[7]; int f0c; int f10; char pad_0xad2[0x14]; X328 *x; bool Init(); void Fin(); };
+struct cSC4ViewInputControlSignLabelDemolish_004D7710 { char pad_0xad[4]; char fl; char pad_0xad1[7]; int f0c; int f10; char pad_0xad2[0x14]; X328 *x; bool Init(); void Fin(); };
 #pragma code_seg(".text$004D7710")
-bool C328c::Init()
+bool cSC4ViewInputControlSignLabelDemolish_004D7710::Init()
 {
     if (!fl) {
         f0c = 0xcbcc987e;

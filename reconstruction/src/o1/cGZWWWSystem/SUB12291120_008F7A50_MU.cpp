@@ -1,7 +1,9 @@
 // flags: o1
 // cGZWWWSystem::AddHTTPJobToCache (class tables; inferred): stores a finished
-// HTTP response in the browser cache unless its Set-Cookie line names a
-// domain, path or expiry, or Cache-Control forbids it.
+// HTTP response in the browser cache unless its headers forbid it: Pragma
+// no-cache, or Cache-Control private, no-cache or no-store. max-age is
+// looked for but never takes effect, also in the original: the whole part
+// "max-age=n" is compared with "max-age". must-revalidate is not used.
 #include <string>
 #include <stdlib.h>
 #include <string.h>
@@ -18,16 +20,8 @@ public:
 	cRZString(const cIGZString &src);
 	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
 	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src);   // 0x00424380
 	virtual ~cRZString() {}
 
-	void MakeLower();
-	void MakeUpper();   // 0x0090EB8E
-	void Trim();   // 0x0090E8A6
-	bool BeginsWith(const char *p, uint32_t n);   // 0x0090E443
-	cRZString SplitToken(const char *delim);   // 0x0090E98C
-	cRZString Right(uint32_t count) const;   // 0x0090F4B3
-	cRZString Mid(uint32_t pos, uint32_t count) const;   // 0x0090EA57
 
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -65,41 +59,35 @@ protected:
 
 extern "C" long __cdecl time(long *t);
 
-extern char gStrDomain[], gStrPath[], gStrSecure[], gStrMaxAge[], gStrExpires[];
-#define DAT_00ACCDE4 gStrDomain
-#define DAT_00ACCDEC gStrPath
-#define DAT_00ACCDD4 gStrSecure
-#define DAT_00ACCD84 gStrMaxAge
-#define DAT_00ACCDC8 gStrExpires
+extern char gStrPrivate_008F7A50[], gStrNoCache_008F7A50[], gStrMustRevalidate_008F7A50[], gStrMaxAge_008F7A50[], gStrNoStore_008F7A50[];
 
-void RZCharStringToRZString(const std::string &in, cRZString &out);   // 0x0090FBE5
-long ParseHTTPDate(cRZString *s);   // 0x00818BD0
-unsigned SplitHTTPField(std::string *in, std::string *parts, unsigned maxParts, int trim, char separator, int skipEmpty);   // 0x00819290
+// header numbers; 0x008177B0 returns their names
+enum { kCacheControl = 1, kDate = 3, kPragma = 4, kExpires = 0x2c, kLastModified = 0x2d };
 
-class cHTTPMessage
+void CharStringToRZString_008F7A50(const std::string &in, cRZString &out);   // 0x0090FBE5
+long ParseHTTPDate_008F7A50(cRZString *s);   // 0x00818BD0
+unsigned SplitHTTPField_008F7A50(std::string *in, std::string *parts, unsigned maxParts, int useQuotes, char separator, int trim);   // 0x00819290
+
+class cHTTPMessage_008F7A50
 {
 public:
 	bool GetHeader(int id, std::string *out, unsigned index);   // 0x00819170
 
-	char pad_0x0[0x64];
-	bool bodyIsText;            // +0x64
-	std::string body;           // +0x68
-};
-
-struct cHTTPJob
-{
 	char pad_0x0[0x1c];
-	int url;                    // +0x1c
+	cRZString url;              // +0x1c
+	char pad_0x30[0x34];
+	bool bodyInFile;            // +0x64
+	std::string body;           // +0x68, or the name of the file that holds it
 };
 
-struct cHTTPResponse
+struct cHTTPJob_008F7A50
 {
 	char pad_0x0[0x14];
-	cHTTPJob *job;              // +0x14
-	cHTTPMessage *message;      // +0x18
+	cHTTPMessage_008F7A50 *request;      // +0x14
+	cHTTPMessage_008F7A50 *reply;        // +0x18
 };
 
-class cIGZWWWCache
+class cIGZWWWCache_008F7A50
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -108,77 +96,80 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual bool StoreData(const int *url, const char *data, unsigned size, int a, int b, long expiry);   // +0x5c
-	virtual bool StoreText(const int *url, cRZString *text, int a, int b, long expiry);                  // +0x60
+	// two overloads of AddNewCachedData in the class tables; the meaning of the second flag is not known.
+	// The last argument is a time to live in seconds; AddHTTPJobToCache passes the time of expiry itself.
+	virtual bool AddNewCachedDataFromBuffer(const cRZString &url, const void *data, unsigned size, bool copyData, bool, long timeToLive);   // +0x5c
+	virtual bool AddNewCachedDataFromFile(const cRZString &url, const cRZString &fileName, bool copyIntoCache, bool, long timeToLive);           // +0x60
 };
 
-class cGZWWWSystem
+class cGZWWWSystem_008F7A50
 {
 public:
-	bool AddHTTPJobToCache(void *job, cHTTPResponse *response);
+	bool AddHTTPJobToCache(void *request, cHTTPJob_008F7A50 *job);
 
 	char pad_0x0[0x49];
 	bool cacheEnabled;          // +0x49
-	cIGZWWWCache *cache;        // +0x4c
+	cIGZWWWCache_008F7A50 *cache;        // +0x4c
 };
 
 #pragma code_seg(".text$008F7A50")
-bool cGZWWWSystem::AddHTTPJobToCache(void *job, cHTTPResponse *response)
+bool cGZWWWSystem_008F7A50::AddHTTPJobToCache(void *request, cHTTPJob_008F7A50 *job)
 {
-	if (response && response->job && response->message)
+	if (job && job->request && job->reply)
 	{
-		cHTTPMessage *message = response->message;
-		const int *url = &response->job->url;
+		cHTTPMessage_008F7A50 *headers = job->reply;
+		const cHTTPMessage_008F7A50 &reply = *job->reply;
+		const cRZString &url = job->request->url;
 		std::string field;
 		cRZString text;
-		if (message->GetHeader(4, &field, 0))
+		if (headers->GetHeader(kPragma, &field, 0))
 		{
 			unsigned size = field.size();
-			if (field.find(gStrPath, 0) < size)
+			if (field.find(gStrNoCache_008F7A50, 0) < size)
 				return false;
 		}
 		long now;
-		if (message->GetHeader(3, &field, 0))
+		if (headers->GetHeader(kDate, &field, 0))
 		{
-			RZCharStringToRZString(field, text);
-			now = ParseHTTPDate(&text);
+			CharStringToRZString_008F7A50(field, text);
+			now = ParseHTTPDate_008F7A50(&text);
 		}
 		else
 			now = time(0);
-		if (message->GetHeader(0x2d, &field, 0))
+		if (headers->GetHeader(kLastModified, &field, 0))
 		{
-			RZCharStringToRZString(field, text);
-			ParseHTTPDate(&text);
+			CharStringToRZString_008F7A50(field, text);
+			ParseHTTPDate_008F7A50(&text);
 		}
 		long expiry;
-		if (message->GetHeader(0x2c, &field, 0))
+		if (headers->GetHeader(kExpires, &field, 0))
 		{
-			RZCharStringToRZString(field, text);
-			expiry = ParseHTTPDate(&text);
+			CharStringToRZString_008F7A50(field, text);
+			expiry = ParseHTTPDate_008F7A50(&text);
 		}
 		else
 			expiry = now + 0x3f480;
-		if (message->GetHeader(1, &field, 0))
+		if (headers->GetHeader(kCacheControl, &field, 0))
 		{
 			std::string parts[6];
-			unsigned count = SplitHTTPField(&field, parts, 6, 1, ',', 1);
+			unsigned count = SplitHTTPField_008F7A50(&field, parts, 6, 1, ',', 1);
 			if (count != 0)
 			{
-				std::string domain, path, secure, maxAge, expires;
+				std::string isPrivate, noCache, mustRevalidate, maxAge, noStore;
 				for (unsigned i = 0; i < count; i++)
 				{
-					if (!_stricmp(parts[i].c_str(), gStrDomain))
-						domain = parts[i];
-					else if (!_stricmp(parts[i].c_str(), gStrPath))
-						path = parts[i];
-					else if (!_stricmp(parts[i].c_str(), gStrSecure))
-						secure = parts[i];
-					else if (!_stricmp(parts[i].c_str(), gStrMaxAge))
+					if (!_stricmp(parts[i].c_str(), gStrPrivate_008F7A50))
+						isPrivate = parts[i];
+					else if (!_stricmp(parts[i].c_str(), gStrNoCache_008F7A50))
+						noCache = parts[i];
+					else if (!_stricmp(parts[i].c_str(), gStrMustRevalidate_008F7A50))
+						mustRevalidate = parts[i];
+					else if (!_stricmp(parts[i].c_str(), gStrMaxAge_008F7A50))
 						maxAge = parts[i];
-					else if (!_stricmp(parts[i].c_str(), gStrExpires))
-						expires = parts[i];
+					else if (!_stricmp(parts[i].c_str(), gStrNoStore_008F7A50))
+						noStore = parts[i];
 				}
-				if (domain.size() != 0 || path.size() != 0 || expires.size() != 0)
+				if (isPrivate.size() != 0 || noCache.size() != 0 || noStore.size() != 0)
 					return false;
 				if (maxAge.size() != 0)
 				{
@@ -193,20 +184,19 @@ bool cGZWWWSystem::AddHTTPJobToCache(void *job, cHTTPResponse *response)
 		}
 		if (!cacheEnabled)
 			return false;
-		if (message->body.size() != 0)
+		if (reply.body.size() != 0)
 		{
-			if (message->bodyIsText)
+			if (reply.bodyInFile)
 			{
-				cRZString bodyText;
-				RZCharStringToRZString(message->body, bodyText);
-				return cache->StoreText(url, &bodyText, 0, 1, expiry);
+				cRZString fileName;
+				CharStringToRZString_008F7A50(reply.body, fileName);
+				return cache->AddNewCachedDataFromFile(url, fileName, false, true, expiry);
 			}
 			else
-				return cache->StoreData(url, message->body.c_str(), message->body.size(), 1, 1, expiry);
+				return cache->AddNewCachedDataFromBuffer(url, reply.body.c_str(), reply.body.size(), true, true, expiry);
 		}
 	}
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 008F7A50
+// submitted: alfrothull; model claude-opus-5-6

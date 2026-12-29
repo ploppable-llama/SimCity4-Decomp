@@ -21,10 +21,10 @@ typedef std::hash_map<unsigned long, unsigned long> HM_007ECCE0_007ECCE0;
 struct G202V_007ECCE0_007ECCE0 {
     char pad_0xad[0x428];
     HM_007ECCE0_007ECCE0 map;
-    void Assert(unsigned long id);
+    void AssertGlobalEffectTrigger(unsigned long id);
 };
 #pragma code_seg(".text$007ECCE0")
-void G202V_007ECCE0_007ECCE0::Assert(unsigned long id)
+void G202V_007ECCE0_007ECCE0::AssertGlobalEffectTrigger(unsigned long id)
 {
     HM_007ECCE0_007ECCE0::iterator it = map.find(id);
     if (it == map.end()) {

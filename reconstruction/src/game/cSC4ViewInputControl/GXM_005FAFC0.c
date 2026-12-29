@@ -245,7 +245,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 undefined1  FUN_005faef0(undefined4 *param_1, undefined4 *param_2);
 void __fastcall FUN_005fafc0(undefined4 *param_1);
 undefined4 __fastcall FUN_005fafd0(int param_1);
-undefined4 __fastcall FUN_005fb100(int *param_1, int _edx, int param_2, undefined4 *param_3);
+undefined4 __fastcall QueryInterface_005FB100(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4 * __fastcall FUN_005fb1b0(undefined4 *param_1, int _edx, byte param_2);
 undefined4 __fastcall Init_005FB1D0(int param_1);
 void  FUN_005fb260(int param_1);
@@ -276,7 +276,7 @@ undefined4 __fastcall FUN_005fd080(int *param_1, int _edx, int param_2, int *par
 undefined1 __fastcall FUN_005fd130(int param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_005fd190(int *param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_005fd200(int *param_1, int _edx, int param_2, undefined4 *param_3);
-undefined4 __fastcall FUN_005fd310(int *param_1, int _edx, int param_2, int *param_3);
+undefined4 __fastcall QueryInterface_005FD310(int *param_1, int _edx, int param_2, int *param_3);
 uint FUN_00407fa0();
 uint FUN_00408480();
 uint FUN_00408a70();

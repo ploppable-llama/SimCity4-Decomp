@@ -51,10 +51,10 @@ struct AutoMgr {
     IMgr* mgr; char pad_0xa80[0x14];
     LNode* list; char pad_0xa98[0x20];
     Fx fx;
-    void Populate(Occ5*, int, int, int, float);
+    void PopulateNetworkOccupant(Occ5*, int, int, int, float);
 };
 #pragma code_seg(".text$005554E0")
-void AutoMgr::Populate(Occ5* occ, int a2, int a3, int a4, float dt)
+void AutoMgr::PopulateNetworkOccupant(Occ5* occ, int a2, int a3, int a4, float dt)
 {
     __declspec(align(8)) TrackEnt ents[12];
     int flags = fx.Flags(a3, a4);

@@ -189,7 +189,7 @@ struct W7A_007A9D60 { void InitCloud(Cl7A_007A9D60 *); };
 void __cdecl FUN_0090cf63_007A9D60(void *);
 template<class T> __forceinline const T &mn7A_007A9D60(const T &a, const T &b) { return a < b ? a : b; }
 #pragma code_seg(".text$007A9D60")
-char __fastcall GZPaint_007A9D60_007A9D60(char *s)
+char __fastcall GZPaint_007A9D60(char *s)
 {
     Nd7A_007A9D60 *pv;
     Cl7A_007A9D60 c;

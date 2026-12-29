@@ -261,7 +261,7 @@ float *  FUN_0067bf90_0067AAF0(float *arg1, undefined4 arg2);
 float *  FUN_0067c060_0067AAF0(float *arg1, undefined4 arg2);
 undefined4 __fastcall FUN_0067c240_0067AAF0(int arg1, int _edx, uint *arg2, uint *arg3);
 void  FUN_0067c380_0067AAF0(...);
-void __fastcall FUN_0067c430_0067AAF0(int *arg1, int _edx, int *arg2);
+void __fastcall SetParent_0067C430_0067AAF0(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0067c4b0_0067AAF0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0067c510_0067AAF0(int *arg1, int _edx, int *arg2);
 undefined4  FUN_0067c590_0067AAF0(int arg1);

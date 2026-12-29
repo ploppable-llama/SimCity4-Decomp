@@ -88,13 +88,13 @@ extern cIGZPersistResourceManager_00669990 *gResourceManager_00669990;          
 class cSCExemplarResourceView_00669990
 {
 public:
-	void ReloadProperties();
+	void revertResource();
 	char pad_0x00[0xf0];
 	cGZPersistResourceKey key;   // +0xf0
 };
 
 #pragma code_seg(".text$00669990")
-void cSCExemplarResourceView_00669990::ReloadProperties()
+void cSCExemplarResourceView_00669990::revertResource()
 {
 	cIGZPersistResourceManager_00669990 *resources = gResourceManager_00669990;
 	if (resources->TestForKey(key))

@@ -24,10 +24,10 @@ struct UN7Tool_00657DA0_00657DA0 {
     UN7Pt_00657DA0_00657DA0* pts; char a64[0x14]; int nr; char a7c[0x248 - 0x7c]; int w; char a24c[0x2a4 - 0x24c]; float f2a4;
     char a2a8[0x2c4 - 0x2a8]; float f2c4; char a2c8[0x35c - 0x2c8]; int m35c; char a360[0xc]; float f36c;
     UN7Cell_00657DA0_00657DA0* FUN_00633220_00657DA0_00657DA0(unsigned int);
-    void Create(int);
+    void CreateCellInfosForCurrentPlacementTiles(int);
 };
 #pragma code_seg(".text$00657DA0")
-void UN7Tool_00657DA0_00657DA0::Create(int)
+void UN7Tool_00657DA0_00657DA0::CreateCellInfosForCurrentPlacementTiles(int)
 {
     for (int i = 0; i < nr; ++i)
     {

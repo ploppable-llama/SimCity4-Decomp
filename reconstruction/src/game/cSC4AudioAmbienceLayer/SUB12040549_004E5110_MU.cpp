@@ -40,10 +40,10 @@ struct AL_4E5110_004E5110 {
     ObList_4E5110_004E5110 mLB;
     char pad_0x240[0x24c - 0x240];
     ObList_4E5110_004E5110 mLC;
-    bool Check();
+    bool CanHandle();
 };
 #pragma code_seg(".text$004E5110")
-bool AL_4E5110_004E5110::Check()
+bool AL_4E5110_004E5110::CanHandle()
 {
     if (!gApp_4E5110_004E5110->GetFlags()->ready)
         return false;

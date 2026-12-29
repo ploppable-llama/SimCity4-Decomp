@@ -27,11 +27,11 @@ struct Obj
 	virtual void v0();
 	virtual void v1();
 	void fn990010(int v);
-	bool fn9936CE(int idx, uint32_t *out);
-	bool fn993704(int idx, uint32_t v);
+	bool GetCompositionFontColor(int idx, uint32_t *out);
+	bool SetCompositionFontColor(int idx, uint32_t v);
 	uint32_t SetCaretColor(uint32_t v);
 	void fn9937BF(uint32_t f);
-	void fn9937E3(uint32_t f);
+	void SetCompositionFlags(uint32_t f);
 	void fn993832(uint32_t f);
 	bool fn9938A4(int idx, uint32_t *out);
 	bool fn9938C3(int idx, uint32_t v);
@@ -47,7 +47,7 @@ void Obj::fn990010(int v)
 }
 
 #pragma code_seg(".text$009936CE")
-bool Obj::fn9936CE(int idx, uint32_t *out)
+bool Obj::GetCompositionFontColor(int idx, uint32_t *out)
 {
 	if (idx < 8)
 	{
@@ -60,7 +60,7 @@ bool Obj::fn9936CE(int idx, uint32_t *out)
 }
 
 #pragma code_seg(".text$00993704")
-bool Obj::fn993704(int idx, uint32_t v)
+bool Obj::SetCompositionFontColor(int idx, uint32_t v)
 {
 	if (idx < 8)
 	{
@@ -87,7 +87,7 @@ void Obj::fn9937BF(uint32_t f)
 }
 
 #pragma code_seg(".text$009937E3")
-void Obj::fn9937E3(uint32_t f)
+void Obj::SetCompositionFlags(uint32_t f)
 {
 	if (f != FLD(uint32_t, 0x298))
 	{

@@ -10,10 +10,10 @@ extern G175_S_004A7830 *DAT_00b43ccc;
 extern char DAT_00b217d8;
 struct G175_T_004A7830 {
 	int pad[1]; int sub; int pad2; char f0c;
-	bool F();
+	bool Init();
 };
 #pragma code_seg(".text$004A7830")
-bool G175_T_004A7830::F()
+bool G175_T_004A7830::Init()
 {
 	if (!f0c) {
 		f0c = 1;

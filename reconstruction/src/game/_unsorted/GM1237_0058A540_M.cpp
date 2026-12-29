@@ -31,7 +31,7 @@ int FUN_0058b300(...);
 void  FUN_0058b330(int arg1, int arg2);
 int FUN_0058b3a0(...);
 int FUN_0058b4a0(...);
-int FUN_0058b500(...);
+int GetEffectDescription_0058B500(...);
 int FUN_0058b580(...);
 int FUN_0058b630(...);
 int FUN_0058b8b0(...);

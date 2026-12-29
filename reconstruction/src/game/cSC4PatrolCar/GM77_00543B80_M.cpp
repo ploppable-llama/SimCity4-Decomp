@@ -4,10 +4,10 @@ struct G77_00543B80 {
 	virtual void v16(); virtual void v17(); virtual void v18();
 	virtual void S(int);
 	bool Base(void*);
-	bool Handle(int *m);
+	bool HandleExitState(int *m);
 };
 #pragma code_seg(".text$00543B80")
-bool G77_00543B80::Handle(int *m){
+bool G77_00543B80::HandleExitState(int *m){
 	if (!Base(m)) {
 		if (m == 0) return false;
 		if (m[1] == 0x68) S(0);

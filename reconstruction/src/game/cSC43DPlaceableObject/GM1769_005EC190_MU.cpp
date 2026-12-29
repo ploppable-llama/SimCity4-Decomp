@@ -8,14 +8,14 @@
 struct L { V1 virtual void AddRef(); virtual void Rel(); V1 V4 V4 V4 virtual void Set(unsigned p, bool b); };
 struct F_005EC190 { V16 V1 V1 virtual L *S18(unsigned char a); };
 F_005EC190 *__fastcall Fn_00602160_005EC190();
-struct T {
+struct cSC43DPlaceableObject_005EC190 {
     V4 V4 V1 V1 virtual bool Q_005EC190();
     char pad_0x4[0x10-4]; std::vector<unsigned> v; L *l;
     char pad_0x20[0x2c-0x20]; unsigned char flags;
     bool AddOverlay(unsigned p);
 };
 #pragma code_seg(".text$005EC190")
-bool T::AddOverlay(unsigned p)
+bool cSC43DPlaceableObject_005EC190::AddOverlay(unsigned p)
 {
     v.push_back(p);
     if (!l) {

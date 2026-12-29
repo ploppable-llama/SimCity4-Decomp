@@ -11,11 +11,11 @@ struct G195T_007E96E0_007E96E0 {
     V195_007E96E0 v2;
     char pad_0xad3[0x344 - 0x134 - 12];
     int f344, f348;
-    bool Exit(int a);
+    bool GZOnMouseExit(int a);
 };
 #define PP ((G195P_007E96E0_007E96E0 *)((char *)this - 0xc))
 #pragma code_seg(".text$007E96E0")
-bool G195T_007E96E0_007E96E0::Exit(int a)
+bool G195T_007E96E0_007E96E0::GZOnMouseExit(int a)
 {
     f344 = 0;
     f348 = 0;

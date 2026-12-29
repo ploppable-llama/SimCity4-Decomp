@@ -48,7 +48,7 @@ struct IList_00613450 : std::list<IItem_00613450 *, AD90_00613450<IItem_00613450
 struct IDisp_00613450 { D16_00613450(a) D16_00613450(b) D16_00613450(c) virtual void Post(IList_00613450 *l); };
 extern IDisp_00613450 *DAT_00b43d0c_00613450;
 void __cdecl Sort_6132e0_00613450(IItem_00613450 **first, IItem_00613450 **last);
-class TS_00613450_00613450 {
+class cSC4NetworkManager_00613450 {
 public:
     virtual void v0_00613450(); virtual void v1_00613450(); virtual void v2_00613450(); virtual void v3(); virtual void v4(); virtual void v5_00613450();
     virtual void Queue_00613450(IList_00613450 *l);
@@ -58,7 +58,7 @@ public:
     void QueueRemovals(bool b);
 };
 #pragma code_seg(".text$00613450")
-void TS_00613450_00613450::QueueRemovals(bool b)
+void cSC4NetworkManager_00613450::QueueRemovals(bool b)
 {
     if (m74 != b) {
         m74 = b;

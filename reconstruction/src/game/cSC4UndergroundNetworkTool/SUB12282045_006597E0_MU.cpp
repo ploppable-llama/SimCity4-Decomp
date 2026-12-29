@@ -132,7 +132,7 @@ class cSC4UndergroundNetworkTool_006597E0 : public cSC4NetworkTool_006597E0
 {
 public:
 	bool CreateNewUndergroundOccupant(tCellInfo_006597E0 *info, tSolvedCell_006597E0 *cell, cISC4NetworkOccupant_006597E0 **occupant, bool *existing);
-	void PreviewCell(tCellInfo_006597E0 *info, tSolvedCell_006597E0 *cell);   // 0x006597E0
+	void AddCellPreview(tCellInfo_006597E0 *info, tSolvedCell_006597E0 *cell);   // 0x006597E0
 
 	char pad_0x370[0x384 - 0x370];
 	std::list<cISC4NetworkOccupant_006597E0 *> newOccupants;        // +0x384
@@ -141,7 +141,7 @@ public:
 bool __cdecl FindUndergroundOccupant_006597E0(tCellPosition_006597E0 position, cISC4NetworkOccupant_006597E0 **occupant, int network);   // 0x006584D0
 
 #pragma code_seg(".text$006597E0")
-void cSC4UndergroundNetworkTool_006597E0::PreviewCell(tCellInfo_006597E0 *info, tSolvedCell_006597E0 *cell)
+void cSC4UndergroundNetworkTool_006597E0::AddCellPreview(tCellInfo_006597E0 *info, tSolvedCell_006597E0 *cell)
 {
 	if (info->field_0x10)
 	{

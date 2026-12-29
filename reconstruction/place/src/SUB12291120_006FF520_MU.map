@@ -1,0 +1,33 @@
+# COMDATs of src/game/cSC4ResidentialSimulator/SUB12291120_006FF520_MU.cpp placed at their original addresses (tools/check.py)
+S ?history@?DG@??DoDailySimulation@cSC4ResidentialSimulator_006FF520@@QAE_NH@Z@4UcSliceHistory_006FF520@@A .bss$00B4AF98
+S ?history@?DA@??DoDailySimulation@cSC4ResidentialSimulator_006FF520@@QAE_NH@Z@4UcSliceHistory_006FF520@@A .bss$00B4AFA0
+S ?history@?CH@??DoDailySimulation@cSC4ResidentialSimulator_006FF520@@QAE_NH@Z@4UcSliceHistory_006FF520@@A .bss$00B4AFA8
+S ?history@?BO@??DoDailySimulation@cSC4ResidentialSimulator_006FF520@@QAE_NH@Z@4UcSliceHistory_006FF520@@A .bss$00B4AFB0
+S ?$S1@?BO@??DoDailySimulation@cSC4ResidentialSimulator_006FF520@@QAE_NH@Z@4IA .bss$00B4AFB8
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?HasExpired@cTickTimer_006FF520@@QAE_NXZ
+R ??0cTimeSlice_006FF520@@QAE@HAAUcSliceHistory_006FF520@@@Z
+R ??1cTimeSlice_006FF520@@QAE@XZ
+R __real@4b400000
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ??_7cIGZString@@6B@
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?allocate@?$ListAlloc_006FF520@U?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@IPBX@Z
+R ?clear@?$_List_base@PAVcISC4Occupant_006FF520@@V?$ListAlloc_006FF520@PAVcISC4Occupant_006FF520@@@@@_STL@@QAEXXZ
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ?clear@?$_List_base@UtOrdinanceEffect_006FF520@@V?$allocator@UtOrdinanceEffect_006FF520@@@_STL@@@_STL@@QAEXXZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R __real@447a0000
+N __real@447a0000 __real@447a0000$00A8FAF0
+N __real@4b400000 __real@4b400000$00AB2BB0

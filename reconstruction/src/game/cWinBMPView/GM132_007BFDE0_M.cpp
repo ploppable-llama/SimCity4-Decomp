@@ -1,4 +1,4 @@
-struct G132Z_007BFDE0;
+struct cWinBMPView_007BFDE0;
 struct G132Z_Msg_007BFDE0 { unsigned id; };
 unsigned __cdecl G132Z_F00932A45();
 struct G132Z_Par_007BFDE0 {
@@ -16,7 +16,7 @@ virtual void G132Z_Par_d10();
 virtual void G132Z_Par_d11();
 virtual void G132Z_Par_d12();
 virtual void G132Z_Par_d13();
-virtual void V14(G132Z_007BFDE0 *s, unsigned id, int a, int b, int c);
+virtual void V14(cWinBMPView_007BFDE0 *s, unsigned id, int a, int b, int c);
 virtual void G132Z_Par_d15();
 virtual void G132Z_Par_d16();
 virtual void G132Z_Par_d17();
@@ -36,7 +36,7 @@ virtual void G132Z_Par_d30();
 virtual void G132Z_Par_d31();
 virtual void G132Z_Par_d32();
 virtual void G132Z_Par_d33();
-virtual void V34(G132Z_007BFDE0 *s, int *x, int *y);
+virtual void V34(cWinBMPView_007BFDE0 *s, int *x, int *y);
 };
 struct G132Z_Sub_007BFDE0 {
 virtual void G132Z_Sub_d0();
@@ -49,7 +49,7 @@ virtual void G132Z_Sub_d6();
 virtual void G132Z_Sub_d7();
 virtual void V8(int a, int b);
 };
-struct G132Z_007BFDE0 {
+struct cWinBMPView_007BFDE0 {
  virtual void v0();
  G132Z_Par_007BFDE0 *par;
  char pad_0x8[0xfc-8];
@@ -62,7 +62,7 @@ struct G132Z_007BFDE0 {
  bool DoMessage(G132Z_Msg_007BFDE0 *m);
 };
 #pragma code_seg(".text$007BFDE0")
-bool G132Z_007BFDE0::DoMessage(G132Z_Msg_007BFDE0 *m)
+bool cWinBMPView_007BFDE0::DoMessage(G132Z_Msg_007BFDE0 *m)
 {
  if (m->id == 0xfe342d2a) {
   int sx = 0, sy = 0;

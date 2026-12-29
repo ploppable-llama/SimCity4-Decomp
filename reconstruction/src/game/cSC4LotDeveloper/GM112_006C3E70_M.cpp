@@ -73,10 +73,10 @@ struct G112_006C3E70 {
     virtual void t47();
     virtual void t48();
     virtual void Do(int k, int a, int b);
-    void F(G112_Obj_006C3E70 *o);
+    void GetLotFoundation(G112_Obj_006C3E70 *o);
 };
 #pragma code_seg(".text$006C3E70")
-void G112_006C3E70::F(G112_Obj_006C3E70 *o)
+void G112_006C3E70::GetLotFoundation(G112_Obj_006C3E70 *o)
 {
     int a, b;
     o->Get(&a, &b);

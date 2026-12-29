@@ -12,11 +12,11 @@ struct cFontLike : Fill<35>
 	virtual void s36() = 0;
 	virtual void s37() = 0;
 	virtual uint32_t v38() = 0;          // slot 38
-	uint32_t Descent();
+	uint32_t GetSizeBelowBaseline();
 };
 
 #pragma code_seg(".text$00896702")
-uint32_t cFontLike::Descent()
+uint32_t cFontLike::GetSizeBelowBaseline()
 {
 	return LineHeight() - v38();
 }

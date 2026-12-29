@@ -11,10 +11,10 @@ extern G119_Y_007C3BE0 *DAT_00b43cc4;
 void __cdecl G119_F_007C3810(void *drv);
 struct G119_D_007C3BE0 {
     char p[0x63]; bool f63; bool f64; char pad_0x65[0x88 - 0x65]; G119_O_007C3BE0 *f88;
-    void Set(void *drv);
+    void SetGDriver(void *drv);
 };
 #pragma code_seg(".text$007C3BE0")
-void G119_D_007C3BE0::Set(void *drv)
+void G119_D_007C3BE0::SetGDriver(void *drv)
 {
     char buf[0x34];
     G119_F_007C3810(drv);

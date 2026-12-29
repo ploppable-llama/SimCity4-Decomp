@@ -140,7 +140,7 @@ int FUN_007c7070(...);
 int FUN_007c7310(...);
 /* WARNING: Removing unreachable block (ram,0x007c73d0) */ /* WARNING: Removing unreachable block (ram,0x007c77b7) */ /* WARNING: Removing unreachable block (ram,0x007c73fd) */ /* WARNING: Removing unreachable block (ram,0x007c7400) */ void __fastcall FUN_007c7370(int arg1);
 int FUN_007c7830(...);
-int FUN_007c7dd0(...);
+int ForceFullRedraw_007C7DD0(...);
 int FUN_007c7e20(...);
 void __fastcall StopScreenShake_007C8630(int arg1, int _edx, float arg2);
 int FUN_007c86d0(...);
@@ -161,7 +161,7 @@ void  FUN_007c9ff0();
 void  FUN_007ca000();
 void  FUN_007ca010();
 int FUN_007ca020(...);
-undefined4 __fastcall FUN_007ca180(int arg1, int _edx, int *arg2);
+undefined4 __fastcall IsModelInserted_007CA180(int arg1, int _edx, int *arg2);
 char __fastcall FUN_007ca3d0(int arg1, int _edx, int *arg2);
 int FUN_00407990(...);
 int FUN_00464760(...);
@@ -348,7 +348,7 @@ extern undefined PTR_PTR_00a81174;
 struct M_180 { virtual int s0(); virtual int s1(); virtual int s2(); virtual int s3(); virtual int s4(); virtual unsigned char *s5(); };
 struct E_180 { M_180 *p; char flag; char pad_0xad[0x2b]; };
 struct R_180 { char pad_0xad[0x1c4]; std::vector<E_180> q; void Process(); };
-bool __fastcall FUN_007ca180(R_180 *arg1, int _edx, M_180 *arg2)
+bool __fastcall IsModelInserted_007CA180(R_180 *arg1, int _edx, M_180 *arg2)
 {
   unsigned char *r = arg2->s5();
   if (r == 0) {

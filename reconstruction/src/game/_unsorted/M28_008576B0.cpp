@@ -12,7 +12,7 @@ uint  FUN_00854900(uint *arg1, int arg2, int arg3, int arg4);
 uint  FUN_008549c0(uint *arg1, int arg2, int arg3, int arg4);
 void  FUN_00854e10(uint *arg1, int arg2, int *arg3, undefined4 arg4);
 void  FUN_00854f70(uint *arg1, int arg2, int *arg3, uint arg4, uint arg5);
-int FUN_008551d0(...);
+int RenderBlt_008551D0(...);
 void  FUN_00855270(uint *arg1, int arg2, int arg3, int arg4);
 void  FUN_00855320(uint *arg1, int arg2, int arg3, int arg4);
 void  FUN_008555b0(uint *arg1, int arg2, int arg3, int arg4);

@@ -35,7 +35,7 @@ Root *FUN_00913c46();
 Com *FUN_0090ddf1();
 char FUN_005f9480(Key *, void *, unsigned, unsigned, W **);
 __forceinline void clr(W **r) { W *t = *r; if (t) { *r = 0; t->s2(); } }
-struct T {
+struct cSC4TutorialUIWinProc_00443E60 {
     int p[4]; W *m10; W *m14; int m18; W *m1c; W *m20; int p2[3]; int m30; int p3[2]; int m3c; int m40; W *m44;
     char FUN_00443090();
     char FUN_00441b50(unsigned, unsigned, W **);
@@ -43,7 +43,7 @@ struct T {
     void Init();
 };
 #pragma code_seg(".text$00443E60")
-void T::Init()
+void cSC4TutorialUIWinProc_00443E60::Init()
 {
     Key key;
     key.a = 0; key.b = 0x96a006b0; key.c = 0xa2dd355;

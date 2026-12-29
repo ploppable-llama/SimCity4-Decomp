@@ -26,7 +26,7 @@ bool G41C::M() {
   return true;
 }
 #pragma code_seg(".text$006AD5B0")
-bool __stdcall G41_006AD5B0(int, int *a, int *b, int *c, int) {
+bool __stdcall GetDispatchAutomataProperties_006AD5B0(int, int *a, int *b, int *c, int) {
   *a = 0x4202; b[0] = 0; b[1] = 0; b[2] = 0; *c = 0x11882; return true;
 }
 #pragma code_seg(".text$005EC330")

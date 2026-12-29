@@ -432,6 +432,10 @@
 00986760 sc4_asm.h: RoundToInt (fld, fistp) blended rectangle
 00986E80 sc4_asm.h: RoundToInt (fld, fistp) 16-bit blend with constant alpha
 00989EF0 sc4_asm.h: RoundToInt (fld, fistp) RGB to HSV
+005D9370 sc4_asm.h: QueryTimeStampCounter (cpuid, rdtsc) limit timer: running estimate of the clock rate
+0081E6D0 sc4_asm.h: RZSwap32 (bswap) internet address from text
+0081EA30 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cRZNetCommandGenerator::Init, port number
+00977054 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cGZPersistDBSerialRecord::GetFieldString, 16-bit characters
 # rejected: 00660E80 and 00770740 (pcmpgtd/emms are jump-table data mis-disassembled), 008E0100 (emms only:
 # _mm_empty()), 007A2F60 007F1C10 0086FB50 (SSE xmm code: xmmintrin.h intrinsics exist in cl 13.10),
 # 00407000 (pmaddwd filter: not yet looked at closely enough; add when a worker shows intrinsics cannot match it),

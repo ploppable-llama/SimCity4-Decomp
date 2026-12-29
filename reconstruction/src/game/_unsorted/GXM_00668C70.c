@@ -270,7 +270,7 @@ uint __fastcall FUN_00668e20(int param_1, int _edx, int *param_2);
 uint * __fastcall FUN_00668f50(int *param_1, int _edx, uint *param_2);
 undefined4 __fastcall FUN_00668ff0(int *param_1, int _edx, int *param_2, undefined4 *param_3);
 undefined1 __fastcall FUN_006690d0(int param_1, int _edx, int *param_2);
-undefined4 __fastcall FUN_00669270(int param_1, int _edx, int param_2, int *param_3);
+undefined4 __fastcall QueryInterface_00669270(int param_1, int _edx, int param_2, int *param_3);
 bool __fastcall FUN_006692e0(int *param_1, int _edx, int *param_2);
 void  FUN_00669450();
 void  FUN_00669460();
@@ -279,7 +279,7 @@ undefined4 * __fastcall FUN_00669520(undefined4 *param_1, int _edx, byte param_2
 void __fastcall FUN_00669550(int *param_1, int _edx, int *param_2);
 undefined4  FUN_006695a0();
 void __fastcall FUN_006697d0(int *param_1);
-void __fastcall FUN_00669990(int param_1);
+void __fastcall revertResource_00669990(int param_1);
 undefined4 * __fastcall FUN_00669c50(undefined4 *param_1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined1 __fastcall FUN_00669e20(int *param_1);
 uint FUN_00408480();

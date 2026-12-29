@@ -4,10 +4,10 @@ struct G152M_007E5E90 { virtual void z0(); virtual void z1(); virtual void Relea
 struct G152S_007E5E90 { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void M40(G152M_007E5E90 *m); };
 struct G152W_007E5E90 {
     char pad_0xad[0xc]; G152S_007E5E90 sub; char pad_0x10[0x1fc-0x10]; G152M_007E5E90 *menu; char pad_u1[4]; int f204; int *pos;
-    void Close();
+    void CloseTertiaryMenu();
 };
 #pragma code_seg(".text$007E5E90")
-void G152W_007E5E90::Close()
+void G152W_007E5E90::CloseTertiaryMenu()
 {
     if (menu) {
         if (pos) {

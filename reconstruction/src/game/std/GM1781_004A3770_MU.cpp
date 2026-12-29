@@ -47,10 +47,10 @@ struct G230K_Q_004A3770 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtua
 struct G230K_P_004A3770 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual G230K_Q_004A3770* GetQ(); };
 struct G230K_X_004A3770 {
-    static bool __stdcall Fn_004A3770(OL6DC_004A3770* l, G230K_P_004A3770* p);
+    static bool __stdcall GetBuildingProps(OL6DC_004A3770* l, G230K_P_004A3770* p);
 };
 #pragma code_seg(".text$004A3770")
-bool __stdcall G230K_X_004A3770::Fn_004A3770(OL6DC_004A3770* l, G230K_P_004A3770* p)
+bool __stdcall G230K_X_004A3770::GetBuildingProps(OL6DC_004A3770* l, G230K_P_004A3770* p)
 {
     bool r = false;
     G230K_Q_004A3770* q = p->GetQ();

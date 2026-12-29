@@ -2,10 +2,10 @@ struct G145P_006F6E60 { virtual void v0(); virtual void AddRef(); };
 struct G145S1_006F6E60 { virtual void s(); };
 struct G145S2_006F6E60 { virtual void t(); };
 struct G145D_006F6E60 : G145P_006F6E60, G145S1_006F6E60, G145S2_006F6E60 {
-    bool QI(unsigned id, void **out);
+    bool QueryInterface(unsigned id, void **out);
 };
 #pragma code_seg(".text$006F6E60")
-bool G145D_006F6E60::QI(unsigned id, void **out)
+bool G145D_006F6E60::QueryInterface(unsigned id, void **out)
 {
     switch (id) {
     case 1:

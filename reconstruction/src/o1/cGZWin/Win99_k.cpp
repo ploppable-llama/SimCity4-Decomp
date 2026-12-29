@@ -25,14 +25,14 @@ struct cGZWin_0099B774 : public IQI
 	virtual bool QI(uint32_t, void **);
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
-	bool QI99B774(uint32_t, void **);
+	bool QueryInterface(uint32_t, void **);
 	bool CDA(CW *);
 	bool f99E2BD(CW *);
 	int FitRectToWindow(R4 *, int);
 };
 
 #pragma code_seg(".text$0099B774")
-bool cGZWin_0099B774::QI99B774(uint32_t iid, void **out)
+bool cGZWin_0099B774::QueryInterface(uint32_t iid, void **out)
 {
 	switch (iid)
 	{

@@ -3,10 +3,10 @@ struct G87_Dev_007C1980 { virtual void s0(); virtual void s1(); virtual void s2(
 extern G87_Dev_007C1980 *DAT_00b4e1ec;
 struct G87_R_007C1980 {
 	char pad_0xad[0x88]; G87_Cam_007C1980 *cam; int pad2; int last;
-	void Set_007C1980(G87_Cam_007C1980 *c);
+	void SetCamera(G87_Cam_007C1980 *c);
 };
 #pragma code_seg(".text$007C1980")
-void G87_R_007C1980::Set_007C1980(G87_Cam_007C1980 *c)
+void G87_R_007C1980::SetCamera(G87_Cam_007C1980 *c)
 {
 	char buf[0x34];
 	if (cam != c) {

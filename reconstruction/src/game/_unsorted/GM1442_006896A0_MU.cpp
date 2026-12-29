@@ -16,9 +16,9 @@ struct Ctx_006896A0 { V4_006896A0(a) V1_006896A0(b) V1_006896A0(c) virtual void 
 struct O { V1_006896A0(a) V1_006896A0(b) virtual void Release(); V16_006896A0(c) V16_006896A0(d) V4_006896A0(e) V4_006896A0(f) V1_006896A0(g) V1_006896A0(h) virtual void GetStr(Str_006896A0 *); };
 struct Base { virtual char Query(unsigned, O **); };
 struct Lookup { V16_006896A0(a) V16_006896A0(b) V1_006896A0(c) V1_006896A0(d) virtual Base *Find(unsigned); };
-struct T { void F(Ctx_006896A0 *c); };
+struct T { void GetValue_006896A0(Ctx_006896A0 *c); };
 #pragma code_seg(".text$006896A0")
-void T::F(Ctx_006896A0 *c)
+void T::GetValue_006896A0(Ctx_006896A0 *c)
 {
     Str_006896A0 str;
     Sub_006896A0 *s = (Sub_006896A0 *)((char *)this + 4);

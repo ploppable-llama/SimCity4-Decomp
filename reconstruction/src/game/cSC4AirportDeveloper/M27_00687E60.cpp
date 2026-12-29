@@ -40,7 +40,7 @@ int __fastcall FUN_0068b570(int arg1, int _edx, byte arg2);
 void __fastcall FUN_0068b610(int *arg1);
 void __fastcall FUN_0068b960(int arg1);
 undefined4 __fastcall FUN_0068b9c0(int *arg1, int _edx, uint arg2, int *arg3);
-undefined1 __fastcall FUN_0068bac0(int arg1);
+undefined1 __fastcall GetMayorRating_0068BAC0(int arg1);
 void __fastcall FUN_0068bad0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, int arg4);
 void  FUN_0068bbb0(char *arg1, byte arg2, int arg3);
 void  FUN_0068bc10(undefined2 *arg1, short arg2);
@@ -82,7 +82,7 @@ undefined4 __fastcall FUN_0068dec0(int arg1);
 int FUN_0068e580(...);
 undefined4 __fastcall FUN_0068fa60(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0068fc80(int *arg1, int _edx, uint arg2, int *arg3);
-undefined4  FUN_0068fd00();
+undefined4  GetSimulatorType_0068FD00();
 int FUN_00407fa0(...);
 int FUN_00408420(...);
 int FUN_00408a70(...);
@@ -121,7 +121,7 @@ int FUN_00687ef0(...);
 int FUN_0068d770(...);
 int FUN_0068ecf0(...);
 int FUN_0068f190(...);
-int FUN_006e8fd0(...);
+int QueryInterface_006E8FD0(...);
 int FUN_006e9050(...);
 int FUN_006e9120(...);
 int FUN_006e9850(...);
@@ -148,7 +148,7 @@ int FUN_0091c95a(...);
 int FUN_0091cde3(...);
 int FUN_0091cee3(...);
 int FUN_0091d91c(...);
-int FUN_0099b774(...);
+int QueryInterface_0099B774(...);
 int FUN_0099bc31(...);
 int FUN_0099c2c3(...);
 int FUN_0099d938(...);
@@ -267,7 +267,7 @@ void __fastcall FUN_0068b610(int *arg1)
 }
 
 #pragma code_seg(".text$0068BAC0")
-undefined1 __fastcall FUN_0068bac0(int arg1)
+undefined1 __fastcall GetMayorRating_0068BAC0(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x84);
 }
@@ -313,7 +313,7 @@ undefined1 __fastcall GetMinMayorRating_0068D200(int arg1, int _edx, undefined4 
 }
 
 #pragma code_seg(".text$0068FD00")
-undefined4  FUN_0068fd00()
+undefined4  GetSimulatorType_0068FD00()
 {
   return 0x6772bd23;
 }

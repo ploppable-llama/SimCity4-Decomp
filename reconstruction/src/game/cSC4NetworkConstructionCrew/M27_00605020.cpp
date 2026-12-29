@@ -73,7 +73,7 @@ undefined4  FUN_0060c720();
 int __fastcall FUN_0060c740(int *arg1);
 undefined4 __fastcall FUN_0060c760(int *arg1, int _edx, uint arg2, int *arg3);
 int __fastcall FUN_0060c7e0(int *arg1);
-int FUN_0060c800(...);
+int QueryInterface_0060C800(...);
 int __fastcall FUN_0060c840(int *arg1);
 void __fastcall FUN_0060c860(undefined1 *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_0060c890(int arg1, int _edx, int *arg2);

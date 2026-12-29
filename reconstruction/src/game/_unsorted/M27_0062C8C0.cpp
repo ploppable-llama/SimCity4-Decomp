@@ -5,7 +5,7 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 void __fastcall FUN_0062c8c0(int arg1);
 bool __fastcall FUN_0062c8f0(int arg1);
-void  FUN_0062c900();
+void  UpdateOnZoneChange_0062C900();
 void __fastcall FUN_0062c950(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 undefined1  FUN_0062c980();
 float10  FUN_0062c990(float arg1);
@@ -185,7 +185,7 @@ extern undefined DAT_00b466ec;
 extern undefined PTR_FUN_00aa8738;
 extern undefined PTR_FUN_00aa8748;
 
-void  FUN_0062c900();
+void  UpdateOnZoneChange_0062C900();
 undefined1  FUN_0062c980();
 float10  FUN_0062c990(float arg1);
 void __fastcall FUN_0062ca10(int arg1, int _edx, undefined4 arg2);

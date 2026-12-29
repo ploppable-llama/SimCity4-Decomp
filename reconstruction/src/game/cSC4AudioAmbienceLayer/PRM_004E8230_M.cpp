@@ -1,5 +1,5 @@
 struct G134M_004E8230 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual unsigned GetType(); };
-struct G134C_004E8230 {
+struct cSC4AudioAmbienceLayer_004E8230 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
     virtual void S2C(bool b);
@@ -15,7 +15,7 @@ struct G134C_004E8230 {
     bool DoMessage(G134M_004E8230 *m);
 };
 #pragma code_seg(".text$004E8230")
-bool G134C_004E8230::DoMessage(G134M_004E8230 *m)
+bool cSC4AudioAmbienceLayer_004E8230::DoMessage(G134M_004E8230 *m)
 {
     if (!m)
     {

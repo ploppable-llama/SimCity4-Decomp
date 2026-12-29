@@ -5,10 +5,10 @@ struct G179_C_00792F50 {
     virtual void v0();
     G179_S_00792F50* s;
     void F1D70(unsigned id, G179_Wn_00792F50* w);
-    bool Proc(G179_Wn_00792F50* w, G179_Ms_00792F50* m);
+    bool DoWinProcMessage(G179_Wn_00792F50* w, G179_Ms_00792F50* m);
 };
 #pragma code_seg(".text$00792F50")
-bool G179_C_00792F50::Proc(G179_Wn_00792F50* w, G179_Ms_00792F50* m)
+bool G179_C_00792F50::DoWinProcMessage(G179_Wn_00792F50* w, G179_Ms_00792F50* m)
 {
     if ((void*)w != s->Get())
     {

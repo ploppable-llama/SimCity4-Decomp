@@ -8,9 +8,9 @@ struct gm1290_RZS_5F4 {
 };
 struct gm1290_Key_5F4 { int f0, f4, f8; };
 bool __cdecl SC4LoadString(gm1290_RZS_5F4 *s, int a, int b, int c);
-struct gm1290_Fac_5F4 { gm1290_RZS_5F4 *Load(gm1290_Key_5F4 *k); };
+struct gm1290_Fac_5F4 { gm1290_RZS_5F4 *GZUIScriptLoadString(gm1290_Key_5F4 *k); };
 #pragma code_seg(".text$005F48B0")
-gm1290_RZS_5F4 *gm1290_Fac_5F4::Load(gm1290_Key_5F4 *k)
+gm1290_RZS_5F4 *gm1290_Fac_5F4::GZUIScriptLoadString(gm1290_Key_5F4 *k)
 {
     gm1290_RZS_5F4 *s = new gm1290_RZS_5F4;
     ((gm1290_IS_5F4 *)s)->AddRef();

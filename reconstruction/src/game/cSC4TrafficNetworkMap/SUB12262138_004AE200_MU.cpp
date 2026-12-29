@@ -9,7 +9,7 @@ public:
 class cSC4TrafficNetworkMap_004AE200
 {
 public:
-	uint8_t OrderEdgesByWeight(const float *edgeWeights, uint8_t *edgeOrder);
+	uint8_t ChooseWeightedEdge(const float *edgeWeights, uint8_t *edgeOrder);
 private:
 	char pad_0x00[0x7c];
 	cRZRandomMT_004AE200 mRandom;   // 0x7c
@@ -18,7 +18,7 @@ private:
 #pragma code_seg(".text$004AE200")
 // Draws the four edges one after the other, each with a chance in proportion to its weight, and
 // returns how many edges have a weight. Edges without a weight share what is left evenly.
-uint8_t cSC4TrafficNetworkMap_004AE200::OrderEdgesByWeight(const float *edgeWeights, uint8_t *edgeOrder)
+uint8_t cSC4TrafficNetworkMap_004AE200::ChooseWeightedEdge(const float *edgeWeights, uint8_t *edgeOrder)
 {
 	float weights[4];
 	uint8_t weightedCount = 0;

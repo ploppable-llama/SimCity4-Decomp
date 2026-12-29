@@ -57,17 +57,17 @@ float10 __fastcall FUN_005d4ac0(int arg1);
 float10 __fastcall FUN_005d4ad0(int arg1);
 int __fastcall FUN_005d4ae0(int arg1);
 int FUN_005d4af0(...);
-undefined4 __fastcall FUN_005d4b90(int *arg1);
-float10 __fastcall FUN_005d4c40(int arg1);
-float10 __fastcall FUN_005d4c50(int arg1);
-undefined1 __fastcall FUN_005d4c60(int arg1, int _edx, float arg2);
-undefined1 __fastcall FUN_005d4c70(int arg1, int _edx, float arg2);
-void __fastcall FUN_005d4ca0(int arg1, int _edx, float arg2);
+undefined4 __fastcall SimulationBegin_005D4B90(int *arg1);
+float10 __fastcall QuerySupplyValue_005D4C40(int arg1);
+float10 __fastcall QueryDemandValue_005D4C50(int arg1);
+undefined1 __fastcall AddToSupplyValue_005D4C60(int arg1, int _edx, float arg2);
+undefined1 __fastcall AddToDemandValue_005D4C70(int arg1, int _edx, float arg2);
+void __fastcall SetActiveDemandMax_005D4CA0(int arg1, int _edx, float arg2);
 void __fastcall FUN_005d4cc0(int arg1, int _edx, float arg2);
-undefined1 __fastcall FUN_005d4cf0(int *arg1);
+undefined1 __fastcall EndOfCycle_005D4CF0(int *arg1);
 int FUN_005d4d60(...);
 int __fastcall FUN_005d4d90(int *arg1);
-void __fastcall FUN_005d4e60(int arg1, int _edx, char arg2);
+void __fastcall CalculateActiveDemand_005D4E60(int arg1, int _edx, char arg2);
 char __fastcall FUN_005d5080(int arg1, int _edx, int *arg2);
 int FUN_005d5280(...);
 int FUN_005d52e0(...);
@@ -168,7 +168,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct M5D4 { int *FUN_009134d6(); };
 #pragma code_seg(".text$005D4E60")
-void __fastcall FUN_005d4e60(int arg1, int _edx, char arg2)
+void __fastcall CalculateActiveDemand_005D4E60(int arg1, int _edx, char arg2)
 {
     float th;
     float f1;

@@ -274,7 +274,7 @@ undefined4 * __fastcall FUN_0082b780(undefined4 *param_1);
 undefined4 * __fastcall FUN_0082b7d0(undefined4 *param_1, int _edx, byte param_2);
 int  FUN_0082b820(...);
 undefined4 __fastcall FUN_0082b850(int *param_1, int _edx, int param_2, undefined4 *param_3);
-undefined4 __fastcall FUN_0082b890(int *param_1, int _edx, int param_2, undefined4 *param_3);
+undefined4 __fastcall QueryInterface_0082B890(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4  CreatePrivateBuffer_0082B980(undefined4 param_1, undefined4 *param_2, int *param_3);
 void __fastcall FlushBufferCaches_0082BBB0(int param_1);
 undefined4 * __fastcall FUN_0082bbf0(undefined4 *param_1);

@@ -1,5 +1,5 @@
 # COMDATs of src/game/cSC4NetworkLot/GM1529_00610020_MU.cpp placed at their original addresses (tools/check.py)
 S _$E2 .text$00A7C050
 L _$E2
-S ?s@?3??Get@S61_00610020@@QAEPAUA61_00610020@@XZ@4U3@A .bss$00B44858
-S ?$S1@?3??Get@S61_00610020@@QAEPAUA61_00610020@@XZ@4IA .bss$00B44864
+S ?s@?3??GetLotConfigurationObjectArray@S61_00610020@@QAEPAUA61_00610020@@XZ@4U3@A .bss$00B44858
+S ?$S1@?3??GetLotConfigurationObjectArray@S61_00610020@@QAEPAUA61_00610020@@XZ@4IA .bss$00B44864

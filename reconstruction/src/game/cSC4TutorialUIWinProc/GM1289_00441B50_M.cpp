@@ -43,7 +43,7 @@ int FUN_00443410(...);
 void __fastcall FUN_00443930(int arg1, int _edx, int arg2);
 int FUN_00443970(...);
 int FUN_004439f0(...);
-int FUN_00443b40(...);
+int ResetTutorialNumAndIndex_00443B40(...);
 int FUN_00407fa0(...);
 int FUN_00408420(...);
 int FUN_0040ae00(...);

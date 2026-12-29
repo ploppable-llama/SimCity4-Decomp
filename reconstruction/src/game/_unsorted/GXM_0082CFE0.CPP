@@ -12,11 +12,11 @@ struct cHtmlContainer_0082CFE0
     uint8_t pad1[0x4c];
     cSub_0082CFE0 sub;
 
-    void Slot0();
+    void PushTransform();
 };
 
 #pragma code_seg(".text$0082CFE0")
-void cHtmlContainer_0082CFE0::Slot0()
+void cHtmlContainer_0082CFE0::PushTransform()
 {
     sub.fn(&child);
 }

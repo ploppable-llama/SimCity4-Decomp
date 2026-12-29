@@ -40,7 +40,7 @@ struct G201V_007A5610_007A5610 { virtual void d0_007A5610(); virtual void d1_007
 struct G201O_007A5610_007A5610 { virtual void d0_007A5610(); virtual void d1_007A5610(); virtual void d2_007A5610(); virtual void d3_007A5610(); virtual void d4_007A5610(); virtual void d5_007A5610(); virtual void d6_007A5610(); virtual void d7_007A5610(); virtual void d8_007A5610(); virtual void d9_007A5610(); virtual void d10_007A5610(); virtual void d11_007A5610(); virtual void d12_007A5610(); virtual void d13_007A5610(); virtual void d14_007A5610(); virtual void d15(); virtual void d16(); virtual void d17_007A5610(); virtual void d18_007A5610(); virtual void d19_007A5610(); virtual void d20_007A5610(); virtual void d21_007A5610(); virtual void d22_007A5610(); virtual void d23_007A5610(); virtual void d24_007A5610(); virtual void d25_007A5610(); virtual void d26_007A5610(); virtual void d27_007A5610(); virtual void d28_007A5610(); virtual void d29_007A5610(); virtual void d30_007A5610(); virtual void d31_007A5610(); virtual void d32_007A5610(); virtual void d33_007A5610(); virtual void d34_007A5610(); virtual struct G201V_007A5610_007A5610 *M8C(unsigned id); };
 struct G201Nd_007A5610_007A5610 { G201Nd_007A5610_007A5610 *next, *prev; void *val; };
 bool __cdecl G201Chk_009AFD4F_007A5610(G201O_007A5610_007A5610 *o, unsigned id);
-struct G201T_007A5610_007A5610 {
+struct cSC4WinMapView_007A5610 {
     char pad_u1[0x50]; G201O_007A5610_007A5610 *o50;
     char pad_0x54[0x9c8 - 0x54]; std::list<void*> lst;
     char pad_0x9cc[0x9d4 - 0x9cc]; void *opt; char hasOpt;
@@ -49,7 +49,7 @@ struct G201T_007A5610_007A5610 {
     void ResetDataView();
 };
 #pragma code_seg(".text$007A5610")
-void G201T_007A5610_007A5610::ResetDataView()
+void cSC4WinMapView_007A5610::ResetDataView()
 {
     bool on = true;
     void *t;

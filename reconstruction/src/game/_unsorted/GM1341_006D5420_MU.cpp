@@ -243,7 +243,7 @@ typedef struct _iobuf_006D5420 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define POPCOUNT(x) (0)
 void __fastcall FUN_006d4c10_006D5420(int arg1);
 void __fastcall FUN_006d50e0_006D5420(int arg1, int _edx, int *arg2);
-uint __fastcall FUN_006d51b0_006D5420(int arg1, int _edx, int *arg2);
+uint __fastcall Read_006D51B0_006D5420(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006d5200_006D5420(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006d5280_006D5420(int arg1, int _edx, int *arg2);
 void  FUN_006d5380_006D5420(int *arg1);
@@ -256,7 +256,7 @@ undefined4 * __fastcall FUN_006d5860_006D5420(undefined4 *arg1, int _edx, byte a
 undefined4  FUN_006d5ae0_006D5420(...);
 undefined4 __fastcall FUN_006d5b00_006D5420(int arg1);
 undefined4  FUN_006d5c50_006D5420(int *arg1);
-undefined4 __fastcall FUN_006d5d20_006D5420(int *arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_006D5D20_006D5420(int *arg1, int _edx, int arg2, undefined4 *arg3);
 uint __fastcall FUN_006d5d80_006D5420(int arg1, int _edx, undefined4 arg2, byte arg3);
 void __fastcall FUN_006d64b0_006D5420(undefined4 *arg1, int _edx, int *arg2);
 int * __fastcall FUN_006d68b0_006D5420(int *arg1, int _edx, int *arg2);
@@ -266,7 +266,7 @@ undefined4 * __fastcall FUN_006d6c30_006D5420(undefined4 *arg1, int _edx, undefi
 void __fastcall FUN_006d6ca0_006D5420(undefined4 *arg1);
 void __fastcall FUN_006d6ed0_006D5420(int *arg1, int _edx, undefined2 *arg2, undefined2 *arg3, undefined4 arg4, uint arg5, char arg6);
 undefined4 __fastcall FUN_006d7050_006D5420(undefined4 arg1, int _edx, byte arg2);
-/* WARNING: Removing unreachable block (ram,0x006d7093) */ void __fastcall FUN_006d7070_006D5420(int arg1, int _edx, undefined4 *arg2, uint *arg3);
+/* WARNING: Removing unreachable block (ram,0x006d7093) */ void __fastcall GetCompressedRoute_006D7070_006D5420(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 undefined1 __fastcall FUN_006d7960_006D5420(int arg1, int _edx, uint arg2, uint arg3, int *arg4, int arg5);
 undefined4 __fastcall FUN_006d7e50_006D5420(int arg1);
 void __fastcall FUN_006d8710_006D5420(int arg1);

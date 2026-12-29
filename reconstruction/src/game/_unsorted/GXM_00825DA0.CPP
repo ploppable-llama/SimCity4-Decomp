@@ -21,7 +21,7 @@ undefined4 __fastcall FUN_008260a0(int param_1, int _edx, uint param_2, undefine
 int __fastcall FUN_00826330(int param_1);
 undefined1 __fastcall FUN_00826350(int *param_1);
 undefined4 __fastcall FUN_00826370(int param_1);
-undefined1 __fastcall FUN_008264b0(int param_1);
+undefined1 __fastcall IsStarted_008264B0(int param_1);
 undefined4  FUN_008264c0(undefined4 *param_1);
 int FUN_00826510(...);
 void __fastcall FUN_00826560(int param_1, int _edx, int param_2, int param_3, undefined4 param_4);

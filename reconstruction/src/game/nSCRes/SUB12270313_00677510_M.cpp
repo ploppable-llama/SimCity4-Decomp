@@ -176,12 +176,12 @@ public:
 class cSetCommand
 {
 public:
-	void Execute(const tArgumentList *arguments, cCommandParser *parser);
+	void Parse(const tArgumentList *arguments, cCommandParser *parser);
 };
 
 #pragma code_seg(".text$00677510")
 // "seti|setf|setc|setv3 <name> <value> [-scale f] [-mult v] [-add v] [-alpha f]": normalizes the value and stores the variable
-void cSetCommand::Execute(const tArgumentList *arguments, cCommandParser *parser)
+void cSetCommand::Parse(const tArgumentList *arguments, cCommandParser *parser)
 {
 	tIndexList indices;
 	if (arguments->size() < 3)

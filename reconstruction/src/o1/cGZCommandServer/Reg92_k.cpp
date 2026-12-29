@@ -13,10 +13,10 @@ bool __cdecl Tokenize910BD3(const char *s, unsigned len, int sep, StrF83 *out, u
 struct cTokF83 : FillF83<12>
 {
 	virtual void *Take(StrF83 *s) = 0;   // 12
-	void *Parse(const char *str, unsigned len);   // 0x0092AA4A
+	void *GetCommandIDFromCommandString(const char *str, unsigned len);   // 0x0092AA4A
 };
 #pragma code_seg(".text$0092AA4A")
-void *cTokF83::Parse(const char *str, unsigned len)
+void *cTokF83::GetCommandIDFromCommandString(const char *str, unsigned len)
 {
 	if (str)
 	{

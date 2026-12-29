@@ -12,9 +12,9 @@ struct cSC4DefaultOccupantFilter_VT_005E96E0 {        // vtable 00a87fc0, 7 slot
 // ---- end generated types ----
 struct G117J_H_005E96E0 { virtual void v0_005E96E0(); virtual void v1_005E96E0(); virtual void v2_005E96E0(); virtual bool Has(unsigned id); };
 bool __cdecl Get005fd390_005E96E0(G117J_H_005E96E0 *h, unsigned id, bool *out);
-struct G117J_005E96E0_005E96E0 { bool Inc(G117J_H_005E96E0 *h); };
+struct G117J_005E96E0_005E96E0 { bool IsPropertyHolderIncluded(G117J_H_005E96E0 *h); };
 #pragma code_seg(".text$005E96E0")
-bool G117J_005E96E0_005E96E0::Inc(G117J_H_005E96E0 *h)
+bool G117J_005E96E0_005E96E0::IsPropertyHolderIncluded(G117J_H_005E96E0 *h)
 {
     if (h->Has(0x49512a09))
     {

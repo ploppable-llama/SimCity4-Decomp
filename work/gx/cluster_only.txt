@@ -3,8 +3,6 @@
 0075BA90
 # 007BAEA0 cSC4WinSnapshotAlbum::update_list_of_album_directories: dec/sub12171417_007BAEA0_nm.cpp matches only with callee 007BA9D0 (not matching) earlier in the file
 007BAEA0
-# 00A6C808 (MP3 synthesis filter): dec/sub12290127_00A6B918_nm.cpp matches only with its file-static callee 00A6B918 (not matching) in the same file
-00A6C808
 # file-static helper of 008AAB3E (not matching): dec/sub12281300_008A9BD4_nm.cpp matches it only with that caller in the same file
 008A9BD4
 # 008698D0 (sound library): dec/sub12282035_008698D0_nm.cpp has the same code bytes, but cl 13.00.9466 calls __ftol2 where the original calls __ftol (009F17B4); not integrable with the flags allowed today

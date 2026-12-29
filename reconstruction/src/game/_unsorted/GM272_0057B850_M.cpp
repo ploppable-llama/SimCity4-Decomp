@@ -15,10 +15,10 @@ struct G272S_0057B850 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
     virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
     virtual void s10(); virtual G272Q_0057B850 *Get();
-    int F(int a);
+    int SetCause(int a);
 };
 #pragma code_seg(".text$0057B850")
-int G272S_0057B850::F(int a)
+int G272S_0057B850::SetCause(int a)
 {
     int **L = *(int ***)((char *)this - 0x10);
     G272Q_0057B850 *q;

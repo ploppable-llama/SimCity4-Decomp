@@ -6,9 +6,9 @@
 #define V16 V4 V4 V4 V4
 struct Clk13 { V4 V4 V1 V1 virtual unsigned Hour(); V1 V1 virtual unsigned Minute(); };
 extern Clk13* g_clk13;
-struct O13 { V16 V4 V1 virtual void SetFlag(int, bool); char pad_0xad[0x5a]; char m5e, m5f; void SetTimeOfDayRange(float a, float b); };
+struct cSC4PropOccupant_005ED400 { V16 V4 V1 virtual void SetFlag(int, bool); char pad_0xad[0x5a]; char m5e, m5f; void SetTimeOfDayRange(float a, float b); };
 #pragma code_seg(".text$005ED400")
-void O13::SetTimeOfDayRange(float a, float b)
+void cSC4PropOccupant_005ED400::SetTimeOfDayRange(float a, float b)
 {
     m5e = (char)(a * 10.0f);
     m5f = (char)(b * 10.0f);

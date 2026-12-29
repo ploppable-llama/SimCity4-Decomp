@@ -9,10 +9,10 @@ struct G110_006BD700 {
     char pad_0x2c[0x7f - 0x2c];
     unsigned char lo;
     unsigned char hi;
-    int M(int a, int b);
+    int GetLandValueType(int a, int b);
 };
 #pragma code_seg(".text$006BD700")
-int G110_006BD700::M(int a, int b)
+int G110_006BD700::GetLandValueType(int a, int b)
 {
     unsigned char v = p->S1C(a, b);
     if (v < lo) return 1;

@@ -10,10 +10,10 @@ struct G142_0069F710 {
   G142I_0069F710* g;
   char pad_0xad2[0x7c];
   G142C_0069F710 cv;
-  int Req(const G142R_0069F710& r);
+  int GetRequestedShare(const G142R_0069F710& r);
 };
 #pragma code_seg(".text$0069F710")
-int G142_0069F710::Req(const G142R_0069F710& r) {
+int G142_0069F710::GetRequestedShare(const G142R_0069F710& r) {
   unsigned char v = g->Get(r.l, r.t, r.r - r.l, r.b - r.t);
   float a = (float)v * 0.003921569f;
   float t = cv.Out(*(int*)&a) + 12582912.0f;

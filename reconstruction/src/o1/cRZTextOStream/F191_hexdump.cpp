@@ -9,11 +9,11 @@ template<> struct Fill191<0> { };
 struct sTextOut191 : Fill191<14>
 {
 	virtual bool Write(const char *text) = 0;   // slot 14
-	unsigned HexDump(const char *data, unsigned count);
+	unsigned SetVoid(const char *data, unsigned count);
 };
 
 #pragma code_seg(".text$0092B36F")
-unsigned sTextOut191::HexDump(const char *data, unsigned count)
+unsigned sTextOut191::SetVoid(const char *data, unsigned count)
 {
 	char line[256];
 	bool ok = Write("\nHEXDUMP:\n");

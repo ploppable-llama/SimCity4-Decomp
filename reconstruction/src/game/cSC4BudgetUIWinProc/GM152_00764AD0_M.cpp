@@ -7,12 +7,12 @@ struct G152V_00764AD0 { D16(a) D16(b) virtual void a0(); virtual void a1(); virt
 struct G152U_00764AD0 { D4(a) D4(b) virtual void a0(); virtual void a1(); virtual void a2();
     virtual G152V_00764AD0 *Get(); };
 struct G152T_00764AD0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual G152U_00764AD0 *Get(); };
-struct G152S_00764AD0 {
+struct cSC4BudgetUIWinProc_00764AD0 {
     char pad_0xad[0x10]; G152T_00764AD0 *t; char pad_0x14[0x19d-0x14]; char f19d;
     void HideWindow();
 };
 #pragma code_seg(".text$00764AD0")
-void G152S_00764AD0::HideWindow()
+void cSC4BudgetUIWinProc_00764AD0::HideWindow()
 {
     G152V_00764AD0 *v = t->Get()->Get();
     v->Find(0xaa3ac001)->Act(1, 0);

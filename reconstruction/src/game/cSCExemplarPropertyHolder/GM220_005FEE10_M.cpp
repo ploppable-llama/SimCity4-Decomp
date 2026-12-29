@@ -4,14 +4,14 @@ struct G220_It_005FEE10 { virtual void a0(); virtual void a1();  virtual void Rl
 struct G220_Cn_005FEE10 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual bool Begin(G220_It_005FEE10 **out); };
 struct G220_Ow_005FEE10 { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6();  virtual G220_Cn_005FEE10 *Cn(); };
 struct G220_Ent_005FEE10 { unsigned key; void *val; };
-struct G220_H_005FEE10 {
+struct cSCExemplarPropertyHolder_005FEE10 {
     char pad_0xad[8];
     G220_Ent_005FEE10 *b, *e; char pad_0xad2[8];
     G220_Ow_005FEE10 *ow;
     void EnumProperties(G220_Cb_005FEE10 cb, void *ctx);
 };
 #pragma code_seg(".text$005FEE10")
-void G220_H_005FEE10::EnumProperties(G220_Cb_005FEE10 cb, void *ctx)
+void cSCExemplarPropertyHolder_005FEE10::EnumProperties(G220_Cb_005FEE10 cb, void *ctx)
 {
     G220_Ent_005FEE10 *last = e;
     for (G220_Ent_005FEE10 *p = b; p != last; ++p)

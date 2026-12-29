@@ -5,10 +5,10 @@ struct G397b_0045EF50_0045EF50 {
     int shift;
     char pad_0x20[0x38 - 0x20];
     G397Vec_0045EF50_0045EF50 *tbl;
-    double F(int x, int y, int w, int h);
+    double GetAverageValueInCellRect(int x, int y, int w, int h);
 };
 #pragma code_seg(".text$0045EF50")
-double G397b_0045EF50_0045EF50::F(int x, int y, int w, int h)
+double G397b_0045EF50_0045EF50::GetAverageValueInCellRect(int x, int y, int w, int h)
 {
     __int64 sum = 0;
     int xe = x + w;

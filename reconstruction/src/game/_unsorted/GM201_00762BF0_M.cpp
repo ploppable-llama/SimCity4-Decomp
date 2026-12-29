@@ -11,10 +11,10 @@ void *__cdecl G201New_009133DA(unsigned n);
 extern G201S_00762BF0 *DAT_00b43ccc;
 struct G201T_00762BF0 {
     int pad[3]; char b0c;
-    char F();
+    char Init();
 };
 #pragma code_seg(".text$00762BF0")
-char G201T_00762BF0::F()
+char G201T_00762BF0::Init()
 {
     if (b0c == 0) {
         G201S_00762BF0 *s = DAT_00b43ccc;

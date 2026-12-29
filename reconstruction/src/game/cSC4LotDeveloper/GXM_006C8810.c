@@ -242,10 +242,10 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_006c5f20(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_006c5f50(int *param_1, int _edx, undefined4 param_2);
+void __fastcall GetLotSlope_006C5F20(int *param_1, int _edx, int *param_2);
+void __fastcall GetOccupantSlope_006C5F50(int *param_1, int _edx, undefined4 param_2);
 uint  FUN_006c60c0(int *param_1, int *param_2);
-int * __fastcall FUN_006c6230(int *param_1, int _edx, int *param_2, int param_3);
+int * __fastcall CreateLotProp_006C6230(int *param_1, int _edx, int *param_2, int param_3);
 void  FUN_006c6570(undefined4 *param_1, int param_2, undefined4 param_3, int param_4, int param_5, undefined4 *param_6, undefined4 *param_7, undefined4 param_8, int param_9, undefined4 *param_10, undefined4 *param_11, undefined4 *param_12, int param_13);
 void  FUN_006c6630(undefined4 *param_1, undefined4 *param_2, undefined4 param_3, undefined4 *param_4, int param_5, int param_6, int param_7, undefined4 param_8, int param_9, undefined4 *param_10, undefined4 *param_11, undefined4 *param_12, int param_13);
 void  FUN_006c68c0(undefined4 *param_1, undefined4 param_2, int param_3, int param_4, undefined4 *param_5);
@@ -274,9 +274,9 @@ void __fastcall FUN_006c8c50(int *param_1, int _edx, int param_2, undefined4 par
 undefined4  FUN_006c8df0();
 void __fastcall FUN_006c8e10(int param_1, int _edx, int *param_2, undefined4 param_3);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ void __fastcall FUN_006c8f80(int param_1, int _edx, undefined4 *param_2);
-undefined1 * __fastcall FUN_006c9100(int param_1, int _edx, int *param_2);
+undefined1 * __fastcall GetFirstBuilding_006C9100(int param_1, int _edx, int *param_2);
 uint __fastcall FUN_006c91f0(int *param_1);
-int * __fastcall FUN_006c9480(int param_1, int _edx, int param_2, undefined4 *param_3, int *param_4);
+int * __fastcall GetFoundationByStandardCityCell_006C9480(int param_1, int _edx, int param_2, undefined4 *param_3, int *param_4);
 undefined1 __fastcall FUN_006c9780(int param_1);
 void __fastcall FUN_006c9ad0(int *param_1, int _edx, int *param_2);
 uint FUN_00411870();

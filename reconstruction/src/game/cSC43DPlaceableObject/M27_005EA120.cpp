@@ -3,7 +3,7 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-bool __fastcall FUN_005e9e60(int arg1, int _edx, int *arg2);
+bool __fastcall Write_005E9E60(int arg1, int _edx, int *arg2);
 int FUN_005e9ee0(...);
 undefined4 __fastcall FUN_005e9f20(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005ea020(int arg1, int _edx, int *arg2);
@@ -30,11 +30,11 @@ int FUN_005eb9c0(...);
 void  FUN_005eba70(int *arg1);
 int FUN_005ebb10(...);
 int FUN_005ebbd0(...);
-int __fastcall FUN_005ebbf0(int arg1);
+int __fastcall GetModelCount_005EBBF0(int arg1);
 uint __fastcall FUN_005ebc00(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_005ebc60(int arg1, int _edx, int arg2);
 void __fastcall FUN_005ebcd0(int *arg1);
-int FUN_005ebd20(...);
+int QueryInterface_005EBD20(...);
 void __fastcall SetZoomLevelsCreatedFor_005EBD60(int arg1, int _edx, int arg2);
 void __fastcall SetRotationsCreatedFor_005EBD90(int arg1, int _edx, int arg2);
 void  FUN_005ebdb0();
@@ -44,7 +44,7 @@ void __fastcall FUN_005ebf80(int *arg1);
 int FUN_005ec050(...);
 int Release_005EC0A0(...);
 int SetVisibility_005EC0C0(...);
-int FUN_005ec110(...);
+int SetOverlaysVisible_005EC110(...);
 void  FUN_005ec150(undefined4 *arg1);
 undefined4 __fastcall AddOverlay_005EC190(int *arg1, int _edx, undefined4 arg2);
 int FUN_005ec240(...);
@@ -65,15 +65,15 @@ int __fastcall FUN_005ec850(int arg1, int _edx, int arg2);
 int __fastcall FUN_005ec8c0(int arg1, int _edx, uint arg2);
 undefined4  FUN_005ec930();
 undefined4 __fastcall FUN_005ec940(int *arg1);
-int FUN_005ec960(...);
+int QueryInterface_005EC960(...);
 int __fastcall GetOrientation_005EC9D0(int arg1);
-undefined4 __fastcall FUN_005ec9e0(int arg1, int _edx, int arg2);
+undefined4 __fastcall SetOrientation_005EC9E0(int arg1, int _edx, int arg2);
 void __fastcall GetTimeOfDayRange_005ECA10(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall SetPropTimerState_005ECA50(int *arg1, int _edx, byte arg2, char arg3);
-int FUN_005ecb10(...);
+int QueryInterface_005ECB10(...);
 void __fastcall FUN_005ecb90(int *arg1, int _edx, float arg2, int arg3, float arg4, float arg5);
 int FUN_005ecc10(...);
-int FUN_005ecc70(...);
+int QueryInterface_005ECC70(...);
 uint * __fastcall FUN_005eccc0(uint *arg1, int _edx, uint arg2);
 void  FUN_005ecd10();
 void  FUN_005ecd50();
@@ -98,7 +98,7 @@ int FUN_005da580(...);
 int FUN_005e55e0(...);
 int FUN_005e5620(...);
 int AddRef_005E89B0(...);
-int FUN_005e89c0(...);
+int QueryInterface_005E89C0(...);
 int FUN_005e8c90(...);
 int FUN_005e8cd0(...);
 int FUN_005e9ca0(...);
@@ -155,7 +155,7 @@ extern undefined PTR_FUN_00aa44ac;
 extern undefined PTR_FUN_00aa44c4;
 extern undefined PTR_PTR_00a80784;
 
-bool __fastcall FUN_005e9e60(int arg1, int _edx, int *arg2);
+bool __fastcall Write_005E9E60(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005e9f20(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005ea020(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_005ea0a0(int arg1, int _edx, int *arg2);
@@ -179,7 +179,7 @@ void __fastcall FUN_005ec5d0(int arg1);
 int __fastcall FUN_005ec850(int arg1, int _edx, int arg2);
 int __fastcall FUN_005ec8c0(int arg1, int _edx, uint arg2);
 undefined4 __fastcall FUN_005ec940(int *arg1);
-undefined4 __fastcall FUN_005ec9e0(int arg1, int _edx, int arg2);
+undefined4 __fastcall SetOrientation_005EC9E0(int arg1, int _edx, int arg2);
 void __fastcall GetTimeOfDayRange_005ECA10(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall SetPropTimerState_005ECA50(int *arg1, int _edx, byte arg2, char arg3);
 void __fastcall FUN_005ecb90(int *arg1, int _edx, float arg2, int arg3, float arg4, float arg5);
@@ -214,7 +214,7 @@ undefined4  FUN_005eb8f0()
 }
 
 #pragma code_seg(".text$005EBBF0")
-int __fastcall FUN_005ebbf0(int arg1)
+int __fastcall GetModelCount_005EBBF0(int arg1)
 {
   return (int)*(short *)(arg1 + 6);
 }

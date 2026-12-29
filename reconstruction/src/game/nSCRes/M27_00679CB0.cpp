@@ -55,7 +55,7 @@ int FUN_0067cbc0(...);
 int FUN_0067cc50(...);
 void __fastcall CompactProperties_0067CD50(int arg1);
 int FUN_0067d7d0(...);
-undefined4  FUN_0067d820(int arg1, undefined4 arg2, undefined4 *arg3);
+undefined4  CreateInstance_0067D820(int arg1, undefined4 arg2, undefined4 *arg3);
 int FUN_0067d880(...);
 undefined4  FUN_0067d8d0(int arg1, undefined4 arg2, undefined4 *arg3);
 int FUN_0067d940(...);
@@ -76,9 +76,9 @@ undefined4  FUN_00680890();
 int FUN_006808a0(...);
 uint __fastcall FUN_006808d0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_00680920(int arg1);
-void __fastcall FUN_00680930(int arg1, int _edx, int arg2);
+void __fastcall SetParser_00680930(int arg1, int _edx, int arg2);
 void __fastcall FUN_00680990(int *arg1);
-int __fastcall FUN_006809c0(int arg1);
+int __fastcall NumInputFiles_006809C0(int arg1);
 void __fastcall FUN_006809e0(int *arg1);
 void __fastcall FUN_00680a30(int arg1, int _edx, int arg2);
 void  FUN_00680a50(int *arg1, int arg2, int arg3, char *arg4, char *arg5);
@@ -110,10 +110,10 @@ int FUN_005fea70(...);
 int FUN_005ff0c0(...);
 int FUN_005ff100(...);
 int FUN_005ff150(...);
-int FUN_005ff160(...);
+int CompactProperties_005FF160(...);
 int RemoveAllProperties_005FF3C0(...);
 int FUN_005ff5d0(...);
-int FUN_005ff6d0(...);
+int AddProperty_005FF6D0(...);
 int FUN_00608ec0(...);
 int FUN_006706d0(...);
 int FUN_006763a0(...);
@@ -238,12 +238,12 @@ int __fastcall FUN_0067c670(int arg1, int _edx, int arg2);
 int * __fastcall FUN_0067cac0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_0067cb20(int *arg1, int _edx, uint arg2);
 void __fastcall CompactProperties_0067CD50(int arg1);
-undefined4  FUN_0067d820(int arg1, undefined4 arg2, undefined4 *arg3);
+undefined4  CreateInstance_0067D820(int arg1, undefined4 arg2, undefined4 *arg3);
 undefined4  FUN_0067d8d0(int arg1, undefined4 arg2, undefined4 *arg3);
 void __fastcall FUN_0067da00(int arg1, int _edx, int *arg2, undefined4 arg3);
 void __fastcall FUN_0067dce0(int arg1, int _edx, int *arg2, undefined4 arg3);
 uint __fastcall FUN_006808d0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_00680930(int arg1, int _edx, int arg2);
+void __fastcall SetParser_00680930(int arg1, int _edx, int arg2);
 void __fastcall FUN_00680990(int *arg1);
 void __fastcall FUN_006809e0(int *arg1);
 void __fastcall FUN_00680a30(int arg1, int _edx, int arg2);
@@ -291,7 +291,7 @@ undefined1 __fastcall FUN_00680920(int arg1)
 }
 
 #pragma code_seg(".text$006809C0")
-int __fastcall FUN_006809c0(int arg1)
+int __fastcall NumInputFiles_006809C0(int arg1)
 {
   return (*(int *)(arg1 + 0x18) - *(int *)(arg1 + 0x14)) / 0x2c;
 }

@@ -10,11 +10,11 @@ struct cOwner_006452F0
 {
     uint8_t pad0[0x14];
     cIObject_006452F0 *obj; // +0x14
-    void Tail();
+    void CursorId();
 };
 
 #pragma code_seg(".text$006452F0")
-void cOwner_006452F0::Tail()
+void cOwner_006452F0::CursorId()
 {
     obj->f();
 }

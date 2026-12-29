@@ -63,10 +63,10 @@ struct G1700S_004737E0_004737E0 {
 	char pad_0xad0[0x20]; G1700CS_004737E0_004737E0 lock; char pad_0x28[0x64 - 0x28]; int depth; char pad_0x68[0x6c - 0x68];
 	TM_004737E0 targets;
 	void DoDelayed_0092E8B5_004737E0();
-	bool Send(G1700Msg_004737E0_004737E0 *msg);
+	bool MessageSend(G1700Msg_004737E0_004737E0 *msg);
 };
 #pragma code_seg(".text$004737E0")
-bool G1700S_004737E0_004737E0::Send(G1700Msg_004737E0_004737E0 *msg)
+bool G1700S_004737E0_004737E0::MessageSend(G1700Msg_004737E0_004737E0 *msg)
 {
 	std::vector< G1700ARC_004737E0_004737E0<G1700Tgt_004737E0_004737E0> > v;
 	lock.Lock();

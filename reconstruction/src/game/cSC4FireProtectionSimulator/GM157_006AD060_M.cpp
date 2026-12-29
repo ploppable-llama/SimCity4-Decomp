@@ -29,10 +29,10 @@ struct G157R_006AD060 {
     virtual G157P_006AD060 *R50(); };
 struct G157B_006AD060 {
     char pad_0xad[0x6c]; G157R_006AD060 *r; G157L_006AD060 *l; char pad_0x74[0xa4-0x74]; bool f_a4; char pad_0xad3[3]; unsigned fa8;
-    bool Strike(int a);
+    bool BeginStrike(int a);
 };
 #pragma code_seg(".text$006AD060")
-bool G157B_006AD060::Strike(int a)
+bool G157B_006AD060::BeginStrike(int a)
 {
     if (!f_a4) {
     f_a4 = true;

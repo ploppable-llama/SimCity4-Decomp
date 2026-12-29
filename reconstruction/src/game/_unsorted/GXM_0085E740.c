@@ -242,9 +242,9 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void  FUN_0085e640(uint *param_1, int param_2, int *param_3, undefined1 param_4);
-void __fastcall FUN_0085e740(int *param_1);
-void  FUN_0085e750(undefined4 param_1, undefined4 param_2, undefined4 *param_3, undefined4 *param_4, undefined4 *param_5, int param_6);
+void  RenderSolid_0085E640(uint *param_1, int param_2, int *param_3, undefined1 param_4);
+void __fastcall RenderAlphaGradient_0085E740(int *param_1);
+void  RenderBlt_0085E750(undefined4 param_1, undefined4 param_2, undefined4 *param_3, undefined4 *param_4, undefined4 *param_5, int param_6);
 extern undefined PTR_PTR_00ac26b0;
 uint uint7;
 
@@ -252,7 +252,7 @@ uint uint7;
 
 
 #pragma code_seg(".text$0085E740")
-void __fastcall FUN_0085e740(int *param_1)
+void __fastcall RenderAlphaGradient_0085E740(int *param_1)
 {
                     /* WARNING: Could not recover jumptable at 0x0085e742. Too many branches */
                     /* WARNING: Treating indirect jump as call */

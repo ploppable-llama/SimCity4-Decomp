@@ -5,10 +5,10 @@ struct G114R_Sub_00600410 {
 };
 struct G114R_00600410 {
 	char pad_0xad[0x20]; G114R_Sub_00600410 sub;
-	bool M(int a, int b, char c);
+	bool AddUnknownTokenReplacementMethod(int a, int b, char c);
 };
 #pragma code_seg(".text$00600410")
-bool G114R_00600410::M(int a, int b, char c)
+bool G114R_00600410::AddUnknownTokenReplacementMethod(int a, int b, char c)
 {
 	G114R_S_00600410 s, t;
 	s.a = a;

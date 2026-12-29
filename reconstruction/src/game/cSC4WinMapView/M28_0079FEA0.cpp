@@ -59,7 +59,7 @@ void  FUN_007a6e60(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint 
 void  FUN_007a6ee0(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
 void  FUN_007a6fb0(short *arg1, int arg2, uint *arg3, int arg4, uint arg5, uint arg6);
 void __fastcall FUN_007a7080(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007a70c0(int arg1);
+void __fastcall SetDefaultZoneColorToTrans_007A70C0(int arg1);
 void __fastcall FUN_007a70e0(int arg1, int _edx, uint arg2);
 void __fastcall FUN_007a7120(int arg1, int _edx, uint arg2, uint arg3);
 int FUN_007a7140(...);
@@ -80,7 +80,7 @@ int FUN_00602600(...);
 int FUN_006809e0(...);
 int FUN_0068c270(...);
 int FUN_006b4710(...);
-int FUN_0079dce0(...);
+int QueryInterface_0079DCE0(...);
 int FUN_0079dd40(...);
 int FUN_0079dd50(...);
 int FUN_0079dde0(...);
@@ -110,7 +110,7 @@ int FUN_00910003(...);
 int Shutdown_0099A804(...);
 int FUN_0099af6e(...);
 int FUN_0099b6a5(...);
-int FUN_0099b774(...);
+int QueryInterface_0099B774(...);
 int FUN_0099be1e(...);
 int FUN_009afcfe(...);
 int FUN_009eef04(...);
@@ -199,7 +199,7 @@ void __fastcall FUN_007a66c0(int arg1)
 }
 
 #pragma code_seg(".text$007A70C0")
-void __fastcall FUN_007a70c0(int arg1)
+void __fastcall SetDefaultZoneColorToTrans_007A70C0(int arg1)
 {
   undefined4 *pu1;
   undefined4 *pu2;

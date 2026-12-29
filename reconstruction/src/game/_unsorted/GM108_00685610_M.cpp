@@ -64,10 +64,10 @@ struct G108C_00685610 {
     char pad_0x4[0xf4 - 4];
     int fx, fy;
     void Pre();
-    bool OnDown(int a, int b, int c);
+    bool GZOnMouseDownL(int a, int b, int c);
 };
 #pragma code_seg(".text$00685610")
-bool G108C_00685610::OnDown(int a, int b, int c)
+bool G108C_00685610::GZOnMouseDownL(int a, int b, int c)
 {
     Pre();
     C(&a, &b);

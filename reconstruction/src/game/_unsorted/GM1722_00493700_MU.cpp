@@ -14,7 +14,7 @@ struct HM_0058EFE0_00493700 {
     It_0058EFE0_00493700 end() const { return It_0058EFE0_00493700(0, &ht); }
 };
 struct G103C_00493700_00493700 { char pad_0xad[0xc]; HM_0058EFE0_00493700 m; bool IsOccupantTypeIncluded(unsigned k); };
-struct C_0069E5B0_00493700 { char pad_0xad[0x18]; HM_0058EFE0_00493700 m; bool F(unsigned k); };
+struct C_0069E5B0_00493700 { char pad_0xad[0x18]; HM_0058EFE0_00493700 m; bool IsBuildingExcluded(unsigned k); };
 
 #pragma code_seg(".text$00493700")
 bool G103C_00493700_00493700::IsOccupantTypeIncluded(unsigned k)
@@ -24,7 +24,7 @@ bool G103C_00493700_00493700::IsOccupantTypeIncluded(unsigned k)
 #pragma code_seg()
 
 #pragma code_seg(".text$0069E5B0")
-bool C_0069E5B0_00493700::F(unsigned k)
+bool C_0069E5B0_00493700::IsBuildingExcluded(unsigned k)
 {
     return m.find(k) != m.end();
 }

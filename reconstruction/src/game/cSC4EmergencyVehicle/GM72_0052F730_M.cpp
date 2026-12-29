@@ -4,10 +4,10 @@ struct G72_0052F730 {
 	char pad_0xad[0x94];
 	G72_I_0052F730 *o98;
 	void Base_005096B0();
-	void Upd();
+	void UpdateAttraction();
 };
 #pragma code_seg(".text$0052F730")
-void G72_0052F730::Upd()
+void G72_0052F730::UpdateAttraction()
 {
 	if (!A(0x80) && B() != 0x34) {
 		Base_005096B0();

@@ -1,7 +1,7 @@
 struct G64_00696040_I_00696040 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual unsigned Idx(); };
-struct G64_00696040 { char pad_0xad[0x1c]; G64_00696040_I_00696040 *o; char pad_0x20[0xd0-0x20]; float *arr; float F(); };
+struct G64_00696040 { char pad_0xad[0x1c]; G64_00696040_I_00696040 *o; char pad_0x20[0xd0-0x20]; float *arr; float GetStagePopulationMultiplier(); };
 #pragma code_seg(".text$00696040")
-float G64_00696040::F()
+float G64_00696040::GetStagePopulationMultiplier()
 {
     return arr[o->Idx()];
 }

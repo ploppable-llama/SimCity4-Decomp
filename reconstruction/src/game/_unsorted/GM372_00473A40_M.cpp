@@ -1,7 +1,7 @@
-struct B473A40_00473A40 { bool QI(unsigned id, void **out); };
-struct T473A40_00473A40 { virtual void v0(); virtual void AddRef(); B473A40_00473A40 b; bool QI(unsigned id, void **out); };
+struct B473A40_00473A40 { bool QueryInterface(unsigned id, void **out); };
+struct T473A40_00473A40 { virtual void v0(); virtual void AddRef(); B473A40_00473A40 b; bool QueryInterface(unsigned id, void **out); };
 #pragma code_seg(".text$00473A40")
-bool T473A40_00473A40::QI(unsigned id, void **out)
+bool T473A40_00473A40::QueryInterface(unsigned id, void **out)
 {
     *out = 0;
     if (id == 0xe898ed03) {
@@ -11,6 +11,6 @@ bool T473A40_00473A40::QI(unsigned id, void **out)
             return true;
         }
     }
-    return b.QI(id, out);
+    return b.QueryInterface(id, out);
 }
 #pragma code_seg()

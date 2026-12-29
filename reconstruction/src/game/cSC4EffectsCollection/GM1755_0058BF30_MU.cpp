@@ -10,10 +10,10 @@ struct Vec_0058BF30_0058BF30 { E_0058BF30_0058BF30 *b, *e, *c; void Resize(unsig
 struct S_0058BF30_0058BF30 {
     char pad_0xad[0x64]; Tab_0058BF30_0058BF30 tab; char pad_0x65[0x78 - 0x65]; Vec_0058BF30_0058BF30 vec;
     char pad_0x84[0x10c - 0x84]; Str_0058BF30_0058BF30 str;
-    void F(const char *s, unsigned p3);
+    void AddDecalDescription(const char *s, unsigned p3);
 };
 #pragma code_seg(".text$0058BF30")
-void S_0058BF30_0058BF30::F(const char *s, unsigned p3)
+void S_0058BF30_0058BF30::AddDecalDescription(const char *s, unsigned p3)
 {
     str.Assign(s, s + strlen(s));
     Xform_00586AC0_0058BF30(str.b, str.e, str.b, tolower);

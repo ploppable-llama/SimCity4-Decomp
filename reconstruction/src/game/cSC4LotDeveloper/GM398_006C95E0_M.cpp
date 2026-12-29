@@ -17,10 +17,10 @@ extern Q_006C95E0 *g_B43D0C;
 struct S_006C95E0 {
 	char pad_0xad[0x28];
 	Q_006C95E0 *q;
-	B_006C95E0 *F(unsigned k, float x, float z);
+	B_006C95E0 *GetFoundationByPosition(unsigned k, float x, float z);
 };
 #pragma code_seg(".text$006C95E0")
-B_006C95E0 *S_006C95E0::F(unsigned k, float x, float z)
+B_006C95E0 *S_006C95E0::GetFoundationByPosition(unsigned k, float x, float z)
 {
 	B_006C95E0 *found = 0;
 	L_006C95E0 l; l.h = 0;

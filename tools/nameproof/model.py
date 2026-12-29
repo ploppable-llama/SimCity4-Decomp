@@ -18,6 +18,7 @@ from .sources import same, split
 VERSION = 1                                                    # goes up when a rule or grade changes: figures are not comparable then
 MEASURED = sources.path('names/measured.tsv')
 MIN = 40                                                       # fewer cases: no percentage
+SMALL = 40                                                     # bytes; a larger body in two classes does the same thing in both
 GRADES = ['certain', 'likely', 'estimated', 'open', 'words', 'described', 'doubtful', 'none']
 AVAILABLE = ('certain', 'likely')
 FOR, AGAINST = 7.7, 0.2                                        # how one reader changes the odds (cautious end of the blind test)
@@ -80,6 +81,38 @@ class Model:
         """One body behind several functions: more than one name is right."""
         r = self.d.slots.get(va, ())
         return len({x[2] for x in r}) > 1 or len({x[1] for x in r}) > 1
+
+    def bases(self, table):
+        out = set()
+        while table and table not in out:
+            out.add(table)
+            table = self.d.base.get(table)
+        return out
+
+    def strangers(self, va, name):
+        """The rows of tables that hold this body, of classes that have nothing to do with the class of the name. A class without a name is
+        no stranger when its table is a base or a descendant of a table of the class."""
+        rows, up = self.d.tables.get(va, ()), self.d.above
+        kin = lambda c: c == name[0] or c in up.get(name[0], ()) or name[0] in up.get(c, ())
+        home = [t for t, c, _, _ in rows if kin(c)]
+        roots = set().union(*map(self.bases, home)) if home else set()
+        return [r for r in rows if not kin(r[1]) and r[0] not in roots and not any(h in self.bases(r[0]) for h in home)]
+
+    def users(self, va, name):
+        """[(class, slot, method or '')]: strangers that use this body as another method. The name is right for one user of the body only."""
+        if not name[0] or name[1] in ('~', '='):
+            return []
+        m = name[1].lstrip('_')
+        slots = {s for _, _, s, known in self.d.tables.get(va, ()) if m in known}
+        # where the other method has no known name, only its slot can tell. That says nothing for a body too large to be equal by
+        # accident, or for counting references, which means the same in every class
+        small, count = self.d.size[va][0] <= SMALL, m in ('AddRef', 'Release')
+        return sorted({(c, s, ', '.join(sorted(known))) for _, c, s, known in self.strangers(va, name)
+                       if (m not in known if known else small and slots and s not in slots and not (count and c.startswith('Class_')))})
+
+    def proves_class(self, va, name):
+        """A body that also stands in a table of another named class does not say whose method it is"""
+        return not any(not c.startswith('Class_') for _, c, _, _ in self.strangers(va, name))
 
     def neighbours(self, va, cls):
         """Is a function of this class among the known ones next to it in the executable? None: cannot tell"""
@@ -246,7 +279,9 @@ class Model:
         if b['grade'] in AVAILABLE:
             if self.shared(va) and rest:
                 return 'shared'
-            return 'disputed' if any(c['grade'] == b['grade'] for c in rest) else 'original'
+            if any(c['grade'] == b['grade'] for c in rest):
+                return 'disputed'
+            return 'shared' if self.users(va, b['name']) else 'original'
         if b['grade'] == 'open':
             return 'disputed' if any(c['grade'] == 'open' for c in rest) else 'candidate'
         if b['grade'] == 'doubtful':

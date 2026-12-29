@@ -28,9 +28,9 @@ struct G51_0051BD50 { V16 V16 V4 V4 V4 V1 V1 V1 virtual M51_0051BD50* Get(); };
 struct A51_0051BD50 { virtual void f0_0051BD50(); virtual void f1(); virtual void f2(); };
 extern G51_0051BD50* g_b43cec_0051BD50;
 typedef std::list<A51_0051BD50*, GAl51_0051BD50<A51_0051BD50*> > L51_0051BD50;
-struct C51_0051BD50 { char pad_u1[0xc]; unsigned long key; char pad_0x10[0x44 - 0x10]; L51_0051BD50 list; int cnt; bool HandleRemoveAutomaton(A51_0051BD50* a); };
+struct cSC4AutomataController_0051BD50 { char pad_u1[0xc]; unsigned long key; char pad_0x10[0x44 - 0x10]; L51_0051BD50 list; int cnt; bool HandleRemoveAutomaton(A51_0051BD50* a); };
 #pragma code_seg(".text$0051BD50")
-bool C51_0051BD50::HandleRemoveAutomaton(A51_0051BD50* a)
+bool cSC4AutomataController_0051BD50::HandleRemoveAutomaton(A51_0051BD50* a)
 {
     Info51_0051BD50* p = g_b43cec_0051BD50->Get()->Find(key);
     if (p)

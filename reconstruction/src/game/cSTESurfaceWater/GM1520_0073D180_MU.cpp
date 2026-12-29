@@ -71,7 +71,7 @@ undefined4 *  FUN_0073cf40_0073D180(undefined4 *arg1, undefined4 *arg2, undefine
 void  FUN_0073cfb0_0073D180(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 undefined4 *  FUN_0073d010_0073D180(undefined4 *arg1, int arg2, undefined4 *arg3);
 void __fastcall FUN_0073d180_0073D180(int arg1, int _edx, int *arg2);
-float10_0073D180 __fastcall FUN_0073d200_0073D180(int arg1, int _edx, int arg2);
+float10_0073D180 __fastcall GetWaterDepthAtVertex_0073D200_0073D180(int arg1, int _edx, int arg2);
 int __fastcall FUN_0073d2b0_0073D180(int arg1, int _edx, int arg2);
 uint __fastcall FUN_0073d490_0073D180(int arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_0073d4d0_0073D180(int arg1, int _edx, int arg2);

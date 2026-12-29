@@ -19,10 +19,10 @@ struct G214_C_005D4B90 {
     virtual void a28(); virtual void a29(); virtual void a30(); virtual void a31(); virtual void a32(); virtual void a33(); virtual void a34();
     virtual void M35(int);
     char padq[0xc]; int f10; float f14; char pad_0x18[0x2c-0x18]; float f2c, f30, f34; char pad_0x38[0x50-0x38]; G214_L_005D4B90 *l50;
-    bool F();
+    bool SimulationBegin();
 };
 #pragma code_seg(".text$005D4B90")
-bool G214_C_005D4B90::F()
+bool G214_C_005D4B90::SimulationBegin()
 {
     if (*(char*)((char*)this + 8) == 0) M35(0);
     int t;

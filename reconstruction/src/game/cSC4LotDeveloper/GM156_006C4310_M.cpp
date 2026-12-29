@@ -11,10 +11,10 @@ struct G156_B_006C4310 {
     char pad_0xad[0x3c];
     G156_A_006C4310 *obj;
     int stride;
-    float F(int x, int y, bool flag);
+    float GetTerrainAltitudeByVertex(int x, int y, bool flag);
 };
 #pragma code_seg(".text$006C4310")
-float G156_B_006C4310::F(int x, int y, bool flag)
+float G156_B_006C4310::GetTerrainAltitudeByVertex(int x, int y, bool flag)
 {
     int i = stride * y + x;
     float v = obj->V12(i);

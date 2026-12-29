@@ -188,7 +188,8 @@ def scan(exe, sizes):
 # ---------------------------------------------------------------- everything together
 
 class Data:
-    """claims {function: [claim]}, slots {function: [row]}, args {name: {bytes}}, pops, callers, ours {function: [(name, file)]} ..."""
+    """claims {function: [claim]}, slots {function: [row]}, tables {function: [(table, class, slot, {methods known for this slot})]},
+    base {table: table of the base class}, args {name: {bytes}}, pops, callers, ours {function: [(name, file)]} ..."""
 
 
 def ancestors():
@@ -224,6 +225,7 @@ def was(row):
 def build(exe_file):
     d = Data()
     d.claims, d.slots, d.args, seen = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(set), set()
+    d.tables, d.base = collections.defaultdict(list), {}
     d.size = {r['va']: (int(r['size'] or 0), r['region']) for r in table('work/fndb.tsv')}
     d.above = ancestors()
 
@@ -241,6 +243,7 @@ def build(exe_file):
     for r in table('work/gx/classtables/fnslots.tsv'):
         va, cls, where = r['function'], r['class'], 'table %s slot %s' % (r['vftable'], r['slot'])
         d.slots[va].append((r['vftable'], int(r['slot']), cls, r['method']))
+        d.tables[va].append((r['vftable'], cls.split('::')[-1], int(r['slot']), {split(re.sub(r'_\d+$', '', n))[1].lstrip('_') for n in (r['mac_name'], r['method']) if n}))
         old = was(r)
         mac = old if old and not re.match(r'cI[A-Z]', old) else r['mac_name']
         if mac:
@@ -256,7 +259,11 @@ def build(exe_file):
     for r in table('work/gx/winmac.tsv'):
         claim(r['win_va'], 'W', re.sub(r'\d+$', '', r['method']), r['mac_name'], 'Mac %s' % r['mac_va'])
     d.pure = collections.defaultdict(set)                      # (interface, slot) -> Mac names of the pure virtual
-    cls = {r['va']: r['class'] for r in table('work/gx/classtables/vtables.tsv')}
+    cls = {}
+    for r in table('work/gx/classtables/vtables.tsv'):
+        cls[r['va']] = r['class']
+        if r['base_vftable']:
+            d.base[r['va']] = r['base_vftable']
     for r in table('work/gx/classtables/pureslots.tsv'):
         if r['mac_name']:
             d.args[split(r['mac_name'])].add(stack(vnames.split_signature(r['mac_name'])[2]))
@@ -276,7 +283,7 @@ def build(exe_file):
             claim(va, 'X', 'text', '::'.join(SELF.match(s).groups()), '"%s"' % s.strip()[:70])
         for name, va, where in lua:
             claim(va, 'L', 'lua', name, 'at ' + where)
-    for k in ('claims', 'slots', 'args', 'pure', 'places'):
+    for k in ('claims', 'slots', 'args', 'pure', 'places', 'tables'):
         setattr(d, k, dict(getattr(d, k)))
     return d
 

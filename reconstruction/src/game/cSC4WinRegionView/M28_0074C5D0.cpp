@@ -19,18 +19,18 @@ undefined1  FUN_0074bde0(uint arg1, undefined4 arg2, int *arg3);
 int FUN_0074bfb0(...);
 int FUN_0074c050(...);
 int FUN_0074c380(...);
-float10  FUN_0074c5c0();
-int __fastcall FUN_0074c5d0(int arg1, int _edx, int arg2, int arg3);
-void __fastcall FUN_0074c5e0(int arg1, int _edx, uint arg2, uint *arg3, uint *arg4);
+float10  CellWidth_0074C5C0();
+int __fastcall GetVertIndex_0074C5D0(int arg1, int _edx, int arg2, int arg3);
+void __fastcall GetVertex_0074C5E0(int arg1, int _edx, uint arg2, uint *arg3, uint *arg4);
 undefined4 __fastcall FUN_0074c610(int arg1, int _edx, float arg2, float arg3);
-int FUN_0074c660(...);
-float10 __fastcall FUN_0074c670(int arg1);
-float10 __fastcall FUN_0074c680(int arg1);
-float10  FUN_0074c690();
-float10  FUN_0074c6a0();
+int GetDefaultTerrainRaiseLowerAmount_0074C660(...);
+float10 __fastcall MinHeight_0074C670(int arg1);
+float10 __fastcall MaxHeight_0074C680(int arg1);
+float10  MinAllowedHeight_0074C690();
+float10  MaxAllowedHeight_0074C6A0();
 int __fastcall FUN_0074c6b0(int arg1);
 undefined4 __fastcall FUN_0074c6e0(int arg1);
-undefined1 __fastcall FUN_0074c6f0(int arg1);
+undefined1 __fastcall IsAccumulatingTextureUpdates_0074C6F0(int arg1);
 void  FUN_0074c700();
 void  FUN_0074c710();
 void  FUN_0074c720();
@@ -205,10 +205,10 @@ void __fastcall FUN_0074ad20(int arg1, int _edx, uint arg2, int arg3, ushort arg
 void __fastcall FUN_0074b000(int arg1, int _edx, uint arg2, int arg3, int arg4, int arg5, int arg6, float arg7, int *arg8);
 int * __fastcall FUN_0074b3e0(int *arg1, int _edx, int *arg2);
 undefined1  FUN_0074bde0(uint arg1, undefined4 arg2, int *arg3);
-float10  FUN_0074c5c0();
+float10  CellWidth_0074C5C0();
 undefined4 __fastcall FUN_0074c610(int arg1, int _edx, float arg2, float arg3);
-float10  FUN_0074c690();
-float10  FUN_0074c6a0();
+float10  MinAllowedHeight_0074C690();
+float10  MaxAllowedHeight_0074C6A0();
 int __fastcall FUN_0074c6b0(int arg1);
 void  FUN_0074c700();
 void  FUN_0074c710();
@@ -230,13 +230,13 @@ void __fastcall FUN_00750960(int arg1, int _edx, float *arg2, uint arg3);
 undefined4 * __fastcall FUN_00750bc0(int arg1, int _edx, uint *arg2);
 
 #pragma code_seg(".text$0074C5D0")
-int __fastcall FUN_0074c5d0(int arg1, int _edx, int arg2, int arg3)
+int __fastcall GetVertIndex_0074C5D0(int arg1, int _edx, int arg2, int arg3)
 {
   return *(int *)(arg1 + 0x38) * arg3 + arg2;
 }
 
 #pragma code_seg(".text$0074C5E0")
-void __fastcall FUN_0074c5e0(int arg1, int _edx, uint arg2, uint *arg3, uint *arg4)
+void __fastcall GetVertex_0074C5E0(int arg1, int _edx, uint arg2, uint *arg3, uint *arg4)
 {
   *arg4 = arg2 / *(uint *)(arg1 + 0x38);
   *arg3 = arg2 % *(uint *)(arg1 + 0x38);
@@ -244,13 +244,13 @@ void __fastcall FUN_0074c5e0(int arg1, int _edx, uint arg2, uint *arg3, uint *ar
 }
 
 #pragma code_seg(".text$0074C670")
-float10 __fastcall FUN_0074c670(int arg1)
+float10 __fastcall MinHeight_0074C670(int arg1)
 {
   return (float10)*(float *)(arg1 + 0x70);
 }
 
 #pragma code_seg(".text$0074C680")
-float10 __fastcall FUN_0074c680(int arg1)
+float10 __fastcall MaxHeight_0074C680(int arg1)
 {
   return (float10)*(float *)(arg1 + 0x74);
 }
@@ -262,7 +262,7 @@ undefined4 __fastcall FUN_0074c6e0(int arg1)
 }
 
 #pragma code_seg(".text$0074C6F0")
-undefined1 __fastcall FUN_0074c6f0(int arg1)
+undefined1 __fastcall IsAccumulatingTextureUpdates_0074C6F0(int arg1)
 {
   return *(undefined1 *)(arg1 + 0xc0);
 }

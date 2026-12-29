@@ -35,12 +35,12 @@ Win* __cdecl FUN_005f9390(unsigned*, void*, int);
 void* __cdecl FUN_005e55e0(unsigned);
 extern char FUN_007b2340[];
 #pragma code_seg(".text$007B59B0")
-struct TS_007B59B0 {
+struct cSC4WinRegionView_007B59B0 {
     V16 virtual void f16(Win*); V64 V4 V1 V1 virtual int f87();
     void FUN_007b4b80(Sign*, Cell2***);
     void UpdateSignpost(Sign* sp);
 };
-void TS_007B59B0::UpdateSignpost(Sign* sp)
+void cSC4WinRegionView_007B59B0::UpdateSignpost(Sign* sp)
 {
     if (sp->wnd) {
         f16(sp->wnd);

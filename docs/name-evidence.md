@@ -73,14 +73,32 @@ Rarer situations have a grade with a stated reason instead of a rate (`NOTE` in 
 - The reader test was small (40 functions, wrong names picked at random), and all readers were models.
 - "Our source uses it" compares the method, not the class.
 
+## One body, several functions
+
+The linker kept one copy of functions with equal machine code, so one body can stand in the tables of unrelated classes. When it does so under another method
+name, the original name is **right for one user of this body only**. The state is then `shared`: `show` lists the other users, and the name still counts as
+available, but nothing is renamed because of it unless the owner decides so.
+
+- Where the other method has no known name, its slot decides: classes of one family hold a function in the same slot (1,248 of 1,284 pairs of bodies over
+  16 bytes). This is not applied to bodies over 40 bytes, which do the same job in both classes, or to `AddRef` and `Release` in classes without a name.
+- A class without a name is not counted when its table is a base or a descendant of a table of the named class.
+- A body that stands in tables of two named, unrelated classes under the same method name proves the method, but not the class.
+
+## Forwarding functions
+
+About 2,200 functions only pass a call on to the real method. The compiler made them, nobody wrote them, so they have no name of their own. Our tools
+`mkthunks.py` and `mkvtd.py` write them as templates; they keep the tool's names and are counted apart, not as generated names to be replaced.
+
 ## A choice is never final
 
-Choosing a name closes nothing: `show` keeps listing every candidate, for and against, and the earlier choices. Two files, which only grow, hold what was known then:
+Choosing a name closes nothing: `show` keeps listing every candidate, for and against, and the earlier choices. Three files, which only grow, hold what was known then:
 
 - `names/chosen.tsv`: one line per rename (date, function, old and new name, best original name, situation, grade, rate, evidence version). The last line of a function counts.
+- `names/classes.tsv`: one line per class of our source that got the name of an original class (its functions, old and new name, grade). The class is as sure as the
+  method that proves it. An empty original class means that an earlier claim was taken back. A suffix such as `cFoo_00401000` marks a private copy next to other definitions of the same class.
 - `names/in_use.tsv`: functions that had the original name without a rename, when that was first seen (`update` adds them).
 
-`recheck` compares both with today's evidence and lists a function when another name is now best, ours is no longer good enough, it is now disputed, or our
+`recheck` compares all three with today's evidence and lists a function when another name is now best, ours is no longer good enough, it is now disputed, or our
 source no longer has the recorded name. It never renames, and exits with 1 when it lists something. After a rename run `choose --since <git revision>`;
 `choose <symbol>` records that you looked again and the name stays, which takes it off the list until the evidence changes again.
 

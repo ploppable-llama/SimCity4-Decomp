@@ -106,7 +106,7 @@ void  FUN_0046fe80(undefined4 *arg1, int arg2, undefined4 *arg3);
 void  FUN_0046fec0(int arg1, int arg2, undefined4 *arg3);
 void __fastcall FUN_0046ffc0(float *arg1, int _edx, float *arg2);
 int * __fastcall FUN_00470010(int *arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
-bool __fastcall FUN_00470130(int arg1, int _edx, int *arg2);
+bool __fastcall Write_00470130(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00470250(int arg1, int _edx, char arg2);
 undefined1 *  FUN_004702b0(undefined1 *arg1, undefined1 *arg2, undefined1 *arg3);
 void  FUN_00470330(char *arg1, char *arg2, int arg3);
@@ -193,7 +193,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct Occ470130 { char Write(int*); };
 int __cdecl Shl470130(int*, unsigned char);
 #pragma code_seg(".text$00470130")
-bool __fastcall FUN_00470130(int arg1, int _edx, int *arg2)
+bool __fastcall Write_00470130(int arg1, int _edx, int *arg2)
 {
 
   int i1;

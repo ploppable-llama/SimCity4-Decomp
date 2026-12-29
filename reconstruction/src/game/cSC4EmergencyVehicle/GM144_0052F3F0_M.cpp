@@ -14,7 +14,7 @@ struct G144M_0052F3F0 {
 };
 extern G144M_0052F3F0 *DAT_00b43cb8;
 extern unsigned char DAT_00b21cc0;
-struct G144_0052F3F0 {
+struct cSC4EmergencyVehicle_0052F3F0 {
   virtual void s0();
   virtual void s1();
   virtual void s2();
@@ -169,7 +169,7 @@ struct G144_0052F3F0 {
     bool DoAnimationTick(int a, int b);
 };
 #pragma code_seg(".text$0052F3F0")
-bool G144_0052F3F0::DoAnimationTick(int a, int b)
+bool cSC4EmergencyVehicle_0052F3F0::DoAnimationTick(int a, int b)
 {
     bool r = Base(a, b);
     if (Q1(0x80)) {

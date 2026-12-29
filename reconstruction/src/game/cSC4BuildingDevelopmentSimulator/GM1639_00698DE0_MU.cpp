@@ -22,11 +22,11 @@ struct L12Sim_00698DE0 {
     V4 V1 V1 virtual bool Valid(char id);
     char pad_0x4[0x6c - 4]; L12Terr_00698DE0* m6c;
     unsigned char Load(L12Bldg_00698DE0* b, int id);
-    L12Bldg_00698DE0* Create(int id, L12V3_00698DE0* pos, int rot);
+    L12Bldg_00698DE0* AddNewBuildingOccupant(int id, L12V3_00698DE0* pos, int rot);
 };
 template <class T> inline T *W_addr_00698DE0(T &r) { return &r; }
 #pragma code_seg(".text$00698DE0")
-L12Bldg_00698DE0* L12Sim_00698DE0::Create(int id, L12V3_00698DE0* pos, int rot)
+L12Bldg_00698DE0* L12Sim_00698DE0::AddNewBuildingOccupant(int id, L12V3_00698DE0* pos, int rot)
 {
     L12V3_00698DE0 a;
     L12V3_00698DE0 *a_3060;

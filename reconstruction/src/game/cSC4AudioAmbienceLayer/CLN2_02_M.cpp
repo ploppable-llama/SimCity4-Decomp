@@ -113,10 +113,10 @@ bool G109C_004E2E10_004E2E80_006138B0::F_004E2E80(G109O_004E2E10_004E2E80_006138
 
 struct G52_004F7B70_004E4A70_006138B0 {
     virtual void a0_004E4A70(); virtual void AddRef_004E4A70();
-    bool QI_004E4A70(unsigned id_004E4A70, void **out_004E4A70);
+    bool QueryInterface(unsigned id_004E4A70, void **out_004E4A70);
 };
 #pragma code_seg(".text$004E4A70")
-bool G52_004F7B70_004E4A70_006138B0::QI_004E4A70(unsigned id_004E4A70, void **out_004E4A70)
+bool G52_004F7B70_004E4A70_006138B0::QueryInterface(unsigned id_004E4A70, void **out_004E4A70)
 {
     if (id_004E4A70 == 1) goto yes_004E4A70;
     if (id_004E4A70 == 0x4a2835fe) {

@@ -13,7 +13,7 @@ struct It_005916C0_005916C0 {
 };
 char *__cdecl Lower_00586AC0_005916C0(char *f, char *l, char *o, int (__cdecl *fn)(int));
 int __cdecl Tolower_009F0543_005916C0(int);
-struct C_005916C0_005916C0 {
+struct cSC4EffectsManager_005916C0 {
     char pad_u1[0x98];
     Sub_005916C0_005916C0 sub;
     char pad_u2[0x1a0 - 0x98 - 1];
@@ -21,7 +21,7 @@ struct C_005916C0_005916C0 {
     char HasVisualEffect(const char *s);
 };
 #pragma code_seg(".text$005916C0")
-char C_005916C0_005916C0::HasVisualEffect(const char *s)
+char cSC4EffectsManager_005916C0::HasVisualEffect(const char *s)
 {
     if (s != 0 && *s != 0)
     {

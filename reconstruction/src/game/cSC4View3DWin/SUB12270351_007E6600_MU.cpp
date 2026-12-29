@@ -25,7 +25,7 @@ public:
 class cKeyHandlerList_007E6600
 {
 public:
-	bool OnChar(int character);
+	bool GZOnCharacter(int character);
 
 	char pad_0x00[0x128];
 	std::vector<cIKeyHandler_007E6600 *> handlers;        // +0x128
@@ -33,7 +33,7 @@ public:
 };
 
 #pragma code_seg(".text$007E6600")
-bool cKeyHandlerList_007E6600::OnChar(int character)
+bool cKeyHandlerList_007E6600::GZOnCharacter(int character)
 {
 	int i;
 	for (i = handlers.size() - 1; i >= 0 && (unsigned int)i < handlers.size(); --i)

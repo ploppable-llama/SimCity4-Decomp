@@ -9,10 +9,10 @@ struct G226_Ter741420_00741420 {
     int width;
     char pad_0x3c[0x6c - 0x3c];
     G226_Cell741420_00741420* cells;
-    float F_00741420(float x, float y);
+    float GetAltitudeAtNearestGrid(float x, float y);
 };
 #pragma code_seg(".text$00741420")
-float G226_Ter741420_00741420::F_00741420(float x, float y)
+float G226_Ter741420_00741420::GetAltitudeAtNearestGrid(float x, float y)
 {
     if (!v11(x, y))
         return DAT_00a81054;

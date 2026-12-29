@@ -18,12 +18,12 @@ struct G696Oj_006A8420 { V1 V1 virtual void Release(); V4 virtual G696Ph_006A842
 struct G696V_006A8420 { unsigned id; float x; float y; };
 typedef std::list<G696V_006A8420> G696List_006A8420;
 extern std::map<unsigned, G696List_006A8420> DAT_00b49008_006A8420;
-struct G696Dm_006A8420 {
+struct cSC4DemandSimulator_006A8420 {
     char pad_u1[0x50]; std::map<unsigned, int> m50;
     void AddToAgentEffectMap(unsigned key, G696Oj_006A8420 *obj);
 };
 #pragma code_seg(".text$006A8420")
-void G696Dm_006A8420::AddToAgentEffectMap(unsigned key, G696Oj_006A8420 *obj)
+void cSC4DemandSimulator_006A8420::AddToAgentEffectMap(unsigned key, G696Oj_006A8420 *obj)
 {
     if (DAT_00b43ca8_006A8420->fc(obj, 0xa52160f5, &obj, 0, 0)) {
         G696List_006A8420 lst;

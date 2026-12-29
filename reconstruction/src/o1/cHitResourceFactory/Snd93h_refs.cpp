@@ -23,7 +23,7 @@ class cAdRef : public cAdRefB
 {
 public:
 	unsigned int Forward3(int a, int b, int c);   // 0x0093FEEB
-	unsigned int DecSlot7();                       // 0x0093FF38
+	unsigned int Release();                       // 0x0093FF38
 	unsigned int DecSlot5();                       // 0x0093FFD4
 	int32_t refCount;                              // +4
 };
@@ -35,7 +35,7 @@ unsigned int cAdRef::Forward3(int a, int b, int c)
 }
 
 #pragma code_seg(".text$0093FF38")
-unsigned int cAdRef::DecSlot7()
+unsigned int cAdRef::Release()
 {
 	if (--refCount != 0)
 	{

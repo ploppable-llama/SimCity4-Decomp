@@ -15,10 +15,10 @@ struct C7 {
     V4 V4 virtual void Apply(O7*, X7*, char, int, int);
     V4 V1 V1 virtual void A61(O7*); virtual void A62(O7*);
     char UpdateAlt(O7*);
-    char F(O7* o, int mode);
+    char UpdateLotElements(O7* o, int mode);
 };
 #pragma code_seg(".text$006CC880")
-char C7::F(O7* o, int mode)
+char C7::UpdateLotElements(O7* o, int mode)
 {
     if (o->Count() >= 2)
     {

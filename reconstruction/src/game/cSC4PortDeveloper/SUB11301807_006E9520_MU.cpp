@@ -38,13 +38,13 @@ struct cSC4PortDeveloper_00ab2790_VT_006E9520 {        // vtable 00ab2790, 19 sl
 #define V16 V4 V4 V4 V4
 struct Lot6E_006E9520 { V16 V4 V1 virtual void f21(int *, int *); };
 struct It6E_006E9520 { char pad_0xad[0x14]; float f14; Lot6E_006E9520 *GetLot(); };
-struct T6E_006E9520 {
+struct cSC4PortDeveloper_006E9520 {
     char pad_0xad[0x44];
     std::list<It6E_006E9520 *> l;
     bool GetLeastEfficientPort(float *out, int *p);
 };
 #pragma code_seg(".text$006E9520")
-bool T6E_006E9520::GetLeastEfficientPort(float *out, int *p)
+bool cSC4PortDeveloper_006E9520::GetLeastEfficientPort(float *out, int *p)
 {
     bool r = false;
     if (l.begin() != l.end())

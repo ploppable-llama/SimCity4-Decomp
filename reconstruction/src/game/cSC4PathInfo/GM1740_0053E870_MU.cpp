@@ -90,9 +90,9 @@ struct cISC4PathInfo_VT_0053E870_0053E870 {        // interface of cSC4PathInfo,
 // ---- end generated types ----
 #include <hash_set>
 #include <vector>
-struct G991_PI_0053E870_0053E870 { char pad_0xad[0x1c]; std::hash_set<unsigned long> set; unsigned GetPathsToExitEdge(unsigned, char, std::vector<unsigned long>&); };
+struct G991_PI_0053E870_0053E870 { char pad_0xad[0x1c]; std::hash_set<unsigned long> set; unsigned GetPathsFromEntryEdge(unsigned, char, std::vector<unsigned long>&); };
 #pragma code_seg(".text$0053E870")
-unsigned G991_PI_0053E870_0053E870::GetPathsToExitEdge(unsigned edge, char v, std::vector<unsigned long>& out)
+unsigned G991_PI_0053E870_0053E870::GetPathsFromEntryEdge(unsigned edge, char v, std::vector<unsigned long>& out)
 {
     int count = 0;
     out.clear();

@@ -4,10 +4,10 @@ extern G129_Node_0048A2D0** DAT_00b216d0;
 struct G129_Cls_0048A2D0 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual bool v6(int a, int b);
-    bool F(unsigned key);
+    bool RemoveLotConfiguration(unsigned key);
 };
 #pragma code_seg(".text$0048A2D0")
-bool G129_Cls_0048A2D0::F(unsigned key)
+bool G129_Cls_0048A2D0::RemoveLotConfiguration(unsigned key)
 {
     unsigned n = DAT_00b216d0 - DAT_00b216cc;
     G129_Node_0048A2D0* p = DAT_00b216cc[key % n];

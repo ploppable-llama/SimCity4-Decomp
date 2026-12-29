@@ -170,10 +170,10 @@ struct G1017l_Veh {
     V16 V4 V4 V4 V1 V1 V1 virtual bool HasFlag(int f);
     char pad_0x4[0x2c8 - 4]; unsigned char f2c8; char pad_u1[3]; int f2cc;
     G1017l_RS* BaseText();
-    G1017l_RS* GetText();
+    G1017l_RS* GetDebugExtraText();
 };
 #pragma code_seg(".text$00532290")
-G1017l_RS* G1017l_Veh::GetText()
+G1017l_RS* G1017l_Veh::GetDebugExtraText()
 {
     static G1017l_RS s;
     G1017l_RS* r = BaseText();

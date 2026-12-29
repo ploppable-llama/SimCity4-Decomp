@@ -6,10 +6,10 @@ struct G126H_0069E9F0 { G126R_0069E9F0 *Find_0069e720(unsigned *key); };
 struct G126T_0069E9F0 {
   char pad[0x2c];
   G126H_0069E9F0 hdr;
-  void Fn_0069E9F0(unsigned key, G126Src_0069E9F0 *src);
+  void UpdateConditionalBuildingStatus(unsigned key, G126Src_0069E9F0 *src);
 };
 #pragma code_seg(".text$0069E9F0")
-void G126T_0069E9F0::Fn_0069E9F0(unsigned key, G126Src_0069E9F0 *src)
+void G126T_0069E9F0::UpdateConditionalBuildingStatus(unsigned key, G126Src_0069E9F0 *src)
 {
     G126R_0069E9F0 *r = hdr.Find_0069e720(&key);
     r->a = src->a;

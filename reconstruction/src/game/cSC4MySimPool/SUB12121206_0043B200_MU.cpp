@@ -19,10 +19,10 @@ bool __cdecl PathExists_0043B200(const cRZString* s);
 struct cPathHolder_0043B200 {
     char pad_0xad[0x18];
     cRZString path;
-    bool Check();
+    bool FindTheSimsInstallation();
 };
 #pragma code_seg(".text$0043B200")
-bool cPathHolder_0043B200::Check()
+bool cPathHolder_0043B200::FindTheSimsInstallation()
 {
     if (!StrEqual_0043B200(&g_strA_0043B200, &path) && !StrEqual_0043B200(&g_strB_0043B200, &path))
         return false;

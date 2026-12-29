@@ -28,10 +28,10 @@ struct Veh9B0_005329B0 {
   IUnk9B0_005329B0* obj;
   void BaseSet_005329B0(V3_9B0_005329B0*, IUnk9B0_005329B0*);
   void AppendRoute_005329B0(u32_005329B0, u32_005329B0, V3_9B0_005329B0*);
-  void F(V3_9B0_005329B0* p, IUnk9B0_005329B0* o);
+  void HandleDispatched(V3_9B0_005329B0* p, IUnk9B0_005329B0* o);
 };
 #pragma code_seg(".text$005329B0")
-void Veh9B0_005329B0::F(V3_9B0_005329B0* p, IUnk9B0_005329B0* o)
+void Veh9B0_005329B0::HandleDispatched(V3_9B0_005329B0* p, IUnk9B0_005329B0* o)
 {
     BaseSet_005329B0(p, o);
     pos = *p;

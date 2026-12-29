@@ -55,7 +55,7 @@ int FUN_0067cbc0_0067CD50(...);
 int FUN_0067cc50_0067CD50(...);
 void __fastcall CompactProperties_0067CD50(int arg1);
 int FUN_0067d7d0_0067CD50(...);
-undefined4  FUN_0067d820_0067CD50(int arg1, undefined4 arg2, undefined4 *arg3);
+undefined4  CreateInstance_0067D820_0067CD50(int arg1, undefined4 arg2, undefined4 *arg3);
 int FUN_0067d880_0067CD50(...);
 undefined4  FUN_0067d8d0_0067CD50(int arg1, undefined4 arg2, undefined4 *arg3);
 int FUN_0067d940_0067CD50(...);
@@ -76,9 +76,9 @@ undefined4  FUN_00680890_0067CD50();
 int FUN_006808a0_0067CD50(...);
 uint __fastcall FUN_006808d0_0067CD50(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_00680920_0067CD50(int arg1);
-void __fastcall FUN_00680930_0067CD50(int arg1, int _edx, int arg2);
+void __fastcall SetParser_00680930_0067CD50(int arg1, int _edx, int arg2);
 void __fastcall FUN_00680990_0067CD50(int *arg1);
-int __fastcall FUN_006809c0_0067CD50(int arg1);
+int __fastcall NumInputFiles_006809C0_0067CD50(int arg1);
 void __fastcall FUN_006809e0_0067CD50(int *arg1);
 void __fastcall FUN_00680a30_0067CD50(int arg1, int _edx, int arg2);
 void  FUN_00680a50_0067CD50(int *arg1, int arg2, int arg3, char *arg4, char *arg5);
@@ -110,10 +110,10 @@ int FUN_005fea70_0067CD50(...);
 int FUN_005ff0c0_0067CD50(...);
 int FUN_005ff100_0067CD50(...);
 int FUN_005ff150_0067CD50(...);
-int FUN_005ff160(...);
+int CompactProperties_005FF160(...);
 int RemoveAllProperties_005FF3C0_0067CD50(...);
 int FUN_005ff5d0_0067CD50(...);
-int FUN_005ff6d0_0067CD50(...);
+int AddProperty_005FF6D0_0067CD50(...);
 int FUN_00608ec0_0067CD50(...);
 int FUN_006706d0_0067CD50(...);
 int FUN_006763a0_0067CD50(...);
@@ -250,7 +250,7 @@ struct PV67_0067CD50 {
         sw67_0067CD50(c, x.c);
     }
 };
-struct PH67_0067CD50 { void FUN_005ff160(); };
+struct PH67_0067CD50 { void CompactProperties_005FF160(); };
 struct O67_0067CD50 {
     virtual void v0_0067CD50(); virtual void v1_0067CD50(); virtual void v2_0067CD50(); virtual void v3(); virtual void v4();
     virtual void v5_0067CD50(); virtual void v6_0067CD50(); virtual void v7_0067CD50(); virtual void v8_0067CD50(); virtual void v9_0067CD50();
@@ -260,7 +260,7 @@ struct X67_0067CD50 { char pad_0xad[0x1c]; PH67_0067CD50 ph; char pad_0xad2[0x13
 #pragma code_seg(".text$0067CD50")
 void X67_0067CD50::CompactProperties()
 {
-    ph.FUN_005ff160();
+    ph.CompactProperties_005FF160();
     if (v.size() != v.capacity())
     {
         PV67_0067CD50(v).swap(v);

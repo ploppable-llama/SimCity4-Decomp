@@ -11,7 +11,7 @@ undefined2 * __fastcall FUN_00713f30(undefined2 *arg1, int _edx, undefined2 *arg
 undefined2 * __fastcall FUN_00713f90(undefined2 *arg1, int _edx, undefined2 *arg2);
 int  FUN_00714000(int arg1, int arg2, int arg3);
 int  FUN_00714070(int arg1, int arg2, int arg3);
-void __fastcall FUN_007143b0(int arg1, int _edx, uint arg2, int *arg3);
+void __fastcall GetOccupantCountForAllSubnetworks_007143B0(int arg1, int _edx, uint arg2, int *arg3);
 int FUN_00714460(...);
 ushort * __fastcall FUN_00714560(int *arg1, int _edx, ushort *arg2);
 void  FUN_007145e0(int *arg1, int *arg2);
@@ -56,13 +56,13 @@ int FUN_0071e0e0(...);
 int FUN_0071e1b0(...);
 int FUN_0071f7c0(...);
 undefined4  GetSimulatorType_0071FFA0();
-float10 __fastcall FUN_0071ffb0(int arg1);
-float10 __fastcall FUN_0071ffc0(int arg1);
-float10 __fastcall FUN_0071ffd0(int arg1);
+float10 __fastcall GetTripScale_0071FFB0(int arg1);
+float10 __fastcall GetTripScaleForDisplay_0071FFC0(int arg1);
+float10 __fastcall GetLastMonthlyIncome_0071FFD0(int arg1);
 float10 __fastcall GetFreightScalingFactor_0071FFE0(int arg1);
-undefined4 __fastcall FUN_0071fff0(int arg1, int _edx, int arg2);
-int __fastcall FUN_00720000(int arg1);
-undefined4 __fastcall FUN_00720010(int arg1);
+undefined4 __fastcall GetFerryTerminalCount_0071FFF0(int arg1, int _edx, int arg2);
+int __fastcall GetTrafficStats_00720000(int arg1);
+undefined4 __fastcall GetDesiredLotInsertionPoint_00720010(int arg1);
 int FUN_00411870(...);
 int FUN_00413e60(...);
 int FUN_00426a60(...);
@@ -141,7 +141,7 @@ undefined2 * __fastcall FUN_00713f30(undefined2 *arg1, int _edx, undefined2 *arg
 undefined2 * __fastcall FUN_00713f90(undefined2 *arg1, int _edx, undefined2 *arg2);
 int  FUN_00714000(int arg1, int arg2, int arg3);
 int  FUN_00714070(int arg1, int arg2, int arg3);
-void __fastcall FUN_007143b0(int arg1, int _edx, uint arg2, int *arg3);
+void __fastcall GetOccupantCountForAllSubnetworks_007143B0(int arg1, int _edx, uint arg2, int *arg3);
 ushort * __fastcall FUN_00714560(int *arg1, int _edx, ushort *arg2);
 void  FUN_007145e0(int *arg1, int *arg2);
 void __fastcall FUN_00714630(int arg1, int _edx, undefined4 *arg2);
@@ -169,19 +169,19 @@ undefined4  GetSimulatorType_0071FFA0()
 }
 
 #pragma code_seg(".text$0071FFB0")
-float10 __fastcall FUN_0071ffb0(int arg1)
+float10 __fastcall GetTripScale_0071FFB0(int arg1)
 {
   return (float10)*(float *)(arg1 + 0xc54);
 }
 
 #pragma code_seg(".text$0071FFC0")
-float10 __fastcall FUN_0071ffc0(int arg1)
+float10 __fastcall GetTripScaleForDisplay_0071FFC0(int arg1)
 {
   return (float10)*(float *)(arg1 + 0xcfc);
 }
 
 #pragma code_seg(".text$0071FFD0")
-float10 __fastcall FUN_0071ffd0(int arg1)
+float10 __fastcall GetLastMonthlyIncome_0071FFD0(int arg1)
 {
   return (float10)*(float *)(arg1 + 0x788);
 }
@@ -193,19 +193,19 @@ float10 __fastcall GetFreightScalingFactor_0071FFE0(int arg1)
 }
 
 #pragma code_seg(".text$0071FFF0")
-undefined4 __fastcall FUN_0071fff0(int arg1, int _edx, int arg2)
+undefined4 __fastcall GetFerryTerminalCount_0071FFF0(int arg1, int _edx, int arg2)
 {
   return *(undefined4 *)(arg1 + 0x128 + arg2 * 4);
 }
 
 #pragma code_seg(".text$00720000")
-int __fastcall FUN_00720000(int arg1)
+int __fastcall GetTrafficStats_00720000(int arg1)
 {
   return arg1 + 0x1e4;
 }
 
 #pragma code_seg(".text$00720010")
-undefined4 __fastcall FUN_00720010(int arg1)
+undefined4 __fastcall GetDesiredLotInsertionPoint_00720010(int arg1)
 {
   if (*(int *)(arg1 + 0x814) == 1) {
     return *(undefined4 *)(arg1 + 0x904);

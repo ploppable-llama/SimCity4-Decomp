@@ -10,13 +10,13 @@ struct U_006B2620 { V1(u0) V1(u1) virtual void Release(); };
 struct Nd_006B2620 { Nd_006B2620 *next, *prev; U_006B2620 *val; };
 struct L_006B2620 { Nd_006B2620 *h; void Dtor_00413e60(); };
 struct Q_006B2620 { V16(qa) V16(qb) V4(qc) V1(qd) virtual bool Find(L_006B2620 *l, int a, int b, unsigned id, int n); };
-struct Fl_006B2620 {
+struct cSC4FloraSimulator_006B2620 {
     V16(fa) V1(fb) V1(fc) V1(fd) virtual bool Rem(U_006B2620 *u, int z);
     int p4, p8, pc, p10; Q_006B2620 *q;
     bool DemolishFloraInBoundingBox(int a, int b, int c);
 };
 #pragma code_seg(".text$006B2620")
-bool Fl_006B2620::DemolishFloraInBoundingBox(int a, int b, int c)
+bool cSC4FloraSimulator_006B2620::DemolishFloraInBoundingBox(int a, int b, int c)
 {
     bool ok = true;
     L_006B2620 l; l.h = 0;

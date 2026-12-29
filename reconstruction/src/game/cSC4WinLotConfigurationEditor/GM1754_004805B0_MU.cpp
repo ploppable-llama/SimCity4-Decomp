@@ -26,16 +26,16 @@ struct VS7_004805B0 : std::vector<cRZString> { void Push_004522F0(const Tmp7_004
 struct Y7_004805B0 { V16 V16 V16 V4 V4 V4 V1 virtual void s61(void*, int*, int*); };
 struct X138_004805B0 { V1 V1 V1 virtual Y7_004805B0* s3(); };
 struct X47_004805B0 { V16 V16 V4 V1 virtual void s37(void*); };
-struct Ed7F_004805B0;
-extern "C" int __cdecl popup7_5f9f10_004805B0(Ed7F_004805B0*, int, int, VS7_004805B0*, int, int);
-struct Ed7F_004805B0 {
+struct cSC4WinLotConfigurationEditor_004805B0;
+extern "C" int __cdecl popup7_5f9f10_004805B0(cSC4WinLotConfigurationEditor_004805B0*, int, int, VS7_004805B0*, int, int);
+struct cSC4WinLotConfigurationEditor_004805B0 {
     char pad_u1[4]; X47_004805B0* x4; char pad_0x8[0x138 - 8]; X138_004805B0* x138;
     unsigned char MsgBox_004805B0(const Tmp7N_004805B0&, int);
     bool Help_004805B0(int);
     void DoFenceMenu(int a1, int a2);
 };
 #pragma code_seg(".text$004805B0")
-void Ed7F_004805B0::DoFenceMenu(int a1, int a2)
+void cSC4WinLotConfigurationEditor_004805B0::DoFenceMenu(int a1, int a2)
 {
     VS7_004805B0 items;
     const Al7_004805B0 &al = *(Al7_004805B0 *)&a2;

@@ -30,10 +30,10 @@ struct cPO {
   V16 V4 V1 virtual void Notify(int, unsigned char);
   char pad_u1[0x50];
   PRange *r;
-  void SetRange(unsigned a, unsigned b, unsigned char c, unsigned char d);
+  void SetSimulatorDateRange(unsigned a, unsigned b, unsigned char c, unsigned char d);
 };
 #pragma code_seg(".text$005EEFF0")
-void cPO::SetRange(unsigned a, unsigned b, unsigned char c, unsigned char d)
+void cPO::SetSimulatorDateRange(unsigned a, unsigned b, unsigned char c, unsigned char d)
 {
     if (a > 0)
     {

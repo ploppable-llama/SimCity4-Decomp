@@ -20,10 +20,10 @@ extern float DAT_00b49bc4;
 struct G166A_Sim_006E3770 : G166A_Base_006E3770 {
     char pad_0x4[0x228 - 4];
     float base;
-    bool Eff(unsigned id, float *out);
+    bool GetCurrentOccupantEfficiency(unsigned id, float *out);
 };
 #pragma code_seg(".text$006E3770")
-bool G166A_Sim_006E3770::Eff(unsigned id, float *out)
+bool G166A_Sim_006E3770::GetCurrentOccupantEfficiency(unsigned id, float *out)
 {
     if (DAT_00b43da0->Has(id)) {
         *out = base;

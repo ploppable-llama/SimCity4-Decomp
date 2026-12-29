@@ -4,7 +4,7 @@ struct G223R_00570140 {
   virtual void v1();
   virtual void Release();
 };
-struct G223W_00570140 {
+struct cSC4Watercraft_00570140 {
   virtual void v0();
   virtual void v1();
   virtual void v2();
@@ -85,7 +85,7 @@ struct G223W_00570140 {
   virtual void M134(int a);
   char pad_0x4[0x280 - 4];
   G223R_00570140 *f280;
-  G223W_00570140 *f284;
+  cSC4Watercraft_00570140 *f284;
   bool f288, f289;
   void Tow_00567E80();
   void Sw_0056F700();
@@ -93,7 +93,7 @@ struct G223W_00570140 {
   bool HandleExitState(G223St_00570140 *s);
 };
 #pragma code_seg(".text$00570140")
-bool G223W_00570140::HandleExitState(G223St_00570140 *s)
+bool cSC4Watercraft_00570140::HandleExitState(G223St_00570140 *s)
 {
     if (s) {
         switch (s->id) {
@@ -110,7 +110,7 @@ bool G223W_00570140::HandleExitState(G223St_00570140 *s)
             if (f284) {
                 G223R_00570140 *t = f284->f280;
                 if (t) { f284->f280 = 0; t->Release(); }
-                if (f284) { G223W_00570140 *u = f284; f284 = 0; ((G223R_00570140*)u)->Release(); }
+                if (f284) { cSC4Watercraft_00570140 *u = f284; f284 = 0; ((G223R_00570140*)u)->Release(); }
             }
             break;
         case 0x4a:

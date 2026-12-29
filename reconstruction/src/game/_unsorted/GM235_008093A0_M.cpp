@@ -15,11 +15,11 @@ struct G235Sec_008093A0 {
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void V24();
     char pad_0x4[0x1c - 4]; int m1c; char pad_0x20[0x6c - 0x20];
     G235M_008093A0 *m6c; G235O_008093A0 *m70; G235T_008093A0 *m74; G235T_008093A0 *m78;
-    bool F();
+    bool Init();
 };
 struct G235Full_008093A0 : G235P_008093A0, G235Sec_008093A0 { };
 #pragma code_seg(".text$008093A0")
-bool G235Sec_008093A0::F()
+bool G235Sec_008093A0::Init()
 {
     V24();
     if (!m74) {

@@ -17,7 +17,7 @@ struct G194S_004E8180 {
 struct G194H_004E8180 { G194R_004E8180 *p; ~G194H_004E8180(); };
 extern int DAT_00b21944;
 G194S_004E8180 *__cdecl FUN_008793ec();
-struct G194_004E8180 {
+struct cSC4AudioAmbienceLayer_004E8180 {
     virtual void t0();
     virtual void t1();
     virtual void t2();
@@ -43,7 +43,7 @@ struct G194_004E8180 {
     bool Init();
 };
 #pragma code_seg(".text$004E8180")
-bool G194_004E8180::Init()
+bool cSC4AudioAmbienceLayer_004E8180::Init()
 {
     if (!b4) {
         b4 = 1;

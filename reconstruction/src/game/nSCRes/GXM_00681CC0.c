@@ -260,7 +260,7 @@ undefined4 * __fastcall FUN_006826e0(undefined4 *param_1, int _edx, byte param_2
 undefined1 __fastcall FUN_00682730(int *param_1);
 undefined4 __fastcall FUN_00683130(int *param_1, int _edx, uint *param_2);
 undefined4 __fastcall FUN_00683220(int *param_1, int _edx, int param_2, undefined4 *param_3);
-undefined4 __fastcall FUN_00683270(int *param_1, int _edx, int param_2, undefined4 *param_3);
+undefined4 __fastcall QueryInterface_00683270(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4 * __fastcall FUN_00683640(undefined4 *param_1, int _edx, int *param_2);
 void __fastcall FUN_00683770(int param_1, int _edx, undefined4 param_2);
 undefined4 __fastcall FUN_006837d0(int param_1, int _edx, undefined4 *param_2);

@@ -38,7 +38,7 @@ int FUN_005e7c50(...);
 int FUN_005e7cd0(...);
 int FUN_005e8250(...);
 void __fastcall FUN_005e82d0(int arg1, int _edx, undefined4 arg2);
-int FUN_005e8320(...);
+int InitEffectsList_005E8320(...);
 void __fastcall FUN_005e8510(int arg1);
 void __fastcall FUN_005e85b0(int *arg1, int _edx, int *arg2, int arg3, int arg4, undefined4 arg5, int arg6);
 int FUN_005e8670(...);
@@ -47,21 +47,21 @@ int FUN_005e86d0(...);
 undefined4  FUN_005e8970();
 undefined4 __fastcall FUN_005e8980(int *arg1);
 void __fastcall AddRef_005E89B0(int arg1);
-int FUN_005e89c0(...);
+int QueryInterface_005E89C0(...);
 void  FUN_005e8a20(undefined4 *arg1);
 void  FUN_005e8a40(undefined4 *arg1, undefined4 *arg2);
-bool __fastcall FUN_005e8ae0(int arg1, int _edx, byte arg2);
-bool __fastcall FUN_005e8bc0(int arg1, int _edx, uint arg2);
+bool __fastcall CanRemove_005E8AE0(int arg1, int _edx, byte arg2);
+bool __fastcall IsFlagSet_005E8BC0(int arg1, int _edx, uint arg2);
 undefined1 __fastcall FUN_005e8be0(int arg1);
-undefined4 __fastcall FUN_005e8bf0(int arg1, int _edx, char *arg2);
-void __fastcall FUN_005e8c20(int arg1, int _edx, undefined1 *arg2);
+undefined4 __fastcall GetOccupantManagerBBox_005E8BF0(int arg1, int _edx, char *arg2);
+void __fastcall SetOccupantManagerBBox_005E8C20(int arg1, int _edx, undefined1 *arg2);
 int FUN_005e8c40(...);
 undefined4 __fastcall FUN_005e8c90(int *arg1);
 bool __fastcall FUN_005e8cd0(int arg1, int _edx, int *arg2);
 int __fastcall FUN_005e8df0(int arg1);
-int FUN_005e8e20(...);
+int GetBoundingCityCells_005E8E20(...);
 undefined1  FUN_005e8f70(undefined4 arg1);
-int FUN_005e90e0(...);
+int SetHighlight_005E90E0(...);
 undefined4 __fastcall FUN_005e91c0(int arg1);
 int FUN_005e9220(...);
 int FUN_005e9280(...);
@@ -72,7 +72,7 @@ undefined4  FUN_005e95b0();
 int FUN_005e95c0(...);
 int FUN_005e95d0(...);
 undefined4  FUN_005e9730();
-bool __fastcall FUN_005e9740(int arg1, int _edx, int arg2);
+bool __fastcall IsOccupantTypeIncluded_005E9740(int arg1, int _edx, int arg2);
 undefined4  FUN_005e9760();
 undefined4  FUN_005e9770();
 undefined4  FUN_005e9780();
@@ -82,7 +82,7 @@ bool  FUN_005e9810(int *arg1);
 bool __fastcall FUN_005e9890(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_005e9af0(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_005e9c30(int arg1, int _edx, int *arg2);
-bool __fastcall FUN_005e9e40(int arg1);
+bool __fastcall IsOccupantIncluded_005E9E40(int arg1);
 int FUN_004089b0(...);
 int FUN_0040d5e0(...);
 int FUN_0040daf0(...);
@@ -107,7 +107,7 @@ int FUN_005e57d0(...);
 int FUN_005e9ca0(...);
 int FUN_005ebdf0(...);
 int FUN_005ec370(...);
-int FUN_005fd310(...);
+int QueryInterface_005FD310(...);
 int FUN_005fe070(...);
 int FUN_005fe6b0(...);
 int FUN_005ff1c0(...);
@@ -183,7 +183,7 @@ undefined4 __fastcall FUN_005e8980(int *arg1);
 void  FUN_005e8a20(undefined4 *arg1);
 void  FUN_005e8a40(undefined4 *arg1, undefined4 *arg2);
 undefined1 __fastcall FUN_005e8be0(int arg1);
-undefined4 __fastcall FUN_005e8bf0(int arg1, int _edx, char *arg2);
+undefined4 __fastcall GetOccupantManagerBBox_005E8BF0(int arg1, int _edx, char *arg2);
 undefined4 __fastcall FUN_005e8c90(int *arg1);
 bool __fastcall FUN_005e8cd0(int arg1, int _edx, int *arg2);
 int __fastcall FUN_005e8df0(int arg1);
@@ -196,7 +196,7 @@ bool  FUN_005e9810(int *arg1);
 bool __fastcall FUN_005e9890(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_005e9af0(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_005e9c30(int arg1, int _edx, int *arg2);
-bool __fastcall FUN_005e9e40(int arg1);
+bool __fastcall IsOccupantIncluded_005E9E40(int arg1);
 
 #pragma code_seg(".text$005E8970")
 undefined4  FUN_005e8970()
@@ -212,7 +212,7 @@ void __fastcall AddRef_005E89B0(int arg1)
 }
 
 #pragma code_seg(".text$005E8AE0")
-bool __fastcall FUN_005e8ae0(int arg1, int _edx, byte arg2)
+bool __fastcall CanRemove_005E8AE0(int arg1, int _edx, byte arg2)
 {
   if ((arg2 & 1) != 0) {
     return *(char *)(arg1 + 0x2d) == '\0';
@@ -224,13 +224,13 @@ bool __fastcall FUN_005e8ae0(int arg1, int _edx, byte arg2)
 }
 
 #pragma code_seg(".text$005E8BC0")
-bool __fastcall FUN_005e8bc0(int arg1, int _edx, uint arg2)
+bool __fastcall IsFlagSet_005E8BC0(int arg1, int _edx, uint arg2)
 {
   return (*(byte *)(arg1 + 0x2f) & arg2) == arg2;
 }
 
 #pragma code_seg(".text$005E8C20")
-void __fastcall FUN_005e8c20(int arg1, int _edx, undefined1 *arg2)
+void __fastcall SetOccupantManagerBBox_005E8C20(int arg1, int _edx, undefined1 *arg2)
 {
   *(undefined1 *)(arg1 + 0x28) = *arg2;
   *(undefined1 *)(arg1 + 0x29) = arg2[1];
@@ -252,7 +252,7 @@ undefined4  FUN_005e9730()
 }
 
 #pragma code_seg(".text$005E9740")
-bool __fastcall FUN_005e9740(int arg1, int _edx, int arg2)
+bool __fastcall IsOccupantTypeIncluded_005E9740(int arg1, int _edx, int arg2)
 {
   return arg2 == *(int *)(arg1 + 0xc);
 }

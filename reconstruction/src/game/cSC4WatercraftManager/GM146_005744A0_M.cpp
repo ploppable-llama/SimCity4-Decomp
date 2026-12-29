@@ -11,10 +11,10 @@ struct G146W_005744A0 {
     char pad_0xad3[0xab4 - 0xaa0 - 1]; G146B_005744A0 b1;
     char pad_0xad4[0xac8 - 0xab4 - 1]; G146C_005744A0 c;
     void Done();
-    bool Shut();
+    bool Shutdown();
 };
 #pragma code_seg(".text$005744A0")
-bool G146W_005744A0::Shut()
+bool G146W_005744A0::Shutdown()
 {
     if (on) {
         if (DAT_00b43ccc) DAT_00b43ccc->Rem(buf, 0x2c06ba82);

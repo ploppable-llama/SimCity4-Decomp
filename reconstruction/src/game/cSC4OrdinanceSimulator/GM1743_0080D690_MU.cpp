@@ -18,14 +18,14 @@ struct P_0080D690_0080D690 {
 struct Svc_0080D690_0080D690 { D4_0080D690(a) virtual void Post(M_0080D690_0080D690 *m, int a); };
 extern Svc_0080D690_0080D690 *DAT_00b43ccc_0080D690;
 void *__cdecl Alloc_009133DA_0080D690(unsigned n);
-struct S_0080D690_0080D690 {
+struct cSC4OrdinanceSimulator_0080D690 {
     D16_0080D690(a) D4_0080D690(b) virtual P_0080D690_0080D690 *Get(int id);
     char pad_0x8[0x28 - 8];
     __int64 tot;
     bool SetOrdinanceOn(int id, bool on);
 };
 #pragma code_seg(".text$0080D690")
-bool S_0080D690_0080D690::SetOrdinanceOn(int id, bool on)
+bool cSC4OrdinanceSimulator_0080D690::SetOrdinanceOn(int id, bool on)
 {
     P_0080D690_0080D690 *p = Get(id);
     if (p)

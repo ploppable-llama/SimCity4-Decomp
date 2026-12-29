@@ -8,13 +8,13 @@ int FUN_005f4480(...);
 undefined1  FUN_005f4620(int *arg1);
 int FUN_005f4700(...);
 void __fastcall FUN_005f4760(int *arg1, int _edx, int *arg2);
-int FUN_005f47c0(...);
+int QueryInterface_005F47C0(...);
 int __fastcall FUN_005f4800(int *arg1);
 int FUN_005f4820(...);
 void  GZUIScriptLoadString_005F4840(int arg1, undefined4 arg2);
 int FUN_005f4860(...);
-int FUN_005f4870(...);
-int *  FUN_005f48b0(int arg1);
+int GZUIScriptLoadBuffer_005F4870(...);
+int *  GZUIScriptLoadString_005F48B0(int arg1);
 undefined4 __fastcall FUN_005f4930(undefined4 arg1, int _edx, int arg2, undefined4 *arg3);
 void __fastcall FUN_005f4960(int arg1, int _edx, int arg2);
 void  FUN_005f49a0();
@@ -43,19 +43,19 @@ void __fastcall SetEditMode_005F7320(int *arg1, int _edx, char arg2);
 int Init_005F73A0(...);
 void __fastcall FUN_005f7510(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005f7600(int arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_005f7650(undefined4 arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_005F7650(undefined4 arg1, int _edx, int arg2, undefined4 *arg3);
 void  FUN_005f7680();
 undefined4 __fastcall Shutdown_005F76C0(int *arg1);
 void __fastcall FUN_005f77c0(int arg1);
 void __fastcall FUN_005f7a50(int arg1);
 int SetPosition_005F7AA0(...);
 void __fastcall FUN_005f7b10(int arg1, int _edx, float arg2);
-int FUN_005f7b50(...);
+int SetTextColor_005F7B50(...);
 void __fastcall SetAlpha_005F7C00(int arg1, int _edx, float arg2);
 void __fastcall FUN_005f7c80(int arg1);
-void __fastcall FUN_005f7d60(int arg1, int _edx, int arg2);
+void __fastcall SetOrientation_005F7D60(int arg1, int _edx, int arg2);
 void  FUN_005f7d80();
-bool __fastcall FUN_005f7db0(int arg1, int _edx, int *arg2);
+bool __fastcall Write_005F7DB0(int arg1, int _edx, int *arg2);
 int SetDynamic_005F8170(...);
 int UpdateTexture_005F8190(...);
 int SetAllFlags_005F81F0(...);
@@ -79,7 +79,7 @@ int FUN_005f8950(...);
 void  FUN_005f8970(int *arg1, int *arg2, uint arg3);
 int FUN_005f89f0(...);
 void __fastcall FUN_005f8ac0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_005f8ae0(uint arg1, int _edx, int arg2);
+undefined4 __fastcall GZOnKeyDown_005F8AE0(uint arg1, int _edx, int arg2);
 uint  FUN_005f8bb0(undefined4 arg1);
 undefined4  FUN_005f8bd0(undefined4 arg1);
 int FUN_005f8cd0(...);
@@ -89,10 +89,10 @@ int FUN_005da520(...);
 int FUN_005da580(...);
 int FUN_005e55e0(...);
 int FUN_005e5620(...);
-int FUN_005e8b90(...);
+int SetAllFlags_005E8B90(...);
 int FUN_005e8c40(...);
 int FUN_005ec940(...);
-int FUN_005ec960(...);
+int QueryInterface_005EC960(...);
 int FUN_005ece90(...);
 int DoMessage_005ECFB0(...);
 int FUN_005ede00(...);
@@ -185,7 +185,7 @@ undefined1  FUN_005f4620(int *arg1);
 void __fastcall FUN_005f4760(int *arg1, int _edx, int *arg2);
 int __fastcall FUN_005f4800(int *arg1);
 void  GZUIScriptLoadString_005F4840(int arg1, undefined4 arg2);
-int *  FUN_005f48b0(int arg1);
+int *  GZUIScriptLoadString_005F48B0(int arg1);
 undefined4 __fastcall FUN_005f4930(undefined4 arg1, int _edx, int arg2, undefined4 *arg3);
 void __fastcall FUN_005f4960(int arg1, int _edx, int arg2);
 void  FUN_005f49a0();
@@ -208,7 +208,7 @@ undefined4 __fastcall Shutdown_005F5E20(int *arg1);
 void __fastcall SetEditMode_005F7320(int *arg1, int _edx, char arg2);
 void __fastcall FUN_005f7510(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005f7600(int arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_005f7650(undefined4 arg1, int _edx, int arg2, undefined4 *arg3);
+undefined4 __fastcall QueryInterface_005F7650(undefined4 arg1, int _edx, int arg2, undefined4 *arg3);
 void  FUN_005f7680();
 undefined4 __fastcall Shutdown_005F76C0(int *arg1);
 void __fastcall FUN_005f77c0(int arg1);
@@ -217,14 +217,14 @@ void __fastcall FUN_005f7b10(int arg1, int _edx, float arg2);
 void __fastcall SetAlpha_005F7C00(int arg1, int _edx, float arg2);
 void __fastcall FUN_005f7c80(int arg1);
 void  FUN_005f7d80();
-bool __fastcall FUN_005f7db0(int arg1, int _edx, int *arg2);
+bool __fastcall Write_005F7DB0(int arg1, int _edx, int *arg2);
 void  FUN_005f82a0(undefined4 *arg1);
 undefined4 * __fastcall FUN_005f8630(undefined4 *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_005f8660(int arg1);
 undefined4 __fastcall FUN_005f8690(int arg1);
 undefined4  FUN_005f88d0(int *arg1, uint arg2);
 void  FUN_005f8970(int *arg1, int *arg2, uint arg3);
-undefined4 __fastcall FUN_005f8ae0(uint arg1, int _edx, int arg2);
+undefined4 __fastcall GZOnKeyDown_005F8AE0(uint arg1, int _edx, int arg2);
 
 #pragma code_seg(".text$005F5940")
 undefined4  FUN_005f5940()
@@ -233,7 +233,7 @@ undefined4  FUN_005f5940()
 }
 
 #pragma code_seg(".text$005F7D60")
-void __fastcall FUN_005f7d60(int arg1, int _edx, int arg2)
+void __fastcall SetOrientation_005F7D60(int arg1, int _edx, int arg2)
 {
   if (arg2 != *(int *)(arg1 + 0xac)) {
     *(int *)(arg1 + 0xac) = arg2;

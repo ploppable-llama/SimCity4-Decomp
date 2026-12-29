@@ -242,19 +242,19 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 undefined4 __fastcall FUN_006afda0(int arg1);
-bool __fastcall FUN_006affe0(int arg1, int _edx, int *arg2);
+bool __fastcall Read_006AFFE0(int arg1, int _edx, int *arg2);
 float __fastcall FUN_006b02e0(float arg1, int _edx, float arg2, float arg3);
 void  FUN_006b03b0(undefined4 arg1);
 void __fastcall FUN_006b04f0(int *arg1, int _edx, int *arg2, int arg3);
 void __fastcall FUN_006b05e0(undefined4 arg1);
 void __fastcall FUN_006b0760(int *arg1);
-undefined4 __fastcall FUN_006b07b0(int arg1, int _edx, float *arg2, undefined4 arg3);
+undefined4 __fastcall GetBestFloraTypeForLocation_006B07B0(int arg1, int _edx, float *arg2, undefined4 arg3);
 void __fastcall FUN_006b0a80(int arg1, int _edx, int *arg2);
 /* WARNING: Removing unreachable block (ram,0x006b0ea4) */ void  FUN_006b0e90(undefined4 *arg1);
 /* WARNING: Removing unreachable block (ram,0x006b0f24) */ void  GetAllFloraFamilyTypes_006B0F10(undefined4 *arg1);
-bool  FUN_006b0fc0(...);
-bool  FUN_006b0ff0(...);
-undefined4  FUN_006b1040(...);
+bool  IsFloraTypeValid_006B0FC0(...);
+bool  IsFloraFamilyTypeValid_006B0FF0(...);
+undefined4  GetStaticFloraData_006B1040(...);
 undefined1  AddStaticFloraData_006B12D0(undefined4 arg1, int *arg2);
 void __fastcall FUN_006b15f0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006b16d0(int arg1);
@@ -269,7 +269,7 @@ undefined4 __fastcall FUN_006b2760(int arg1);
 undefined4  FUN_006b2940(...);
 undefined4 __fastcall FUN_006b2960(int arg1);
 undefined4 __fastcall FUN_006b2f70(int arg1, int _edx, int *arg2);
-char __fastcall FUN_006b39f0(int arg1, int _edx, int *arg2);
+char __fastcall Read_006B39F0(int arg1, int _edx, int *arg2);
 void  FUN_006b4a50(undefined4 *arg1, undefined4 *arg2, undefined4 arg3, undefined4 arg4);
 void __fastcall FUN_006b4b90(int *arg1, int _edx, int *arg2);
 short __fastcall EstimateDesirability_006B4DF0(int arg1, int _edx, undefined4 arg2, int arg3);
@@ -388,7 +388,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$006AFFE0")
-bool __fastcall FUN_006affe0(int arg1, int _edx, int *arg2)
+bool __fastcall Read_006AFFE0(int arg1, int _edx, int *arg2)
 {
     int *pi1;
     char c2;

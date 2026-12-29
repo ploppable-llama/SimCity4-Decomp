@@ -128,7 +128,7 @@ public:
     virtual AutomatonExemplarData_00510690 *FindExemplarFromModelKey_00510690(const ResourceKey_00510690 &key);
     virtual void vfn_0xb4_00510690(); virtual void vfn_0xb8_00510690();
     virtual bool AdjustCountForAutomaton_00510690(uint8_t priority);
-    cSC4Automaton_00510690 *CreateAutomaton(uint32_t group, uint32_t flags, const ResourceKey_00510690 &modelKey, AutomatonExemplarData_00510690 *exemplar, uint8_t requestedPriority);
+    cSC4Automaton_00510690 *CreateAutomatonInternal(uint32_t group, uint32_t flags, const ResourceKey_00510690 &modelKey, AutomatonExemplarData_00510690 *exemplar, uint8_t requestedPriority);
 private:
     char pad_0x04[0x3c - 4];
     uint32_t mMaxAutomata;                      // +0x3c
@@ -142,7 +142,7 @@ private:
     cSC4OccupantGroupManager_00510690 *mGroupManager;    // +0xa80
 };
 #pragma code_seg(".text$00510690")
-cSC4Automaton_00510690 *cSC4AutomataManager_00510690::CreateAutomaton(uint32_t group, uint32_t flags, const ResourceKey_00510690 &modelKey, AutomatonExemplarData_00510690 *exemplar, uint8_t requestedPriority)
+cSC4Automaton_00510690 *cSC4AutomataManager_00510690::CreateAutomatonInternal(uint32_t group, uint32_t flags, const ResourceKey_00510690 &modelKey, AutomatonExemplarData_00510690 *exemplar, uint8_t requestedPriority)
 {
     cSC4Automaton_00510690 *newAutomaton = 0;
     uint8_t priority = requestedPriority;

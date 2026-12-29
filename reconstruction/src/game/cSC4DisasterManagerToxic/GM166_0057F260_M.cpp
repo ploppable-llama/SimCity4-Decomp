@@ -11,10 +11,10 @@ struct G166H_Msg_0057F260 : G166H_Fill_0057F260<0x10/4> {
 struct G166H_P_0057F260 { virtual void a0(); virtual void AddRef(); virtual void Release(); void Do_0057F090(unsigned a, unsigned b, unsigned c); };
 struct G166H_Obj_0057F260 {
     G166H_P_0057F260 *Find_0057EFD0();
-    bool OnMsg(G166H_Msg_0057F260 *m);
+    bool OnStandardMessage(G166H_Msg_0057F260 *m);
 };
 #pragma code_seg(".text$0057F260")
-bool G166H_Obj_0057F260::OnMsg(G166H_Msg_0057F260 *m)
+bool G166H_Obj_0057F260::OnStandardMessage(G166H_Msg_0057F260 *m)
 {
     if (m->Type() == 0xbfb41ba) {
         G166H_Arr_0057F260 *d = m->Data();

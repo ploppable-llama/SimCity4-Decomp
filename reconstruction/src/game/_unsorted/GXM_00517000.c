@@ -243,7 +243,7 @@ typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; e
 #define POPCOUNT(x) (0)
 void __fastcall DoAnimationTick_00514D90(int *param_1);
 bool __fastcall FUN_00514e70(int *param_1, int _edx, undefined4 param_2);
-undefined4 __fastcall FUN_00514f60(int *param_1, int _edx, int param_2, int *param_3);
+undefined4 __fastcall QueryInterface_00514F60(int *param_1, int _edx, int param_2, int *param_3);
 void  FUN_00515200(undefined4 param_1, undefined4 *param_2);
 ushort  FUN_00515250(float *param_1, float *param_2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ int __fastcall FUN_00515660(int *param_1, int _edx, float param_2, float param_3);
@@ -261,7 +261,7 @@ void __fastcall FUN_00516aa0(int *param_1);
 void __fastcall FUN_00516b40(int *param_1);
 void __fastcall FUN_00516c40(int param_1, int _edx, undefined4 *param_2);
 void __fastcall GetOccupantBoundingBox_00516EC0(int *param_1, int _edx, undefined4 *param_2);
-undefined1 __fastcall FUN_00517000(int param_1);
+undefined1 __fastcall Shutdown_00517000(int param_1);
 undefined4 __fastcall AddControllers_00517060(int *param_1, int _edx, int *param_2);
 bool __fastcall FUN_005174d0(int param_1, int _edx, int *param_2);
 undefined1  FUN_00517880(int *param_1);
@@ -400,7 +400,7 @@ extern uint iRam00000000;
 
 
 #pragma code_seg(".text$00517000")
-undefined1 __fastcall FUN_00517000(int param_1)
+undefined1 __fastcall Shutdown_00517000(int param_1)
 {
   if (*(char *)(param_1 + 8) != '\0') {
     Shutdown_005169F0();

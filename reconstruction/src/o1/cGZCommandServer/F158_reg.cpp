@@ -117,12 +117,12 @@ struct cRegF83 : FillF83<8>
 	char pad_0x30[0x48 - 0x30];
 	bool flag48;
 	bool Notify(sEntF83 *a, bool flag, void *c);   // 0x00929E54
-	bool SetLocalName(unsigned id, const char *name);   // 0x0092AD10
-	bool Unregister(unsigned id);   // 0x0092AD88
+	bool RegisterCommandParameterInfo(unsigned id, const char *name);   // 0x0092AD10
+	bool UnregisterCommand(unsigned id);   // 0x0092AD88
 };
 
 #pragma code_seg(".text$0092AD10")
-bool cRegF83::SetLocalName(unsigned id, const char *name)
+bool cRegF83::RegisterCommandParameterInfo(unsigned id, const char *name)
 {
 	sNodeF83 *n = t24.Find(id);
 	if (n != t24.header) {
@@ -139,7 +139,7 @@ bool cRegF83::SetLocalName(unsigned id, const char *name)
 }
 
 #pragma code_seg(".text$0092AD88")
-bool cRegF83::Unregister(unsigned id)
+bool cRegF83::UnregisterCommand(unsigned id)
 {
 	sNodeF83 *n = t24.Find(id);
 	if (n != t24.header) {

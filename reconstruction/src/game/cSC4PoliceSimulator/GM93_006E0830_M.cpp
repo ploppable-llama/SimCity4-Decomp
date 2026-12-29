@@ -4,10 +4,10 @@ struct G93Q_006E0830 { virtual void v0(); virtual void v1(); virtual void v2(); 
 void *__cdecl G93new_006E0830(unsigned n);
 struct G93Pol_006E0830 {
   char pad_0xad[0x70]; G93Q_006E0830 *q; char pad_0x74[0xa4-0x74]; char on; char pad_u1[3]; int cnt;
-  bool End();
+  bool EndStrike();
 };
 #pragma code_seg(".text$006E0830")
-bool G93Pol_006E0830::End()
+bool G93Pol_006E0830::EndStrike()
 {
   if (on) {
     on = 0;

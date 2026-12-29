@@ -329,17 +329,17 @@ struct Obj15
 	sBp *Fn8B42C0(sInfo *info, uint32_t a, uint32_t b, bool create, char *p);
 	void Fn8B1B80(sInfo *info, uint32_t a, uint32_t b, char *p);
 	void Post8AEC60(uint32_t key);
-	bool fn8B4E60(int key, uint32_t a, uint32_t b);
+	bool GetBreakpointExists(int key, uint32_t a, uint32_t b);
 	bool fn8B4EC0(int key, uint32_t a, uint32_t b, bool v);
-	bool fn8B4F60(int key, uint32_t a, uint32_t b);
-	bool fn8B5000(int key, uint32_t a, uint32_t b);
+	bool ToggleBreakpointExists(int key, uint32_t a, uint32_t b);
+	bool GetBreakpointEnabled(int key, uint32_t a, uint32_t b);
 	bool fn8B5070(int key, uint32_t a, uint32_t b, bool v);
-	bool fn8B5110(int key, uint32_t a, uint32_t b, cOutIf *out);
+	bool GetBreakpointCondition(int key, uint32_t a, uint32_t b, cOutIf *out);
 	bool fn8B51A0(int key, uint32_t a, uint32_t b, uint32_t x);
 };
 
 #pragma code_seg(".text$008B4E60")
-bool Obj15::fn8B4E60(int key, uint32_t a, uint32_t b)
+bool Obj15::GetBreakpointExists(int key, uint32_t a, uint32_t b)
 {
 	cDbgMap *m = &FLD(cDbgMap, 0x3c);
 	int k = key;
@@ -354,7 +354,7 @@ bool Obj15::fn8B4E60(int key, uint32_t a, uint32_t b)
 }
 
 #pragma code_seg(".text$008B4F60")
-bool Obj15::fn8B4F60(int key, uint32_t a, uint32_t b)
+bool Obj15::ToggleBreakpointExists(int key, uint32_t a, uint32_t b)
 {
 	cDbgMap *m = &FLD(cDbgMap, 0x3c);
 	int k = key;
@@ -377,7 +377,7 @@ bool Obj15::fn8B4F60(int key, uint32_t a, uint32_t b)
 }
 
 #pragma code_seg(".text$008B5000")
-bool Obj15::fn8B5000(int key, uint32_t a, uint32_t b)
+bool Obj15::GetBreakpointEnabled(int key, uint32_t a, uint32_t b)
 {
 	cDbgMap *m = &FLD(cDbgMap, 0x3c);
 	int k = key;
@@ -395,7 +395,7 @@ bool Obj15::fn8B5000(int key, uint32_t a, uint32_t b)
 }
 
 #pragma code_seg(".text$008B5110")
-bool Obj15::fn8B5110(int key, uint32_t a, uint32_t b, cOutIf *out)
+bool Obj15::GetBreakpointCondition(int key, uint32_t a, uint32_t b, cOutIf *out)
 {
 	cDbgMap *m = &FLD(cDbgMap, 0x3c);
 	int k = key;

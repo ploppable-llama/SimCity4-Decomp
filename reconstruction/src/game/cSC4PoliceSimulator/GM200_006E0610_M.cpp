@@ -43,10 +43,10 @@ struct G200P_006E0610 { virtual void vfn_0x0(int a, void **out); };
 extern G200H_006E0610 *DAT_00b43dc0;
 struct G200_006E0610 {
     char pad_0xad[0x68]; G200L_006E0610 *l68; char pad_0x6c[0x90 - 0x6c]; float f90; float f94;
-    void End();
+    void ProtectionEndOfCycle();
 };
 #pragma code_seg(".text$006E0610")
-void G200_006E0610::End()
+void G200_006E0610::ProtectionEndOfCycle()
 {
     G200O_006E0610 *loc = 0;
     ((G200P_006E0610 *)((char *)this - 8))->vfn_0x0(1, (void **)&loc);

@@ -12,10 +12,10 @@ struct G106V_00685660 {
 	char pad_0x4[0xf4 - 4];
 	int ox, oy;
 	bool Check_0099BE0A();
-	bool OnMouseMove(int a, int b, int c);
+	bool GZOnMouseMove(int a, int b, int c);
 };
 #pragma code_seg(".text$00685660")
-bool G106V_00685660::OnMouseMove(int a, int b, int c)
+bool G106V_00685660::GZOnMouseMove(int a, int b, int c)
 {
 	if (Check_0099BE0A()) {
 		GetPos(&a, &b);

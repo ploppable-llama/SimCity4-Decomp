@@ -29,8 +29,8 @@ bool Cls_00762490_007616E0::QI_00762490(uint32_t iid, void **out)
 #pragma code_seg(".text$00797F50")
 struct Adv_00797F50_007616E0 { virtual void a0_00797F50(); virtual uint32_t AddRef_00797F50(); };
 struct Base_00797F50_007616E0 { bool BQI_00797F50(uint32_t iid, void **out); };
-struct Cls_00797F50_007616E0 : Adv_00797F50_007616E0, Base_00797F50_007616E0 { bool QI_00797F50(uint32_t iid, void **out); };
-bool Cls_00797F50_007616E0::QI_00797F50(uint32_t iid, void **out)
+struct Cls_00797F50_007616E0 : Adv_00797F50_007616E0, Base_00797F50_007616E0 { bool QueryInterface(uint32_t iid, void **out); };
+bool Cls_00797F50_007616E0::QueryInterface(uint32_t iid, void **out)
 {
 	if (iid == 0xc9b432cf)
 	{
@@ -119,8 +119,8 @@ bool Cls_00808630_007616E0::QI_00808630(uint32_t iid, void **out)
 #pragma code_seg(".text$0082B890")
 struct Adv_0082B890_007616E0 { virtual void a0_0082B890(); virtual uint32_t AddRef_0082B890(); };
 struct Base_0082B890_007616E0 { bool BQI_0082B890(uint32_t iid, void **out); };
-struct Cls_0082B890_007616E0 : Adv_0082B890_007616E0, Base_0082B890_007616E0 { bool QI_0082B890(uint32_t iid, void **out); };
-bool Cls_0082B890_007616E0::QI_0082B890(uint32_t iid, void **out)
+struct Cls_0082B890_007616E0 : Adv_0082B890_007616E0, Base_0082B890_007616E0 { bool QueryInterface(uint32_t iid, void **out); };
+bool Cls_0082B890_007616E0::QueryInterface(uint32_t iid, void **out)
 {
 	if (iid == 0x4b2ea3b3)
 	{

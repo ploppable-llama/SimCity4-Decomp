@@ -13,7 +13,7 @@ int FUN_007d01c0_007D2B50(...);
 int FUN_007d01f0_007D2B50(...);
 int FUN_007d0230_007D2B50(...);
 undefined4 *  FUN_007d03a0_007D2B50(undefined4 *arg1, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_007d0420_007D2B50(int arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall LogConfigurationToFile_007D0420_007D2B50(int arg1, int _edx, undefined4 arg2);
 int FUN_007d0470_007D2B50(...);
 int FUN_007d04b0_007D2B50(...);
 int FUN_007d0500_007D2B50(...);

@@ -96,7 +96,7 @@ extern Node990* g_floraHdr990;
 struct FloraSim990 {
   char pad_0xad[0x18]; Hm990* m18;
   int GetElevationIndex(int, int, int);
-  int GetBest(int x, int z, float* out);
+  int GetBestFloraTypeForLocation(int x, int z, float* out);
 };
 __forceinline Node990* Next990(Node990* x) {
   if (x->right) { x = x->right; while (x->left) x = x->left; }
@@ -108,7 +108,7 @@ __forceinline Node990* Next990(Node990* x) {
   return x;
 }
 #pragma code_seg(".text$006B07B0")
-int FloraSim990::GetBest(int x, int z, float* out) {
+int FloraSim990::GetBestFloraTypeForLocation(int x, int z, float* out) {
   int bestType = 0;
   float best = 0.0f;
   int idx = m18->f19(x, z);

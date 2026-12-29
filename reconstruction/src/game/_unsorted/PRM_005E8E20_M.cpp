@@ -3,10 +3,10 @@ struct Q5E8E20_005E8E20 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void G(float *a, float *b);
-    void F(int *o);
+    void GetBoundingCityCells(int *o);
 };
 #pragma code_seg(".text$005E8E20")
-void Q5E8E20_005E8E20::F(int *o)
+void Q5E8E20_005E8E20::GetBoundingCityCells(int *o)
 {
     float a[3];
     float b[3];

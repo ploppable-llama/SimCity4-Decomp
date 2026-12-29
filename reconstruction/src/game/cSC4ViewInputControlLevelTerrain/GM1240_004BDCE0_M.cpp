@@ -66,10 +66,10 @@ struct G146V_004BDCE0 {
     char pad_0x44[0x54 - 0x44];
     float scale;
     void Upd();
-    bool Down(int p2, int p3, int p4);
+    bool OnMouseDownL(int p2, int p3, int p4);
 };
 #pragma code_seg(".text$004BDCE0")
-bool G146V_004BDCE0::Down(int p2, int p3, int p4)
+bool G146V_004BDCE0::OnMouseDownL(int p2, int p3, int p4)
 {
     float pt[3];
     pt[0] = DAT_00b21834;

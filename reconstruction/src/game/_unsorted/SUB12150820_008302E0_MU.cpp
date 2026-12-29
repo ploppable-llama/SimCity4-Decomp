@@ -60,7 +60,7 @@ public:
 class T_008302E0_008302E0
 {
 public:
-	void A_008302E0(int x, int y);
+	void DrawPreclippedSpanList(int x, int y);
 	char pad0[0x24];
 	cISurface_008302E0 *texture;
 	int originX;
@@ -90,7 +90,7 @@ public:
 
 
 #pragma code_seg(".text$008302E0")
-void T_008302E0_008302E0::A_008302E0(int x, int y)
+void T_008302E0_008302E0::DrawPreclippedSpanList(int x, int y)
 {
     cISurface_008302E0 *& pm_texture = texture;
     if (pm_texture)

@@ -6,9 +6,9 @@ struct Sv_007E68D0 { virtual void vfn_0x0(); virtual void AddRef(); virtual void
 extern Hdl_007E68D0* g_b43cec_007E68D0;
 struct AR_007E68D0 { Sv_007E68D0* p; AR_007E68D0(Sv_007E68D0* q) : p(q) { if (p) p->AddRef(); } ~AR_007E68D0() { if (p) p->Release(); } Sv_007E68D0* operator->() const { return p; } };
 struct SvV_007E68D0 { Sv_007E68D0** b; Sv_007E68D0** e; Sv_007E68D0** c; unsigned size() const { return e - b; } Sv_007E68D0*& operator[](unsigned i) { return b[i]; } };
-struct W { char pad_0xad[0x110]; int f110; char pad_0x114[0x128-0x114]; SvV_007E68D0 v2; SvV_007E68D0 v1; bool F(int a, int b, int c); };
+struct W { char pad_0xad[0x110]; int f110; char pad_0x114[0x128-0x114]; SvV_007E68D0 v2; SvV_007E68D0 v1; bool GZOnMouseDownL(int a, int b, int c); };
 #pragma code_seg(".text$007E68D0")
-bool W::F(int a, int b, int c)
+bool W::GZOnMouseDownL(int a, int b, int c)
 {
     f110 = c;
     if (g_b43cec_007E68D0)
