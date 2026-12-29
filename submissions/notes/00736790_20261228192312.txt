@@ -1,0 +1,1 @@
+00736790	noratheexplora	912 generated forms of the matrix products (operand order, brackets, named rows, float or double temporaries): none better than the recorded draft (102 differing rows). x87 order residue.
