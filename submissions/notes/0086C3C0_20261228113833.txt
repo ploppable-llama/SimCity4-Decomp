@@ -1,1 +1,0 @@
-0086C3C0	noratheexplora	b132: vc70, structs for 0xB50A78 / 0xB52A84 / 0xB50930, a local copy of the voice table pointer in each search loop (stops first<<7 being hoisted), failure return at the end, handle read before the state test: 0.418 -> 0.178, shape 0.006. Left: registers only (ebx/edi swapped in the first search, result in eax for ecx). Written from the binary only.

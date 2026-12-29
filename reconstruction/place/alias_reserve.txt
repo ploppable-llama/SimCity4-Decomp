@@ -10733,6 +10733,7 @@
 00000000 X ?Count@cDirIt@@QAEIXZ
 00000000 X ?Count@cF121Map@@QAEHHHHH@Z
 00000000 X ?Count@cPersistMgr@@UAEHXZ
+00000000 X ?CountChars@@YAIPBDIH@Z
 00000000 X ?CountRun_A0B1D0_00A0B270@@YAHPAEH@Z
 00000000 X ?CountSpans_00747510@cSTETerrain_00747510@@QAE_NABUcQuad_00747510@@P81@AE_NH@ZM@Z
 00000000 X ?CountVideoModes@cGDriver@nSGLGL@@UBEIXZ
@@ -26508,6 +26509,7 @@
 00000000 X ?NextCharLenB_004D8670@@YAIPBDIH@Z
 00000000 X ?NextCharLenB_009BE302@@YAIPBDIH@Z
 00000000 X ?NextCharLenB_009BF162@@YAIPBDIH@Z
+00000000 X ?NextCharLength@@YAIPBDIH@Z
 00000000 X ?NextCharacterPosition_00905CF0@@YAIABVcRZString@@I@Z
 00000000 X ?NextFrame_0053B4E0@cSC4Helicopter_0053B4E0@@QAEXPAUcPhysState_0053B4E0@@M@Z
 00000000 X ?NextNodeD@@YAPAXPAX@Z
@@ -38068,6 +38070,7 @@
 00000000 X ?find@?$hash_map@V?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@UcOccupantHash_0056FD60@@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@@_STL@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@@5@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcOccupantHash_0056FD60@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@UcFerryStation_0056FD60@@@_STL@@@2@@2@ABV?$cRZAutoRefCount@VcISC4Occupant_0056FD60@@@@@Z
 00000000 X ?find@?$hash_map@VcOccupantRef_00575170@@UcWatercraftInfo_00575170@@UcOccupantRefHash_00575170@@U?$equal_to@VcOccupantRef_00575170@@@_STL@@V?$allocator@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@5@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@2@VcOccupantRef_00575170@@UcOccupantRefHash_00575170@@U?$_Select1st@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@2@U?$equal_to@VcOccupantRef_00575170@@@2@V?$allocator@U?$pair@$$CBVcOccupantRef_00575170@@UcWatercraftInfo_00575170@@@_STL@@@2@@2@ABVcOccupantRef_00575170@@@Z
 00000000 X ?find@?$hash_set@GU?$hash@G@_STL@@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@QBE?AU?$_Ht_iterator@GU?$_Const_traits@G@_STL@@GU?$hash@G@2@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@2@ABG@Z
+00000000 X ?find@?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QBE?AU?$_Ht_iterator@KU?$_Const_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@2@ABK@Z
 00000000 X ?find@?$hash_set@PAUTgt_448B70_00448B70@@UPtrHash_448B70_00448B70@@U?$equal_to@PAUTgt_448B70_00448B70@@@_STL@@U?$Al_448B70_00448B70@PAUTgt_448B70_00448B70@@@@@_STL@@QBE?AU?$_Ht_iterator@PAUTgt_448B70_00448B70@@U?$_Const_traits@PAUTgt_448B70_00448B70@@@_STL@@PAU1@UPtrHash_448B70_00448B70@@U?$_Identity@PAUTgt_448B70_00448B70@@@3@U?$equal_to@PAUTgt_448B70_00448B70@@@3@U?$Al_448B70_00448B70@PAUTgt_448B70_00448B70@@@@@2@ABQAUTgt_448B70_00448B70@@@Z
 00000000 X ?find@?$hash_set@PAUTgt_448C70_00448C70@@UPtrHash_448C70_00448C70@@U?$equal_to@PAUTgt_448C70_00448C70@@@_STL@@U?$Al_448C70_00448C70@PAUTgt_448C70_00448C70@@@@@_STL@@QBE?AU?$_Ht_iterator@PAUTgt_448C70_00448C70@@U?$_Const_traits@PAUTgt_448C70_00448C70@@@_STL@@PAU1@UPtrHash_448C70_00448C70@@U?$_Identity@PAUTgt_448C70_00448C70@@@3@U?$equal_to@PAUTgt_448C70_00448C70@@@3@U?$Al_448C70_00448C70@PAUTgt_448C70_00448C70@@@@@2@ABQAUTgt_448C70_00448C70@@@Z
 00000000 X ?find@?$hash_set@PAUUnit_004487F0@@UPtrHash_004487F0@@U?$equal_to@PAUUnit_004487F0@@@_STL@@V?$allocator@PAUUnit_004487F0@@@4@@_STL@@QBE?AU?$_Ht_iterator@PAUUnit_004487F0@@U?$_Const_traits@PAUUnit_004487F0@@@_STL@@PAU1@UPtrHash_004487F0@@U?$_Identity@PAUUnit_004487F0@@@3@U?$equal_to@PAUUnit_004487F0@@@3@V?$allocator@PAUUnit_004487F0@@@3@@2@ABQAUUnit_004487F0@@@Z

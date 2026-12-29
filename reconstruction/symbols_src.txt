@@ -5657,13 +5657,6 @@
 00000000 X ?Ready@cStmC@@QAE_NXZ  # src/o1/cGZSndSegmentDataSourceUTalk/SndStream5.cpp
 00000000 X ?Ready@cStmD@@QAE_NXZ  # src/o1/cGZSndSegmentDataSourceUTalk/SndStream5.cpp
 00000000 X ?Reset@cStmC@@QAEXXZ  # src/o1/cGZSndSegmentDataSourceUTalk/SndStream5.cpp
-00000000 X ?RZBinaryToHex@@YAXPBXIPAD@Z  # src/o1/_unsorted/RZStringUtil.cpp
-00000000 X ?RZIsDigitChar@@YAHD@Z  # src/o1/_unsorted/RZStringUtil.cpp
-00000000 X ?RZMemSet16@@YAXPAGGI@Z  # src/o1/_unsorted/RZStringUtil.cpp
-00000000 X ?RZMemSet@nSGLDX7@@YAXPAXEI@Z  # src/o1/_unsorted/RZStringUtil.cpp
-00000000 X ?RZSetEnvironmentVariable@@YA_NPBD0@Z  # src/o1/_unsorted/RZStringUtil.cpp
-00000000 X ?RZStringToDoubleA@@YANPBD@Z  # src/o1/_unsorted/RZStringUtil.cpp
-00000000 X ?RZStringToInt64@@YA_JPBD@Z  # src/o1/_unsorted/RZStringUtil.cpp
 00000000 X ?V88@cSCLua@@UAEHH@Z  # src/game/cGZLua5Thread/SCLuaWrapper2.cpp
 00000000 X ?V89@cSCLua@@UAEXHPBD@Z  # src/game/cGZLua5Thread/SCLuaWrapper2.cpp
 00000000 X ?V90@cSCLua@@UAEXHPBD@Z  # src/game/cGZLua5Thread/SCLuaWrapper2.cpp
@@ -30058,7 +30051,6 @@
 00000000 X ?Dtor_00A7A2E0@@YAXXZ  # src/game/_unsorted/I04_00A7A2E0.cpp
 00000000 X ?Dtor_00A7A300@@YAXXZ  # src/game/_unsorted/I04_00A7A300.cpp
 00000000 X ?Dtor_00A7A320@@YAXXZ  # src/game/_unsorted/I04_00A7A320.cpp
-00000000 X ?Dtor_00A7A350@@YAXXZ  # src/game/_unsorted/I04_00A7A350.cpp
 00000000 X ?Dtor_00A7ACF0@@YAXXZ  # src/game/_unsorted/I04_00A7ACF0.cpp
 00000000 X ?Dtor_00A7AD10@@YAXXZ  # src/game/_unsorted/I04_00A7AD10.cpp
 00000000 X ?Dtor_00A7AD30@@YAXXZ  # src/game/_unsorted/I04_00A7AD30.cpp
@@ -34032,7 +34024,6 @@
 00000000 X ?simulate_day_events@cSC4AdvisorUtility_00422B40@@UAEXXZ  # src/game/cSC4AdvisorUtility/SUB12270125_00422B40_MU.cpp
 00000000 X ?FindNewResidence@cSC4MySim_0042A700@@UAE_NXZ  # src/game/cSC4MySim/SUB12270125_0042A700_MU.cpp
 00000000 X ?Init@cSC4MySimInputControl_00438860@@QAE_NPAVcSC4MySim_00438860@@@Z  # src/game/_unsorted/SUB12270125_00438860_MU.cpp
-00000000 X ?OnMouseMove@cSC4ViewInputControl_00438EA0@@QAE_NHHI@Z  # src/game/cSC4ViewInputControl/SUB12270125_00438EA0_MU.cpp
 00000000 X ?Init@cSC4MySimInputControl_0043A730@@QAE_NPAVcSC4MySim_0043A730@@@Z  # src/game/_unsorted/SUB12270125_0043A730_MU.cpp
 00000000 X ?MoveToNextTask@cSC4TutorialUIWinProc_00443BD0@@QAEXXZ  # src/game/cSC4TutorialUIWinProc/SUB12270125_00443BD0_MU.cpp
 00000000 X ??_C@_0BL@JGCFJIE@sc4?3?1?1action?1next_tutorial?$AA@  # src/game/cSC4TutorialUIWinProc/SUB12270125_00444160_MU.cpp
@@ -38908,3 +38899,13 @@
 00000000 X _Round_Super  # src/o1/_unsorted/TTInterp5.cpp
 00000000 X _Round_Super_45  # src/o1/_unsorted/TTInterp5.cpp
 00000000 X _Ins_FLIPPT  # src/o1/_unsorted/SUB12290111_008ACF89_MU.cpp
+00000000 X ?OnMouseMove@cSC4ViewInputControl_00438EA0@@QAE_NHHI@Z  # src/game/cSC4ViewInputControl/SUB12270125_00438EA0_MU.cpp
+00000000 X ??_C@_02FGLHBECB@0X?$AA@  # src/o1/_unsorted/RZStringUtil.cpp
+00000000 X ?RZBinaryToHex@@YAXPBXIPAD@Z  # src/o1/_unsorted/RZStringUtil.cpp
+00000000 X ?RZIsDigitChar@@YA_ND@Z  # src/o1/_unsorted/RZStringUtil.cpp
+00000000 X ?RZMemSet16@@YAXPAGGI@Z  # src/o1/_unsorted/RZStringUtil.cpp
+00000000 X ?RZMemSet@nSGLDX7@@YAXPAXEI@Z  # src/o1/_unsorted/RZStringUtil.cpp
+00000000 X ?RZSetEnvironmentVariable@@YA_NPBD0@Z  # src/o1/_unsorted/RZStringUtil.cpp
+00000000 X ?RZStringToDoubleA@@YANPBD@Z  # src/o1/_unsorted/RZStringUtil.cpp
+00000000 X ?RZStringToInt64@@YA_JPBD@Z  # src/o1/_unsorted/RZStringUtil.cpp
+00000000 X ?Sprintf@cRZString@@QAAAAV1@PBDZZ  # src/o1/_unsorted/RZStringUtil.cpp

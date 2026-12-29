@@ -5818,13 +5818,6 @@
 0096C122 30 text  # ?Free@cStmC@@QAE_NXZ  src/o1/cGZSndSegmentDataSourceUTalk/SndStream5.cpp
 0096C345 24 text  # ?Ready@cStmC@@QAE_NXZ  src/o1/cGZSndSegmentDataSourceUTalk/SndStream5.cpp
 0096C3D7 32 text  # ?Ready@cStmD@@QAE_NXZ  src/o1/cGZSndSegmentDataSourceUTalk/SndStream5.cpp
-0090FC5B 14 text  # ?RZStringToDoubleA@@YANPBD@Z  src/o1/_unsorted/RZStringUtil.cpp
-0090FC6F 80 text  # ?RZStringToInt64@@YA_JPBD@Z  src/o1/_unsorted/RZStringUtil.cpp
-0090FEF4 3F text  # ?RZBinaryToHex@@YAXPBXIPAD@Z  src/o1/_unsorted/RZStringUtil.cpp
-0090FF9C 15 text  # ?RZSetEnvironmentVariable@@YA_NPBD0@Z  src/o1/_unsorted/RZStringUtil.cpp
-0090E247 15 text  # ?RZIsDigitChar@@YAHD@Z  src/o1/_unsorted/RZStringUtil.cpp
-0090FFB1 17 text  # ?RZMemSet@nSGLDX7@@YAXPAXEI@Z  src/o1/_unsorted/RZStringUtil.cpp
-0090FFC8 3B text  # ?RZMemSet16@@YAXPAGGI@Z  src/o1/_unsorted/RZStringUtil.cpp
 008B8400 AE text  # ?V88@cSCLua@@UAEHH@Z  src/game/cGZLua5Thread/SCLuaWrapper2.cpp
 008B84B0 89 text  # ?V89@cSCLua@@UAEXHPBD@Z  src/game/cGZLua5Thread/SCLuaWrapper2.cpp
 008B8540 92 text  # ?V90@cSCLua@@UAEXHPBD@Z  src/game/cGZLua5Thread/SCLuaWrapper2.cpp
@@ -31636,7 +31629,6 @@
 00A7A2E0 1B text  # ?Dtor_00A7A2E0@@YAXXZ  src/game/_unsorted/I04_00A7A2E0.cpp
 00A7A300 1B text  # ?Dtor_00A7A300@@YAXXZ  src/game/_unsorted/I04_00A7A300.cpp
 00A7A320 1B text  # ?Dtor_00A7A320@@YAXXZ  src/game/_unsorted/I04_00A7A320.cpp
-00A7A350 1B text  # ?Dtor_00A7A350@@YAXXZ  src/game/_unsorted/I04_00A7A350.cpp
 00A7ACF0 1B text  # ?Dtor_00A7ACF0@@YAXXZ  src/game/_unsorted/I04_00A7ACF0.cpp
 00A7AD10 1B text  # ?Dtor_00A7AD10@@YAXXZ  src/game/_unsorted/I04_00A7AD10.cpp
 00A7AD30 1B text  # ?Dtor_00A7AD30@@YAXXZ  src/game/_unsorted/I04_00A7AD30.cpp
@@ -35753,7 +35745,6 @@
 00422B40 4B3 text  # ?simulate_day_events@cSC4AdvisorUtility_00422B40@@UAEXXZ  src/game/cSC4AdvisorUtility/SUB12270125_00422B40_MU.cpp
 0042A700 2E3 text  # ?FindNewResidence@cSC4MySim_0042A700@@UAE_NXZ  src/game/cSC4MySim/SUB12270125_0042A700_MU.cpp
 00438860 2EC text  # ?Init@cSC4MySimInputControl_00438860@@QAE_NPAVcSC4MySim_00438860@@@Z  src/game/_unsorted/SUB12270125_00438860_MU.cpp
-00438EA0 4D7 text  # ?OnMouseMove@cSC4ViewInputControl_00438EA0@@QAE_NHHI@Z  src/game/cSC4ViewInputControl/SUB12270125_00438EA0_MU.cpp
 0043A730 2F9 text  # ?Init@cSC4MySimInputControl_0043A730@@QAE_NPAVcSC4MySim_0043A730@@@Z  src/game/_unsorted/SUB12270125_0043A730_MU.cpp
 00443BD0 240 text  # ?MoveToNextTask@cSC4TutorialUIWinProc_00443BD0@@QAEXXZ  src/game/cSC4TutorialUIWinProc/SUB12270125_00443BD0_MU.cpp
 00444160 31A text  # ?DoWinProcMessage@cSC4TutorialUIWinProc_00444160@@UAE_NPAVcIGZWin@@PAUcGZWinMessage_00444160@@@Z  src/game/cSC4TutorialUIWinProc/SUB12270125_00444160_MU.cpp
@@ -41121,3 +41112,17 @@
 008AE0FA 2A text  # _Ins_DELTAC3  src/o1/_unsorted/TTInterp5.cpp
 008AD0E6 22D text  # _Ins_AlignRelFit  src/o1/_unsorted/TTInterp5.cpp
 008ACF89 36 text  # _Ins_FLIPPT  src/o1/_unsorted/SUB12290111_008ACF89_MU.cpp
+00438B50 348 text  # ?GetIconInstance_00438EA0@@YAIPAVcOccupant_00438EA0@@@Z  src/game/cSC4ViewInputControl/SUB12270125_00438EA0_MU.cpp
+00438EA0 4D7 text  # ?OnMouseMove@cSC4ViewInputControl_00438EA0@@QAE_NHHI@Z  src/game/cSC4ViewInputControl/SUB12270125_00438EA0_MU.cpp
+00A7A350 1B text  # _$E2  src/game/cSC4ViewInputControl/SUB12270125_00438EA0_MU.cpp
+00B20E20 14 data  # ?groups@?4??GetIconInstance_00438EA0@@YAIPAVcOccupant_00438EA0@@@Z@4V?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@A  src/game/cSC4ViewInputControl/SUB12270125_00438EA0_MU.cpp
+00B20E34 4 data  # ?$S1@?4??GetIconInstance_00438EA0@@YAIPAVcOccupant_00438EA0@@@Z@4IA  src/game/cSC4ViewInputControl/SUB12270125_00438EA0_MU.cpp
+0090FC5B 14 text  # ?RZStringToDoubleA@@YANPBD@Z  src/o1/_unsorted/RZStringUtil.cpp
+0090FC6F 80 text  # ?RZStringToInt64@@YA_JPBD@Z  src/o1/_unsorted/RZStringUtil.cpp
+0090FEF4 3F text  # ?RZBinaryToHex@@YAXPBXIPAD@Z  src/o1/_unsorted/RZStringUtil.cpp
+0090FF9C 15 text  # ?RZSetEnvironmentVariable@@YA_NPBD0@Z  src/o1/_unsorted/RZStringUtil.cpp
+0090E247 15 text  # ?RZIsDigitChar@@YA_ND@Z  src/o1/_unsorted/RZStringUtil.cpp
+0090FFB1 17 text  # ?RZMemSet@nSGLDX7@@YAXPAXEI@Z  src/o1/_unsorted/RZStringUtil.cpp
+0090FFC8 3B text  # ?RZMemSet16@@YAXPAGGI@Z  src/o1/_unsorted/RZStringUtil.cpp
+0090F574 671 text  # ?Sprintf@cRZString@@QAAAAV1@PBDZZ  src/o1/_unsorted/RZStringUtil.cpp
+00ACE740 3 rdata  # ??_C@_02FGLHBECB@0X?$AA@  src/o1/_unsorted/RZStringUtil.cpp

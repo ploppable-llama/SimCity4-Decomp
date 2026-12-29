@@ -1,1 +1,0 @@
-008722D0	noratheexplora	b132: returns the 8-byte struct by value (eax is the hidden pointer; the caller 008730F0 copies from it). The original also stores the value in an 8-byte local. 9 forms with vc70 and vc6: no local is kept, 0.529. Written from the binary only.

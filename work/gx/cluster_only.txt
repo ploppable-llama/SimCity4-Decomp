@@ -3,7 +3,7 @@
 0075BA90
 # 007BAEA0 cSC4WinSnapshotAlbum::update_list_of_album_directories: dec/sub12171417_007BAEA0_nm.cpp matches only with callee 007BA9D0 (not matching) earlier in the file
 007BAEA0
-# 00A6C808 (MP3 synthesis filter): dec/sub12271646_00A6C808_nm.cpp matches only with its file-static callee 00A6B918 (not matching) in the same file
+# 00A6C808 (MP3 synthesis filter): dec/sub12290127_00A6B918_nm.cpp matches only with its file-static callee 00A6B918 (not matching) in the same file
 00A6C808
 # file-static line helpers of 00827380 (not matching): dec/sub12271656_008270C0_nm.cpp matches them only with that caller in the same file
 008270C0

@@ -1,1 +1,0 @@
-00870530	noratheexplora	b132: vc70 is the compiler (0.023). Left: e->flt is loaded once before the jp in the original, in each arm in ours; same in 0086B770. Locals in either arm, a shared local, early return, reversed test, element or pointer form: no change; one local before the test puts it in ecx (0.062). Written from the binary only.

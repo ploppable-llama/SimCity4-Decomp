@@ -1,1 +1,0 @@
-0086CA60	noratheexplora	b132: vc6 0.008 (shl ecx,1 for add ecx,ecx), vc70 0.012 (only push ebx: the original saves ebx before the n <= 0 return). pos * 2, /G5, /O2 on vc6: no change. The same early push is left in 0086AB30 and 00870CA0 with vc70. Written from the binary only.
