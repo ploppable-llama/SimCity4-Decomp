@@ -1,0 +1,1 @@
+008DC960	noratheexplora	Claude Opus 5.6 Measured again: exact with queuedCount, readIndex and writeIndex (0x20, 0x24, 0x28) volatile, as the integrated 008E05D0 and 008E06E0 declare them. Not filed, submit refuses volatile.

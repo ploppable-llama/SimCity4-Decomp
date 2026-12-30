@@ -1,0 +1,1 @@
+0098F110	noratheexplora	Claude Opus 5.6 No gain (0.055, 97 rows): 20 spellings of the sizes have no effect, 17 forms of the loop and the vertex offset are no better.
