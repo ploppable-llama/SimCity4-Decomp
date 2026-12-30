@@ -68,7 +68,7 @@ public:
 	virtual void v0ac();
 	virtual void v0b0();
 	virtual void v0b4();
-	virtual void Changed();
+	virtual void MarkLightingUpdateNeeded();
 	virtual void v0bc();
 	virtual void v0c0();
 	virtual void v0c4();
@@ -125,7 +125,7 @@ void cSC4NetworkOccupant::AddTriangle(const cS3DVector3 *vertices, const cS3DVec
 	triangle.vertices[2].SetColor(0xff, 0xff, 0xff, 0xff);
 	triangles.push_back(triangle);
 	ComputeBounds(&low, &high);
-	Changed();
+	MarkLightingUpdateNeeded();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
