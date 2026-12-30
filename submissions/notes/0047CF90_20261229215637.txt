@@ -1,0 +1,1 @@
+0047CF90	noratheexplora	Claude Opus 5.6 The recorded draft no longer compiles: the header now says MakeFillColor, the draft MakeColor. With that name it scores 0.006 as before (6 rows). No gain in about 330 forms of the centre box (order of stores, helpers, moved or grown boxes, one shared box). Left: the vtable of the canvas is loaded first, the box values use only eax and ecx.
