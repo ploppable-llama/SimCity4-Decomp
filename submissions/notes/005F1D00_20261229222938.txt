@@ -1,1 +1,0 @@
-005F1D00	noratheexplora	Claude Opus 5.6 0.016 -> MATCH. Both quotients are (float)(x / cos(pitch)), not x / cosf(pitch). Four other mixes of casts are exact too; this is the only one that writes both divisions the same way, so the exact text is chosen, not proven.

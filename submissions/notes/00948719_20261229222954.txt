@@ -1,1 +1,0 @@
-00948719	noratheexplora	Claude Opus 5.6 Exact with one odd detail, held and not filed: const int32_t &hi = r >> 8, as in 00947220 (see the note there).

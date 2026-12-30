@@ -1,1 +1,0 @@
-009A0ACC	noratheexplora	Claude Opus 5.6 No gain (0.015), about 290 forms: order of cases, helpers, references, the call of slot 99 in several arms. With that call in both arms of 0xD3 the shared block stands in the right place, but this-4 stays in ebx (0.017). A return from case 0xD7 gives 0.005, never 0.

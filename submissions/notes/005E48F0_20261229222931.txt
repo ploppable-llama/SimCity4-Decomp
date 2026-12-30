@@ -1,1 +1,0 @@
-005E48F0	noratheexplora	Claude Opus 5.6 0.011 -> MATCH. The index of the cell goes into a float before it is multiplied (inline helper CellCenter, inferred), and value = (float)(factor * strength). Plain casts without that float stop at 0.007.
