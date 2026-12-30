@@ -177,7 +177,9 @@ struct cISC4Occupant
 {
 	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual cISCPropertyHolder *AsPropertyHolder();                // +0x0c
-	V4 V4 V1 V1 V1
+	V4 V1 V1 V1
+	virtual bool GetBoundingCityCells(cRZRect &rect);                // +0x2c
+	V1 V1 V1
 	virtual void vfn_0x3c(); V4 V1
 	virtual void GetCell(int &cellX, int &cellZ);                  // +0x54
 };
@@ -269,10 +271,9 @@ private:
 	int state;
 };
 
-struct cISC4Lot { V4 V4 V1 V1 V1 virtual void GetBoundingRect(cRZRect &rect); };   // +0x2c
 struct tTransitSwitch
 {
-	cISC4Lot *lot;
+	cISC4Occupant *occupant;
 	char pad_0x04[0xc];
 	bool hasCar : 1, hasBus : 1, hasRail : 1;          // +0x10
 	bool counted;                                                  // +0x11
@@ -416,7 +417,7 @@ void cSC4TrafficSimulator::PrepareAfterLoad()
 			{
 				transitSwitch.counted = true;
 				cRZRect rect;
-				transitSwitch.lot->GetBoundingRect(rect);
+				transitSwitch.occupant->GetBoundingCityCells(rect);
 				transitSwitch.cellX = rect.left;
 				transitSwitch.cellZ = rect.top;
 			}
