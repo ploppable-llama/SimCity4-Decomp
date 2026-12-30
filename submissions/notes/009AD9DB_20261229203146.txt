@@ -1,0 +1,1 @@
+009AD9DB	noratheexplora	Claude Opus 5.6 About 160 more forms with end, start, width, heading, end test, step or return repeated in the arms: still 0.162 (46 rows); repeating the computation of end is worse (91 rows or more).

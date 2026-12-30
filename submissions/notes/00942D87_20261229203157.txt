@@ -1,0 +1,1 @@
+00942D87	noratheexplora	Claude Opus 5.6 65 more forms (inline check and read helpers, reference temporaries, repeated arms): 0.105 stays, the two slots stay swapped.
