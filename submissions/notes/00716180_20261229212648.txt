@@ -1,0 +1,1 @@
+00716180	noratheexplora	Claude Opus 5.6 No gain (0.020). None of 40 integrated functions with reserve expands it, and the exe has no second copy of the pattern. No effect: pragmas, explicit instantiation, a wrapper or derived class that calls reserve(64), a member vector, other element types.

@@ -1,0 +1,1 @@
+0052B450	noratheexplora	Claude Opus 5.6 0.287 -> 0.282. count declared outside the loop (only the slots support it). Repeating the branch ends does not help (0.359 to 0.466). Left: the constant 0 keeps a register in the clamps, so outerLeft and the start cell get none.

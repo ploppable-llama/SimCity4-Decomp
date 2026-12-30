@@ -1,0 +1,1 @@
+00708110	noratheexplora	Claude Opus 5.6 No gain (0.112). Diagnosis only: (*it)->vfn_0x48() gives 0.086 and the exact size, but with a reload the binary does not have, so the outer iterator lacks one use that leaves no code.

@@ -1,0 +1,1 @@
+0069C370	noratheexplora	Claude Opus 5.6 No gain (0.005). Left: fild and fdivp at 0069C7D5 against our fidiv, and padding. Two float locals give the pair in small tests, but leave a value on the x87 stack in the whole function (0.007 to 0.012). About 190 forms; only a factor 1.0f matches, nothing in the binary shows it.
