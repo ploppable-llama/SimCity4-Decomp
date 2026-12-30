@@ -1,0 +1,1 @@
+004C92A0	noratheexplora	Claude Opus 5.6 No gain (0.296): an x87 value stays live over the call of 004C4160; 7 forms, 0.352 at best.

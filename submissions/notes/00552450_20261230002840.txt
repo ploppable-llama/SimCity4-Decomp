@@ -1,0 +1,1 @@
+00552450	noratheexplora	Claude Opus 5.6 0.187 -> 0.053, shape 0: the deque is read through a reference, which makes the copy of the iterator exact, with its dead store. Left: 4 instructions, eax and edx against ecx and eax around the call of slot 0x124. About 345 spellings do not change them.

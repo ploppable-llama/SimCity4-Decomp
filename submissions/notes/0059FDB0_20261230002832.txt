@@ -1,0 +1,1 @@
+0059FDB0	noratheexplora	Claude Opus 5.6 0059FDB0 and 005A2620 (both 0.203 before): the key is a std::string (004B5CA0 is the string compare), the body is the insert_unique of STLport. The body of 004B5CA0 has to stand above the callers, with __declspec(noinline), because cl would expand it otherwise (292 B); why the original calls it is not known.

@@ -1,0 +1,1 @@
+00461C10	noratheexplora	Claude Opus 5.6 0.162 -> MATCH. The real vector::operator=; the uninitialised copy 006D6880 is reached through __copy_aux and one more inline helper. One, two or three such layers are all exact, none gives 0.162. The name of the helper is a guess.
