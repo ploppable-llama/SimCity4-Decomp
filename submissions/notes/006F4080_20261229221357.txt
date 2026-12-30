@@ -1,0 +1,1 @@
+006F4080	noratheexplora	Claude Opus 5.6 No gain (0.027, 56 rows): 85 forms of the reject arm (order, guards, own or shared Release; the others 68 rows or more), 16 forms that share it, skip or i over the loops. Left: the Release of the reject block is not merged with the common one, and placedCounts[i] is read a second time.
