@@ -239,9 +239,9 @@ public:
 	virtual cIGZWin *AsIGZWin() = 0;          // +0x0c
 	virtual int GetValue() = 0;               // +0x10
 	virtual void SetValue(int value) = 0;     // +0x14
-	virtual void SetMinimum(int value) = 0;   // +0x18
+	virtual void SetMinimumValue(int value) = 0;   // +0x18
 	SLOT(0x1c)
-	virtual void SetMaximum(int value) = 0;   // +0x20
+	virtual void SetMaximumValue(int value) = 0;   // +0x20
 };
 
 class cIGZWinGrid : public cIGZUnknown
@@ -485,8 +485,8 @@ void cSC4AudioPreferencesWinProc::InsertMusicList()
 	if (window->GetChildAsRecursive(0x8a550c51, 0x21325207, slider.AsPPVoid()))
 	{
 		uint32_t volume = mSavedSettings.musicVolume;
-		slider->SetMinimum(0);
-		slider->SetMaximum(1000);
+		slider->SetMinimumValue(0);
+		slider->SetMaximumValue(1000);
 		NotifyDialog<cIGZWinSlider>(slider, mWindow);
 		if (volume > kMaxMusicVolume)
 			volume = kMaxMusicVolume;
@@ -508,8 +508,8 @@ void cSC4AudioPreferencesWinProc::InsertMusicList()
 	if (window->GetChildAsRecursive(0x8a550c53, 0x21325207, slider.AsPPVoid()))
 	{
 		uint32_t volume = mSavedSettings.soundVolume;
-		slider->SetMinimum(0);
-		slider->SetMaximum(1000);
+		slider->SetMinimumValue(0);
+		slider->SetMaximumValue(1000);
 		NotifyDialog<cIGZWinSlider>(slider, mWindow);
 		if (volume > kMaxSoundVolume)
 			volume = kMaxSoundVolume;
