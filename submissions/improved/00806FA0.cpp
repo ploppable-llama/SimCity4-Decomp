@@ -383,7 +383,8 @@ public:
 
 __forceinline bool ReadTag(cIGZPersistDBSerialRecord *record, uint32_t &tag, const char *expected)
 {
-	return record->GetFieldUint32(tag) && strncmp(reinterpret_cast<const char *>(&tag), expected, 4) == 0;
+	bool ok = record->GetFieldUint32(tag);
+	return ok && strncmp(reinterpret_cast<const char *>(&tag), expected, 4) == 0;
 }
 
 #pragma code_seg(".text$00806FA0")
