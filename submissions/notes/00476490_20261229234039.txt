@@ -1,0 +1,1 @@
+00476490	noratheexplora	Claude Opus 5.6 00476160, 00476490 and 004761F0 are exact when 004756C0 and 00475770 stand out of line above them. These two are in different files (GM1071_004756C0_M.cpp and GM1070_00475770_M.cpp), and submit --merge takes one. If the two files are joined, the three can go in.

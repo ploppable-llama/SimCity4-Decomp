@@ -94,18 +94,74 @@ struct tPoleConnection                                          // 0x2c bytes
 };
 
 char __cdecl GetDirection(uint32_t fromX, uint32_t fromZ, uint32_t toX, uint32_t toZ);   // 0x0061F4C0
-void __cdecl EvaluateWire(const cS3DVector3 &from, const cS3DVector3 &fromControl, const cS3DVector3 &toControl,
-	const cS3DVector3 &to, cS3DVector3 *points, int count);   // 0x006493B0
+
+// The curve of a wire from one end to the other, shaped by two control points, at count evenly spaced parameters; the
+// start point itself is not written. 0x006493B0
+inline void EvaluateWire(const cS3DVector3 &from, const cS3DVector3 &fromControl, const cS3DVector3 &toControl,
+	const cS3DVector3 &to, cS3DVector3 *points, int count)
+{
+	const float step = (float)(1.0 / (float)count);
+	double t = step;
+	for (int i = 0; i < count; ++i)
+	{
+		double t2 = t * t;
+		double t3 = t2 * t;
+		// the weights of the four points
+		double a = 1.0 - 3.0 * t + 3.0 * t2 - t3;
+		double b = 3.0 * t - 6.0 * t2 + 3.0 * t3;
+		double c = 3.0 * t2 - 3.0 * t3;
+		double d = t3;
+		points[i].x = (float)(from.x * a + fromControl.x * b + toControl.x * c + to.x * d);
+		points[i].y = (float)(from.y * a + fromControl.y * b + toControl.y * c + to.y * d);
+		points[i].z = (float)(from.z * a + fromControl.z * b + toControl.z * c + to.z * d);
+		t += step;
+	}
+}
+
+inline const float &Min(const float &a, const float &b) { return b < a ? b : a; }
+inline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
 
 class cSC4PowerPoleOccupant : public cISC4PowerPoleOccupant
 {
 public:
 	void ConnectWires(cSC4PowerPoleOccupant *other);            // 0x0064D510
 	void ConnectTo(cSC4PowerPoleOccupant *other, const tWireModelList *models);
-	bool GetCorners(char direction, cS3DVector3 *corners);  // 0x00649BA0
-	void GetControlPoints(cS3DVector3 start, cS3DVector3 end, cS3DVector3 &fromControl, cS3DVector3 &toControl, uint32_t &count);   // 0x0064A6C0
-	// 0x0064B6E0, written after its integrated file (not byte-verified here). Its body is visible in the original: ConnectTo
-	// keeps the list head and the vector members of the connection in registers across the calls that follow.
+	// The bodies of GetCorners, GetControlPoints and EvaluateWire are visible in the original: the two functions that connect
+	// wires load the next component of a corner before they store the previous one, although the arrays and vectors
+	// were passed to these functions by address.
+	// 0x00649BA0
+	bool GetCorners(char direction, cS3DVector3 *corners)
+	{
+		unsigned char quarter = (unsigned char)direction % 4;
+		int first = quarter * 4;
+		corners[0] = cornerOffsets[first + 0];
+		corners[0] += GetPosition();
+		corners[1] = cornerOffsets[first + 1];
+		corners[1] += GetPosition();
+		corners[2] = cornerOffsets[first + 2];
+		corners[2] += GetPosition();
+		corners[3] = cornerOffsets[first + 3];
+		corners[3] += GetPosition();
+		return true;
+	}
+	// 0x0064A6C0
+	// Two points around the middle of the line, lowered by a sag that grows with the length, and a number of segments.
+	void GetControlPoints(cS3DVector3 start, cS3DVector3 end, cS3DVector3 &first, cS3DVector3 &second, uint32_t &segments)
+	{
+		cS3DVector3 direction = end - start;
+		float length = direction.Length();
+		direction.Normalize();
+		float offset = Min((DAT_00b46750 * 0.01f) * length, DAT_00b46754);
+		float sag = Min(((DAT_00b46748 * 0.01f) * length) * length, DAT_00b4674c);
+		float half = length * 0.5f;
+		first = direction * (half - offset) + start;
+		first[1] -= sag;   // through operator[]: the binary stores y and loads it again
+		second = direction * (half + offset) + start;
+		second[1] -= sag;
+		segments = (uint32_t)Max(length / DAT_00b46744, (float)DAT_00b46740);
+	}
+	// 0x0064B6E0. Its body is visible in the original: ConnectTo keeps the list head and the vector members of the
+	// connection in registers across the calls that follow.
 	void AddWireModels(tPoleConnection *connection, const tWireModelList *models)
 	{
 		if (models)
@@ -132,69 +188,6 @@ private:
 	cS3DVector3 *cornerOffsets;                                 // +0xe4, four corners for each of four directions
 	cS3DVector3 GetPosition() const { return mPosition; }
 };
-
-// The bodies of GetCorners (0x00649BA0, integrated), EvaluateWire (0x006493B0, not byte-verified) and GetControlPoints
-// (0x0064A6C0, matched) are visible in the original: the two functions that connect wires load the next component
-// of a corner before they store the previous one, although the arrays and vectors were passed to these functions by address.
-#pragma code_seg(".text$006493B0")
-// A cubic curve through two end points and two control points; the first point is not written (not byte-verified).
-void EvaluateWire(const cS3DVector3 &from, const cS3DVector3 &fromControl, const cS3DVector3 &toControl,
-	const cS3DVector3 &to, cS3DVector3 *points, int count)
-{
-	float step = 1.0f / count;
-	float t = step;
-	for (int i = 0; i < count; ++i)
-	{
-		double t2 = t * t;
-		double t3 = t2 * t;
-		double a = 1.0 - 3.0 * t + 3.0 * t2 - t3;
-		double b = 3.0 * t - 6.0 * t2 + 3.0 * t3;
-		double c = 3.0 * t2 - 3.0 * t3;
-		points[i].x = from.x * a + fromControl.x * b + toControl.x * c + to.x * t3;
-		points[i].y = from.y * a + fromControl.y * b + toControl.y * c + to.y * t3;
-		points[i].z = from.z * a + fromControl.z * b + toControl.z * c + to.z * t3;
-		t += step;
-	}
-}
-#pragma code_seg()
-
-#pragma code_seg(".text$00649BA0")
-bool cSC4PowerPoleOccupant::GetCorners(char direction, cS3DVector3 *corners)
-{
-	unsigned char quarter = (unsigned char)direction % 4;
-	int first = quarter * 4;
-	corners[0] = cornerOffsets[first + 0];
-	corners[0] += GetPosition();
-	corners[1] = cornerOffsets[first + 1];
-	corners[1] += GetPosition();
-	corners[2] = cornerOffsets[first + 2];
-	corners[2] += GetPosition();
-	corners[3] = cornerOffsets[first + 3];
-	corners[3] += GetPosition();
-	return true;
-}
-#pragma code_seg()
-
-inline const float &Min(const float &a, const float &b) { return b < a ? b : a; }
-inline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
-
-#pragma code_seg(".text$0064A6C0")
-// Two points around the middle of the line, lowered by a sag that grows with the length, and a number of segments.
-void cSC4PowerPoleOccupant::GetControlPoints(cS3DVector3 start, cS3DVector3 end, cS3DVector3 &first, cS3DVector3 &second, uint32_t &segments)
-{
-	cS3DVector3 direction = end - start;
-	float length = direction.Length();
-	direction.Normalize();
-	float offset = Min((DAT_00b46750 * 0.01f) * length, DAT_00b46754);
-	float sag = Min(((DAT_00b46748 * 0.01f) * length) * length, DAT_00b4674c);
-	float half = length * 0.5f;
-	first = direction * (half - offset) + start;
-	first[1] -= sag;   // through operator[]: the binary stores y and loads it again
-	second = direction * (half + offset) + start;
-	second[1] -= sag;
-	segments = (uint32_t)Max(length / DAT_00b46744, (float)DAT_00b46740);
-}
-#pragma code_seg()
 
 #pragma code_seg(".text$0064D510")
 // Builds the wires to a pole that is already connected again.
@@ -312,5 +305,3 @@ void cSC4PowerPoleOccupant::ConnectTo(cSC4PowerPoleOccupant *other, const tWireM
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4PowerPoleOccupant/GM1706_00649BA0_MU.cpp
-// merge-vas: 0064A6C0 0064D510 0064E3E0
