@@ -1,0 +1,1 @@
+0049D5A0	noratheexplora	Claude Opus 5.6 Exact with RoundToInt of sc4_asm.h (the binary has fstp, fld, fistp at 0049D5FA). Not filed: the address is not in work/gx/asmok.txt; the line would be 0049D5A0 sc4_asm.h: RoundToInt (fld, fistp). The body of 0049D0E0 has to be visible.

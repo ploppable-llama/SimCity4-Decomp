@@ -1,0 +1,1 @@
+00460090	noratheexplora	Claude Opus 5.6 No gain (0.197). Only this (esi, original edi) and the framework pointer change places; vtable stores, base constructor and order of the calls agree, so class layout and initialiser list are not the cause. No effect: visible dummy bodies for the callees (7 of 8 sets; a visible AddDirector gives 0.310), the number of AddCls calls.
