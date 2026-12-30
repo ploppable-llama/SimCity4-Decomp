@@ -1,0 +1,1 @@
+006287D0	noratheexplora	Claude Opus 5.6 No gain (0.048), about 70 forms: helpers by value, reference or unsigned 0.048 to 0.146, the lastRun test repeated in both arms 0.050, an index loop 0.273. Left: the original loads lastRun again at 006288B6.

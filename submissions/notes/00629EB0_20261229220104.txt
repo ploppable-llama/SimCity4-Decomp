@@ -1,0 +1,1 @@
+00629EB0	noratheexplora	Claude Opus 5.6 No gain (0.014), about 190 forms: loop variables in a cell point 0.292, bounds as one array or rectangle 0.082, two int[2] 0.014.
