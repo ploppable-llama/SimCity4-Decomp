@@ -1,0 +1,1 @@
+00A283E0	noratheexplora	Claude Opus 5.6 No gain (0.194), about 560 forms. The original keeps the stream in edi and platform in esi, ours platform and align. Leaving out align or more uses of the stream do not settle it; with either half of the function removed the stream does get a register.
