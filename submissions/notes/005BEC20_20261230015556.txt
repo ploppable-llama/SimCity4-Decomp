@@ -1,0 +1,1 @@
+005BEC20	noratheexplora	Claude Opus 5.6 No gain over the draft in #149 (46 rows), about 5,000 texts. 44 rows only with dead locals (diagnosis). Plain text of the vector classes gives 61 to 77. Left: the order of the terms in sums of products.
