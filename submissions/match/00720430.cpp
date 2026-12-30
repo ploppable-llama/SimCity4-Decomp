@@ -17,8 +17,8 @@ struct cIGZFramework {
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
+	virtual void *Allocate(uint32_t n);
+	virtual void Deallocate(void *p);
 };
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
 extern cIGZAllocatorService *gConnectionListAllocService;   // 0xB207DC
@@ -48,8 +48,8 @@ public:
 		}
 		return gConnectionListAllocService;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -84,8 +84,8 @@ public:
 		}
 		return gOccupantListAllocService;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -187,7 +187,7 @@ struct cISC4NetworkOccupant                                        // 0xA821EF94
 {
 	V1 V1 virtual uint32_t Release(); V1
 	V16 V1 V1
-	virtual bool HasNetworkFlag(int network);                      // +0x58
+	virtual bool IsOfType(int network);                      // +0x58
 };
 typedef std::list<cISC4Occupant *, OccupantListAlloc<cISC4Occupant *> > OccupantList;
 
@@ -480,7 +480,7 @@ void cSC4TrafficSimulator::PrepareAfterLoad()
 			{
 				for (int network = 0; network < 13; ++network)
 				{
-					if (networkOccupant->HasNetworkFlag(network))
+					if (networkOccupant->IsOfType(network))
 						++networkCounts[network];
 				}
 				networkOccupant->Release();
