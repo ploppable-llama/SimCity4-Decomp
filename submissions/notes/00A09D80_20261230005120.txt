@@ -1,0 +1,1 @@
+00A09D80	noratheexplora	Claude Opus 5.6 No gain (0.040, slots only), about 380 forms. The change that helped 00A0CE00 does not carry over. No effect: types of locals, zero initialisers, conditional expressions. The YOrigin helper with two returns is still needed.
