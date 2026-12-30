@@ -1,0 +1,1 @@
+00A07D30	noratheexplora	Claude Opus 5.6 0.066 -> MATCH. int ok, not bool; one do while (ok && type != kGifEnd && (image ? frame < wanted : 1)); one shared return gif. Shown by the order of the blocks at 00A07F7D, 00A07FF0, 00A08030 and the shared return at 00A07F8B with eax = gif = 0.

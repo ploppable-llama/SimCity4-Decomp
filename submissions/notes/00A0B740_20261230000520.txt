@@ -1,0 +1,1 @@
+00A0B740	noratheexplora	Claude Opus 5.6 No gain (0.112), about 1,280 forms. Nearest structure (shape 0.005 instead of 0.009, but more rows): zeros in the order headersize, masksize, packed, compression; imagesize = 0 after palettesize; a named offset sum. Left there: numcolours, masksize and imagesize turned by one (original ebp, esi, edi) and one lea near 00A0BB64.
