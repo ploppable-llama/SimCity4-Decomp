@@ -1,0 +1,1 @@
+004AA6D0	noratheexplora	Claude Opus 5.6 Rewritten from the disassembly, no gain (0.326): separate ints for start and end as the slots suggest 0.333; fields read without locals 0.400 to 0.455; the add and remove arms as inline functions change nothing. Left: ours keeps 0 in ebx where the original has startX, and the occupant pointers share slots.
