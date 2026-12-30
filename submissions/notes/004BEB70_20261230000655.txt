@@ -1,0 +1,1 @@
+004BEB70	noratheexplora	Claude Opus 5.6 No gain (0.060). The one cause is the kept store of center.y. With 004BE5D0 visible, any read, copy or reference of its unused center makes it exact, for example const cS3DVector3 &position = center; 004BE5D0 shows no trace of that, so it is not filed.
