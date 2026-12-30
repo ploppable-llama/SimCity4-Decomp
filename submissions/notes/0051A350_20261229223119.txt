@@ -1,0 +1,1 @@
+0051A350	noratheexplora	Claude Opus 5.6 No gain (0.022). No effect: a pointer key with its own hash, an unsigned int or long key, the list by pointer. Worse: equal_range (0.420), while with break (0.684). Left: the copy of the next node through eax at 0051A395.
