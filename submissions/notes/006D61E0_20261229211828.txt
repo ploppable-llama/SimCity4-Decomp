@@ -1,0 +1,1 @@
+006D61E0	noratheexplora	Claude Opus 5.6 No gain (0.562). Writing node->type and previous->x out at each use gives node in esi, previous in edi and x in ebp as in the original, but so far only in forms the binary contradicts (coordinates compared as shorts, the type read again: 0.410; the original compares ints and keeps the type at [esp+0x13]).

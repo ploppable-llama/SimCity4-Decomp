@@ -1,0 +1,1 @@
+004BBF50	noratheexplora	Claude Opus 5.6 No gain (0.242) in about 5,000 more forms (+= per neighbour, wrap expressions in place, inline helpers, loops, order of the probes). A signed count is better in rows but gives jle and jge where the original has jbe and jae. Left: this in edi, height loaded twice and x spilled, all in the wrap branch.

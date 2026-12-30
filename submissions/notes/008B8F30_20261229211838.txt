@@ -1,0 +1,1 @@
+008B8F30	noratheexplora	Claude Opus 5.6 No gain (0.162): empty base, interface base, both, a local base pointer (0.162 each), call through a member pointer (0.167). The copy mov edi, esi at 008B8FF9 is unexplained.
