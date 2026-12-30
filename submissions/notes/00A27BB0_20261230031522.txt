@@ -1,0 +1,1 @@
+00A27BB0	noratheexplora	Claude Opus 5.6 No gain (0.025), about 645 forms. Left: the place of the RefPack arm (mov eax, 2 at 00A27F30), the exit for offset == 0 and three slots in the index loop. Early returns give the exact size but 0.034. One combined range test gives 00A27E43 to 5D but moves the block at 00A27F50 to the end.

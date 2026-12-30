@@ -1,0 +1,1 @@
+00A2A000	noratheexplora	Claude Opus 5.6 0.026 -> 0.017, shape 0, about 1,120 forms. The header is written through structs with named bytes, which removes one lea; a size helper with a count settles the other slots. Left: rowBytes and the image size change places (slots 4 and 8), which moves one store behind the imul. The double test of noHeader is still there: else gives 0.079.
