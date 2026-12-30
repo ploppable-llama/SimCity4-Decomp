@@ -1,0 +1,1 @@
+00639790	noratheexplora	Claude Opus 5.6 No gain (0.168). 50 forms with nested row loops are all worse (588 rows or more against 416). Diagnosis only: if (!hasFlagB) hasFlagB = (flags & 0x20000) != 0 gives 0.130 and puts the flag in bl, but it compiles to shr and and, while the binary branches (test, jne, mov bl,1).
