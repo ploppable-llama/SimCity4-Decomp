@@ -1,0 +1,1 @@
+009425A2	noratheexplora	Claude Opus 5.6 0.0xx -> MATCH. The attribute loop binds the value of the map entry to a const cRZString reference (only val is needed, key is there for symmetry); the three arms are plain: id from the hash, then sink->SetValue(&id, v), sink read after the hash as in the binary.
