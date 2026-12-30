@@ -1,0 +1,1 @@
+004FE050	noratheexplora	Claude Opus 5.6 No gain on the draft of #149 (0.012), about 2,500 texts; none gives fst, fmulp behind fsin. In the exe that sequence stands only here and in 00747510, where the sine is a float local that is used again.

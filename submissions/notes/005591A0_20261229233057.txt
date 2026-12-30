@@ -1,0 +1,1 @@
+005591A0	noratheexplora	Claude Opus 5.6 No gain on the draft of #149 (0.003), about 200 texts: none has both stores of zero and ebp free.
