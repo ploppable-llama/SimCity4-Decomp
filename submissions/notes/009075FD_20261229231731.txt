@@ -1,0 +1,1 @@
+009075FD	noratheexplora	Claude Opus 5.6 No gain (0.096), about 290 forms. Diagnosis only: length = colon - start; valueStart = start + length gives the shape of the original loop, but leaves an extra lea and other registers.

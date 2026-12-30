@@ -1,0 +1,1 @@
+00600810	noratheexplora	Claude Opus 5.6 No gain (0.027), about 330 forms: extra ifs, calls or floats in front, inline helpers, references to text or start. A reference to start makes cl load finish again, but then begin is subtracted before start; the original does it the other way round.

@@ -1,0 +1,1 @@
+009D2577	noratheexplora	Claude Opus 5.6 No gain on the draft of #149 (0.006, 4 rows), about 270 forms. With plain std::min and std::max instead of the helper object with two references, image is loaded first at 009D2715 as in the original, so that helper is probably not the real text and causes this row. The plain text has 86 rows, or 43 with a reference to vec.
