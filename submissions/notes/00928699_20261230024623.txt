@@ -1,0 +1,1 @@
+00928699	noratheexplora	Claude Opus 5.6 Exact with one more case label whose body equals the default; not filed, because the binary does not show the label. Of the values tried only those from 0x80000000 up work, 36 to 0x7fffffff do not. -1 would fit GetCurrentSystemCountry (009253D7), which returns -1, but no language code -1 was found.
