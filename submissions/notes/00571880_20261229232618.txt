@@ -1,0 +1,1 @@
+00571880	noratheexplora	Claude Opus 5.6 MATCH. Subscript as a chain of ifs and the order of terms of RotateY as in the exact 00572770; target and toTarget are whole vectors, then toTarget *= step. About 19 other spellings around this are exact too.

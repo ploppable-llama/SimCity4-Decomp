@@ -1,0 +1,1 @@
+00570620	noratheexplora	Claude Opus 5.6 MATCH as a merge: the bodies of 00566F60 and 00567000 (both integrated) have to be visible above it; with 00566F60 alone 2 rows differ.

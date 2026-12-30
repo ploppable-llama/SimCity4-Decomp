@@ -1,0 +1,1 @@
+0054B7C0	noratheexplora	Claude Opus 5.6 0.013 -> 0.010, 16 rows, exact size: matrix * vector through Dot, SetColumn by reference, const subscript by value, Length summed x, y, z. Found by search, only order of operands. Left: the first two lengths; a radians local settles them but breaks the third. About 23,000 samples, nothing better.
