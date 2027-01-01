@@ -1,6 +1,6 @@
 # COMDATs of src/o1/std/RZShortcut.cpp placed at their original addresses (tools/check.py)
-S ??$__find_if@V?$reverse_iterator@PBG@_STL@@U?$_Eq_char_bound@V?$char_traits@G@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBG@0@V10@0U?$_Eq_char_bound@V?$char_traits@G@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z .text$00918731
-S ??$find_if@V?$reverse_iterator@PBG@_STL@@U?$_Eq_char_bound@V?$char_traits@G@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBG@0@V10@0U?$_Eq_char_bound@V?$char_traits@G@_STL@@@0@@Z .text$00918828
+S ??$__find_if@V?$reverse_iterator@PBGGABGPBGH@_STL@@U?$_Eq_char_bound@V?$char_traits@G@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBGGABGPBGH@0@V10@0U?$_Eq_char_bound@V?$char_traits@G@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z .text$00918731
+S ??$find_if@V?$reverse_iterator@PBGGABGPBGH@_STL@@U?$_Eq_char_bound@V?$char_traits@G@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBGGABGPBGH@0@V10@0U?$_Eq_char_bound@V?$char_traits@G@_STL@@@0@@Z .text$00918828
 S ?rfind@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QBEIGI@Z .text$00918A25
 S ??_C@_04PCJMIFHK@?4lnk?$AA@ .rdata$00AA6504
 S ??_C@_0BB@FBCNKNOO@CoCreateInstance?$AA@ .rdata$00ACEFC4

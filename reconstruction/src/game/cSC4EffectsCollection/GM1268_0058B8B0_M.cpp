@@ -14,7 +14,7 @@ struct G1268B_0058B8B0 {
 };
 struct G1268S_0058B8B0 : G1268B_0058B8B0 {
     G1268S_0058B8B0(const G1268S_0058B8B0 &o) : G1268B_0058B8B0(o.get_allocator()) { Init2(o.b, o.e); }
-    void Init2(char *f, char *l) { Init_00408420(f, l, _STLP_STD::iterator_traits<char *>::iterator_category()); }
+    void Init2(char *f, char *l) { Init_00408420(f, l, _STLP_STD::random_access_iterator_tag()); }
     void Init_00408420(char *f, char *l, const _STLP_STD::forward_iterator_tag &t);
 };
 struct G1268E_0058B8B0 { int key; G1268S_0058B8B0 s; };

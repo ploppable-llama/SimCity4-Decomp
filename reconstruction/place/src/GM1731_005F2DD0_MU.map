@@ -1,4 +1,4 @@
 # COMDATs of src/game/std/GM1731_005F2DD0_MU.cpp placed at their original addresses (tools/check.py)
-S ??0?$vector@KU?$HA5F2_005F2DD0@K@@@_STL@@QAE@ABV01@@Z .text$005F2DD0
-K ??0?$vector@KU?$HA5F2_005F2DD0@K@@@_STL@@QAE@ABV01@@Z
+S ??0?$vector@PAXU?$HA5F2_005F2DD0@PAX@@@_STL@@QAE@ABV01@@Z .text$005F2DD0
+K ??0?$vector@PAXU?$HA5F2_005F2DD0@PAX@@@_STL@@QAE@ABV01@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

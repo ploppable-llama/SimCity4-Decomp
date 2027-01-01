@@ -1,4 +1,4 @@
 # COMDATs of src/game/std/GM1562_0048A100_M.cpp placed at their original addresses (tools/check.py)
-S ??$__insertion_sort@PAKUCmp_48A100@@@_STL@@YAXPAK0UCmp_48A100@@@Z .text$0048A100
-K ??$__insertion_sort@PAKUCmp_48A100@@@_STL@@YAXPAK0UCmp_48A100@@@Z
+S ??$__insertion_sort@PAPAXUCmp_48A100@@@_STL@@YAXPAPAX0UCmp_48A100@@@Z .text$0048A100
+K ??$__insertion_sort@PAPAXUCmp_48A100@@@_STL@@YAXPAPAX0UCmp_48A100@@@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z

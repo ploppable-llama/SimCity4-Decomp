@@ -50,7 +50,6 @@ template class std::vector<char>;
 template class std::vector<u8>;
 template class std::vector<short>;
 template class std::vector<u16>;
-template class std::vector<bool>;
 template class std::vector<std::pair<u32, u32> >;
 template class std::vector<std::pair<int, int> >;
 template class std::vector<std::pair<u32, void *> >;
@@ -78,8 +77,8 @@ template class std::hash_multimap<u32, void *>;
 // @place 008FE7F5 ??$__uninitialized_copy@PAIPAI@_STL@@YAPAIPAI00ABU__false_type@0@@Z
 // @place 008FE814 ??$__uninitialized_fill_n@PAIII@_STL@@YAPAIPAIIABIABU__false_type@0@@Z
 // @place 008FE9D9 ?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
-// @place 008FEC00 ??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@ABV01@@Z
-// @place 009090E0 ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@II@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@II@_STL@@@2@IPBX@Z
+// @place 008FEC00 ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+// @place 009090E0 ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@II@_STL@@@_STL@@@_STL@@QBEPAU?$_Rb_tree_node@U?$pair@II@_STL@@@2@IPBX@Z
 // @place 009098CC ??$__uninitialized_copy@PAU?$pair@II@_STL@@PAU12@@_STL@@YAPAU?$pair@II@0@PAU10@00ABU__false_type@0@@Z
 // @place 00909B33 ??0?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAE@ABV01@@Z
 // @place 0091AE8E ?erase@?$list@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAE?AU?$_List_iterator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$_Nonconst_traits@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@2@U32@@Z
@@ -105,20 +104,20 @@ template class std::hash_multimap<u32, void *>;
 // @place 00974496 ??0?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@QAE@XZ
 // @place 0097B301 ?insert_equal@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAE?AU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@ABI@Z
 // @place 0097DB5B ?back@?$deque@IV?$allocator@I@_STL@@@_STL@@QAEAAIXZ
-// @place 00995098 ?_M_fill_insert@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXPAIIABI@Z
-// @place 00996024 ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QAEPAU?$_List_node@I@2@IPBX@Z
+// @place 00995098 ?_M_fill_insert@?$vector@PAXV?$allocator@I@_STL@@@_STL@@QAEXPAPAXIABQAX@Z
+// @place 00996024 ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QBEPAU?$_List_node@I@2@IPBX@Z
 // @place 00997866 ?_M_insert@?$hashtable@U?$pair@$$CBII@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBII@2@ABU32@@Z
 // @place 00997C95 ??A?$hash_map@IIU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@QAEAAIABI@Z
-// @place 009A1B27 ??4?$vector@IV?$allocator@I@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+// @place 009A1B27 ??4?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 // @place 009A83FA ?_M_upper_bound@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z
 // @place 009A8A74 ?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIU?$pair@II@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@ABU?$pair@$$CBIU?$pair@II@_STL@@@2@@Z
 // @place 009AABC6 ??4?$list@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z
 // @place 009AACB8 ??0?$_Rb_tree@IU?$pair@$$CBIU?$pair@II@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@@_STL@@QAE@ABV01@@Z
-// @place 009B3537 ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@IPBX@Z
+// @place 009B3537 ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@_STL@@@_STL@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@IPBX@Z
 // @place 009B356F ??$__copy_backward@PAU?$pair@II@_STL@@PAU12@H@_STL@@YAPAU?$pair@II@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
 // @place 009B65D6 ?erase@?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAEPAU?$pair@II@2@PAU32@@Z
 // @place 009B679A ??4?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z
 // @place 009B741E ?insert@?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAEPAU?$pair@II@2@PAU32@ABU32@@Z
 // @place 009CB52B ??$_S_merge@HV?$allocator@H@_STL@@U?$less@H@2@@_STL@@YAXAAV?$list@HV?$allocator@H@_STL@@@0@0U?$less@H@0@@Z
 // @place 009CB832 ??$_S_sort@IV?$allocator@I@_STL@@U?$less@I@2@@_STL@@YAXAAV?$list@IV?$allocator@I@_STL@@@0@U?$less@I@0@@Z
-// @place 009CFF48 ?allocate@?$allocator@U?$_Rb_tree_node@I@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@I@2@IPBX@Z
+// @place 009CFF48 ?allocate@?$allocator@U?$_Rb_tree_node@I@_STL@@@_STL@@QBEPAU?$_Rb_tree_node@I@2@IPBX@Z

@@ -7,7 +7,7 @@ struct Set_9570 {
 struct E_9570 {
     char c;
     Set_9570 s;
-    std::vector<unsigned long> v;
+    std::vector<void *> v;
     int d0, d1, d2, d3, d4, d5;
 };
 typedef std::list<E_9570> L_9570;

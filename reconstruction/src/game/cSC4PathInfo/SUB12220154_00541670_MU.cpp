@@ -94,5 +94,5 @@ void cSC4PathInfo_00541670::RemoveWrongWayPaths(cISC4NetworkOccupant_00541670 *o
     }
 }
 #pragma code_seg()
-// @place 0053D600 ??$__copy@V?$reverse_iterator@PBUcS3DVector3@@@_STL@@PAUcS3DVector3@@H@_STL@@YAPAUcS3DVector3@@V?$reverse_iterator@PBUcS3DVector3@@@0@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
+// @place 0053D600 ??$__copy@V?$reverse_iterator@PBUcS3DVector3@@U1@ABU1@PBU1@H@_STL@@PAUcS3DVector3@@H@_STL@@YAPAUcS3DVector3@@V?$reverse_iterator@PBUcS3DVector3@@U1@ABU1@PBU1@H@0@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
 // @place 00584660 ?clear@?$hashtable@U?$pair@$$CBKUPathEntry_00541670@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUPathEntry_00541670@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUPathEntry_00541670@@@_STL@@@2@@_STL@@QAEXXZ

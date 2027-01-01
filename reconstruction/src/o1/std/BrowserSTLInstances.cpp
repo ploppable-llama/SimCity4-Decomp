@@ -50,7 +50,6 @@ template class std::vector<char>;
 template class std::vector<u8>;
 template class std::vector<short>;
 template class std::vector<u16>;
-template class std::vector<bool>;
 template class std::vector<std::pair<u32, u32> >;
 template class std::vector<std::pair<int, int> >;
 template class std::vector<std::pair<u32, void *> >;

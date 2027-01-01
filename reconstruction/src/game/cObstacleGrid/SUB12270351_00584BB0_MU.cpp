@@ -53,7 +53,7 @@ struct cSC4RigidBodySimulator2D_00584BB0
 };
 struct sObstacleCell_00584BB0
 {
-	std::vector<int> bodies;
+	std::vector<void *> bodies;
 	int useCount;
 };
 struct cObstacleGrid_00584BB0
@@ -108,7 +108,7 @@ void cObstacleGrid_00584BB0::AddCells(int centerX, int centerZ, int radius)
 							body.isMoving = false;
 							body.halfSize = Vec2_00584BB0((boundsHigh.x - boundsLow.x) * 0.5f, (boundsHigh.z - boundsLow.z) * 0.5f);
 							body.halfHeight = body.height = (boundsLow.y + boundsHigh.y) * 0.5f;
-							cell.bodies.push_back(simulator.AddBody(body, true));
+							cell.bodies.push_back((void *)simulator.AddBody(body, true));
 						}
 						occupant->Release();
 					}

@@ -4,7 +4,7 @@ class __declspec(novtable) cIGZString_671F80 { public: virtual void s0() {} virt
 class cRZString_671F80 : public cIGZString_671F80, public std::string {
 public:
 	cRZString_671F80(const char *f = 0, ...);
-	cRZString_671F80(const cRZString_671F80 &s) : std::string(s, 0, std::string::npos), refCount(0) {}
+	cRZString_671F80(const cRZString_671F80 &s, unsigned int position = 0, unsigned int count = (unsigned int)-1) : std::string(s, position, count), refCount(0) {}
 	virtual ~cRZString_671F80() {}
 	int refCount;
 };

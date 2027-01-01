@@ -66,7 +66,7 @@ struct EdgeState_004B4DE0 {
 struct OccupantTraffic_004B4DE0 {
     EdgeState_004B4DE0 edges[4];
     bool active;
-    std::vector<uint32_004B4DE0> counts;
+    std::vector<void *> counts;
     std::list<void *> vehicles;
     bool pending;
 };
@@ -121,7 +121,7 @@ public:
     bool speedEnabled;                                          // +0xa64
     float densityScale;                                         // +0xa68
     bool densityEnabled;                                        // +0xa6c
-    std::hash_map<unsigned long, std::vector<unsigned long>, IdentityHash_004B4DE0> transitLinks; // +0xa70
+    std::hash_map<unsigned long, std::vector<void *>, IdentityHash_004B4DE0> transitLinks; // +0xa70
 };
 
 __forceinline uint16_004B4DE0 FloatToUint16_004B4DE0(float f)
@@ -293,13 +293,13 @@ bool cSC4TrafficNetworkMap_004B4DE0::Read(cIGZIStream &s)
             uint32_004B4DE0 key;
             s.GetUint32(key);
             s.GetUint32(n);
-            std::pair<std::hash_map<unsigned long, std::vector<unsigned long>, IdentityHash_004B4DE0>::iterator, bool> r = transitLinks.insert(
-                std::hash_map<unsigned long, std::vector<unsigned long>, IdentityHash_004B4DE0>::value_type(key, std::vector<unsigned long>()));
-            unsigned long target = 0;
-            std::hash_map<unsigned long, std::vector<unsigned long>, IdentityHash_004B4DE0>::iterator it = r.first;
+            std::pair<std::hash_map<unsigned long, std::vector<void *>, IdentityHash_004B4DE0>::iterator, bool> r = transitLinks.insert(
+                std::hash_map<unsigned long, std::vector<void *>, IdentityHash_004B4DE0>::value_type(key, std::vector<void *>()));
+            void *target = 0;
+            std::hash_map<unsigned long, std::vector<void *>, IdentityHash_004B4DE0>::iterator it = r.first;
             for (j = 0; j < n; j++)
             {
-                ReadSerializablePtr_005D9730_004B4DE0(&s, 0xa821ef94, (void **)&target, 0);
+                ReadSerializablePtr_005D9730_004B4DE0(&s, 0xa821ef94, &target, 0);
                 it->second.push_back(target);
             }
         }

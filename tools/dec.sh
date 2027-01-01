@@ -22,12 +22,13 @@ extra=; head -1 "$src" | grep -qE "^// flags:.*[[:space:]]eh([[:space:]]|$)" && 
 # (its own copy: a build may be reading the project's; only when the headers
 # changed, since parallel runs rewriting them gave spurious C2011 errors)
 # (include/stl, the project's copies of STLport headers, too: the build tree has the new ones only after the next build)
-stamp=$(cat "$D"/reconstruction/include/*.h "$D"/reconstruction/include/models/*.h "$D"/reconstruction/include/stl/*.h 2>/dev/null | md5sum | cut -c1-32)
+stamp=$(cat "$D"/reconstruction/include/*.h "$D"/reconstruction/include/models/*.h "$D"/reconstruction/include/stl/*.h "$D"/reconstruction/include/config/*.h 2>/dev/null | md5sum | cut -c1-32)
 if [ "$(cat "$D/work/.dec_inc_stamp" 2>/dev/null)" != "$stamp" ]; then
-  mkdir -p "$R"/try/include/models "$R"/try/include/stl
+  mkdir -p "$R"/try/include/models "$R"/try/include/stl "$R"/try/include/config
   cp "$D"/reconstruction/include/*.h "$R"/try/include/ &&
     cp "$D"/reconstruction/include/models/*.h "$R"/try/include/models/ &&
     cp "$D"/reconstruction/include/stl/*.h "$R"/try/include/stl/ &&
+    cp "$D"/reconstruction/include/config/*.h "$R"/try/include/config/ &&
     echo "$stamp" > "$D/work/.dec_inc_stamp"
 fi
 cp "$src" "$R/try/$base" || exit 1

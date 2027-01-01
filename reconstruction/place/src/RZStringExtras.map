@@ -2,8 +2,8 @@
 S ??$__find_if@PBDU?$_Neq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Neq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z .text$0090E3F6
 S ??$find_if@PBDU?$_Neq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Neq_char_bound@V?$char_traits@D@_STL@@@0@@Z .text$0090E4BD
 S ?find_first_not_of@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z .text$0090E4F1
-S ??$__find_if@V?$reverse_iterator@PBD@_STL@@U?$_Not_within_traits@V?$char_traits@D@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBD@0@V10@0U?$_Not_within_traits@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z .text$0090E529
-S ??$find_if@V?$reverse_iterator@PBD@_STL@@U?$_Not_within_traits@V?$char_traits@D@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBD@0@V10@0U?$_Not_within_traits@V?$char_traits@D@_STL@@@0@@Z .text$0090E60F
+S ??$__find_if@V?$reverse_iterator@PBDDABDPBDH@_STL@@U?$_Not_within_traits@V?$char_traits@D@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBDDABDPBDH@0@V10@0U?$_Not_within_traits@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z .text$0090E529
+S ??$find_if@V?$reverse_iterator@PBDDABDPBDH@_STL@@U?$_Not_within_traits@V?$char_traits@D@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBDDABDPBDH@0@V10@0U?$_Not_within_traits@V?$char_traits@D@_STL@@@0@@Z .text$0090E60F
 S ?find_last_not_of@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDII@Z .text$0090E657
 S ?find_last_not_of@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z .text$0090E7C5
 S ??_C@_02OJDBNLEE@?5?7?$AA@ .rdata$00ACE73C

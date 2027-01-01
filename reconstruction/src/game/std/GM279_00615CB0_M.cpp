@@ -1,3 +1,3 @@
 #include <vector>
-template class std::vector<int>;
-// @place 00615CB0 ?_M_fill_insert@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXPAHIABH@Z
+template class std::vector<void *>;
+// @place 00615CB0 ?_M_fill_insert@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXPAPAXIABQAX@Z

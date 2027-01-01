@@ -1,4 +1,4 @@
-// @place 005F2E30 ??4?$vector@HV?$PA5F_005F2E30@H@@@_STL@@QAEAAV01@ABV01@@Z
+// @place 005F2E30 ??4?$vector@PAXV?$PA5F_005F2E30@PAX@@@_STL@@QAEAAV01@ABV01@@Z
 #include <vector>
 #include <stddef.h>
 #include <stdlib.h>
@@ -37,5 +37,5 @@ public:
 };
 template <class T, class U> inline bool operator==(const PA5F_005F2E30<T> &, const PA5F_005F2E30<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const PA5F_005F2E30<T> &, const PA5F_005F2E30<U> &) { return false; }
-typedef std::vector<int, PA5F_005F2E30<int> > V5F_005F2E30;
+typedef std::vector<void *, PA5F_005F2E30<void *> > V5F_005F2E30;
 template V5F_005F2E30 &V5F_005F2E30::operator=(const V5F_005F2E30 &);

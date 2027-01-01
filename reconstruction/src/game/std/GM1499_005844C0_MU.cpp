@@ -2,7 +2,7 @@
 #include <utility>
 
 struct Inner_005844C0 {
-    std::vector<unsigned long> v;
+    std::vector<void *> v;
     int x;
 };
 typedef std::pair<const unsigned long, Inner_005844C0> Value;

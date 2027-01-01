@@ -83,7 +83,7 @@ def outputs_of(rel):
     if d == 'place/src' and base.endswith('.map'):
         return [os.path.join(OBJ, 'src', stem + '.obj')]
     # (other headers: dependents())
-    if d.startswith('include/stl') or rel in ('flags.rsp', 'flags_o1.rsp', 'flags_od.rsp'):
+    if d.startswith(('include/stl', 'include/config')) or rel in ('flags.rsp', 'flags_o1.rsp', 'flags_od.rsp'):
         return [os.path.join(OBJ, 'srcraw', '*.obj'), os.path.join(OBJ, 'src', '*.obj')]
     if rel == 'place/gamecopies_rename.txt':
         return [os.path.join(OBJ, 'src', '*.obj')]
@@ -96,7 +96,7 @@ def outputs_of(rel):
 def dependents(rels):
     """Objects of the sources that include one of the changed headers, directly or not (matched by file name, so rather
     too many than too few). STLport's own headers include those in include/stl: outputs_of drops every object for them."""
-    heads = [r for r in rels if r.startswith('include/') and not r.startswith('include/stl')]
+    heads = [r for r in rels if r.startswith('include/') and not r.startswith(('include/stl', 'include/config'))]
     if not heads:
         return []
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

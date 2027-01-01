@@ -1,5 +1,5 @@
 #include <iterator>
-typedef std::reverse_iterator<const char *> RI680_00680A50;
+typedef std::reverse_iterator<const char *, char, const char &, const char *, int> RI680_00680A50;
 #pragma code_seg(".text$00680A50")
 RI680_00680A50 FUN_00680a50_00680A50(RI680_00680A50 first1, RI680_00680A50 last1, const char *first2, const char *last2)
 {

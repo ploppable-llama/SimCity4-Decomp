@@ -1,4 +1,4 @@
-// @place 005F2DD0 ??0?$vector@KU?$HA5F2_005F2DD0@K@@@_STL@@QAE@ABV01@@Z
+// @place 005F2DD0 ??0?$vector@PAXU?$HA5F2_005F2DD0@PAX@@@_STL@@QAE@ABV01@@Z
 #include <vector>
 struct Heap5F2DD0_005F2DD0 { void *Alloc_005b9fc0(unsigned int n); void Free(void *p); };
 extern Heap5F2DD0_005F2DD0 g_heap_00b62608_005F2DD0;
@@ -18,4 +18,4 @@ template <class T> struct HA5F2_005F2DD0 {
     void destroy(T *p) { p->~T(); }
 };
 
-template std::vector<unsigned long, HA5F2_005F2DD0<unsigned long> >::vector(const std::vector<unsigned long, HA5F2_005F2DD0<unsigned long> > &);
+template std::vector<void *, HA5F2_005F2DD0<void *> >::vector(const std::vector<void *, HA5F2_005F2DD0<void *> > &);

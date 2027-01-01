@@ -1,18 +1,6 @@
 // flags: o2
 #include "cRZURL.h"
 
-// The game's STLport fills a range of characters with the generic fill_n loop, as the integrated std::string::append(count, c)
-// 0x00442A80 and the (count, char) constructor 0x004D7E50 show. With the memset form of the library cl does not expand the
-// constructor of the one-character string at 0x00822CF9.
-namespace _STL
-{
-	template <> inline char *fill_n<unsigned int>(char *first, unsigned int count, const char &value)
-	{
-		for (; count > 0; --count, ++first)
-			*first = value;
-		return first;
-	}
-}
 
 // Splits the path of an http URL into path, parameters (';'), query ('?') and fragment ('#').
 #pragma code_seg(".text$00822A10")

@@ -344,7 +344,8 @@ void cSTETerrain_0074BAD0::UpdateWaveProducers()
                         while (last < n)
                         {
                             float producerX, producerZ, orientation;
-                            bool added = PickWaveProducer_0074BAD0(&shoreCells, first, last, &producerX, &producerZ, &orientation);
+                            cCellQueue_0074BAD0 *queue = &shoreCells;   // codegen-only: named pointer
+                            bool added = PickWaveProducer_0074BAD0(queue, first, last, &producerX, &producerZ, &orientation);
                             if (added)
                                 added = waveProducers->Add(producerX, producerZ, orientation);
                             if (added)

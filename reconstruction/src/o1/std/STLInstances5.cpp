@@ -311,7 +311,7 @@ template class std::map<u32, S<24>, L<4> >;
 // @place 009AB57D ?erase@?$_Rb_tree@IU?$pair@$$CBIU?$S@$01@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@U?$L@$03@@V?$allocator@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIU?$S@$01@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@@2@0@Z
 // @place 009AB66B ?erase@?$_Rb_tree@IU?$pair@$$CBIU?$S@$01@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@U?$L@$03@@V?$allocator@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@@_STL@@QAEIABI@Z
 // @place 009AB992 ??0?$map@IU?$S@$01@@U?$L@$03@@V?$allocator@U?$pair@$$CBIU?$S@$01@@@_STL@@@_STL@@@_STL@@QAE@XZ
-// @place 009B3553 ?allocate@?$allocator@U?$_List_node@U?$S@$06@@@_STL@@@_STL@@QAEPAU?$_List_node@U?$S@$06@@@2@IPBX@Z
+// @place 009B3553 ?allocate@?$allocator@U?$_List_node@U?$S@$06@@@_STL@@@_STL@@QBEPAU?$_List_node@U?$S@$06@@@2@IPBX@Z
 // @place 009B68DD ??$uninitialized_fill_n@PAU?$S@$01@@IU1@@_STL@@YAPAU?$S@$01@@PAU1@IABU1@@Z
 // @place 009B6A0F ??$__copy_backward_ptrs@PAU?$S@$01@@PAU1@@_STL@@YAPAU?$S@$01@@PAU1@00ABU__false_type@0@@Z
 // @place 009B6A2C ??$__copy_backward_ptrs@PAU?$S@$01@@PAU1@@_STL@@YAPAU?$S@$01@@PAU1@00ABU__false_type@0@@Z

@@ -19,7 +19,7 @@ struct B82_004B6140 {
     A82_004B6140 get_allocator() const { return A82_004B6140(); }
 };
 struct S82_004B6140 : B82_004B6140 {
-    S82_004B6140(const char* f, const char* l) : B82_004B6140(A82_004B6140()) { Init(f, l, _STLP_STD::iterator_traits<const char*>::iterator_category()); }
+    S82_004B6140(const char* f, const char* l) : B82_004B6140(A82_004B6140()) { Init(f, l, _STLP_STD::random_access_iterator_tag()); }
     void Init(const char* f, const char* l, const _STLP_STD::forward_iterator_tag& t);
 };
 struct __declspec(novtable) INV82_004B6140 { virtual void V0_004B6140() = 0; };

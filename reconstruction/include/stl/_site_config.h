@@ -1,5 +1,7 @@
-/* Project copy of STLport 4.6.0's stl/_site_config.h (it comes first on the
-   include path), configured like SimCity 4's STLport. */
+/* Modified for the SimCity 4 reconstruction: the project copy of STLport 4.5.3's stl/_site_config.h (it comes first on the
+   include path, docs/stl-setup.md). The copyright notices below are STLport's. Changes:
+   the settings of SimCity 4 (marked below).
+ */
 // 
 // This file defines site configuration.
 //
@@ -52,7 +54,7 @@
  * On UNIX, this has no effect. 
  *
  */
-# define _STLP_USE_STATIC_LIB
+// # define _STLP_USE_STATIC_LIB
 
 
 /* 
@@ -89,17 +91,7 @@
  * Uncomment _STLP_USE_NEWALLOC to force allocator<T> to use plain "new"
  * instead of STLport optimized node allocator engine.
  */
-#define   _STLP_USE_NEWALLOC   1  /* SimCity 4: allocator<T> uses __stl_new directly */
-
-/* SimCity 4 (issue #102): STLport 4.5.3 configured every Microsoft compiler like this (config/stl_msvc.h). Containers reach their
-   allocator through _STLP_alloc_proxy::allocate and __stl_alloc_rebind; the original has out-of-line copies of that one-argument
-   allocate (0x00933516, 0x009DB998). */
-#define _STLP_NO_MEMBER_TEMPLATE_CLASSES 1
-/* The bodies of the library's globals (tree rebalancing, hash primes) are compiled in every source, as flags.rsp has it for
-   the game code; library code (src/o1) needs it too: 00894ADF, 00971991, 0097B670. */
-#ifndef _STLP_NO_FORCE_INSTANTIATE
-# define _STLP_NO_FORCE_INSTANTIATE 1
-#endif
+// #define   _STLP_USE_NEWALLOC   1
 
 /* 
  * Uncomment _STLP_USE_MALLOC to force allocator<T> to use plain "malloc" 
@@ -203,4 +195,19 @@
 // with the option to be turned off later in compiler-specific file
 
 # define _STLP_INCOMPLETE_EXCEPTION_HEADER
+
+/* SimCity 4: allocator<T> allocates with operator new's allocator class (__stl_new, see stl/_alloc.h), the bodies of
+   the library's globals are compiled in every source, no SGI extensions, the static library. */
+#ifndef _STLP_USE_NEWALLOC
+# define _STLP_USE_NEWALLOC 1
+#endif
+#ifndef _STLP_NO_FORCE_INSTANTIATE
+# define _STLP_NO_FORCE_INSTANTIATE 1
+#endif
+#ifndef _STLP_NO_EXTENSIONS
+# define _STLP_NO_EXTENSIONS 1
+#endif
+#ifndef _STLP_USE_STATIC_LIB
+# define _STLP_USE_STATIC_LIB 1
+#endif
 

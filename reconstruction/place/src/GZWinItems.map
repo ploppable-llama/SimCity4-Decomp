@@ -1,5 +1,5 @@
 # COMDATs of src/o1/cGZWinItems/GZWinItems.cpp placed at their original addresses (tools/check.py)
-S ?allocate@?$allocator@UcItemI@@@_STL@@QAEPAUcItemI@@IPBX@Z .text$009D45BC
+S ?allocate@?$allocator@UcItemI@@@_STL@@QBEPAUcItemI@@IPBX@Z .text$009D45BC
 S ??$__uninitialized_copy@PAUcItemI@@PAU1@@_STL@@YAPAUcItemI@@PAU1@00ABU__false_type@0@@Z .text$009D5874
 S ??$__uninitialized_fill_n@PAUcItemI@@IU1@@_STL@@YAPAUcItemI@@PAU1@IABU1@ABU__false_type@0@@Z .text$009D589D
 S ??$_Destroy@PAUcItemI@@@_STL@@YAXPAUcItemI@@0@Z .text$009D590A

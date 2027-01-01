@@ -260,7 +260,7 @@ uint32_t cB::RemoveExpired()
 #pragma code_seg()
 
 template class std::vector<sEntry94>;
-// @place 008F6A60 ?allocate@?$allocator@UsEntry94@@@_STL@@QAEPAUsEntry94@@IPBX@Z
+// @place 008F6A60 ?allocate@?$allocator@UsEntry94@@@_STL@@QBEPAUsEntry94@@IPBX@Z
 // @place 008F8AF9 ??$__uninitialized_fill_n@PAUsEntry94@@IU1@@_STL@@YAPAUsEntry94@@PAU1@IABU1@ABU__false_type@0@@Z
 // @place 008F8AC7 ??$__uninitialized_copy@PBUsEntry94@@PAU1@@_STL@@YAPAUsEntry94@@PBU1@0PAU1@ABU__false_type@0@@Z
 // @place 008F8B24 ??$__copy@PAUsEntry94@@PAU1@H@_STL@@YAPAUsEntry94@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

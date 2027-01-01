@@ -15,7 +15,7 @@ struct G1329SB_00408B90_00408B90 {
 };
 struct G1329SS_00408B90_00408B90 : G1329SB_00408B90_00408B90 {
     G1329SS_00408B90_00408B90(const G1329SS_00408B90_00408B90 &o) : G1329SB_00408B90_00408B90(o.get_allocator()) { Init2_00408B90(o.b, o.e); }
-    void Init2_00408B90(char *f, char *l) { Init_00408420_00408B90(f, l, _STLP_STD::iterator_traits<char *>::iterator_category()); }
+    void Init2_00408B90(char *f, char *l) { Init_00408420_00408B90(f, l, _STLP_STD::random_access_iterator_tag()); }
     void Init_00408420_00408B90(char *f, char *l, const _STLP_STD::forward_iterator_tag &t);
 };
 struct G1329S_00408B90_00408B90 {

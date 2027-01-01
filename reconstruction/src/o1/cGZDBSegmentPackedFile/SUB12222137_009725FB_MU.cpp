@@ -17,7 +17,7 @@ uint32_t cGZDBSegmentPackedFile::FindHeaderRecord()
 	{
 		if ((uint32_t)file.Length() > 0x10)
 		{
-			std::string haystack(0x200, 0);
+			std::string haystack(0x200, '\0');
 			std::string needle(gDBPFSearchString, 0x10);
 			needle[0] = ~needle[0];
 			uint32_t byteCount = 0x200;

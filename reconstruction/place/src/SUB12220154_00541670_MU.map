@@ -1,5 +1,5 @@
 # COMDATs of src/game/cSC4PathInfo/SUB12220154_00541670_MU.cpp placed at their original addresses (tools/check.py)
-S ??$__copy@V?$reverse_iterator@PBUcS3DVector3@@@_STL@@PAUcS3DVector3@@H@_STL@@YAPAUcS3DVector3@@V?$reverse_iterator@PBUcS3DVector3@@@0@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z .text$0053D600
+S ??$__copy@V?$reverse_iterator@PBUcS3DVector3@@U1@ABU1@PBU1@H@_STL@@PAUcS3DVector3@@H@_STL@@YAPAUcS3DVector3@@V?$reverse_iterator@PBUcS3DVector3@@U1@ABU1@PBU1@H@0@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z .text$0053D600
 S ?clear@?$hashtable@U?$pair@$$CBKUPathEntry_00541670@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUPathEntry_00541670@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUPathEntry_00541670@@@_STL@@@2@@_STL@@QAEXXZ .text$00584660
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z

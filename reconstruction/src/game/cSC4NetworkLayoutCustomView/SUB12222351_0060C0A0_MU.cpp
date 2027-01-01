@@ -117,7 +117,7 @@ bool cSC4NetworkLayoutCustomView_0060C0A0::InitCustomView()
 					cS3DVector3 linear = (points[i - 2] - points[i - 3]) * 3.0f;
 					// the constant coefficient: the binary copies this point (0x0060C373), like the others it has its own slot
 					cS3DVector3 start = points[i - 3];
-					smoothed.push_back(((cubic * 0.5f + square) * 0.5f + linear) * 0.5f + start);
+					smoothed.push_back(((square + cubic * 0.5f) * 0.5f + linear) * 0.5f + start);
 				}
 				smoothed.push_back(points.back());
 				smoothed.swap(points);

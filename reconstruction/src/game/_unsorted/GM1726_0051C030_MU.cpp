@@ -15,6 +15,8 @@ struct G110I_0051C030_0051C030 {
     bool operator==(const G110I_0051C030_0051C030 &x) const { return n == x.n; }
     bool operator!=(const G110I_0051C030_0051C030 &x) const { return n != x.n; }
 };
+// 4.5.3 without class partial specialisation asks an iterator of one's own for its category through this function
+inline std::forward_iterator_tag iterator_category(const G110I_0051C030_0051C030 &) { return std::forward_iterator_tag(); }
 struct G110L_0051C030_0051C030 {
     G110N_0051C030_0051C030 *head;
     unsigned count;
