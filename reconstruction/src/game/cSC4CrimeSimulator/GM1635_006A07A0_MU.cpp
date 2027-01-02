@@ -1,75 +1,57 @@
 #include <vector>
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISCResExemplar.h"
+#include "cSC4CrimeSimulator.h"
+#include "cSCPropertyHelp.h"
 #include "SC4Point.h"
-struct PKey_006A07A0 { unsigned t; unsigned g; unsigned i; };
-struct PHolder_006A07A0;
-struct PObj_006A07A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual PHolder_006A07A0* Props(); };
-struct PRes_006A07A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Find(PKey_006A07A0*, unsigned, PObj_006A07A0**, int, int); };
-struct PCurve_006A07A0 {
-    char d[0x10];
-    void SetData(const std::vector<SC4Point<float> >&);
-    char SetData(PKey_006A07A0*, unsigned);
-};
-char FUN_005fd450_006A07A0(PHolder_006A07A0*, unsigned, int*);
-char FUN_005fd4f0_006A07A0(PHolder_006A07A0*, unsigned, float*);
-extern PRes_006A07A0* DAT_00b43ca8_006A07A0;
-struct CSim_006A07A0 {
-    char pad_u1[0xd8];
-    int md8;
-    PCurve_006A07A0 mdc;
-    PCurve_006A07A0 mec[3];
-    PCurve_006A07A0 m11c[3];
-    PCurve_006A07A0 m14c;
-    PCurve_006A07A0 m15c;
-    float m16c;
-    float m170;
-    void ReadSimulatorTunableValues();
-};
+
+extern cIGZPersistResourceManager *gResourceManager_00B43CA8;
+
 #pragma code_seg(".text$006A07A0")
-void CSim_006A07A0::ReadSimulatorTunableValues()
+void cSC4CrimeSimulator::ReadSimulatorTunableValues()
 {
-    md8 = 2;
-    m16c = 0.5f;
-    m170 = 1.0f;
-    PKey_006A07A0 key;
-    key.t = 0x6534284a;
-    key.g = 0xe7e2c2db;
-    key.i = 0xc8e8f6c5;
-    PObj_006A07A0* obj;
-    if (DAT_00b43ca8_006A07A0->Find(&key, 0xa52160f5, &obj, 0, 0))
-    {
-        PHolder_006A07A0* props = obj->Props();
-        FUN_005fd450_006A07A0(props, 0x47e2c200, &md8);
-        mdc.SetData(&key, 0x49a34301);
-        FUN_005fd4f0_006A07A0(props, 0x8a0cbaac, &m16c);
-        FUN_005fd4f0_006A07A0(props, 0x8a0cbaad, &m170);
-        std::vector<SC4Point<float> > v1;
-        v1.push_back(SC4Point<float>(0.0f, 0.1f));
-        v1.push_back(SC4Point<float>(255.0f, 0.0f));
-        std::vector<SC4Point<float> > v2;
-        v2.push_back(SC4Point<float>(1.0f, 0.0f));
-        v2.push_back(SC4Point<float>(2.0f, 0.1f));
-        v2.push_back(SC4Point<float>(5.0f, 0.5f));
-        for (int i = 0; i < 3; i++)
-        {
-            mec[i].SetData(v1);
-            mec[i].SetData(&key, 0x8a0cbaa4 + i);
-            m11c[i].SetData(v2);
-            m11c[i].SetData(&key, 0x8a0cbaa7 + i);
-        }
-        std::vector<SC4Point<float> > v3;
-        v3.push_back(SC4Point<float>(0.0f, 0.0f));
-        v3.push_back(SC4Point<float>(1000000.0f, 50000.0f));
-        m15c.SetData(v3);
-        m15c.SetData(&key, 0x8a0cbaaa);
-        std::vector<SC4Point<float> > v4;
-        v4.push_back(SC4Point<float>(0.0f, 0.0f));
-        v4.push_back(SC4Point<float>(255.0f, 1.0f));
-        m14c.SetData(v4);
-        m14c.SetData(&key, 0x8a0cbaab);
-        obj->Release();
-    }
+	tractSize = 2;
+	decayFactor = 0.5f;
+	unjailedFactor = 1.0f;
+	cGZPersistResourceKey key;
+	key.type = 0x6534284a;
+	key.group = 0xe7e2c2db;
+	key.instance = 0xc8e8f6c5;
+	cISCResExemplar *exemplar;
+	if (gResourceManager_00B43CA8->GetResource(key, 0xa52160f5, (void **)&exemplar, 0, 0))
+	{
+		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
+		cSCPropertyHelp::GetPropertyValue(properties, 0x47e2c200, tractSize);
+		requestedShareCurve.SetResponseCurveData(key, 0x49a34301);
+		cSCPropertyHelp::GetPropertyValue(properties, 0x8a0cbaac, decayFactor);
+		cSCPropertyHelp::GetPropertyValue(properties, 0x8a0cbaad, unjailedFactor);
+		std::vector<SC4Point<float> > educationPoints;
+		educationPoints.push_back(SC4Point<float>(0.0f, 0.1f));
+		educationPoints.push_back(SC4Point<float>(255.0f, 0.0f));
+		std::vector<SC4Point<float> > economicPoints;
+		economicPoints.push_back(SC4Point<float>(1.0f, 0.0f));
+		economicPoints.push_back(SC4Point<float>(2.0f, 0.1f));
+		economicPoints.push_back(SC4Point<float>(5.0f, 0.5f));
+		for (int i = 0; i < 3; i++)
+		{
+			educationCurves[i].SetResponseCurveData(educationPoints);
+			educationCurves[i].SetResponseCurveData(key, 0x8a0cbaa4 + i);
+			economicCurves[i].SetResponseCurveData(economicPoints);
+			economicCurves[i].SetResponseCurveData(key, 0x8a0cbaa7 + i);
+		}
+		std::vector<SC4Point<float> > freeCriminalsPoints;
+		freeCriminalsPoints.push_back(SC4Point<float>(0.0f, 0.0f));
+		freeCriminalsPoints.push_back(SC4Point<float>(1000000.0f, 50000.0f));
+		freeCriminalsCurve.SetResponseCurveData(freeCriminalsPoints);
+		freeCriminalsCurve.SetResponseCurveData(key, 0x8a0cbaaa);
+		std::vector<SC4Point<float> > protectionPoints;
+		protectionPoints.push_back(SC4Point<float>(0.0f, 0.0f));
+		protectionPoints.push_back(SC4Point<float>(255.0f, 1.0f));
+		protectionCurve.SetResponseCurveData(protectionPoints);
+		protectionCurve.SetResponseCurveData(key, 0x8a0cbaab);
+		exemplar->Release();
+	}
 }
 #pragma code_seg()
 

@@ -1,66 +1,40 @@
-#include <string.h>
-struct VecU69_0069FB00 { unsigned short* b; unsigned short* e; unsigned short* c; };
-struct VecF69_0069FB00 { float* b; float* e; float* c; };
-struct VVU69_0069FB00 { VecU69_0069FB00* b; VecU69_0069FB00* e; VecU69_0069FB00* c; };
-struct VVF69_0069FB00 { VecF69_0069FB00* b; VecF69_0069FB00* e; VecF69_0069FB00* c; };
-struct Grid69_0069FB00 {
-    virtual void p0(); virtual void p1();
-    virtual void Release();
-    virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6();
-    virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10();
-    virtual void p11();
-    virtual int Rows();
-    virtual int Cols();
-    virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17();
-    virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21();
-    virtual void p22(); virtual void vfn_0x5c();
-    virtual void* Data();
-};
-struct Src69_0069FB00 {
-    virtual void p0(); virtual void p1(); virtual void vfn_0x08(); virtual void p3();
-    virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
-    virtual void p8(); virtual void p9();
-    virtual void p10(); virtual void p11(); virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17();
-    virtual void p18(); virtual void p19();
-    virtual void p20(); virtual void p21(); virtual void p22();
-    virtual void GetB(Grid69_0069FB00** a, Grid69_0069FB00** b, Grid69_0069FB00** c);
-    virtual void vfn_0x60();
-    virtual void GetA(Grid69_0069FB00** a, Grid69_0069FB00** b, Grid69_0069FB00** c);
-};
-extern Src69_0069FB00* g_pSim69_0069FB00;
-struct Crime69_0069FB00 {
-    unsigned char unknown_0x00[0x9c];
-    int hist[3][4];
-    void DoCensus();
-};
+#include "cISC4PoliceSimulator.h"
+#include "cISC4ResidentialSimulator.h"
+#include "cISC4SimGrid.h"
+#include "cSC4CrimeSimulator.h"
+
+extern cISC4ResidentialSimulator *gResidentialSimulator_00B43DA4;
+
 #pragma code_seg(".text$0069FB00")
-void Crime69_0069FB00::DoCensus()
+void cSC4CrimeSimulator::DoCensus()
 {
-    Grid69_0069FB00* a[3];
-    Grid69_0069FB00* b[3];
-    g_pSim69_0069FB00->GetA(&a[0], &a[1], &a[2]);
-    g_pSim69_0069FB00->GetB(&b[0], &b[1], &b[2]);
-    int k;
-    for (k = 0; k < 3; k++)
-    {
-        Grid69_0069FB00* g = a[k];
-        for (int j = 0; j < 4; j++) hist[k][j] = 0;
-        VVU69_0069FB00* vu = (VVU69_0069FB00*)g->Data();
-        VVF69_0069FB00* vf = (VVF69_0069FB00*)b[k]->Data();
-        int rows = g->Rows();
-        int cols = g->Cols();
-        for (int r = 0; r < rows; r++)
-            for (int c = 0; c < cols; c++)
-            {
-                int bucket = (int)(vf->b[r].b[c] * 0.02f);
-                hist[k][bucket] += vu->b[r].b[c];
-            }
-    }
-    for (k = 0; k < 3; k++)
-    {
-        a[k]->Release();
-        b[k]->Release();
-    }
+	cISC4SimGrid<uint16_t> *populationGrids[3];
+	cISC4SimGrid<float> *educationGrids[3];
+	gResidentialSimulator_00B43DA4->GetPopulationGrids(populationGrids[0], populationGrids[1], populationGrids[2]);
+	gResidentialSimulator_00B43DA4->GetEQGrids(educationGrids[0], educationGrids[1], educationGrids[2]);
+	int wealth;
+	for (wealth = 0; wealth < 3; wealth++)
+	{
+		cISC4SimGrid<uint16_t> *populationGrid = populationGrids[wealth];
+		for (int education = 0; education < 4; education++)
+			census[wealth][education] = 0;
+		std::vector<std::vector<uint16_t> > &population = populationGrid->GetGridData();
+		std::vector<std::vector<float> > &education = educationGrids[wealth]->GetGridData();
+		int32_t countX = populationGrid->GetTractCountX();
+		int32_t countZ = populationGrid->GetTractCountZ();
+		for (int32_t x = 0; x < countX; x++)
+		{
+			for (int32_t z = 0; z < countZ; z++)
+			{
+				int32_t bucket = (int32_t)(education[x][z] * 0.02f);
+				census[wealth][bucket] += population[x][z];
+			}
+		}
+	}
+	for (wealth = 0; wealth < 3; wealth++)
+	{
+		populationGrids[wealth]->Release();
+		educationGrids[wealth]->Release();
+	}
 }
 #pragma code_seg()

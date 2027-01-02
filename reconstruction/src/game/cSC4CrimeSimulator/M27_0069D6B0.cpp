@@ -1,3 +1,5 @@
+#include "cSC4CrimeSimulator.h"
+
 typedef unsigned int uint; typedef unsigned char byte;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
@@ -23,9 +25,7 @@ unsigned int __fastcall GetProximityMap_0069EAD0(int arg1, int _edx, int arg2);
 int __fastcall FUN_0069eb50(int *arg1);
 bool __fastcall FUN_0069ec50(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0069ed30(int arg1);
-unsigned int  FUN_0069f1a0();
 unsigned int __fastcall FUN_0069f1b0(int *arg1, int _edx, uint arg2, int *arg3);
-unsigned int  GetSimulatorType_0069F250();
 int __fastcall FUN_0069f360(int arg1);
 unsigned int __fastcall GetCrimeHotspot_0069F430(int arg1, int _edx, unsigned char *arg2, int *arg3, int *arg4);
 unsigned int  FUN_0069f490(int *arg1);
@@ -41,8 +41,6 @@ void  FUN_0069fa30(unsigned int *arg1, unsigned int *arg2, unsigned int *arg3);
 unsigned int *  FUN_0069fa80(unsigned int *arg1, int arg2, unsigned int *arg3);
 void __fastcall FUN_0069fc40(int arg1);
 unsigned int __fastcall FUN_0069fd40(int arg1, int _edx, uint arg2, unsigned char arg3);
-unsigned int __fastcall FUN_006a0050(int arg1);
-unsigned int  GetRequesterSatisfactionId_006A0060();
 /* WARNING: Removing unreachable block (ram,0x006a1598) */ void __fastcall FUN_006a1530(int arg1);
 unsigned int  FUN_006a2300();
 unsigned int __fastcall FUN_006a2310(int *arg1, int _edx, uint arg2, int *arg3);
@@ -179,15 +177,15 @@ unsigned int  FUN_0069ea40()
 }
 
 #pragma code_seg(".text$0069F1A0")
-unsigned int  FUN_0069f1a0()
+uint32_t cSC4CrimeSimulator::GetGZCLSID()
 {
-  return 0x8990c09a;
+	return 0x8990c09a;
 }
 
 #pragma code_seg(".text$0069F250")
-unsigned int  GetSimulatorType_0069F250()
+uint32_t cSC4CrimeSimulator::GetSimulatorType()
 {
-  return 0x27567222;
+	return 0x27567222;
 }
 
 #pragma code_seg(".text$0069FA30")
@@ -213,15 +211,15 @@ void  FUN_0069fa30(unsigned int *arg1, unsigned int *arg2, unsigned int *arg3)
 }
 
 #pragma code_seg(".text$006A0050")
-unsigned int __fastcall FUN_006a0050(int arg1)
+cISC4SimGrid<uint8_t> *cSC4CrimeSimulator::GetCrimeGrid() const
 {
-  return *(unsigned int *)(arg1 + 0x5c);
+	return crimeGrid;
 }
 
 #pragma code_seg(".text$006A0060")
-unsigned int  GetRequesterSatisfactionId_006A0060()
+uint32_t cSC4CrimeSimulator::GetRequesterSatisfactionId() const
 {
-  return 0x49a1e996;
+	return 0x49a1e996;
 }
 
 #pragma code_seg(".text$006A2300")

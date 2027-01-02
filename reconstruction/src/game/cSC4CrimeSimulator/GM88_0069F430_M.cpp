@@ -1,15 +1,19 @@
-struct G88G_0069F430 {  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual int GetN(); };
-struct G88X_0069F430 { char unknown_0x00[0x5c]; G88G_0069F430 *g; char unknown_0x60[0x20]; int w; int h; int cnt;
-  bool GetCrimeHotspot(unsigned char *a, int *b, int *c); };
+#include "cISC4SimGrid.h"
+#include "cSC4CrimeSimulator.h"
+
 #pragma code_seg(".text$0069F430")
-bool G88X_0069F430::GetCrimeHotspot(unsigned char *a, int *b, int *c)
+bool cSC4CrimeSimulator::GetCrimeHotspot(uint8_t *crime, int32_t *cellX, int32_t *cellZ) const
 {
-    if (cnt > 0) {
-        if (a) *a = (unsigned char)cnt;
-        if (b) *b = g->GetN() * w;
-        if (c) *c = g->GetN() * h;
-        return true;
-    }
-    return false;
+	if (hotspotCrime > 0)
+	{
+		if (crime)
+			*crime = (uint8_t)hotspotCrime;
+		if (cellX)
+			*cellX = crimeGrid->GetTractSize() * hotspotX;
+		if (cellZ)
+			*cellZ = crimeGrid->GetTractSize() * hotspotZ;
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

@@ -4,34 +4,20 @@
 #include "cGZPersistResourceKey.h"
 #include "cIGZPersistResourceManager.h"
 #include "cISCResExemplar.h"
-void* GZNew_0069FCF0(unsigned n);
-struct cISCPropertyHolder;
-extern cIGZPersistResourceManager* gResMgr_0069FCF0;
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, cIGZString& s);        // 5fd570
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, cGZPersistResourceKey& v);           // 5fd5b0
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, std::vector<unsigned char>& v);  // 5ffb40
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, unsigned char& v);      // 5fd3c0
-bool GetPropertyValue_0069FCF0(cISCPropertyHolder* p, unsigned long id, float& v);              // 5fd4f0
-bool SC4LoadExemplarString_0069FCF0(cRZString& s, unsigned long group, unsigned long instance, unsigned long id, bool f);
-struct CrimeType_0069FCF0 {
-    unsigned long id;
-    cRZString name;
-    unsigned long mask18, mask1c, mask20, mask24;
-    cGZPersistResourceKey key_0x28;
-    unsigned char field_0x34, field_0x35;
-    float field_0x38;
-    void* operator new(unsigned n) { return GZNew_0069FCF0(n); }
-};
-extern std::vector<CrimeType_0069FCF0*> gCrimeTypes_0069FCF0;
+#include "cSC4CrimeSimulator.h"
+#include "cSCPropertyHelp.h"
+extern cIGZPersistResourceManager *gResourceManager_00B43CA8;
+bool SC4LoadExemplarString(cRZString& s, uint32_t group, uint32_t instance, uint32_t id, bool f);
+extern std::vector<cSC4CrimeSimulator::tCrimeType *> gCrimeTypes_00B48620;
 #pragma code_seg(".text$0069FCF0")
-static __declspec(noinline) void ParseFilterData_0069FCF0(const std::vector<unsigned char>& v, unsigned long& out)
+static __declspec(noinline) void ParseFilterData(const std::vector<uint8_t>& v, uint32_t& out)
 {
     if (v.begin() == v.end())
         out = 0xffffffff;
     out = 0;
     for (unsigned i = 0; i < v.size(); i++)
     {
-        unsigned char c = v[i];
+        uint8_t c = v[i];
         if (!c)
         {
             out = 0xffffffff;
@@ -42,59 +28,56 @@ static __declspec(noinline) void ParseFilterData_0069FCF0(const std::vector<unsi
 }
 #pragma code_seg()
 // parameters in the order of the function it wraps (0x00603270): text, group, instance, id
-inline bool LoadLocalizedString_0069FCF0(cRZString& text, unsigned long group, unsigned long instance, unsigned long stringId, cISCPropertyHolder* props, unsigned long propertyId)
+inline bool LoadLocalizedString(cRZString& text, uint32_t group, uint32_t instance, uint32_t stringId, cISCPropertyHolder* props, uint32_t propertyId)
 {
-    return SC4LoadExemplarString_0069FCF0(text, group, instance, stringId, false) || GetPropertyValue_0069FCF0(props, propertyId, text);
+    return SC4LoadExemplarString(text, group, instance, stringId, false) || cSCPropertyHelp::GetPropertyValue(props, propertyId, text);
 }
-struct cSC4CrimeSimulator_0069FCF0 {
-    static void LoadCrimeTypeFromExemplar(const cGZPersistResourceKey& key);
-};
 #pragma code_seg(".text$006A0BA0")
-void cSC4CrimeSimulator_0069FCF0::LoadCrimeTypeFromExemplar(const cGZPersistResourceKey& key)
+void cSC4CrimeSimulator::LoadCrimeTypeFromExemplar(const cGZPersistResourceKey& key)
 {
     cISCPropertyHolder* props;
     cISCResExemplar* exemplar;
-    if (gResMgr_0069FCF0->GetResource(key, 0xa52160f5, (void**)&exemplar, 0, 0))
+    if (gResourceManager_00B43CA8->GetResource(key, 0xa52160f5, (void**)&exemplar, 0, 0))
     {
-        unsigned long crimeTypeId = key.instance;
-        CrimeType_0069FCF0* crimeType = 0;
-        for (unsigned i = 0; i < gCrimeTypes_0069FCF0.size(); i++)
+        uint32_t crimeTypeId = key.instance;
+        tCrimeType *crimeType = 0;
+        for (unsigned i = 0; i < gCrimeTypes_00B48620.size(); i++)
         {
-            if (gCrimeTypes_0069FCF0[i]->id == crimeTypeId)
+            if (gCrimeTypes_00B48620[i]->id == crimeTypeId)
             {
-                crimeType = gCrimeTypes_0069FCF0[i];
+                crimeType = gCrimeTypes_00B48620[i];
                 break;
             }
         }
         if (!crimeType)
         {
-            crimeType = new CrimeType_0069FCF0;
-            gCrimeTypes_0069FCF0.push_back(crimeType);
+            crimeType = new tCrimeType;
+            gCrimeTypes_00B48620.push_back(crimeType);
         }
         props = exemplar->AsISCPropertyHolder();
         crimeType->id = crimeTypeId;
         crimeType->name.clear();
-        crimeType->mask20 = 0xffffffff;
-        crimeType->mask18 = 0xffffffff;
-        crimeType->mask1c = 0xffffffff;
-        crimeType->mask24 = 0xffffffff;
-        crimeType->field_0x34 = 0x40;
-        crimeType->field_0x35 = 0;
-        crimeType->field_0x38 = 10.0f;
-        LoadLocalizedString_0069FCF0(crimeType->name, key.group, key.instance, 0x8a416b2e, props, 0xaa12fcb0);
-        GetPropertyValue_0069FCF0(props, 0xaa12fcb1, crimeType->key_0x28);
-        std::vector<unsigned char> filter;
-        if (GetPropertyValue_0069FCF0(props, 0xaa12fcb2, filter))
-            ParseFilterData_0069FCF0(filter, crimeType->mask18);
-        if (GetPropertyValue_0069FCF0(props, 0xaa12fcb3, filter))
-            ParseFilterData_0069FCF0(filter, crimeType->mask1c);
-        if (GetPropertyValue_0069FCF0(props, 0xaa12fcb4, filter))
-            ParseFilterData_0069FCF0(filter, crimeType->mask20);
-        if (GetPropertyValue_0069FCF0(props, 0xaa12fcb7, filter))
-            ParseFilterData_0069FCF0(filter, crimeType->mask24);
-        GetPropertyValue_0069FCF0(props, 0xaa12fcb5, crimeType->field_0x34);
-        GetPropertyValue_0069FCF0(props, 0xaa12fcb6, crimeType->field_0x35);
-        GetPropertyValue_0069FCF0(props, 0xaa12fcb8, crimeType->field_0x38);
+        crimeType->purposeMask = 0xffffffff;
+        crimeType->zoneMask = 0xffffffff;
+        crimeType->wealthMask = 0xffffffff;
+        crimeType->conditionMask = 0xffffffff;
+        crimeType->gridEffect = 0x40;
+        crimeType->hasEffect = 0;
+        crimeType->weight = 10.0f;
+        LoadLocalizedString(crimeType->name, key.group, key.instance, 0x8a416b2e, props, 0xaa12fcb0);
+        cSCPropertyHelp::GetPropertyValue(props, 0xaa12fcb1, crimeType->key);
+        std::vector<uint8_t> filter;
+        if (cSCPropertyHelp::GetPropertyValue(props, 0xaa12fcb2, filter))
+            ParseFilterData(filter, crimeType->zoneMask);
+        if (cSCPropertyHelp::GetPropertyValue(props, 0xaa12fcb3, filter))
+            ParseFilterData(filter, crimeType->wealthMask);
+        if (cSCPropertyHelp::GetPropertyValue(props, 0xaa12fcb4, filter))
+            ParseFilterData(filter, crimeType->purposeMask);
+        if (cSCPropertyHelp::GetPropertyValue(props, 0xaa12fcb7, filter))
+            ParseFilterData(filter, crimeType->conditionMask);
+        cSCPropertyHelp::GetPropertyValue(props, 0xaa12fcb5, crimeType->gridEffect);
+        cSCPropertyHelp::GetPropertyValue(props, 0xaa12fcb6, crimeType->hasEffect);
+        cSCPropertyHelp::GetPropertyValue(props, 0xaa12fcb8, crimeType->weight);
         exemplar->Release();
     }
 }

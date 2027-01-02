@@ -1,29 +1,21 @@
-struct Curve_69F_0069F360 { int d[4]; float GetOutputValue(float); };
-struct cSC4CrimeSimulator_0069F360 {
-    char unknown_0x00[0x9c]; unsigned cnt[3][4]; float q[3]; char pad_0xd8[0xec - 0xd8];
-    Curve_69F_0069F360 ca[3]; Curve_69F_0069F360 cb[3];
-    int ComputeCriminalBase();
-};
+#include "cSC4CrimeSimulator.h"
+
 #pragma code_seg(".text$0069F360")
-int cSC4CrimeSimulator_0069F360::ComputeCriminalBase()
+int32_t cSC4CrimeSimulator::ComputeCriminalBase()
 {
-    int total = 0;
-    for (int k = 0; k < 3; k++)
-    {
-        int n = 0;
-        float sum = 0.0f;
-        for (int i = 0; i < 4; i++)
-        {
-            int c = cnt[k][i];
-            sum += ca[k].GetOutputValue((float)(i * 25)) * c;
-            n += c;
-        }
-        total += (int)(cb[k].GetOutputValue(q[k]) * n + sum);
-    }
-    return total;
+	int32_t total = 0;
+	for (int wealth = 0; wealth < 3; wealth++)
+	{
+		int32_t population = 0;
+		float criminals = 0.0f;
+		for (int education = 0; education < 4; education++)
+		{
+			int32_t count = census[wealth][education];
+			criminals += educationCurves[wealth].GetOutputValue((float)(education * 25)) * count;
+			population += count;
+		}
+		total += (int32_t)(economicCurves[wealth].GetOutputValue(economicFactors[wealth]) * population + criminals);
+	}
+	return total;
 }
 #pragma code_seg()
-
-
-
-

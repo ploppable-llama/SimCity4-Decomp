@@ -1,95 +1,68 @@
-typedef unsigned int uint; typedef unsigned char uchar;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct SimDate_006A1FD0 { V16 V4 V4 V1 V1 V1 virtual int s27(); V1 V1 virtual uint s30(); V4 V1 V1 V1 virtual void s38(); };
-struct Curve_006A1FD0 { float FUN_005f4250(float); };
-struct Msg_006A1FD0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void s5(uint);
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void s12(void*);
-    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
-    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
-    virtual void s33(void*);
-    Msg_006A1FD0* FUN_009134d6();
-};
-struct Disp_006A1FD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void s4(Msg_006A1FD0*, int); };
-extern SimDate_006A1FD0* DAT_00b43d98_006A1FD0;
-void* FUN_009133da_006A1FD0(uint);
-struct TS_006A1FD0_006A1FD0 {
-    char pad_u1[0x10]; char x10; char pad_0x11[0x3b]; Disp_006A1FD0* x4c; char pad_0x50[0x2c]; int x7c; char pad_0x80[0xc]; float x8c; uchar x90; char pad_0x91[3];
-    uint x94; uint x98; char pad_0x9c[0xc0]; Curve_006A1FD0 x15c; char pad_0x15d[0x13]; float x170;
-    void FUN_0069fb00_006A1FD0(); void FUN_0069f780_006A1FD0(); uint FUN_0069f360_006A1FD0(); void FUN_0069fc40_006A1FD0(); void FUN_006a1530_006A1FD0();
-    int FUN_006a1de0_006A1FD0(uint); void FUN_0069fd70_006A1FD0();
-    void DoIdle(int);
-};
+#include "cIGZMessageServer2.h"
+#include "cISC4PoliceSimulator.h"
+#include "cRZMessage2Standard.h"
+#include "cSC4CrimeSimulator.h"
+
+extern cISC4PoliceSimulator *gPoliceSimulator_00B43D98;
+
 #pragma code_seg(".text$006A1FD0")
-void TS_006A1FD0_006A1FD0::DoIdle(int)
+void cSC4CrimeSimulator::DoIdle(uint32_t)
 {
-    switch (x90)
-    {
-        case 0:
-        if (x10)
-        {
-            x90 = 1;
-            return;
-        }
-        break;
-        case 1:
-        FUN_0069fb00_006A1FD0();
-        FUN_0069f780_006A1FD0();
-        x90 = 2;
-        return;
-        case 2:
-        x94 = FUN_0069f360_006A1FD0();
-        x90 = 3;
-        return;
-        case 3:
-        {
-            SimDate_006A1FD0* d = DAT_00b43d98_006A1FD0;
-            uint t = d->s30();
-            int v = d->s27();
-            if (x94 > t)
-            {
-                int diff = (int)(x94 - t);
-                x98 = (int)x15c.FUN_005f4250((float)diff) + (int)((float)v * x170);
-            }
-            else
-            {
-                x98 = (int)((float)v * x170);
-            }
-            float f = (float)x98 * x8c + 12582912.0f;
-            x90 = 4;
-            x98 = *(int*)&f + 0xb4c00000;
-            return;
-        }
-        case 4:
-        FUN_0069fc40_006A1FD0();
-        FUN_006a1530_006A1FD0();
-        x7c = FUN_006a1de0_006A1FD0(x98);
-        DAT_00b43d98_006A1FD0->s38();
-        FUN_0069fd70_006A1FD0();
-        x90 = 5;
-        return;
-        case 5:
-        {
-            void* m = FUN_009133da_006A1FD0(0x2c);
-            Msg_006A1FD0* msg = m ? ((Msg_006A1FD0*)m)->FUN_009134d6() : 0;
-            msg->AddRef();
-            msg->s5(0x88ea4dff);
-            msg->s12(this);
-            msg->s33(this);
-            x4c->s4(msg, 0);
-            msg->Release();
-            uchar c_36 = x90;
-            x90 = 6;
-            break;
-        }
-    }
+	switch (step)
+	{
+	case 0:
+		if (isInitialized)
+		{
+			step = 1;
+			return;
+		}
+		break;
+	case 1:
+		DoCensus();
+		CalculateEconomicFactors();
+		step = 2;
+		return;
+	case 2:
+		criminalBase = ComputeCriminalBase();
+		step = 3;
+		return;
+	case 3:
+	{
+		cISC4PoliceSimulator *police = gPoliceSimulator_00B43D98;
+		uint32_t jailed = police->GetJailPopulation();
+		int32_t unjailed = police->ResetUnjailedCriminals();
+		if (criminalBase > jailed)
+		{
+			int32_t freeCriminals = (int32_t)(criminalBase - jailed);
+			crimesToAdd = (int32_t)freeCriminalsCurve.GetOutputValue((float)freeCriminals) + (int32_t)((float)unjailed * unjailedFactor);
+		}
+		else
+			crimesToAdd = (int32_t)((float)unjailed * unjailedFactor);
+		float crimes = (float)crimesToAdd * ordinanceFactor + 12582912.0f;   // rounds to the nearest integer
+		step = 4;
+		crimesToAdd = *(int32_t *)&crimes - 0x4b400000;
+		return;
+	}
+	case 4:
+		DecayCrimeGrid();
+		ClearCrimeEvents();
+		monthlyCrimeCount = AddCrimes(crimesToAdd);
+		gPoliceSimulator_00B43D98->ProcessMonthlyCrimeStats();
+		ComputeAverageCrime();
+		step = 5;
+		return;
+	case 5:
+	{
+		cRZMessage2Standard *message = new cRZMessage2Standard;
+		message->AddRef();
+		message->SetType(0x88ea4dff);
+		message->SetVoid1(this);
+		message->SetIGZUnknown(static_cast<cISC4CrimeSimulator *>(this));
+		messageServer->MessagePost(message, false);
+		message->Release();
+		step = 6;
+		break;
+	}
+	}
 }
 #pragma code_seg()

@@ -16,14 +16,14 @@ bool cSC4TrafficAutomataManager::PopulateCrimeLayer(float multiplier)
 	if (simulator)
 	{
 		const SC4Rect<int32_t> &visible = trafficNetwork->GetVisibleCellRect();
-		std::vector<cISC4CrimeSimulator::tCrimeEvent> crimes;
+		std::vector<cISC4CrimeSimulator::tCrimeIncident> crimes;
 		if (simulator->GetCrimeIncidentArray(crimes))
 		{
 			timer.Start();
 			uint32_t count = crimes.size();
 			for (uint32_t i = 0; i < count; ++i)
 			{
-				const cISC4CrimeSimulator::tCrimeEvent &crime = crimes[i];
+				const cISC4CrimeSimulator::tCrimeIncident &crime = crimes[i];
 				if (!crime.visualsCreated && crime.x >= visible.left && crime.z >= visible.top && crime.x <= visible.right && crime.z <= visible.bottom)
 				{
 					cISC4TrafficNetworkMap::TileInfo *tile = trafficNetwork->SafeGetTileInfoAtCell(crime.x, crime.z);
@@ -39,7 +39,7 @@ bool cSC4TrafficAutomataManager::PopulateCrimeLayer(float multiplier)
 					if (tile)
 					{
 						uint32_t crimesHere = 0;
-						for (std::vector<cISC4CrimeSimulator::tCrimeEvent>::iterator it = crimes.begin(); it != crimes.end(); ++it)
+						for (std::vector<cISC4CrimeSimulator::tCrimeIncident>::iterator it = crimes.begin(); it != crimes.end(); ++it)
 						{
 							if (it->x == crime.x && it->z == crime.z)
 								++crimesHere;

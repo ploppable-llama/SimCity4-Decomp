@@ -1,65 +1,33 @@
+#include "cIGZVariant.h"
+#include "cISC4Occupant.h"
+#include "cISC4SimGrid.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V1 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Q69_0069F260 { V64 V16 V4 V4 V1  V1 virtual unsigned char* Data(); };
-struct P69_0069F260 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual Q69_0069F260* Get(); };
-struct A69_0069F260 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual P69_0069F260* Find(unsigned); };
-struct O69_0069F260 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual A69_0069F260* Prop(); virtual void vfn_0x1c(); virtual void GetPos(cS3DVector3*); };
-struct G69_0069F260 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual int Size(); virtual void vfn_0x2c(); virtual int S30(); virtual int S34();
-    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual void vfn_0x48();
-    virtual void ToCell(float, float, int*, int*);
-        virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-        virtual int S60();
-};
-void FUN_005e3d80_0069F260(int, int, int, int, int, float, float, int);
-struct T69_0069F260 { char unknown_0x00[0x60]; G69_0069F260* m60; void DoOccupantChanged(O69_0069F260* occ, bool add); };
+#include "cSC4CrimeSimulator.h"
+
+// 0x005E3D80, cSC4MapUtilities::AddRadiusEffect in the 64-bit Mac build.
+void AddRadiusEffect(std::vector<std::vector<uint8_t> > &grid, int32_t countX, int32_t countZ, int32_t x, int32_t z, float radius, float effect, float effectAtEdge);
+
 #pragma code_seg(".text$0069F260")
-void T69_0069F260::DoOccupantChanged(O69_0069F260* occ, bool add)
+void cSC4CrimeSimulator::DoOccupantChanged(cISC4Occupant *occupant, bool isInserted)
 {
-    P69_0069F260* p = occ->Prop()->Find(0xca5b9306);
-    if (p)
-    {
-        unsigned char* d = p->Get()->Data();
-        int amt;
-        if (add)
-        {
-            amt = d[0];
-        }
-        else
-        {
-            amt = -(int)d[0];
-        }
-        float r = (float)(int)d[1];
-        r = r / (float)m60->Size();
-        cS3DVector3 pos;
-        occ->GetPos(&pos);
-        int x, z;
-        m60->ToCell(pos.x, pos.z, &x, &z);
-        FUN_005e3d80_0069F260(m60->S60(), m60->S30(), m60->S34(), x, z, r, (float)amt, 0);
-    }
+	const cISCProperty *property = occupant->AsPropertyHolder()->GetProperty(0xca5b9306);
+	if (property)
+	{
+		const uint8_t *values = property->GetPropertyValue()->RefUint8();   // the effect and its radius
+		int32_t effect;
+		if (isInserted)
+			effect = values[0];
+		else
+			effect = -(int32_t)values[0];
+		float radius = (float)(int32_t)values[1];
+		radius = radius / (float)occupantEffectGrid->GetTractSize();
+		cS3DVector3 position;
+		occupant->GetPosition(&position);
+		int32_t tractX, tractZ;
+		occupantEffectGrid->PositionToTract(position.x, position.z, tractX, tractZ);
+		AddRadiusEffect(occupantEffectGrid->GetGridData(), occupantEffectGrid->GetTractCountX(), occupantEffectGrid->GetTractCountZ(), tractX, tractZ, radius, (float)effect, 0.0f);
+	}
 }
 #pragma code_seg()
-
-
-
-
-
