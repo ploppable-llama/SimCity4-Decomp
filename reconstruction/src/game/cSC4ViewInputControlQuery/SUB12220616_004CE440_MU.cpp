@@ -8,86 +8,15 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISC4GrowthDeveloper.h"
 #include "cISC4LotConfiguration.h"
+#include "cSC4LotDeveloper.h"
+#include "cSC4TractDeveloper.h"
 
-class cISC4BuildingOccupantInfo_004CDF80
-{
-public:
-	char pad_0x00[8];
-	uint16_t capacity;                                           // +0x08
-};
-class cISC4DemandSimulator_004CDF80                                       // 0xB43D68
-{
-public:
-	virtual void vfn_0x00_004CDF80(); virtual void vfn_0x04_004CDF80(); virtual void vfn_0x08_004CDF80(); virtual void vfn_0x0c_004CDF80(); virtual void vfn_0x10_004CDF80();
-	virtual void vfn_0x14_004CDF80(); virtual void vfn_0x18_004CDF80(); virtual void vfn_0x1c_004CDF80(); virtual void vfn_0x20_004CDF80(); virtual void vfn_0x24_004CDF80();
-	virtual void vfn_0x28_004CDF80(); virtual void vfn_0x2c_004CDF80(); virtual void vfn_0x30_004CDF80(); virtual void vfn_0x34_004CDF80(); virtual void vfn_0x38_004CDF80();
-	virtual void vfn_0x3c_004CDF80(); virtual void vfn_0x40_004CDF80(); virtual void vfn_0x44_004CDF80(); virtual void vfn_0x48_004CDF80(); virtual void vfn_0x4c_004CDF80();
-	virtual void vfn_0x50_004CDF80(); virtual void vfn_0x54_004CDF80(); virtual void vfn_0x58_004CDF80(); virtual void vfn_0x5c_004CDF80(); virtual void vfn_0x60_004CDF80();
-	virtual void vfn_0x64_004CDF80(); virtual void vfn_0x68_004CDF80(); virtual void vfn_0x6c_004CDF80(); virtual void vfn_0x70_004CDF80(); virtual void vfn_0x74_004CDF80();
-	virtual void vfn_0x78_004CDF80(); virtual void vfn_0x7c_004CDF80(); virtual void vfn_0x80_004CDF80(); virtual void vfn_0x84_004CDF80(); virtual void vfn_0x88_004CDF80();
-	virtual void vfn_0x8c_004CDF80(); virtual void vfn_0x90_004CDF80(); virtual void vfn_0x94_004CDF80();
-	virtual const cIGZString *GetBuildingName(uint32_t buildingType);        // +0x98
-	virtual const cISC4BuildingOccupantInfo_004CDF80 *GetBuildingInfo(uint32_t buildingType);   // +0x9C
-};
-extern cISC4DemandSimulator_004CDF80 *gBuildingSimulator_004CDF80;                 // 0xB43D68
-class cSC4Developer_004CDF80
-{
-public:
-	virtual void vfn_0x00_004CDF80(); virtual void vfn_0x04_004CDF80(); virtual void vfn_0x08_004CDF80(); virtual void vfn_0x0c_004CDF80(); virtual void vfn_0x10_004CDF80();
-	virtual void vfn_0x14_004CDF80();
-	virtual int GetPurposeType();                                // +0x18
-};
-struct sLotSizeLess_004CDF80
-{
-	bool operator()(const cISC4LotConfiguration *a, const cISC4LotConfiguration *b) const;
-};
-struct sBuildCandidate_004CDF80
-{
-	int action;                                                  // +0x00
-	int field_0x04;
-	int x, z;                                                    // +0x08
-	int field_0x10;
-	uint8_t width, depth;                                        // +0x14
-	char pad_0x16[0x24 - 0x16];
-	int existingCapacity;                                        // +0x24
-	int abandonedCapacity;                                       // +0x28
-	char pad_0x2c[0x34 - 0x2c];
-	float score;                                                 // +0x34
-};
-struct sBuildAttempt_004CDF80
-{
-	bool notFussy;                                               // +0x00
-	std::set<cISC4LotConfiguration *, sLotSizeLess_004CDF80> lotSizes;    // +0x04
-	std::vector<sBuildCandidate_004CDF80 *> candidates;                   // +0x10
-	int field_0x1c;
-	uint32_t buildingType;                                       // +0x20
-	int field_0x24;
-	int minimumCapacity;                                         // +0x28
-	int maximumCapacity;                                         // +0x2C
-	int outcome;                                                 // +0x30
-};
-class cSC4DevelopmentAttemptLog_004CDF80
-{
-public:
-	virtual void vfn_0x00_004CDF80();
-	virtual void vfn_0x04_004CDF80();
-	virtual void GetSimDate(cIGZString &date, int);              // +0x08
-	int field_0x04;
-	cSC4Developer_004CDF80 *developer;                                    // +0x08
-	int tractX, tractZ;                                          // +0x0C
-	int population;                                              // +0x14
-	int field_0x18;
-	int existingCapacity;                                        // +0x1C
-	int maximumCapacity;                                         // +0x20
-	int desirability;                                            // +0x24
-	int field_0x28;
-	int constructionResources;                                   // +0x2C
-	std::list<sBuildAttempt_004CDF80> attempts;                           // +0x30
-	std::vector<unsigned int> *outcomeCounts;                    // +0x34, one vector per column, indexed by outcome
-};
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68;
+
 void DebugPrintf_004CDF80(const char *format, ...);                       // 0x4C3750
-void WriteOutcomeStats(cSC4DevelopmentAttemptLog_004CDF80 *log);                   // 0x4CE320
+void WriteOutcomeStats(const cSC4TractDeveloper::GrowthAttemptRecord *attempt);                   // 0x4CE320
 // unknownBuilding is a function-local static in the original. Its atexit destructor (0x00A7B150)
 // is already integrated on its own, so the object, its guard and the destructor are named here,
 // as in SUB12160329_004D0D30_MU.cpp, instead of letting cl emit a second copy.
@@ -100,169 +29,169 @@ static void OutcomeString(int outcome, cRZString &outcomeText)
 {
 	switch (outcome)
 	{
-	case 27:
+	case cSC4TractDeveloper::kOutcomeSuccess:
 	{
 		cRZString text("success");
 		outcomeText = text;
 		break;
 	}
-	case 20:
+	case cSC4TractDeveloper::kOutcomeNotEnoughConstructionResources:
 	{
 		cRZString text("not enough construction resources");
 		outcomeText = text;
 		break;
 	}
-	case 5:
+	case cSC4TractDeveloper::kOutcomeNoLotConfiguration:
 	{
 		cRZString text("no lot configuration");
 		outcomeText = text;
 		break;
 	}
-	case 11:
+	case cSC4TractDeveloper::kOutcomeNoBuildingBigEnough:
 	{
 		cRZString text("no building big enough");
 		outcomeText = text;
 		break;
 	}
-	case 13:
+	case cSC4TractDeveloper::kOutcomeBuildingsTooBig:
 	{
 		cRZString text("all buildings too big");
 		outcomeText = text;
 		break;
 	}
-	case 12:
+	case cSC4TractDeveloper::kOutcomeStageTooSmall:
 	{
 		cRZString text("stage too small");
 		outcomeText = text;
 		break;
 	}
-	case 14:
+	case cSC4TractDeveloper::kOutcomeStageTooBig:
 	{
 		cRZString text("stage too big");
 		outcomeText = text;
 		break;
 	}
-	case 22:
+	case cSC4TractDeveloper::kOutcomeWrongLandValue:
 	{
 		cRZString text("wrong land value");
 		outcomeText = text;
 		break;
 	}
-	case 6:
+	case cSC4TractDeveloper::kOutcomeWrongZone:
 	{
 		cRZString text("wrong zone");
 		outcomeText = text;
 		break;
 	}
-	case 7:
+	case cSC4TractDeveloper::kOutcomeWrongPurpose:
 	{
 		cRZString text("wrong purpose");
 		outcomeText = text;
 		break;
 	}
-	case 8:
+	case cSC4TractDeveloper::kOutcomeWrongWealth:
 	{
 		cRZString text("wrong wealth");
 		outcomeText = text;
 		break;
 	}
-	case 9:
+	case cSC4TractDeveloper::kOutcomeWrongStyle:
 	{
 		cRZString text("wrong style");
 		outcomeText = text;
 		break;
 	}
-	case 3:
+	case cSC4TractDeveloper::kOutcomeNoLot:
 	{
 		cRZString text("no lot");
 		outcomeText = text;
 		break;
 	}
-	case 4:
+	case cSC4TractDeveloper::kOutcomeLotNotReady:
 	{
 		cRZString text("lot not ready");
 		outcomeText = text;
 		break;
 	}
-	case 1:
+	case cSC4TractDeveloper::kOutcomeNothingToReoccupy:
 	{
 		cRZString text("nothing to reoccupy");
 		outcomeText = text;
 		break;
 	}
-	case 15:
+	case cSC4TractDeveloper::kOutcomeResidentHasDifferentPurpose:
 	{
 		cRZString text("resident has different purpose");
 		outcomeText = text;
 		break;
 	}
-	case 16:
+	case cSC4TractDeveloper::kOutcomeResidentHasDifferentWealth:
 	{
 		cRZString text("resident has different wealth");
 		outcomeText = text;
 		break;
 	}
-	case 17:
+	case cSC4TractDeveloper::kOutcomeNotBiggerThanExistingStage:
 	{
 		cRZString text("not bigger than existing stage");
 		outcomeText = text;
 		break;
 	}
-	case 19:
+	case cSC4TractDeveloper::kOutcomeJustBuiltRecently:
 	{
 		cRZString text("just built recently");
 		outcomeText = text;
 		break;
 	}
-	case 18:
+	case cSC4TractDeveloper::kOutcomeHistorical:
 	{
 		cRZString text("historical");
 		outcomeText = text;
 		break;
 	}
-	case 26:
+	case cSC4TractDeveloper::kOutcomeNoPower:
 	{
 		cRZString text("no power");
 		outcomeText = text;
 		break;
 	}
-	case 25:
+	case cSC4TractDeveloper::kOutcomeNoWater:
 	{
 		cRZString text("no water");
 		outcomeText = text;
 		break;
 	}
-	case 23:
+	case cSC4TractDeveloper::kOutcomeNoFireCoverage:
 	{
 		cRZString text("no fire coverage");
 		outcomeText = text;
 		break;
 	}
-	case 24:
+	case cSC4TractDeveloper::kOutcomeNoPark:
 	{
 		cRZString text("no park");
 		outcomeText = text;
 		break;
 	}
-	case 21:
+	case cSC4TractDeveloper::kOutcomePoorRoads:
 	{
 		cRZString text("poor roads");
 		outcomeText = text;
 		break;
 	}
-	case 10:
+	case cSC4TractDeveloper::kOutcomeTooSteep:
 	{
 		cRZString text("too steep");
 		outcomeText = text;
 		break;
 	}
-	case 2:
+	case cSC4TractDeveloper::kOutcomeMonopolyPiece:
 	{
 		cRZString text("monopoly piece");
 		outcomeText = text;
 		break;
 	}
-	case 0:
+	case cSC4TractDeveloper::kOutcomeUnknownFailure:
 	{
 		cRZString text("unknown failure");
 		outcomeText = text;
@@ -272,7 +201,7 @@ static void OutcomeString(int outcome, cRZString &outcomeText)
 }
 #pragma code_seg()
 #pragma code_seg(".text$004CE440")
-void WriteBuildInfo(cSC4DevelopmentAttemptLog_004CDF80 *log)
+void WriteBuildInfo(const cSC4TractDeveloper::GrowthAttemptRecord *attempt)
 {
 	if (!(gUnknownBuildingGuard_004CDF80 & 1))
 	{
@@ -280,14 +209,14 @@ void WriteBuildInfo(cSC4DevelopmentAttemptLog_004CDF80 *log)
 		gUnknownBuilding_004CDF80.cRZString::cRZString("unknown building");
 		atexit(Dtor_00A7B150_004CDF80);
 	}
-	if (log)
+	if (attempt)
 	{
-		cISC4DemandSimulator_004CDF80 *simulator = gBuildingSimulator_004CDF80;
+		cISC4BuildingDevelopmentSimulator *simulator = DAT_00b43d68;
 		cRZString date;
-		log->GetSimDate(date, 0);
+		attempt->date.DateString(date, 0);
 		DebugPrintf_004CDF80("|   Sim date %s\n", date.c_str());
 		DebugPrintf_004CDF80("|   Developer type ");
-		switch (log->developer->GetPurposeType())
+		switch (static_cast<int32_t>(attempt->developer->GetSubType()))
 		{
 		case 0x1010:
 			DebugPrintf_004CDF80("R$");
@@ -327,63 +256,63 @@ void WriteBuildInfo(cSC4DevelopmentAttemptLog_004CDF80 *log)
 			break;
 		}
 		DebugPrintf_004CDF80("\n");
-		DebugPrintf_004CDF80("|   Tract (%d, %d)\n", log->tractX, log->tractZ);
-		DebugPrintf_004CDF80("|   Population:             %d\n", log->population);
-		DebugPrintf_004CDF80("|   Existing capacity:      %d\n", log->existingCapacity);
-		DebugPrintf_004CDF80("|   Maximum capacity:       %d\n", log->maximumCapacity);
-		DebugPrintf_004CDF80("|   Desirability:           %d\n", log->desirability);
-		DebugPrintf_004CDF80("|   Construction Resources: %d\n", log->constructionResources);
-		WriteOutcomeStats(log);
-		for (std::list<sBuildAttempt_004CDF80>::const_iterator attempt = log->attempts.begin(); attempt != log->attempts.end(); ++attempt)
+		DebugPrintf_004CDF80("|   Tract (%d, %d)\n", attempt->tractX, attempt->tractZ);
+		DebugPrintf_004CDF80("|   Population:             %d\n", attempt->population);
+		DebugPrintf_004CDF80("|   Existing capacity:      %d\n", attempt->existingCapacity);
+		DebugPrintf_004CDF80("|   Maximum capacity:       %d\n", attempt->maxCapacity);
+		DebugPrintf_004CDF80("|   Desirability:           %d\n", attempt->desirability);
+		DebugPrintf_004CDF80("|   Construction Resources: %d\n", attempt->constructionResources);
+		WriteOutcomeStats(attempt);
+		for (std::list<cSC4TractDeveloper::BuildAttemptRecord>::const_iterator it = attempt->buildAttempts.begin(); it != attempt->buildAttempts.end(); ++it)
 		{
 			DebugPrintf_004CDF80("|   \n");
-			DebugPrintf_004CDF80("|   Build attempt (%s):\n", attempt->notFussy ? "not fussy" : "fussy");
+			DebugPrintf_004CDF80("|   Build attempt (%s):\n", it->isNotFussy ? "not fussy" : "fussy");
 			DebugPrintf_004CDF80("|     Lot sizes:");
-			for (std::set<cISC4LotConfiguration *, sLotSizeLess_004CDF80>::const_iterator size = attempt->lotSizes.begin(); size != attempt->lotSizes.end(); ++size)
+			for (std::set<cISC4LotConfiguration *>::const_iterator size = it->lotConfigurations.begin(); size != it->lotConfigurations.end(); ++size)
 			{
-				int width, depth;
-				(*size)->GetSize(reinterpret_cast<uint32_t &>(width), reinterpret_cast<uint32_t &>(depth));
+				uint32_t width, depth;
+				(*size)->GetSize(width, depth);
 				DebugPrintf_004CDF80(" %dx%d", width, depth);
 			}
 			DebugPrintf_004CDF80("\n");
 			DebugPrintf_004CDF80("|     Candidates (in order of preference):\n");
 			int printed = 0;
-			std::vector<sBuildCandidate_004CDF80 *>::const_iterator it;
-			for (it = attempt->candidates.begin(); it != attempt->candidates.end(); ++it)
+			std::vector<cSC4TractDeveloper::CandidateLot *>::const_iterator current;
+			for (current = it->candidateLots.begin(); current != it->candidateLots.end(); ++current)
 			{
-				const sBuildCandidate_004CDF80 *candidate = *it;
+				const cSC4TractDeveloper::CandidateLot *candidate = *current;
 				DebugPrintf_004CDF80("|       ");
 				switch (candidate->action)
 				{
-				case 1:
+				case cSC4TractDeveloper::CandidateLot::kReoccupy:
 					DebugPrintf_004CDF80("Refurbish");
 					break;
-				case 2:
+				case cSC4TractDeveloper::CandidateLot::kBuildNew:
 					DebugPrintf_004CDF80("Build new");
 					break;
-				case 3:
+				case cSC4TractDeveloper::CandidateLot::kAggregate:
 					DebugPrintf_004CDF80("Aggregate");
 					break;
-				case 4:
+				case cSC4TractDeveloper::CandidateLot::kSubdivide:
 					DebugPrintf_004CDF80("Subdivide");
 					break;
 				}
 				DebugPrintf_004CDF80(" (%d, %d) %dx%d, existing capacity %d (+ %d abandoned), score:%d\n",
-					candidate->x, candidate->z, candidate->width, candidate->depth,
+					candidate->cellX, candidate->cellZ, candidate->width, candidate->depth,
 					candidate->existingCapacity, candidate->abandonedCapacity, candidate->score);
 				if (++printed >= 10)
 					break;
 			}
-			if (it != attempt->candidates.end())
+			if (current != it->candidateLots.end())
 				DebugPrintf_004CDF80("|       ...\n");
-			const cIGZString *buildingName = attempt->buildingType ? simulator->GetBuildingName(attempt->buildingType) : &gUnknownBuilding_004CDF80;
+			const cIGZString *buildingName = it->chosenBuildingType ? simulator->GetBuildingName(it->chosenBuildingType) : &gUnknownBuilding_004CDF80;
 			int capacity = 0;
-			if (attempt->buildingType)
-				capacity = simulator->GetBuildingInfo(attempt->buildingType)->capacity;
+			if (it->chosenBuildingType)
+				capacity = simulator->GetBuildingProfile(it->chosenBuildingType).capacity;
 			DebugPrintf_004CDF80("|     Want building capacity [%d, %d]. Selected %s (capacity %d)\n",
-				attempt->minimumCapacity, attempt->maximumCapacity, buildingName->ToChar(), capacity);
+				it->minCapacity, it->maxCapacity, buildingName->ToChar(), capacity);
 			cRZString outcomeText;
-			OutcomeString(attempt->outcome, outcomeText);
+			OutcomeString(it->outcome, outcomeText);
 			DebugPrintf_004CDF80("|     Outcome: %s\n", outcomeText.c_str());
 		}
 	}
@@ -391,20 +320,19 @@ void WriteBuildInfo(cSC4DevelopmentAttemptLog_004CDF80 *log)
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg(".text$004CE320")
-void WriteOutcomeStats(cSC4DevelopmentAttemptLog_004CDF80 *log)
+void WriteOutcomeStats(const cSC4TractDeveloper::GrowthAttemptRecord *attempt)
 {
-	enum { kOutcomeCount = 28, kColumnCount = 13 };
 	cRZString prefix("|   ");
 	DebugPrintf_004CDF80("%s\n", prefix.c_str());
 	DebugPrintf_004CDF80("%s%33s _Grow_ _TOA__ _LPLC_ _LCLE_ _LCLA_ _LCLS_ _Bld__ _ILCS_ _ILS__ _IAL__ __PB__ _ILCC_ _IBC__\n", prefix.c_str(), "");
-	for (int outcome = 0; outcome < kOutcomeCount; ++outcome)
+	for (int outcome = 0; outcome < cSC4TractDeveloper::kOutcomeCount; ++outcome)
 	{
 		cRZString outcomeText;
 		OutcomeString(outcome, outcomeText);
 		DebugPrintf_004CDF80("%s%33s ", prefix.c_str(), outcomeText.c_str());
-		for (int column = 0; column < kColumnCount; ++column)
+		for (int column = 0; column < cSC4TractDeveloper::kStepCount; ++column)
 		{
-			unsigned int count = log->outcomeCounts[column][outcome];
+			uint32_t count = attempt->outcomeCounts[column][outcome];
 			if (count > 0)
 				DebugPrintf_004CDF80("%6d ", count);
 			else

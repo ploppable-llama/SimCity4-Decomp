@@ -1,327 +1,144 @@
-// shared
-#include <set>
-#include <map>
-#include <vector>
 #include <hash_set>
-#include "cRZRandom.h"
-#include "cISC4BuildingDevelopmentSimulator.h"
-#include "cISC4LotConfiguration.h"
 #include "cGZPersistResourceKey.h"
-template <class T> struct Al_448_00448E30_00709BA0 : std::allocator<T> {
-    template <class U> struct rebind { typedef Al_448_00448E30_00709BA0<U> other; };
-    Al_448_00448E30_00709BA0() {}
-    template <class U> Al_448_00448E30_00709BA0(const Al_448_00448E30_00709BA0<U> &) {}
+#include "cISC4GrowthDeveloper.h"
+#include "cISC4LotConfiguration.h"
+#include "cISC4LotDeveloper.h"
+#include "cRZRandom.h"
+#include "cSC4LotConfigurationObject.h"
+#include "cSC4TractDeveloper.h"
+
+template <class T> struct Al_448_00448E30_00709BA0 : std::allocator<T>
+{
+	template <class U> struct rebind { typedef Al_448_00448E30_00709BA0<U> other; };
+	Al_448_00448E30_00709BA0() {}
+	template <class U> Al_448_00448E30_00709BA0(const Al_448_00448E30_00709BA0<U> &) {}
 };
 // the game's own copies of the bucket-vector reserve/_M_fill_insert (0x0045D4F0, 0x004FBA20) are bound to this allocator
-typedef std::hash_set<unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, Al_448_00448E30_00709BA0<unsigned long> > IdSet_00709BA0;
+typedef std::hash_set<unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, Al_448_00448E30_00709BA0<unsigned long> > BuildingTypeSet;
+extern cRZRandom DAT_00b4afd8;   // the random numbers of this class
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68;
+bool IsInOccupantGroup_00709BA0(cGZPersistResourceKey *buildingKey, uint32_t group);
 
-extern cRZRandom g_tractRandom_00709BA0;
-
-struct cISC4BuildingOccupant_00709BA0;
-
-struct cSC4LotConfigurationObject
+__forceinline uint32_t RoundToUint(float value)
 {
-    char pad_0x00[0x28];
-    std::vector<unsigned long> families;
-};
-
-bool IsInOccupantGroup_00709BA0(cGZPersistResourceKey *groups, unsigned long group);
-
-struct cISC4ZoneDeveloper_00709BA0
-{
-    virtual void vfn_0x00_00709BA0();
-    virtual void vfn_0x04_00709BA0();
-    virtual void vfn_0x08_00709BA0();
-    virtual void vfn_0x0c_00709BA0();
-    virtual void vfn_0x10_00709BA0();
-    virtual void vfn_0x14_00709BA0();
-    virtual void vfn_0x18_00709BA0();
-    virtual int GetZoneType();
-    virtual void vfn_0x20_00709BA0();
-    virtual void vfn_0x24_00709BA0();
-    virtual void vfn_0x28_00709BA0();
-    virtual void vfn_0x2c_00709BA0();
-    virtual void vfn_0x30_00709BA0();
-    virtual void vfn_0x34_00709BA0();
-    virtual void vfn_0x38_00709BA0();
-    virtual void vfn_0x3c_00709BA0();
-    virtual void vfn_0x40_00709BA0();
-    virtual void vfn_0x44_00709BA0();
-    virtual void vfn_0x48_00709BA0();
-    virtual void vfn_0x4c_00709BA0();
-    virtual void vfn_0x50_00709BA0();
-    virtual void vfn_0x54_00709BA0();
-    virtual void vfn_0x58_00709BA0();
-    virtual void vfn_0x5c_00709BA0();
-    virtual void vfn_0x60_00709BA0();
-    virtual int GetWealthMode();
-    virtual std::map<unsigned long, float> *GetGroupWeights();
-};
-
-struct cIStyleTester_00709BA0
-{
-    virtual void vfn_0x00_00709BA0();
-    virtual void vfn_0x04_00709BA0();
-    virtual void vfn_0x08_00709BA0();
-    virtual void vfn_0x0c_00709BA0();
-    virtual void vfn_0x10_00709BA0();
-    virtual void vfn_0x14_00709BA0();
-    virtual void vfn_0x18_00709BA0();
-    virtual void vfn_0x1c_00709BA0();
-    virtual void vfn_0x20_00709BA0();
-    virtual void vfn_0x24_00709BA0();
-    virtual void vfn_0x28_00709BA0();
-    virtual void vfn_0x2c_00709BA0();
-    virtual void vfn_0x30_00709BA0();
-    virtual void vfn_0x34_00709BA0();
-    virtual void vfn_0x38_00709BA0();
-    virtual void vfn_0x3c_00709BA0();
-    virtual void vfn_0x40_00709BA0();
-    virtual void vfn_0x44_00709BA0();
-    virtual void vfn_0x48_00709BA0();
-    virtual void vfn_0x4c_00709BA0();
-    virtual void vfn_0x50_00709BA0();
-    virtual void vfn_0x54_00709BA0();
-    virtual void vfn_0x58_00709BA0();
-    virtual void vfn_0x5c_00709BA0();
-    virtual void vfn_0x60_00709BA0();
-    virtual void vfn_0x64_00709BA0();
-    virtual void vfn_0x68_00709BA0();
-    virtual void vfn_0x6c_00709BA0();
-    virtual void vfn_0x70_00709BA0();
-    virtual void vfn_0x74_00709BA0();
-    virtual void vfn_0x78_00709BA0();
-    virtual void vfn_0x7c_00709BA0();
-    virtual void vfn_0x80_00709BA0();
-    virtual void vfn_0x84_00709BA0();
-    virtual void vfn_0x88_00709BA0();
-    virtual void vfn_0x8c_00709BA0();
-    virtual bool Test(void *style, int zoneType);
-};
-
-struct cIStyleManager_00709BA0
-{
-    virtual void vfn_0x00_00709BA0();
-    virtual void vfn_0x04_00709BA0();
-    virtual void vfn_0x08_00709BA0();
-    virtual void vfn_0x0c_00709BA0();
-    virtual void vfn_0x10_00709BA0();
-    virtual void vfn_0x14_00709BA0();
-    virtual void vfn_0x18_00709BA0();
-    virtual void vfn_0x1c_00709BA0();
-    virtual void vfn_0x20_00709BA0();
-    virtual void vfn_0x24_00709BA0();
-    virtual void vfn_0x28_00709BA0();
-    virtual void vfn_0x2c_00709BA0();
-    virtual void vfn_0x30_00709BA0();
-    virtual void vfn_0x34_00709BA0();
-    virtual void vfn_0x38_00709BA0();
-    virtual void vfn_0x3c_00709BA0();
-    virtual void vfn_0x40_00709BA0();
-    virtual void vfn_0x44_00709BA0();
-    virtual void vfn_0x48_00709BA0();
-    virtual void vfn_0x4c_00709BA0();
-    virtual void vfn_0x50_00709BA0();
-    virtual void vfn_0x54_00709BA0();
-    virtual void vfn_0x58_00709BA0();
-    virtual void vfn_0x5c_00709BA0();
-    virtual void vfn_0x60_00709BA0();
-    virtual void vfn_0x64_00709BA0();
-    virtual void vfn_0x68_00709BA0();
-    virtual void vfn_0x6c_00709BA0();
-    virtual void vfn_0x70_00709BA0();
-    virtual void vfn_0x74_00709BA0();
-    virtual void vfn_0x78_00709BA0();
-    virtual void vfn_0x7c_00709BA0();
-    virtual void vfn_0x80_00709BA0();
-    virtual void vfn_0x84_00709BA0();
-    virtual void vfn_0x88_00709BA0();
-    virtual void vfn_0x8c_00709BA0();
-    virtual cIStyleTester_00709BA0 *GetTester();
-};
-extern cIStyleManager_00709BA0 *g_styleManager_00709BA0;
-
-struct DevStats_00709BA0
-{
-    char pad_0x00[0x24];
-    int rejectedByGroup;
-};
-struct DevStatsHolder_00709BA0
-{
-    char pad_0x00[0x78];
-    DevStats_00709BA0 *stats;
-};
-
-struct DevelopRequest_00709BA0
-{
-    int type;
-    char pad_0x04[0x20];
-    int size;
-    char pad_0x28[0x10];
-    char style[0x34];
-    unsigned char divisor;
-    char pad_0x6d[0x33];
-    unsigned char flag;
-};
-
-class cSC4TractDeveloper_00709BA0
-{
-public:
-    char pad_0x00[0x1c];
-    cISC4BuildingDevelopmentSimulator *buildingSim;
-    char pad_0x20[0x60];
-    cISC4ZoneDeveloper_00709BA0 *zoneDev;
-    char pad_0x84[0x38];
-    int maxSize;
-    int minSize;
-    char pad_0xc4[0x14];
-    std::set<cISC4LotConfiguration *> lotConfigs;
-    char pad_0xe4[0xc];
-    cISC4LotConfiguration *chosenLotConfig;
-    unsigned long chosenBuilding;
-    char pad_0xf8[4];
-    int lowSize;
-    int highSize;
-    char pad_0x104[0x6c];
-    DevStatsHolder_00709BA0 *statsHolder;
-
-    void FindExistingCapacity_00709BA0(DevelopRequest_00709BA0 *req);
-    int IsLotConfigurationCompatible_00709BA0(cISC4LotConfiguration *lc, DevelopRequest_00709BA0 *req, unsigned char flag);
-    int IsBuildingCompatible_00709BA0(unsigned long building, DevelopRequest_00709BA0 *req);
-    int ChooseLotAndBuilding(DevelopRequest_00709BA0 *req);
-};
-
-__forceinline unsigned long RoundToUint_00709BA0(float f)
-{
-    float t = f + 12582912.0f;
-    return *(unsigned long *)&t - 0x4b400000;
+	float shifted = value + 12582912.0f;
+	return *(uint32_t *)&shifted - 0x4b400000;
 }
 
 #pragma code_seg(".text$00709BA0")
-int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *req)
+cSC4TractDeveloper::Outcome cSC4TractDeveloper::PickBuilding(CandidateLot *candidate)
 {
-    int result = 0;
-    FindExistingCapacity_00709BA0(req);
-    unsigned long group = 0;
-    int zoneType = zoneDev->GetZoneType();
-    if (g_styleManager_00709BA0->GetTester()->Test(req->style, zoneType))
-    {
-        group = 0x3000;
-    }
-    else
-    {
-        std::map<unsigned long, float> *weights = zoneDev->GetGroupWeights();
-        if (weights->size() != 0)
-        {
-            unsigned long r = g_tractRandom_00709BA0.RandomUint32Uniform(100);
-            for (std::map<unsigned long, float>::iterator it = weights->begin(); it != weights->end(); ++it)
-            {
-                unsigned long w = RoundToUint_00709BA0((*it).second * 100.0f);
-                if (r < w)
-                {
-                    group = (*it).first;
-                    break;
-                }
-                r -= w;
-            }
-        }
-    }
-
-    std::set<cISC4LotConfiguration *> candidates;
-    for (std::set<cISC4LotConfiguration *>::iterator lit = lotConfigs.begin(); lit != lotConfigs.end(); ++lit)
-    {
-        cISC4LotConfiguration *lc = *lit;
-        if (group != 0 && !lc->IsCompatibleWithStyleType(group))
-        {
-            statsHolder->stats->rejectedByGroup++;
-        }
-        else if (IsLotConfigurationCompatible_00709BA0(lc, req, req->flag) == 0x1b)
-        {
-            candidates.insert(lc);
-        }
-    }
-
-    if (candidates.size() == 0)
-        return 0;
-
-    {
-        unsigned long r = g_tractRandom_00709BA0.RandomUint32Uniform(candidates.size());
-        chosenLotConfig = 0;
-        for (std::set<cISC4LotConfiguration *>::iterator cit = candidates.begin(); cit != candidates.end(); ++cit)
-        {
-            if (r == 0)
-            {
-                chosenLotConfig = *cit;
-                break;
-            }
-            --r;
-        }
-    }
-
-    int low = req->size + 1;
-    if (low < req->size)
-        low = req->size;
-    if (req->type == 4)
-        low /= req->divisor;
-    int high = maxSize - minSize + req->size;
-    if (high < low + 1)
-        high = low + 1;
-    highSize = high;
-    lowSize = low;
-
-    cSC4LotConfigurationObject *info = chosenLotConfig->GetPrimaryBuildingConfigurationObject();
-    IdSet_00709BA0 good;
-    IdSet_00709BA0::iterator hit;
-    IdSet_00709BA0 fallback;
-    for (std::vector<unsigned long>::iterator fit = info->families.begin(); fit != info->families.end(); ++fit)
-    {
-        unsigned long family = *fit;
-        IdSet_00709BA0 buildings;
-        buildingSim->GetBuildingTypesByFamily(reinterpret_cast<std::hash_set<uint32_t> &>(buildings), family);
-        for (hit = buildings.begin(); hit != buildings.end(); ++hit)
-        {
-            unsigned long building = *hit;
-            if (group != 0)
-            {
-                cGZPersistResourceKey groups;
-                groups.type = 0;
-                groups.group = 0;
-                groups.instance = 0;
-                buildingSim->GetBuildingKeyFromType(building, groups);
-                if (!IsInOccupantGroup_00709BA0(&groups, group))
-                {
-                    statsHolder->stats->rejectedByGroup++;
-                    continue;
-                }
-            }
-            result = IsBuildingCompatible_00709BA0(building, req);
-            if (result == 0x1b)
-                good.insert(building);
-            else if (result == 2 && zoneDev->GetWealthMode() == 1)
-                fallback.insert(building);
-        }
-    }
-
-    if (good.size() == 0)
-    {
-        if (fallback.size() == 0)
-            return result;
-        good = fallback;
-    }
-
-    {
-        unsigned long r = g_tractRandom_00709BA0.RandomUint32Uniform(good.size());
-        chosenBuilding = 0;
-        for (hit = good.begin(); hit != good.end(); ++hit)
-        {
-            if (r == 0)
-            {
-                chosenBuilding = *hit;
-                break;
-            }
-            --r;
-        }
-    }
-    return 0x1b;
+	Outcome result = kOutcomeUnknownFailure;
+	FindExistingCapacity(candidate);
+	uint32_t style = 0;
+	int32_t purpose = mState.developer->GetPurpose();
+	if (DAT_00b43d68->GetLotDeveloper()->NeedsAnchorBuilding(candidate->bounds, purpose))
+	{
+		style = 0x3000;
+	}
+	else
+	{
+		std::map<unsigned long, float> *percentages = static_cast<std::map<unsigned long, float> *>(mState.developer->GetStylePercentages());
+		if (percentages->size() != 0)
+		{
+			uint32_t number = DAT_00b4afd8.RandomUint32Uniform(100);
+			for (std::map<unsigned long, float>::iterator it = percentages->begin(); it != percentages->end(); ++it)
+			{
+				uint32_t percentage = RoundToUint((*it).second * 100.0f);
+				if (number < percentage)
+				{
+					style = (*it).first;
+					break;
+				}
+				number -= percentage;
+			}
+		}
+	}
+	std::set<cISC4LotConfiguration *> lotConfigurations;
+	for (std::set<cISC4LotConfiguration *>::iterator it = mState.lotConfigurations.begin(); it != mState.lotConfigurations.end(); ++it)
+	{
+		cISC4LotConfiguration *lotConfiguration = *it;
+		if (style != 0 && !lotConfiguration->IsCompatibleWithStyleType(style))
+			mGrowthAttempt.outcomeCounts[kStepPickBuilding][kOutcomeWrongStyle]++;
+		else if (IsLotConfigurationCompatible(lotConfiguration, candidate, candidate->isCornerLot) == kOutcomeSuccess)
+			lotConfigurations.insert(lotConfiguration);
+	}
+	if (lotConfigurations.size() == 0)
+		return kOutcomeUnknownFailure;
+	{
+		uint32_t number = DAT_00b4afd8.RandomUint32Uniform(lotConfigurations.size());
+		mState.chosenLotConfiguration = 0;
+		for (std::set<cISC4LotConfiguration *>::iterator it = lotConfigurations.begin(); it != lotConfigurations.end(); ++it)
+		{
+			if (number == 0)
+			{
+				mState.chosenLotConfiguration = *it;
+				break;
+			}
+			--number;
+		}
+	}
+	int32_t minCapacity = candidate->existingCapacity + 1;
+	if (minCapacity < candidate->existingCapacity)
+		minCapacity = candidate->existingCapacity;
+	if (candidate->action == CandidateLot::kSubdivide)
+		minCapacity /= candidate->lotCount;
+	int32_t maxCapacity = mState.maxWantedCapacity - mState.builtCapacity + candidate->existingCapacity;
+	if (maxCapacity < minCapacity + 1)
+		maxCapacity = minCapacity + 1;
+	mState.maxCapacity = maxCapacity;
+	mState.minCapacity = minCapacity;
+	cSC4LotConfigurationObject *buildingObject = mState.chosenLotConfiguration->GetPrimaryBuildingConfigurationObject();
+	BuildingTypeSet suitable;
+	BuildingTypeSet::iterator current;
+	BuildingTypeSet monopolyPieces;
+	for (std::vector<uint32_t>::iterator family = buildingObject->parameters.begin(); family != buildingObject->parameters.end(); ++family)
+	{
+		uint32_t familyType = *family;
+		BuildingTypeSet buildingTypes;
+		mBuildingDevelopmentSimulator->GetBuildingTypesByFamily(reinterpret_cast<std::hash_set<uint32_t> &>(buildingTypes), familyType);
+		for (current = buildingTypes.begin(); current != buildingTypes.end(); ++current)
+		{
+			unsigned long buildingType = *current;
+			if (style != 0)
+			{
+				cGZPersistResourceKey buildingKey;
+				buildingKey.type = 0;
+				buildingKey.group = 0;
+				buildingKey.instance = 0;
+				mBuildingDevelopmentSimulator->GetBuildingKeyFromType(buildingType, buildingKey);
+				if (!IsInOccupantGroup_00709BA0(&buildingKey, style))
+				{
+					mGrowthAttempt.outcomeCounts[kStepPickBuilding][kOutcomeWrongStyle]++;
+					continue;
+				}
+			}
+			result = IsBuildingCompatible(buildingType, candidate);
+			if (result == kOutcomeSuccess)
+				suitable.insert(buildingType);
+			else if (result == kOutcomeMonopolyPiece && mState.developer->GetMonopolyUse() == 1)
+				monopolyPieces.insert(buildingType);
+		}
+	}
+	if (suitable.size() == 0)
+	{
+		if (monopolyPieces.size() == 0)
+			return result;
+		suitable = monopolyPieces;
+	}
+	{
+		uint32_t number = DAT_00b4afd8.RandomUint32Uniform(suitable.size());
+		mState.chosenBuildingType = 0;
+		for (current = suitable.begin(); current != suitable.end(); ++current)
+		{
+			if (number == 0)
+			{
+				mState.chosenBuildingType = *current;
+				break;
+			}
+			--number;
+		}
+	}
+	return kOutcomeSuccess;
 }
 #pragma code_seg()
